@@ -1,0 +1,82 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import type { Region } from '../data/regions';
+import { COUNTRIES } from '../data/countries';
+import type { JobRecord } from '../utils/jobs';
+import JobCard from '../components/JobCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  region: Region;
+  lang: Lang;
+  jobs: JobRecord[];
+}
+const { region, lang, jobs } = Astro.props;
+
+const name = lang === 'en' ? region.nameEn : region.nameBn;
+const countries = COUNTRIES.filter((c) => c.region === region.id);
+---
+
+<MainLayout
+  lang={lang}
+  path={`regions/${region.id}`}
+  title={name}
+  description={lang === 'en' ? region.descriptionEn : region.descriptionBn}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: lang === 'en' ? 'Regions' : 'অঞ্চল', href: localePath(lang, 'regions') },
+        { label: name },
+      ]}
+    />
+    <h1>{name}</h1>
+    <p class="muted">{lang === 'en' ? region.descriptionEn : region.descriptionBn}</p>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>{lang === 'en' ? 'Countries' : 'দেশসমূহ'}</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          countries.map((c) => (
+            <a class="region-card" href={localePath(lang, `countries/${c.slug}`)}>
+              <h3>{lang === 'en' ? c.nameEn : c.nameBn}</h3>
+              <p>{lang === 'en' ? c.descriptionEn : c.descriptionBn}</p>
+              <span class="region-count">
+                {(() => {
+                  const n = jobs.filter((j) => j.data.country === c.id).length;
+                  return n > 0 ? `${n} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection');
+                })()}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>{t(lang, 'common.latestJobs')}</h2>
+      </div>
+      {
+        jobs.length > 0 ? (
+          <div class="grid grid-3">
+            {jobs.map((job) => <JobCard job={job} lang={lang} />)}
+          </div>
+        ) : (
+          <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+        )
+      }
+    </section>
+
+    <p class="small muted">
+      {lang === 'en' ? 'Countries covered: ' : 'আমরা যেসব দেশ কভার করি: '}
+      {countries.map((c) => (lang === 'en' ? c.nameEn : c.nameBn)).join(' · ')}
+    </p>
+  </div>
+</MainLayout>

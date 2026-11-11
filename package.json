@@ -1,0 +1,25 @@
+{
+  "name": "fiwfh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FIWFH - Free International Work Finding Helper",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:links": "node scripts/check-links.mjs",
+    "og": "node scripts/generate-og.mjs",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3"
+  }
+}

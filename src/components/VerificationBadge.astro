@@ -1,0 +1,19 @@
+---
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  level: 'A' | 'B' | 'C';
+  lang: Lang;
+  /** Show the short level description next to the letter. */
+  withLabel?: boolean;
+}
+const { level, lang, withLabel = false } = Astro.props;
+
+const labelKey = level === 'A' ? 'verify.levelA' : level === 'B' ? 'verify.levelB' : 'verify.levelC';
+const short = lang === 'en' ? `Level ${level}` : `স্তর ${level}`;
+---
+
+<span class:list={['badge', `badge-${level.toLowerCase()}`]} title={t(lang, labelKey)}>
+  {short}{withLabel ? ` · ${t(lang, labelKey).split('—')[1]?.trim() ?? ''}` : ''}
+</span>

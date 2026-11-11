@@ -1,0 +1,108 @@
+---
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { REGIONS } from '../data/regions';
+import { COUNTRIES } from '../data/countries';
+import { SECTORS } from '../data/sectors';
+
+interface Props {
+  lang: Lang;
+  /** Currencies actually present in the current job set. */
+  currencies: string[];
+}
+const { lang, currencies } = Astro.props;
+
+const regionName = (id: string) => {
+  const r = REGIONS.find((x) => x.id === id);
+  return r ? (lang === 'en' ? r.nameEn : r.nameBn) : id;
+};
+const countryName = (c: (typeof COUNTRIES)[number]) => (lang === 'en' ? c.nameEn : c.nameBn);
+const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : s.nameBn);
+
+const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
+const typeLabel: Record<string, string> =
+  lang === 'en'
+    ? { 'full-time': 'Full time', contract: 'Contract', seasonal: 'Seasonal', 'part-time': 'Part time' }
+    : { 'full-time': 'পূর্ণকালীন', contract: 'চুক্তিভিত্তিক', seasonal: 'মৌসুমি', 'part-time': 'খণ্ডকালীন' };
+---
+
+<form class="filters" id="job-filters" aria-label={t(lang, 'common.filters')}>
+  <div class="filters-grid">
+    <div class="field">
+      <label for="f-q">{t(lang, 'common.search')}</label>
+      <input
+        id="f-q"
+        name="q"
+        type="search"
+        placeholder={t(lang, 'common.searchPlaceholder')}
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="field">
+      <label for="f-region">{t(lang, 'filter.region')}</label>
+      <select id="f-region" name="region">
+        <option value="">{t(lang, 'filter.any')}</option>
+        {REGIONS.map((r) => <option value={r.id}>{regionName(r.id)}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-country">{t(lang, 'filter.country')}</label>
+      <select id="f-country" name="country">
+        <option value="">{t(lang, 'filter.any')}</option>
+        {COUNTRIES.map((c) => <option value={c.id}>{countryName(c)}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-sector">{t(lang, 'filter.sector')}</label>
+      <select id="f-sector" name="sector">
+        <option value="">{t(lang, 'filter.any')}</option>
+        {SECTORS.map((s) => <option value={s.id}>{sectorName(s)}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-type">{t(lang, 'filter.jobType')}</label>
+      <select id="f-type" name="type">
+        <option value="">{t(lang, 'filter.any')}</option>
+        {jobTypes.map((jt) => <option value={jt}>{typeLabel[jt]}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-verify">{t(lang, 'filter.verification')}</label>
+      <select id="f-verify" name="verify">
+        <option value="">{t(lang, 'filter.any')}</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-currency">{t(lang, 'filter.currency')}</label>
+      <select id="f-currency" name="currency">
+        <option value="">{t(lang, 'filter.any')}</option>
+        {currencies.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-min">{t(lang, 'filter.minSalary')}</label>
+      <input id="f-min" name="min" type="number" min="0" step="50" inputmode="numeric" />
+    </div>
+
+    <div class="field">
+      <label for="f-max">{t(lang, 'filter.maxSalary')}</label>
+      <input id="f-max" name="max" type="number" min="0" step="50" inputmode="numeric" />
+    </div>
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn btn-primary btn-sm" type="submit">{t(lang, 'common.search')}</button>
+    <button class="btn btn-outline btn-sm" type="reset" data-reset-filters>
+      {t(lang, 'common.reset')}
+    </button>
+  </div>
+</form>

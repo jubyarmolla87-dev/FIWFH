@@ -1,0 +1,103 @@
+---
+import type { Lang } from '../data/site';
+import { SITE } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  lang: Lang;
+  /** Logical path without language prefix, used to highlight the active link. */
+  path: string;
+}
+const { lang, path } = Astro.props;
+
+const nav = [
+  { key: 'nav.home', href: '' },
+  { key: 'nav.jobs', href: 'jobs' },
+  { key: 'nav.countries', href: 'countries' },
+  { key: 'nav.sectors', href: 'sectors' },
+  { key: 'nav.guides', href: 'guides' },
+  { key: 'nav.verified', href: 'verified' },
+  { key: 'nav.help', href: 'help' },
+  { key: 'nav.contact', href: 'contact' },
+] as const;
+
+const isActive = (href: string) =>
+  href === '' ? path === '' : path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={localePath(lang, '')}>
+      <Logo class="brand-mark" />
+      <span class="brand-text">
+        <span class="brand-name">{SITE.brand}</span>
+        <span class="brand-sub">{SITE.brandBn} · {SITE.fullName}</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={t(lang, 'nav.menu')}>
+      {
+        nav.map((item) => (
+          <a
+            href={localePath(lang, item.href)}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {t(lang, item.key)}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <LanguageSwitcher lang={lang} path={path} />
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="visually-hidden">{t(lang, 'nav.menu')}</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="nav-mobile" aria-label={t(lang, 'nav.menu')} hidden>
+    <ul class="nav-list">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={localePath(lang, item.href)}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {t(lang, item.key)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.getElementById('mobile-nav');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = menu.hasAttribute('hidden');
+      if (open) {
+        menu.removeAttribute('hidden');
+      } else {
+        menu.setAttribute('hidden', '');
+      }
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>

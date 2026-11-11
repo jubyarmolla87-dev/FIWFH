@@ -1,0 +1,57 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { REGIONS } from '../data/regions';
+import { COUNTRIES } from '../data/countries';
+import { loadSite } from '../utils/content';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { jobs } = await loadSite();
+const title = lang === 'en' ? 'Countries' : 'দেশ';
+---
+
+<MainLayout lang={lang} path="countries" title={title}>
+  <div class="container">
+    <Breadcrumbs
+      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+    />
+    <h1>{title}</h1>
+    <p class="muted">
+      {lang === 'en'
+        ? 'Every country we currently cover. More countries are added as verified listings appear.'
+        : 'আমরা এখন যেসব দেশ কভার করি। নতুন যাচাইকৃত চাকরি যোগ হলে নতুন দেশও যুক্ত হবে।'}
+    </p>
+
+    {
+      REGIONS.map((r) => {
+        const list = COUNTRIES.filter((c) => c.region === r.id);
+        return (
+          <section class="section">
+            <div class="section-head">
+              <h2>{lang === 'en' ? r.nameEn : r.nameBn}</h2>
+            </div>
+            <div class="grid grid-3">
+              {list.map((c) => {
+                const n = jobs.filter((j) => j.data.country === c.id).length;
+                return (
+                  <a class="region-card" href={localePath(lang, `countries/${c.slug}`)}>
+                    <h3>{lang === 'en' ? c.nameEn : c.nameBn}</h3>
+                    <span class="region-count">
+                      {n > 0 ? `${n} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection')}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+</MainLayout>

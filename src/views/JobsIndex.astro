@@ -1,0 +1,228 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { loadSite } from '../utils/content';
+import { JOBS_PAGE_SIZE } from '../utils/policy';
+import JobCard from '../components/JobCard.astro';
+import JobFilters from '../components/JobFilters.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const { jobs } = await loadSite();
+const currencies = [...new Set(jobs.map((j) => j.data.currency).filter(Boolean))] as string[];
+const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
+---
+
+<MainLayout
+  lang={lang}
+  path="jobs"
+  title={title}
+  description={
+    lang === 'en'
+      ? 'Search verified overseas jobs by country, sector, salary and closing date.'
+      : 'দেশ, পেশা, বেতন ও শেষ তারিখ অনুযায়ী যাচাইকৃত বিদেশের চাকরি খুঁজুন।'
+  }
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: title },
+      ]}
+    />
+
+    <h1>{title}</h1>
+
+    <JobFilters lang={lang} currencies={currencies} />
+
+    <div class="results-bar">
+      <span data-result-count aria-live="polite">
+        {t(lang, 'common.results')}: {jobs.length}
+      </span>
+      <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+        <label for="f-sort" class="mb-0">{t(lang, 'common.sort')}</label>
+        <select id="f-sort" name="sort" form="job-filters" style="min-height:36px;padding:4px 8px">
+          <option value="newest">{t(lang, 'common.sortNewest')}</option>
+          <option value="deadline">{t(lang, 'common.sortDeadline')}</option>
+        </select>
+      </div>
+    </div>
+
+    {
+      jobs.length > 0 ? (
+        <>
+          <div class="grid grid-3" id="jobs-grid" data-page-size={JOBS_PAGE_SIZE}>
+            {jobs.map((job) => (
+              <JobCard job={job} lang={lang} />
+            ))}
+          </div>
+          <p class="empty-state" data-empty hidden>
+            <strong>{t(lang, 'common.noResults')}</strong>
+            <br />
+            {t(lang, 'common.noResultsHelp')}
+          </p>
+          <div class="pagination">
+            <button class="btn btn-outline" type="button" data-load-more hidden>
+              {t(lang, 'common.loadMore')}
+            </button>
+          </div>
+        </>
+      ) : (
+        <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+      )
+    }
+  </div>
+</MainLayout>
+
+<script>
+  const grid = document.getElementById('jobs-grid');
+  if (grid) {
+    const PAGE_SIZE = Number(grid.dataset.pageSize ?? 12);
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]'));
+    const form = document.getElementById('job-filters') as HTMLFormElement | null;
+    const countEl = document.querySelector<HTMLElement>('[data-result-count]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
+    const moreBtn = document.querySelector<HTMLButtonElement>('[data-load-more]');
+    const sortSel = document.getElementById('f-sort') as HTMLSelectElement | null;
+    const currencySel = document.getElementById('f-currency') as HTMLSelectElement | null;
+    const minInput = document.getElementById('f-min') as HTMLInputElement | null;
+    const maxInput = document.getElementById('f-max') as HTMLInputElement | null;
+
+    const labelResults = countEl?.textContent?.split(':')[0] ?? 'Results';
+
+    const normalize = (input: string): string =>
+      input
+        .toLowerCase()
+        .normalize('NFC')
+        .replace(/[\u09E6-\u09EF]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
+        .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    let filtered: HTMLElement[] = [];
+    let shown = 0;
+
+    function syncSalaryState() {
+      const needsCurrency = Boolean(minInput?.value || maxInput?.value);
+      if (currencySel) {
+        if (needsCurrency && !currencySel.value) {
+          // Salary range without a currency would compare unlike currencies.
+          minInput && (minInput.value = '');
+          maxInput && (maxInput.value = '');
+        }
+        const disabled = !currencySel.value;
+        if (minInput) minInput.disabled = disabled;
+        if (maxInput) maxInput.disabled = disabled;
+      }
+    }
+
+    function collect() {
+      const fd = new FormData(form!);
+      return {
+        q: String(fd.get('q') ?? '').trim(),
+        region: String(fd.get('region') ?? ''),
+        country: String(fd.get('country') ?? ''),
+        sector: String(fd.get('sector') ?? ''),
+        type: String(fd.get('type') ?? ''),
+        verify: String(fd.get('verify') ?? ''),
+        currency: String(fd.get('currency') ?? ''),
+        min: String(fd.get('min') ?? ''),
+        max: String(fd.get('max') ?? ''),
+        sort: sortSel?.value ?? 'newest',
+      };
+    }
+
+    function apply(pushState = true) {
+      if (!form) return;
+      const s = collect();
+      const q = normalize(s.q);
+      const min = s.min ? Number(s.min) : null;
+      const max = s.max ? Number(s.max) : null;
+
+      filtered = cards.filter((card) => {
+        const d = card.dataset;
+        if (q && !q.split(' ').every((tok) => (d.search ?? '').includes(tok))) return false;
+        if (s.region && d.region !== s.region) return false;
+        if (s.country && d.country !== s.country) return false;
+        if (s.sector && d.sector !== s.sector) return false;
+        if (s.type && d.type !== s.type) return false;
+        if (s.verify && d.verify !== s.verify) return false;
+        if (s.currency) {
+          if (d.currency !== s.currency) return false;
+          if (min !== null && Number(d.salaryMax || 0) < min) return false;
+          if (max !== null && Number(d.salaryMin || 0) > max) return false;
+        }
+        return true;
+      });
+
+      if (s.sort === 'deadline') {
+        filtered.sort((a, b) =>
+          (a.dataset.deadline || '9999-12-31').localeCompare(b.dataset.deadline || '9999-12-31'),
+        );
+      } else {
+        filtered.sort((a, b) => (b.dataset.published || '').localeCompare(a.dataset.published || ''));
+      }
+
+      for (const card of cards) card.hidden = true;
+      shown = 0;
+      renderMore();
+
+      if (countEl) countEl.textContent = `${labelResults}: ${filtered.length}`;
+      if (emptyEl) emptyEl.hidden = filtered.length > 0;
+
+      if (pushState) {
+        const params = new URLSearchParams();
+        for (const [k, v] of Object.entries(s)) {
+          if (v && !(k === 'sort' && v === 'newest')) params.set(k, v);
+        }
+        const qs = params.toString();
+        history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      }
+    }
+
+    function renderMore() {
+      const next = filtered.slice(shown, shown + PAGE_SIZE);
+      for (const card of next) {
+        card.hidden = false;
+        grid!.appendChild(card);
+      }
+      shown += next.length;
+      if (moreBtn) moreBtn.hidden = shown >= filtered.length;
+    }
+
+    // Restore state from the URL.
+    const params = new URLSearchParams(location.search);
+    for (const [key, value] of params.entries()) {
+      const el = form?.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${key}"]`);
+      if (el) el.value = value;
+    }
+    if (sortSel && params.get('sort')) sortSel.value = params.get('sort')!;
+
+    syncSalaryState();
+    apply(false);
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      syncSalaryState();
+      apply();
+    });
+    form?.addEventListener('change', () => {
+      syncSalaryState();
+      apply();
+    });
+    form?.addEventListener('reset', () => {
+      setTimeout(() => {
+        syncSalaryState();
+        apply();
+      }, 0);
+    });
+    sortSel?.addEventListener('change', () => apply());
+    moreBtn?.addEventListener('click', renderMore);
+  }
+</script>

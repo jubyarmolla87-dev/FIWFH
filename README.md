@@ -1,0 +1,82 @@
+# FIWFH — Free International Work Finding Helper
+
+বিদেশে কাজ করতে ইচ্ছুক বাংলাদেশিদের জন্য একটি ফ্রি, বাংলা-প্রথম তথ্যপ্ল্যাটফর্ম।
+এখানে বিভিন্ন দেশের **যাচাইকৃত** চাকরির তথ্য এক জায়গায় সাজানো থাকে, এবং ইউজার
+মূল সোর্সে গিয়ে নিজে আবেদন করে।
+
+> FIWFH কোনো রিক্রুটমেন্ট এজেন্সি নয়। আমরা ইউজারদের কাছ থেকে কোনো টাকা নিই না।
+
+---
+
+## প্রযুক্তি
+
+| বিষয় | ব্যবহৃত হয়েছে |
+|---|---|
+| Framework | Astro 5 (static output) |
+| ভাষা | TypeScript (strict) |
+| ডিজাইন | সাধারণ CSS (custom properties) |
+| কনটেন্ট | Markdown + Astro Content Collections + Zod |
+| ইন্টারঅ্যাকশন | Vanilla JavaScript (কোনো framework নয়) |
+| হোস্টিং | Cloudflare Pages (ফ্রি) |
+| টেস্ট | `node --test` |
+
+কোনো ডেটাবেস, ব্যাকএন্ড, লগইন বা পেমেন্ট নেই।
+
+---
+
+## চালানো
+
+```powershell
+cd "D:\OC Ai agent all file\FIWFH all files"
+npm install
+npm run dev          # http://localhost:4321
+```
+
+## বিল্ড ও পরীক্ষা
+
+```powershell
+npm run check        # TypeScript + Astro diagnostics (0 error হতে হবে)
+npm test             # ইউনিট টেস্ট
+npm run build        # dist/ তৈরি
+npm run check:links  # ভাঙা লিংক ও নীতি যাচাই
+npm run preview      # বিল্ড করা সাইট লোকালি দেখুন
+```
+
+## ফোল্ডার
+
+```
+src/
+  content/jobs/     প্রতিটি চাকরি = একটি .md ফাইল
+  content/guides/   গাইড আর্টিকেল
+  data/             site, regions, countries, sectors, sources, pages
+  i18n/             তিন ভাষার টেক্সট ও রাউটিং
+  utils/            তারিখ, eligibility, বেতন, সার্চ, URL (সব টেস্টেড)
+  components/       Header, Footer, JobCard, JobFilters…
+  layouts/          MainLayout, ArticleLayout
+  views/            প্রতিটি পেজের আসল 구현
+  pages/            রাউট (catch-all + 404 + robots + rss)
+docs/               সব নির্দেশনা (বাংলায়)
+tests/              ইউনিট টেস্ট
+```
+
+## তিন ভাষা
+
+| URL | মোড |
+|---|---|
+| `/` | বাংলা + English (মিশ্র) |
+| `/bn/` | শুধু বাংলা |
+| `/en/` | English only |
+
+## নীতি (সংক্ষেপে)
+
+- যাচাইয়ের স্তর A / B / C — **স্তর C কখনো প্রকাশ হয় না**
+- ড্রাফট কখনো স্বয়ংক্রিয়ভাবে প্রকাশ হয় না
+- ডেডলাইন পার হলে চাকরি তালিকা থেকে সরে যায়
+- প্রিভিউ মোডে সব পেজ `noindex` এবং কোনো sitemap নেই
+
+বিস্তারিত: [`docs/VERIFICATION_POLICY_BN.md`](docs/VERIFICATION_POLICY_BN.md) এবং
+[`AGENTS.md`](AGENTS.md)।
+
+## ডিপ্লয়
+
+[`docs/CLOUDFLARE_DEPLOYMENT_BN.md`](docs/CLOUDFLARE_DEPLOYMENT_BN.md) দেখুন।

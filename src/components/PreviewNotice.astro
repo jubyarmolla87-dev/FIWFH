@@ -1,0 +1,20 @@
+---
+import type { Lang } from '../data/site';
+import { IS_PREVIEW } from '../data/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+{
+  IS_PREVIEW && (
+    <div class="preview-bar" role="status">
+      <div class="container">
+        <p>{t(lang, 'notice.preview')}</p>
+      </div>
+    </div>
+  )
+}

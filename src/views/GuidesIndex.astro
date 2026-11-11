@@ -1,0 +1,71 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { formatDate } from '../utils/dates';
+
+interface GuideSummary {
+  slug: string;
+  title: string;
+  description: string;
+  updatedAt: string;
+  lastCheckedAt: string;
+}
+
+interface Props {
+  lang: Lang;
+  guides: GuideSummary[];
+}
+const { lang, guides } = Astro.props;
+const title = lang === 'en' ? 'Guides' : 'গাইড';
+---
+
+<MainLayout
+  lang={lang}
+  path="guides"
+  title={title}
+  description={
+    lang === 'en'
+      ? 'Practical guides on official procedures, costs, verification and scam awareness.'
+      : 'সরকারি প্রক্রিয়া, খরচ, যাচাই ও প্রতারণা চেনার ব্যবহারিক গাইড।'
+  }
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+    />
+    <h1>{title}</h1>
+    <p class="muted">
+      {lang === 'en'
+        ? 'Read before you apply. These guides explain how to check an agency, what documents you need and how to spot a scam.'
+        : 'আবেদনের আগে পড়ে নিন। এজেন্সি যাচাই, কাগজপত্র ও প্রতারণা চেনার বিষয়গুলো এখানে সহজ ভাষায় লেখা।'}
+    </p>
+
+    {
+      guides.length > 0 ? (
+        <div class="grid" style="gap:12px">
+          {guides.map((g) => (
+            <article class="card">
+              <div class="card-body">
+                <h2 style="font-size:1.02rem;margin-bottom:4px">
+                  <a href={localePath(lang, `guides/${g.slug}`)} style="color:var(--navy);text-decoration:none">
+                    {g.title}
+                  </a>
+                </h2>
+                <p class="small muted" style="margin-bottom:6px">{g.description}</p>
+                <p class="small muted mb-0">
+                  {lang === 'en' ? 'Checked' : 'যাচাই'}: {formatDate(g.lastCheckedAt, lang)} ·{' '}
+                  {lang === 'en' ? 'Updated' : 'আপডেট'}: {formatDate(g.updatedAt, lang)}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+      )
+    }
+  </div>
+</MainLayout>

@@ -1,0 +1,119 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import type { Country } from '../data/countries';
+import { getSector } from '../data/sectors';
+import { REGIONS } from '../data/regions';
+import { OFFICIAL_SOURCES } from '../data/sources';
+import type { JobRecord } from '../utils/jobs';
+import JobCard from '../components/JobCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  country: Country;
+  lang: Lang;
+  jobs: JobRecord[];
+  guides: { slug: string; title: string }[];
+}
+const { country, lang, jobs, guides } = Astro.props;
+
+const name = lang === 'en' ? country.nameEn : country.nameBn;
+const region = REGIONS.find((r) => r.id === country.region);
+const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : country.region;
+
+const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
+---
+
+<MainLayout
+  lang={lang}
+  path={`countries/${country.slug}`}
+  title={name}
+  description={lang === 'en' ? country.descriptionEn : country.descriptionBn}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: lang === 'en' ? 'Countries' : 'দেশ', href: localePath(lang, 'countries') },
+        { label: name },
+      ]}
+    />
+    <h1>{name}</h1>
+    <p class="small muted">
+      {regionName} · {lang === 'en' ? 'Country code' : 'দেশ কোড'}: {country.code}
+    </p>
+    <p class="muted">{lang === 'en' ? country.descriptionEn : country.descriptionBn}</p>
+
+    {
+      sectorIds.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <h2>{lang === 'en' ? 'Sectors in this country' : 'এই দেশে যেসব পেশা আছে'}</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            {sectorIds.map((id) => {
+              const s = getSector(id);
+              if (!s) return null;
+              return (
+                <a class="chip" href={localePath(lang, `sectors/${s.slug}`)} style="text-decoration:none">
+                  {lang === 'en' ? s.nameEn : s.nameBn}
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section">
+      <div class="section-head">
+        <h2>{t(lang, 'common.latestJobs')}</h2>
+      </div>
+      {
+        jobs.length > 0 ? (
+          <div class="grid grid-3">
+            {jobs.map((job) => <JobCard job={job} lang={lang} />)}
+          </div>
+        ) : (
+          <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+        )
+      }
+    </section>
+
+    {
+      guides.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <h2>{t(lang, 'nav.guides')}</h2>
+          </div>
+          <ul>
+            {guides.map((g) => (
+              <li><a href={localePath(lang, `guides/${g.slug}`)}>{g.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="section">
+      <div class="section-head">
+        <h2>{lang === 'en' ? 'Official sources' : 'সরকারি সোর্স'}</h2>
+      </div>
+      <ul class="source-list">
+        {
+          OFFICIAL_SOURCES.map((s) => (
+            <li>
+              <span class="source-type">{s.urlConfirmed ? 'official' : lang === 'en' ? 'link to be confirmed' : 'লিংক যাচাই বাকি'}</span>
+              <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">
+                {lang === 'en' ? s.nameEn : s.nameBn}
+              </a>
+              <div class="small muted">{lang === 'en' ? s.purposeEn : s.purposeBn}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</MainLayout>

@@ -1,0 +1,37 @@
+---
+/**
+ * Original FIWFH wordmark: a globe with a upward path mark.
+ * Pure inline SVG - no external requests, no copyrighted artwork.
+ */
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+const { compact = false, class: className = '' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 48 48"
+  width="34"
+  height="34"
+  role="img"
+  aria-label="FIWFH"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <circle cx="24" cy="24" r="21" fill="#12304A" />
+  <circle cx="24" cy="24" r="21" stroke="#0F766E" stroke-width="2" />
+  <ellipse cx="24" cy="24" rx="8.5" ry="21" stroke="#7DD3C8" stroke-width="1.4" opacity="0.75" />
+  <path d="M3 24h42" stroke="#7DD3C8" stroke-width="1.4" opacity="0.75" />
+  <path d="M6.5 14h35M6.5 34h35" stroke="#7DD3C8" stroke-width="1.2" opacity="0.45" />
+  {!compact && (
+    <path
+      d="M17 28.5l7-7 7 7"
+      stroke="#FFFFFF"
+      stroke-width="3.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  )}
+</svg>

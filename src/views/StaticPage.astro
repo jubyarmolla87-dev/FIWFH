@@ -1,0 +1,97 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { SITE } from '../data/site';
+import { localePath } from '../i18n/routing';
+import type { StaticPage as StaticPageData } from '../data/pages';
+import { formatDate } from '../utils/dates';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  staticPage: StaticPageData;
+  lang: Lang;
+}
+const { staticPage: page, lang } = Astro.props;
+
+const title = lang === 'en' ? page.titleEn : page.titleBn;
+const description = lang === 'en' ? page.descriptionEn : page.descriptionBn;
+const body = lang === 'en' ? page.bodyEn : page.bodyBn;
+
+const isContact = page.slug === 'contact';
+const isReport = page.slug === 'report';
+const formUrl = isContact ? SITE.contactFormUrl : isReport ? SITE.reportFormUrl : '';
+const formLabel = isContact
+  ? lang === 'en'
+    ? 'Contact form'
+    : 'যোগাযোগ ফর্ম'
+  : lang === 'en'
+    ? 'Report form'
+    : 'রিপোর্ট ফর্ম';
+const mailSubject = isContact ? 'FIWFH contact' : 'Report';
+const mailBody = isReport
+  ? lang === 'en'
+    ? 'Job link:\nJob title:\nWhat is wrong:\n'
+    : 'চাকরির লিংক:\nচাকরির নাম:\nসমস্যা কী:\n'
+  : '';
+const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+---
+
+<MainLayout lang={lang} path={page.slug} title={title} description={description}>
+  <div class="container">
+    <Breadcrumbs
+      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+    />
+    <h1>{title}</h1>
+    <p class="small muted">
+      {lang === 'en' ? 'Updated' : 'আপডেট'}: {formatDate(page.updatedAt, lang)}
+    </p>
+
+    <div class="prose">
+      <Fragment set:html={body} />
+    </div>
+
+    {
+      (isContact || isReport) && (
+        <section class="section">
+          <div class="panel">
+            <h2>{formLabel}</h2>
+            {formUrl ? (
+              <>
+                <p class="small muted">
+                  {lang === 'en'
+                    ? 'The form is hosted by a third-party service. If it does not load, use the direct link below.'
+                    : 'ফর্মটি তৃতীয় পক্ষের সেবায় হোস্ট করা। না খুললে নিচের সরাসরি লিংক ব্যবহার করুন।'}
+                </p>
+                <iframe
+                  src={formUrl}
+                  title={formLabel}
+                  width="100%"
+                  height="720"
+                  style="border:1px solid var(--line);border-radius:10px"
+                  loading="lazy"
+                />
+                <p style="margin-top:10px">
+                  <a class="btn btn-outline" href={formUrl} target="_blank" rel="noopener noreferrer">
+                    {lang === 'en' ? 'Open form in a new tab' : 'নতুন ট্যাবে ফর্ম খুলুন'}
+                  </a>
+                </p>
+              </>
+            ) : (
+              <>
+                <div class="alert alert-info">
+                  <strong>{lang === 'en' ? 'Online form is not configured yet' : 'অনলাইন ফর্ম এখনো চালু হয়নি'}</strong>
+                  <p>
+                    {lang === 'en'
+                      ? 'The online form has not been set up yet. Please use email instead — it reaches the same inbox.'
+                      : 'অনলাইন ফর্মটি এখনো সেট করা হয়নি। অনুগ্রহ করে ইমেইল ব্যবহার করুন — একই ইনবক্সে মেসেজ পৌঁছাবে।'}
+                  </p>
+                </div>
+                <a class="btn btn-primary" href={mailto}>{lang === 'en' ? 'Send an email' : 'ইমেইল পাঠান'}</a>
+              </>
+            )}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</MainLayout>

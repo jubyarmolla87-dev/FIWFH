@@ -1,0 +1,418 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { getCountry } from '../data/countries';
+import { getSector } from '../data/sectors';
+import { REGIONS } from '../data/regions';
+import { formatDate, daysLeft } from '../utils/dates';
+import { formatSalary, formatBdtEstimate } from '../utils/salary';
+import { isExpired, needsReview, type JobRecord } from '../utils/jobs';
+import { OPERATIONAL_TIMEZONE } from '../utils/policy';
+import { dateInZone } from '../utils/dates';
+import { externalHost, isSafeExternalUrl, withUtm } from '../utils/urls';
+import VerificationBadge from '../components/VerificationBadge.astro';
+import WarningBox from '../components/WarningBox.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import JobCard from '../components/JobCard.astro';
+
+interface Props {
+  job: JobRecord;
+  lang: Lang;
+  related: JobRecord[];
+}
+const { job, lang, related } = Astro.props;
+const d = job.data;
+
+const country = getCountry(d.country);
+const sector = getSector(d.sector);
+const region = REGIONS.find((r) => r.id === d.region);
+
+const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
+const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
+const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : d.region;
+const title = lang === 'en' ? d.title.en : d.title.bn;
+const summary = lang === 'en' ? d.summary.en : d.summary.bn;
+
+const today = dateInZone(OPERATIONAL_TIMEZONE);
+const expired = isExpired(d, today);
+const overdue = needsReview(d, today);
+
+const salary = formatSalary(d, lang);
+const bdt = formatBdtEstimate(d, lang);
+const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
+
+const notSpecified = t(lang, 'common.notSpecified');
+
+const accommodationLabel: Record<string, string> =
+  lang === 'en'
+    ? { provided: 'Provided by employer', allowance: 'Allowance', 'not-provided': 'Not provided', unknown: 'Not stated' }
+    : { provided: 'নিয়োগকর্তা দেবেন', allowance: 'ভাতা', 'not-provided': 'দেওয়া হয় না', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
+
+const airfareLabel: Record<string, string> =
+  lang === 'en'
+    ? { employer: 'Employer pays', employee: 'Worker pays', shared: 'Shared', unknown: 'Not stated' }
+    : { employer: 'নিয়োগকর্তা দেবেন', employee: 'কর্মীকে দিতে হবে', shared: 'ভাগ করা', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
+
+const genderLabel: Record<string, string> =
+  lang === 'en'
+    ? { any: 'Any', male: 'Male only (as stated in source)', female: 'Female only (as stated in source)' }
+    : { any: 'যে কেউ', male: 'শুধু পুরুষ (সোর্সে উল্লেখ আছে)', female: 'শুধু মহিলা (সোর্সে উল্লেখ আছে)' };
+
+const jobTypeLabel: Record<string, string> =
+  lang === 'en'
+    ? { 'full-time': 'Full time', contract: 'Contract', seasonal: 'Seasonal', 'part-time': 'Part time' }
+    : { 'full-time': 'পূর্ণকালীন', contract: 'চুক্তিভিত্তিক', seasonal: 'মৌসুমি', 'part-time': 'খণ্ডকালীন' };
+
+const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
+const canApply = Boolean(applyUrl) && !expired && !d.demo;
+
+const pageUrl = `${Astro.site?.toString().replace(/\/$/, '') ?? ''}${localePath(lang, `jobs/${job.id}`)}`;
+
+/* ---------------------------------------------------------------- JSON-LD */
+const employmentType: Record<string, string> = {
+  'full-time': 'FULL_TIME',
+  contract: 'CONTRACTOR',
+  seasonal: 'TEMPORARY',
+  'part-time': 'PART_TIME',
+};
+
+const structuredDataEligible =
+  d.status === 'published' && !d.demo && !expired && !overdue && Boolean(applyUrl) && Boolean(country);
+
+const jsonLd = structuredDataEligible
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      title: d.title.en,
+      description: d.summary.en,
+      identifier: { '@type': 'PropertyValue', name: 'FIWFH', value: job.id },
+      datePosted: d.publishedAt,
+      ...(d.deadline ? { validThrough: `${d.deadline}T23:59:59+06:00` } : {}),
+      employmentType: employmentType[d.jobType] ?? 'FULL_TIME',
+      hiringOrganization: {
+        '@type': 'Organization',
+        name: d.employerName,
+        ...(d.employerWebsite ? { sameAs: d.employerWebsite } : {}),
+      },
+      jobLocation: {
+        '@type': 'Place',
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: country?.code ?? '',
+          ...(d.city ? { addressLocality: d.city } : {}),
+        },
+      },
+      ...(d.salaryMin || d.salaryMax
+        ? {
+            baseSalary: {
+              '@type': 'MonetaryAmount',
+              currency: d.currency,
+              value: {
+                '@type': 'QuantitativeValue',
+                ...(d.salaryMin ? { minValue: d.salaryMin } : {}),
+                ...(d.salaryMax ? { maxValue: d.salaryMax } : {}),
+                unitText: d.salaryPeriod === 'month' ? 'MONTH' : d.salaryPeriod === 'year' ? 'YEAR' : d.salaryPeriod === 'day' ? 'DAY' : 'HOUR',
+              },
+            },
+          }
+        : {}),
+      directApply: true,
+      url: pageUrl,
+    }
+  : undefined;
+---
+
+<MainLayout
+  lang={lang}
+  path={`jobs/${job.id}`}
+  title={title}
+  description={summary}
+  noindex={expired || overdue || d.demo}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: t(lang, 'nav.jobs'), href: localePath(lang, 'jobs') },
+        { label: countryName, href: localePath(lang, `countries/${d.country}`) },
+        { label: title },
+      ]}
+    />
+
+    {expired && (
+      <div class="alert alert-danger" role="alert">
+        <strong>{t(lang, 'notice.expired')}</strong>
+      </div>
+    )}
+    {!expired && overdue && (
+      <div class="alert alert-warning" role="alert">
+        <strong>{t(lang, 'notice.reviewNeeded')}</strong>
+      </div>
+    )}
+    {d.demo && (
+      <div class="alert alert-info" role="note">
+        <strong>DEMO</strong>
+        {t(lang, 'notice.demo')}
+      </div>
+    )}
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
+      <VerificationBadge level={d.verification} lang={lang} withLabel />
+      <span class="badge badge-type">{jobTypeLabel[d.jobType]}</span>
+      {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
+      {d.demo && <span class="badge badge-demo">DEMO</span>}
+    </div>
+
+    <h1>{title}</h1>
+    <p class="muted" style="margin-bottom:4px">
+      <strong style="color:var(--navy)">{d.employerName}</strong>
+      {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
+    </p>
+    <p class="small muted">
+      {countryName}{d.city ? `, ${d.city}` : ''} · {sectorName}
+    </p>
+
+    <div class="job-layout">
+      <div class="job-main">
+        <!-- summary -->
+        <section class="panel">
+          <h2>{t(lang, 'job.overview')}</h2>
+          <p>{summary}</p>
+          {d.skills.length > 0 && (
+            <p class="small muted mb-0">
+              {d.skills.join(' · ')}
+            </p>
+          )}
+        </section>
+
+        <!-- salary -->
+        <div class="salary-box">
+          {salary ? (
+            <>
+              <span class="amount">{salary}</span>
+              {bdt && <span class="approx">{bdt}</span>}
+            </>
+          ) : (
+            <span class="missing">{t(lang, 'common.notSpecified')}</span>
+          )}
+          {d.exchangeRate && d.exchangeRateSource && (
+            <p class="small muted mb-0" style="margin-top:6px">
+              {lang === 'en' ? 'Rate' : 'রেট'}: 1 {d.currency} = ৳{d.exchangeRate} · {d.exchangeRateSource}
+              {d.exchangeRateDate ? ` · ${formatDate(d.exchangeRateDate, lang)}` : ''}
+            </p>
+          )}
+        </div>
+
+        <!-- overview -->
+        <section class="panel">
+          <h2>{lang === 'en' ? 'Job details' : 'চাকরির বিবরণ'}</h2>
+          <dl class="dl">
+            <div><dt>{t(lang, 'job.country')}</dt><dd>{countryName}</dd></div>
+            {d.city && <div><dt>{t(lang, 'job.city')}</dt><dd>{d.city}</dd></div>}
+            <div><dt>{t(lang, 'job.region')}</dt><dd>{regionName}</dd></div>
+            <div><dt>{t(lang, 'job.sector')}</dt><dd>{sectorName}</dd></div>
+            <div><dt>{t(lang, 'job.jobType')}</dt><dd>{jobTypeLabel[d.jobType]}</dd></div>
+            <div><dt>{t(lang, 'job.vacancies')}</dt><dd>{d.vacancies ?? notSpecified}</dd></div>
+            <div>
+              <dt>{t(lang, 'job.contract')}</dt>
+              <dd>{d.contractMonths ? `${d.contractMonths} ${lang === 'en' ? 'months' : 'মাস'}` : d.contractNote ? (lang === 'en' ? d.contractNote.en : d.contractNote.bn) : notSpecified}</dd>
+            </div>
+            {d.visaType && <div><dt>{t(lang, 'job.visaType')}</dt><dd>{lang === 'en' ? d.visaType.en : d.visaType.bn}</dd></div>}
+          </dl>
+        </section>
+
+        <!-- requirements -->
+        <section class="panel">
+          <h2>{t(lang, 'job.requirements')}</h2>
+          <dl class="dl">
+            <div>
+              <dt>{t(lang, 'job.age')}</dt>
+              <dd>{d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'}` : notSpecified}</dd>
+            </div>
+            <div><dt>{t(lang, 'job.education')}</dt><dd>{d.education ? (lang === 'en' ? d.education.en : d.education.bn) : notSpecified}</dd></div>
+            <div><dt>{t(lang, 'job.experience')}</dt><dd>{d.experience ? (lang === 'en' ? d.experience.en : d.experience.bn) : notSpecified}</dd></div>
+            <div><dt>{t(lang, 'job.language')}</dt><dd>{d.languageRequirement ? (lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn) : notSpecified}</dd></div>
+            <div><dt>{t(lang, 'job.gender')}</dt><dd>{genderLabel[d.gender]}</dd></div>
+          </dl>
+        </section>
+
+        <!-- benefits -->
+        <section class="panel">
+          <h2>{t(lang, 'job.benefits')}</h2>
+          <dl class="dl">
+            <div><dt>{t(lang, 'job.overtime')}</dt><dd>{d.overtime ? (lang === 'en' ? d.overtime.en : d.overtime.bn) : notSpecified}</dd></div>
+            <div><dt>{t(lang, 'job.accommodation')}</dt><dd>{accommodationLabel[d.accommodation]}</dd></div>
+            <div><dt>{t(lang, 'job.meals')}</dt><dd>{accommodationLabel[d.meals]}</dd></div>
+            <div><dt>{t(lang, 'job.transport')}</dt><dd>{accommodationLabel[d.transport]}</dd></div>
+            <div><dt>{t(lang, 'job.airfare')}</dt><dd>{airfareLabel[d.airfare]}</dd></div>
+          </dl>
+        </section>
+
+        <!-- application -->
+        <section class="panel">
+          <h2>{t(lang, 'job.application')}</h2>
+
+          <dl class="dl" style="margin-bottom:12px">
+            <div>
+              <dt>{t(lang, 'job.deadline')}</dt>
+              <dd>
+                {d.deadline
+                  ? `${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` · ${left} ${t(lang, 'job.daysLeft')}` : ''}`
+                  : notSpecified}
+              </dd>
+            </div>
+            {d.deadlineNote && (
+              <div><dt>{lang === 'en' ? 'Note' : 'নোট'}</dt><dd>{lang === 'en' ? d.deadlineNote.en : d.deadlineNote.bn}</dd></div>
+            )}
+            <div><dt>{t(lang, 'job.bmet')}</dt><dd>{d.bmetNote ? (lang === 'en' ? d.bmetNote.en : d.bmetNote.bn) : notSpecified}</dd></div>
+            <div><dt>{t(lang, 'job.govtCost')}</dt><dd>{d.govtCostNote ? (lang === 'en' ? d.govtCostNote.en : d.govtCostNote.bn) : notSpecified}</dd></div>
+          </dl>
+
+          {d.documents.length > 0 && (
+            <>
+              <h3 style="font-size:.92rem;margin-top:8px">{t(lang, 'job.documents')}</h3>
+              <ul class="small">
+                {d.documents.map((doc) => <li>{lang === 'en' ? doc.en : doc.bn}</li>)}
+              </ul>
+            </>
+          )}
+
+          <h3 style="font-size:.92rem">{t(lang, 'job.applicationSteps')}</h3>
+          <ol class="small">
+            <li>{t(lang, 'home.step2')} — {lang === 'en' ? 'open the original source below and confirm the vacancy is still open.' : 'নিচের মূল সোর্সে গিয়ে দেখুন চাকরিটি এখনো চালু আছে কি না।'}</li>
+            <li>{t(lang, 'home.step3')} — {lang === 'en' ? 'check age, education, experience and language requirements.' : 'বয়স, শিক্ষা, অভিজ্ঞতা ও ভাষার শর্ত মিলিয়ে নিন।'}</li>
+            <li>{lang === 'en' ? 'Prepare the documents listed above.' : 'উপরে তালিকাভুক্ত কাগজপত্র তৈরি করুন।'}</li>
+            <li>{lang === 'en' ? 'Apply only at the official destination. Never pay an individual in cash.' : 'শুধু অফিসিয়াল ঠিকানায় আবেদন করুন। কোনো ব্যক্তিকে হাতে টাকা দেবেন না।'}</li>
+          </ol>
+
+          {d.applicationNote && (
+            <p class="small muted">{lang === 'en' ? d.applicationNote.en : d.applicationNote.bn}</p>
+          )}
+          <p class="small muted mb-0">{t(lang, 'job.sourceNote')}</p>
+        </section>
+
+        <!-- verification -->
+        <section class="verify-card">
+          <h2>{t(lang, 'verify.title')}</h2>
+          <div class="verify-meta">
+            <VerificationBadge level={d.verification} lang={lang} withLabel />
+            <span>{t(lang, 'verify.lastVerified')}: {formatDate(d.lastVerifiedAt, lang)}</span>
+            <span>{t(lang, 'verify.reviewDue')}: {formatDate(d.reviewDueAt ?? d.lastVerifiedAt, lang)}</span>
+          </div>
+          <p class="small">{t(lang, 'verify.disclaimer')}</p>
+          <h3 style="font-size:.86rem;margin-bottom:6px">{t(lang, 'verify.sources')}</h3>
+          <ul class="source-list">
+            {d.sources.map((s) => (
+              <li>
+                <span class="source-type">{s.type}</span>
+                {isSafeExternalUrl(s.url) ? (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a>
+                ) : (
+                  s.title
+                )}
+                {s.claims && <div class="small muted">{s.claims}</div>}
+                <div class="small muted">{externalHost(s.url)} · {formatDate(s.accessedAt, lang)}</div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <WarningBox lang={lang} />
+
+        <!-- share -->
+        <div class="share-row no-print">
+          <a
+            class="btn btn-outline btn-sm"
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+          </a>
+          <a
+            class="btn btn-outline btn-sm"
+            href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${pageUrl}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+          <a
+            class="btn btn-outline btn-sm"
+            href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Telegram
+          </a>
+          <button class="btn btn-outline btn-sm" type="button" data-copy={pageUrl}>
+            {t(lang, 'common.copyLink')}
+          </button>
+          <a class="btn btn-outline btn-sm" href={localePath(lang, 'report')}>
+            {t(lang, 'common.reportJob')}
+          </a>
+        </div>
+      </div>
+
+      <!-- ------------------------------------------------------------ side -->
+      <aside class="job-side">
+        <div class="apply-box">
+          {canApply ? (
+            <a class="btn btn-primary btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+              {t(lang, 'common.apply')}
+            </a>
+          ) : (
+            <span class="btn btn-primary btn-block" aria-disabled="true">
+              {expired ? t(lang, 'job.closed') : t(lang, 'common.apply')}
+            </span>
+          )}
+          <p class="domain">
+            {applyUrl
+              ? `${lang === 'en' ? 'Opens' : 'খুলবে'}: ${externalHost(applyUrl)}`
+              : d.demo
+                ? lang === 'en'
+                  ? 'Demo record — no application link.'
+                  : 'ডেমো রেকর্ড — আবেদন লিংক নেই।'
+                : lang === 'en'
+                  ? 'No verified application link available.'
+                  : 'যাচাইকৃত আবেদন লিংক নেই।'}
+          </p>
+          <p class="small muted" style="margin:8px 0 0;text-align:center">
+            {lang === 'en' ? 'We never charge you for this information.' : 'এই তথ্যের জন্য আমরা কোনো টাকা নিই না।'}
+          </p>
+        </div>
+
+        {related.length > 0 && (
+          <section class="panel" style="margin-top:16px">
+            <h2>{t(lang, 'common.relatedJobs')}</h2>
+            <div class="grid" style="gap:10px">
+              {related.map((r) => <JobCard job={r} lang={lang} />)}
+            </div>
+          </section>
+        )}
+      </aside>
+    </div>
+  </div>
+</MainLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? location.href;
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = btn.textContent;
+        btn.textContent = '✓';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1500);
+      } catch {
+        window.prompt('Copy link', text);
+      }
+    });
+  });
+</script>

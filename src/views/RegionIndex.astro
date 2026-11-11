@@ -1,0 +1,50 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { REGIONS } from '../data/regions';
+import { COUNTRIES } from '../data/countries';
+import { loadSite } from '../utils/content';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { jobs } = await loadSite();
+const title = lang === 'en' ? 'Regions' : 'অঞ্চল';
+---
+
+<MainLayout lang={lang} path="regions" title={title}>
+  <div class="container">
+    <Breadcrumbs
+      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+    />
+    <h1>{title}</h1>
+    <p class="muted">
+      {lang === 'en'
+        ? 'Choose a region to see the countries we cover and the jobs currently published.'
+        : 'একটি অঞ্চল বেছে নিন — কোন দেশগুলো আছে এবং এখন কী কী চাকরি প্রকাশিত আছে দেখুন।'}
+    </p>
+
+    <div class="grid grid-3">
+      {
+        REGIONS.map((r) => {
+          const count = jobs.filter((j) => j.data.region === r.id).length;
+          const countries = COUNTRIES.filter((c) => c.region === r.id).length;
+          return (
+            <a class="region-card" href={localePath(lang, `regions/${r.id}`)}>
+              <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
+              <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
+              <span class="region-count">
+                {countries} {lang === 'en' ? 'countries' : 'দেশ'} ·{' '}
+                {count > 0 ? `${count} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection')}
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</MainLayout>

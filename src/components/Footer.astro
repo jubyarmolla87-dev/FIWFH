@@ -1,0 +1,78 @@
+---
+import type { Lang } from '../data/site';
+import { SITE } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+
+const quickLinks = [
+  { key: 'nav.jobs', href: 'jobs' },
+  { key: 'nav.countries', href: 'countries' },
+  { key: 'nav.sectors', href: 'sectors' },
+  { key: 'nav.guides', href: 'guides' },
+] as const;
+
+const policyLinks = [
+  { key: 'nav.verified', href: 'verified' },
+  { key: 'nav.about', href: 'about' },
+  { key: 'nav.report', href: 'report' },
+  { key: 'nav.help', href: 'help' },
+] as const;
+
+const legalLinks = [
+  { key: 'nav.contact', href: 'contact' },
+  { label: lang === 'en' ? 'Disclaimer' : 'ডিসক্লেইমার', href: 'disclaimer' },
+  { label: lang === 'en' ? 'Privacy' : 'প্রাইভেসি', href: 'privacy' },
+  { label: lang === 'en' ? 'Terms' : 'শর্তাবলি', href: 'terms' },
+] as const;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>{SITE.brand} · {SITE.brandBn}</h2>
+        <p>{SITE.fullName}</p>
+        <p class="small">{t(lang, 'footer.disclaimerShort')}</p>
+        <p class="small">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+
+      <div>
+        <h2>{t(lang, 'footer.quickLinks')}</h2>
+        <ul class="footer-list">
+          {quickLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2>{t(lang, 'footer.policies')}</h2>
+        <ul class="footer-list">
+          {policyLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2>{t(lang, 'footer.contact')}</h2>
+        <ul class="footer-list">
+          {legalLinks.map((l) => <li><a href={localePath(lang, l.href)}>{'key' in l ? t(lang, l.key) : l.label}</a></li>)}
+        </ul>
+        <div style="margin-top:14px">
+          <LanguageSwitcher lang={lang} path={path} />
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{t(lang, 'footer.rights')}</p>
+      <p>{new Date().getFullYear()} · {SITE.brand}</p>
+    </div>
+  </div>
+</footer>

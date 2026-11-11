@@ -1,0 +1,10 @@
+# Normalise line endings so the repository, Windows and the Linux build
+# environment (Cloudflare Pages) all agree.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+
+package-lock.json linguist-generated=true

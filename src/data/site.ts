@@ -1,0 +1,49 @@
+/**
+ * Central site configuration.
+ * Every page reads brand, contact and stage information from here so that a
+ * future rename or domain change only requires editing this one file.
+ */
+
+const env = import.meta.env;
+
+export type Lang = 'mixed' | 'bn' | 'en';
+
+export const SITE = {
+  /** Short brand used in the logo and titles. */
+  brand: 'FIWFH',
+  /** Bengali reading of the brand, used next to the wordmark. */
+  brandBn: 'ফিউফ',
+  fullName: 'Free International Work Finding Helper',
+  fullNameBn: 'ফ্রি ইন্টারন্যাশনাল ওয়ার্ক ফাইন্ডিং হেল্পার',
+
+  taglineBn: 'বিদেশে চাকরি খোঁজা এখন সহজ, ফ্রি ও নিরাপদ।',
+  taglineEn: 'Finding overseas work is now simple, free and safe.',
+
+  descriptionBn:
+    'বিদেশের বিভিন্ন দেশের চাকরির তথ্য, বেতন, যোগ্যতা, আবেদন পদ্ধতি ও যাচাইয়ের প্রমাণ এক জায়গায় দেখুন।',
+  descriptionEn:
+    'Find overseas job details, salaries, requirements, application procedures and verification evidence in one place.',
+
+  email: env.PUBLIC_CONTACT_EMAIL ?? 'tanjilamim904@gmail.com',
+  contactFormUrl: env.PUBLIC_CONTACT_FORM_URL ?? '',
+  reportFormUrl: env.PUBLIC_REPORT_FORM_URL ?? '',
+  analyticsToken: env.PUBLIC_CF_ANALYTICS_TOKEN ?? '',
+
+  locale: 'bn-BD',
+  timezone: 'Asia/Dhaka',
+} as const;
+
+/** Build stage flags. Safe defaults = preview, demo on, indexing off. */
+export const STAGE = env.PUBLIC_SITE_STAGE ?? 'preview';
+export const IS_PREVIEW = STAGE !== 'launch';
+export const DEMO_MODE = (env.PUBLIC_DEMO_MODE ?? 'true') !== 'false';
+export const INDEXING_ENABLED = (env.PUBLIC_INDEXING_ENABLED ?? 'false') === 'true';
+export const SITE_URL = (env.PUBLIC_SITE_URL ?? 'https://fiwfh.pages.dev').replace(/\/$/, '');
+
+/** Internal policy constants. */
+export const POLICY = {
+  /** Jobs without a published deadline must be re-checked within this many days. */
+  reviewIntervalDays: 7,
+  /** A job whose review date has passed is hidden from active listings. */
+  hideWhenReviewOverdue: true,
+} as const;

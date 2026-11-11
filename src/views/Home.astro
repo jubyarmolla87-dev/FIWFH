@@ -1,0 +1,160 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { SITE } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { REGIONS } from '../data/regions';
+import { COUNTRIES } from '../data/countries';
+import { loadSite } from '../utils/content';
+import { latestUpdateDate } from '../utils/jobs';
+import { HOME_LATEST_COUNT } from '../utils/policy';
+import { formatDate } from '../utils/dates';
+import JobCard from '../components/JobCard.astro';
+import WarningBox from '../components/WarningBox.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const { jobs } = await loadSite();
+const latest = jobs.slice(0, HOME_LATEST_COUNT);
+const updated = latestUpdateDate(jobs);
+
+const regionCards = REGIONS.map((r) => ({
+  ...r,
+  count: jobs.filter((j) => j.data.region === r.id).length,
+  countries: COUNTRIES.filter((c) => c.region === r.id).length,
+}));
+
+const searchAction = localePath(lang, 'jobs');
+---
+
+<MainLayout lang={lang} path="" title={SITE.brand} description={SITE.descriptionBn}>
+  <!-- ---------------------------------------------------------------- hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8L12 3z" fill="currentColor" />
+        </svg>
+        {t(lang, 'home.freeNotice')}
+      </span>
+      <h1>{t(lang, 'home.heroTitle')}</h1>
+      <p>{t(lang, 'home.heroSubtitle')}</p>
+
+      <form class="search-form" action={searchAction} method="get" role="search">
+        <label class="visually-hidden" for="hero-q">{t(lang, 'common.search')}</label>
+        <input
+          id="hero-q"
+          type="search"
+          name="q"
+          placeholder={t(lang, 'common.searchPlaceholder')}
+          autocomplete="off"
+        />
+        <button class="btn btn-primary" type="submit">{t(lang, 'common.search')}</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- ------------------------------------------------------- region cards -->
+    <section class="section" aria-labelledby="regions-title">
+      <div class="section-head">
+        <h2 id="regions-title">{t(lang, 'home.regionsTitle')}</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          regionCards.map((r) => (
+            <a class="region-card" href={localePath(lang, `regions/${r.id}`)}>
+              <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
+              <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
+              <span class="region-count">
+                {r.count > 0
+                  ? `${r.count} ${lang === 'en' ? 'jobs' : 'চাকরি'}`
+                  : t(lang, 'notice.emptySection')}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- latest jobs -->
+    <section class="section" aria-labelledby="latest-title">
+      <div class="section-head">
+        <h2 id="latest-title">{t(lang, 'common.latestJobs')}</h2>
+        <a class="link-more" href={localePath(lang, 'jobs')}>{t(lang, 'home.viewAllJobs')} →</a>
+      </div>
+
+      {
+        latest.length > 0 ? (
+          <div class="grid grid-3">
+            {latest.map((job) => <JobCard job={job} lang={lang} />)}
+          </div>
+        ) : (
+          <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+        )
+      }
+
+      {updated && (
+        <p class="muted small" style="margin-top:12px">
+          {t(lang, 'home.lastUpdate')}: {formatDate(updated, lang)}
+        </p>
+      )}
+    </section>
+
+    <!-- -------------------------------------------------------- how it works -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">{t(lang, 'home.howTitle')}</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>{t(lang, 'home.step1')}</h3>
+          <p>{t(lang, 'home.step1Text')}</p>
+        </li>
+        <li>
+          <h3>{t(lang, 'home.step2')}</h3>
+          <p>{t(lang, 'home.step2Text')}</p>
+        </li>
+        <li>
+          <h3>{t(lang, 'home.step3')}</h3>
+          <p>{t(lang, 'home.step3Text')}</p>
+        </li>
+        <li>
+          <h3>{t(lang, 'home.step4')}</h3>
+          <p>{t(lang, 'home.step4Text')}</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- --------------------------------------------------------- trust -->
+    <section class="section" aria-labelledby="trust-title">
+      <div class="section-head">
+        <h2 id="trust-title">{t(lang, 'home.trustTitle')}</h2>
+      </div>
+      <div class="grid grid-3">
+        {[t(lang, 'home.trust1'), t(lang, 'home.trust2'), t(lang, 'home.trust3'), t(lang, 'home.trust4')].map(
+          (item) => (
+            <div class="card">
+              <div class="card-body" style="display:flex;gap:10px;align-items:flex-start">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:0 0 auto;margin-top:3px">
+                  <path d="M20 6L9 17l-5-5" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{item}</span>
+              </div>
+            </div>
+          ),
+        )}
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- scam -->
+    <section class="section" aria-labelledby="scam-title">
+      <h2 id="scam-title" class="visually-hidden">{t(lang, 'home.scamTitle')}</h2>
+      <WarningBox lang={lang} />
+    </section>
+  </div>
+</MainLayout>

@@ -1,0 +1,32 @@
+---
+import MainLayout from './MainLayout.astro';
+import type { Lang } from '../data/site';
+import { formatDate } from '../utils/dates';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  title: string;
+  description: string;
+  updatedAt?: string;
+  lastCheckedAt?: string;
+  breadcrumbs?: { label: string; href?: string }[];
+}
+const { lang, path, title, description, updatedAt, lastCheckedAt, breadcrumbs } = Astro.props;
+---
+
+<MainLayout lang={lang} path={path} title={title} description={description} ogType="article">
+  <div class="container">
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+    <h1>{title}</h1>
+    <p class="muted small">
+      {lastCheckedAt && <span>যাচাই: {formatDate(lastCheckedAt, lang)}</span>}
+      {lastCheckedAt && updatedAt && <span> · </span>}
+      {updatedAt && <span>আপডেট: {formatDate(updatedAt, lang)}</span>}
+    </p>
+    <article class="prose">
+      <slot />
+    </article>
+  </div>
+</MainLayout>

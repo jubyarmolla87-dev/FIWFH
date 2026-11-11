@@ -1,0 +1,102 @@
+---
+import type { Lang } from '../data/site';
+import { getCountry } from '../data/countries';
+import { getSector } from '../data/sectors';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { formatDate, daysLeft } from '../utils/dates';
+import { formatSalary, formatBdtEstimate } from '../utils/salary';
+import { OPERATIONAL_TIMEZONE } from '../utils/policy';
+import type { JobRecord } from '../utils/jobs';
+import { normalize } from '../utils/search';
+import VerificationBadge from './VerificationBadge.astro';
+
+interface Props {
+  job: JobRecord;
+  lang: Lang;
+}
+const { job, lang } = Astro.props;
+const d = job.data;
+
+const country = getCountry(d.country);
+const sector = getSector(d.sector);
+const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
+const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
+const title = lang === 'en' ? d.title.en : d.title.bn;
+
+const salary = formatSalary(d, lang);
+const bdt = formatBdtEstimate(d, lang);
+const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
+
+const searchBlob = normalize(
+  [
+    d.title.bn,
+    d.title.en,
+    d.employerName,
+    countryName,
+    country?.nameEn ?? '',
+    sectorName,
+    sector?.nameEn ?? '',
+    d.occupation.bn,
+    d.occupation.en,
+    d.city ?? '',
+    ...d.searchAliases,
+  ].join(' '),
+);
+
+const jobUrl = localePath(lang, `jobs/${job.id}`);
+---
+
+<article
+  class="job-card"
+  data-job-card
+  data-search={searchBlob}
+  data-country={d.country}
+  data-region={d.region}
+  data-sector={d.sector}
+  data-type={d.jobType}
+  data-verify={d.verification}
+  data-salary-min={d.salaryMin ?? ''}
+  data-salary-max={d.salaryMax ?? ''}
+  data-currency={d.currency ?? ''}
+  data-deadline={d.deadline ?? ''}
+  data-published={d.publishedAt}
+>
+  <div class="job-card-head">
+    <h3><a href={jobUrl}>{title}</a></h3>
+    <VerificationBadge level={d.verification} lang={lang} />
+  </div>
+
+  <p class="job-employer">{d.employerName}</p>
+
+  <ul class="job-meta">
+    <li>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+        <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+      {countryName}{d.city ? `, ${d.city}` : ''}
+    </li>
+    <li>{sectorName}</li>
+    <li><span class="badge badge-type">{d.jobType}</span></li>
+    {d.demo && <li><span class="badge badge-demo">DEMO</span></li>}
+  </ul>
+
+  <div>
+    {salary ? (
+      <span class="job-salary">{salary}</span>
+    ) : (
+      <span class="muted small">{t(lang, 'common.notSpecified')}</span>
+    )}
+    {bdt && <div class="small muted">{bdt}</div>}
+  </div>
+
+  <div class="job-card-foot">
+    <span class:list={['deadline-chip', left !== null && left <= 7 ? 'urgent' : '']}>
+      {d.deadline
+        ? `${t(lang, 'job.deadline')}: ${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` · ${left} ${t(lang, 'job.daysLeft')}` : ''}`
+        : `${t(lang, 'job.deadline')}: ${t(lang, 'common.notSpecified')}`}
+    </span>
+    <a class="btn btn-outline btn-sm" href={jobUrl}>{t(lang, 'common.viewDetails')}</a>
+  </div>
+</article>

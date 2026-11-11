@@ -1,0 +1,533 @@
+/**
+ * Long-form static page content (Bengali + English).
+ * Kept in one file so legal and policy wording can be reviewed in one place.
+ */
+
+export interface StaticPage {
+  slug: string;
+  titleBn: string;
+  titleEn: string;
+  descriptionBn: string;
+  descriptionEn: string;
+  bodyBn: string;
+  bodyEn: string;
+  updatedAt: string;
+}
+
+export const STATIC_PAGES: StaticPage[] = [
+  /* ------------------------------------------------------------------ about */
+  {
+    slug: 'about',
+    titleBn: 'FIWFH সম্পর্কে',
+    titleEn: 'About FIWFH',
+    descriptionBn: 'FIWFH কী, কেন বানানো হয়েছে এবং আমরা কী নীতি মেনে চলি।',
+    descriptionEn: 'What FIWFH is, why it exists and the principles we follow.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<p><strong>FIWFH</strong> (Free International Work Finding Helper, বাংলায় “ফিউফ”) একটি ফ্রি তথ্যপ্ল্যাটফর্ম। এর একমাত্র কাজ — বিদেশে কাজ করতে ইচ্ছুক বাংলাদেশিদের জন্য বিভিন্ন দেশের চাকরির তথ্য এক জায়গায়, বাংলায়, গুছিয়ে দেওয়া।</p>
+
+<h2>কেন এই সাইট</h2>
+<p>বিদেশে চাকরির তথ্য এখন ছড়িয়ে আছে ফেসবুক গ্রুপ, এজেন্সির পোস্ট, বিভিন্ন ওয়েবসাইট আর সরকারি অফিসে। অনেক তথ্য ভুয়া, অনেক পুরোনো, আর প্রায় কিছুই বাংলায় গোছানো নয়। ফলে সাধারণ মানুষ হয় বিভ্রান্ত হন, নয়তো অতিরিক্ত টাকা খোয়ান।</p>
+<p>আমরা চাই একজন মানুষ যেন নিজে থেকেই তথ্য যাচাই করে, সঠিক সোর্সে আবেদন করতে পারে এবং প্রতারণার ফাঁদে না পড়ে।</p>
+
+<h2>আমরা কী করি</h2>
+<ul>
+  <li>প্রকাশ্যে পাওয়া চাকরির তথ্য খুঁজে বের করি।</li>
+  <li>সেই তথ্য যাচাইয়ের চেষ্টা করি এবং কতটুকু যাচাই হয়েছে তা স্পষ্ট করে লিখি।</li>
+  <li>মূল সোর্সের লিংক দিই, যাতে আপনি নিজে আবেদন করতে পারেন।</li>
+  <li>সরকারি প্রক্রিয়া, খরচ ও প্রতারণা চেনার বিষয়ে গাইড লিখি।</li>
+</ul>
+
+<h2>আমরা কী করি না</h2>
+<ul>
+  <li>আমরা কোনো রিক্রুটমেন্ট এজেন্সি নই।</li>
+  <li>আমরা আবেদন প্রক্রিয়া করি না, ভিসার ব্যবস্থা করি না।</li>
+  <li>আমরা চাকরি বা ভিসার কোনো নিশ্চয়তা দিই না।</li>
+  <li>আমরা ইউজারদের কাছ থেকে কোনো টাকা নিই না।</li>
+  <li>আমরা কারো পাসপোর্ট, জাতীয় পরিচয়পত্র বা সিভি সংগ্রহ করি না।</li>
+</ul>
+
+<h2>আমাদের নীতি</h2>
+<p>সাইট চালানোর খরচ ভবিষ্যতে বিজ্ঞাপন বা স্পন্সরড লিস্টিং থেকে উঠতে পারে। সেক্ষেত্রে স্পষ্টভাবে “Sponsored” লেবেল দেওয়া হবে। স্পন্সরশিপ কখনোই যাচাইয়ের ফলাফল বদলাবে না।</p>
+<p>কোনো তথ্যে ভুল পেলে বা সন্দেহ হলে আমাদের জানান — আমরা যাচাই করে সংশোধন করব।</p>
+`,
+    bodyEn: `
+<p><strong>FIWFH</strong> (Free International Work Finding Helper) is a free information platform. Its only purpose is to collect overseas job information for Bangladeshi job seekers and present it in one place, in Bengali, in a structured way.</p>
+
+<h2>Why this site exists</h2>
+<p>Overseas job information is scattered across Facebook groups, agency posts, websites and government offices. Much of it is fake, much is outdated, and almost none of it is organised in Bengali. Ordinary people end up confused, or they lose money to intermediaries.</p>
+<p>We want people to be able to check the evidence themselves, apply to the right source, and avoid scams.</p>
+
+<h2>What we do</h2>
+<ul>
+  <li>We find publicly available job information.</li>
+  <li>We try to verify it and state clearly how much has been verified.</li>
+  <li>We link to the original source so you can apply yourself.</li>
+  <li>We publish guides on official procedures, costs and scam awareness.</li>
+</ul>
+
+<h2>What we never do</h2>
+<ul>
+  <li>We are not a recruitment agency.</li>
+  <li>We do not process applications or arrange visas.</li>
+  <li>We do not guarantee jobs or visas.</li>
+  <li>We never charge job seekers.</li>
+  <li>We never collect passports, national ID cards or CVs.</li>
+</ul>
+
+<h2>Our principles</h2>
+<p>Running costs may later be covered by advertising or clearly labelled sponsored listings. Sponsorship never changes a verification result.</p>
+<p>If you find an error or something suspicious, tell us and we will review it.</p>
+`,
+  },
+
+  /* ------------------------------------------------------------- disclaimer */
+  {
+    slug: 'disclaimer',
+    titleBn: 'ডিসক্লেইমার',
+    titleEn: 'Disclaimer',
+    descriptionBn: 'FIWFH-এর দায়সীমা, আমাদের ভূমিকা এবং তথ্য ব্যবহারের শর্ত।',
+    descriptionEn: 'The limits of FIWFH liability, our role and how information may be used.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<div class="alert alert-warning"><strong>সংক্ষেপে</strong><p>আমরা শুধু তথ্য খুঁজে সাজিয়ে দিই। আমরা কোনো এজেন্সি নই, কোনো টাকা নিই না, কোনো নিশ্চয়তা দিই না। সিদ্ধান্ত ও দায় আপনার নিজের।</p></div>
+
+<h2>১. আমাদের ভূমিকা</h2>
+<p>FIWFH একটি তথ্যসেবা। আমরা প্রকাশ্যে পাওয়া চাকরির বিজ্ঞপ্তি সংগ্রহ করি, যাচাইয়ের চেষ্টা করি এবং মূল সোর্সের লিংকসহ প্রকাশ করি। আমরা কোনো চাকরির আবেদন গ্রহণ, প্রক্রিয়াকরণ বা সুপারিশ করি না।</p>
+
+<h2>২. কোনো টাকা নেওয়া হয় না</h2>
+<p>এই সাইটের কোনো তথ্য দেখার জন্য, আবেদন করতে সাহায্যের জন্য বা কোনো চাকরি পাওয়ার জন্য আমরা ইউজারদের কাছ থেকে কোনো টাকা, উপহার বা সুবিধা নিই না। কেউ যদি FIWFH-এর নাম ব্যবহার করে টাকা চায়, সেটি প্রতারণা — আমাদের জানান।</p>
+
+<h2>৩. যাচাই মানে নিশ্চয়তা নয়</h2>
+<p>“স্তর A” বা “স্তর B” মানে আমরা পাওয়া সোর্স ও তথ্য যাচাই করেছি — এতটুকুই। এর অর্থ এই নয় যে:</p>
+<ul>
+  <li>চাকরিটি এখনো খালি আছে,</li>
+  <li>আপনি নির্বাচিত হবেন,</li>
+  <li>ভিসা অনুমোদিত হবে,</li>
+  <li>নিয়োগকর্তা সঠিকভাবে আচরণ করবেন,</li>
+  <li>কোনো খরচ বৈধ বা সঠিক।</li>
+</ul>
+
+<h2>৪. তথ্যের নির্ভুলতা</h2>
+<p>আমরা সর্বোচ্চ চেষ্টা করি তথ্য সঠিক রাখতে। তবে সোর্সে ভুল থাকলে, বিজ্ঞপ্তি বদলে গেলে বা সময়ের সাথে পরিস্থিতি বদলালে আমরা দায়ী থাকব না। আবেদনের আগে অবশ্যই মূল সোর্সে গিয়ে সব তথ্য নিজে যাচাই করুন।</p>
+
+<h2>৫. টাকা ও কাগজপত্র</h2>
+<p>কোনো চাকরি বা ভিসার জন্য কাউকে অগ্রিম টাকা দেবেন না, পাসপোর্ট জমা দেবেন না — যতক্ষণ না আপনি নিজে এজেন্সির লাইসেন্স ও চুক্তি যাচাই করেছেন। এ বিষয়ে সিদ্ধান্ত সম্পূর্ণ আপনার নিজের।</p>
+
+<h2>৬. তৃতীয় পক্ষের সাইট</h2>
+<p>আমাদের পেজে থাকা লিংকগুলো বাইরের ওয়েবসাইটে নিয়ে যায়। সেই সাইটগুলোর কনটেন্ট, নিরাপত্তা বা নীতির জন্য আমরা দায়ী নই।</p>
+
+<h2>৭. আইনি পরামর্শ নয়</h2>
+<p>এই সাইটের কোনো লেখা আইনি বা অভিবাসন বিষয়ক পেশাদার পরামর্শ নয়। সরকারি নিয়ম, ফি ও প্রক্রিয়া জানতে সংশ্লিষ্ট সরকারি সংস্থার সাথে যোগাযোগ করুন।</p>
+
+<h2>৮. ভবিষ্যতে বিজ্ঞাপন</h2>
+<p>সাইট চালানোর খরচ ভবিষ্যতে বিজ্ঞাপন বা স্পন্সরড লিস্টিং থেকে উঠতে পারে। সেগুলো স্পষ্ট লেবেল করা হবে এবং কোনো যাচাইয়ের ফলাফল পরিবর্তন করবে না।</p>
+`,
+    bodyEn: `
+<div class="alert alert-warning"><strong>In short</strong><p>We collect and organise information. We are not an agency, we never take money, and we guarantee nothing. The decision and the risk are yours.</p></div>
+
+<h2>1. Our role</h2>
+<p>FIWFH is an information service. We collect publicly available job advertisements, try to verify them, and publish them with links to the original source. We do not accept, process or endorse applications.</p>
+
+<h2>2. We never take money</h2>
+<p>We do not charge job seekers for viewing information, for help applying, or for getting a job. If anyone asks for money in the name of FIWFH, that is fraud — please report it.</p>
+
+<h2>3. Verification is not a guarantee</h2>
+<p>“Level A” or “Level B” means we checked the available sources and information — nothing more. It does not mean the vacancy is still open, that you will be selected, that a visa will be granted, that the employer will behave properly, or that any cost is lawful.</p>
+
+<h2>4. Accuracy</h2>
+<p>We try hard to keep information accurate, but we are not liable if a source is wrong, an advertisement changes, or circumstances change. Always confirm everything on the original source before applying.</p>
+
+<h2>5. Money and documents</h2>
+<p>Never pay money in advance or hand over your passport until you have personally verified the agency licence and the contract. That decision is entirely yours.</p>
+
+<h2>6. Third-party sites</h2>
+<p>Links on this site lead to external websites. We are not responsible for their content, security or policies.</p>
+
+<h2>7. Not legal advice</h2>
+<p>Nothing here is legal or immigration advice. For official rules, fees and procedures, contact the relevant government authority.</p>
+
+<h2>8. Advertising in future</h2>
+<p>Running costs may later be covered by advertising or clearly labelled sponsored listings. These will always be labelled and will never change a verification result.</p>
+`,
+  },
+
+  /* ---------------------------------------------------------------- privacy */
+  {
+    slug: 'privacy',
+    titleBn: 'প্রাইভেসি নীতি',
+    titleEn: 'Privacy Policy',
+    descriptionBn: 'FIWFH কী তথ্য সংগ্রহ করে, কী করে না এবং আপনার তথ্য কীভাবে ব্যবহৃত হয়।',
+    descriptionEn: 'What data FIWFH collects, what it does not collect, and how your information is used.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<h2>১. সংক্ষেপে</h2>
+<p>FIWFH-তে কোনো অ্যাকাউন্ট নেই, লগইন নেই। আমরা পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা সিভি সংগ্রহ করি না। আমরা কোনো কুকি দিয়ে আপনাকে ট্র্যাক করি না।</p>
+
+<h2>২. আমরা যা সংগ্রহ করি না</h2>
+<ul>
+  <li>নাম, ঠিকানা বা ফোন নম্বর (যোগাযোগ ফর্মে আপনি নিজে না দিলে)</li>
+  <li>পাসপোর্ট বা জাতীয় পরিচয়পত্রের তথ্য</li>
+  <li>ব্যাংক বা মোবাইল ব্যাংকিং তথ্য</li>
+  <li>সিভি বা ছবি</li>
+  <li>পাসওয়ার্ড (কোনো পাসওয়ার্ড সিস্টেমই নেই)</li>
+</ul>
+
+<h2>৩. যোগাযোগ ও রিপোর্ট ফর্ম</h2>
+<p>যোগাযোগ বা রিপোর্ট করতে আপনি হয় ইমেইল করতে পারেন, নয়তো ফর্ম ব্যবহার করতে পারেন। ফর্মটি তৃতীয় পক্ষের সেবা (যেমন Google Forms) দিয়ে পরিচালিত হতে পারে। সেক্ষেত্রে আপনার দেওয়া তথ্য সেই সেবা প্রদানকারীর নিজস্ব প্রাইভেসি নীতির অধীনে সংরক্ষিত হয়। ফর্মে অপ্রয়োজনীয় ব্যক্তিগত তথ্য দেবেন না।</p>
+
+<h2>৪. বিশ্লেষণ (analytics)</h2>
+<p>সাইটটি কতজন ব্যবহার করছেন তা বোঝার জন্য আমরা কুকি-মুক্ত বিশ্লেষণ ব্যবহার করতে পারি, যা ব্যক্তিগতভাবে শনাক্তযোগ্য তথ্য সংগ্রহ করে না। বর্তমানে কোনো তৃতীয় পক্ষের বিজ্ঞাপন বা ট্র্যাকিং স্ক্রিপ্ট নেই।</p>
+
+<h2>৫. বাহ্যিক লিংক</h2>
+<p>চাকরির “আবেদন করুন” বাটনে ক্লিক করলে আপনি মূল সোর্সের ওয়েবসাইটে চলে যাবেন। সেখানে আপনার তথ্য কীভাবে ব্যবহৃত হয়, তা সেই সাইটের নীতিতে নির্ধারিত। আমরা সেই তথ্য পাই না।</p>
+
+<h2>৬. শিশুদের তথ্য</h2>
+<p>এই সাইট ১৮ বছরের কম বয়সীদের জন্য নয় এবং আমরা শিশুদের কাছ থেকে সচেতনভাবে কোনো তথ্য সংগ্রহ করি না।</p>
+
+<h2>৭. আপনার অধিকার</h2>
+<p>আপনি যদি ইমেইলে কিছু পাঠিয়ে থাকেন এবং সেটি মুছে ফেলতে চান, আমাদের ইমেইলে জানান। আমরা যুক্তিসঙ্গত সময়ের মধ্যে সেই বার্তা মুছে ফেলার চেষ্টা করব।</p>
+
+<h2>৮. পরিবর্তন</h2>
+<p>এই নীতি সময় সময় আপডেট হতে পারে। উল্লেখযোগ্য পরিবর্তন হলে সাইটে জানানো হবে।</p>
+`,
+    bodyEn: `
+<h2>1. In short</h2>
+<p>FIWFH has no accounts and no login. We do not collect passports, national ID cards, bank details or CVs, and we do not use tracking cookies.</p>
+
+<h2>2. What we do not collect</h2>
+<ul>
+  <li>Your name, address or phone number (unless you choose to send it)</li>
+  <li>Passport or national ID information</li>
+  <li>Bank or mobile banking details</li>
+  <li>CVs or photographs</li>
+  <li>Passwords (there is no password system)</li>
+</ul>
+
+<h2>3. Contact and report forms</h2>
+<p>You can contact us by email or by using a form. The form may be hosted by a third-party service (for example Google Forms). In that case the information you submit is stored under that provider’s own privacy policy. Do not submit unnecessary personal information.</p>
+
+<h2>4. Analytics</h2>
+<p>We may use cookie-free analytics to understand how many people use the site. It does not collect personally identifying information. There are currently no third-party advertising or tracking scripts.</p>
+
+<h2>5. External links</h2>
+<p>Clicking “Apply at original source” takes you to another website. How your information is handled there is governed by that site’s policy. We do not receive it.</p>
+
+<h2>6. Children</h2>
+<p>This site is not intended for anyone under 18, and we do not knowingly collect information from children.</p>
+
+<h2>7. Your rights</h2>
+<p>If you have emailed us and want your message deleted, tell us and we will make a reasonable effort to remove it.</p>
+
+<h2>8. Changes</h2>
+<p>This policy may be updated from time to time. Significant changes will be announced on the site.</p>
+`,
+  },
+
+  /* ------------------------------------------------------------------ terms */
+  {
+    slug: 'terms',
+    titleBn: 'শর্তাবলি',
+    titleEn: 'Terms and Conditions',
+    descriptionBn: 'FIWFH ব্যবহারের শর্ত।',
+    descriptionEn: 'Terms for using FIWFH.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<h2>১. সম্মতি</h2>
+<p>এই ওয়েবসাইট ব্যবহার করার অর্থ আপনি এই শর্তাবলিতে সম্মত হয়েছেন। সম্মত না হলে সাইটটি ব্যবহার করা থেকে বিরত থাকুন।</p>
+
+<h2>২. সেবার ধরন</h2>
+<p>FIWFH শুধু তথ্য প্রকাশ করে। এটি কোনো নিয়োগ সংস্থা, ভিসা পরামর্শদাতা বা আইনি সেবা নয়। সাইটে থাকা তথ্য কোনো চাকরি, ভিসা বা চুক্তির প্রস্তাব নয়।</p>
+
+<h2>৩. ব্যবহারের অনুমতি</h2>
+<p>আপনি ব্যক্তিগত, অ-বাণিজ্যিক উদ্দেশ্যে সাইটের তথ্য দেখতে ও শেয়ার করতে পারেন। অনুমতি ছাড়া নয়:</p>
+<ul>
+  <li>পুরো সাইট বা বড় অংশ স্বয়ংক্রিয়ভাবে কপি বা স্ক্র্যাপ করা,</li>
+  <li>আমাদের নাম ব্যবহার করে প্রতারণা করা,</li>
+  <li>ভুয়া রিপোর্ট বা স্প্যাম পাঠানো,</li>
+  <li>সাইটের কোনো অংশ বিক্রি করা বা নিজের নামে প্রকাশ করা।</li>
+</ul>
+
+<h2>৪. তথ্যের উৎস ও স্বত্ব</h2>
+<p>চাকরির মূল বিজ্ঞপ্তির স্বত্ব সংশ্লিষ্ট নিয়োগকর্তা বা প্রকাশকের। আমরা নিজের ভাষায় সারাংশ ও তথ্য সাজিয়ে প্রকাশ করি এবং মূল সোর্সের লিংক দিই। কোনো স্বত্বাধিকারী আপত্তি করলে আমরা সংশ্লিষ্ট কনটেন্ট সরিয়ে নেব।</p>
+
+<h2>৫. দায়সীমা</h2>
+<p>সাইটটি “যেমন আছে তেমন” ভিত্তিতে 제공 করা হয়। কোনো তথ্য ব্যবহার করে নেওয়া সিদ্ধান্ত, খরচ বা ক্ষতির জন্য FIWFH দায়ী থাকবে না। বিস্তারিত <a href="/disclaimer/">ডিসক্লেইমার</a>-এ দেখুন।</p>
+
+<h2>৬. রিপোর্ট</h2>
+<p>ভুল বা সন্দেহজনক তথ্য পেলে আমাদের জানান। যাচাইয়ের পর আমরা সংশোধন, সতর্কতা যোগ বা অপসারণ করতে পারি।</p>
+
+<h2>৭. পরিবর্তন</h2>
+<p>শর্তাবলি যেকোনো সময় পরিবর্তিত হতে পারে। পরিবর্তনের পর সাইট ব্যবহার চালিয়ে গেলে নতুন শর্ত প্রযোজ্য হবে।</p>
+`,
+    bodyEn: `
+<h2>1. Acceptance</h2>
+<p>By using this website you agree to these terms. If you do not agree, please do not use the site.</p>
+
+<h2>2. Nature of the service</h2>
+<p>FIWFH publishes information only. It is not a recruitment agency, visa consultant or legal service. Nothing on the site is an offer of a job, visa or contract.</p>
+
+<h2>3. Permitted use</h2>
+<p>You may read and share the information for personal, non-commercial use. You may not:</p>
+<ul>
+  <li>scrape or bulk-copy the site,</li>
+  <li>use our name to commit fraud,</li>
+  <li>send fake reports or spam,</li>
+  <li>sell or republish any part of the site as your own.</li>
+</ul>
+
+<h2>4. Source and ownership</h2>
+<p>The original job advertisements belong to the relevant employer or publisher. We publish our own summaries and link to the original source. If a rights holder objects, we will remove the material.</p>
+
+<h2>5. Limitation of liability</h2>
+<p>The site is provided “as is”. FIWFH is not liable for decisions, costs or losses arising from the use of the information. See the <a href="/disclaimer/">Disclaimer</a> for details.</p>
+
+<h2>6. Reports</h2>
+<p>If you find incorrect or suspicious information, tell us. After review we may correct, annotate or remove it.</p>
+
+<h2>7. Changes</h2>
+<p>These terms may change at any time. Continued use after a change means you accept the new terms.</p>
+`,
+  },
+
+  /* ------------------------------------------------------------------ help */
+  {
+    slug: 'help',
+    titleBn: 'সাহায্য ও সাধারণ প্রশ্ন',
+    titleEn: 'Help and FAQ',
+    descriptionBn: 'FIWFH ব্যবহার নিয়ে সাধারণ প্রশ্নের উত্তর।',
+    descriptionEn: 'Answers to common questions about using FIWFH.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<h2>FIWFH কি চাকরি দেয়?</h2>
+<p>না। আমরা কোনো চাকরি দিই না, আবেদন করিয়ে দিই না। আমরা শুধু তথ্য খুঁজে সাজিয়ে দিই, আর আপনি মূল সোর্সে নিজে আবেদন করেন।</p>
+
+<h2>এটা কি সত্যিই ফ্রি?</h2>
+<p>হ্যাঁ। তথ্য দেখা, সার্চ করা বা আমাদের সাথে যোগাযোগ করা — সবকিছু ফ্রি। আমরা ইউজারদের কাছ থেকে কোনো টাকা নিই না।</p>
+
+<h2>“স্তর A” আর “স্তর B” কী?</h2>
+<p>এগুলো আমাদের যাচাইয়ের মাত্রা। স্তর A মানে তথ্যটি সরাসরি প্রাথমিক সোর্স (যেমন নিয়োগকর্তার অফিসিয়াল পেজ বা সরকারি পোর্টাল) থেকে পাওয়া। স্তর B মানে অনুমোদিত সোর্স ও অতিরিক্ত প্রমাণ দিয়ে মিলিয়ে দেখা হয়েছে। বিস্তারিত <a href="/verified/">যাচাই নীতি</a> পেজে।</p>
+
+<h2>চাকরি পুরোনো হলে কী হয়?</h2>
+<p>শেষ তারিখ পার হলে চাকরিটি তালিকা থেকে সরে যায়। সরাসরি লিংকে ঢুকলে “মেয়াদ শেষ” লেখা দেখাবে।</p>
+
+<h2>আমার চাকরি কীভাবে যোগ করাব?</h2>
+<p>আমাদের ইমেইলে মূল বিজ্ঞপ্তির লিংক পাঠান। আমরা যাচাই করে দেখব — যাচাইযোগ্য হলে সাইটে যোগ করা হবে। কোনো টাকা লাগবে না।</p>
+
+<h2>কেউ টাকা চাইছে, কী করব?</h2>
+<p>টাকা দেবেন না। এজেন্সির লাইসেন্স BMET-এ যাচাই করুন। প্রতারণার শিকার হলে আমাদের <a href="/report/">রিপোর্ট</a> পেজে জানান।</p>
+
+<h2>ভিসা পেতে কত খরচ?</h2>
+<p>দেশ ও ভিসার ধরন অনুযায়ী খরচ আলাদা এবং সরকার সময় সময় পরিবর্তন করে। আমরা কোনো অনুমানিত সংখ্যা দিই না। সঠিক তথ্যের জন্য BMET ও সংশ্লিষ্ট দূতাবাসের অফিসিয়াল সোর্স দেখুন।</p>
+
+<h2>আমার তথ্য কি নিরাপদ?</h2>
+<p>আমরা কোনো অ্যাকাউন্ট বা পাসপোর্ট তথ্য সংগ্রহ করি না। বিস্তারিত <a href="/privacy/">প্রাইভেসি নীতি</a>-তে।</p>
+`,
+    bodyEn: `
+<h2>Does FIWFH give jobs?</h2>
+<p>No. We do not provide jobs or process applications. We organise information so you can apply directly to the original source.</p>
+
+<h2>Is it really free?</h2>
+<p>Yes. Browsing, searching and contacting us is free. We never charge job seekers.</p>
+
+<h2>What are Level A and Level B?</h2>
+<p>They describe how much we verified. Level A means the information came directly from a primary source such as an employer’s official page or a government portal. Level B means it was cross-checked against an authorised source with supporting evidence. See the <a href="/en/verified/">verification policy</a>.</p>
+
+<h2>What happens when a job is old?</h2>
+<p>Once the deadline passes, the job is removed from listings. Opening the direct link shows a “closed” notice.</p>
+
+<h2>How do I add my job?</h2>
+<p>Email us the link to the original advertisement. We will review it, and publish it if it can be verified. There is no charge.</p>
+
+<h2>Someone is asking me for money. What should I do?</h2>
+<p>Do not pay. Verify the agency licence with BMET. If you have been targeted, use our <a href="/en/report/">report</a> page.</p>
+
+<h2>How much does a visa cost?</h2>
+<p>Costs vary by country and visa type and change over time. We do not publish guessed figures. Check BMET and the relevant embassy’s official source.</p>
+
+<h2>Is my information safe?</h2>
+<p>We do not run accounts or collect passport data. See the <a href="/en/privacy/">privacy policy</a>.</p>
+`,
+  },
+
+  /* --------------------------------------------------------------- contact */
+  {
+    slug: 'contact',
+    titleBn: 'যোগাযোগ',
+    titleEn: 'Contact',
+    descriptionBn: 'FIWFH-এর সাথে যোগাযোগের উপায়।',
+    descriptionEn: 'How to contact FIWFH.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<p>যেকোনো সময় মেসেজ পাঠাতে পারেন — আমরা লাইনে থাকলে উত্তর দেব। সাধারণত ২৪ ঘণ্টার মধ্যে সাড়া দেওয়ার চেষ্টা করি, তবে এটি কোনো নিশ্চয়তা নয়।</p>
+
+<h2>কী নিয়ে লিখতে পারেন</h2>
+<ul>
+  <li>সাইটের কোনো তথ্যে ভুল বা পুরোনো তথ্য</li>
+  <li>নতুন চাকরির বিজ্ঞপ্তির লিংক</li>
+  <li>সন্দেহজনক বা প্রতারণামূলক বিজ্ঞপ্তি</li>
+  <li>সাইট ব্যবহারে সমস্যা বা পরামর্শ</li>
+</ul>
+
+<h2>যা পাঠাবেন না</h2>
+<ul>
+  <li>পাসপোর্ট, জাতীয় পরিচয়পত্র বা ব্যাংক তথ্যের ছবি</li>
+  <li>সিভি বা ব্যক্তিগত ছবি</li>
+  <li>পাসওয়ার্ড বা ওটিপি কোড</li>
+  <li>টাকার লেনদেনের প্রমাণ (আমরা টাকা নিই না)</li>
+</ul>
+
+<h2>ইমেইল</h2>
+<p><a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+
+<h2>আমরা যা করতে পারি না</h2>
+<p>আমরা কোনো চাকরি পাইয়ে দিতে, ভিসার ব্যবস্থা করতে বা এজেন্সির সাথে কথা বলতে পারি না। আমরা শুধু তথ্য দিতে ও পথ দেখাতে পারি।</p>
+`,
+    bodyEn: `
+<p>You can message us at any time. We reply when we are online, usually within 24 hours, though this is not guaranteed.</p>
+
+<h2>What to write about</h2>
+<ul>
+  <li>Incorrect or outdated information on the site</li>
+  <li>A link to a new job advertisement</li>
+  <li>Suspicious or fraudulent advertisements</li>
+  <li>Site problems or suggestions</li>
+</ul>
+
+<h2>What never to send</h2>
+<ul>
+  <li>Passport, national ID or bank details</li>
+  <li>CVs or personal photographs</li>
+  <li>Passwords or OTP codes</li>
+  <li>Proof of payments (we never take money)</li>
+</ul>
+
+<h2>Email</h2>
+<p><a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+
+<h2>What we cannot do</h2>
+<p>We cannot get you a job, arrange a visa or speak to an agency on your behalf. We can only provide information and guidance.</p>
+`,
+  },
+
+  /* ---------------------------------------------------------------- report */
+  {
+    slug: 'report',
+    titleBn: 'কিছু রিপোর্ট করুন',
+    titleEn: 'Report an issue',
+    descriptionBn: 'ভুল তথ্য, পুরোনো বিজ্ঞপ্তি বা সন্দেহজনক চাকরি রিপোর্ট করুন।',
+    descriptionEn: 'Report wrong information, outdated listings or suspicious jobs.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<p>আপনার রিপোর্ট আমাদের সবচেয়ে দ্রুত কোয়ালিটি কন্ট্রোল। একটি রিপোর্ট পেলে আমরা যাচাই করে তথ্য সংশোধন করি, সতর্কতা যোগ করি বা চাকরিটি সরিয়ে ফেলি।</p>
+
+<h2>যা রিপোর্ট করবেন</h2>
+<ul>
+  <li>চাকরিটি আর নেই বা মেয়াদ শেষ</li>
+  <li>বেতন, ঠিকানা বা যোগ্যতার তথ্য ভুল</li>
+  <li>আবেদনের লিংক কাজ করছে না</li>
+  <li>কেউ টাকা চাইছে বা সন্দেহজনক আচরণ করছে</li>
+  <li>সম্ভাব্য প্রতারণা বা ভুয়া নিয়োগকর্তা</li>
+</ul>
+
+<h2>কীভাবে পাঠাবেন</h2>
+<p>চাকরির পেজের লিংকসহ আমাদের ইমেইলে লিখুন: <a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+<p>বিষয় (subject) লাইনে লিখুন: <strong>Report</strong></p>
+
+<div class="alert alert-info">
+  <strong>জরুরি নিরাপত্তা ঝুঁকি</strong>
+  <p>কেউ যদি আপনাকে আটকে রাখে, পাসপোর্ট কেড়ে নেয় বা জোর করে কাজ করায় — সাথে সাথে স্থানীয় পুলিশ ও বাংলাদেশ দূতাবাসে যোগাযোগ করুন। এই সাইটের রিপোর্ট ফর্ম জরুরি সহায়তার বিকল্প নয়।</p>
+</div>
+`,
+    bodyEn: `
+<p>Your report is our fastest quality control. When we receive one, we verify it and then correct the information, add a warning, or remove the listing.</p>
+
+<h2>What to report</h2>
+<ul>
+  <li>The vacancy no longer exists or has expired</li>
+  <li>Wrong salary, address or requirement details</li>
+  <li>A broken application link</li>
+  <li>Someone asking for money or behaving suspiciously</li>
+  <li>Possible fraud or a fake employer</li>
+</ul>
+
+<h2>How to send it</h2>
+<p>Email us with the job page link: <a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+<p>Use <strong>Report</strong> as the subject line.</p>
+
+<div class="alert alert-info">
+  <strong>Immediate safety risk</strong>
+  <p>If you are being held, your passport has been taken, or you are being forced to work — contact local police and the Bangladesh embassy immediately. This report form is not a substitute for emergency help.</p>
+</div>
+`,
+  },
+
+  /* -------------------------------------------------------------- verified */
+  {
+    slug: 'verified',
+    titleBn: 'আমরা কীভাবে যাচাই করি',
+    titleEn: 'How we verify',
+    descriptionBn: 'FIWFH-এর যাচাই নীতি: স্তর A, B, C এবং মানব অনুমোদনের নিয়ম।',
+    descriptionEn: 'The FIWFH verification policy: levels A, B, C and the human approval rule.',
+    updatedAt: '2026-11-11',
+    bodyBn: `
+<p>এই পেজটি FIWFH-এর সবচেয়ে গুরুত্বপূর্ণ নীতি ব্যাখ্যা করে। আমরা “১০০% নিরাপদ” বলে কিছু দাবি করি না — আমরা শুধু দেখাই কতটুকু যাচাই করা হয়েছে।</p>
+
+<h2>স্তর A — প্রাথমিক সোর্স</h2>
+<p>চাকরিটি সরাসরি প্রাথমিক সোর্সে পাওয়া গেছে, যেমন:</p>
+<ul>
+  <li>নিয়োগকর্তার নিজের অফিসিয়াল careers পেজ,</li>
+  <li>সরকারি নিয়োগ পোর্টাল,</li>
+  <li>সেই চাকরিটি প্রকাশ করার জন্য অনুমোদিত সরকারি/আধিকারিক পোর্টাল।</li>
+</ul>
+<p>এই ক্ষেত্রে আমরা রেকর্ড করি ঠিক কোন কোন তথ্য দেখা হয়েছে।</p>
+
+<h2>স্তর B — সমর্থিত অনুমোদিত সোর্স</h2>
+<p>যখন সোর্সটি স্বীকৃত ও যথাযথভাবে অনুমোদিত, এবং চাকরির গুরুত্বপূর্ণ তথ্য অন্য প্রমাণের সাথে মিলিয়ে দেখা গেছে। বাংলাদেশি রিক্রুটিং এজেন্সির ক্ষেত্রে লাইসেন্স সরকারি সোর্সে যাচাই করা হয়।</p>
+<p><strong>মনে রাখবেন:</strong> শুধু বৈধ লাইসেন্স থাকা মানে ওই নির্দিষ্ট চাকরিটি সত্যি — এমন নয়।</p>
+
+<h2>স্তর C — পর্যাপ্ত প্রমাণ নেই</h2>
+<p>সোর্স নিশ্চিত করা যায়নি, তথ্য অসম্পূর্ণ বা পরস্পরবিরোধী, নিয়োগকর্তার পরিচয় স্পষ্ট নয়, বা আবেদনের ঠিকানা সন্দেহজনক। <strong>স্তর C কখনো সাইটে প্রকাশ করা হয় না।</strong></p>
+
+<h2>মানব অনুমোদন বাধ্যতামূলক</h2>
+<p>কোনো নতুন চাকরি স্বয়ংক্রিয়ভাবে প্রকাশিত হয় না। প্রতিটি চাকরি প্রকাশের আগে একজন মানুষ যাচাই করে অনুমোদন দেন।</p>
+
+<h2>যাচাই মানে নিশ্চয়তা নয়</h2>
+<p>স্তর A হলেও এর অর্থ এই নয় যে চাকরিটি এখনো খালি, আপনি নির্বাচিত হবেন, ভিসা পাবেন, বা নিয়োগকর্তা সঠিকভাবে আচরণ করবেন।</p>
+
+<h2>সরকারি সোর্স</h2>
+<p>আমরা BMET, BOESL ও সংশ্লিষ্ট দপ্তরের অফিসিয়াল তথ্য ব্যবহার করি। কোনো লিংক আমরা অনুমান করি না — যাচাই করার পরই প্রকাশ করি।</p>
+
+<h2>কীভাবে আমাদের সাহায্য করবেন</h2>
+<p>কোনো তথ্য ভুল মনে হলে <a href="/report/">রিপোর্ট করুন</a>। একটি রিপোর্ট আমাদের যাচাই প্রক্রিয়াকে দ্রুত করে।</p>
+`,
+    bodyEn: `
+<p>This page explains the most important FIWFH policy. We never claim that anything is “100% safe” — we show how much has been verified.</p>
+
+<h2>Level A — Primary source</h2>
+<p>The vacancy was found directly on a primary source, such as the employer’s official careers page, a government recruitment portal, or an officially authorised portal publishing that vacancy. We record exactly which claims were checked.</p>
+
+<h2>Level B — Corroborated authorised source</h2>
+<p>The source is recognised and appropriately authorised, and important vacancy details were cross-checked against supporting evidence. For Bangladeshi recruiting agencies, the licence is checked through an official source.</p>
+<p><strong>Remember:</strong> a valid licence does not prove that a particular vacancy is genuine.</p>
+
+<h2>Level C — Insufficient evidence</h2>
+<p>The source could not be confirmed, details were missing or contradictory, the employer identity was unclear, or the application destination looked suspicious. <strong>Level C is never published.</strong></p>
+
+<h2>Human approval is mandatory</h2>
+<p>No new vacancy is published automatically. A human reviewer checks and approves every listing before publication.</p>
+
+<h2>Verification is not a guarantee</h2>
+<p>Even Level A does not mean the vacancy is still open, that you will be selected, that a visa will be granted, or that the employer will behave properly.</p>
+
+<h2>Official sources</h2>
+<p>We use official information from BMET, BOESL and relevant authorities. We never guess a URL — we publish it only after checking.</p>
+
+<h2>How you can help</h2>
+<p>If something looks wrong, <a href="/en/report/">report it</a>. A single report makes our review faster.</p>
+`,
+  },
+];
+
+export const getStaticPage = (slug: string): StaticPage | undefined =>
+  STATIC_PAGES.find((p) => p.slug === slug);

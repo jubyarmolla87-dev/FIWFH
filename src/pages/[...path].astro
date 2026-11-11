@@ -1,0 +1,135 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import { loadSite } from '../utils/content';
+import { LANGS } from '../i18n/routing';
+import { REGIONS } from '../data/regions';
+import { COUNTRIES } from '../data/countries';
+import { SECTORS } from '../data/sectors';
+import { STATIC_PAGES } from '../data/pages';
+
+import Home from '../views/Home.astro';
+import JobsIndex from '../views/JobsIndex.astro';
+import JobDetail from '../views/JobDetail.astro';
+import RegionIndex from '../views/RegionIndex.astro';
+import RegionDetail from '../views/RegionDetail.astro';
+import CountryIndex from '../views/CountryIndex.astro';
+import CountryDetail from '../views/CountryDetail.astro';
+import SectorIndex from '../views/SectorIndex.astro';
+import SectorDetail from '../views/SectorDetail.astro';
+import GuidesIndex from '../views/GuidesIndex.astro';
+import GuideDetail from '../views/GuideDetail.astro';
+import StaticPageView from '../views/StaticPage.astro';
+
+export const getStaticPaths = (async () => {
+  const { jobs } = await loadSite();
+  const guides = (await getCollection('guides'))
+    .filter((g) => g.data.status === 'published')
+    .sort((a, b) => a.data.order - b.data.order);
+
+  const routes: any[] = [];
+
+  const add = (lang: (typeof LANGS)[number], logical: string, props: Record<string, unknown>) => {
+    const path = lang === 'mixed' ? logical : logical ? `${lang}/${logical}` : lang;
+    routes.push({ params: { path }, props: { lang, ...props } });
+  };
+
+  for (const lang of LANGS) {
+    /* home: mixed is served by /src/pages/index.astro */
+    if (lang !== 'mixed') add(lang, '', { page: 'home' });
+
+    add(lang, 'jobs', { page: 'jobs' });
+
+    for (const job of jobs) {
+      const related = jobs
+        .filter(
+          (j) =>
+            j.id !== job.id &&
+            (j.data.country === job.data.country || j.data.sector === job.data.sector),
+        )
+        .slice(0, 3);
+      add(lang, `jobs/${job.id}`, { page: 'job', job, related });
+    }
+
+    add(lang, 'regions', { page: 'regions' });
+    for (const region of REGIONS) {
+      add(lang, `regions/${region.id}`, {
+        page: 'region',
+        region,
+        jobs: jobs.filter((j) => j.data.region === region.id),
+      });
+    }
+
+    add(lang, 'countries', { page: 'countries' });
+    for (const country of COUNTRIES) {
+      const countryJobs = jobs.filter((j) => j.data.country === country.id);
+      const countryGuides = guides
+        .filter((g) => g.data.country === country.id)
+        .map((g) => ({
+          slug: g.id,
+          title: lang === 'en' ? g.data.title.en : g.data.title.bn,
+        }));
+      add(lang, `countries/${country.slug}`, {
+        page: 'country',
+        country,
+        jobs: countryJobs,
+        guides: countryGuides,
+      });
+    }
+
+    add(lang, 'sectors', { page: 'sectors' });
+    for (const sector of SECTORS) {
+      add(lang, `sectors/${sector.slug}`, {
+        page: 'sector',
+        sector,
+        jobs: jobs.filter((j) => j.data.sector === sector.id),
+      });
+    }
+
+    add(lang, 'guides', {
+      page: 'guides',
+      guides: guides.map((g) => ({
+        slug: g.id,
+        title: lang === 'en' ? g.data.title.en : g.data.title.bn,
+        description: lang === 'en' ? g.data.description.en : g.data.description.bn,
+        updatedAt: g.data.updatedAt,
+        lastCheckedAt: g.data.lastCheckedAt,
+      })),
+    });
+    for (const guide of guides) {
+      add(lang, `guides/${guide.id}`, { page: 'guide', guide });
+    }
+
+    for (const staticPage of STATIC_PAGES) {
+      add(lang, staticPage.slug, { page: 'static', staticPage });
+    }
+  }
+
+  return routes;
+}) satisfies GetStaticPaths;
+
+const props = Astro.props as Record<string, any>;
+const page = props.page as string;
+
+const VIEWS: Record<string, any> = {
+  home: Home,
+  jobs: JobsIndex,
+  job: JobDetail,
+  regions: RegionIndex,
+  region: RegionDetail,
+  countries: CountryIndex,
+  country: CountryDetail,
+  sectors: SectorIndex,
+  sector: SectorDetail,
+  guides: GuidesIndex,
+  guide: GuideDetail,
+  static: StaticPageView,
+};
+
+const View = VIEWS[page];
+if (!View) {
+  throw new Error(`Unknown page type: ${page}`);
+}
+---
+
+<View {...props} />

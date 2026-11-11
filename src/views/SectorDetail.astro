@@ -1,0 +1,71 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import type { Sector } from '../data/sectors';
+import { getCountry } from '../data/countries';
+import type { JobRecord } from '../utils/jobs';
+import JobCard from '../components/JobCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  sector: Sector;
+  lang: Lang;
+  jobs: JobRecord[];
+}
+const { sector, lang, jobs } = Astro.props;
+
+const name = lang === 'en' ? sector.nameEn : sector.nameBn;
+const countryIds = [...new Set(jobs.map((j) => j.data.country))];
+---
+
+<MainLayout
+  lang={lang}
+  path={`sectors/${sector.slug}`}
+  title={name}
+  description={lang === 'en' ? sector.descriptionEn : sector.descriptionBn}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: lang === 'en' ? 'Sectors' : 'পেশা', href: localePath(lang, 'sectors') },
+        { label: name },
+      ]}
+    />
+    <h1>{name}</h1>
+    <p class="muted">{lang === 'en' ? sector.descriptionEn : sector.descriptionBn}</p>
+
+    {
+      countryIds.length > 0 && (
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+          {countryIds.map((id) => {
+            const c = getCountry(id);
+            if (!c) return null;
+            return (
+              <a class="chip" href={localePath(lang, `countries/${c.slug}`)} style="text-decoration:none">
+                {lang === 'en' ? c.nameEn : c.nameBn}
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+
+    <section class="section">
+      <div class="section-head">
+        <h2>{t(lang, 'common.latestJobs')}</h2>
+      </div>
+      {
+        jobs.length > 0 ? (
+          <div class="grid grid-3">
+            {jobs.map((job) => <JobCard job={job} lang={lang} />)}
+          </div>
+        ) : (
+          <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+        )
+      }
+    </section>
+  </div>
+</MainLayout>

@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { alternates } from '../i18n/routing';
+import { LANG_LABELS, LANGS } from '../i18n/routing';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+// The 404 page has no per-language variants, so point the switcher at each
+// language's home page instead of a route that does not exist.
+const target = path === '404' ? '' : path;
+const alts = alternates(target);
+---
+
+<div class="lang-switch" role="group" aria-label="Language / ভাষা">
+  {
+    LANGS.map((l) => (
+      <a
+        href={alts[l]}
+        aria-current={l === lang ? 'true' : undefined}
+        hreflang={l === 'en' ? 'en' : 'bn-BD'}
+        title={LANG_LABELS[l].long}
+      >
+        {l === 'mixed' ? 'বাংলা+EN' : l === 'bn' ? 'বাংলা' : 'EN'}
+      </a>
+    ))
+  }
+</div>
+<span class="visually-hidden">{t(lang, 'common.language')}</span>

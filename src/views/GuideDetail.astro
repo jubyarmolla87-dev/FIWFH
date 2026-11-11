@@ -1,0 +1,67 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { formatDate } from '../utils/dates';
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  lang: Lang;
+}
+const { guide, lang } = Astro.props;
+const d = guide.data;
+
+const title = lang === 'en' ? d.title.en : d.title.bn;
+const description = lang === 'en' ? d.description.en : d.description.bn;
+
+const { Content } = await render(guide);
+
+const crumbs = [
+  { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+  { label: t(lang, 'nav.guides'), href: localePath(lang, 'guides') },
+  { label: title },
+];
+---
+
+<ArticleLayout
+  lang={lang}
+  path={`guides/${guide.id}`}
+  title={title}
+  description={description}
+  updatedAt={d.updatedAt}
+  lastCheckedAt={d.lastCheckedAt}
+  breadcrumbs={crumbs}
+>
+  <Content />
+
+  {
+    d.sources.length > 0 && (
+      <section>
+        <h2>{lang === 'en' ? 'Sources' : 'সোর্স'}</h2>
+        <ul class="source-list">
+          {d.sources.map((s) => (
+            <li>
+              {s.url ? (
+                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a>
+              ) : (
+                s.title
+              )}
+              {s.note && <div class="small muted">{s.note}</div>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <p class="small muted" style="margin-top:24px">
+    {lang === 'en'
+      ? 'This guide is general information, not legal advice. Always confirm the current rule with the official authority.'
+      : 'এই গাইড সাধারণ তথ্য, আইনি পরামর্শ নয়। সর্বশেষ নিয়ম সবসময় সংশ্লিষ্ট সরকারি সংস্থা থেকে যাচাই করুন।'}
+  </p>
+  <p class="small muted">
+    {lang === 'en' ? 'Last checked' : 'সর্বশেষ যাচাই'}: {formatDate(d.lastCheckedAt, lang)}
+  </p>
+</ArticleLayout>

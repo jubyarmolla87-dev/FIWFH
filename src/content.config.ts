@@ -1,0 +1,197 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+/* -------------------------------------------------------------------------
+ * Shared building blocks
+ * ---------------------------------------------------------------------- */
+
+/**
+ * A calendar date stored as YYYY-MM-DD.
+ * YAML turns unquoted `2026-12-20` into a Date object, so both forms are
+ * accepted and normalised to the same string representation.
+ */
+const isoDate = z
+  .union([z.string(), z.date()])
+  .transform((value) => (typeof value === 'string' ? value : value.toISOString().slice(0, 10)))
+  .refine((value) => /^\d{4}-\d{2}-\d{2}$/.test(value), {
+    message: 'Date must be a valid YYYY-MM-DD calendar date',
+  });
+
+const sourceSchema = z.object({
+  /** Human readable name of the source, e.g. "BMET" or "Employer careers page". */
+  title: z.string().min(2),
+  url: z.string().url(),
+  type: z.enum(['employer', 'government', 'agency', 'other']),
+  /** ISO date the reviewer opened the source. */
+  accessedAt: isoDate,
+  /** Which specific claims this source supports. */
+  claims: z.string().optional(),
+});
+
+const localizedText = z.object({
+  bn: z.string().min(1),
+  en: z.string().min(1),
+});
+
+/* -------------------------------------------------------------------------
+ * Jobs
+ * ---------------------------------------------------------------------- */
+
+const jobSchema = z
+  .object({
+    /* identity ------------------------------------------------------- */
+    status: z.enum(['draft', 'published']).default('draft'),
+    verification: z.enum(['A', 'B', 'C']),
+    title: localizedText,
+    originalTitle: z.string().optional(),
+    occupation: localizedText,
+    sector: z.string(),
+    region: z.enum(['middle-east', 'europe', 'asia']),
+    country: z.string(),
+    city: z.string().optional(),
+
+    /* vacancy -------------------------------------------------------- */
+    jobType: z.enum(['full-time', 'contract', 'seasonal', 'part-time']),
+    vacancies: z.number().int().positive().optional(),
+    contractMonths: z.number().int().positive().optional(),
+    contractNote: localizedText.optional(),
+
+    /* employer ------------------------------------------------------- */
+    employerName: z.string().min(2),
+    employerWebsite: z.string().url().optional(),
+    employerEvidence: z.string().optional(),
+
+    /* salary --------------------------------------------------------- */
+    salaryMin: z.number().nonnegative().optional(),
+    salaryMax: z.number().nonnegative().optional(),
+    currency: z.string().length(3).optional(),
+    salaryPeriod: z.enum(['month', 'year', 'day', 'hour']).default('month'),
+    salaryGross: z.boolean().optional(),
+    bdtEstimate: z.number().positive().optional(),
+    exchangeRate: z.number().positive().optional(),
+    exchangeRateSource: z.string().optional(),
+    exchangeRateDate: isoDate.optional(),
+
+    /* benefits ------------------------------------------------------- */
+    overtime: localizedText.optional(),
+    accommodation: z.enum(['provided', 'allowance', 'not-provided', 'unknown']).default('unknown'),
+    meals: z.enum(['provided', 'allowance', 'not-provided', 'unknown']).default('unknown'),
+    transport: z.enum(['provided', 'allowance', 'not-provided', 'unknown']).default('unknown'),
+    airfare: z.enum(['employer', 'employee', 'shared', 'unknown']).default('unknown'),
+
+    /* requirements --------------------------------------------------- */
+    ageMin: z.number().int().min(16).max(70).optional(),
+    ageMax: z.number().int().min(16).max(70).optional(),
+    education: localizedText.optional(),
+    experience: localizedText.optional(),
+    languageRequirement: localizedText.optional(),
+    skills: z.array(z.string()).default([]),
+    /** Only set when the original advertisement explicitly states it. */
+    gender: z.enum(['any', 'male', 'female']).default('any'),
+
+    /* application ---------------------------------------------------- */
+    visaType: localizedText.optional(),
+    documents: z.array(localizedText).default([]),
+    applicationUrl: z.string().url().optional(),
+    applicationNote: localizedText.optional(),
+    deadline: isoDate.optional(),
+    deadlineTimezone: z.string().default('Asia/Dhaka'),
+    deadlineNote: localizedText.optional(),
+    bmetNote: localizedText.optional(),
+    govtCostNote: localizedText.optional(),
+
+    /* copy ----------------------------------------------------------- */
+    summary: localizedText,
+    searchAliases: z.array(z.string()).default([]),
+
+    /* verification --------------------------------------------------- */
+    sources: z.array(sourceSchema).min(1),
+    lastVerifiedAt: isoDate,
+    reviewDueAt: isoDate.optional(),
+
+    /* editorial ------------------------------------------------------ */
+    ownerApproved: z.boolean().default(false),
+    publishedAt: isoDate,
+    lastUpdatedAt: isoDate.optional(),
+
+    /* flags ---------------------------------------------------------- */
+    sponsored: z.boolean().default(false),
+    sponsorshipLabel: z.string().optional(),
+    demo: z.boolean().default(false),
+  })
+  .superRefine((job, ctx) => {
+    // Salary ranges must be coherent when both ends are present.
+    if (
+      job.salaryMin !== undefined &&
+      job.salaryMax !== undefined &&
+      job.salaryMax < job.salaryMin
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['salaryMax'],
+        message: 'salaryMax must be greater than or equal to salaryMin',
+      });
+    }
+    // A published job must carry an explicit human approval flag.
+    if (job.status === 'published' && !job.ownerApproved) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['ownerApproved'],
+        message: 'A published job requires ownerApproved: true',
+      });
+    }
+    // Level C must never be published.
+    if (job.status === 'published' && job.verification === 'C') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['verification'],
+        message: 'Verification level C can never be published',
+      });
+    }
+    // A real (non-demo) published job needs an application destination.
+    if (job.status === 'published' && !job.demo && !job.applicationUrl) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['applicationUrl'],
+        message: 'A published real job requires an applicationUrl',
+      });
+    }
+  });
+
+/* -------------------------------------------------------------------------
+ * Guides
+ * ---------------------------------------------------------------------- */
+
+const guideSchema = z.object({
+  status: z.enum(['draft', 'published']).default('draft'),
+  title: localizedText,
+  description: localizedText,
+  order: z.number().int().default(99),
+  country: z.string().optional(),
+  authority: localizedText.optional(),
+  lastCheckedAt: isoDate,
+  updatedAt: isoDate,
+  sources: z
+    .array(
+      z.object({
+        title: z.string(),
+        url: z.string().url().optional(),
+        note: z.string().optional(),
+      }),
+    )
+    .default([]),
+});
+
+export const collections = {
+  jobs: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/jobs' }),
+    schema: jobSchema,
+  }),
+  guides: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+    schema: guideSchema,
+  }),
+};
+
+export type JobData = z.infer<typeof jobSchema>;
+export type GuideData = z.infer<typeof guideSchema>;

@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../data/site';
+import { SITE, SITE_URL, IS_PREVIEW, INDEXING_ENABLED } from '../data/site';
+import { alternates, hreflang, localePath } from '../i18n/routing';
+import { t } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PreviewNotice from '../components/PreviewNotice.astro';
+
+interface Props {
+  lang: Lang;
+  /** Logical path without language prefix. */
+  path: string;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  lang,
+  path,
+  title,
+  description = lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn,
+  noindex = false,
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const canonical = `${SITE_URL}${localePath(lang, path)}`;
+const alts = alternates(path);
+const htmlLang = lang === 'en' ? 'en' : 'bn';
+const fullTitle = path === '' ? `${SITE.brand} — ${SITE.taglineBn}` : `${title} · ${SITE.brand}`;
+const robots =
+  INDEXING_ENABLED && !IS_PREVIEW && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+const ogImage = `${SITE_URL}/og-default.png`;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+
+    {path !== '404' &&
+      Object.entries(alts).map(([l, href]) => (
+        <link rel="alternate" hreflang={hreflang(l as Lang)} href={`${SITE_URL}${href}`} />
+      ))}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={htmlLang === 'bn' ? 'bn_BD' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content="#12304A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.brand} — Jobs`} href="/rss.xml" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(lang, 'common.skipToContent')}</a>
+    <PreviewNotice lang={lang} />
+    <Header lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
+
+    {
+      SITE.analyticsToken && !IS_PREVIEW && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: SITE.analyticsToken })}
+        />
+      )
+    }
+  </body>
+</html>
