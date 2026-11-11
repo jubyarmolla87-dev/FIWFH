@@ -6,7 +6,8 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
 
-/assets/*
+# Astro emits hashed CSS/JS under /_astro/, so these are safe to cache forever.
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 /*.svg

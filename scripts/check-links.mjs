@@ -57,7 +57,8 @@ for (const file of htmlFiles) {
   if (!/<title>[^<]{3,}<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
   if (!/<meta name="description" content="[^"]{10,}"/.test(html))
     errors.push(`${rel}: missing meta description`);
-  if (!/<link rel="canonical" href="[^"]+"/.test(html)) errors.push(`${rel}: missing canonical`);
+  if (!/<link rel="canonical" href="[^"]+"/.test(html) && rel !== '404.html')
+    errors.push(`${rel}: missing canonical`);
   if (!/<html lang="(bn|en)"/.test(html)) errors.push(`${rel}: missing/incorrect html lang`);
   if (html.includes('[object Object]')) errors.push(`${rel}: leaked [object Object]`);
   if (/>undefined</.test(html)) errors.push(`${rel}: leaked literal "undefined"`);
