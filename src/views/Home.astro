@@ -8,6 +8,7 @@ import { localePath } from '../i18n/routing';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
 import { SECTORS } from '../data/sectors';
+import { popularLanguages } from '../data/languages';
 import { loadSite } from '../utils/content';
 import { latestUpdateDate } from '../utils/jobs';
 import { HOME_LATEST_COUNT } from '../utils/policy';
@@ -46,6 +47,9 @@ const populatedSectors = countedSectors
   .filter((s) => s.count > 0)
   .sort((a, b) => b.count - a.count || a.order - b.order);
 const sectorCards = (populatedSectors.length > 0 ? populatedSectors : countedSectors).slice(0, 8);
+
+/* Languages actually asked for by published jobs, most common first. */
+const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map((l) => l.code)));
 
 const guides = (await getCollection('guides'))
   .filter((g) => g.data.status === 'published')
@@ -260,6 +264,42 @@ const trustItems = [
         }
       </div>
     </section>
+
+    <!-- ---------------------------------------------------------- languages -->
+    {
+      languageCards.length > 0 && (
+        <section class="section" aria-labelledby="languages-title">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">{lang === 'en' ? 'Language' : 'ভাষা'}</span>
+              <h2 id="languages-title">{t(lang, 'home.languagesTitle')}</h2>
+              <p class="section-sub">{t(lang, 'home.languagesLede')}</p>
+            </div>
+            <a class="link-more" href={localePath(lang, 'jobs')}>
+              {t(lang, 'nav.jobs')} →
+            </a>
+          </div>
+
+          <ul class="language-grid">
+            {languageCards.map(({ language, count }) => (
+              <li>
+                <a
+                  class="language-card"
+                  href={`${localePath(lang, 'jobs')}?language=${language.code}`}
+                  data-language={language.code}
+                >
+                  <span class="language-native">{language.native}</span>
+                  <span class="language-name">
+                    {lang === 'en' ? language.nameEn : language.nameBn}
+                  </span>
+                  <span class="language-count">{countLabel(lang, count, 'job')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <!-- -------------------------------------------------------- latest jobs -->
     <section class="section" aria-labelledby="latest-title">

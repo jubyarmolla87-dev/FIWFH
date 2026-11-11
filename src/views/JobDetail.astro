@@ -13,6 +13,7 @@ import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import { dateInZone } from '../utils/dates';
 import { externalHost, isSafeExternalUrl, withUtm } from '../utils/urls';
 import { flagSrc } from '../data/images';
+import { languageChipText, sortedLanguages } from '../utils/languages';
 import VerificationBadge from '../components/VerificationBadge.astro';
 import WarningBox from '../components/WarningBox.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -37,6 +38,7 @@ const title = lang === 'en' ? d.title.en : d.title.bn;
 const summary = lang === 'en' ? d.summary.en : d.summary.bn;
 const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
+const langs = sortedLanguages(d.languages);
 
 const today = dateInZone(OPERATIONAL_TIMEZONE);
 const expired = isExpired(d, today);
@@ -185,7 +187,7 @@ const jsonLd = structuredDataEligible
       <h1>{title}</h1>
 
       <p class="page-lede" style="margin-bottom:8px">
-        <strong style="color:var(--navy)">{employer}</strong>
+        <strong style="color:var(--ink)">{employer}</strong>
         {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
       </p>
 
@@ -253,7 +255,27 @@ const jsonLd = structuredDataEligible
             </div>
             <div><dt>{t(lang, 'job.education')}</dt><dd>{d.education ? (lang === 'en' ? d.education.en : d.education.bn) : notSpecified}</dd></div>
             <div><dt>{t(lang, 'job.experience')}</dt><dd>{d.experience ? (lang === 'en' ? d.experience.en : d.experience.bn) : notSpecified}</dd></div>
-            <div><dt>{t(lang, 'job.language')}</dt><dd>{d.languageRequirement ? (lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn) : notSpecified}</dd></div>
+            <div>
+              <dt>{t(lang, 'job.language')}</dt>
+              <dd>
+                {d.languageRequirement ? (lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn) : notSpecified}
+                {
+                  langs.length > 0 && (
+                    <ul class="lang-list">
+                      {langs.map((l) => (
+                        <li class="lang-chip">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+                            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" stroke="currentColor" stroke-width="1.5" />
+                          </svg>
+                          {languageChipText(l, lang)}
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                }
+              </dd>
+            </div>
             <div><dt>{t(lang, 'job.gender')}</dt><dd>{genderLabel[d.gender]}</dd></div>
           </dl>
         </section>

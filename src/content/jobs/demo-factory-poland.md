@@ -36,6 +36,11 @@ experience:
 languageRequirement:
   bn: "ইংরেজি বা পোলিশ (সাধারণ)"
   en: "Basic English or Polish"
+languages:
+  - code: en
+    level: basic
+  - code: pl
+    level: basic
 skills: []
 gender: any
 visaType:

@@ -47,6 +47,14 @@ const LANGS = [
   { id: 'en', prefix: 'en/' },
 ];
 
+/* Both themes are real renders. Dark mode is checked on the page types where a
+   theme bug would actually show up, not on all ten, to keep the run short. */
+const THEMES = [
+  { id: 'light', scheme: 'light' },
+  { id: 'dark', scheme: 'dark' },
+];
+const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'guide-detail']);
+
 /* ------------------------------------------------------------ tiny server */
 
 const MIME = {
@@ -124,6 +132,31 @@ async function inspect(page) {
 
     const imagesWithoutAlt = Array.from(document.images).filter((img) => !img.hasAttribute('alt')).length;
 
+    // Contrast of body text against the page background, so "readable in dark
+    // mode" is measured rather than assumed.
+    const parse = (value) => {
+      const m = value.match(/\d+(\.\d+)?/g);
+      return m ? m.slice(0, 3).map(Number) : null;
+    };
+    const luminance = ([r, g, b]) => {
+      const channel = (v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const ratio = (fg, bg) => {
+      const a = luminance(fg);
+      const b = luminance(bg);
+      const [hi, lo] = a > b ? [a, b] : [b, a];
+      return Number(((hi + 0.05) / (lo + 0.05)).toFixed(2));
+    };
+
+    const bodyFg = parse(getComputedStyle(document.body).color);
+    let bodyBg = parse(getComputedStyle(document.documentElement).backgroundColor);
+    if (!bodyBg || bodyBg.every((v) => v === 0)) bodyBg = parse(getComputedStyle(document.body).backgroundColor);
+    const bodyContrast = bodyFg && bodyBg ? ratio(bodyFg, bodyBg) : null;
+
     return {
       scrollWidth: doc.scrollWidth,
       clientWidth: doc.clientWidth,
@@ -135,6 +168,8 @@ async function inspect(page) {
       imageCount: document.images.length,
       title: document.title,
       lang: doc.lang,
+      theme: doc.dataset.theme ?? '(none)',
+      bodyContrast,
     };
   });
 }
@@ -150,21 +185,26 @@ const results = [];
 
 console.log(`Serving dist/ on http://127.0.0.1:${PORT}\n`);
 
-for (const lang of LANGS) {
-  for (const target of PAGES) {
-    // Homepage is captured at every width; other pages at the three widths that
-    // actually change the layout (phone, tablet, desktop).
-    const widths = target.key === 'home' ? WIDTHS : [360, 768, 1440];
+for (const theme of THEMES) {
+  for (const lang of LANGS) {
+    for (const target of PAGES) {
+      // Dark mode is sampled on the page types where theming bugs show up.
+      if (theme.id === 'dark' && !DARK_TARGETS.has(target.key)) continue;
 
-    for (const width of widths) {
-      const url = `http://127.0.0.1:${PORT}/${lang.prefix}${target.path}${target.path ? '/' : ''}`;
-      const context = await browser.newContext({
-        viewport: { width, height: width < 600 ? 780 : 900 },
-        deviceScaleFactor: 1,
-        reducedMotion: 'reduce',
-        locale: lang.id === 'en' ? 'en-US' : 'bn-BD',
-      });
-      const page = await context.newPage();
+      // Homepage is captured at every width; other pages at the three widths that
+      // actually change the layout (phone, tablet, desktop).
+      const widths = target.key === 'home' ? WIDTHS : [360, 768, 1440];
+
+      for (const width of widths) {
+        const url = `http://127.0.0.1:${PORT}/${lang.prefix}${target.path}${target.path ? '/' : ''}`;
+        const context = await browser.newContext({
+          viewport: { width, height: width < 600 ? 780 : 900 },
+          deviceScaleFactor: 1,
+          reducedMotion: 'reduce',
+          colorScheme: theme.scheme,
+          locale: lang.id === 'en' ? 'en-US' : 'bn-BD',
+        });
+        const page = await context.newPage();
 
       const consoleErrors = [];
       const failedRequests = [];
@@ -192,43 +232,48 @@ for (const lang of LANGS) {
       });
       await page.waitForTimeout(200);
 
-      const info = await inspect(page);
-      const file = `${slug(target.key)}-${lang.id}-${width}.png`;
-      await page.screenshot({ path: path.join(SHOTS, file), fullPage: false });
+        const info = await inspect(page);
+        const themeSuffix = theme.id === 'dark' ? '-dark' : '';
+        const file = `${slug(target.key)}-${lang.id}-${width}${themeSuffix}.png`;
+        await page.screenshot({ path: path.join(SHOTS, file), fullPage: false });
 
-      // A few full-page captures so the whole composition can be reviewed.
-      let fullFile = null;
-      if (target.key === 'home' && [390, 1440].includes(width)) {
-        fullFile = `${slug(target.key)}-${lang.id}-${width}-full.png`;
-        await page.screenshot({ path: path.join(SHOTS, fullFile), fullPage: true });
+        // A few full-page captures so the whole composition can be reviewed.
+        let fullFile = null;
+        if (target.key === 'home' && [390, 1440].includes(width)) {
+          fullFile = `${slug(target.key)}-${lang.id}-${width}${themeSuffix}-full.png`;
+          await page.screenshot({ path: path.join(SHOTS, fullFile), fullPage: true });
+        }
+
+        results.push({
+          page: target.key,
+          label: target.label,
+          lang: lang.id,
+          themeExpected: theme.id,
+          width,
+          status: response?.status() ?? 0,
+          file,
+          fullFile,
+          ...info,
+          consoleErrors,
+          failedRequests,
+        });
+
+        const flags = [];
+        if (info.theme !== theme.id) flags.push(`THEME ${info.theme}`);
+        if (info.horizontalOverflow) flags.push(`OVERFLOW ${info.scrollWidth}>${info.clientWidth}`);
+        if (info.brokenImages.length) flags.push(`${info.brokenImages.length} broken img`);
+        if (info.imagesWithoutAlt) flags.push(`${info.imagesWithoutAlt} img w/o alt`);
+        if (info.bodyContrast !== null && info.bodyContrast < 4.5) flags.push(`CONTRAST ${info.bodyContrast}`);
+        if (consoleErrors.length) flags.push(`${consoleErrors.length} console err`);
+        if (failedRequests.length) flags.push(`${failedRequests.length} failed req`);
+        if (response?.status() !== 200) flags.push(`HTTP ${response?.status()}`);
+
+        console.log(
+          `${flags.length ? '✗' : '✓'} ${theme.id.padEnd(5)} ${lang.id.padEnd(5)} ${String(width).padStart(4)}px  ${target.key.padEnd(13)} ${flags.join(' · ')}`,
+        );
+
+        await context.close();
       }
-
-      results.push({
-        page: target.key,
-        label: target.label,
-        lang: lang.id,
-        width,
-        status: response?.status() ?? 0,
-        file,
-        fullFile,
-        ...info,
-        consoleErrors,
-        failedRequests,
-      });
-
-      const flags = [];
-      if (info.horizontalOverflow) flags.push(`OVERFLOW ${info.scrollWidth}>${info.clientWidth}`);
-      if (info.brokenImages.length) flags.push(`${info.brokenImages.length} broken img`);
-      if (info.imagesWithoutAlt) flags.push(`${info.imagesWithoutAlt} img w/o alt`);
-      if (consoleErrors.length) flags.push(`${consoleErrors.length} console err`);
-      if (failedRequests.length) flags.push(`${failedRequests.length} failed req`);
-      if (response?.status() !== 200) flags.push(`HTTP ${response?.status()}`);
-
-      console.log(
-        `${flags.length ? '✗' : '✓'} ${lang.id.padEnd(5)} ${String(width).padStart(4)}px  ${target.key.padEnd(13)} ${flags.join(' · ')}`,
-      );
-
-      await context.close();
     }
   }
 }
@@ -240,10 +285,12 @@ server.close();
 
 const problems = results.filter(
   (r) =>
+    r.theme !== r.themeExpected ||
     r.horizontalOverflow ||
     r.overflowingCount ||
     r.brokenImages.length ||
     r.imagesWithoutAlt ||
+    (r.bodyContrast !== null && r.bodyContrast < 4.5) ||
     r.consoleErrors.length ||
     r.failedRequests.length ||
     r.status !== 200,
@@ -252,7 +299,7 @@ const problems = results.filter(
 const rows = results
   .map(
     (r) =>
-      `| ${r.label} | ${r.lang} | ${r.width}px | ${r.status} | ${r.horizontalOverflow ? '**yes**' : 'no'} | ${r.imageCount} | ${r.consoleErrors.length} | ${r.failedRequests.length} | \`${r.file}\` |`,
+      `| ${r.label} | ${r.theme} | ${r.lang} | ${r.width}px | ${r.status} | ${r.horizontalOverflow ? '**yes**' : 'no'} | ${r.bodyContrast ?? '—'} | ${r.imageCount} | ${r.consoleErrors.length} | ${r.failedRequests.length} | \`${r.file}\` |`,
   )
   .join('\n');
 
@@ -264,13 +311,16 @@ of the built site — no result here is estimated.
 - Browser: Chromium ${browser.version?.() ?? ''} (Playwright)
 - Widths tested: ${WIDTHS.join(', ')} px
 - Language modes: mixed (\`/\`), Bengali (\`/bn/\`), English (\`/en/\`)
+- Themes: light (all pages) and dark (home, jobs, job detail, guide article)
+- Body-text contrast is measured against the page background; anything below
+  4.5:1 is reported as a problem.
 - Renders checked: **${results.length}**
 - Renders with a problem: **${problems.length}**
 
 ## Results
 
-| Page | Lang | Width | HTTP | Horizontal overflow | Images | Console errors | Failed requests | Screenshot |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Page | Theme | Lang | Width | HTTP | Horizontal overflow | Text contrast | Images | Console errors | Failed requests | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${rows}
 
 ${

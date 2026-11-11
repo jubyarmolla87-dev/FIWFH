@@ -36,6 +36,11 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি বা মালয়"
   en: "Basic English or Malay"
+languages:
+  - code: en
+    level: basic
+  - code: ms
+    level: basic
 skills:
   - bn: "অ্যাসেম্বলি লাইন"
     en: "Assembly line"

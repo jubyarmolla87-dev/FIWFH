@@ -125,6 +125,30 @@ npm run check:links
 কার্ডের ধরন বদলাতে সংশ্লিষ্ট ক্লাস (`.job-card`, `.sector-card`, `.guide-card`,
 `.region-card`) সম্পাদনা করুন। পেজের গঠন বদলাতে `src/views/*.astro`।
 
+> **নিয়ম:** `color`-এ কখনো `--navy` ব্যবহার করবেন না — শিরোনাম/লেখার জন্য
+> `--ink` আছে। `--navy` শুধু গাঢ় প্যানেলের ব্যাকগ্রাউন্ড (ফুটার, CTA)।
+> না হলে ডার্ক মোডে লেখা অদৃশ্য হয়ে যাবে।
+
+### ডার্ক মোডের রঙ
+
+ডার্ক থিম শুধু টোকেন বদলায় — `[data-theme="dark"]` ব্লকে:
+
+```css
+[data-theme="dark"] {
+  --bg: #0a1017;
+  --surface: #131d27;
+  --ink: #e9f1f8;
+  --text: #c4d2df;
+  --line: #22303d;
+  /* ... */
+}
+```
+
+নতুন কম্পোনেন্ট বানানোর সময় শুধু টোকেন ব্যবহার করুন (`var(--surface)`,
+`var(--line)`, `var(--ink)`) — হার্ডকোড করা `#fff` বা `#12304A` দিলে ডার্ক
+মোডে ভাঙবে। `npm run build && node scripts/qa-visual.mjs` চালালে ডার্ক
+মোডের স্ক্রিনশট ও কনট্রাস্ট মাপা হয়।
+
 ---
 
 ## ৭. ভাষা/লেখা বদলানো
@@ -134,6 +158,22 @@ npm run check:links
 - নতুন স্ট্রিং যোগ করলে তিনটি রূপই দিতে হবে (খালি রাখা যাবে না — টেস্ট ফেল করবে)।
 - সংখ্যা/বহুবচন লিখতে `countLabel()` ব্যবহার করুন, হাতে `jobs` লিখবেন না।
 - দিন বাকি: `daysLeftLabel()`; পড়ার সময়: `readingTimeLabel()`।
+
+### চাকরিতে ভাষার শর্ত
+
+```yaml
+languageRequirement:
+  bn: "জাপানি N4 বা তার বেশি"
+  en: "Japanese N4 or above"
+languages:
+  - code: ja
+    level: certified
+    certificate: "N4"
+```
+
+নতুন ভাষা লাগলে `src/data/languages.ts`-এ এক লাইন যোগ করুন
+(`code`, `nameBn`, `nameEn`, `native`)। কোডটি চাকরির ফাইলে ব্যবহার করলে
+`npm test` যাচাই করবে সেটি রেজিস্ট্রিতে আছে কি না।
 
 ---
 

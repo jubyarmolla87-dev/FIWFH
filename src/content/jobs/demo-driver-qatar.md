@@ -37,6 +37,9 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
+languages:
+  - code: en
+    level: basic
 skills:
   - bn: "বৈধ ড্রাইভিং লাইসেন্স"
     en: "Valid licence"

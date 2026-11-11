@@ -2,6 +2,51 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.2.0] — 2026-11-11 — language requirements, dark mode, UX polish
+
+### Added
+- **Structured language requirements.** `languages: [{ code, level,
+  certificate }]` on every job, backed by `src/data/languages.ts` (22 languages
+  with Bengali, English and native names). 12 demo jobs updated.
+- Language chips on job cards and job detail pages, ordered by how demanding the
+  requirement is (native → fluent → basic).
+- **Language filter** on the jobs directory (`?language=ja`), listing only the
+  languages that published jobs actually require.
+- **Popular languages** section on the homepage, built from published jobs and
+  linking straight into the filtered directory.
+- Language names are searchable in Bengali, English and their own script.
+- **Dark mode** with a header toggle, `localStorage` persistence, system
+  preference fallback and a no-flash inline script in `<head>`.
+- `scripts/qa-visual.mjs` now renders both themes, verifies `data-theme` really
+  applied, and measures body-text contrast (fails below 4.5:1).
+- `tests/languages.test.mjs` — 12 tests covering the registry, translations,
+  ordering, counting, search text and content integrity.
+- `docs/THEME_AND_LANGUAGES_BN.md` — how the feature works and how to extend it.
+
+### Changed
+- Colour tokens split into roles: `--ink` (heading text) is now separate from
+  `--navy` (dark panel background), so a dark theme can flip text without
+  breaking the footer, CTA band and header button.
+- `--white` replaced by `--surface`; header backdrop uses `--header-bg`.
+- Literal colours in badges, alerts and the salary panel moved to tokens
+  (`--green-ink`, `--blue-ink`, `--teal-800/900`, `--amber-*`).
+- Focus ring uses a new `--focus` token (mint on dark, teal on light).
+- Theme switching animates background and text colour over 250ms.
+- Header: below 390px the wordmark is hidden so the three-way language switch,
+  the theme button and the menu button fit without clipping.
+
+### Fixed
+- Employer name on the job detail page used an inline `var(--navy)` and was
+  unreadable in dark mode.
+- The 404 numeral had the same problem.
+
+### Verified
+- `npm run check`: 0 errors / 0 warnings / 0 hints (61 files).
+- `npm test`: 48 / 48 passing.
+- `npm run build`: 208 pages.
+- `npm run check:links`: 10,562 links, all pass.
+- `node scripts/qa-visual.mjs`: 156 renders (light + dark), 0 problems.
+
 ## [1.1.0] — 2026-11-11 — visual redesign (`fiwfh-visual-redesign`)
 
 ### Added

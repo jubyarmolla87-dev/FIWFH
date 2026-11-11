@@ -94,6 +94,23 @@ const jobSchema = z
     education: localizedText.optional(),
     experience: localizedText.optional(),
     languageRequirement: localizedText.optional(),
+    /**
+     * Structured form of the requirement above. The free sentence stays for
+     * readers; this array drives the language filter, the card chips and the
+     * homepage language list. Codes must exist in `src/data/languages.ts`.
+     */
+    languages: z
+      .array(
+        z.object({
+          code: z.string().min(2).max(5),
+          level: z
+            .enum(['none', 'basic', 'conversational', 'fluent', 'native', 'certified'])
+            .default('basic'),
+          certificate: z.string().optional(),
+          note: localizedText.optional(),
+        }),
+      )
+      .default([]),
     skills: z.array(bilingual).default([]),
     /** Only set when the original advertisement explicitly states it. */
     gender: z.enum(['any', 'male', 'female']).default('any'),

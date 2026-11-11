@@ -70,6 +70,24 @@ const ogImage = `${SITE_URL}/og-default.png`;
     <meta name="twitter:image" content={ogImage} />
 
     <meta name="theme-color" content="#12304A" />
+    {/* Theme is applied before the first paint so a dark-mode reader never sees
+        a white flash. Keep this inline: a bundled script would run too late. */}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('fiwfh_theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 

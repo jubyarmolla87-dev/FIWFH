@@ -16,6 +16,7 @@ const { lang } = Astro.props;
 
 const { jobs } = await loadSite();
 const currencies = [...new Set(jobs.map((j) => j.data.currency).filter(Boolean))] as string[];
+const jobLanguages = [...new Set(jobs.flatMap((j) => j.data.languages.map((l) => l.code)))].sort();
 const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 ---
 
@@ -53,7 +54,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       </div>
     </div>
 
-    <JobFilters lang={lang} currencies={currencies} />
+    <JobFilters lang={lang} currencies={currencies} languages={jobLanguages} />
 
     <div class="results-bar">
       <span data-result-count aria-live="polite">
@@ -144,6 +145,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         country: String(fd.get('country') ?? ''),
         sector: String(fd.get('sector') ?? ''),
         type: String(fd.get('type') ?? ''),
+        language: String(fd.get('language') ?? ''),
         verify: String(fd.get('verify') ?? ''),
         currency: String(fd.get('currency') ?? ''),
         min: String(fd.get('min') ?? ''),
@@ -166,6 +168,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         if (s.country && d.country !== s.country) return false;
         if (s.sector && d.sector !== s.sector) return false;
         if (s.type && d.type !== s.type) return false;
+        if (s.language && !(d.languages ?? '').split(' ').includes(s.language)) return false;
         if (s.verify && d.verify !== s.verify) return false;
         if (s.currency) {
           if (d.currency !== s.currency) return false;

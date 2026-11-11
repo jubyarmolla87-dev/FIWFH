@@ -40,6 +40,7 @@ experience:
 languageRequirement:
   bn: "না থাকলেও চলবে"
   en: "Not required"
+languages: []
 skills:
   - bn: "৬জি ওয়েল্ডিং"
     en: "6G welding"

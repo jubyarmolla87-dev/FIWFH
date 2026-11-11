@@ -33,6 +33,9 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
+languages:
+  - code: en
+    level: basic
 skills:
   - bn: "পণ্য বাছাই"
     en: "Picking"

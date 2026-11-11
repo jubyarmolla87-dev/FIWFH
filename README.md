@@ -40,7 +40,7 @@ npm run check        # TypeScript + Astro diagnostics (0 error হতে হব�
 npm test             # ইউনিট টেস্ট (৩৬টি)
 npm run build        # dist/ তৈরি (২০৮ পেজ)
 npm run check:links  # ভাঙা লিংক, ভাষা, alt ও সংখ্যা-ব্যাকরণ
-node scripts/qa-visual.mjs   # ১০৫টি বাস্তব ব্রাউজার রেন্ডার + স্ক্রিনশট
+node scripts/qa-visual.mjs   # ১৫৬টি বাস্তব ব্রাউজার রেন্ডার (লাইট + ডার্ক) + স্ক্রিনশট
 npm run preview      # বিল্ড করা সাইট লোকালি দেখুন
 ```
 
@@ -52,7 +52,7 @@ npm run preview      # বিল্ড করা সাইট লোকালি
 src/
   content/jobs/     প্রতিটি চাকরি = একটি .md ফাইল
   content/guides/   গাইড আর্টিকেল
-  data/             site, regions, countries, sectors, sources, pages, images
+  data/             site, regions, countries, sectors, sources, pages, images, languages
   i18n/             তিন ভাষার টেক্সট ও রাউটিং
   utils/            তারিখ, eligibility, বেতন, সার্চ, URL (সব টেস্টেড)
   components/       Header, Footer, JobCard, JobFilters…
@@ -74,6 +74,17 @@ tests/              ইউনিট টেস্ট
 | `/` | বাংলা + English (মিশ্র) |
 | `/bn/` | শুধু বাংলা |
 | `/en/` | English only |
+
+## ভাষার শর্ত ও ডার্ক মোড
+
+- প্রতিটি চাকরিতে **ভাষার শর্ত** স্ট্রাকচার্ড ডেটা হিসেবে থাকে (যেমন
+  `জাপানি · N4`, `জার্মান · B1`)। চাকরির কার্ডে চিপ, চাকরির পেজে বিস্তারিত,
+  তালিকায় **ভাষা ফিল্টার** (`/jobs/?language=ja`) এবং হোমপেজে
+  **জনপ্রিয় ভাষা** বিভাগ।
+- হেডারে **ডার্ক মোড** বাটন। পছন্দ `localStorage`-এ থাকে; কিছু না বাছলে
+  সিস্টেমের থিম অনুসরণ করে। পেজ লোডের আগেই থিম বসে, তাই সাদা ঝলক নেই।
+- কীভাবে কাজ করে ও নতুন ভাষা যোগ করবেন:
+  [`docs/THEME_AND_LANGUAGES_BN.md`](docs/THEME_AND_LANGUAGES_BN.md)।
 
 ## নীতি (সংক্ষেপে)
 

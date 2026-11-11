@@ -45,6 +45,9 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
+languages:
+  - code: en
+    level: basic
 skills:
   - bn: "শিল্প ওয়্যারিং"
     en: "Industrial wiring"

@@ -13,15 +13,17 @@
 |---|---|
 | Local implementation | ✅ Complete |
 | TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints |
-| Unit tests | ✅ 36 / 36 passing |
+| Unit tests | ✅ 48 / 48 passing |
 | Production build | ✅ 208 pages |
-| Internal link + policy check | ✅ 10,544 links, 0 problems |
-| Visual browser testing | ✅ 105 Chromium renders (8 widths × 3 languages), 0 problems |
+| Internal link + policy check | ✅ 10,562 links, 0 problems |
+| Visual browser testing | ✅ 156 Chromium renders (light + dark, 8 widths, 3 languages), 0 problems |
+| Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
+| Language requirements | ✅ Per-job chips, filter, homepage section, searchable |
 | Image assets | ✅ 20 CC0 photos, 14 flags, 10 original SVG guide illustrations |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `fiwfh-visual-redesign` (not yet merged) |
-| GitHub remote | ⏳ Awaiting owner (private repo `FIWFH`) |
-| Cloudflare Pages deploy | ⏳ Awaiting owner |
+| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main` + redesign) |
+| Cloudflare Pages deploy | ⏳ Awaiting owner (needs Cloudflare API token or dashboard connect) |
 | Custom domain | ⏳ Not purchased (deliberate) |
 | Real verified job listings | ⏳ None yet — only 12 clearly labelled DEMO records |
 | Google Forms (contact/report) | ⏳ Not configured — email fallback active |
@@ -42,6 +44,9 @@
 10. **Testing & deployment preparation** — tests, integrity script, docs
 11. **Visual redesign** — design tokens, photography, guide art, 10 redesigned
     page types, 105-render Playwright QA (see `docs/REDESIGN_REPORT_BN.md`)
+12. **Language requirements, dark mode, UX polish** — structured per-job
+    languages with a filter and homepage section, a persisted dark theme, and
+    contrast-checked QA across both themes (see `docs/THEME_AND_LANGUAGES_BN.md`)
 
 ---
 

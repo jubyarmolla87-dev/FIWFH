@@ -34,6 +34,7 @@ experience:
 languageRequirement:
   bn: "না থাকলেও চলবে"
   en: "Not required"
+languages: []
 skills:
   - bn: "শাটারিং"
     en: "Shuttering"

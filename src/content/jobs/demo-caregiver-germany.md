@@ -35,6 +35,10 @@ experience:
 languageRequirement:
   bn: "জার্মান B1"
   en: "German B1"
+languages:
+  - code: de
+    level: certified
+    certificate: "B1"
 skills:
   - bn: "বৃদ্ধদের যত্ন"
     en: "Elderly care"

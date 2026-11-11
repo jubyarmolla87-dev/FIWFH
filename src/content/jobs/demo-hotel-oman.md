@@ -36,6 +36,9 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
+languages:
+  - code: en
+    level: basic
 skills:
   - bn: "হাউসকিপিং"
     en: "Housekeeping"

@@ -33,6 +33,7 @@ experience:
 languageRequirement:
   bn: "না থাকলেও চলবে"
   en: "Not required"
+languages: []
 skills:
   - bn: "ফসল তোলা"
     en: "Harvesting"

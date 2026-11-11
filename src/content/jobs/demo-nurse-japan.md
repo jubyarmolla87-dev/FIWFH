@@ -35,6 +35,10 @@ experience:
 languageRequirement:
   bn: "জাপানি N4 বা তার বেশি"
   en: "Japanese N4 or above"
+languages:
+  - code: ja
+    level: certified
+    certificate: "N4"
 skills:
   - bn: "রোগীর যত্ন"
     en: "Patient care"

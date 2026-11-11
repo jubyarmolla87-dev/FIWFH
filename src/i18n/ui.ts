@@ -339,6 +339,37 @@ const D = {
      instead of truncating to "সব | Ar" in a 150px select. */
   'filter.anyShort': ['সব', 'সব', 'Any'],
   'filter.active': ['শুধু চালু চাকরি | Active only', 'শুধু চালু চাকরি', 'Active only'],
+  'filter.language': ['ভাষা | Language', 'ভাষা', 'Language'],
+
+  // -------------------------------------------------------------- languages
+  'language.required': ['ভাষার শর্ত | Language requirement', 'ভাষার শর্ত', 'Language requirement'],
+  'language.noneRequired': [
+    'এই চাকরিতে নির্দিষ্ট কোনো ভাষার শর্ত নেই। | No specific language is required for this job.',
+    'এই চাকরিতে নির্দিষ্ট কোনো ভাষার শর্ত নেই।',
+    'No specific language is required for this job.',
+  ],
+  'language.level.none': ['প্রয়োজন নেই | Not required', 'প্রয়োজন নেই', 'Not required'],
+  'language.level.basic': ['প্রাথমিক | Basic', 'প্রাথমিক', 'Basic'],
+  'language.level.conversational': ['মাঝারি | Conversational', 'মাঝারি', 'Conversational'],
+  'language.level.fluent': ['সাবলীল | Fluent', 'সাবলীল', 'Fluent'],
+  'language.level.native': ['মাতৃভাষার মতো | Native', 'মাতৃভাষার মতো', 'Native'],
+  'language.level.certified': ['সার্টিফিকেটসহ | Certified', 'সার্টিফিকেটসহ', 'Certified'],
+  'language.filterHint': [
+    'যে ভাষায় কাজ করতে হবে সেই ভাষা বেছে নিন। | Pick the language the job requires.',
+    'যে ভাষায় কাজ করতে হবে সেই ভাষা বেছে নিন।',
+    'Pick the language the job requires.',
+  ],
+  'home.languagesTitle': ['জনপ্রিয় ভাষা | Popular languages', 'জনপ্রিয় ভাষা', 'Popular languages'],
+  'home.languagesLede': [
+    'বিদেশের কাজে কোন ভাষা কতটা দরকার, সেটা এখন এক জায়গায় দেখা যায়। ভাষা বেছে নিলে শুধু সেই শর্তের চাকরিগুলো দেখাবে।',
+    'বিদেশের কাজে কোন ভাষা কতটা দরকার, সেটা এখন এক জায়গায় দেখা যায়। ভাষা বেছে নিলে শুধু সেই শর্তের চাকরিগুলো দেখাবে।',
+    'See at a glance which languages overseas jobs ask for. Pick one to see only the jobs that require it.',
+  ],
+
+  // ------------------------------------------------------------------ theme
+  'theme.toggle': ['থিম বদলান | Toggle theme', 'থিম বদলান', 'Toggle theme'],
+  'theme.toDark': ['ডার্ক মোডে দেখুন | Switch to dark mode', 'ডার্ক মোডে দেখুন', 'Switch to dark mode'],
+  'theme.toLight': ['লাইট মোডে দেখুন | Switch to light mode', 'লাইট মোডে দেখুন', 'Switch to light mode'],
 
   // --------------------------------------------------------------- notices
   'notice.preview': [
