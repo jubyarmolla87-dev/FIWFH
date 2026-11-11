@@ -42,15 +42,38 @@ feature that the architecture cannot deliver.
 
 ## Testing gaps
 
-- **Visual browser testing was not completed** in the build environment: the
-  in-app browser could not reach `localhost` (HTTP 502). Automated checks cover
-  markup, links, policy rules and unit logic, but not pixels.
+- **Visual testing is Chromium-only.** `node scripts/qa-visual.mjs` renders 105
+  pages (8 widths × 3 languages), but real phones, Safari, Firefox and screen
+  readers have not been tested.
 - Manual checklist: `docs/PREVIEW_TESTING_BN.md`.
 - **Guide articles exist only in Bengali.** The English guide pages show a
   notice and the Bengali article. This is a content gap, not a translation
   engine.
 - Lighthouse scores have not been measured here. Run Lighthouse against
   `npm run preview` before claiming any performance number.
+- **Nothing has been tested on the deployed URL** — the site is not live yet.
+
+## Dependency advisories (`npm audit`, 2026-11-11)
+
+`npm audit` reports 5 advisories. All of them are in **build-time** packages; the
+published output is static HTML, CSS, images and a little vanilla JS, so none of
+these are reachable at runtime:
+
+| Package | Severity | Advisory | Reachable here? |
+|---|---|---|---|
+| `astro` | critical | XSS via `define:vars` | **No** — `define:vars` is never used (verified: 0 occurrences) |
+| `sharp` | high | libvips CVEs | No — used only by `scripts/fetch-images.mjs` on trusted downloads |
+| `zod` | high | memory exhaustion on oversized input | No — validates our own content at build time |
+| `zod-to-ts` | high | via `zod` | No — build-time types only |
+| `esbuild` | low | dev-server file read (Windows) | No — `npm run dev` only, not the built site |
+
+The only offered fix is **Astro 7**, a major upgrade. Do that deliberately in its
+own branch and re-run the whole suite (`check`, `test`, `build`, `check:links`,
+`qa-visual`) afterwards; do not run `npm audit fix --force` on the redesign
+branch.
+
+One related hardening is already in place: `JobPosting` JSON-LD escapes `<` as
+`\u003c`, so a `</script>` inside a title cannot end the block early.
 
 ## Legal / editorial constraints (not technical, but binding)
 

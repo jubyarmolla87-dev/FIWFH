@@ -75,7 +75,14 @@ const ogImage = `${SITE_URL}/og-default.png`;
 
     <link rel="alternate" type="application/rss+xml" title={`${SITE.brand} — Jobs`} href="/rss.xml" />
 
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {/* `</script>` inside a title would end the block early, so `<` is escaped.
+        \u003c is a valid JSON escape, so parsers read the same value. */}
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+      />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'common.skipToContent')}</a>
