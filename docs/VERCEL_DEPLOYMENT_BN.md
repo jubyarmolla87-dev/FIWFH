@@ -142,3 +142,34 @@ CSP ইচ্ছাকৃতভাবে দেওয়া হয়নি: স
 - সেখানে `_headers` কাজ করবে, `vercel.json` করবে না।
 - `PUBLIC_SITE_URL` তখন `https://fiwfh.pages.dev` (বা কাস্টম ডোমেইন) হবে।
 - একই সময়ে দুই হোস্টে আলাদা canonical রাখবেন না — একটা বেছে নিন।
+
+---
+
+## ৯. "Blocked" ডিপ্লয়মেন্ট (আসল সমস্যা, ১২ নভেম্বর ২০২৬)
+
+Vercel ড্যাশবোর্ডে ডিপ্লয়মেন্টের অবস্থা **Blocked** দেখালে এবং
+`vercel inspect <url>` বললে:
+
+> The deployment was blocked because Vercel couldn't find a Git account for the
+> commit author.
+
+কারণ: গিট কমিটের author ইমেইল Vercel/GitHub অ্যাকাউন্টের সাথে যুক্ত নয়।
+এই প্রকল্পে কমিট হচ্ছিল `FIWFH Owner <tanjilamim904@gmail.com>` দিয়ে, কিন্তু
+Vercel অ্যাকাউন্টের GitHub ইমেইল `jubyarmolla87@gmail.com` — তাই প্রতিটি
+push ব্লক হচ্ছিল, সাইট ৮ ঘণ্টা পুরোনো বিল্ডেই ছিল।
+
+**সমাধান (একবারই):**
+
+```bash
+git config user.name  "jubyarmolla87-dev"
+git config user.email "jubyarmolla87@gmail.com"
+git commit --amend --no-edit --reset-author   # যদি শেষ কমিটই ব্লকড হয়
+git push --force-with-lease origin main
+```
+
+নতুন কমিট থেকে ডিপ্লয় স্বাভাবিকভাবে Ready হবে। যাচাই:
+
+```bash
+npx vercel ls
+npx vercel inspect <deployment-url>
+```

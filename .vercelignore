@@ -1,0 +1,7 @@
+# Files Vercel does not need to upload.
+# The site itself is built from src/ + public/ into dist/, so test output,
+# screenshots and the downloaded image cache can stay local.
+docs/screenshots
+.cache
+tests
+.github

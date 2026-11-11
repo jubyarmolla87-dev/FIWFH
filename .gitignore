@@ -28,3 +28,6 @@ Thumbs.db
 
 # test output
 coverage/
+
+# Vercel CLI link data (per-machine)
+.vercel

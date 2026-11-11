@@ -1,0 +1,246 @@
+/**
+ * FIWFH — live deployment audit.
+ *
+ * qa-visual.mjs and qa-interaction.mjs test the local build. This script tests
+ * the site people actually visit, because a correct `dist/` does not prove a
+ * correct deployment: headers can be lost, canonical URLs can point at the wrong
+ * host, and an old build can be serving the old code.
+ *
+ * Usage:  node scripts/qa-live.mjs [https://fiwfh.vercel.app]
+ * Output: console report; exit code 1 if any check fails.
+ */
+
+import { chromium } from 'playwright';
+
+const BASE = (process.argv[2] ?? 'https://fiwfh.vercel.app').replace(/\/$/, '');
+const HOST = new URL(BASE).host;
+
+const results = [];
+const check = (name, ok, detail = '') => results.push({ name, ok, detail });
+
+const get = async (path) => {
+  const res = await fetch(`${BASE}${path}`, { redirect: 'follow' });
+  const body = await res.text();
+  return { status: res.status, headers: res.headers, body };
+};
+
+/* ------------------------------------------------------------ HTTP surface */
+
+async function surfaceChecks() {
+  const routes = [
+    '/',
+    '/bn/',
+    '/en/',
+    '/jobs/',
+    '/bn/jobs/',
+    '/en/jobs/',
+    '/verified/',
+    '/help/',
+    '/contact/',
+    '/privacy/',
+    '/guides/',
+    '/en/guides/01-official-cost-check/',
+    '/en/jobs/demo-nurse-japan/',
+    '/rss.xml',
+    '/robots.txt',
+  ];
+
+  const bad = [];
+  for (const route of routes) {
+    const { status } = await get(route);
+    if (status !== 200) bad.push(`${route} → ${status}`);
+  }
+  check('every required route answers 200', bad.length === 0, bad.join(', '));
+
+  const missing = await get('/definitely-not-a-real-page-xyz/');
+  check('unknown URLs return 404', missing.status === 404, String(missing.status));
+}
+
+/* ------------------------------------------------- canonical / OG / hreflang */
+
+async function metadataChecks() {
+  for (const path of ['/', '/bn/', '/en/']) {
+    const { body } = await get(path);
+    const canonical = body.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? '';
+    const ogUrl = body.match(/property="og:url" content="([^"]+)"/)?.[1] ?? '';
+    const hreflangs = [...body.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)];
+
+    const wrong = [];
+    if (new URL(canonical || BASE).host !== HOST) wrong.push(`canonical → ${canonical}`);
+    if (ogUrl && new URL(ogUrl).host !== HOST) wrong.push(`og:url → ${ogUrl}`);
+    for (const [, code, href] of hreflangs) {
+      if (new URL(href).host !== HOST) wrong.push(`hreflang ${code} → ${href}`);
+    }
+    check(
+      `canonical/OG/hreflang point at ${HOST} (${path})`,
+      wrong.length === 0,
+      wrong.join('; '),
+    );
+  }
+
+  const rss = await get('/rss.xml');
+  const rssHosts = [...new Set([...rss.body.matchAll(/https?:\/\/[^<\s"]+/g)].map((m) => {
+    try {
+      return new URL(m[0]).host;
+    } catch {
+      return '';
+    }
+  }))].filter((h) => h && h !== 'www.w3.org');
+  check(
+    'RSS item links point at the live host',
+    rssHosts.every((h) => h === HOST),
+    rssHosts.join(', '),
+  );
+}
+
+/* ------------------------------------------------------------------ headers */
+
+async function headerChecks() {
+  const { headers } = await get('/en/');
+  const required = [
+    'x-content-type-options',
+    'x-frame-options',
+    'referrer-policy',
+    'permissions-policy',
+  ];
+  const missing = required.filter((h) => !headers.get(h));
+  check('security headers are served', missing.length === 0, `missing: ${missing.join(', ') || 'none'}`);
+}
+
+/* -------------------------------------------------------------- index state */
+
+async function indexingChecks() {
+  const { body } = await get('/en/');
+  const robots = (body.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? '').toLowerCase();
+  const noindex = robots.includes('noindex');
+  const sitemap = await get('/sitemap-index.xml');
+  const hasSitemap = sitemap.status === 200;
+
+  check(
+    'indexing state is coherent (noindex ⇔ no sitemap)',
+    noindex !== hasSitemap,
+    `noindex=${noindex} sitemap=${sitemap.status}`,
+  );
+  check(
+    'demo labelling is visible while demo records are published',
+    /demo/i.test(body),
+    noindex ? 'demo mode' : 'check manually',
+  );
+}
+
+/* -------------------------------------------------------------------- links */
+
+async function linkChecks() {
+  const seen = new Set(['/', '/bn/', '/en/']);
+  const bad = [];
+  for (const start of ['/', '/bn/', '/en/']) {
+    const { body } = await get(start);
+    for (const [, raw] of body.matchAll(/href="([^"#?]+)/g)) {
+      if (raw.startsWith('//') || raw.startsWith('/_')) continue;
+      if (raw.startsWith('http')) {
+        const u = new URL(raw);
+        if (u.host !== HOST) continue;
+        seen.add(u.pathname);
+      } else if (raw.startsWith('/')) {
+        seen.add(raw);
+      }
+    }
+  }
+
+  const list = [...seen].slice(0, 160);
+  for (let i = 0; i < list.length; i += 10) {
+    const batch = list.slice(i, i + 10);
+    const statuses = await Promise.all(
+      batch.map(async (p) => {
+        try {
+          return { p, s: (await fetch(`${BASE}${p}`, { redirect: 'follow' })).status };
+        } catch {
+          return { p, s: 0 };
+        }
+      }),
+    );
+    for (const { p, s } of statuses) if (s !== 200) bad.push(`${p} → ${s}`);
+  }
+
+  check(`${list.length} crawled links resolve`, bad.length === 0, bad.slice(0, 8).join(', '));
+}
+
+/* ------------------------------------------------- browser render + features */
+
+async function browserChecks(browser) {
+  for (const width of [390, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
+
+    await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+    const state = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
+      noAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).length,
+      h1: document.querySelectorAll('h1').length,
+    }));
+    check(`no horizontal overflow at ${width}px`, !state.overflow);
+    check(`no broken or alt-less images at ${width}px`, state.broken === 0 && state.noAlt === 0,
+      `broken=${state.broken} noAlt=${state.noAlt}`);
+    check(`single h1 at ${width}px`, state.h1 === 1, String(state.h1));
+    check(`no console or network errors at ${width}px`, errors.length === 0, errors.slice(0, 2).join(' | '));
+    await context.close();
+  }
+
+  /* --- dark mode and language filter on the live site ------------------- */
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+
+  const toggle = page.locator('[data-theme-toggle]');
+  if ((await toggle.count()) === 0) {
+    check('dark-mode toggle is deployed', false, 'not found on the live page');
+  } else {
+    await toggle.click();
+    await page
+      .waitForFunction(() => document.documentElement.dataset.theme === 'dark', null, { timeout: 3000 })
+      .catch(() => {});
+    const applied = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    check('dark-mode toggle is deployed and works', applied === 'dark', String(applied));
+    await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+    const persisted = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    check('the theme choice persists on reload', persisted === 'dark', String(persisted));
+  }
+
+  await page.goto(`${BASE}/en/jobs/?language=ja`, { waitUntil: 'load' });
+  const filter = await page.evaluate(() => ({
+    hasSelect: Boolean(document.getElementById('f-language')),
+    value: document.getElementById('f-language')?.value ?? null,
+    cards: document.querySelectorAll('[data-job-card]:not([hidden])').length,
+  }));
+  check(
+    'language filter is deployed and pre-applied from the URL',
+    filter.hasSelect && filter.value === 'ja' && filter.cards >= 1,
+    JSON.stringify(filter),
+  );
+
+  await context.close();
+}
+
+/* -------------------------------------------------------------------- main */
+
+const browser = await chromium.launch();
+try {
+  await surfaceChecks();
+  await metadataChecks();
+  await headerChecks();
+  await indexingChecks();
+  await linkChecks();
+  await browserChecks(browser);
+} finally {
+  await browser.close();
+}
+
+console.log(`Live audit of ${BASE}\n`);
+for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? `  — ${r.detail}` : ''}`);
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} live checks passed.`);
+if (failed.length) process.exitCode = 1;
