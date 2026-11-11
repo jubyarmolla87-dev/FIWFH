@@ -1,11 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, countLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
 import { loadSite } from '../utils/content';
+import { flagSrc } from '../data/images';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -19,32 +20,45 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
 <MainLayout lang={lang} path="countries" title={title}>
   <div class="container">
     <Breadcrumbs
-      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+      items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
     />
-    <h1>{title}</h1>
-    <p class="muted">
-      {lang === 'en'
-        ? 'Every country we currently cover. More countries are added as verified listings appear.'
-        : 'আমরা এখন যেসব দেশ কভার করি। নতুন যাচাইকৃত চাকরি যোগ হলে নতুন দেশও যুক্ত হবে।'}
-    </p>
+
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Coverage' : 'কভারেজ'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">{t(lang, 'page.countriesIntro')}</p>
+      <div class="page-facts">
+        <span class="chip">{countLabel(lang, COUNTRIES.length, 'country')}</span>
+        <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
+      </div>
+    </div>
 
     {
       REGIONS.map((r) => {
         const list = COUNTRIES.filter((c) => c.region === r.id);
         return (
-          <section class="section">
+          <section class="section section-tight">
             <div class="section-head">
               <h2>{lang === 'en' ? r.nameEn : r.nameBn}</h2>
+              <a class="link-more" href={localePath(lang, `regions/${r.id}`)}>
+                {t(lang, 'home.regionLink')} →
+              </a>
             </div>
             <div class="grid grid-3">
               {list.map((c) => {
                 const n = jobs.filter((j) => j.data.country === c.id).length;
                 return (
                   <a class="region-card" href={localePath(lang, `countries/${c.slug}`)}>
-                    <h3>{lang === 'en' ? c.nameEn : c.nameBn}</h3>
-                    <span class="region-count">
-                      {n > 0 ? `${n} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection')}
-                    </span>
+                    <div class="region-body">
+                      <h3>
+                        <img class="job-flag" src={flagSrc(c.code)} alt="" width="24" height="17" loading="lazy" />
+                        {lang === 'en' ? c.nameEn : c.nameBn}
+                      </h3>
+                      <p>{lang === 'en' ? c.descriptionEn : c.descriptionBn}</p>
+                      <span class:list={['region-count', n === 0 ? 'is-empty' : '']}>
+                        {n > 0 ? countLabel(lang, n, 'job') : t(lang, 'notice.emptySection')}
+                      </span>
+                    </div>
                   </a>
                 );
               })}

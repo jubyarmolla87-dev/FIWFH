@@ -13,16 +13,18 @@
 |---|---|
 | Local implementation | ✅ Complete |
 | TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints |
-| Unit tests | ✅ 24 / 24 passing |
+| Unit tests | ✅ 36 / 36 passing |
 | Production build | ✅ 208 pages |
-| Internal link + policy check | ✅ 9164 links, 0 problems |
+| Internal link + policy check | ✅ 10,544 links, 0 problems |
+| Visual browser testing | ✅ 105 Chromium renders (8 widths × 3 languages), 0 problems |
+| Image assets | ✅ 20 CC0 photos, 14 flags, 10 original SVG guide illustrations |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
+| Redesign branch | ✅ `fiwfh-visual-redesign` (not yet merged) |
 | GitHub remote | ⏳ Awaiting owner (private repo `FIWFH`) |
 | Cloudflare Pages deploy | ⏳ Awaiting owner |
 | Custom domain | ⏳ Not purchased (deliberate) |
 | Real verified job listings | ⏳ None yet — only 12 clearly labelled DEMO records |
 | Google Forms (contact/report) | ⏳ Not configured — email fallback active |
-| Visual browser testing | ⚠️ Not completed (in-app browser could not reach localhost) |
 
 ---
 
@@ -38,6 +40,8 @@
 8. **Guides, FAQ, forms, legal pages** — 10 guides + 8 static pages
 9. **Expiry, SEO, security** — review windows, canonical, hreflang, `_headers`
 10. **Testing & deployment preparation** — tests, integrity script, docs
+11. **Visual redesign** — design tokens, photography, guide art, 10 redesigned
+    page types, 105-render Playwright QA (see `docs/REDESIGN_REPORT_BN.md`)
 
 ---
 
@@ -47,11 +51,15 @@
 astro.config.mjs, package.json, tsconfig.json, .env.example, .gitignore
 AGENTS.md, README.md, PROJECT_STATUS.md, CHANGELOG.md
 public/            favicon.svg, og-default.png, _headers
-scripts/           generate-og.mjs, check-links.mjs
-tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs
+public/images/     20 CC0 photos (60 WebP variants), 14 flags, 10 guide SVGs
+scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
+                   make-guide-art.mjs, qa-visual.mjs
+tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs, i18n.test.mjs
 .github/workflows/ daily-rebuild.yml
-docs/              architecture, content, verification, deployment, privacy…
-src/data/          site, regions, countries, sectors, sources, pages
+docs/              architecture, content, verification, deployment, privacy,
+                   redesign report, beta testing, future updates, image sources
+docs/screenshots/  105 QA screenshots + QA_REPORT.md
+src/data/          site, regions, countries, sectors, sources, pages, images
 src/i18n/          ui.ts, routing.ts
 src/utils/         dates, jobs, salary, search, urls, policy, content
 src/components/    Header, Footer, JobCard, JobFilters, VerificationBadge…
@@ -70,9 +78,14 @@ src/content/guides/ 10 published guides
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
 - All 208 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (9164 checked).
+- Every internal link resolves (10,544 checked).
+- Every `<img>` carries an `alt` attribute; every referenced image file exists.
+- English pages contain no Bengali interface text (documented exemptions only).
+- English counts use correct singular/plural ("1 job", "12 jobs").
 - `JobPosting` structured data is emitted only for eligible real jobs (currently none).
 - No sitemap is generated while indexing is disabled.
+- 105 Chromium renders show no horizontal overflow, broken image, console error
+  or failed request.
 
 ---
 
@@ -86,11 +99,14 @@ src/content/guides/ 10 published guides
    BMET / BOESL / RAIMS with `urlConfirmed: false`. Confirm each URL before launch.
 4. **Git remote and deployment are owner actions.** See
    `docs/GITHUB_SETUP_BN.md` and `docs/CLOUDFLARE_DEPLOYMENT_BN.md`.
-5. **Visual QA pending.** Run `npm run preview` and check 360px, 375px, 768px
-   and 1280px manually.
+5. **Visual QA is Chromium-only.** 105 renders at 360–1440px pass, but real
+   devices, Safari, Firefox and screen readers have not been tested. See
+   `docs/BETA_TESTING_BN.md` §6.
 6. **Guide articles are Bengali only.** English guide pages carry an explicit
    notice and still show the Bengali article. Translating the 10 guides is the
    next content task; nothing is auto-translated.
+7. **The redesign is on `fiwfh-visual-redesign`.** `main` still points at the
+   pre-redesign state until the branch is merged.
 
 ---
 

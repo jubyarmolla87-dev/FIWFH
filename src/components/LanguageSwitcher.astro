@@ -15,7 +15,7 @@ const target = path === '404' ? '' : path;
 const alts = alternates(target);
 ---
 
-<div class="lang-switch" role="group" aria-label="Language / ভাষা">
+<div class="lang-switch" role="group" aria-label={t(lang, 'common.language')}>
   {
     LANGS.map((l) => (
       <a
@@ -23,6 +23,7 @@ const alts = alternates(target);
         aria-current={l === lang ? 'true' : undefined}
         hreflang={l === 'en' ? 'en' : 'bn-BD'}
         title={LANG_LABELS[l].long}
+        data-native-name={l === 'en' ? undefined : ''}
       >
         {l === 'mixed' ? 'বাংলা+EN' : l === 'bn' ? 'বাংলা' : 'EN'}
       </a>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t-03-agency-licence-check">
+  <title id="t-03-agency-licence-check">FIWFH guide illustration</title>
+  <defs>
+    <linearGradient id="bg-03-agency-licence-check" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBFCFD" />
+      <stop offset="1" stop-color="#E7EFF6" />
+    </linearGradient>
+    <linearGradient id="ink-03-agency-licence-check" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15803D" />
+      <stop offset="1" stop-color="#12304A" />
+    </linearGradient>
+    <pattern id="dots-03-agency-licence-check" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="1.6" fill="#12304A" opacity="0.055" />
+    </pattern>
+    <filter id="soft-03-agency-licence-check" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#12304A" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg-03-agency-licence-check)" />
+  <rect width="800" height="500" fill="url(#dots-03-agency-licence-check)" />
+
+  <!-- oversized outline motif -->
+  <circle cx="628" cy="96" r="152" fill="none" stroke="#15803D" stroke-width="1.5" opacity="0.2" />
+  <circle cx="628" cy="96" r="100" fill="#15803D" opacity="0.07" />
+  <path d="M0 424c126-62 236-62 358 0s250 60 442-8v84H0z" fill="#15803D" opacity="0.07" />
+
+  <!-- the "page" tile that carries the icon -->
+  <g filter="url(#soft-03-agency-licence-check)">
+    <rect x="150" y="96" width="300" height="308" rx="34" transform="rotate(-5 300 250)" fill="#FFFFFF" />
+  </g>
+  <rect x="150" y="96" width="300" height="308" rx="34" transform="rotate(-5 300 250)" fill="none" stroke="#15803D" stroke-width="1.5" opacity="0.16" />
+
+  <!-- abstract article lines: this is a guide, not a poster -->
+  <g fill="#12304A" opacity="0.13">
+    <rect x="520" y="286" width="196" height="12" rx="6" />
+    <rect x="520" y="316" width="164" height="12" rx="6" />
+    <rect x="520" y="346" width="180" height="12" rx="6" />
+  </g>
+  <rect x="520" y="246" width="86" height="12" rx="6" fill="#15803D" opacity="0.55" />
+
+  <!-- icon -->
+  <g transform="translate(300 250) scale(11.5) translate(-12 -12)" fill="none"
+     stroke="url(#ink-03-agency-licence-check)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3z" />
+      <path d="M8.5 12l2.6 2.6 4.4-5.2" />
+  </g>
+</svg>

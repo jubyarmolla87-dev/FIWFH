@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, countLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { loadSite } from '../utils/content';
 import { JOBS_PAGE_SIZE } from '../utils/policy';
@@ -32,12 +32,26 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
   <div class="container">
     <Breadcrumbs
       items={[
-        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
         { label: title },
       ]}
     />
 
-    <h1>{title}</h1>
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Job directory' : 'চাকরির তালিকা'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">{t(lang, 'page.jobsIntro')}</p>
+      <div class="page-facts">
+        <span class="chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16v13H4z" stroke="currentColor" stroke-width="1.7" />
+            <path d="M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+          {countLabel(lang, jobs.length, 'job')}
+        </span>
+        <span class="chip">{t(lang, 'home.factFree')}</span>
+      </div>
+    </div>
 
     <JobFilters lang={lang} currencies={currencies} />
 
@@ -45,9 +59,9 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       <span data-result-count aria-live="polite">
         {t(lang, 'common.results')}: {jobs.length}
       </span>
-      <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+      <div class="field sort-field">
         <label for="f-sort" class="mb-0">{t(lang, 'common.sort')}</label>
-        <select id="f-sort" name="sort" form="job-filters" style="min-height:36px;padding:4px 8px">
+        <select id="f-sort" name="sort" form="job-filters">
           <option value="newest">{t(lang, 'common.sortNewest')}</option>
           <option value="deadline">{t(lang, 'common.sortDeadline')}</option>
         </select>

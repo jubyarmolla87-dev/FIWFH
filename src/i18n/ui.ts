@@ -13,6 +13,7 @@ const D = {
   'nav.home': ['হোম | Home', 'হোম', 'Home'],
   'nav.jobs': ['চাকরি | Jobs', 'চাকরি', 'Jobs'],
   'nav.countries': ['দেশ | Countries', 'দেশ', 'Countries'],
+  'nav.regions': ['অঞ্চল | Regions', 'অঞ্চল', 'Regions'],
   'nav.sectors': ['পেশা | Sectors', 'পেশা', 'Sectors'],
   'nav.guides': ['গাইড | Guides', 'গাইড', 'Guides'],
   'nav.verified': ['যাচাই | Verification', 'যাচাই নীতি', 'Verification'],
@@ -26,8 +27,8 @@ const D = {
   // --------------------------------------------------------------- common
   'common.search': ['খুঁজুন | Search', 'খুঁজুন', 'Search'],
   'common.searchPlaceholder': [
-    'পেশা, দেশ বা কোম্পানি লিখুন… | Job, country or employer…',
-    'পেশা, দেশ বা কোম্পানি লিখুন…',
+    'পেশা, দেশ বা কোম্পানি…',
+    'পেশা, দেশ বা কোম্পানি…',
     'Job, country or employer…',
   ],
   'common.clear': ['মুছুন | Clear', 'মুছুন', 'Clear'],
@@ -180,6 +181,149 @@ const D = {
   'home.lastUpdate': ['সর্বশেষ আপডেট | Last updated', 'সর্বশেষ আপডেট', 'Last updated'],
   'home.viewAllJobs': ['সব চাকরি দেখুন | View all jobs', 'সব চাকরি দেখুন', 'View all jobs'],
 
+  // ------------------------------------------------ homepage (redesign v2)
+  'home.searchTitle': ['কী খুঁজছেন? | What are you looking for?', 'কী খুঁজছেন?', 'What are you looking for?'],
+  /* Short form for the hero field label: the long question wraps onto three
+     lines and pushes the whole search row out of alignment. */
+  'home.searchLabel': ['কী খুঁজছেন? | Keyword', 'কী খুঁজছেন?', 'Keyword'],
+  'home.searchHint': ['জনপ্রিয় খোঁজ | Popular searches', 'জনপ্রিয় খোঁজ', 'Popular searches'],
+  'home.factFree': ['কোনো ফি নেই', 'কোনো ফি নেই', 'No fees, ever'],
+  'home.factVerified': ['সোর্স যাচাই করা', 'সোর্স যাচাই করা', 'Sources checked'],
+  'home.factSource': ['মূল সোর্সের লিংক', 'মূল সোর্সের লিংক', 'Original source links'],
+  'home.photoCaption': [
+    'ছবি: প্রতীকী (CC0)। এটি কোনো নির্দিষ্ট চাকরি বা নিয়োগকর্তার ছবি নয়।',
+    'ছবি: প্রতীকী (CC0)। এটি কোনো নির্দিষ্ট চাকরি বা নিয়োগকর্তার ছবি নয়।',
+    'Illustrative photo (CC0). Not a specific vacancy or employer.',
+  ],
+  'home.regionLink': ['সুযোগ দেখুন | View opportunities', 'সুযোগ দেখুন', 'View opportunities'],
+  'home.sectorsTitle': ['জনপ্রিয় পেশা | Popular job sectors', 'জনপ্রিয় পেশা', 'Popular job sectors'],
+  'home.sectorsSub': [
+    'পেশা অনুযায়ী দেখুন কোন দেশে কী ধরনের কাজ বেশি পাওয়া যায়। | See which kinds of work are most common in each destination.',
+    'পেশা অনুযায়ী দেখুন কোন দেশে কী ধরনের কাজ বেশি পাওয়া যায়।',
+    'See which kinds of work are most common in each destination.',
+  ],
+  'home.sectorsAll': ['সব পেশা | All sectors', 'সব পেশা', 'All sectors'],
+  'home.latestSub': [
+    'নতুন ও সম্প্রতি যাচাই করা বিজ্ঞপ্তি আগে দেখানো হচ্ছে। | Newest and most recently checked listings first.',
+    'নতুন ও সম্প্রতি যাচাই করা বিজ্ঞপ্তি আগে দেখানো হচ্ছে।',
+    'Newest and most recently checked listings first.',
+  ],
+  'home.howSub': [
+    'আমরা চাকরি দিই না — তথ্য খুঁজে পাওয়া, যাচাই করা ও সরাসরি আবেদন করা সহজ করি।',
+    'আমরা চাকরি দিই না — তথ্য খুঁজে পাওয়া, যাচাই করা ও সরাসরি আবেদন করা সহজ করি।',
+    'We do not place workers. We make it easier to find, check and apply directly.',
+  ],
+  'home.trustSub': [
+    'এই চারটি নীতি আমাদের প্রতিটি পেজে প্রযোজ্য।',
+    'এই চারটি নীতি আমাদের প্রতিটি পেজে প্রযোজ্য।',
+    'These four rules apply on every page of this site.',
+  ],
+  'home.guidesTitle': ['মাইগ্রেশন গাইড | Migration guides', 'মাইগ্রেশন গাইড', 'Migration guides'],
+  'home.guidesSub': [
+    'আবেদনের আগে পড়ে নিন — এজেন্সি যাচাই, খরচ, কাগজপত্র ও প্রতারণা চেনার উপায়।',
+    'আবেদনের আগে পড়ে নিন — এজেন্সি যাচাই, খরচ, কাগজপত্র ও প্রতারণা চেনার উপায়।',
+    'Read before you apply — agency checks, official costs, documents and scam warning signs.',
+  ],
+  'home.guidesAll': ['সব গাইড | All guides', 'সব গাইড', 'All guides'],
+  'home.ctaTitle': [
+    'আজই শুরু করুন — সম্পূর্ণ ফ্রি | Start today, completely free',
+    'আজই শুরু করুন — সম্পূর্ণ ফ্রি',
+    'Start today, completely free',
+  ],
+  'home.ctaText': [
+    'চাকরি দেখুন, যাচাইয়ের নিয়ম বুঝে নিন, আর প্রতারণা এড়াতে গাইড পড়ুন। কোনো নিবন্ধন বা অ্যাকাউন্ট লাগবে না।',
+    'চাকরি দেখুন, যাচাইয়ের নিয়ম বুঝে নিন, আর প্রতারণা এড়াতে গাইড পড়ুন। কোনো নিবন্ধন বা অ্যাকাউন্ট লাগবে না।',
+    'Browse the jobs, understand how verification works, and read the safety guides. No sign-up and no account needed.',
+  ],
+  'home.ctaBrowse': ['চাকরি দেখুন | Browse jobs', 'চাকরি দেখুন', 'Browse jobs'],
+  'home.ctaGuides': ['গাইড পড়ুন | Read the guides', 'গাইড পড়ুন', 'Read the guides'],
+  'home.ctaVerification': ['যাচাই নীতি | Verification policy', 'যাচাই নীতি', 'Verification policy'],
+
+  // ---------------------------------------------------- shared page chrome
+  'page.jobsInSection': ['এই অংশে চাকরি | Jobs in this section', 'এই অংশে চাকরি', 'Jobs in this section'],
+  'page.countriesTitle': ['দেশসমূহ | Countries', 'দেশসমূহ', 'Countries'],
+  'page.sectorsHere': ['এই দেশে যেসব পেশা আছে | Sectors in this country', 'এই দেশে যেসব পেশা আছে', 'Sectors in this country'],
+  'page.officialSources': ['সরকারি সোর্স | Official sources', 'সরকারি সোর্স', 'Official sources'],
+  'page.relatedGuides': ['সম্পর্কিত গাইড | Related guides', 'সম্পর্কিত গাইড', 'Related guides'],
+  'page.countryCode': ['দেশ কোড | Country code', 'দেশ কোড', 'Country code'],
+  'page.coveredCountries': ['আমরা যেসব দেশ কভার করি | Countries covered', 'আমরা যেসব দেশ কভার করি', 'Countries covered'],
+  'page.countriesInRegion': [
+    'এই অঞ্চলের দেশগুলো | Countries in this region',
+    'এই অঞ্চলের দেশগুলো',
+    'Countries in this region',
+  ],
+  'page.guidesIntro': [
+    'আবেদনের আগে পড়ে নিন। এজেন্সি যাচাই, কাগজপত্র ও প্রতারণা চেনার বিষয়গুলো এখানে সহজ ভাষায় লেখা।',
+    'আবেদনের আগে পড়ে নিন। এজেন্সি যাচাই, কাগজপত্র ও প্রতারণা চেনার বিষয়গুলো এখানে সহজ ভাষায় লেখা।',
+    'Read before you apply. These guides explain how to check an agency, what documents you need and how to spot a scam.',
+  ],
+  'page.countriesIntro': [
+    'আমরা এখন যেসব দেশ কভার করি। নতুন যাচাইকৃত চাকরি যোগ হলে নতুন দেশও যুক্ত হবে।',
+    'আমরা এখন যেসব দেশ কভার করি। নতুন যাচাইকৃত চাকরি যোগ হলে নতুন দেশও যুক্ত হবে।',
+    'Every country we currently cover. More countries are added as verified listings appear.',
+  ],
+  'page.regionsIntro': [
+    'একটি অঞ্চল বেছে নিন — কোন দেশগুলো আছে এবং এখন কী কী চাকরি প্রকাশিত আছে দেখুন।',
+    'একটি অঞ্চল বেছে নিন — কোন দেশগুলো আছে এবং এখন কী কী চাকরি প্রকাশিত আছে দেখুন।',
+    'Choose a region to see the countries we cover and the jobs currently published.',
+  ],
+  'page.sectorsIntro': [
+    'পেশা অনুযায়ী দেখুন। সংখ্যাগুলো এখন প্রকাশিত চাকরির হিসাব।',
+    'পেশা অনুযায়ী দেখুন। সংখ্যাগুলো এখন প্রকাশিত চাকরির হিসাব।',
+    'Browse by occupation. Counts come from the jobs currently published.',
+  ],
+  'page.jobsIntro': [
+    'দেশ, পেশা, বেতন ও শেষ তারিখ দিয়ে ফিল্টার করুন। প্রতিটি চাকরির সাথে যাচাইয়ের স্তর ও মূল সোর্সের লিংক আছে।',
+    'দেশ, পেশা, বেতন ও শেষ তারিখ দিয়ে ফিল্টার করুন। প্রতিটি চাকরির সাথে যাচাইয়ের স্তর ও মূল সোর্সের লিংক আছে।',
+    'Filter by country, sector, salary and closing date. Every listing shows its verification level and the original source.',
+  ],
+  'page.notFoundTitle': ['পেজটি পাওয়া যায়নি | Page not found', 'পেজটি পাওয়া যায়নি', 'Page not found'],
+  'page.notFoundBody': [
+    'আপনি যে পেজটি খুঁজছেন সেটি নেই বা সরিয়ে ফেলা হয়েছে।',
+    'আপনি যে পেজটি খুঁজছেন সেটি নেই বা সরিয়ে ফেলা হয়েছে।',
+    'The page you are looking for does not exist or has been moved.',
+  ],
+  'page.breadcrumbHome': ['হোম | Home', 'হোম', 'Home'],
+
+  // ------------------------------------------------------------ job detail
+  'job.demoEmployer': ['নমুনা নিয়োগকর্তা (ডেমো)', 'নমুনা নিয়োগকর্তা (ডেমো)', 'Sample employer (demo)'],
+  'job.demoBanner': [
+    'এটি একটি ডেমো রেকর্ড — আসল চাকরির বিজ্ঞপ্তি নয়। কোনো আবেদন লিংক নেই এবং যাচাইয়ের স্তর দেখানো হয়েছে শুধু পরীক্ষার জন্য।',
+    'এটি একটি ডেমো রেকর্ড — আসল চাকরির বিজ্ঞপ্তি নয়। কোনো আবেদন লিংক নেই এবং যাচাইয়ের স্তর দেখানো হয়েছে শুধু পরীক্ষার জন্য।',
+    'This is a demo record, not a real vacancy. There is no application link and the verification level is shown for testing only.',
+  ],
+  'job.detailsTitle': ['চাকরির বিবরণ | Job details', 'চাকরির বিবরণ', 'Job details'],
+  'job.note': ['নোট | Note', 'নোট', 'Note'],
+  'job.opensAt': ['খুলবে | Opens', 'খুলবে', 'Opens'],
+  'job.noLink': ['যাচাইকৃত আবেদন লিংক নেই | No verified application link', 'যাচাইকৃত আবেদন লিংক নেই', 'No verified application link'],
+  'job.demoNoLink': ['ডেমো রেকর্ড — আবেদন লিংক নেই | Demo record — no application link', 'ডেমো রেকর্ড — আবেদন লিংক নেই', 'Demo record — no application link'],
+  'job.noFee': [
+    'এই তথ্যের জন্য আমরা কোনো টাকা নিই না। | We never charge you for this information.',
+    'এই তথ্যের জন্য আমরা কোনো টাকা নিই না।',
+    'We never charge you for this information.',
+  ],
+  'job.applyStep1': [
+    'নিচের মূল সোর্সে গিয়ে দেখুন চাকরিটি এখনো চালু আছে কি না।',
+    'নিচের মূল সোর্সে গিয়ে দেখুন চাকরিটি এখনো চালু আছে কি না।',
+    'Open the original source below and confirm the vacancy is still open.',
+  ],
+  'job.applyStep2': [
+    'বয়স, শিক্ষা, অভিজ্ঞতা ও ভাষার শর্ত মিলিয়ে নিন।',
+    'বয়স, শিক্ষা, অভিজ্ঞতা ও ভাষার শর্ত মিলিয়ে নিন।',
+    'Check the age, education, experience and language requirements.',
+  ],
+  'job.applyStep3': [
+    'উপরে তালিকাভুক্ত কাগজপত্র তৈরি করুন।',
+    'উপরে তালিকাভুক্ত কাগজপত্র তৈরি করুন।',
+    'Prepare the documents listed above.',
+  ],
+  'job.applyStep4': [
+    'শুধু অফিসিয়াল ঠিকানায় আবেদন করুন। কোনো ব্যক্তিকে হাতে টাকা দেবেন না।',
+    'শুধু অফিসিয়াল ঠিকানায় আবেদন করুন। কোনো ব্যক্তিকে হাতে টাকা দেবেন না।',
+    'Apply only at the official destination. Never pay an individual in cash.',
+  ],
+  'job.copyPrompt': ['লিংক কপি করুন | Copy link', 'লিংক কপি করুন', 'Copy link'],
+
   // ---------------------------------------------------------------- filters
   'filter.region': ['অঞ্চল | Region', 'অঞ্চল', 'Region'],
   'filter.country': ['দেশ | Country', 'দেশ', 'Country'],
@@ -191,6 +335,9 @@ const D = {
   'filter.verification': ['যাচাইয়ের স্তর | Verification', 'যাচাইয়ের স্তর', 'Verification'],
   'filter.deadline': ['শেষ তারিখ | Closing date', 'শেষ তারিখ', 'Closing date'],
   'filter.any': ['সব | Any', 'সব', 'Any'],
+  /* The hero search is narrow, so its "all" option drops the second language
+     instead of truncating to "সব | Ar" in a 150px select. */
+  'filter.anyShort': ['সব', 'সব', 'Any'],
   'filter.active': ['শুধু চালু চাকরি | Active only', 'শুধু চালু চাকরি', 'Active only'],
 
   // --------------------------------------------------------------- notices
@@ -244,11 +391,22 @@ const D = {
     'বাংলা পেজে দেখুন',
     'Open the Bengali page',
   ],
+  'guide.minRead': ['মিনিট পড়া | min read', 'মিনিট পড়া', 'min read'],
+  'guide.readGuide': ['গাইডটি পড়ুন | Read the guide', 'গাইডটি পড়ুন', 'Read the guide'],
+  'guide.bnOnlyBadge': ['শুধু বাংলায় | Bengali only', 'শুধু বাংলায়', 'Bengali only'],
+  'guide.disclaimer': [
+    'এই গাইড সাধারণ তথ্য, আইনি পরামর্শ নয়। সর্বশেষ নিয়ম সবসময় সংশ্লিষ্ট সরকারি সংস্থা থেকে যাচাই করুন।',
+    'এই গাইড সাধারণ তথ্য, আইনি পরামর্শ নয়। সর্বশেষ নিয়ম সবসময় সংশ্লিষ্ট সরকারি সংস্থা থেকে যাচাই করুন।',
+    'This guide is general information, not legal advice. Always confirm the current rule with the official authority.',
+  ],
 
   // --------------------------------------------------------------- footer
   'footer.quickLinks': ['দ্রুত লিংক | Quick links', 'দ্রুত লিংক', 'Quick links'],
   'footer.policies': ['নীতি | Policies', 'নীতি', 'Policies'],
   'footer.contact': ['যোগাযোগ | Contact', 'যোগাযোগ', 'Contact'],
+  'footer.explore': ['ঘুরে দেখুন | Explore', 'ঘুরে দেখুন', 'Explore'],
+  'footer.aboutUs': ['আমাদের সম্পর্কে | About FIWFH', 'আমাদের সম্পর্কে', 'About FIWFH'],
+  'footer.emailLabel': ['ইমেইল | Email', 'ইমেইল', 'Email'],
   'footer.rights': ['সব তথ্য সাধারণ মানুষের জন্য। | Information for everyone.', 'সব তথ্য সাধারণ মানুষের জন্য।', 'Information for everyone.'],
   'footer.disclaimerShort': [
     'FIWFH কোনো রিক্রুটমেন্ট এজেন্সি নয় এবং ইউজারদের কাছ থেকে কোনো টাকা নেয় না।',
@@ -263,6 +421,21 @@ export function t(lang: Lang, key: UIKey): string {
   const entry = D[key];
   if (!entry) return String(key);
   return lang === 'mixed' ? entry[0] : lang === 'bn' ? entry[1] : entry[2];
+}
+
+/**
+ * Header navigation labels.
+ *
+ * `mixed` mode would normally use the bilingual "চাকরি | Jobs" form, but the
+ * header carries eight links and that form pushes the last one off screen
+ * between 1024px and 1440px. The nav therefore uses the Bengali label in
+ * `mixed` mode; the rest of the page stays bilingual and the language switcher
+ * is always one click away. Mobile menus have room, so they use `t()`.
+ */
+export function navLabel(lang: Lang, key: UIKey): string {
+  const entry = D[key];
+  if (!entry) return String(key);
+  return lang === 'en' ? entry[2] : entry[1];
 }
 
 /** Bilingual helper used where a label needs both languages at once. */
@@ -290,4 +463,42 @@ export type JobType = keyof typeof JOB_TYPE_KEYS;
 export function jobTypeLabel(lang: Lang, id: string): string {
   const key = (JOB_TYPE_KEYS as Record<string, UIKey | undefined>)[id];
   return key ? t(lang, key) : id;
+}
+
+/* ------------------------------------------------------------------ counts */
+
+type CountKind = 'job' | 'country' | 'sector' | 'guide' | 'region';
+
+/**
+ * Bengali does not inflect nouns for number, English does. Centralising the
+ * rule here is what stops "1 jobs" from ever reaching a page again.
+ */
+const COUNT_NOUNS: Record<CountKind, { bn: string; en: [string, string] }> = {
+  job: { bn: 'চাকরি', en: ['job', 'jobs'] },
+  country: { bn: 'দেশ', en: ['country', 'countries'] },
+  sector: { bn: 'পেশা', en: ['sector', 'sectors'] },
+  guide: { bn: 'গাইড', en: ['guide', 'guides'] },
+  region: { bn: 'অঞ্চল', en: ['region', 'regions'] },
+};
+
+/**
+ * "1 job" / "12 jobs" in English, "১টি চাকরি" style in Bengali.
+ * Latin digits are used in both modes because they read better for numbers.
+ */
+export function countLabel(lang: Lang, n: number, kind: CountKind): string {
+  const noun = COUNT_NOUNS[kind];
+  if (lang === 'en') return `${n} ${n === 1 ? noun.en[0] : noun.en[1]}`;
+  return `${n}টি ${noun.bn}`;
+}
+
+/** "5 days left" / "1 day left" / "৫ দিন বাকি". */
+export function daysLeftLabel(lang: Lang, n: number): string {
+  if (lang === 'en') return `${n} ${n === 1 ? 'day' : 'days'} left`;
+  return `${n} দিন বাকি`;
+}
+
+/** Reading time for a guide body, rounded up and never below one minute. */
+export function readingTimeLabel(lang: Lang, words: number): string {
+  const minutes = Math.max(1, Math.round(words / 180));
+  return `${minutes} ${t(lang, 'guide.minRead')}`;
 }

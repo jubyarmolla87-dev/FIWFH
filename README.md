@@ -14,11 +14,12 @@
 |---|---|
 | Framework | Astro 5 (static output) |
 | ভাষা | TypeScript (strict) |
-| ডিজাইন | সাধারণ CSS (custom properties) |
+| ডিজাইন | সাধারণ CSS (custom properties) + ডিজাইন টোকেন |
+| ছবি | CC0 ফটোগ্রাফ → WebP, নিজে আঁকা SVG ইলাস্ট্রেশন |
 | কনটেন্ট | Markdown + Astro Content Collections + Zod |
 | ইন্টারঅ্যাকশন | Vanilla JavaScript (কোনো framework নয়) |
 | হোস্টিং | Cloudflare Pages (ফ্রি) |
-| টেস্ট | `node --test` |
+| টেস্ট | `node --test` + Playwright (Chromium) |
 
 কোনো ডেটাবেস, ব্যাকএন্ড, লগইন বা পেমেন্ট নেই।
 
@@ -36,11 +37,14 @@ npm run dev          # http://localhost:4321
 
 ```powershell
 npm run check        # TypeScript + Astro diagnostics (0 error হতে হবে)
-npm test             # ইউনিট টেস্ট
-npm run build        # dist/ তৈরি
-npm run check:links  # ভাঙা লিংক ও নীতি যাচাই
+npm test             # ইউনিট টেস্ট (৩৬টি)
+npm run build        # dist/ তৈরি (২০৮ পেজ)
+npm run check:links  # ভাঙা লিংক, ভাষা, alt ও সংখ্যা-ব্যাকরণ
+node scripts/qa-visual.mjs   # ১০৫টি বাস্তব ব্রাউজার রেন্ডার + স্ক্রিনশট
 npm run preview      # বিল্ড করা সাইট লোকালি দেখুন
 ```
+
+বিস্তারিত ফলাফল: [`docs/BETA_TESTING_BN.md`](docs/BETA_TESTING_BN.md)।
 
 ## ফোল্ডার
 
@@ -48,14 +52,18 @@ npm run preview      # বিল্ড করা সাইট লোকালি
 src/
   content/jobs/     প্রতিটি চাকরি = একটি .md ফাইল
   content/guides/   গাইড আর্টিকেল
-  data/             site, regions, countries, sectors, sources, pages
+  data/             site, regions, countries, sectors, sources, pages, images
   i18n/             তিন ভাষার টেক্সট ও রাউটিং
   utils/            তারিখ, eligibility, বেতন, সার্চ, URL (সব টেস্টেড)
   components/       Header, Footer, JobCard, JobFilters…
   layouts/          MainLayout, ArticleLayout
   views/            প্রতিটি পেজের আসল কোড
   pages/            রাউট (catch-all + 404 + robots + rss)
+  styles/           global.css — পুরো ডিজাইন সিস্টেম
+public/images/      ফটো, পতাকা ও গাইড ইলাস্ট্রেশন (সব লোকাল)
+scripts/            ছবি আনা, গাইড আর্ট, লিংক চেক, Playwright QA
 docs/               সব নির্দেশনা (বাংলায়)
+docs/screenshots/   QA স্ক্রিনশট ও রিপোর্ট
 tests/              ইউনিট টেস্ট
 ```
 

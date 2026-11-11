@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t, jobTypeLabel } from '../i18n/ui';
+import { t, jobTypeLabel, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { getCountry } from '../data/countries';
 import { getSector } from '../data/sectors';
@@ -12,6 +12,7 @@ import { isExpired, needsReview, type JobRecord } from '../utils/jobs';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import { dateInZone } from '../utils/dates';
 import { externalHost, isSafeExternalUrl, withUtm } from '../utils/urls';
+import { flagSrc } from '../data/images';
 import VerificationBadge from '../components/VerificationBadge.astro';
 import WarningBox from '../components/WarningBox.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -35,6 +36,7 @@ const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : d.
 const title = lang === 'en' ? d.title.en : d.title.bn;
 const summary = lang === 'en' ? d.summary.en : d.summary.bn;
 const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
+const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
 
 const today = dateInZone(OPERATIONAL_TIMEZONE);
 const expired = isExpired(d, today);
@@ -145,7 +147,7 @@ const jsonLd = structuredDataEligible
   <div class="container">
     <Breadcrumbs
       items={[
-        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
         { label: t(lang, 'nav.jobs'), href: localePath(lang, 'jobs') },
         { label: countryName, href: localePath(lang, `countries/${d.country}`) },
         { label: title },
@@ -163,42 +165,43 @@ const jsonLd = structuredDataEligible
       </div>
     )}
     {d.demo && (
-      <div class="alert alert-info" role="note">
+      <div class="alert alert-warning" role="note">
         <strong>DEMO</strong>
-        {t(lang, 'notice.demo')}
+        {t(lang, 'job.demoBanner')}
       </div>
     )}
 
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
-      <VerificationBadge level={d.verification} lang={lang} withLabel />
-      <span class="badge badge-type">{jobTypeLabel(lang, d.jobType)}</span>
-      {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
-      {d.demo && <span class="badge badge-demo">DEMO</span>}
-    </div>
+    <div class="page-head">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+        {d.demo ? (
+          <span class="badge badge-demo">DEMO</span>
+        ) : (
+          <VerificationBadge level={d.verification} lang={lang} withLabel />
+        )}
+        <span class="badge badge-type">{jobTypeLabel(lang, d.jobType)}</span>
+        {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
+      </div>
 
-    <h1>{title}</h1>
-    <p class="muted" style="margin-bottom:4px">
-      <strong style="color:var(--navy)">{d.employerName}</strong>
-      {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
-    </p>
-    <p class="small muted">
-      {countryName}{city ? `, ${city}` : ''} · {sectorName}
-    </p>
+      <h1>{title}</h1>
+
+      <p class="page-lede" style="margin-bottom:8px">
+        <strong style="color:var(--navy)">{employer}</strong>
+        {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
+      </p>
+
+      <div class="page-facts">
+        <span class="chip">
+          {country && <img class="job-flag" src={flagSrc(country.code)} alt="" width="18" height="13" loading="lazy" />}
+          {countryName}{city ? `, ${city}` : ''}
+        </span>
+        <span class="chip">{sectorName}</span>
+        <span class="chip">{regionName}</span>
+      </div>
+    </div>
 
     <div class="job-layout">
       <div class="job-main">
-        <!-- summary -->
-        <section class="panel">
-          <h2>{t(lang, 'job.overview')}</h2>
-          <p>{summary}</p>
-          {d.skills.length > 0 && (
-            <p class="small muted mb-0">
-              {d.skills.map((s) => (lang === 'en' ? s.en : s.bn)).join(' · ')}
-            </p>
-          )}
-        </section>
-
-        <!-- salary -->
+        <!-- salary first: it is what people look for -->
         <div class="salary-box">
           {salary ? (
             <>
@@ -208,16 +211,23 @@ const jsonLd = structuredDataEligible
           ) : (
             <span class="missing">{t(lang, 'common.notSpecified')}</span>
           )}
-          {rateNote && (
-            <p class="small muted mb-0" style="margin-top:6px">
-              {rateNote}
-            </p>
-          )}
+          {rateNote && <p class="small muted mb-0" style="margin-top:6px">{rateNote}</p>}
         </div>
+
+        <!-- summary -->
+        <section class="panel">
+          <h2>{t(lang, 'job.overview')}</h2>
+          <p style="margin-bottom:0">{summary}</p>
+          {d.skills.length > 0 && (
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+              {d.skills.map((s) => <span class="chip">{lang === 'en' ? s.en : s.bn}</span>)}
+            </div>
+          )}
+        </section>
 
         <!-- overview -->
         <section class="panel">
-          <h2>{lang === 'en' ? 'Job details' : 'চাকরির বিবরণ'}</h2>
+          <h2>{t(lang, 'job.detailsTitle')}</h2>
           <dl class="dl">
             <div><dt>{t(lang, 'job.country')}</dt><dd>{countryName}</dd></div>
             {d.city && <div><dt>{t(lang, 'job.city')}</dt><dd>{city}</dd></div>}
@@ -264,17 +274,17 @@ const jsonLd = structuredDataEligible
         <section class="panel">
           <h2>{t(lang, 'job.application')}</h2>
 
-          <dl class="dl" style="margin-bottom:12px">
+          <dl class="dl" style="margin-bottom:14px">
             <div>
               <dt>{t(lang, 'job.deadline')}</dt>
               <dd>
                 {d.deadline
-                  ? `${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` · ${left} ${t(lang, 'job.daysLeft')}` : ''}`
+                  ? `${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` · ${daysLeftLabel(lang, left)}` : ''}`
                   : notSpecified}
               </dd>
             </div>
             {d.deadlineNote && (
-              <div><dt>{lang === 'en' ? 'Note' : 'নোট'}</dt><dd>{lang === 'en' ? d.deadlineNote.en : d.deadlineNote.bn}</dd></div>
+              <div><dt>{t(lang, 'job.note')}</dt><dd>{lang === 'en' ? d.deadlineNote.en : d.deadlineNote.bn}</dd></div>
             )}
             <div><dt>{t(lang, 'job.bmet')}</dt><dd>{d.bmetNote ? (lang === 'en' ? d.bmetNote.en : d.bmetNote.bn) : notSpecified}</dd></div>
             <div><dt>{t(lang, 'job.govtCost')}</dt><dd>{d.govtCostNote ? (lang === 'en' ? d.govtCostNote.en : d.govtCostNote.bn) : notSpecified}</dd></div>
@@ -282,19 +292,19 @@ const jsonLd = structuredDataEligible
 
           {d.documents.length > 0 && (
             <>
-              <h3 style="font-size:.92rem;margin-top:8px">{t(lang, 'job.documents')}</h3>
+              <h3>{t(lang, 'job.documents')}</h3>
               <ul class="small">
                 {d.documents.map((doc) => <li>{lang === 'en' ? doc.en : doc.bn}</li>)}
               </ul>
             </>
           )}
 
-          <h3 style="font-size:.92rem">{t(lang, 'job.applicationSteps')}</h3>
+          <h3>{t(lang, 'job.applicationSteps')}</h3>
           <ol class="small">
-            <li>{t(lang, 'home.step2')} — {lang === 'en' ? 'open the original source below and confirm the vacancy is still open.' : 'নিচের মূল সোর্সে গিয়ে দেখুন চাকরিটি এখনো চালু আছে কি না।'}</li>
-            <li>{t(lang, 'home.step3')} — {lang === 'en' ? 'check age, education, experience and language requirements.' : 'বয়স, শিক্ষা, অভিজ্ঞতা ও ভাষার শর্ত মিলিয়ে নিন।'}</li>
-            <li>{lang === 'en' ? 'Prepare the documents listed above.' : 'উপরে তালিকাভুক্ত কাগজপত্র তৈরি করুন।'}</li>
-            <li>{lang === 'en' ? 'Apply only at the official destination. Never pay an individual in cash.' : 'শুধু অফিসিয়াল ঠিকানায় আবেদন করুন। কোনো ব্যক্তিকে হাতে টাকা দেবেন না।'}</li>
+            <li>{t(lang, 'job.applyStep1')}</li>
+            <li>{t(lang, 'job.applyStep2')}</li>
+            <li>{t(lang, 'job.applyStep3')}</li>
+            <li>{t(lang, 'job.applyStep4')}</li>
           </ol>
 
           {d.applicationNote && (
@@ -307,7 +317,11 @@ const jsonLd = structuredDataEligible
         <section class="verify-card">
           <h2>{t(lang, 'verify.title')}</h2>
           <div class="verify-meta">
-            <VerificationBadge level={d.verification} lang={lang} withLabel />
+            {d.demo ? (
+              <span class="badge badge-demo">DEMO</span>
+            ) : (
+              <VerificationBadge level={d.verification} lang={lang} withLabel />
+            )}
             <span>{t(lang, 'verify.lastVerified')}: {formatDate(d.lastVerifiedAt, lang)}</span>
             <span>{t(lang, 'verify.reviewDue')}: {formatDate(d.reviewDueAt ?? d.lastVerifiedAt, lang)}</span>
           </div>
@@ -357,7 +371,7 @@ const jsonLd = structuredDataEligible
           >
             Telegram
           </a>
-          <button class="btn btn-outline btn-sm" type="button" data-copy={pageUrl}>
+          <button class="btn btn-outline btn-sm" type="button" data-copy={pageUrl} data-copy-label={t(lang, 'job.copyPrompt')}>
             {t(lang, 'common.copyLink')}
           </button>
           <a class="btn btn-outline btn-sm" href={localePath(lang, 'report')}>
@@ -374,24 +388,18 @@ const jsonLd = structuredDataEligible
               {t(lang, 'common.apply')}
             </a>
           ) : (
-            <span class="btn btn-primary btn-block" aria-disabled="true">
+            <span class="btn btn-block btn-disabled" aria-disabled="true">
               {expired ? t(lang, 'job.closed') : t(lang, 'common.apply')}
             </span>
           )}
           <p class="domain">
             {applyUrl
-              ? `${lang === 'en' ? 'Opens' : 'খুলবে'}: ${externalHost(applyUrl)}`
+              ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
               : d.demo
-                ? lang === 'en'
-                  ? 'Demo record — no application link.'
-                  : 'ডেমো রেকর্ড — আবেদন লিংক নেই।'
-                : lang === 'en'
-                  ? 'No verified application link available.'
-                  : 'যাচাইকৃত আবেদন লিংক নেই।'}
+                ? t(lang, 'job.demoNoLink')
+                : t(lang, 'job.noLink')}
           </p>
-          <p class="small muted" style="margin:8px 0 0;text-align:center">
-            {lang === 'en' ? 'We never charge you for this information.' : 'এই তথ্যের জন্য আমরা কোনো টাকা নিই না।'}
-          </p>
+          <p class="small muted" style="margin:8px 0 0;text-align:center">{t(lang, 'job.noFee')}</p>
         </div>
 
         {related.length > 0 && (
@@ -419,7 +427,7 @@ const jsonLd = structuredDataEligible
           btn.textContent = original;
         }, 1500);
       } catch {
-        window.prompt('Copy link', text);
+        window.prompt(btn.dataset.copyLabel ?? 'Copy link', text);
       }
     });
   });

@@ -3,6 +3,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
 import { localePath } from '../i18n/routing';
+import { t } from '../i18n/ui';
 import type { StaticPage as StaticPageData } from '../data/pages';
 import { formatDate } from '../utils/dates';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -37,14 +38,19 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
 ---
 
 <MainLayout lang={lang} path={page.slug} title={title} description={description}>
-  <div class="container">
+  <div class="container-narrow">
     <Breadcrumbs
-      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+      items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
     />
-    <h1>{title}</h1>
-    <p class="small muted">
-      {lang === 'en' ? 'Updated' : 'আপডেট'}: {formatDate(page.updatedAt, lang)}
-    </p>
+
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Information' : 'তথ্য'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">{description}</p>
+      <div class="page-facts">
+        <span class="chip">{lang === 'en' ? 'Updated' : 'আপডেট'}: {formatDate(page.updatedAt, lang)}</span>
+      </div>
+    </div>
 
     <div class="prose">
       <Fragment set:html={body} />
@@ -87,6 +93,9 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
                   </p>
                 </div>
                 <a class="btn btn-primary" href={mailto}>{lang === 'en' ? 'Send an email' : 'ইমেইল পাঠান'}</a>
+                <p class="small muted" style="margin-top:12px">
+                  {SITE.email}
+                </p>
               </>
             )}
           </div>

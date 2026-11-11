@@ -63,6 +63,13 @@ for (const file of htmlFiles) {
   if (html.includes('[object Object]')) errors.push(`${rel}: leaked [object Object]`);
   if (/>undefined</.test(html)) errors.push(`${rel}: leaked literal "undefined"`);
 
+  // --- image accessibility ----------------------------------------------
+  for (const img of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\balt="/.test(img[0])) {
+      errors.push(`${rel}: <img> without alt — ${img[0].slice(0, 90)}`);
+    }
+  }
+
   // --- internal link checks ---------------------------------------------
   for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const url = match[1];
@@ -81,6 +88,50 @@ for (const file of htmlFiles) {
 const forbidden = ['jobs/_draft-example', 'jobs/_level-c-example'];
 for (const path of forbidden) {
   if (existsSync(join(dist, path))) errors.push(`policy violation: ${path} was published`);
+}
+
+// --- language leak checks ------------------------------------------------
+// An English page must not contain Bengali interface text. Two page types are
+// exempt because Bengali there is the actual content, not a translation bug:
+// the guide bodies (deliberately Bengali-only) and job detail pages (the
+// original source title and source notes are quoted verbatim).
+const BENGALI = /[\u0980-\u09FF]/;
+const BENGALI_ALLOWED = [/^en\/guides\/[^/]+\/index\.html$/, /^en\/jobs\/[^/]+\/index\.html$/];
+
+for (const file of htmlFiles) {
+  const rel = relative(dist, file).replace(/\\/g, '/');
+  if (!rel.startsWith('en/')) continue;
+  if (BENGALI_ALLOWED.some((re) => re.test(rel))) continue;
+
+  const html = readFileSync(file, 'utf8');
+  /* Three things are stripped before scanning, and all are deliberate:
+     - the language switcher names each language in its own script;
+     - `data-*` attributes are a machine-readable search index, not content;
+     - ৳ (U+09F3) is the Taka currency symbol, not Bengali prose. It stays in
+       the English approximate-salary line because that is the currency readers
+       convert to. */
+  const scannable = html
+    .replace(/<a\b[^>]*data-native-name[^>]*>[\s\S]*?<\/a>/g, '')
+    .replace(/\sdata-[a-z-]+="[^"]*"/g, '')
+    .replace(/৳/g, '');
+  const hit = BENGALI.exec(scannable);
+  if (hit) {
+    const snippet = scannable
+      .slice(Math.max(0, hit.index - 70), hit.index + 40)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    errors.push(`${rel}: Bengali text on an English page — …${snippet}…`);
+  }
+}
+
+// "1 jobs" and friends: number grammar must be correct in English mode.
+for (const file of htmlFiles) {
+  const rel = relative(dist, file).replace(/\\/g, '/');
+  if (!rel.startsWith('en/')) continue;
+  const html = readFileSync(file, 'utf8');
+  const bad = html.match(/\b1 (jobs|countries|sectors|guides|regions|days left)\b/);
+  if (bad) errors.push(`${rel}: wrong number grammar — "${bad[0]}"`);
 }
 
 const jobsIndex = join(dist, 'jobs', 'index.html');

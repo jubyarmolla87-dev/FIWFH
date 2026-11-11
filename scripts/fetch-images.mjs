@@ -1,0 +1,588 @@
+/**
+ * FIWFH — image asset pipeline.
+ *
+ * Downloads the curated, licence-verified photographs, crops them to the exact
+ * aspect ratios used by the layouts, and writes responsive WebP variants into
+ * `public/images/`. Also downloads country flag assets and regenerates
+ * `docs/IMAGE_ASSET_SOURCES.md` from the single source of truth below.
+ *
+ * Usage:  node scripts/fetch-images.mjs
+ *
+ * Every asset here is CC0 / public-domain. Nothing is hotlinked at runtime:
+ * the site only ever serves the files this script writes into public/images/.
+ */
+
+import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const OUT = path.join(ROOT, "public", "images");
+/* Downloaded originals are a build cache, not site assets. Keeping them outside
+   public/ means they are never copied into dist/ and never deployed. */
+const CACHE = path.join(ROOT, ".cache", "images");
+
+const UA = "FIWFH-asset-pipeline/1.0 (+https://fiwfh.pages.dev)";
+
+/**
+ * Photo set.
+ *  group    — output subdirectory
+ *  widths   — responsive widths to emit (WebP)
+ *  ratio    — crop aspect ratio (width / height)
+ */
+const PHOTOS = [
+  {
+    id: "hero",
+    group: "hero",
+    widths: [768, 1280],
+    ratio: 16 / 9,
+    quality: 74,
+    alt: {
+      bn: "নির্মাণকর্মীরা কাজের সাইটে নিরাপত্তা হেলমেট পরে দাঁড়িয়ে আছেন",
+      en: "Construction workers wearing safety helmets standing together on a work site",
+    },
+    title: "Builders construction site",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/6022306/photo-image-public-domain-person-mountain",
+    source:
+      "https://images.rawpixel.com/image_1300/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2Zya2VtcHRlbl9zaXRlX2NvbnN0cnVjdGlvbl93b3JrZXJzXzAtaW1hZ2Uta3liYjc4ZncuanBn.jpg",
+    use: "Homepage hero photograph (international workforce theme).",
+  },
+  {
+    id: "region-middle-east",
+    group: "regions",
+    widths: [480, 800],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "দুবাই শহরের আকাশরেখা — মধ্যপ্রাচ্যের গন্তব্যস্থলের প্রতীকী ছবি",
+      en: "Dubai city skyline, an illustrative view of a Middle East destination",
+    },
+    title: "Dubai city skyline",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5905208/dubai-city-skyline-free-public-domain-cc0-photo",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvcHg4MzMxOTktaW1hZ2Uta3d2dXl1ZHYuanBn.jpg",
+    use: "Middle East region card and region page header.",
+  },
+  {
+    id: "region-europe",
+    group: "regions",
+    widths: [480, 800],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "ওয়ারশ শহরের আকাশরেখা — ইউরোপের গন্তব্যস্থলের প্রতীকী ছবি",
+      en: "Warsaw skyline, an illustrative view of a European destination",
+    },
+    title: "Warsaw skyline, Poland",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5917396/photo-image-public-domain-free-city",
+    source:
+      "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2Zyc2tpdHRlcnBob3RvMDAxNDgtaW1hZ2Uta3d2d3ZwNnMuanBn.jpg",
+    use: "Europe region card and region page header.",
+  },
+  {
+    id: "region-asia",
+    group: "regions",
+    widths: [480, 800],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "সিঙ্গাপুর শহরের আকাশরেখা — এশিয়ার গন্তব্যস্থলের প্রতীকী ছবি",
+      en: "Singapore skyline, an illustrative view of an Asian destination",
+    },
+    title: "Singapore skyline",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5915024/photo-image-public-domain-free-city",
+    source:
+      "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTAwNDQzMC1pbWFnZS1rd3Z3aDczOC5qcGc.jpg",
+    use: "Asia region card and region page header.",
+  },
+  {
+    id: "sector-construction",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "নির্মাণ সাইটে কাজ করা শ্রমিক",
+      en: "Construction worker on a building site",
+    },
+    title: "Construction site worker",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5927506/photo-image-public-domain-construction-free",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJ1bnNwbGFzaDE4NDA3LWltYWdlLWt3dnloemp2LmpwZw.jpg",
+    use: "Construction sector card.",
+  },
+  {
+    id: "sector-welding",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "ধাতু ওয়েল্ডিং করার সময় স্পার্ক ছড়াচ্ছে",
+      en: "Welder working on metal with sparks flying",
+    },
+    title: "Welder crafting metal sparks",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5969941/welder",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxNjg2Ny1pbWFnZS1rd3lzZGI1ci5qcGc.jpg",
+    use: "Welding sector card.",
+  },
+  {
+    id: "sector-manufacturing",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "কারখানার উৎপাদন লাইনে কাজ চলছে",
+      en: "Factory production line in operation",
+    },
+    title: "Factory production line",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5964269/free-public-domain-cc0-photo",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDEzOTQwLWltYWdlLWt3eXJpcGpmLmpwZw.jpg",
+    use: "Manufacturing sector card.",
+  },
+  {
+    id: "sector-healthcare",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "হাসপাতালের করিডোরে হুইলচেয়ার",
+      en: "Wheelchair in a hospital corridor",
+    },
+    title: "Wheelchair Hospital",
+    provider: "StockSnap.io",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Direct Media",
+    page: "https://stocksnap.io/photo/wheelchair-hospital-M38DGA9LK7",
+    source: "https://cdn.stocksnap.io/img-thumbs/960w/M38DGA9LK7.jpg",
+    use: "Healthcare sector card.",
+  },
+  {
+    id: "sector-caregiving",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "বৃদ্ধ ব্যক্তির যত্ন নেওয়ার দৃশ্য",
+      en: "Caregiving scene with an elderly person",
+    },
+    title: "Elderly care",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5963988/free-public-domain-cc0-photo",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDI4NTc4LWltYWdlLWt3eXJpamwwLmpwZw.jpg",
+    use: "Caregiving sector card.",
+  },
+  {
+    id: "sector-hospitality",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "রেস্তোরাঁয় পরিবেশনের কাজ",
+      en: "Restaurant service work",
+    },
+    title: "Restaurant service",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/5963864/free-public-domain-cc0-photo",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDQ4MzY4LWltYWdlLWt3eXJoNnp2LmpwZw.jpg",
+    use: "Hospitality sector card.",
+  },
+  {
+    id: "sector-agriculture",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "গমের খেতে হারভেস্টার দিয়ে ফসল কাটা হচ্ছে",
+      en: "Wheat field being harvested with a combine harvester",
+    },
+    title: "Wheat harvest in Uttar Pradesh",
+    provider: "WordPress Photo Directory",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Mohammad Shoeb Ansari",
+    page: "https://wordpress.org/photos/photo/94868902cd/",
+    source: "https://pd.w.org/2025/08/94868902cd42b5356.76260588-2048x1152.jpg",
+    use: "Agriculture sector card.",
+  },
+  {
+    id: "sector-it",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "কম্পিউটারে প্রোগ্রামিং করার কাজ",
+      en: "Programmer working at a computer",
+    },
+    title: "Computer programmer",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Free-Photos from Pixabay",
+    page: "https://commons.wikimedia.org/w/index.php?curid=99618818",
+    source: "https://upload.wikimedia.org/wikipedia/commons/1/15/ComputerProgrammer.jpg",
+    use: "IT and technology sector card.",
+  },
+  {
+    id: "sector-electrical",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "ট্রাফিক সিগন্যালের বৈদ্যুতিক যন্ত্রপাতি ইনস্টল করছেন একজন টেকনিশিয়ান",
+      en: "Technician installing electrical equipment in a traffic signal cabinet",
+    },
+    title: "Electrical equipment installation",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/9658862/image-person-public-domain-man",
+    source:
+      "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsNDA4NDE1MjY1NDAtaW1hZ2UuanBn.jpg",
+    use: "Electrical sector card.",
+  },
+  {
+    id: "sector-driving",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "বাসচালকের আসন থেকে সামনের রাস্তার দৃশ্য",
+      en: "View from a bus driver's seat over the road ahead",
+    },
+    title: "Bus driver seat view, Okinawa",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Naha Mama Pavilionz",
+    page: "https://commons.wikimedia.org/w/index.php?curid=159242820",
+    source:
+      "https://upload.wikimedia.org/wikipedia/commons/e/ee/JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_Naha_shuttle_bus_view_from_Chatan_city_to_%E9%82%A3%E9%9C%B8%E6%A9%9F%E5%A0%B4_Naha_Airport_via_%E5%9C%8B%E9%81%9358%E8%99%9F_National_Route_morning_1128am_January_2025_R12S_bus_driver_seat.jpg",
+    use: "Driving sector card.",
+  },
+  {
+    id: "sector-plumbing",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "শিল্প ভবনের ভেতরে পাইপ ও ভালভের ইনস্টলেশন",
+      en: "Industrial pipework and valves installed inside a plant room",
+    },
+    title: "Hydraulic systems pipework",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/3370633/free-photo-image-hydraulic-pipes-pipeline",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvZmwzNzQ5NjQ3NTc4MS1pbWFnZS1rcHFrOHVwcS5qcGc.jpg",
+    use: "Plumbing sector card.",
+  },
+  {
+    id: "sector-nursing",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "নার্সিং ইউনিফর্ম পরা একজন নার্স ট্যাবলেট হাতে কাজ করছেন",
+      en: "A nurse in scrubs working with a tablet",
+    },
+    title: "Female nurse",
+    provider: "StockSnap.io",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Direct Media",
+    page: "https://stocksnap.io/photo/female-nurse-XYNYITNTU1",
+    source: "https://cdn.stocksnap.io/img-thumbs/960w/XYNYITNTU1.jpg",
+    use: "Nursing sector card.",
+  },
+  {
+    id: "sector-factory-work",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "গুদামে ফর্কলিফট ও কার্টনের বাক্স",
+      en: "Forklift and stacked cartons inside a warehouse",
+    },
+    title: "Warehouse operations",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "U.S. Department of Agriculture",
+    page: "https://www.rawpixel.com/image/3306110/free-photo-image-warehouse-box",
+    source:
+      "https://images.rawpixel.com/image_1300/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw0OTcwNDcwMzE2OC1wdWJsaWMtaW1hZ2Uta293czg0MGcuanBn.jpg",
+    use: "Factory and warehouse sector card.",
+  },
+  {
+    id: "sector-hotel-restaurant",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "পেশাদার রেস্তোরাঁর রান্নাঘরে বাবুর্চিরা কাজ করছেন",
+      en: "Chefs working in a professional restaurant kitchen",
+    },
+    title: "Restaurant kitchen",
+    provider: "StockSnap.io",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Michael Browning",
+    page: "https://stocksnap.io/photo/restaurant-kitchen-0HCMIT272C",
+    source: "https://cdn.stocksnap.io/img-thumbs/960w/0HCMIT272C.jpg",
+    use: "Hotel and restaurant sector card.",
+  },
+  {
+    id: "sector-domestic-work",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "কাঠের মেঝে পরিষ্কার করার জন্য মপ",
+      en: "A mop resting on a wooden floor being cleaned",
+    },
+    title: "Mop and floor cleaning",
+    provider: "StockSnap.io",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Michal Jarmoluk",
+    page: "https://stocksnap.io/photo/mop-sweeping-J4C1WJDMMU",
+    source: "https://cdn.stocksnap.io/img-thumbs/960w/J4C1WJDMMU.jpg",
+    use: "Domestic and cleaning work sector card.",
+  },
+  {
+    id: "sector-other",
+    group: "sectors",
+    widths: [320, 640],
+    ratio: 4 / 3,
+    quality: 72,
+    alt: {
+      bn: "কর্মশালায় ড্রিল মেশিন ও যন্ত্রপাতি",
+      en: "A drill press and tools on a workshop bench",
+    },
+    title: "Workbench machinery",
+    provider: "StockSnap.io",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Lisa Fotios",
+    page: "https://stocksnap.io/photo/workbench-machinery-RKR8CFTODQ",
+    source: "https://cdn.stocksnap.io/img-thumbs/960w/RKR8CFTODQ.jpg",
+    use: "Generic trades sector card (\"Other\").",
+  },
+];
+
+/** ISO 3166-1 alpha-2 codes for every country the site lists. */
+const FLAGS = ["sa", "ae", "qa", "kw", "om", "bh", "de", "pl", "ro", "hr", "jp", "kr", "my", "sg"];
+
+const FLAG_NAMES = {
+  sa: "Saudi Arabia",
+  ae: "United Arab Emirates",
+  qa: "Qatar",
+  kw: "Kuwait",
+  om: "Oman",
+  bh: "Bahrain",
+  de: "Germany",
+  pl: "Poland",
+  ro: "Romania",
+  hr: "Croatia",
+  jp: "Japan",
+  kr: "South Korea",
+  my: "Malaysia",
+  sg: "Singapore",
+};
+
+async function download(url) {
+  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function emitPhoto(photo) {
+  const dir = path.join(OUT, photo.group);
+  await mkdir(dir, { recursive: true });
+  await mkdir(CACHE, { recursive: true });
+
+  const srcFile = path.join(CACHE, `${photo.id}-source.jpg`);
+  let buf;
+  if (existsSync(srcFile)) {
+    buf = await readFile(srcFile);
+  } else {
+    buf = await download(photo.source);
+    await writeFile(srcFile, buf);
+  }
+
+  const meta = await sharp(buf).metadata();
+  const height = Math.round(photo.widths[0] / photo.ratio);
+
+  for (const width of photo.widths) {
+    const out = path.join(dir, `${photo.id}-${width}.webp`);
+    await sharp(buf)
+      .resize(width, Math.round(width / photo.ratio), { fit: "cover", position: "attention" })
+      .webp({ quality: photo.quality, effort: 5 })
+      .toFile(out);
+  }
+
+  // Baseline placeholder-free fallback: the widest variant doubles as the
+  // plain `src`, so every <img> always has a real file behind it.
+  const widest = photo.widths[photo.widths.length - 1];
+  const fallback = path.join(dir, `${photo.id}.webp`);
+  await sharp(buf)
+    .resize(widest, Math.round(widest / photo.ratio), { fit: "cover", position: "attention" })
+    .webp({ quality: photo.quality, effort: 5 })
+    .toFile(fallback);
+
+  return { ...photo, sourceWidth: meta.width, sourceHeight: meta.height, cropHeight: height };
+}
+
+async function emitFlags() {
+  const dir = path.join(OUT, "flags");
+  await mkdir(dir, { recursive: true });
+  const done = [];
+  for (const code of FLAGS) {
+    const file = path.join(dir, `${code}.png`);
+    if (!existsSync(file)) {
+      await writeFile(file, await download(`https://flagcdn.com/w160/${code}.png`));
+    }
+    done.push(code);
+  }
+  return done;
+}
+
+function sourcesDoc(results, flags) {
+  const rows = results
+    .map(
+      (p) => `| \`${p.group}/${p.id}\` | ${p.title} | ${p.creator} | ${p.license} | [${p.provider}](${p.page}) | ${p.use} |`
+    )
+    .join("\n");
+
+  const flagRows = flags
+    .map(
+      (c) =>
+        `| \`flags/${c}.png\` | ${FLAG_NAMES[c]} | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |`
+    )
+    .join("\n");
+
+  return `# ছবি ও ভিজ্যুয়াল অ্যাসেটের সূত্র (Image Asset Sources)
+
+এই ফাইলে FIWFH ওয়েবসাইটে ব্যবহৃত প্রতিটি ডাউনলোড করা ভিজ্যুয়াল অ্যাসেটের উৎস ও লাইসেন্স লিপিবদ্ধ আছে।
+সব ছবি **CC0 1.0 (Public Domain Dedication)** — বাণিজ্যিক ব্যবহারসহ যেকোনো উদ্দেশ্যে অবাধে ব্যবহারযোগ্য,
+অ্যাট্রিবিউশন বাধ্যতামূলক নয়। তবুও স্বচ্ছতার জন্য স্রষ্টা ও উৎসের নাম এখানে সংরক্ষণ করা হয়েছে।
+
+> নিয়ম: কোনো ছবি হটলিংক করা হয় না। ওয়েবসাইট শুধু \`public/images/\`-এ থাকা ফাইল পরিবেশন করে।
+> সব ছবি WebP-তে রূপান্তরিত, নির্দিষ্ট অনুপাতে ক্রপ করা এবং একাধিক রেসপন্সিভ প্রস্থে সংরক্ষিত।
+
+## ফটোগ্রাফি
+
+| ফাইল | শিরোনাম | স্রষ্টা | লাইসেন্স | উৎস পৃষ্ঠা | ব্যবহার |
+| --- | --- | --- | --- | --- | --- |
+${rows}
+
+## পতাকা (Flags)
+
+পতাকা রাষ্ট্রীয় প্রতীক, সাধারণত কপিরাইট-মুক্ত। এগুলো [flagcdn.com](https://flagcdn.com/) থেকে
+ISO 3166-1 alpha-2 কোড অনুযায়ী \`w160\` আকারে ডাউনলোড করা হয়েছে এবং দেশের কার্ড/হেডারে ছোট ব্যাজ হিসেবে ব্যবহৃত হয়।
+
+| ফাইল | দেশ | উৎস | লাইসেন্স | ব্যবহার |
+| --- | --- | --- | --- | --- |
+${flagRows}
+
+## নিজে তৈরি করা SVG ইলাস্ট্রেশন
+
+গাইড কার্ডের থাম্বনেইল এবং কয়েকটি সেকশন আইকন **মূল SVG** হিসেবে \`public/images/guides/\` ও
+\`src/components/icons/\`-এ রাখা হয়েছে। এগুলো কোনো তৃতীয় পক্ষের কাজ নয়, তাই কোনো বাহ্যিক
+লাইসেন্স বা অ্যাট্রিবিউশন প্রয়োজন নেই।
+
+## নতুন ছবি যোগ করার নিয়ম
+
+1. ছবিটি অবশ্যই CC0, পাবলিক ডোমেইন বা স্পষ্টভাবে বাণিজ্যিক ব্যবহারের অনুমতিপ্রাপ্ত হতে হবে।
+2. ওয়াটারমার্কযুক্ত, নকল বা সন্দেহজনক উৎসের ছবি ব্যবহার করা যাবে না।
+3. \`scripts/fetch-images.mjs\`-এর \`PHOTOS\` তালিকায় এন্ট্রি যোগ করুন (উৎস URL, লাইসেন্স, alt টেক্সট)।
+4. \`node scripts/fetch-images.mjs\` চালান — এটি WebP ভ্যারিয়েন্ট তৈরি করে এবং এই ফাইলটি নিজে থেকেই হালনাগাদ করে।
+5. ছবির বিষয়বস্তু যেন পাশের তথ্যের সাথে সাংঘর্ষিক না হয় তা চোখে দেখে যাচাই করুন।
+
+_এই ফাইলটি \`scripts/fetch-images.mjs\` দ্বারা স্বয়ংক্রিয়ভাবে তৈরি হয়। হাতে সম্পাদনা করলে পরবর্তী রানে মুছে যাবে।_
+`;
+}
+
+async function main() {
+  await mkdir(OUT, { recursive: true });
+
+  const results = [];
+  for (const photo of PHOTOS) {
+    process.stdout.write(`  ${photo.group}/${photo.id} ... `);
+    const info = await emitPhoto(photo);
+    results.push(info);
+    console.log(`ok (${info.sourceWidth}x${info.sourceHeight} → ${info.widths.join("/")})`);
+  }
+
+  process.stdout.write("  flags ... ");
+  const flags = await emitFlags();
+  console.log(`ok (${flags.length})`);
+
+  await writeFile(path.join(ROOT, "docs", "IMAGE_ASSET_SOURCES.md"), sourcesDoc(results, flags), "utf8");
+  console.log("  docs/IMAGE_ASSET_SOURCES.md updated");
+
+  const total = results.reduce((n, p) => n + p.widths.length + 1, 0) + flags.length;
+  console.log(`\nDone. ${total} files written to public/images/.`);
+}
+
+main().catch((err) => {
+  console.error("\nImage pipeline failed:", err.message);
+  process.exit(1);
+});

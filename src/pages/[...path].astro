@@ -94,10 +94,22 @@ export const getStaticPaths = (async () => {
         description: lang === 'en' ? g.data.description.en : g.data.description.bn,
         updatedAt: g.data.updatedAt,
         lastCheckedAt: g.data.lastCheckedAt,
+        /* Used for the reading-time estimate on the guide cards. */
+        words: (g.body ?? '').trim().split(/\s+/).filter(Boolean).length,
       })),
     });
     for (const guide of guides) {
-      add(lang, `guides/${guide.id}`, { page: 'guide', guide });
+      add(lang, `guides/${guide.id}`, {
+        page: 'guide',
+        guide,
+        related: guides
+          .filter((g) => g.id !== guide.id)
+          .slice(0, 3)
+          .map((g) => ({
+            slug: g.id,
+            title: lang === 'en' ? g.data.title.en : g.data.title.bn,
+          })),
+      });
     }
 
     for (const staticPage of STATIC_PAGES) {

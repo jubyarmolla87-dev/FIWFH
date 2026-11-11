@@ -1,15 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, countLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
+import { SECTORS } from '../data/sectors';
 import { loadSite } from '../utils/content';
 import { latestUpdateDate } from '../utils/jobs';
 import { HOME_LATEST_COUNT } from '../utils/policy';
 import { formatDate } from '../utils/dates';
+import { PHOTOS, photoSrc, photoSrcset, photoAlt, sectorPhoto, regionPhoto, guideArt } from '../data/images';
 import JobCard from '../components/JobCard.astro';
 import WarningBox from '../components/WarningBox.astro';
 
@@ -22,39 +25,152 @@ const { jobs } = await loadSite();
 const latest = jobs.slice(0, HOME_LATEST_COUNT);
 const updated = latestUpdateDate(jobs);
 
+/* Real counts only: everything below is derived from published, eligible jobs. */
 const regionCards = REGIONS.map((r) => ({
   ...r,
   count: jobs.filter((j) => j.data.region === r.id).length,
-  countries: COUNTRIES.filter((c) => c.region === r.id).length,
+  photo: regionPhoto(r.id),
 }));
 
+/* Sectors are chosen from the data, not from a hand-written list: a homepage
+   that advertises "healthcare" while hiding the sectors that actually have
+   listings is worse than useless. Sectors with published jobs come first,
+   ordered by how many listings they have; if the site has no jobs at all the
+   section falls back to the canonical order so it never renders empty. */
+const countedSectors = SECTORS.map((s) => ({
+  ...s,
+  count: jobs.filter((j) => j.data.sector === s.id).length,
+  photo: sectorPhoto(s.id),
+}));
+const populatedSectors = countedSectors
+  .filter((s) => s.count > 0)
+  .sort((a, b) => b.count - a.count || a.order - b.order);
+const sectorCards = (populatedSectors.length > 0 ? populatedSectors : countedSectors).slice(0, 8);
+
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.status === 'published')
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3)
+  .map((g) => ({
+    slug: g.id,
+    title: lang === 'en' ? g.data.title.en : g.data.title.bn,
+    description: lang === 'en' ? g.data.description.en : g.data.description.bn,
+    updatedAt: g.data.updatedAt,
+  }));
+
+const hero = PHOTOS.hero!;
 const searchAction = localePath(lang, 'jobs');
+
+const quickCountries = COUNTRIES.filter((c) => ['saudi-arabia', 'uae', 'qatar', 'malaysia', 'japan'].includes(c.id));
+
+const trustItems = [
+  { title: t(lang, 'home.trust1'), text: lang === 'en' ? 'No fees, no subscription, no hidden charge for job seekers.' : 'কোনো ফি নেই, সাবস্ক্রিপশন নেই, চাকরিপ্রার্থীর কাছে লুকানো খরচ নেই।' },
+  { title: t(lang, 'home.trust2'), text: lang === 'en' ? 'We publish information only. We never place or select workers.' : 'আমরা শুধু তথ্য প্রকাশ করি। আমরা কাউকে নিয়োগ বা বাছাই করি না।' },
+  { title: t(lang, 'home.trust3'), text: lang === 'en' ? 'A verified listing is not a visa or a job offer.' : 'যাচাইকৃত বিজ্ঞপ্তি মানে ভিসা বা চাকরির নিশ্চয়তা নয়।' },
+  { title: t(lang, 'home.trust4'), text: lang === 'en' ? 'Every listing links back to the employer or official source.' : 'প্রতিটি বিজ্ঞপ্তি নিয়োগকর্তা বা সরকারি সোর্সে ফিরে যায়।' },
+];
 ---
 
 <MainLayout lang={lang} path="" title={SITE.brand} description={lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn}>
   <!-- ---------------------------------------------------------------- hero -->
   <section class="hero">
-    <div class="container">
-      <span class="hero-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8L12 3z" fill="currentColor" />
-        </svg>
-        {t(lang, 'home.freeNotice')}
-      </span>
-      <h1>{t(lang, 'home.heroTitle')}</h1>
-      <p>{t(lang, 'home.heroSubtitle')}</p>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8L12 3z" fill="currentColor" />
+          </svg>
+          {t(lang, 'home.freeNotice')}
+        </span>
 
-      <form class="search-form" action={searchAction} method="get" role="search">
-        <label class="visually-hidden" for="hero-q">{t(lang, 'common.search')}</label>
-        <input
-          id="hero-q"
-          type="search"
-          name="q"
-          placeholder={t(lang, 'common.searchPlaceholder')}
-          autocomplete="off"
+        <h1>{t(lang, 'home.heroTitle')}</h1>
+        <p class="hero-lede">{t(lang, 'home.heroSubtitle')}</p>
+
+        <form class="hero-search" action={searchAction} method="get" role="search">
+          <div class="hero-search-grid">
+            <div class="field field-query">
+              <label for="hero-q">{t(lang, 'home.searchLabel')}</label>
+              <input
+                id="hero-q"
+                type="search"
+                name="q"
+                placeholder={t(lang, 'common.searchPlaceholder')}
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label for="hero-country">{t(lang, 'filter.country')}</label>
+              <select id="hero-country" name="country">
+                <option value="">{t(lang, 'filter.anyShort')}</option>
+                {COUNTRIES.map((c) => <option value={c.id}>{lang === 'en' ? c.nameEn : c.nameBn}</option>)}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="hero-sector">{t(lang, 'filter.sector')}</label>
+              <select id="hero-sector" name="sector">
+                <option value="">{t(lang, 'filter.anyShort')}</option>
+                {SECTORS.map((s) => <option value={s.id}>{lang === 'en' ? s.nameEn : s.nameBn}</option>)}
+              </select>
+            </div>
+
+            <button class="btn btn-primary" type="submit">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              {t(lang, 'common.search')}
+            </button>
+          </div>
+        </form>
+
+        <div class="search-hint">
+          <span>{t(lang, 'home.searchHint')}:</span>
+          {quickCountries.map((c) => (
+            <a class="chip" href={localePath(lang, `countries/${c.slug}`)}>
+              {lang === 'en' ? c.nameEn : c.nameBn}
+            </a>
+          ))}
+        </div>
+
+        <ul class="hero-facts">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {t(lang, 'home.factFree')}
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3z" stroke="currentColor" stroke-width="1.8" />
+              <path d="M8.6 12l2.4 2.4 4.4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {t(lang, 'home.factVerified')}
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+            {t(lang, 'home.factSource')}
+          </li>
+        </ul>
+      </div>
+
+      <figure class="hero-media">
+        <img
+          src={photoSrc(hero)}
+          srcset={photoSrcset(hero)}
+          sizes="(min-width: 960px) 560px, 100vw"
+          width="1280"
+          height="720"
+          alt={photoAlt(hero, lang)}
+          fetchpriority="high"
+          decoding="async"
         />
-        <button class="btn btn-primary" type="submit">{t(lang, 'common.search')}</button>
-      </form>
+        <figcaption>{t(lang, 'home.photoCaption')}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -62,19 +178,83 @@ const searchAction = localePath(lang, 'jobs');
     <!-- ------------------------------------------------------- region cards -->
     <section class="section" aria-labelledby="regions-title">
       <div class="section-head">
-        <h2 id="regions-title">{t(lang, 'home.regionsTitle')}</h2>
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Destinations' : 'গন্তব্য'}</span>
+          <h2 id="regions-title">{t(lang, 'home.regionsTitle')}</h2>
+        </div>
+        <a class="link-more" href={localePath(lang, 'regions')}>{t(lang, 'common.viewAll')} →</a>
       </div>
+
       <div class="grid grid-3">
         {
           regionCards.map((r) => (
             <a class="region-card" href={localePath(lang, `regions/${r.id}`)}>
-              <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
-              <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
-              <span class="region-count">
-                {r.count > 0
-                  ? `${r.count} ${lang === 'en' ? 'jobs' : 'চাকরি'}`
-                  : t(lang, 'notice.emptySection')}
-              </span>
+              <figure>
+                <img
+                  src={photoSrc(r.photo)}
+                  srcset={photoSrcset(r.photo)}
+                  sizes="(min-width: 768px) 360px, 100vw"
+                  width="800"
+                  height="600"
+                  alt={photoAlt(r.photo, lang)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="region-body">
+                <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
+                <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
+                <span class:list={['region-count', r.count === 0 ? 'is-empty' : '']}>
+                  {r.count > 0
+                    ? countLabel(lang, r.count, 'job')
+                    : t(lang, 'notice.emptySection')}
+                </span>
+                <span class="region-link">
+                  {t(lang, 'home.regionLink')}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ sectors -->
+    <section class="section" aria-labelledby="sectors-title">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Occupations' : 'পেশা'}</span>
+          <h2 id="sectors-title">{t(lang, 'home.sectorsTitle')}</h2>
+          <p class="section-sub">{t(lang, 'home.sectorsSub')}</p>
+        </div>
+        <a class="link-more" href={localePath(lang, 'sectors')}>{t(lang, 'home.sectorsAll')} →</a>
+      </div>
+
+      <div class="grid grid-4">
+        {
+          sectorCards.map((s) => (
+            <a class="sector-card" href={localePath(lang, `sectors/${s.slug}`)}>
+              <figure>
+                <img
+                  src={photoSrc(s.photo)}
+                  srcset={photoSrcset(s.photo)}
+                  sizes="(min-width: 768px) 25vw, (min-width: 560px) 45vw, 46vw"
+                  width="640"
+                  height="480"
+                  alt={photoAlt(s.photo, lang)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="sector-body">
+                <h3>{lang === 'en' ? s.nameEn : s.nameBn}</h3>
+                <span class="sector-count">
+                  {s.count > 0 ? countLabel(lang, s.count, 'job') : lang === 'en' ? 'No live listing yet' : 'এখনো চাকরি নেই'}
+                </span>
+              </div>
             </a>
           ))
         }
@@ -84,7 +264,11 @@ const searchAction = localePath(lang, 'jobs');
     <!-- -------------------------------------------------------- latest jobs -->
     <section class="section" aria-labelledby="latest-title">
       <div class="section-head">
-        <h2 id="latest-title">{t(lang, 'common.latestJobs')}</h2>
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Latest' : 'সর্বশেষ'}</span>
+          <h2 id="latest-title">{t(lang, 'common.latestJobs')}</h2>
+          <p class="section-sub">{t(lang, 'home.latestSub')}</p>
+        </div>
         <a class="link-more" href={localePath(lang, 'jobs')}>{t(lang, 'home.viewAllJobs')} →</a>
       </div>
 
@@ -99,7 +283,7 @@ const searchAction = localePath(lang, 'jobs');
       }
 
       {updated && (
-        <p class="muted small" style="margin-top:12px">
+        <p class="muted small" style="margin-top:14px">
           {t(lang, 'home.lastUpdate')}: {formatDate(updated, lang)}
         </p>
       )}
@@ -108,7 +292,11 @@ const searchAction = localePath(lang, 'jobs');
     <!-- -------------------------------------------------------- how it works -->
     <section class="section" aria-labelledby="how-title">
       <div class="section-head">
-        <h2 id="how-title">{t(lang, 'home.howTitle')}</h2>
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Process' : 'প্রক্রিয়া'}</span>
+          <h2 id="how-title">{t(lang, 'home.howTitle')}</h2>
+          <p class="section-sub">{t(lang, 'home.howSub')}</p>
+        </div>
       </div>
       <ol class="steps">
         <li>
@@ -116,12 +304,12 @@ const searchAction = localePath(lang, 'jobs');
           <p>{t(lang, 'home.step1Text')}</p>
         </li>
         <li>
-          <h3>{t(lang, 'home.step2')}</h3>
-          <p>{t(lang, 'home.step2Text')}</p>
-        </li>
-        <li>
           <h3>{t(lang, 'home.step3')}</h3>
           <p>{t(lang, 'home.step3Text')}</p>
+        </li>
+        <li>
+          <h3>{t(lang, 'home.step2')}</h3>
+          <p>{t(lang, 'home.step2Text')}</p>
         </li>
         <li>
           <h3>{t(lang, 'home.step4')}</h3>
@@ -130,31 +318,93 @@ const searchAction = localePath(lang, 'jobs');
       </ol>
     </section>
 
-    <!-- --------------------------------------------------------- trust -->
+    <!-- -------------------------------------------------------- trust -->
     <section class="section" aria-labelledby="trust-title">
       <div class="section-head">
-        <h2 id="trust-title">{t(lang, 'home.trustTitle')}</h2>
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Trust and safety' : 'বিশ্বাস ও নিরাপত্তা'}</span>
+          <h2 id="trust-title">{t(lang, 'home.trustTitle')}</h2>
+          <p class="section-sub">{t(lang, 'home.trustSub')}</p>
+        </div>
+        <a class="link-more" href={localePath(lang, 'verified')}>{t(lang, 'nav.verified')} →</a>
       </div>
-      <div class="grid grid-3">
-        {[t(lang, 'home.trust1'), t(lang, 'home.trust2'), t(lang, 'home.trust3'), t(lang, 'home.trust4')].map(
-          (item) => (
-            <div class="card">
-              <div class="card-body" style="display:flex;gap:10px;align-items:flex-start">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:0 0 auto;margin-top:3px">
-                  <path d="M20 6L9 17l-5-5" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+      <div class="trust-grid">
+        {
+          trustItems.map((item) => (
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <span>{item}</span>
+              </span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </div>
             </div>
-          ),
-        )}
+          ))
+        }
+      </div>
+
+      <div style="margin-top:16px">
+        <WarningBox lang={lang} />
       </div>
     </section>
 
-    <!-- ---------------------------------------------------------- scam -->
-    <section class="section" aria-labelledby="scam-title">
-      <h2 id="scam-title" class="visually-hidden">{t(lang, 'home.scamTitle')}</h2>
-      <WarningBox lang={lang} />
+    <!-- ------------------------------------------------------------ guides -->
+    <section class="section" aria-labelledby="guides-title">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Read first' : 'আগে পড়ুন'}</span>
+          <h2 id="guides-title">{t(lang, 'home.guidesTitle')}</h2>
+          <p class="section-sub">{t(lang, 'home.guidesSub')}</p>
+        </div>
+        <a class="link-more" href={localePath(lang, 'guides')}>{t(lang, 'home.guidesAll')} →</a>
+      </div>
+
+      <div class="guide-grid guide-grid-3">
+        {
+          guides.map((g) => (
+            <a class="guide-card" href={localePath(lang, `guides/${g.slug}`)}>
+              <figure>
+                <img
+                  src={guideArt(g.slug)}
+                  alt=""
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="guide-body">
+                <span class="guide-tag">
+                  {t(lang, 'nav.guides')}
+                  {lang === 'en' && <span class="badge badge-demo">{t(lang, 'guide.bnOnlyBadge')}</span>}
+                </span>
+                <h3>{g.title}</h3>
+                <p>{g.description}</p>
+                <span class="guide-meta">
+                  <span>{t(lang, 'guide.updated')}: {formatDate(g.updatedAt, lang)}</span>
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------- CTA -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="cta-band">
+        <h2 id="cta-title">{t(lang, 'home.ctaTitle')}</h2>
+        <p>{t(lang, 'home.ctaText')}</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href={localePath(lang, 'jobs')}>{t(lang, 'home.ctaBrowse')}</a>
+          <a class="btn btn-outline" href={localePath(lang, 'guides')}>{t(lang, 'home.ctaGuides')}</a>
+          <a class="btn btn-outline" href={localePath(lang, 'verified')}>{t(lang, 'home.ctaVerification')}</a>
+        </div>
+      </div>
     </section>
   </div>
 </MainLayout>

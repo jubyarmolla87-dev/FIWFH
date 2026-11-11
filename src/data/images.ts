@@ -1,0 +1,311 @@
+/**
+ * Image registry.
+ *
+ * Every photograph on the site is referenced from here, never inline. The files
+ * themselves are produced by `scripts/fetch-images.mjs` (photographs) and
+ * `scripts/make-guide-art.mjs` (guide illustrations); see
+ * `docs/IMAGE_ASSET_SOURCES.md` for the licence of each one.
+ *
+ * Adding an image = add an entry here + a matching entry in the fetch script.
+ */
+
+import type { Lang } from './site';
+
+export type PhotoGroup = 'hero' | 'regions' | 'sectors';
+
+export interface Photo {
+  id: string;
+  group: PhotoGroup;
+  /** Responsive widths that actually exist on disk. */
+  widths: number[];
+  /** Crop aspect ratio (width / height). */
+  ratio: number;
+  alt: { bn: string; en: string };
+}
+
+export const PHOTOS: Record<string, Photo> = {
+  hero: {
+    id: 'hero',
+    group: 'hero',
+    widths: [768, 1280],
+    ratio: 16 / 9,
+    alt: {
+      bn: 'নির্মাণকাজের সাইটে নিরাপত্তা হেলমেট পরে কাজ করছেন দুই নির্মাণকর্মী',
+      en: 'Two construction workers in safety helmets working on a building site',
+    },
+  },
+  'region-middle-east': {
+    id: 'region-middle-east',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'উঁচু ভবনে ঘেরা একটি আধুনিক শহরের আকাশরেখা',
+      en: 'A modern city skyline framed by high-rise buildings',
+    },
+  },
+  'region-europe': {
+    id: 'region-europe',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'সূর্যাস্তের আলোয় একটি ইউরোপীয় শহরের আকাশরেখা',
+      en: 'A European city skyline in sunset light',
+    },
+  },
+  'region-asia': {
+    id: 'region-asia',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'নদীর পাশে একটি এশীয় শহরের আকাশরেখা',
+      en: 'An Asian city skyline beside a river',
+    },
+  },
+  'sector-construction': {
+    id: 'sector-construction',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'রড ও শাটারিংয়ের ওপর কাজ করা একজন নির্মাণকর্মী',
+      en: 'A construction worker on steel reinforcement and shuttering',
+    },
+  },
+  'sector-electrical': {
+    id: 'sector-electrical',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'ট্রাফিক সিগন্যালের বৈদ্যুতিক যন্ত্রপাতি মেরামত করছেন একজন টেকনিশিয়ান',
+      en: 'A technician servicing electrical equipment in a traffic signal cabinet',
+    },
+  },
+  'sector-welding': {
+    id: 'sector-welding',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'ধাতু জোড়া দিতে গিয়ে স্পার্ক ছড়াচ্ছে একজন ওয়েল্ডারের কাজ',
+      en: 'Sparks flying as a welder joins metal',
+    },
+  },
+  'sector-plumbing': {
+    id: 'sector-plumbing',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'ভবনের ভেতরে ইনস্টল করা পাইপ ও ভালভ',
+      en: 'Pipes and valves installed inside a building',
+    },
+  },
+  'sector-driving': {
+    id: 'sector-driving',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'বাসচালকের আসন থেকে সামনের রাস্তার দৃশ্য',
+      en: 'The road ahead seen from a bus driver’s seat',
+    },
+  },
+  'sector-manufacturing': {
+    id: 'sector-manufacturing',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'কারখানার উৎপাদন লাইনে চলমান মেশিন',
+      en: 'Machinery running on a factory production line',
+    },
+  },
+  'sector-factory-work': {
+    id: 'sector-factory-work',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'গুদামে সাজানো কার্টনের বাক্স ও ফর্কলিফট',
+      en: 'Stacked cartons and a forklift inside a warehouse',
+    },
+  },
+  'sector-healthcare': {
+    id: 'sector-healthcare',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'হাসপাতালের করিডোরে একটি হুইলচেয়ার',
+      en: 'A wheelchair in a hospital corridor',
+    },
+  },
+  'sector-nursing': {
+    id: 'sector-nursing',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'নার্সিং ইউনিফর্ম পরা একজন নার্স ট্যাবলেট হাতে',
+      en: 'A nurse in scrubs holding a tablet',
+    },
+  },
+  'sector-caregiving': {
+    id: 'sector-caregiving',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'বৃদ্ধ ব্যক্তির হাত ধরে রাখা একজন সেবাদানকারীর হাত',
+      en: 'A caregiver’s hands holding an elderly person’s hand',
+    },
+  },
+  'sector-domestic-work': {
+    id: 'sector-domestic-work',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'কাঠের মেঝে পরিষ্কার করার মপ',
+      en: 'A mop on a wooden floor being cleaned',
+    },
+  },
+  'sector-hospitality': {
+    id: 'sector-hospitality',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'রেস্তোরাঁয় অর্ডার নেওয়া একজন কর্মীর হাত ও নোটপ্যাড',
+      en: 'A restaurant worker taking an order on a notepad',
+    },
+  },
+  'sector-hotel-restaurant': {
+    id: 'sector-hotel-restaurant',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'পেশাদার রেস্তোরাঁর রান্নাঘরে কাজ করছেন বাবুর্চিরা',
+      en: 'Chefs at work in a professional restaurant kitchen',
+    },
+  },
+  'sector-agriculture': {
+    id: 'sector-agriculture',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'গমের খেতে হারভেস্টার দিয়ে ফসল কাটা হচ্ছে',
+      en: 'A wheat field being harvested with a combine harvester',
+    },
+  },
+  'sector-it': {
+    id: 'sector-it',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'ল্যাপটপে কোড লেখা একজন প্রোগ্রামারের হাত',
+      en: 'A programmer’s hands writing code on a laptop',
+    },
+  },
+  'sector-other': {
+    id: 'sector-other',
+    group: 'sectors',
+    widths: [320, 640],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'কর্মশালায় ড্রিল মেশিন ও হাতিয়ার',
+      en: 'A drill press and tools on a workshop bench',
+    },
+  },
+};
+
+/** Photograph used by each sector card, by sector id. */
+const SECTOR_PHOTOS: Record<string, string> = {
+  construction: 'sector-construction',
+  electrical: 'sector-electrical',
+  welding: 'sector-welding',
+  plumbing: 'sector-plumbing',
+  driving: 'sector-driving',
+  manufacturing: 'sector-manufacturing',
+  'factory-work': 'sector-factory-work',
+  healthcare: 'sector-healthcare',
+  nursing: 'sector-nursing',
+  caregiving: 'sector-caregiving',
+  'domestic-work': 'sector-domestic-work',
+  hospitality: 'sector-hospitality',
+  'hotel-restaurant': 'sector-hotel-restaurant',
+  agriculture: 'sector-agriculture',
+  'it-technology': 'sector-it',
+  other: 'sector-other',
+};
+
+/** Photograph used by each region card, by region id. */
+const REGION_PHOTOS: Record<string, string> = {
+  'middle-east': 'region-middle-east',
+  europe: 'region-europe',
+  asia: 'region-asia',
+};
+
+/** Guide illustrations, by guide slug. */
+const GUIDE_ART: Record<string, string> = {
+  '01-official-cost-check': '01-official-cost-check',
+  '02-bmet-registration': '02-bmet-registration',
+  '03-agency-licence-check': '03-agency-licence-check',
+  '04-scam-signs': '04-scam-signs',
+  '05-visa-types': '05-visa-types',
+  '06-documents-checklist': '06-documents-checklist',
+  '07-ad-verification-checklist': '07-ad-verification-checklist',
+  '08-legal-pathways': '08-legal-pathways',
+  '09-predeparture-process': '09-predeparture-process',
+  '10-if-cheated': '10-if-cheated',
+};
+
+/* ------------------------------------------------------------------ helpers */
+
+const FALLBACK: Photo = PHOTOS.hero!;
+
+function photoOr(id: string | undefined): Photo {
+  return (id && PHOTOS[id]) || FALLBACK;
+}
+
+/** Plain `src` — the widest variant, used as the fallback. */
+export function photoSrc(photo: Photo): string {
+  return `/images/${photo.group}/${photo.id}.webp`;
+}
+
+/** `srcset` for the responsive widths that exist on disk. */
+export function photoSrcset(photo: Photo): string {
+  return photo.widths
+    .map((w) => `/images/${photo.group}/${photo.id}-${w}.webp ${w}w`)
+    .join(', ');
+}
+
+export function photoAlt(photo: Photo, lang: Lang): string {
+  return lang === 'en' ? photo.alt.en : photo.alt.bn;
+}
+
+export function sectorPhoto(sectorId: string): Photo {
+  return photoOr(SECTOR_PHOTOS[sectorId]);
+}
+
+export function regionPhoto(regionId: string): Photo {
+  return photoOr(REGION_PHOTOS[regionId]);
+}
+
+/** Guide artwork is SVG, so it only needs a path. */
+export function guideArt(guideSlug: string): string {
+  const key = GUIDE_ART[guideSlug] ?? guideSlug;
+  return `/images/guides/${key}.svg`;
+}
+
+/** Flag asset path for an ISO 3166-1 alpha-2 code (any case). */
+export function flagSrc(code: string): string {
+  return `/images/flags/${code.toLowerCase()}.png`;
+}

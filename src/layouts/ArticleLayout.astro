@@ -12,20 +12,25 @@ interface Props {
   description: string;
   updatedAt?: string;
   lastCheckedAt?: string;
+  readTime?: string;
   breadcrumbs?: { label: string; href?: string }[];
 }
-const { lang, path, title, description, updatedAt, lastCheckedAt, breadcrumbs } = Astro.props;
+const { lang, path, title, description, updatedAt, lastCheckedAt, readTime, breadcrumbs } = Astro.props;
 ---
 
 <MainLayout lang={lang} path={path} title={title} description={description} ogType="article">
-  <div class="container">
+  <div class="container-narrow">
     {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-    <h1>{title}</h1>
-    <p class="muted small">
-      {lastCheckedAt && <span>{t(lang, 'guide.checked')}: {formatDate(lastCheckedAt, lang)}</span>}
-      {lastCheckedAt && updatedAt && <span> · </span>}
-      {updatedAt && <span>{t(lang, 'guide.updated')}: {formatDate(updatedAt, lang)}</span>}
-    </p>
+
+    <header class="article-head">
+      <h1>{title}</h1>
+      <div class="article-meta">
+        {lastCheckedAt && <span>{t(lang, 'guide.checked')}: {formatDate(lastCheckedAt, lang)}</span>}
+        {updatedAt && <span>{t(lang, 'guide.updated')}: {formatDate(updatedAt, lang)}</span>}
+        {readTime && <span>{readTime}</span>}
+      </div>
+    </header>
+
     <article class="prose">
       <slot />
     </article>

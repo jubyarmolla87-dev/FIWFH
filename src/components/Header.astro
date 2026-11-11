@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, navLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import Logo from './Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -13,16 +13,19 @@ interface Props {
 }
 const { lang, path } = Astro.props;
 
+/** Desktop navigation: the logo already links home, so "home" is omitted. */
 const nav = [
-  { key: 'nav.home', href: '' },
   { key: 'nav.jobs', href: 'jobs' },
   { key: 'nav.countries', href: 'countries' },
+  { key: 'nav.regions', href: 'regions' },
   { key: 'nav.sectors', href: 'sectors' },
   { key: 'nav.guides', href: 'guides' },
   { key: 'nav.verified', href: 'verified' },
   { key: 'nav.help', href: 'help' },
   { key: 'nav.contact', href: 'contact' },
 ] as const;
+
+const mobileNav = [{ key: 'nav.home', href: '' }, ...nav] as const;
 
 const isActive = (href: string) =>
   href === '' ? path === '' : path === href || path.startsWith(`${href}/`);
@@ -34,7 +37,7 @@ const isActive = (href: string) =>
       <Logo class="brand-mark" />
       <span class="brand-text">
         <span class="brand-name">{SITE.brand}</span>
-        <span class="brand-sub">{SITE.brandBn} · {SITE.fullName}</span>
+        <span class="brand-sub">{lang === 'en' ? SITE.fullName : `${SITE.brandBn} · ${SITE.fullName}`}</span>
       </span>
     </a>
 
@@ -45,7 +48,7 @@ const isActive = (href: string) =>
             href={localePath(lang, item.href)}
             aria-current={isActive(item.href) ? 'page' : undefined}
           >
-            {t(lang, item.key)}
+            {navLabel(lang, item.key)}
           </a>
         ))
       }
@@ -71,7 +74,7 @@ const isActive = (href: string) =>
   <nav id="mobile-nav" class="nav-mobile" aria-label={t(lang, 'nav.menu')} hidden>
     <ul class="nav-list">
       {
-        nav.map((item) => (
+        mobileNav.map((item) => (
           <li>
             <a
               href={localePath(lang, item.href)}
@@ -90,14 +93,20 @@ const isActive = (href: string) =>
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.getElementById('mobile-nav');
   if (toggle && menu) {
-    toggle.addEventListener('click', () => {
-      const open = menu.hasAttribute('hidden');
-      if (open) {
-        menu.removeAttribute('hidden');
-      } else {
-        menu.setAttribute('hidden', '');
-      }
+    const setOpen = (open: boolean) => {
+      if (open) menu.removeAttribute('hidden');
+      else menu.setAttribute('hidden', '');
       toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')));
+
+    // Escape closes the panel and returns focus to the button.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
+        setOpen(false);
+        toggle.focus();
+      }
     });
   }
 </script>

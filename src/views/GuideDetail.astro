@@ -2,21 +2,23 @@
 import { render, type CollectionEntry } from 'astro:content';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, readingTimeLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { formatDate } from '../utils/dates';
+import { guideArt } from '../data/images';
 
 interface Props {
   guide: CollectionEntry<'guides'>;
   lang: Lang;
+  related: { slug: string; title: string }[];
 }
-const { guide, lang } = Astro.props;
+const { guide, lang, related } = Astro.props;
 const d = guide.data;
 
 const title = lang === 'en' ? d.title.en : d.title.bn;
 const description = lang === 'en' ? d.description.en : d.description.bn;
 
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
 
 /**
  * The guide bodies are written in Bengali. English readers get an explicit
@@ -25,8 +27,14 @@ const { Content } = await render(guide);
  */
 const showLanguageNotice = lang === 'en';
 
+const words = (guide.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readTime = readingTimeLabel(lang, words);
+
+/* Only h2 headings make a useful table of contents. */
+const toc = headings.filter((h) => h.depth === 2);
+
 const crumbs = [
-  { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+  { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
   { label: t(lang, 'nav.guides'), href: localePath(lang, 'guides') },
   { label: title },
 ];
@@ -39,6 +47,7 @@ const crumbs = [
   description={description}
   updatedAt={d.updatedAt}
   lastCheckedAt={d.lastCheckedAt}
+  readTime={readTime}
   breadcrumbs={crumbs}
 >
   {
@@ -50,6 +59,21 @@ const crumbs = [
           <a href={localePath('bn', `guides/${guide.id}`)}>{t(lang, 'guide.readInBn')}</a>
         </p>
       </div>
+    )
+  }
+
+  {
+    toc.length >= 3 && (
+      <nav class="alert alert-info no-print" aria-label={lang === 'en' ? 'Contents' : 'সূচিপত্র'}>
+        <strong>{lang === 'en' ? 'Contents' : 'সূচিপত্র'}</strong>
+        <ul style="margin:0;padding-left:1.1em">
+          {toc.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     )
   }
 
@@ -75,12 +99,29 @@ const crumbs = [
     )
   }
 
-  <p class="small muted" style="margin-top:24px">
-    {lang === 'en'
-      ? 'This guide is general information, not legal advice. Always confirm the current rule with the official authority.'
-      : 'এই গাইড সাধারণ তথ্য, আইনি পরামর্শ নয়। সর্বশেষ নিয়ম সবসময় সংশ্লিষ্ট সরকারি সংস্থা থেকে যাচাই করুন।'}
-  </p>
+  <p class="small muted" style="margin-top:24px">{t(lang, 'guide.disclaimer')}</p>
   <p class="small muted">
     {lang === 'en' ? 'Last checked' : 'সর্বশেষ যাচাই'}: {formatDate(d.lastCheckedAt, lang)}
   </p>
+
+  {
+    related.length > 0 && (
+      <section class="no-print">
+        <h2>{t(lang, 'page.relatedGuides')}</h2>
+        <div class="guide-grid">
+          {related.map((g) => (
+            <a class="guide-card" href={localePath(lang, `guides/${g.slug}`)}>
+              <figure>
+                <img src={guideArt(g.slug)} alt="" width="800" height="500" loading="lazy" decoding="async" />
+              </figure>
+              <div class="guide-body">
+                <h3>{g.title}</h3>
+                <span class="guide-meta">{t(lang, 'guide.readGuide')} →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
 </ArticleLayout>

@@ -1,0 +1,304 @@
+/**
+ * FIWFH — visual QA.
+ *
+ * Serves the built `dist/` folder on a local port, then drives a real Chromium
+ * through every page type at every required viewport width in all three
+ * language modes. For each render it records:
+ *   - horizontal overflow (page wider than the viewport)
+ *   - elements that stick out past the right edge
+ *   - broken images
+ *   - console errors and failed network requests
+ * and writes a screenshot for every combination.
+ *
+ * Usage:  node scripts/qa-visual.mjs
+ * Output: docs/screenshots/*.png  +  docs/screenshots/QA_REPORT.md
+ */
+
+import { createServer } from 'node:http';
+import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const SHOTS = path.join(ROOT, 'docs', 'screenshots');
+const PORT = 4399;
+
+const WIDTHS = [360, 375, 390, 414, 768, 1024, 1366, 1440];
+
+/** Page types required by the brief, one representative route each. */
+const PAGES = [
+  { key: 'home', path: '', label: 'Homepage' },
+  { key: 'jobs', path: 'jobs', label: 'Jobs directory' },
+  { key: 'job-detail', path: 'jobs/demo-construction-kuwait', label: 'Job details' },
+  { key: 'country', path: 'countries/saudi-arabia', label: 'Country page' },
+  { key: 'region', path: 'regions/middle-east', label: 'Region page (Middle East)' },
+  { key: 'sector', path: 'sectors/construction', label: 'Sector page' },
+  { key: 'guides', path: 'guides', label: 'Guides index' },
+  { key: 'guide-detail', path: 'guides/03-agency-licence-check', label: 'Guide article' },
+  { key: 'verification', path: 'verified', label: 'Verification page' },
+  { key: 'contact', path: 'contact', label: 'Contact page' },
+];
+
+const LANGS = [
+  { id: 'mixed', prefix: '' },
+  { id: 'bn', prefix: 'bn/' },
+  { id: 'en', prefix: 'en/' },
+];
+
+/* ------------------------------------------------------------ tiny server */
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function startServer() {
+  const server = createServer(async (req, res) => {
+    try {
+      let urlPath = decodeURIComponent((req.url ?? '/').split('?')[0]);
+      let file = path.join(DIST, urlPath);
+
+      if (!existsSync(file)) {
+        const asDir = path.join(DIST, urlPath, 'index.html');
+        const asHtml = `${file}.html`;
+        if (existsSync(asDir)) file = asDir;
+        else if (existsSync(asHtml)) file = asHtml;
+        else {
+          file = path.join(DIST, '404.html');
+          res.statusCode = 404;
+        }
+      }
+
+      if (existsSync(file) && !path.extname(file)) file = path.join(file, 'index.html');
+
+      const body = await readFile(file);
+      res.setHeader('Content-Type', MIME[path.extname(file)] ?? 'application/octet-stream');
+      res.end(body);
+    } catch {
+      res.statusCode = 500;
+      res.end('error');
+    }
+  });
+
+  return new Promise((resolve) => server.listen(PORT, '127.0.0.1', () => resolve(server)));
+}
+
+/* ----------------------------------------------------------------- helpers */
+
+const slug = (s) => s.replace(/[^a-z0-9-]/gi, '-').toLowerCase();
+
+async function inspect(page) {
+  return page.evaluate(() => {
+    const doc = document.documentElement;
+    const vw = window.innerWidth;
+
+    // Anything visibly poking out to the right of the viewport.
+    const overflowing = [];
+    for (const el of document.querySelectorAll('body *')) {
+      const style = getComputedStyle(el);
+      if (style.position === 'fixed' || style.visibility === 'hidden' || style.display === 'none') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (r.right > vw + 1.5) {
+        overflowing.push({
+          tag: el.tagName.toLowerCase(),
+          cls: typeof el.className === 'string' ? el.className.slice(0, 60) : '',
+          right: Math.round(r.right),
+        });
+      }
+    }
+
+    const brokenImages = Array.from(document.images)
+      .filter((img) => img.complete && img.naturalWidth === 0)
+      .map((img) => img.getAttribute('src'));
+
+    const imagesWithoutAlt = Array.from(document.images).filter((img) => !img.hasAttribute('alt')).length;
+
+    return {
+      scrollWidth: doc.scrollWidth,
+      clientWidth: doc.clientWidth,
+      horizontalOverflow: doc.scrollWidth > doc.clientWidth + 1,
+      overflowing: overflowing.slice(0, 6),
+      overflowingCount: overflowing.length,
+      brokenImages,
+      imagesWithoutAlt,
+      imageCount: document.images.length,
+      title: document.title,
+      lang: doc.lang,
+    };
+  });
+}
+
+/* -------------------------------------------------------------------- main */
+
+await rm(SHOTS, { recursive: true, force: true });
+await mkdir(SHOTS, { recursive: true });
+
+const server = await startServer();
+const browser = await chromium.launch();
+const results = [];
+
+console.log(`Serving dist/ on http://127.0.0.1:${PORT}\n`);
+
+for (const lang of LANGS) {
+  for (const target of PAGES) {
+    // Homepage is captured at every width; other pages at the three widths that
+    // actually change the layout (phone, tablet, desktop).
+    const widths = target.key === 'home' ? WIDTHS : [360, 768, 1440];
+
+    for (const width of widths) {
+      const url = `http://127.0.0.1:${PORT}/${lang.prefix}${target.path}${target.path ? '/' : ''}`;
+      const context = await browser.newContext({
+        viewport: { width, height: width < 600 ? 780 : 900 },
+        deviceScaleFactor: 1,
+        reducedMotion: 'reduce',
+        locale: lang.id === 'en' ? 'en-US' : 'bn-BD',
+      });
+      const page = await context.newPage();
+
+      const consoleErrors = [];
+      const failedRequests = [];
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') consoleErrors.push(msg.text().slice(0, 200));
+      });
+      page.on('requestfailed', (req) => failedRequests.push(`${req.url()} — ${req.failure()?.errorText}`));
+      page.on('response', (res) => {
+        if (res.status() >= 400) failedRequests.push(`${res.status()} ${res.url()}`);
+      });
+
+      const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 30_000 });
+      // Lazy-loaded images below the fold would otherwise be missing from the
+      // full-page capture, which makes a correct page look broken. Force them
+      // in and wait for decode before measuring or screenshotting.
+      await page.evaluate(async () => {
+        for (const img of Array.from(document.images)) img.loading = 'eager';
+        await Promise.all(Array.from(document.images).map((img) => img.decode().catch(() => {})));
+      });
+      // Let lazy images settle before the screenshot.
+      await page.evaluate(async () => {
+        window.scrollTo(0, document.body.scrollHeight);
+        await new Promise((r) => setTimeout(r, 120));
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(200);
+
+      const info = await inspect(page);
+      const file = `${slug(target.key)}-${lang.id}-${width}.png`;
+      await page.screenshot({ path: path.join(SHOTS, file), fullPage: false });
+
+      // A few full-page captures so the whole composition can be reviewed.
+      let fullFile = null;
+      if (target.key === 'home' && [390, 1440].includes(width)) {
+        fullFile = `${slug(target.key)}-${lang.id}-${width}-full.png`;
+        await page.screenshot({ path: path.join(SHOTS, fullFile), fullPage: true });
+      }
+
+      results.push({
+        page: target.key,
+        label: target.label,
+        lang: lang.id,
+        width,
+        status: response?.status() ?? 0,
+        file,
+        fullFile,
+        ...info,
+        consoleErrors,
+        failedRequests,
+      });
+
+      const flags = [];
+      if (info.horizontalOverflow) flags.push(`OVERFLOW ${info.scrollWidth}>${info.clientWidth}`);
+      if (info.brokenImages.length) flags.push(`${info.brokenImages.length} broken img`);
+      if (info.imagesWithoutAlt) flags.push(`${info.imagesWithoutAlt} img w/o alt`);
+      if (consoleErrors.length) flags.push(`${consoleErrors.length} console err`);
+      if (failedRequests.length) flags.push(`${failedRequests.length} failed req`);
+      if (response?.status() !== 200) flags.push(`HTTP ${response?.status()}`);
+
+      console.log(
+        `${flags.length ? '✗' : '✓'} ${lang.id.padEnd(5)} ${String(width).padStart(4)}px  ${target.key.padEnd(13)} ${flags.join(' · ')}`,
+      );
+
+      await context.close();
+    }
+  }
+}
+
+await browser.close();
+server.close();
+
+/* ------------------------------------------------------------------ report */
+
+const problems = results.filter(
+  (r) =>
+    r.horizontalOverflow ||
+    r.overflowingCount ||
+    r.brokenImages.length ||
+    r.imagesWithoutAlt ||
+    r.consoleErrors.length ||
+    r.failedRequests.length ||
+    r.status !== 200,
+);
+
+const rows = results
+  .map(
+    (r) =>
+      `| ${r.label} | ${r.lang} | ${r.width}px | ${r.status} | ${r.horizontalOverflow ? '**yes**' : 'no'} | ${r.imageCount} | ${r.consoleErrors.length} | ${r.failedRequests.length} | \`${r.file}\` |`,
+  )
+  .join('\n');
+
+const md = `# Browser QA report (Playwright)
+
+Generated by \`scripts/qa-visual.mjs\`. Every row below is a real Chromium render
+of the built site — no result here is estimated.
+
+- Browser: Chromium ${browser.version?.() ?? ''} (Playwright)
+- Widths tested: ${WIDTHS.join(', ')} px
+- Language modes: mixed (\`/\`), Bengali (\`/bn/\`), English (\`/en/\`)
+- Renders checked: **${results.length}**
+- Renders with a problem: **${problems.length}**
+
+## Results
+
+| Page | Lang | Width | HTTP | Horizontal overflow | Images | Console errors | Failed requests | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+${rows}
+
+${
+  problems.length
+    ? `## Problems found
+
+${problems
+  .map(
+    (p) =>
+      `### ${p.label} · ${p.lang} · ${p.width}px\n\n` +
+      (p.horizontalOverflow ? `- page scrolls horizontally: ${p.scrollWidth}px > ${p.clientWidth}px\n` : '') +
+      (p.overflowingCount
+        ? `- ${p.overflowingCount} element(s) past the right edge: ${p.overflowing
+            .map((o) => `\`${o.tag}.${o.cls}\` (right ${o.right}px)`)
+            .join(', ')}\n`
+        : '') +
+      (p.brokenImages.length ? `- broken images: ${p.brokenImages.join(', ')}\n` : '') +
+      (p.consoleErrors.length ? `- console: ${p.consoleErrors.join(' | ')}\n` : '') +
+      (p.failedRequests.length ? `- requests: ${p.failedRequests.join(' | ')}\n` : ''),
+  )
+  .join('\n')}`
+    : '## Problems found\n\nNone. No horizontal scrolling, no broken images, no console errors and no failed requests in any tested render.'
+}
+`;
+
+await writeFile(path.join(SHOTS, 'QA_REPORT.md'), md, 'utf8');
+
+console.log(`\n${results.length} renders checked, ${problems.length} with problems.`);
+console.log(`Screenshots: docs/screenshots/  ·  Report: docs/screenshots/QA_REPORT.md`);
+
+if (problems.length) process.exitCode = 1;

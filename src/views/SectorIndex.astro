@@ -1,10 +1,11 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, countLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { SECTORS } from '../data/sectors';
 import { loadSite } from '../utils/content';
+import { photoSrc, photoSrcset, photoAlt, sectorPhoto } from '../data/images';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -18,26 +19,44 @@ const title = lang === 'en' ? 'Sectors' : 'পেশা';
 <MainLayout lang={lang} path="sectors" title={title}>
   <div class="container">
     <Breadcrumbs
-      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+      items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
     />
-    <h1>{title}</h1>
-    <p class="muted">
-      {lang === 'en'
-        ? 'Browse by occupation. Counts come from the jobs currently published.'
-        : 'পেশা অনুযায়ী দেখুন। সংখ্যাগুলো এখন প্রকাশিত চাকরির হিসাব।'}
-    </p>
 
-    <div class="grid grid-3">
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Occupations' : 'পেশা'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">{t(lang, 'page.sectorsIntro')}</p>
+      <div class="page-facts">
+        <span class="chip">{countLabel(lang, SECTORS.length, 'sector')}</span>
+        <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
+      </div>
+    </div>
+
+    <div class="grid grid-4">
       {
         SECTORS.map((s) => {
           const n = jobs.filter((j) => j.data.sector === s.id).length;
+          const photo = sectorPhoto(s.id);
           return (
-            <a class="region-card" href={localePath(lang, `sectors/${s.slug}`)}>
-              <h3>{lang === 'en' ? s.nameEn : s.nameBn}</h3>
-              <p>{lang === 'en' ? s.descriptionEn : s.descriptionBn}</p>
-              <span class="region-count">
-                {n > 0 ? `${n} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection')}
-              </span>
+            <a class="sector-card" href={localePath(lang, `sectors/${s.slug}`)}>
+              <figure>
+                <img
+                  src={photoSrc(photo)}
+                  srcset={photoSrcset(photo)}
+                  sizes="(min-width: 768px) 25vw, (min-width: 560px) 45vw, 46vw"
+                  width="640"
+                  height="480"
+                  alt={photoAlt(photo, lang)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="sector-body">
+                <h3>{lang === 'en' ? s.nameEn : s.nameBn}</h3>
+                <span class="sector-count">
+                  {n > 0 ? countLabel(lang, n, 'job') : lang === 'en' ? 'No live listing yet' : 'এখনো চাকরি নেই'}
+                </span>
+              </div>
             </a>
           );
         })

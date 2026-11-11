@@ -1,0 +1,71 @@
+# ছবি ও ভিজ্যুয়াল অ্যাসেটের সূত্র (Image Asset Sources)
+
+এই ফাইলে FIWFH ওয়েবসাইটে ব্যবহৃত প্রতিটি ডাউনলোড করা ভিজ্যুয়াল অ্যাসেটের উৎস ও লাইসেন্স লিপিবদ্ধ আছে।
+সব ছবি **CC0 1.0 (Public Domain Dedication)** — বাণিজ্যিক ব্যবহারসহ যেকোনো উদ্দেশ্যে অবাধে ব্যবহারযোগ্য,
+অ্যাট্রিবিউশন বাধ্যতামূলক নয়। তবুও স্বচ্ছতার জন্য স্রষ্টা ও উৎসের নাম এখানে সংরক্ষণ করা হয়েছে।
+
+> নিয়ম: কোনো ছবি হটলিংক করা হয় না। ওয়েবসাইট শুধু `public/images/`-এ থাকা ফাইল পরিবেশন করে।
+> সব ছবি WebP-তে রূপান্তরিত, নির্দিষ্ট অনুপাতে ক্রপ করা এবং একাধিক রেসপন্সিভ প্রস্থে সংরক্ষিত।
+
+## ফটোগ্রাফি
+
+| ফাইল | শিরোনাম | স্রষ্টা | লাইসেন্স | উৎস পৃষ্ঠা | ব্যবহার |
+| --- | --- | --- | --- | --- | --- |
+| `hero/hero` | Builders construction site | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/6022306/photo-image-public-domain-person-mountain) | Homepage hero photograph (international workforce theme). |
+| `regions/region-middle-east` | Dubai city skyline | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5905208/dubai-city-skyline-free-public-domain-cc0-photo) | Middle East region card and region page header. |
+| `regions/region-europe` | Warsaw skyline, Poland | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5917396/photo-image-public-domain-free-city) | Europe region card and region page header. |
+| `regions/region-asia` | Singapore skyline | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5915024/photo-image-public-domain-free-city) | Asia region card and region page header. |
+| `sectors/sector-construction` | Construction site worker | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5927506/photo-image-public-domain-construction-free) | Construction sector card. |
+| `sectors/sector-welding` | Welder crafting metal sparks | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5969941/welder) | Welding sector card. |
+| `sectors/sector-manufacturing` | Factory production line | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5964269/free-public-domain-cc0-photo) | Manufacturing sector card. |
+| `sectors/sector-healthcare` | Wheelchair Hospital | Direct Media | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/wheelchair-hospital-M38DGA9LK7) | Healthcare sector card. |
+| `sectors/sector-caregiving` | Elderly care | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5963988/free-public-domain-cc0-photo) | Caregiving sector card. |
+| `sectors/sector-hospitality` | Restaurant service | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5963864/free-public-domain-cc0-photo) | Hospitality sector card. |
+| `sectors/sector-agriculture` | Wheat harvest in Uttar Pradesh | Mohammad Shoeb Ansari | CC0 1.0 (public domain dedication) | [WordPress Photo Directory](https://wordpress.org/photos/photo/94868902cd/) | Agriculture sector card. |
+| `sectors/sector-it` | Computer programmer | Free-Photos from Pixabay | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=99618818) | IT and technology sector card. |
+| `sectors/sector-electrical` | Electrical equipment installation | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/9658862/image-person-public-domain-man) | Electrical sector card. |
+| `sectors/sector-driving` | Bus driver seat view, Okinawa | Naha Mama Pavilionz | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=159242820) | Driving sector card. |
+| `sectors/sector-plumbing` | Hydraulic systems pipework | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/3370633/free-photo-image-hydraulic-pipes-pipeline) | Plumbing sector card. |
+| `sectors/sector-nursing` | Female nurse | Direct Media | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/female-nurse-XYNYITNTU1) | Nursing sector card. |
+| `sectors/sector-factory-work` | Warehouse operations | U.S. Department of Agriculture | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/3306110/free-photo-image-warehouse-box) | Factory and warehouse sector card. |
+| `sectors/sector-hotel-restaurant` | Restaurant kitchen | Michael Browning | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/restaurant-kitchen-0HCMIT272C) | Hotel and restaurant sector card. |
+| `sectors/sector-domestic-work` | Mop and floor cleaning | Michal Jarmoluk | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/mop-sweeping-J4C1WJDMMU) | Domestic and cleaning work sector card. |
+| `sectors/sector-other` | Workbench machinery | Lisa Fotios | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/workbench-machinery-RKR8CFTODQ) | Generic trades sector card ("Other"). |
+
+## পতাকা (Flags)
+
+পতাকা রাষ্ট্রীয় প্রতীক, সাধারণত কপিরাইট-মুক্ত। এগুলো [flagcdn.com](https://flagcdn.com/) থেকে
+ISO 3166-1 alpha-2 কোড অনুযায়ী `w160` আকারে ডাউনলোড করা হয়েছে এবং দেশের কার্ড/হেডারে ছোট ব্যাজ হিসেবে ব্যবহৃত হয়।
+
+| ফাইল | দেশ | উৎস | লাইসেন্স | ব্যবহার |
+| --- | --- | --- | --- | --- |
+| `flags/sa.png` | Saudi Arabia | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/ae.png` | United Arab Emirates | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/qa.png` | Qatar | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/kw.png` | Kuwait | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/om.png` | Oman | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/bh.png` | Bahrain | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/de.png` | Germany | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/pl.png` | Poland | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/ro.png` | Romania | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/hr.png` | Croatia | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/jp.png` | Japan | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/kr.png` | South Korea | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/my.png` | Malaysia | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/sg.png` | Singapore | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+
+## নিজে তৈরি করা SVG ইলাস্ট্রেশন
+
+গাইড কার্ডের থাম্বনেইল এবং কয়েকটি সেকশন আইকন **মূল SVG** হিসেবে `public/images/guides/` ও
+`src/components/icons/`-এ রাখা হয়েছে। এগুলো কোনো তৃতীয় পক্ষের কাজ নয়, তাই কোনো বাহ্যিক
+লাইসেন্স বা অ্যাট্রিবিউশন প্রয়োজন নেই।
+
+## নতুন ছবি যোগ করার নিয়ম
+
+1. ছবিটি অবশ্যই CC0, পাবলিক ডোমেইন বা স্পষ্টভাবে বাণিজ্যিক ব্যবহারের অনুমতিপ্রাপ্ত হতে হবে।
+2. ওয়াটারমার্কযুক্ত, নকল বা সন্দেহজনক উৎসের ছবি ব্যবহার করা যাবে না।
+3. `scripts/fetch-images.mjs`-এর `PHOTOS` তালিকায় এন্ট্রি যোগ করুন (উৎস URL, লাইসেন্স, alt টেক্সট)।
+4. `node scripts/fetch-images.mjs` চালান — এটি WebP ভ্যারিয়েন্ট তৈরি করে এবং এই ফাইলটি নিজে থেকেই হালনাগাদ করে।
+5. ছবির বিষয়বস্তু যেন পাশের তথ্যের সাথে সাংঘর্ষিক না হয় তা চোখে দেখে যাচাই করুন।
+
+_এই ফাইলটি `scripts/fetch-images.mjs` দ্বারা স্বয়ংক্রিয়ভাবে তৈরি হয়। হাতে সম্পাদনা করলে পরবর্তী রানে মুছে যাবে।_

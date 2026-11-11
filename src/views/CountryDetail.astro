@@ -1,13 +1,14 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, countLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import type { Country } from '../data/countries';
 import { getSector } from '../data/sectors';
 import { REGIONS } from '../data/regions';
 import { OFFICIAL_SOURCES } from '../data/sources';
 import type { JobRecord } from '../utils/jobs';
+import { flagSrc } from '../data/images';
 import JobCard from '../components/JobCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
@@ -35,29 +36,39 @@ const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
   <div class="container">
     <Breadcrumbs
       items={[
-        { label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') },
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
         { label: lang === 'en' ? 'Countries' : 'দেশ', href: localePath(lang, 'countries') },
         { label: name },
       ]}
     />
-    <h1>{name}</h1>
-    <p class="small muted">
-      {regionName} · {lang === 'en' ? 'Country code' : 'দেশ কোড'}: {country.code}
-    </p>
-    <p class="muted">{lang === 'en' ? country.descriptionEn : country.descriptionBn}</p>
+
+    <div class="page-head">
+      <span class="section-kicker">
+        <a href={localePath(lang, `regions/${country.region}`)} style="text-decoration:none">{regionName}</a>
+      </span>
+      <h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <img class="page-flag" src={flagSrc(country.code)} alt="" width="34" height="24" />
+        {name}
+      </h1>
+      <p class="page-lede">{lang === 'en' ? country.descriptionEn : country.descriptionBn}</p>
+      <div class="page-facts">
+        <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
+        <span class="chip">{t(lang, 'page.countryCode')}: {country.code}</span>
+      </div>
+    </div>
 
     {
       sectorIds.length > 0 && (
-        <section class="section">
+        <section class="section section-tight">
           <div class="section-head">
-            <h2>{lang === 'en' ? 'Sectors in this country' : 'এই দেশে যেসব পেশা আছে'}</h2>
+            <h2>{t(lang, 'page.sectorsHere')}</h2>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             {sectorIds.map((id) => {
               const s = getSector(id);
               if (!s) return null;
               return (
-                <a class="chip" href={localePath(lang, `sectors/${s.slug}`)} style="text-decoration:none">
+                <a class="chip" href={localePath(lang, `sectors/${s.slug}`)}>
                   {lang === 'en' ? s.nameEn : s.nameBn}
                 </a>
               );
@@ -69,7 +80,11 @@ const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
 
     <section class="section">
       <div class="section-head">
-        <h2>{t(lang, 'common.latestJobs')}</h2>
+        <div>
+          <h2>{t(lang, 'page.jobsInSection')}</h2>
+          <p class="section-sub">{t(lang, 'home.latestSub')}</p>
+        </div>
+        <a class="link-more" href={localePath(lang, 'jobs')}>{t(lang, 'home.viewAllJobs')} →</a>
       </div>
       {
         jobs.length > 0 ? (
@@ -84,28 +99,36 @@ const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
 
     {
       guides.length > 0 && (
-        <section class="section">
+        <section class="section section-tight">
           <div class="section-head">
-            <h2>{t(lang, 'nav.guides')}</h2>
+            <h2>{t(lang, 'page.relatedGuides')}</h2>
           </div>
-          <ul>
+          <div class="grid grid-3">
             {guides.map((g) => (
-              <li><a href={localePath(lang, `guides/${g.slug}`)}>{g.title}</a></li>
+              <a class="guide-card" href={localePath(lang, `guides/${g.slug}`)} style="grid-template-columns:1fr">
+                <div class="guide-body">
+                  <span class="guide-tag">{t(lang, 'nav.guides')}</span>
+                  <h3>{g.title}</h3>
+                  <span class="guide-meta">{t(lang, 'guide.readGuide')} →</span>
+                </div>
+              </a>
             ))}
-          </ul>
+          </div>
         </section>
       )
     }
 
     <section class="section">
       <div class="section-head">
-        <h2>{lang === 'en' ? 'Official sources' : 'সরকারি সোর্স'}</h2>
+        <h2>{t(lang, 'page.officialSources')}</h2>
       </div>
       <ul class="source-list">
         {
           OFFICIAL_SOURCES.map((s) => (
             <li>
-              <span class="source-type">{s.urlConfirmed ? 'official' : lang === 'en' ? 'link to be confirmed' : 'লিংক যাচাই বাকি'}</span>
+              <span class="source-type">
+                {s.urlConfirmed ? 'official' : lang === 'en' ? 'link to be confirmed' : 'লিংক যাচাই বাকি'}
+              </span>
               <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">
                 {lang === 'en' ? s.nameEn : s.nameBn}
               </a>

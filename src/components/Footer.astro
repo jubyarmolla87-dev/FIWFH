@@ -4,6 +4,7 @@ import { SITE } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
 
 interface Props {
   lang: Lang;
@@ -11,9 +12,10 @@ interface Props {
 }
 const { lang, path } = Astro.props;
 
-const quickLinks = [
+const exploreLinks = [
   { key: 'nav.jobs', href: 'jobs' },
   { key: 'nav.countries', href: 'countries' },
+  { key: 'nav.regions', href: 'regions' },
   { key: 'nav.sectors', href: 'sectors' },
   { key: 'nav.guides', href: 'guides' },
 ] as const;
@@ -37,18 +39,28 @@ const legalLinks = [
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h2>{SITE.brand} · {SITE.brandBn}</h2>
-        <p>{SITE.fullName}</p>
-        <p class="small">{t(lang, 'footer.disclaimerShort')}</p>
-        <p class="small">
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </p>
+        <div class="footer-brand">
+          <Logo class="brand-mark" compact />
+          <span>
+            <span class="footer-brand-name">{SITE.brand}</span><br />
+            <span class="footer-brand-sub">{lang === 'en' ? SITE.fullName : `${SITE.brandBn} · ${SITE.fullName}`}</span>
+          </span>
+        </div>
+        <p class="footer-about">{t(lang, 'footer.disclaimerShort')}</p>
+        <p class="footer-about" style="margin-bottom:14px">{t(lang, 'footer.rights')}</p>
+        <a class="footer-email" href={`mailto:${SITE.email}`}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7" />
+            <path d="M3.5 7l8.5 6 8.5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          {SITE.email}
+        </a>
       </div>
 
       <div>
-        <h2>{t(lang, 'footer.quickLinks')}</h2>
+        <h2>{t(lang, 'footer.explore')}</h2>
         <ul class="footer-list">
-          {quickLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
+          {exploreLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
         </ul>
       </div>
 
@@ -64,15 +76,12 @@ const legalLinks = [
         <ul class="footer-list">
           {legalLinks.map((l) => <li><a href={localePath(lang, l.href)}>{'key' in l ? t(lang, l.key) : l.label}</a></li>)}
         </ul>
-        <div style="margin-top:14px">
-          <LanguageSwitcher lang={lang} path={path} />
-        </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>{t(lang, 'footer.rights')}</p>
-      <p>{new Date().getFullYear()} · {SITE.brand}</p>
+      <p>{new Date().getFullYear()} · {SITE.brand} — {t(lang, 'footer.rights')}</p>
+      <LanguageSwitcher lang={lang} path={path} />
     </div>
   </div>
 </footer>

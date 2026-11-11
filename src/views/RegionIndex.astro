@@ -1,11 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, countLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
 import { loadSite } from '../utils/content';
+import { photoSrc, photoSrcset, photoAlt, regionPhoto } from '../data/images';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -19,27 +20,49 @@ const title = lang === 'en' ? 'Regions' : 'অঞ্চল';
 <MainLayout lang={lang} path="regions" title={title}>
   <div class="container">
     <Breadcrumbs
-      items={[{ label: lang === 'en' ? 'Home' : 'হোম', href: localePath(lang, '') }, { label: title }]}
+      items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
     />
-    <h1>{title}</h1>
-    <p class="muted">
-      {lang === 'en'
-        ? 'Choose a region to see the countries we cover and the jobs currently published.'
-        : 'একটি অঞ্চল বেছে নিন — কোন দেশগুলো আছে এবং এখন কী কী চাকরি প্রকাশিত আছে দেখুন।'}
-    </p>
+
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Destinations' : 'গন্তব্য'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">{t(lang, 'page.regionsIntro')}</p>
+    </div>
 
     <div class="grid grid-3">
       {
         REGIONS.map((r) => {
           const count = jobs.filter((j) => j.data.region === r.id).length;
           const countries = COUNTRIES.filter((c) => c.region === r.id).length;
+          const photo = regionPhoto(r.id);
           return (
             <a class="region-card" href={localePath(lang, `regions/${r.id}`)}>
-              <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
-              <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
-              <span class="region-count">
-                {countries} {lang === 'en' ? 'countries' : 'দেশ'} · {count > 0 ? `${count} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection')}
-              </span>
+              <figure>
+                <img
+                  src={photoSrc(photo)}
+                  srcset={photoSrcset(photo)}
+                  sizes="(min-width: 768px) 360px, 100vw"
+                  width="800"
+                  height="600"
+                  alt={photoAlt(photo, lang)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="region-body">
+                <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
+                <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
+                <span class="region-count">
+                  {countLabel(lang, countries, 'country')}
+                  {count > 0 && ` · ${countLabel(lang, count, 'job')}`}
+                </span>
+                <span class="region-link">
+                  {t(lang, 'home.regionLink')}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
             </a>
           );
         })
