@@ -21,9 +21,11 @@
 | Language requirements | ✅ Per-job chips, filter, homepage section, searchable |
 | Image assets | ✅ 20 CC0 photos, 14 flags, 10 original SVG guide illustrations |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
-| Redesign branch | ✅ `fiwfh-visual-redesign` (not yet merged) |
-| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main` + redesign) |
-| Cloudflare Pages deploy | ⏳ Awaiting owner (needs Cloudflare API token or dashboard connect) |
+| Redesign branch | ✅ `fiwfh-visual-redesign` merged into `main` |
+| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main`) |
+| Live site | ✅ `https://fiwfh.vercel.app` up — but serving a build older than `643071d` (no dark mode / language filter yet) |
+| Vercel config | ✅ `vercel.json` (security headers + cache); `PUBLIC_SITE_URL` still needs setting in the dashboard |
+| Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
 | Real verified job listings | ⏳ None yet — only 12 clearly labelled DEMO records |
 | Google Forms (contact/report) | ⏳ Not configured — email fallback active |
@@ -47,23 +49,30 @@
 12. **Language requirements, dark mode, UX polish** — structured per-job
     languages with a filter and homepage section, a persisted dark theme, and
     contrast-checked QA across both themes (see `docs/THEME_AND_LANGUAGES_BN.md`)
+13. **Live-deployment corrections** — canonical/hreflang/OG/RSS now point at the
+    real host, `vercel.json` restores the security headers that `_headers` only
+    gives on Cloudflare, and `scripts/qa-interaction.mjs` proves the theme toggle
+    and language filter work by clicking them (see `docs/VERCEL_DEPLOYMENT_BN.md`)
 
 ---
 
 ## Files created (high level)
 
 ```
-astro.config.mjs, package.json, tsconfig.json, .env.example, .gitignore
+astro.config.mjs, package.json, tsconfig.json, .env.example, .gitignore,
+vercel.json (Vercel headers/cache; `_headers` is the Cloudflare equivalent)
 AGENTS.md, README.md, PROJECT_STATUS.md, CHANGELOG.md
 public/            favicon.svg, og-default.png, _headers
 public/images/     20 CC0 photos (60 WebP variants), 14 flags, 10 guide SVGs
 scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
-                   make-guide-art.mjs, qa-visual.mjs
-tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs, i18n.test.mjs
+                   make-guide-art.mjs, qa-visual.mjs, qa-interaction.mjs
+tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs, i18n.test.mjs,
+                   languages.test.mjs
 .github/workflows/ daily-rebuild.yml
-docs/              architecture, content, verification, deployment, privacy,
-                   redesign report, beta testing, future updates, image sources
-docs/screenshots/  105 QA screenshots + QA_REPORT.md
+docs/              architecture, content, verification, deployment (Vercel +
+                   Cloudflare), privacy, redesign report, theme & languages,
+                   beta testing, future updates, image sources, AI context
+docs/screenshots/  169 QA screenshots + QA_REPORT.md
 src/data/          site, regions, countries, sectors, sources, pages, images
 src/i18n/          ui.ts, routing.ts
 src/utils/         dates, jobs, salary, search, urls, policy, content
@@ -83,14 +92,14 @@ src/content/guides/ 10 published guides
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
 - All 208 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (10,544 checked).
+- Every internal link resolves (10,562 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
 - English counts use correct singular/plural ("1 job", "12 jobs").
 - `JobPosting` structured data is emitted only for eligible real jobs (currently none).
 - No sitemap is generated while indexing is disabled.
-- 105 Chromium renders show no horizontal overflow, broken image, console error
-  or failed request.
+- 156 Chromium renders show no horizontal overflow, broken image, console error
+  or failed request (105 light + 51 dark).
 
 ---
 
@@ -104,14 +113,16 @@ src/content/guides/ 10 published guides
    BMET / BOESL / RAIMS with `urlConfirmed: false`. Confirm each URL before launch.
 4. **Git remote and deployment are owner actions.** See
    `docs/GITHUB_SETUP_BN.md` and `docs/CLOUDFLARE_DEPLOYMENT_BN.md`.
-5. **Visual QA is Chromium-only.** 105 renders at 360–1440px pass, but real
+5. **Visual QA is Chromium-only.** 156 renders at 360–1440px pass, but real
    devices, Safari, Firefox and screen readers have not been tested. See
    `docs/BETA_TESTING_BN.md` §6.
 6. **Guide articles are Bengali only.** English guide pages carry an explicit
    notice and still show the Bengali article. Translating the 10 guides is the
    next content task; nothing is auto-translated.
-7. **The redesign is on `fiwfh-visual-redesign`.** `main` still points at the
-   pre-redesign state until the branch is merged.
+7. **The live Vercel build is stale.** Redeploy from `main` and set
+   `PUBLIC_SITE_URL=https://fiwfh.vercel.app`; until then the live site shows
+   neither dark mode nor the language filter, and every canonical URL points at
+   `fiwfh.pages.dev`. See `docs/VERCEL_DEPLOYMENT_BN.md`.
 
 ---
 

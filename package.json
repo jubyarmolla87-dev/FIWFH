@@ -11,6 +11,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
+    "qa:visual": "node scripts/qa-visual.mjs",
+    "qa:interaction": "node scripts/qa-interaction.mjs",
     "og": "node scripts/generate-og.mjs",
     "test": "node --test tests/"
   },

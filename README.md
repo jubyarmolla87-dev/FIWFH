@@ -18,7 +18,7 @@
 | ছবি | CC0 ফটোগ্রাফ → WebP, নিজে আঁকা SVG ইলাস্ট্রেশন |
 | কনটেন্ট | Markdown + Astro Content Collections + Zod |
 | ইন্টারঅ্যাকশন | Vanilla JavaScript (কোনো framework নয়) |
-| হোস্টিং | Cloudflare Pages (ফ্রি) |
+| হোস্টিং | Vercel (static, ফ্রি) — Cloudflare Pages বিকল্প |
 | টেস্ট | `node --test` + Playwright (Chromium) |
 
 কোনো ডেটাবেস, ব্যাকএন্ড, লগইন বা পেমেন্ট নেই।
@@ -37,10 +37,11 @@ npm run dev          # http://localhost:4321
 
 ```powershell
 npm run check        # TypeScript + Astro diagnostics (0 error হতে হবে)
-npm test             # ইউনিট টেস্ট (৩৬টি)
+npm test             # ইউনিট টেস্ট (৪৮টি)
 npm run build        # dist/ তৈরি (২০৮ পেজ)
 npm run check:links  # ভাঙা লিংক, ভাষা, alt ও সংখ্যা-ব্যাকরণ
-node scripts/qa-visual.mjs   # ১৫৬টি বাস্তব ব্রাউজার রেন্ডার (লাইট + ডার্ক) + স্ক্রিনশট
+npm run qa:visual        # ১৫৬টি বাস্তব ব্রাউজার রেন্ডার (লাইট + ডার্ক) + স্ক্রিনশট
+npm run qa:interaction   # ২৫টি ইন্টারঅ্যাকশন চেক (ডার্ক মোড, ভাষা ফিল্টার)
 npm run preview      # বিল্ড করা সাইট লোকালি দেখুন
 ```
 
@@ -98,4 +99,7 @@ tests/              ইউনিট টেস্ট
 
 ## ডিপ্লয়
 
-[`docs/CLOUDFLARE_DEPLOYMENT_BN.md`](docs/CLOUDFLARE_DEPLOYMENT_BN.md) দেখুন।
+লাইভ: `https://fiwfh.vercel.app` — ধাপ, env ভেরিয়েবল ও যাচাইয়ের চেকলিস্ট:
+[`docs/VERCEL_DEPLOYMENT_BN.md`](docs/VERCEL_DEPLOYMENT_BN.md)।
+Cloudflare Pages-এ ফিরতে চাইলে:
+[`docs/CLOUDFLARE_DEPLOYMENT_BN.md`](docs/CLOUDFLARE_DEPLOYMENT_BN.md)।

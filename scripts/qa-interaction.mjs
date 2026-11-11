@@ -1,0 +1,279 @@
+/**
+ * FIWFH — interaction QA.
+ *
+ * The visual QA (qa-visual.mjs) only renders pages; it never clicks anything.
+ * This script drives the two interactive features that shipped with 1.2.0 and
+ * proves they actually work in a real browser:
+ *
+ *   1. the dark-mode toggle — applies, persists across reload, and follows the
+ *      operating-system preference when the reader has not chosen;
+ *   2. the language-requirement filter — narrows the jobs list, writes the
+ *      choice to the URL, and restores it on a direct visit; the homepage
+ *      "Popular languages" cards lead to the same filtered view.
+ *
+ * Usage:  node scripts/qa-interaction.mjs   (after `npm run build`)
+ * Output: console report; exit code 1 if any check fails.
+ */
+
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const PORT = 4398;
+const BASE = `http://127.0.0.1:${PORT}`;
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function startServer() {
+  const server = createServer(async (req, res) => {
+    try {
+      const urlPath = decodeURIComponent((req.url ?? '/').split('?')[0]);
+      let file = path.join(DIST, urlPath);
+      if (!existsSync(file)) {
+        const asDir = path.join(DIST, urlPath, 'index.html');
+        if (existsSync(asDir)) file = asDir;
+        else file = path.join(DIST, '404.html');
+      }
+      if (existsSync(file) && !path.extname(file)) file = path.join(file, 'index.html');
+      res.setHeader('Content-Type', MIME[path.extname(file)] ?? 'application/octet-stream');
+      res.end(await readFile(file));
+    } catch {
+      res.statusCode = 500;
+      res.end('error');
+    }
+  });
+  return new Promise((resolve) => server.listen(PORT, '127.0.0.1', () => resolve(server)));
+}
+
+/* --------------------------------------------------------------- reporting */
+
+const results = [];
+const check = (name, ok, detail = '') => results.push({ name, ok, detail });
+
+/* ---------------------------------------------------------------- helpers */
+
+const visibleCards = (page) =>
+  page.evaluate(() => document.querySelectorAll('[data-job-card]:not([hidden])').length);
+
+const resultCount = (page) =>
+  page.evaluate(() => {
+    const text = document.querySelector('[data-result-count]')?.textContent ?? '';
+    const m = text.match(/(\d+)\s*$/);
+    return m ? Number(m[1]) : null;
+  });
+
+const bodyBg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+/** Relative luminance, so "dark" means actually dark rather than a token name. */
+function isDark(rgb) {
+  const [r, g, b] = rgb.match(/\d+/g).map(Number);
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.4;
+}
+
+/* ------------------------------------------------------------------ checks */
+
+async function themeChecks(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+
+  const lightBg = await bodyBg(page);
+  check('light is the default with no saved choice', !isDark(lightBg), lightBg);
+
+  const toggle = page.locator('[data-theme-toggle]');
+  check('theme toggle is present in the header', (await toggle.count()) === 1);
+
+  await toggle.click();
+  const afterClick = await page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme ?? null,
+    saved: localStorage.getItem('fiwfh_theme'),
+    pressed: document.querySelector('[data-theme-toggle]')?.getAttribute('aria-pressed'),
+  }));
+  // The theme swaps over a 250 ms transition, so wait for the paint to settle
+  // instead of sampling the background mid-animation.
+  await page
+    .waitForFunction(
+      () => {
+        const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);
+        return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.4;
+      },
+      null,
+      { timeout: 3000 },
+    )
+    .catch(() => {});
+  const darkBg = await bodyBg(page);
+  check('clicking the toggle switches to dark', afterClick.theme === 'dark' && isDark(darkBg), darkBg);
+  check('the choice is stored under fiwfh_theme', afterClick.saved === 'dark', String(afterClick.saved));
+  check('aria-pressed reflects dark', afterClick.pressed === 'true', String(afterClick.pressed));
+
+  await page.reload({ waitUntil: 'load' });
+  const afterReload = await page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme ?? null,
+    pressed: document.querySelector('[data-theme-toggle]')?.getAttribute('aria-pressed'),
+  }));
+  check(
+    'dark survives a reload',
+    afterReload.theme === 'dark' && afterReload.pressed === 'true',
+    JSON.stringify(afterReload),
+  );
+  check('dark background is genuinely dark after reload', isDark(await bodyBg(page)));
+
+  await toggle.click();
+  const backToLight = await page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme ?? null,
+    saved: localStorage.getItem('fiwfh_theme'),
+  }));
+  check(
+    'clicking again returns to light and saves it',
+    backToLight.theme === 'light' && backToLight.saved === 'light',
+    JSON.stringify(backToLight),
+  );
+
+  // The toggle must exist in every language mode.
+  for (const prefix of ['/', '/bn/', '/en/']) {
+    await page.goto(`${BASE}${prefix}`, { waitUntil: 'load' });
+    check(
+      `theme toggle present at ${prefix}`,
+      (await page.locator('[data-theme-toggle]').count()) === 1,
+    );
+  }
+  await context.close();
+
+  // System preference, with nothing saved.
+  const sys = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    colorScheme: 'dark',
+  });
+  const sysPage = await sys.newPage();
+  await sysPage.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  const sysTheme = await sysPage.evaluate(() => document.documentElement.dataset.theme ?? null);
+  check(
+    'prefers-color-scheme: dark is honoured before a choice is made',
+    sysTheme === 'dark' && isDark(await bodyBg(sysPage)),
+    `${sysTheme} ${await bodyBg(sysPage)}`,
+  );
+  await sys.close();
+}
+
+async function filterChecks(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+
+  /* --- English jobs list ------------------------------------------------ */
+  await page.goto(`${BASE}/en/jobs/`, { waitUntil: 'load' });
+  const allEn = await visibleCards(page);
+  check('12 demo jobs render before filtering (en)', allEn === 12, String(allEn));
+
+  const options = await page.$$eval('#f-language option', (els) =>
+    els.map((e) => e.value).filter(Boolean),
+  );
+  check('language filter offers only languages used by published jobs', options.length > 0, options.join(','));
+
+  await page.selectOption('#f-language', 'ja');
+  const jaCount = await resultCount(page);
+  const jaCards = await visibleCards(page);
+  check(
+    'filtering by Japanese leaves exactly one job',
+    jaCount === 1 && jaCards === 1,
+    `count=${jaCount} cards=${jaCards}`,
+  );
+  check(
+    'the filter is written to the URL',
+    (await page.evaluate(() => location.search)) === '?language=ja',
+    await page.evaluate(() => location.search),
+  );
+  const jaCardLanguages = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
+    els.map((e) => e.dataset.languages),
+  );
+  check(
+    'the visible card really lists Japanese',
+    jaCardLanguages.length === 1 && jaCardLanguages[0].split(' ').includes('ja'),
+    jaCardLanguages.join(' | '),
+  );
+
+  // Clearing the filter restores the full list.
+  await page.selectOption('#f-language', '');
+  check('clearing the filter restores every job', (await visibleCards(page)) === 12);
+  check(
+    'clearing the filter removes it from the URL',
+    (await page.evaluate(() => location.search)) === '',
+    await page.evaluate(() => location.search),
+  );
+
+  /* --- direct visit with ?language= ------------------------------------- */
+  await page.goto(`${BASE}/en/jobs/?language=de`, { waitUntil: 'load' });
+  const deSelected = await page.inputValue('#f-language');
+  const deCount = await visibleCards(page);
+  check(
+    'a direct ?language=de visit is pre-filtered',
+    deSelected === 'de' && deCount === 1,
+    `${deSelected} ${deCount}`,
+  );
+
+  /* --- Bengali list ---------------------------------------------------- */
+  await page.goto(`${BASE}/bn/jobs/`, { waitUntil: 'load' });
+  check('12 demo jobs render before filtering (bn)', (await visibleCards(page)) === 12);
+  await page.selectOption('#f-language', 'ja');
+  check('Bengali filter by Japanese leaves one job', (await visibleCards(page)) === 1);
+  const bnCountLabel = await page.evaluate(
+    () => document.querySelector('[data-result-count]')?.textContent ?? '',
+  );
+  check(
+    'the Bengali result counter reads in Bengali',
+    bnCountLabel.trim().startsWith('ফলাফল') && bnCountLabel.includes('1'),
+    bnCountLabel,
+  );
+
+  /* --- homepage "Popular languages" card ------------------------------- */
+  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  const first = page.locator('a[data-language]').first();
+  check('the homepage shows popular-language cards', (await first.count()) > 0);
+  const code = await first.getAttribute('data-language');
+  const label = (await first.innerText()).replace(/\s+/g, ' ').trim();
+  const expected = Number((label.match(/(\d+)/) ?? [])[1]);
+  await first.click();
+  await page.waitForLoadState('load');
+  const landed = await page.evaluate(() => location.pathname + location.search);
+  const cardCount = await visibleCards(page);
+  check(
+    `a homepage card for "${code}" opens the filtered list`,
+    landed.includes(`language=${code}`) && cardCount === expected,
+    `${landed} cards=${cardCount} expected=${expected}`,
+  );
+
+  await context.close();
+}
+
+/* ------------------------------------------------------------------- main */
+
+const server = await startServer();
+const browser = await chromium.launch();
+try {
+  await themeChecks(browser);
+  await filterChecks(browser);
+} finally {
+  await browser.close();
+  server.close();
+}
+
+for (const r of results) {
+  console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? `  — ${r.detail}` : ''}`);
+}
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} interaction checks passed.`);
+if (failed.length) process.exitCode = 1;

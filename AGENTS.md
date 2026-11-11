@@ -57,6 +57,8 @@ npm run preview    # serve the built site
 npm run check      # Astro + TypeScript diagnostics (must be 0 errors)
 npm test           # unit tests (must all pass)
 npm run check:links # post-build integrity + policy checks
+npm run qa:visual  # 156 real Chromium renders + screenshots in docs/screenshots
+npm run qa:interaction # 25 click-level checks: theme toggle, language filter
 npm run og         # regenerate public/og-default.png
 ```
 
@@ -64,3 +66,53 @@ npm run og         # regenerate public/og-default.png
 
 Run all four: `npm run check`, `npm test`, `npm run build`, `npm run check:links`.
 Never claim a deployment happened unless it actually did.
+
+## Verified state (2026-11-11, `main`)
+
+These numbers were measured, not estimated. Re-measure after a content change
+instead of trusting them.
+
+- `npm run check`: 61 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 48 / 48 passing.
+- `npm run build`: 208 pages.
+- `npm run check:links`: 208 HTML files, 10,562 internal links, 0 problems.
+- `node scripts/qa-visual.mjs`: 156 Chromium renders at 360/375/390/414/768/
+  1024/1366/1440 px, in all three language modes, light and dark; 0 problems,
+  body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
+  Chromium only — real devices, Safari, Firefox and screen readers are untested.
+- `node scripts/qa-interaction.mjs` (after a build): 25 click-level checks —
+  theme toggle applies, persists and follows the OS preference; the language
+  filter narrows the list, writes `?language=`, restores it on a direct visit,
+  and the homepage cards land on the same filtered view. All pass.
+- Content: 12 demo jobs (two further records exist only to prove the Level C and
+  draft gates), 10 Bengali guides, 20 CC0 photos, 14 flags, 10 original SVGs.
+- Live site: `https://fiwfh.vercel.app` (Vercel, static). The deployed build is
+  older than `643071d`, so the live pages still lack dark mode and the language
+  filter — a redeploy is the fix, not a code change.
+- `PUBLIC_SITE_URL` must equal the real host: it feeds canonical URLs, hreflang,
+  Open Graph and RSS. Default is `https://fiwfh.vercel.app`; set the env var when
+  a custom domain is connected.
+- Header/cache policy: Vercel reads `vercel.json`; `public/_headers` only works
+  on Cloudflare Pages. Keep both, edit the one for the host in use.
+
+## Two features that are easy to break
+
+- **Dark mode** swaps tokens only, inside `[data-theme="dark"]` in
+  `src/styles/global.css`. No component may hard-code a light-only colour.
+  The theme is read from `localStorage["fiwfh_theme"]` and `prefers-color-scheme`
+  by an inline script in `src/layouts/MainLayout.astro` — keep it inline or the
+  page will flash on load.
+- **Language requirements** are structured data, not prose:
+  `languages: [{ code, level, certificate }]` in `src/content/jobs/*`, with codes
+  limited to the 22 entries in `src/data/languages.ts`. They drive the job chips,
+  the `?language=xx` filter and the homepage "Popular languages" section. Adding
+  a language means adding it to that registry first.
+
+## Where the detail lives
+
+- `docs/AI_CONTEXT.md` — verified current-state context for a new session.
+- `docs/THEME_AND_LANGUAGES_BN.md` — how dark mode and language requirements work.
+- `docs/VERCEL_DEPLOYMENT_BN.md` — live hosting, env vars, headers, redeploy.
+- `PROJECT_STATUS.md` — status table and known limitations (its link count may
+  lag behind the latest `npm run check:links` output).
+- `docs/IMAGE_ASSET_SOURCES.md` — every image and its licence.

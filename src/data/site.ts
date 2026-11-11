@@ -38,7 +38,13 @@ export const STAGE = env.PUBLIC_SITE_STAGE ?? 'preview';
 export const IS_PREVIEW = STAGE !== 'launch';
 export const DEMO_MODE = (env.PUBLIC_DEMO_MODE ?? 'true') !== 'false';
 export const INDEXING_ENABLED = (env.PUBLIC_INDEXING_ENABLED ?? 'false') === 'true';
-export const SITE_URL = (env.PUBLIC_SITE_URL ?? 'https://fiwfh.pages.dev').replace(/\/$/, '');
+/**
+ * Public base URL. It must match the host the site is actually served from,
+ * because it feeds canonical URLs, hreflang, Open Graph and the RSS feed.
+ * The live deployment is on Vercel; set PUBLIC_SITE_URL when that changes
+ * (for example when a custom domain is connected).
+ */
+export const SITE_URL = (env.PUBLIC_SITE_URL ?? 'https://fiwfh.vercel.app').replace(/\/$/, '');
 
 /** Internal policy constants. */
 export const POLICY = {

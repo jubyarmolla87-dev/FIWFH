@@ -1,5 +1,13 @@
 # Cloudflare Pages ডিপ্লয় (বাংলা)
 
+> **নোট (১১ নভেম্বর ২০২৬):** প্রকল্পটি আপাতত **Vercel**-এ লাইভ
+> (`https://fiwfh.vercel.app`)। এই ডকটি Cloudflare-এ ফিরতে চাইলে বা বিকল্প
+> হিসেবে ব্যবহারের জন্য রাখা হলো — ধাপগুলো এখনো বৈধ। Vercel-এর নির্দেশনা:
+> [`VERCEL_DEPLOYMENT_BN.md`](VERCEL_DEPLOYMENT_BN.md)।
+>
+> পার্থক্য: Cloudflare `public/_headers` পড়ে, Vercel `vercel.json` পড়ে।
+> `PUBLIC_SITE_URL` সবসময় আসল হোস্টের সাথে মিলতে হবে।
+
 ---
 
 ## ১. অ্যাকাউন্ট

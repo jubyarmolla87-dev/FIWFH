@@ -5,7 +5,7 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 11 November 2026, against commit `643071d`
+> **Last verified:** 11 November 2026, against `main` (numbers re-measured that day)
 
 ---
 
@@ -51,7 +51,7 @@ verify employers, agencies, costs and official requirements.
 | Interactivity | Vanilla JavaScript only |
 | Content | Markdown + Astro Content Collections + Zod |
 | Tests | `node --test` + Playwright (Chromium) |
-| Hosting target | Cloudflare Pages |
+| Hosting target | Vercel (static) — live; Cloudflare Pages kept as an alternative |
 
 ### Build and validation commands
 
@@ -64,7 +64,7 @@ node scripts/qa-visual.mjs   # Playwright renders + screenshots + QA_REPORT.md
 npm run preview      # serve dist/
 ```
 
-### Last verified run (commit `643071d`)
+### Last verified run (`main`, 11 November 2026)
 
 | Check | Result |
 |---|---|
@@ -73,6 +73,7 @@ npm run preview      # serve dist/
 | `npm run build` | **208 pages** |
 | `npm run check:links` | **10,562 links**, 0 problems |
 | `node scripts/qa-visual.mjs` | **156 renders** (light + dark), 0 problems |
+| `node scripts/qa-interaction.mjs` | **25 / 25 checks** (theme toggle, language filter) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -84,20 +85,28 @@ them after any change.
 
 ## 4. Hosting and deployment
 
-Target is **Cloudflare Pages** (static), not Workers.
+The site is **live on Vercel** at `https://fiwfh.vercel.app` (static output, free
+plan). The deployed build is older than commit `643071d`, so dark mode, the
+language filter and the homepage "Popular languages" section are not on the live
+site yet — a **redeploy** fixes that; no code change is needed.
 
-Expected Pages configuration:
+Vercel project settings:
 
-- Repository: `jubyarmolla87-dev/FIWFH`
+- Repository: `jubyarmolla87-dev/FIWFH` (works whether or not Git auto-deploy is
+  connected; the dashboard "Redeploy" button always works)
 - Framework preset: Astro
 - Build command: `npm run build`
 - Output directory: `dist`
 - Root directory: `/`
 - Production branch: `main`
-- Project name: `fiwfh` (this is what produces `fiwfh.pages.dev`)
 
-Do **not** use `npx wrangler deploy` for this static Pages project unless the
-architecture is deliberately changed.
+**Headers differ per host.** Vercel reads `vercel.json` (security headers +
+`/_astro/*` immutable cache). `public/_headers` only works on Cloudflare Pages.
+Keep both files; edit the one for the host actually in use.
+
+**Cloudflare Pages is an alternative**, not the current target. Its steps are in
+`docs/CLOUDFLARE_DEPLOYMENT_BN.md`; the live-hosting guide is
+`docs/VERCEL_DEPLOYMENT_BN.md`.
 
 ### Environment variables (they exist — this file previously said none did)
 
@@ -110,7 +119,7 @@ the site between preview and launch.
 | `PUBLIC_SITE_STAGE` | `preview` | Stage label shown on the site |
 | `PUBLIC_DEMO_MODE` | `true` | Demo records visible only while `true` |
 | `PUBLIC_INDEXING_ENABLED` | `false` | `noindex` + no sitemap while `false` |
-| `PUBLIC_SITE_URL` | `https://fiwfh.pages.dev` | Canonical URLs, `robots.txt`, RSS |
+| `PUBLIC_SITE_URL` | `https://fiwfh.vercel.app` | Canonical URLs, hreflang, Open Graph, RSS, `robots.txt` |
 | `PUBLIC_CONTACT_EMAIL` | owner address | Footer/contact fallback |
 | `PUBLIC_CONTACT_FORM_URL` | empty | Enables the hosted contact form |
 | `PUBLIC_REPORT_FORM_URL` | empty | Enables the hosted report form |
@@ -293,8 +302,12 @@ database connection.
 
 Still unverified or unfinished:
 
-- No live deployment yet. Cloudflare Pages is not connected; `fiwfh.pages.dev`
-  does not resolve. Nothing has been tested on a deployed URL.
+- The live Vercel build is stale (pre-`643071d`). It has been checked only by DOM
+  inspection at one viewport width, not by the full 156-render QA.
+- Canonical, hreflang, Open Graph and RSS used to point at `fiwfh.pages.dev`
+  because `PUBLIC_SITE_URL` was unset; the source default is now
+  `https://fiwfh.vercel.app`, but the Vercel environment variable still has to
+  match and the project still has to be redeployed.
 - Visual QA is Chromium-only. Real devices, Safari, Firefox and screen readers are
   untested.
 - Lighthouse and throttled-network performance are unmeasured.
@@ -303,9 +316,9 @@ Still unverified or unfinished:
 - `npm audit` reports 5 build-time advisories (documented in
   `docs/TECHNICAL_LIMITATIONS.md`); the only fix is a major Astro upgrade.
 
-Before launch, verify: Pages is connected to the right repo/branch, the deployed
-commit is the intended one, all three language modes work, deep links and 404 work
-on the real domain, assets load, search and filters work, no draft/demo/expired
+Before launch, verify: the deployed commit is the intended one, `PUBLIC_SITE_URL`
+matches the real host, all three language modes work, deep links and 404 work on
+the real domain, assets load, search and filters work, no draft/demo/expired
 listing is public, utility pages are reachable, mobile and desktop layouts are
 usable, and preview deployments are not indexed.
 
@@ -319,5 +332,5 @@ Make focused, safe, testable changes. Preserve the free, informational,
 safety-first purpose, the three language modes, the publication rules and the
 static Astro architecture unless the owner explicitly approves a change.
 
-When guiding the owner through GitHub or Cloudflare, give one actionable step at a
-time, use the exact labels on their screen, and wait for confirmation.
+When guiding the owner through GitHub, Vercel or Cloudflare, give one actionable
+step at a time, use the exact labels on their screen, and wait for confirmation.

@@ -1,0 +1,144 @@
+# Vercel ডিপ্লয় (বাংলা)
+
+> **বর্তমান অবস্থা (১১ নভেম্বর ২০২৬):** সাইট লাইভ — `https://fiwfh.vercel.app`
+> কিন্তু লাইভ বিল্ডটি পুরোনো: `643071d` (ডার্ক মোড + ভাষার শর্ত) কমিটের **আগে**
+> তৈরি। তাই লাইভ সাইটে ডার্ক মোড, ভাষা-ফিল্টার ও "জনপ্রিয় ভাষা" বিভাগ এখনো
+> দেখা যাচ্ছে না — শুধু **Redeploy** করলেই ঠিক হয়ে যাবে।
+>
+> আগের পরিকল্পনা ছিল Cloudflare Pages; সেটি এখনো বিকল্প হিসেবে আছে
+> (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`)।
+
+---
+
+## ১. প্রজেক্ট সেটিংস
+
+| সেটিং | মান |
+|---|---|
+| Framework preset | `Astro` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Install command | `npm install` |
+| Root directory | *(খালি)* |
+| Production branch | `main` |
+| Node version | 20 বা 22 |
+
+`astro.config.mjs`-এ `output: 'static'` ও `build.format: 'directory'`, তাই
+Vercel-এর ডিফল্ট আচরণের সাথে মেলে — কোনো `builds` কনফিগ লিখতে হয় না।
+
+---
+
+## ২. Environment variables
+
+Vercel → **Settings → Environment Variables**। Production ও Preview — দুটোতেই
+একই মান দিন (না দিলে `src/data/site.ts`-এর ডিফল্ট চলবে)।
+
+| নাম | এখনকার মান | নোট |
+|---|---|---|
+| `PUBLIC_SITE_URL` | `https://fiwfh.vercel.app` | **সবচেয়ে গুরুত্বপূর্ণ** — canonical, hreflang, OG, RSS সব এখান থেকেই |
+| `PUBLIC_SITE_STAGE` | `preview` | লঞ্চের সময় `launch` |
+| `PUBLIC_DEMO_MODE` | `true` | আসল চাকরি যোগ হলে `false` |
+| `PUBLIC_INDEXING_ENABLED` | `false` | লঞ্চের সময় `true` (তখন sitemap তৈরি হবে) |
+| `PUBLIC_CONTACT_EMAIL` | `tanjilamim904@gmail.com` | |
+| `PUBLIC_CONTACT_FORM_URL` | *(খালি)* | Google Form বানালে দিন |
+| `PUBLIC_REPORT_FORM_URL` | *(খালি)* | |
+| `PUBLIC_CF_ANALYTICS_TOKEN` | *(খালি)* | Cloudflare Web Analytics ব্যবহার করলে |
+
+> `PUBLIC_SITE_URL` ভুল থাকলে Google ভুল ডোমেইন ইনডেক্স করবে। হোস্ট বদলালে
+> এই ভেরিয়েবলটাও বদলাতে **এবং** Redeploy করতে হবে।
+
+---
+
+## ৩. Redeploy
+
+### ড্যাশবোর্ড থেকে (সবচেয়ে সহজ)
+
+1. Vercel → আপনার প্রজেক্ট → **Deployments**
+2. সবচেয়ে উপরের (Production) ডিপ্লয়মেন্টের পাশে **⋯ → Redeploy**
+3. "Use existing Build Cache" **বন্ধ** রাখুন (এনভায়রনমেন্ট ভেরিয়েবল বদলালে ক্যাশ এড়ানো দরকার)
+4. **Redeploy** চাপুন — ১–২ মিনিট
+
+### Git কানেক্ট করা থাকলে
+
+`main`-এ নতুন কমিট push করলেই স্বয়ংক্রিয় বিল্ড হবে। কানেক্ট করা আছে কি না দেখার
+উপায়: GitHub → রিপো → **Settings → Webhooks**-এ `vercel.com` থাকলে কানেক্টেড।
+
+### CLI দিয়ে (ঐচ্ছিক)
+
+```bash
+npm i -g vercel
+vercel login
+vercel --prod
+```
+
+---
+
+## ৪. হেডার ও ক্যাশ — `vercel.json`
+
+`public/_headers` ফাইলটি **Cloudflare Pages-এর ফরম্যাট**; Vercel সেটি পড়ে না।
+তাই Vercel-এর জন্য আলাদা `vercel.json` আছে, যেটি দেয়:
+
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: SAMEORIGIN`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()`
+- `Cross-Origin-Opener-Policy: same-origin`
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains`
+- `/_astro/*` → `public, max-age=31536000, immutable`
+- `/images/*`, `/rss.xml`, `/robots.txt` → এক সপ্তাহ/এক ঘণ্টা ক্যাশ
+
+> `_headers` ফাইলটা Cloudflare-এ ফিরলে কাজে লাগবে, তাই মুছবেন না।
+> দুটো ফাইল আলাদা হোস্টের জন্য, একসাথে ক্ষতিকর নয়।
+
+### যাচাই
+
+```bash
+curl -sI https://fiwfh.vercel.app/en/ | findstr /i "x-content-type x-frame referrer permissions"
+```
+
+CSP ইচ্ছাকৃতভাবে দেওয়া হয়নি: সাইটে ইনলাইন স্ক্রিপ্ট (থিম no-flash, JSON-LD) আছে,
+তাই `unsafe-inline` ছাড়া CSP ভাঙবে, আর `unsafe-inline` দিলে সুরক্ষা নামমাত্র।
+
+---
+
+## ৫. ডিপ্লয়ের পরে যা যাচাই করবেন
+
+1. **ক্যানোনিক্যাল** — `/en/` পেজের সোর্সে
+   `<link rel="canonical" href="https://fiwfh.vercel.app/en/">` থাকতে হবে
+   (`pages.dev` নয়)।
+2. **hreflang** — তিনটি (`x-default`, `bn-BD`, `en`) এবং সবই `vercel.app`।
+3. **RSS** — `https://fiwfh.vercel.app/rss.xml`-এ লিংক `vercel.app` হতে হবে।
+4. **নতুন ফিচার** — হোমপেজে "জনপ্রিয় ভাষা" বিভাগ, হেডারে ডার্ক-মোড বাটন,
+   `/jobs/?language=ja` ফিল্টার।
+5. **হেডার** — উপরের `curl` কমান্ডে security হেডারগুলো দেখা যাবে।
+6. **noindex** — লঞ্চের আগে প্রতিটি পেজে `noindex, nofollow` থাকবে, sitemap থাকবে না।
+7. **টেস্ট** — লোকালি `npm run check && npm test && npm run build && npm run check:links && npm run qa:interaction`।
+
+---
+
+## ৬. ডোমেইন বদলালে (custom domain)
+
+1. Vercel → Settings → **Domains** → ডোমেইন যোগ করুন, DNS নির্দেশনা অনুসরণ করুন।
+2. `PUBLIC_SITE_URL` নতুন ডোমেইনে বদলান (যেমন `https://fiwfh.com`)।
+3. **Redeploy** — নাহয় canonical পুরোনো হোস্টেই থাকবে।
+
+---
+
+## ৭. সাধারণ ভুল
+
+| ভুল | ফল |
+|---|---|
+| `PUBLIC_SITE_URL` সেট না করা | canonical/OG/RSS ভুল হোস্টে (এখনকার অবস্থা) |
+| শুধু env বদলে Redeploy না করা | পুরোনো বিল্ডই চলতে থাকবে |
+| "Use existing Build Cache" চালু রেখে Redeploy | env পরিবর্তন নাও ধরা পড়তে পারে |
+| `PUBLIC_INDEXING_ENABLED=true` তাড়াহুড়ো করে | ডেমো চাকরি সার্চে চলে আসবে |
+| Vercel-এ `_headers` খোঁজা | ওটা Cloudflare-এর ফাইল, এখানে `vercel.json` |
+
+---
+
+## ৮. Cloudflare-এ ফিরতে চাইলে
+
+`docs/CLOUDFLARE_DEPLOYMENT_BN.md` ধাপে ধাপে আছে। মনে রাখবেন:
+
+- সেখানে `_headers` কাজ করবে, `vercel.json` করবে না।
+- `PUBLIC_SITE_URL` তখন `https://fiwfh.pages.dev` (বা কাস্টম ডোমেইন) হবে।
+- একই সময়ে দুই হোস্টে আলাদা canonical রাখবেন না — একটা বেছে নিন।

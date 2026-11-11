@@ -2,6 +2,43 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.3.0] — 2026-11-11 — live-host corrections and interaction QA
+
+### Added
+- `vercel.json` — security headers (`X-Content-Type-Options`, `X-Frame-Options`,
+  `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, HSTS) and
+  long-lived caching for `/_astro/*`, images, `rss.xml` and `robots.txt`. Vercel
+  does not read `public/_headers`, so the site was serving no security headers.
+- `scripts/qa-interaction.mjs` (`npm run qa:interaction`) — 25 click-level checks:
+  theme toggle applies/persists/follows the OS preference, and the language filter
+  narrows the list, writes `?language=`, restores on direct visit, and the homepage
+  popular-language cards land on the filtered view.
+- `docs/VERCEL_DEPLOYMENT_BN.md` — live hosting guide: env vars, redeploy, domain
+  changes, header/cache split between Vercel and Cloudflare.
+
+### Changed
+- `PUBLIC_SITE_URL` default (and `astro.config.mjs`'s `site`) is now
+  `https://fiwfh.vercel.app`. Previously every canonical, hreflang link, Open
+  Graph URL and RSS item pointed at `https://fiwfh.pages.dev`, a host that does
+  not resolve.
+- `README.md`, `PROJECT_STATUS.md`, `docs/AI_CONTEXT.md` and `AGENTS.md` now
+  describe the real host, the Vercel/Cloudflare header split, and the 25
+  interaction checks.
+- `docs/CLOUDFLARE_DEPLOYMENT_BN.md` carries a note that the site is currently on
+  Vercel and the steps remain valid only as an alternative.
+
+### Verified
+- `npm run check`: 0 errors / 0 warnings / 0 hints (61 files).
+- `npm test`: 48 / 48 passing.
+- `npm run build`: 208 pages.
+- `npm run check:links`: 10,562 links, all pass.
+- `npm run qa:interaction`: 25 / 25 checks pass (run twice).
+
+### Known at this release
+- The live Vercel deployment still serves a build older than `643071d`, so it
+  shows neither dark mode nor the language filter. A redeploy — together with
+  setting `PUBLIC_SITE_URL` in the dashboard — is the remaining owner step.
+
 ## [1.2.0] — 2026-11-11 — language requirements, dark mode, UX polish
 
 ### Added

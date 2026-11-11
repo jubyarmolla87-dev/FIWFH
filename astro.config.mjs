@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const siteUrl = process.env.PUBLIC_SITE_URL || 'https://fiwfh.pages.dev';
+const siteUrl = process.env.PUBLIC_SITE_URL || 'https://fiwfh.vercel.app';
 const indexingEnabled = (process.env.PUBLIC_INDEXING_ENABLED ?? 'false') === 'true';
 
 export default defineConfig({
