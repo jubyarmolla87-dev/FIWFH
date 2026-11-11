@@ -46,6 +46,9 @@ feature that the architecture cannot deliver.
   in-app browser could not reach `localhost` (HTTP 502). Automated checks cover
   markup, links, policy rules and unit logic, but not pixels.
 - Manual checklist: `docs/PREVIEW_TESTING_BN.md`.
+- **Guide articles exist only in Bengali.** The English guide pages show a
+  notice and the Bengali article. This is a content gap, not a translation
+  engine.
 - Lighthouse scores have not been measured here. Run Lighthouse against
   `npm run preview` before claiming any performance number.
 

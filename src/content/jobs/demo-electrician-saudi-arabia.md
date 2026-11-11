@@ -12,7 +12,9 @@ occupation:
 sector: electrical
 region: middle-east
 country: saudi-arabia
-city: "রিয়াদ"
+city:
+  bn: "রিয়াদ"
+  en: "Riyadh"
 jobType: contract
 vacancies: 10
 contractMonths: 24
@@ -43,7 +45,11 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
-skills: ["Industrial wiring", "Panel maintenance"]
+skills:
+  - bn: "শিল্প ওয়্যারিং"
+    en: "Industrial wiring"
+  - bn: "প্যানেল মেইনটেন্যান্স"
+    en: "Panel maintenance"
 gender: any
 visaType:
   bn: "ওয়ার্ক ভিসা"

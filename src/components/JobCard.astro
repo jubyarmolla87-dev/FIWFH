@@ -2,7 +2,7 @@
 import type { Lang } from '../data/site';
 import { getCountry } from '../data/countries';
 import { getSector } from '../data/sectors';
-import { t } from '../i18n/ui';
+import { t, jobTypeLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { formatDate, daysLeft } from '../utils/dates';
 import { formatSalary, formatBdtEstimate } from '../utils/salary';
@@ -23,6 +23,7 @@ const sector = getSector(d.sector);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
 const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
 const title = lang === 'en' ? d.title.en : d.title.bn;
+const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 
 const salary = formatSalary(d, lang);
 const bdt = formatBdtEstimate(d, lang);
@@ -39,7 +40,8 @@ const searchBlob = normalize(
     sector?.nameEn ?? '',
     d.occupation.bn,
     d.occupation.en,
-    d.city ?? '',
+    d.city?.bn ?? '',
+    d.city?.en ?? '',
     ...d.searchAliases,
   ].join(' '),
 );
@@ -75,10 +77,10 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
         <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
         <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke="currentColor" stroke-width="1.4" />
       </svg>
-      {countryName}{d.city ? `, ${d.city}` : ''}
+      {countryName}{city ? `, ${city}` : ''}
     </li>
     <li>{sectorName}</li>
-    <li><span class="badge badge-type">{d.jobType}</span></li>
+    <li><span class="badge badge-type">{jobTypeLabel(lang, d.jobType)}</span></li>
     {d.demo && <li><span class="badge badge-demo">DEMO</span></li>}
   </ul>
 

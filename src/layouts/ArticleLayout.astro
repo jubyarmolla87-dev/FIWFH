@@ -2,6 +2,7 @@
 import MainLayout from './MainLayout.astro';
 import type { Lang } from '../data/site';
 import { formatDate } from '../utils/dates';
+import { t } from '../i18n/ui';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -21,9 +22,9 @@ const { lang, path, title, description, updatedAt, lastCheckedAt, breadcrumbs } 
     {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
     <h1>{title}</h1>
     <p class="muted small">
-      {lastCheckedAt && <span>যাচাই: {formatDate(lastCheckedAt, lang)}</span>}
+      {lastCheckedAt && <span>{t(lang, 'guide.checked')}: {formatDate(lastCheckedAt, lang)}</span>}
       {lastCheckedAt && updatedAt && <span> · </span>}
-      {updatedAt && <span>আপডেট: {formatDate(updatedAt, lang)}</span>}
+      {updatedAt && <span>{t(lang, 'guide.updated')}: {formatDate(updatedAt, lang)}</span>}
     </p>
     <article class="prose">
       <slot />

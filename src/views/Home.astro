@@ -31,7 +31,7 @@ const regionCards = REGIONS.map((r) => ({
 const searchAction = localePath(lang, 'jobs');
 ---
 
-<MainLayout lang={lang} path="" title={SITE.brand} description={SITE.descriptionBn}>
+<MainLayout lang={lang} path="" title={SITE.brand} description={lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn}>
   <!-- ---------------------------------------------------------------- hero -->
   <section class="hero">
     <div class="container">

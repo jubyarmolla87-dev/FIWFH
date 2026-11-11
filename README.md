@@ -53,7 +53,7 @@ src/
   utils/            তারিখ, eligibility, বেতন, সার্চ, URL (সব টেস্টেড)
   components/       Header, Footer, JobCard, JobFilters…
   layouts/          MainLayout, ArticleLayout
-  views/            প্রতিটি পেজের আসল 구현
+  views/            প্রতিটি পেজের আসল কোড
   pages/            রাউট (catch-all + 404 + robots + rss)
 docs/               সব নির্দেশনা (বাংলায়)
 tests/              ইউনিট টেস্ট

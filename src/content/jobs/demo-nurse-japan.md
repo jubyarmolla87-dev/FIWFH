@@ -11,7 +11,9 @@ occupation:
 sector: nursing
 region: asia
 country: japan
-city: "টোকিও"
+city:
+  bn: "টোকিও"
+  en: "Tokyo"
 jobType: full-time
 employerName: "নমুনা নিয়োগকর্তা (DEMO)"
 salaryMin: 220000
@@ -33,7 +35,9 @@ experience:
 languageRequirement:
   bn: "জাপানি N4 বা তার বেশি"
   en: "Japanese N4 or above"
-skills: ["Patient care"]
+skills:
+  - bn: "রোগীর যত্ন"
+    en: "Patient care"
 gender: any
 visaType:
   bn: "কর্মসংস্থান ভিসা"

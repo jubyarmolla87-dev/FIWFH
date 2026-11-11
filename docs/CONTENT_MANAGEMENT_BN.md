@@ -38,7 +38,9 @@ occupation:
 sector: electrical            # src/data/sectors.ts এর id
 region: middle-east           # middle-east | europe | asia
 country: saudi-arabia         # src/data/countries.ts এর id
-city: "রিয়াদ"                # ঐচ্ছিক
+city:                         # ঐচ্ছিক — দুই ভাষায় দিন
+  bn: "রিয়াদ"
+  en: "Riyadh"
 
 jobType: contract             # full-time | contract | seasonal | part-time
 vacancies: 10                 # ঐচ্ছিক
@@ -76,7 +78,9 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
-skills: ["Industrial wiring"]
+skills:
+  - bn: "শিল্প ওয়্যারিং"
+    en: "Industrial wiring"
 gender: any                   # any | male | female — সোর্সে থাকলেই দিন
 
 visaType:

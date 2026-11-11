@@ -11,7 +11,9 @@ occupation:
 sector: hotel-restaurant
 region: middle-east
 country: oman
-city: "মাস্কাট"
+city:
+  bn: "মাস্কাট"
+  en: "Muscat"
 jobType: full-time
 vacancies: 12
 employerName: "নমুনা নিয়োগকর্তা (DEMO)"
@@ -34,7 +36,11 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
-skills: ["Housekeeping", "Guest service"]
+skills:
+  - bn: "হাউসকিপিং"
+    en: "Housekeeping"
+  - bn: "অতিথি সেবা"
+    en: "Guest service"
 gender: any
 visaType:
   bn: "ওয়ার্ক ভিসা"

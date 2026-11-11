@@ -11,7 +11,9 @@ occupation:
 sector: welding
 region: middle-east
 country: uae
-city: "দুবাই"
+city:
+  bn: "দুবাই"
+  en: "Dubai"
 jobType: full-time
 vacancies: 25
 employerName: "নমুনা নিয়োগকর্তা (DEMO)"
@@ -38,7 +40,11 @@ experience:
 languageRequirement:
   bn: "না থাকলেও চলবে"
   en: "Not required"
-skills: ["6G welding", "MIG"]
+skills:
+  - bn: "৬জি ওয়েল্ডিং"
+    en: "6G welding"
+  - bn: "MIG"
+    en: "MIG"
 gender: male
 visaType:
   bn: "ওয়ার্ক পারমিট"

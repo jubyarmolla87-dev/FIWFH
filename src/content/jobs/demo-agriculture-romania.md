@@ -33,7 +33,11 @@ experience:
 languageRequirement:
   bn: "না থাকলেও চলবে"
   en: "Not required"
-skills: ["Harvesting", "Greenhouse work"]
+skills:
+  - bn: "ফসল তোলা"
+    en: "Harvesting"
+  - bn: "গ্রিনহাউসের কাজ"
+    en: "Greenhouse work"
 gender: any
 visaType:
   bn: "মৌসুমি কাজের অনুমতি"

@@ -31,6 +31,21 @@ All notable changes to FIWFH are recorded here.
 - Daily rebuild GitHub Actions workflow using a Cloudflare deploy hook.
 - 24 unit tests, a post-build link/policy checker and 9 documentation files.
 
+### Fixed
+- Job type badges and filter options were printed as raw ids (`contract`) in
+  Bengali and mixed modes; they now use shared `jobTypeLabel()` strings.
+- `city` and `skills` were single strings, so English pages showed Bengali city
+  names and Bengali pages showed English skill names. Both fields now accept a
+  `{ bn, en }` pair (plain strings are still accepted for older records).
+- The English home page had a Bengali `<title>` and meta description.
+- English guide pages now show an explicit "this guide is in Bengali" notice
+  instead of silently switching language.
+- Stray non-Bengali characters (one Korean word in the terms page and one in the
+  README) were removed.
+- Double spaces around `·` separators in the region index, region detail and
+  guide list.
+- The mixed-mode deadline chip ended with `· 39 দিন বাকি | days left`.
+
 ### Deliberately not included
 - Accounts, login, CV upload, payments, comments, chat, AI chatbot, database,
   backend API, admin panel, advertising infrastructure.

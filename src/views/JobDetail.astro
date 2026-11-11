@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, jobTypeLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { getCountry } from '../data/countries';
 import { getSector } from '../data/sectors';
@@ -34,6 +34,7 @@ const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.
 const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : d.region;
 const title = lang === 'en' ? d.title.en : d.title.bn;
 const summary = lang === 'en' ? d.summary.en : d.summary.bn;
+const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 
 const today = dateInZone(OPERATIONAL_TIMEZONE);
 const expired = isExpired(d, today);
@@ -41,6 +42,19 @@ const overdue = needsReview(d, today);
 
 const salary = formatSalary(d, lang);
 const bdt = formatBdtEstimate(d, lang);
+
+// Built here, not in the template, so that no stray whitespace ends up between
+// the parts when Astro joins the expressions.
+const rateNote =
+  d.exchangeRate && d.exchangeRateSource
+    ? [
+        `${t(lang, 'job.exchangeRate')}: 1 ${d.currency} = ৳${d.exchangeRate}`,
+        d.exchangeRateSource,
+        d.exchangeRateDate ? formatDate(d.exchangeRateDate, lang) : null,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : null;
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 
 const notSpecified = t(lang, 'common.notSpecified');
@@ -59,11 +73,6 @@ const genderLabel: Record<string, string> =
   lang === 'en'
     ? { any: 'Any', male: 'Male only (as stated in source)', female: 'Female only (as stated in source)' }
     : { any: 'যে কেউ', male: 'শুধু পুরুষ (সোর্সে উল্লেখ আছে)', female: 'শুধু মহিলা (সোর্সে উল্লেখ আছে)' };
-
-const jobTypeLabel: Record<string, string> =
-  lang === 'en'
-    ? { 'full-time': 'Full time', contract: 'Contract', seasonal: 'Seasonal', 'part-time': 'Part time' }
-    : { 'full-time': 'পূর্ণকালীন', contract: 'চুক্তিভিত্তিক', seasonal: 'মৌসুমি', 'part-time': 'খণ্ডকালীন' };
 
 const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
 const canApply = Boolean(applyUrl) && !expired && !d.demo;
@@ -101,7 +110,7 @@ const jsonLd = structuredDataEligible
         address: {
           '@type': 'PostalAddress',
           addressCountry: country?.code ?? '',
-          ...(d.city ? { addressLocality: d.city } : {}),
+          ...(city ? { addressLocality: city } : {}),
         },
       },
       ...(d.salaryMin || d.salaryMax
@@ -162,7 +171,7 @@ const jsonLd = structuredDataEligible
 
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
       <VerificationBadge level={d.verification} lang={lang} withLabel />
-      <span class="badge badge-type">{jobTypeLabel[d.jobType]}</span>
+      <span class="badge badge-type">{jobTypeLabel(lang, d.jobType)}</span>
       {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
       {d.demo && <span class="badge badge-demo">DEMO</span>}
     </div>
@@ -173,7 +182,7 @@ const jsonLd = structuredDataEligible
       {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
     </p>
     <p class="small muted">
-      {countryName}{d.city ? `, ${d.city}` : ''} · {sectorName}
+      {countryName}{city ? `, ${city}` : ''} · {sectorName}
     </p>
 
     <div class="job-layout">
@@ -184,7 +193,7 @@ const jsonLd = structuredDataEligible
           <p>{summary}</p>
           {d.skills.length > 0 && (
             <p class="small muted mb-0">
-              {d.skills.join(' · ')}
+              {d.skills.map((s) => (lang === 'en' ? s.en : s.bn)).join(' · ')}
             </p>
           )}
         </section>
@@ -199,10 +208,9 @@ const jsonLd = structuredDataEligible
           ) : (
             <span class="missing">{t(lang, 'common.notSpecified')}</span>
           )}
-          {d.exchangeRate && d.exchangeRateSource && (
+          {rateNote && (
             <p class="small muted mb-0" style="margin-top:6px">
-              {lang === 'en' ? 'Rate' : 'রেট'}: 1 {d.currency} = ৳{d.exchangeRate} · {d.exchangeRateSource}
-              {d.exchangeRateDate ? ` · ${formatDate(d.exchangeRateDate, lang)}` : ''}
+              {rateNote}
             </p>
           )}
         </div>
@@ -212,10 +220,10 @@ const jsonLd = structuredDataEligible
           <h2>{lang === 'en' ? 'Job details' : 'চাকরির বিবরণ'}</h2>
           <dl class="dl">
             <div><dt>{t(lang, 'job.country')}</dt><dd>{countryName}</dd></div>
-            {d.city && <div><dt>{t(lang, 'job.city')}</dt><dd>{d.city}</dd></div>}
+            {d.city && <div><dt>{t(lang, 'job.city')}</dt><dd>{city}</dd></div>}
             <div><dt>{t(lang, 'job.region')}</dt><dd>{regionName}</dd></div>
             <div><dt>{t(lang, 'job.sector')}</dt><dd>{sectorName}</dd></div>
-            <div><dt>{t(lang, 'job.jobType')}</dt><dd>{jobTypeLabel[d.jobType]}</dd></div>
+            <div><dt>{t(lang, 'job.jobType')}</dt><dd>{jobTypeLabel(lang, d.jobType)}</dd></div>
             <div><dt>{t(lang, 'job.vacancies')}</dt><dd>{d.vacancies ?? notSpecified}</dd></div>
             <div>
               <dt>{t(lang, 'job.contract')}</dt>

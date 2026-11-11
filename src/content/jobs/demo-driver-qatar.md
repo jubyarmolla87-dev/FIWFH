@@ -11,7 +11,9 @@ occupation:
 sector: driving
 region: middle-east
 country: qatar
-city: "দোহা"
+city:
+  bn: "দোহা"
+  en: "Doha"
 jobType: contract
 vacancies: 5
 contractMonths: 24
@@ -35,7 +37,11 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
-skills: ["Valid licence", "Route knowledge"]
+skills:
+  - bn: "বৈধ ড্রাইভিং লাইসেন্স"
+    en: "Valid licence"
+  - bn: "রুটের জ্ঞান"
+    en: "Route knowledge"
 gender: male
 visaType:
   bn: "ওয়ার্ক ভিসা"

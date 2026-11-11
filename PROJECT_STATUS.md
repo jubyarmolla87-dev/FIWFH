@@ -16,7 +16,7 @@
 | Unit tests | ✅ 24 / 24 passing |
 | Production build | ✅ 208 pages |
 | Internal link + policy check | ✅ 9164 links, 0 problems |
-| Git repository | ✅ Initialised locally, initial commit created |
+| Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | GitHub remote | ⏳ Awaiting owner (private repo `FIWFH`) |
 | Cloudflare Pages deploy | ⏳ Awaiting owner |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -88,6 +88,9 @@ src/content/guides/ 10 published guides
    `docs/GITHUB_SETUP_BN.md` and `docs/CLOUDFLARE_DEPLOYMENT_BN.md`.
 5. **Visual QA pending.** Run `npm run preview` and check 360px, 375px, 768px
    and 1280px manually.
+6. **Guide articles are Bengali only.** English guide pages carry an explicit
+   notice and still show the Bengali article. Translating the 10 guides is the
+   next content task; nothing is auto-translated.
 
 ---
 

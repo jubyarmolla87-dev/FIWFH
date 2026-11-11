@@ -32,7 +32,10 @@ const {
 const canonical = `${SITE_URL}${localePath(lang, path)}`;
 const alts = alternates(path);
 const htmlLang = lang === 'en' ? 'en' : 'bn';
-const fullTitle = path === '' ? `${SITE.brand} — ${SITE.taglineBn}` : `${title} · ${SITE.brand}`;
+const fullTitle =
+  path === ''
+    ? `${SITE.brand} — ${lang === 'en' ? SITE.taglineEn : SITE.taglineBn}`
+    : `${title} · ${SITE.brand}`;
 const robots =
   INDEXING_ENABLED && !IS_PREVIEW && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
 const ogImage = `${SITE_URL}/og-default.png`;

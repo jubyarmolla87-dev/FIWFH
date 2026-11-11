@@ -11,7 +11,9 @@ occupation:
 sector: manufacturing
 region: asia
 country: malaysia
-city: "কুয়ালালামপুর"
+city:
+  bn: "কুয়ালালামপুর"
+  en: "Kuala Lumpur"
 jobType: full-time
 vacancies: 30
 employerName: "নমুনা নিয়োগকর্তা (DEMO)"
@@ -34,7 +36,11 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি বা মালয়"
   en: "Basic English or Malay"
-skills: ["Assembly line", "Quality checks"]
+skills:
+  - bn: "অ্যাসেম্বলি লাইন"
+    en: "Assembly line"
+  - bn: "কোয়ালিটি চেক"
+    en: "Quality checks"
 gender: any
 visaType:
   bn: "ওয়ার্ক পারমিট"

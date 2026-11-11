@@ -11,7 +11,9 @@ occupation:
 sector: plumbing
 region: middle-east
 country: bahrain
-city: "মানামা"
+city:
+  bn: "মানামা"
+  en: "Manama"
 jobType: full-time
 employerName: "নমুনা নিয়োগকর্তা (DEMO)"
 accommodation: provided
@@ -29,7 +31,11 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
-skills: ["Pipe fitting", "Sanitary installation"]
+skills:
+  - bn: "পাইপ ফিটিং"
+    en: "Pipe fitting"
+  - bn: "স্যানিটারি ইনস্টলেশন"
+    en: "Sanitary installation"
 gender: male
 visaType:
   bn: "ওয়ার্ক ভিসা"

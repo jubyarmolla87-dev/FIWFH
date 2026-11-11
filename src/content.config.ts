@@ -33,6 +33,15 @@ const localizedText = z.object({
   en: z.string().min(1),
 });
 
+/**
+ * Accepts either a plain string (used verbatim in both languages) or a
+ * `{ bn, en }` pair, and always yields the pair. A plain string keeps older
+ * records valid, but anything a reader sees should be a proper pair.
+ */
+const bilingual = z
+  .union([z.string().min(1), localizedText])
+  .transform((value) => (typeof value === 'string' ? { bn: value, en: value } : value));
+
 /* -------------------------------------------------------------------------
  * Jobs
  * ---------------------------------------------------------------------- */
@@ -48,7 +57,7 @@ const jobSchema = z
     sector: z.string(),
     region: z.enum(['middle-east', 'europe', 'asia']),
     country: z.string(),
-    city: z.string().optional(),
+    city: bilingual.optional(),
 
     /* vacancy -------------------------------------------------------- */
     jobType: z.enum(['full-time', 'contract', 'seasonal', 'part-time']),
@@ -85,7 +94,7 @@ const jobSchema = z
     education: localizedText.optional(),
     experience: localizedText.optional(),
     languageRequirement: localizedText.optional(),
-    skills: z.array(z.string()).default([]),
+    skills: z.array(bilingual).default([]),
     /** Only set when the original advertisement explicitly states it. */
     gender: z.enum(['any', 'male', 'female']).default('any'),
 

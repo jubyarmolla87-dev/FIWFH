@@ -33,7 +33,13 @@ experience:
 languageRequirement:
   bn: "সাধারণ ইংরেজি"
   en: "Basic English"
-skills: ["Picking", "Packing", "Forklift (optional)"]
+skills:
+  - bn: "পণ্য বাছাই"
+    en: "Picking"
+  - bn: "প্যাকিং"
+    en: "Packing"
+  - bn: "ফর্কলিফট (ঐচ্ছিক)"
+    en: "Forklift (optional)"
 gender: any
 visaType:
   bn: "ওয়ার্ক পারমিট"

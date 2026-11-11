@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, jobTypeLabel } from '../i18n/ui';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
 import { SECTORS } from '../data/sectors';
@@ -20,10 +20,6 @@ const countryName = (c: (typeof COUNTRIES)[number]) => (lang === 'en' ? c.nameEn
 const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : s.nameBn);
 
 const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
-const typeLabel: Record<string, string> =
-  lang === 'en'
-    ? { 'full-time': 'Full time', contract: 'Contract', seasonal: 'Seasonal', 'part-time': 'Part time' }
-    : { 'full-time': 'পূর্ণকালীন', contract: 'চুক্তিভিত্তিক', seasonal: 'মৌসুমি', 'part-time': 'খণ্ডকালীন' };
 ---
 
 <form class="filters" id="job-filters" aria-label={t(lang, 'common.filters')}>
@@ -67,7 +63,7 @@ const typeLabel: Record<string, string> =
       <label for="f-type">{t(lang, 'filter.jobType')}</label>
       <select id="f-type" name="type">
         <option value="">{t(lang, 'filter.any')}</option>
-        {jobTypes.map((jt) => <option value={jt}>{typeLabel[jt]}</option>)}
+        {jobTypes.map((jt) => <option value={jt}>{jobTypeLabel(lang, jt)}</option>)}
       </select>
     </div>
 

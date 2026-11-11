@@ -75,8 +75,7 @@ const countries = COUNTRIES.filter((c) => c.region === region.id);
     </section>
 
     <p class="small muted">
-      {lang === 'en' ? 'Countries covered: ' : 'আমরা যেসব দেশ কভার করি: '}
-      {countries.map((c) => (lang === 'en' ? c.nameEn : c.nameBn)).join(' · ')}
+      {lang === 'en' ? 'Countries covered' : 'আমরা যেসব দেশ কভার করি'}:{' '}{countries.map((c) => (lang === 'en' ? c.nameEn : c.nameBn)).join(' · ')}
     </p>
   </div>
 </MainLayout>

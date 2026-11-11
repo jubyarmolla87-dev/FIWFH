@@ -38,8 +38,7 @@ const title = lang === 'en' ? 'Regions' : 'অঞ্চল';
               <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
               <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
               <span class="region-count">
-                {countries} {lang === 'en' ? 'countries' : 'দেশ'} ·{' '}
-                {count > 0 ? `${count} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection')}
+                {countries} {lang === 'en' ? 'countries' : 'দেশ'} · {count > 0 ? `${count} ${lang === 'en' ? 'jobs' : 'চাকরি'}` : t(lang, 'notice.emptySection')}
               </span>
             </a>
           );

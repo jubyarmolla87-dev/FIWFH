@@ -73,7 +73,8 @@ const D = {
   'job.salary': ['বেতন | Salary', 'বেতন', 'Salary'],
   'job.deadline': ['শেষ তারিখ | Closing date', 'শেষ তারিখ', 'Closing date'],
   'job.verifiedOn': ['যাচাই | Verified', 'যাচাই', 'Verified'],
-  'job.daysLeft': ['দিন বাকি | days left', 'দিন বাকি', 'days left'],
+  'job.daysLeft': ['দিন বাকি', 'দিন বাকি', 'days left'],
+  'job.exchangeRate': ['রেট', 'রেট', 'Rate'],
   'job.closed': ['মেয়াদ শেষ | Closed', 'মেয়াদ শেষ', 'Closed'],
 
   // ---------------------------------------------------------- job details
@@ -219,6 +220,31 @@ const D = {
     'No verified information has been published in this section yet.',
   ],
 
+  // ------------------------------------------------------------- job types
+  'jobType.full-time': ['পূর্ণকালীন | Full time', 'পূর্ণকালীন', 'Full time'],
+  'jobType.contract': ['চুক্তিভিত্তিক | Contract', 'চুক্তিভিত্তিক', 'Contract'],
+  'jobType.seasonal': ['মৌসুমি | Seasonal', 'মৌসুমি', 'Seasonal'],
+  'jobType.part-time': ['খণ্ডকালীন | Part time', 'খণ্ডকালীন', 'Part time'],
+
+  // --------------------------------------------------------------- guides
+  'guide.checked': ['যাচাই', 'যাচাই', 'Checked'],
+  'guide.updated': ['আপডেট', 'আপডেট', 'Updated'],
+  'guide.bnOnlyTitle': [
+    'এই গাইডটি এখন বাংলায় | This guide is in Bengali for now',
+    'এই গাইডটি এখন শুধু বাংলায়',
+    'This guide is written in Bengali for now',
+  ],
+  'guide.bnOnlyBody': [
+    'গাইডের মূল লেখাটি বাংলায় লেখা। ইংরেজি সংস্করণ পরে যোগ করা হবে। | The article below is in Bengali. An English version will follow.',
+    'গাইডের মূল লেখাটি বাংলায় লেখা। ইংরেজি সংস্করণ পরে যোগ করা হবে।',
+    'The article below is in Bengali. An English version will follow.',
+  ],
+  'guide.readInBn': [
+    'বাংলা পেজে দেখুন | Open the Bengali page',
+    'বাংলা পেজে দেখুন',
+    'Open the Bengali page',
+  ],
+
   // --------------------------------------------------------------- footer
   'footer.quickLinks': ['দ্রুত লিংক | Quick links', 'দ্রুত লিংক', 'Quick links'],
   'footer.policies': ['নীতি | Policies', 'নীতি', 'Policies'],
@@ -246,3 +272,22 @@ export function tb(key: UIKey): { bn: string; en: string } {
 }
 
 export const UI_KEYS = Object.keys(D) as UIKey[];
+
+/**
+ * Job type labels. Kept next to the strings so a new job type only has to be
+ * added in one place (`JOB_TYPE_KEYS`) and nowhere else.
+ */
+const JOB_TYPE_KEYS = {
+  'full-time': 'jobType.full-time',
+  contract: 'jobType.contract',
+  seasonal: 'jobType.seasonal',
+  'part-time': 'jobType.part-time',
+} as const satisfies Record<string, UIKey>;
+
+export type JobType = keyof typeof JOB_TYPE_KEYS;
+
+/** Fallback is the raw id, never a guessed label. */
+export function jobTypeLabel(lang: Lang, id: string): string {
+  const key = (JOB_TYPE_KEYS as Record<string, UIKey | undefined>)[id];
+  return key ? t(lang, key) : id;
+}

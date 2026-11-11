@@ -34,7 +34,11 @@ experience:
 languageRequirement:
   bn: "না থাকলেও চলবে"
   en: "Not required"
-skills: ["Shuttering", "Steel fixing"]
+skills:
+  - bn: "শাটারিং"
+    en: "Shuttering"
+  - bn: "রড বাইন্ডিং"
+    en: "Steel fixing"
 gender: male
 visaType:
   bn: "ওয়ার্ক ভিসা"

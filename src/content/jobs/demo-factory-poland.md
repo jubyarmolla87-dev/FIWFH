@@ -11,7 +11,9 @@ occupation:
 sector: factory-work
 region: europe
 country: poland
-city: "ওয়ারশ"
+city:
+  bn: "ওয়ারশ"
+  en: "Warsaw"
 jobType: full-time
 vacancies: 40
 employerName: "নমুনা নিয়োগকর্তা (DEMO)"

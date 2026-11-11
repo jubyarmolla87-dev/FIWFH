@@ -11,7 +11,9 @@ occupation:
 sector: caregiving
 region: europe
 country: germany
-city: "বার্লিন"
+city:
+  bn: "বার্লিন"
+  en: "Berlin"
 jobType: full-time
 employerName: "নমুনা নিয়োগকর্তা (DEMO)"
 salaryMin: 2200
@@ -33,7 +35,11 @@ experience:
 languageRequirement:
   bn: "জার্মান B1"
   en: "German B1"
-skills: ["Elderly care", "Basic German"]
+skills:
+  - bn: "বৃদ্ধদের যত্ন"
+    en: "Elderly care"
+  - bn: "সাধারণ জার্মান ভাষা"
+    en: "Basic German"
 gender: any
 visaType:
   bn: "ওয়ার্ক ভিসা"
