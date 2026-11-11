@@ -57,7 +57,7 @@ Astro-র নিজস্ব টাইপ চেকার। `.astro` ও `.ts` 
 
 `dist/`-এর প্রতিটি HTML ফাইল পড়ে যাচাই করে:
 
-1. প্রতিটি অভ্যন্তরীণ `href`/`src` আসল ফাইলে পৌঁছায় (১০,৫৪৪টি লিংক)।
+1. প্রতিটি অভ্যন্তরীণ `href`/`src` আসল ফাইলে পৌঁছায় (১০,৫৬২টি লিংক)।
 2. প্রতিটি পেজে `title`, meta description, canonical ও `html lang` আছে।
 3. `undefined` বা `[object Object]` লিক করেনি।
 4. প্রতিটি `<img>`-এ `alt` অ্যাট্রিবিউট আছে।
@@ -190,7 +190,8 @@ npm run check        # টাইপ
 npm test             # ইউনিট
 npm run build        # ২০৮ পেজ
 npm run check:links  # লিংক/ভাষা/alt/ব্যাকরণ
-node scripts/qa-visual.mjs   # ১০৫ রেন্ডার + স্ক্রিনশট
+npm run qa:visual        # ১৫৬ রেন্ডার + স্ক্রিনশট
+npm run qa:interaction   # ২৫টি ইন্টারঅ্যাকশন চেক
 ```
 
 প্রথমবার Playwright না থাকলে:

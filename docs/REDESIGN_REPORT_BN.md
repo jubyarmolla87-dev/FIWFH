@@ -217,4 +217,7 @@
 | `npm run check:links` | ১০,৫৪৪ লিংক, সব ঠিক |
 | `node scripts/qa-visual.mjs` | ১০৫ রেন্ডার, ০ সমস্যা |
 
+*এগুলো ১.১.০-এর (রিডিজাইন) সময়কার সংখ্যা। বর্তমান সংখ্যা জানতে
+[`PROJECT_STATUS.md`](../PROJECT_STATUS.md) দেখুন।*
+
 বিস্তারিত: `docs/BETA_TESTING_BN.md` ও `docs/screenshots/QA_REPORT.md`।
