@@ -558,6 +558,17 @@ export const getCountry = (idOrSlug: string): Country | undefined =>
 export const countriesByRegion = (regionId: string): Country[] =>
   COUNTRIES.filter((c) => c.region === regionId);
 
+/**
+ * ISO codes of the countries that list a language, in registry order.
+ *
+ * The header language drawer shows these as flags, because "জাপানি" alone does
+ * not tell a reader where the job is; the Japanese flag does. A language can be
+ * used in many countries (English in most of them), so callers should cap how
+ * many flags they draw.
+ */
+export const countriesForLanguage = (code: string): string[] =>
+  COUNTRIES.filter((c) => c.languages.includes(code)).map((c) => c.code);
+
 /** All searchable strings for a country, used by the client-side search index. */
 export const countrySearchTerms = (c: Country): string[] => [
   c.nameBn,

@@ -58,7 +58,7 @@ npm run check      # Astro + TypeScript diagnostics (must be 0 errors)
 npm test           # unit tests (must all pass)
 npm run check:links # post-build integrity + policy checks
 npm run qa:visual  # 156 real Chromium renders + screenshots in docs/screenshots
-npm run qa:interaction # 25 click-level checks: theme toggle, language filter
+npm run qa:interaction # 42 click-level checks: theme toggle, language menu
 npm run og         # regenerate public/og-default.png
 ```
 
@@ -72,28 +72,31 @@ Never claim a deployment happened unless it actually did.
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
-- `npm run check`: 69 files, 0 errors, 0 warnings, 0 hints.
-- `npm test`: 58 / 58 passing.
+- `npm run check`: 67 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 59 / 59 passing.
 - `npm run build`: 277 pages.
-- `npm run check:links`: 277 HTML files, 14,234 internal links, 0 problems.
+- `npm run check:links`: 277 HTML files, 35,840 internal links, 0 problems.
 - `node scripts/qa-visual.mjs`: 156 Chromium renders at 360/375/390/414/768/
   1024/1366/1440 px, in all three language modes, light and dark; 0 problems,
   body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
   Chromium only — real devices, Safari, Firefox and screen readers are untested.
-- `node scripts/qa-interaction.mjs` (after a build): 36 click-level checks —
-  theme toggle applies, persists and follows the OS preference; the job-language
-  drawer opens, lists all 37 registry languages, narrows on search, closes on
-  Escape, writes `?language=`, restores it on a direct visit; the homepage cards
-  land on the same filtered view; and the interface-language menu lists all three
-  UI modes and loads the same page in the chosen one. All pass.
+- `node scripts/qa-interaction.mjs` (after a build): 42 click-level checks —
+  theme toggle applies, persists and follows the OS preference; the header
+  language menu opens, lists the three UI modes and all 37 job languages with
+  country flags (or a globe where no destination country lists the language),
+  narrows on search, closes on Escape, marks the active `?language=`, and both
+  halves navigate correctly (UI mode reloads the same page; a job language opens
+  `/jobs/?language=xx` pre-filtered with a chip that clears just that filter).
+  All pass.
 - Content: 12 demo jobs (two further records exist only to prove the Level C and
-  draft gates), 10 Bengali guides, 20 CC0 photos, 37 flags (14 PNG + 23 drawn
-  SVG), 10 original SVGs. 37 countries, 37 language codes.
+  draft gates), 10 Bengali guides, 20 CC0 photos, 39 flag files (14 PNG + 25 drawn
+  SVG, including Bangladesh for the Bengali row), 10 original SVGs. 37 countries,
+  37 language codes.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
   `node scripts/qa-live.mjs` audits the real URL: routes, canonical/OG/hreflang/
   RSS host, security headers, noindex coherence, links, renders, dark toggle and
-  language drawer and the interface-language menu - 23/23 pass. It must stay green
-  after every deploy.
+  the header language menu (3 modes + 37 job languages + flags) - 23/23 pass. It
+  must stay green after every deploy.
 - Deployments are blocked by Vercel when the head-commit author email is not
   linked to the Vercel/GitHub account. `git config user.email` here is
   `jubyarmolla87@gmail.com`; changing it re-introduces "Blocked" deploys.
@@ -110,31 +113,38 @@ instead of trusting them.
   The theme is read from `localStorage["fiwfh_theme"]` and `prefers-color-scheme`
   by an inline script in `src/layouts/MainLayout.astro` — keep it inline or the
   page will flash on load.
-- **Two different language drawers**, do not merge them:
-  - `LanguageDrawer.astro` filters *jobs by the language they require*
-    (`?language=ja`). It lives inside the filter form and the hidden
-    `<select id="f-language">` is its state holder.
-  - `LanguageMenu.astro` (trigger) + `LanguageMenuDrawer.astro` (panel) switch
-    the *interface language* (`/`, `/bn/`, `/en/`). They are navigation links, so
-    choosing one reloads the page. The panel is rendered by `MainLayout` outside
-    `.site-header` on purpose: that element's `backdrop-filter` makes it the
-    containing block for `position: fixed` children, and a nested drawer gets
-    clipped to the header height.
-  The footer keeps `LanguageSwitcher.astro` (three inline links) so the modes
-  stay reachable without JavaScript.
+- **One header language menu, two sections.** `LanguageMenu.astro` is the trigger
+  button (`ভাষা` / `Language`) next to the theme switch; `LanguageMenuDrawer.astro`
+  is the panel it opens, with:
+  - *Site language* — the three interface modes (`/`, `/bn/`, `/en/`) as a
+    segmented control. They are navigation links, so choosing one reloads.
+  - *Job language* — all 37 codes from `src/data/languages.ts`, each with the
+    flags of the countries that use it (`countriesForLanguage()` in
+    `src/data/countries.ts`), its job count, and a link to
+    `/jobs/?language=xx`. This replaced the old `LanguageDrawer.astro` filter,
+    which has been deleted.
+  The panel is rendered by `MainLayout` outside `.site-header` on purpose: that
+  element's `backdrop-filter` makes it the containing block for `position: fixed`
+  children, and a nested drawer gets clipped to the header height. The jobs page
+  keeps a hidden `<select id="f-language">` purely as form state, plus a chip in
+  `.results-bar` that shows and clears an active `?language=`. The footer keeps
+  `LanguageSwitcher.astro` (three inline links) so the modes stay reachable
+  without JavaScript.
 - **Language requirements** are structured data, not prose:
   `languages: [{ code, level, certificate }]` in `src/content/jobs/*`, with codes
   limited to the 37 entries in `src/data/languages.ts`. They drive the job chips,
-  the `?language=xx` drawer filter and the homepage "Popular languages" section.
-  Adding a language means adding it to that registry first.
+  the `?language=xx` header-menu links and the homepage "Popular languages"
+  section. Adding a language means adding it to that registry first.
 - **Country ↔ language pairs** live in `src/data/countries.ts` (`languages: [...]`
   per country). Country pages link each language into `/jobs/?language=xx`, and
   `tests/countries.test.mjs` fails on an unknown code, a duplicate country or a
   missing flag file.
 - **Flags** come from two places: 14 PNG files from flagcdn for the original
-  countries, and 23 hand-drawn SVGs (`node scripts/make-flags.mjs`) for the ones
-  added later. `flagSrc()` in `src/data/images.ts` chooses per code and falls back
-  to `_generic.svg`, so a new country can never ship a broken image.
+  countries, and 25 hand-drawn SVGs (`node scripts/make-flags.mjs`) for the ones
+  added later plus Bangladesh, which the language menu shows for the Bengali row
+  even though Bangladesh is not a destination country. `flagSrc()` in
+  `src/data/images.ts` chooses per code and falls back to `_generic.svg`, so a new
+  country can never ship a broken image.
 
 ## Where the detail lives
 

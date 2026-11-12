@@ -16,13 +16,6 @@ const { lang } = Astro.props;
 
 const { jobs } = await loadSite();
 const currencies = [...new Set(jobs.map((j) => j.data.currency).filter(Boolean))] as string[];
-/** How many published jobs ask for each language, for the drawer's counters. */
-const languageCounts: Record<string, number> = {};
-for (const job of jobs) {
-  for (const language of job.data.languages) {
-    languageCounts[language.code] = (languageCounts[language.code] ?? 0) + 1;
-  }
-}
 const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 ---
 
@@ -60,12 +53,23 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       </div>
     </div>
 
-    <JobFilters lang={lang} currencies={currencies} languageCounts={languageCounts} />
+    <JobFilters lang={lang} currencies={currencies} />
 
     <div class="results-bar">
-      <span data-result-count aria-live="polite">
-        {t(lang, 'common.results')}: {jobs.length}
-      </span>
+      <div class="results-left">
+        <span data-result-count aria-live="polite">
+          {t(lang, 'common.results')}: {jobs.length}
+        </span>
+        {/* The language is picked in the header drawer; this chip is the only
+            sign on the page that a `?language=` filter is active, and the way to
+            drop it without clearing every other filter. */}
+        <button class="chip chip-language" type="button" data-language-chip hidden>
+          <span class="chip-language-label">{t(lang, 'common.language')}</span>
+          <strong data-language-chip-text></strong>
+          <span aria-hidden="true">✕</span>
+          <span class="visually-hidden">{t(lang, 'jobs.clearLanguage')}</span>
+        </button>
+      </div>
       <div class="field sort-field">
         <label for="f-sort" class="mb-0">{t(lang, 'common.sort')}</label>
         <select id="f-sort" name="sort" form="job-filters">
@@ -111,6 +115,9 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
     const moreBtn = document.querySelector<HTMLButtonElement>('[data-load-more]');
     const sortSel = document.getElementById('f-sort') as HTMLSelectElement | null;
+    const languageSel = document.getElementById('f-language') as HTMLSelectElement | null;
+    const languageChip = document.querySelector<HTMLElement>('[data-language-chip]');
+    const languageChipText = document.querySelector<HTMLElement>('[data-language-chip-text]');
     const currencySel = document.getElementById('f-currency') as HTMLSelectElement | null;
     const minInput = document.getElementById('f-min') as HTMLInputElement | null;
     const maxInput = document.getElementById('f-max') as HTMLInputElement | null;
@@ -199,6 +206,14 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       if (countEl) countEl.textContent = `${labelResults}: ${filtered.length}`;
       if (emptyEl) emptyEl.hidden = filtered.length > 0;
 
+      if (languageChip) {
+        languageChip.hidden = !s.language;
+        if (s.language && languageChipText && languageSel) {
+          languageChipText.textContent =
+            languageSel.selectedOptions[0]?.textContent?.trim() || s.language;
+        }
+      }
+
       if (pushState) {
         const params = new URLSearchParams();
         for (const [k, v] of Object.entries(s)) {
@@ -229,8 +244,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     syncSalaryState();
     apply(false);
-    // Lets the language drawer refresh its label after the URL restore.
-    document.dispatchEvent(new CustomEvent('fiwfh:filter-sync'));
 
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -245,8 +258,12 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       setTimeout(() => {
         syncSalaryState();
         apply();
-        document.dispatchEvent(new CustomEvent('fiwfh:filter-sync'));
       }, 0);
+    });
+    // Dropping the language chip clears only the language, not every filter.
+    languageChip?.addEventListener('click', () => {
+      if (languageSel) languageSel.value = '';
+      apply();
     });
     sortSel?.addEventListener('change', () => apply());
     moreBtn?.addEventListener('click', renderMore);

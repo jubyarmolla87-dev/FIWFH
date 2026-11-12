@@ -4,6 +4,7 @@ import type { Lang } from '../data/site';
 import { SITE, SITE_URL, IS_PREVIEW, INDEXING_ENABLED } from '../data/site';
 import { alternates, hreflang, localePath } from '../i18n/routing';
 import { t } from '../i18n/ui';
+import { loadSite } from '../utils/content';
 import Header from '../components/Header.astro';
 import LanguageMenuDrawer from '../components/LanguageMenuDrawer.astro';
 import Footer from '../components/Footer.astro';
@@ -33,6 +34,17 @@ const {
 const canonical = `${SITE_URL}${localePath(lang, path)}`;
 const alts = alternates(path);
 const htmlLang = lang === 'en' ? 'en' : 'bn';
+
+/* The header language drawer lists every job language with its live job count,
+   so the layout needs the published set. `loadSite` is build-time only and the
+   content collection is cached, so this is cheap. */
+const { jobs } = await loadSite();
+const languageCounts: Record<string, number> = {};
+for (const job of jobs) {
+  for (const language of job.data.languages) {
+    languageCounts[language.code] = (languageCounts[language.code] ?? 0) + 1;
+  }
+}
 const fullTitle =
   path === ''
     ? `${SITE.brand} — ${lang === 'en' ? SITE.taglineEn : SITE.taglineBn}`
@@ -109,7 +121,7 @@ const ogImage = `${SITE_URL}/og-default.png`;
     <Header lang={lang} path={path} />
     {/* Outside `.site-header` on purpose: its backdrop-filter would clip a
         fixed-position drawer to the header box. */}
-    <LanguageMenuDrawer lang={lang} path={path} />
+    <LanguageMenuDrawer lang={lang} path={path} counts={languageCounts} />
     <main id="main">
       <slot />
     </main>

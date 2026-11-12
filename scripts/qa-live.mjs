@@ -215,29 +215,16 @@ async function browserChecks(browser) {
     hasSelect: Boolean(document.getElementById('f-language')),
     value: document.getElementById('f-language')?.value ?? null,
     cards: document.querySelectorAll('[data-job-card]:not([hidden])').length,
-    label: document.querySelector('[data-language-label]')?.textContent?.trim() ?? null,
+    chip: document.querySelector('[data-language-chip-text]')?.textContent?.trim() ?? null,
   }));
   check(
-    'language filter is deployed and pre-applied from the URL',
-    filter.hasSelect && filter.value === 'ja' && filter.cards >= 1 && filter.label === 'Japanese',
+    'job-language filter is deployed and pre-applied from the URL',
+    filter.hasSelect && filter.value === 'ja' && filter.cards >= 1 && filter.chip === 'Japanese',
     JSON.stringify(filter),
   );
 
-  // The drawer is the visible control, so it has to open on the live site.
-  await page.click('[data-language-open]');
-  const drawer = await page
-    .waitForSelector('[data-language-drawer]:not([hidden])', { timeout: 5000 })
-    .then(() => true)
-    .catch(() => false);
-  const drawerLanguages = await page.$$eval('[data-language-option]', (els) => els.length);
-  check(
-    'the language drawer opens and lists every language',
-    drawer && drawerLanguages >= 30,
-    `open=${drawer} options=${drawerLanguages}`,
-  );
-  await page.keyboard.press('Escape');
-
-  // The interface-language menu sits next to the theme switch on the live site.
+  // The language button next to the theme switch is the only language control
+  // now, so it has to open on the live site with every language and its flags.
   await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
   await page.click('[data-lang-menu-open]');
   const menu = await page
@@ -247,10 +234,19 @@ async function browserChecks(browser) {
   const modes = await page.$$eval('[data-lang-option]', (els) =>
     els.map((el) => `${el.dataset.langOption}=${el.getAttribute('href')}`),
   );
+  const jobLanguages = await page.$$eval('[data-lang-job]', (els) => els.length);
+  const flagMarks = await page.$$eval(
+    '[data-lang-job] .lang-flags img, [data-lang-job] .lang-flags-none',
+    (els) => els.length,
+  );
   check(
-    'the interface-language menu opens with all three modes',
-    menu && modes.length === 3 && modes.join(' ') === 'mixed=/ bn=/bn/ en=/en/',
-    `open=${menu} ${modes.join(' ')}`,
+    'the language menu opens with all three modes, 37 job languages and flags',
+    menu &&
+      modes.length === 3 &&
+      modes.join(' ') === 'mixed=/ bn=/bn/ en=/en/' &&
+      jobLanguages === 37 &&
+      flagMarks >= 37,
+    `open=${menu} modes=${modes.join(' ')} languages=${jobLanguages} flags=${flagMarks}`,
   );
   await page.keyboard.press('Escape');
 

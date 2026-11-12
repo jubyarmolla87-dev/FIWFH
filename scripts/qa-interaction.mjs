@@ -80,12 +80,18 @@ const resultCount = (page) =>
 
 const bodyBg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-/** Opens the language drawer, picks a code ('' = any) and waits for it to close. */
-async function pickLanguage(page, code) {
-  await page.click('[data-language-open]');
-  await page.waitForSelector('[data-language-drawer]:not([hidden])');
-  await page.click(`[data-language-option="${code}"]`);
-  await page.waitForSelector('[data-language-drawer][hidden]', { state: 'attached', timeout: 3000 });
+/**
+ * Opens the header language drawer and picks a job language.
+ *
+ * The job language is no longer a filter control on the jobs page: choosing one
+ * navigates to `/jobs/?language=xx`, so this waits for the load rather than for
+ * the drawer to close.
+ */
+async function pickJobLanguage(page, code) {
+  await page.click('[data-lang-menu-open]');
+  await page.waitForSelector('[data-lang-menu]:not([hidden])');
+  await page.click(`[data-lang-job="${code}"]`);
+  await page.waitForLoadState('load');
 }
 
 /** Relative luminance, so "dark" means actually dark rather than a token name. */
@@ -188,34 +194,34 @@ async function filterChecks(browser) {
   const allEn = await visibleCards(page);
   check('12 demo jobs render before filtering (en)', allEn === 12, String(allEn));
 
-  const offered = await page.$$eval('[data-language-option]', (els) =>
-    els.map((e) => e.dataset.languageOption).filter(Boolean),
+  const offered = await page.$$eval('[data-lang-job]', (els) =>
+    els.map((e) => e.dataset.langJob).filter(Boolean),
   );
   check(
-    'the language drawer lists every language in the registry',
+    'the header language menu lists every language in the registry',
     offered.length === LANGUAGES.length,
     `${offered.length}/${LANGUAGES.length}`,
   );
 
   // The drawer searches by name in either language, and closes on Escape.
-  await page.click('[data-language-open]');
-  await page.waitForSelector('[data-language-drawer]:not([hidden])');
+  await page.click('[data-lang-menu-open]');
+  await page.waitForSelector('[data-lang-menu]:not([hidden])');
   await page.fill('#language-search', 'italian');
-  const searched = await page.$$eval('[data-language-option]', (els) =>
-    els.filter((e) => !e.hidden).map((e) => e.dataset.languageOption),
+  const searched = await page.$$eval('[data-lang-job]', (els) =>
+    els.filter((e) => !e.hidden).map((e) => e.dataset.langJob),
   );
   check(
-    'searching the drawer narrows it to the matching language',
+    'searching the language menu narrows it to the matching language',
     searched.includes('it') && searched.length < 5,
     searched.join(','),
   );
   await page.keyboard.press('Escape');
   check(
-    'Escape closes the drawer',
-    (await page.locator('[data-language-drawer][hidden]').count()) === 1,
+    'Escape closes the language menu',
+    (await page.locator('[data-lang-menu][hidden]').count()) === 1,
   );
 
-  await pickLanguage(page, 'ja');
+  await pickJobLanguage(page, 'ja');
   const jaCount = await resultCount(page);
   const jaCards = await visibleCards(page);
   check(
@@ -224,9 +230,9 @@ async function filterChecks(browser) {
     `count=${jaCount} cards=${jaCards}`,
   );
   check(
-    'the chosen language is shown on the filter button',
-    (await page.textContent('[data-language-label]'))?.trim() === 'Japanese',
-    await page.textContent('[data-language-label]'),
+    'the chosen language is shown as a chip on the results bar',
+    (await page.textContent('[data-language-chip-text]'))?.trim() === 'Japanese',
+    await page.textContent('[data-language-chip-text]'),
   );
   check(
     'the filter is written to the URL',
@@ -242,19 +248,23 @@ async function filterChecks(browser) {
     jaCardLanguages.join(' | '),
   );
 
-  // Clearing the filter restores the full list.
-  await pickLanguage(page, '');
-  check('clearing the filter restores every job', (await visibleCards(page)) === 12);
+  // Dropping the chip clears the language without clearing every other filter.
+  await page.click('[data-language-chip]');
+  check('clearing the language chip restores every job', (await visibleCards(page)) === 12);
   check(
-    'clearing the filter removes it from the URL',
+    'clearing the language chip removes it from the URL',
     (await page.evaluate(() => location.search)) === '',
     await page.evaluate(() => location.search),
+  );
+  check(
+    'the chip disappears once the language is cleared',
+    (await page.locator('[data-language-chip][hidden]').count()) === 1,
   );
 
   /* --- direct visit with ?language= ------------------------------------- */
   await page.goto(`${BASE}/en/jobs/?language=de`, { waitUntil: 'load' });
   const deSelected = await page.inputValue('#f-language');
-  const deLabel = (await page.textContent('[data-language-label]'))?.trim();
+  const deLabel = (await page.textContent('[data-language-chip-text]'))?.trim();
   const deCount = await visibleCards(page);
   check(
     'a direct ?language=de visit is pre-filtered',
@@ -262,7 +272,7 @@ async function filterChecks(browser) {
     `${deSelected} ${deCount}`,
   );
   check(
-    'the filter button shows the language restored from the URL',
+    'the chip shows the language restored from the URL',
     deLabel === 'German',
     String(deLabel),
   );
@@ -270,7 +280,7 @@ async function filterChecks(browser) {
   /* --- Bengali list ---------------------------------------------------- */
   await page.goto(`${BASE}/bn/jobs/`, { waitUntil: 'load' });
   check('12 demo jobs render before filtering (bn)', (await visibleCards(page)) === 12);
-  await pickLanguage(page, 'ja');
+  await pickJobLanguage(page, 'ja');
   check('Bengali filter by Japanese leaves one job', (await visibleCards(page)) === 1);
   const bnCountLabel = await page.evaluate(
     () => document.querySelector('[data-result-count]')?.textContent ?? '',
@@ -301,13 +311,13 @@ async function filterChecks(browser) {
   await context.close();
 }
 
-/* ------------------------------------------------- interface-language menu */
+/* ------------------------------------------------------- header menu */
 
 /**
- * The three interface modes used to be a pill of links in the header. They now
- * live behind one button next to the theme switch, so the checks are: the
- * button names the mode you are in, the drawer offers all three, the current
- * one is marked, Escape closes it, and picking Bengali really loads /bn/.
+ * One button next to the theme switch opens a drawer with two sections: the
+ * three interface modes and all 37 job languages (each with country flags).
+ * The checks cover both halves: the button, the modes, the flags, the search,
+ * Escape, and that picking a job language really opens the filtered directory.
  */
 async function menuChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -315,11 +325,11 @@ async function menuChecks(browser) {
 
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
   const trigger = page.locator('[data-lang-menu-open]');
-  check('the header carries the interface-language button', (await trigger.count()) === 1);
+  check('the header carries the language button', (await trigger.count()) === 1);
   check(
-    'the button shows the current mode (mixed is the default)',
-    (await trigger.innerText()).includes('বাংলা') &&
-      (await page.getAttribute('[data-lang-menu-open]', 'aria-expanded')) === 'false',
+    'the button is closed and labelled in the current language',
+    (await page.getAttribute('[data-lang-menu-open]', 'aria-expanded')) === 'false' &&
+      (await trigger.innerText()).trim() === 'ভাষা',
     (await trigger.innerText()).replace(/\s+/g, ' ').trim(),
   );
 
@@ -344,9 +354,41 @@ async function menuChecks(browser) {
     options.map((o) => `${o.code}=${o.current ?? '-'}`).join(' '),
   );
 
+  // Every job language is here, with flags of the countries that use it.
+  const jobRows = await page.$$eval('[data-lang-job]', (els) =>
+    els.map((el) => ({
+      code: el.dataset.langJob,
+      href: el.getAttribute('href'),
+      flags: Array.from(el.querySelectorAll('img')).map((img) => img.getAttribute('src')),
+    })),
+  );
+  check(
+    'every job language in the registry is listed',
+    jobRows.length === LANGUAGES.length,
+    `${jobRows.length}/${LANGUAGES.length}`,
+  );
+  check(
+    'each job-language row links to the filtered directory',
+    jobRows.every((r) => r.href?.endsWith(`/jobs/?language=${r.code}`)),
+    jobRows.slice(0, 3).map((r) => r.href).join(' '),
+  );
+  const japanese = jobRows.find((r) => r.code === 'ja');
+  const arabic = jobRows.find((r) => r.code === 'ar');
+  check(
+    'job-language rows carry the flags of the countries that use them',
+    japanese?.flags.includes('/images/flags/jp.png') && (arabic?.flags.length ?? 0) > 0,
+    `ja=${japanese?.flags.join(',')} ar=${arabic?.flags.length}`,
+  );
+  check(
+    'a language with no destination country gets a globe instead of a hole',
+    (await page.locator('[data-lang-job] .lang-flags img').count()) > 20 &&
+      (await page.locator('[data-lang-job] .lang-flags-none').count()) >= 1,
+    `flags=${await page.locator('[data-lang-job] .lang-flags img').count()} placeholders=${await page.locator('[data-lang-job] .lang-flags-none').count()}`,
+  );
+
   await page.keyboard.press('Escape');
   check(
-    'Escape closes the interface-language drawer',
+    'Escape closes the language drawer',
     (await page.locator('[data-lang-menu][hidden]').count()) === 1,
   );
 
@@ -363,9 +405,19 @@ async function menuChecks(browser) {
     landed,
   );
   check(
-    'the Bengali page shows the Bengali label on the button',
-    (await page.innerText('[data-lang-menu-open]')).includes('বাংলা'),
+    'the Bengali page labels the button in Bengali',
+    (await page.innerText('[data-lang-menu-open]')).trim() === 'ভাষা',
     (await page.innerText('[data-lang-menu-open]')).replace(/\s+/g, ' ').trim(),
+  );
+
+  // Picking a job language opens the directory filtered to it.
+  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await pickJobLanguage(page, 'ja');
+  const landedJobs = await page.evaluate(() => location.pathname + location.search);
+  check(
+    'choosing Japanese opens the filtered job directory',
+    landedJobs === '/en/jobs/?language=ja' && (await visibleCards(page)) === 1,
+    `${landedJobs} cards=${await visibleCards(page)}`,
   );
 
   await context.close();

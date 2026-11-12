@@ -1,23 +1,35 @@
 ---
 /**
- * The interface-language drawer, rendered once per page by `MainLayout` right
- * after the header. It is deliberately a sibling of `.site-header`: that element
- * has `backdrop-filter`, which makes it the containing block for
- * `position: fixed` children, so a drawer nested inside it would be clipped to
- * the header height.
+ * The one language menu in the header, opened from the button next to the
+ * theme switch. It holds two different things, deliberately kept apart:
  *
- * These are navigation links, not filters: each one loads the same page in the
- * other language mode, so choosing one navigates away and closes the drawer.
+ *  1. **Site language** — the three interface modes (`/`, `/bn/`, `/en/`).
+ *     These are links to the same page in another mode, so they reload.
+ *  2. **Job language** — all 37 languages from the job registry, each with the
+ *     flags of the countries that use it and the number of published jobs that
+ *     require it. These link to `/jobs/?language=xx`, replacing the old filter
+ *     that lived on the jobs page.
+ *
+ * It is rendered by `MainLayout` outside `.site-header` on purpose: that element
+ * has `backdrop-filter`, which makes it the containing block for
+ * `position: fixed` children, and a nested drawer would be clipped to the
+ * header height.
  */
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
-import { alternates, LANGS } from '../i18n/routing';
+import { alternates, LANGS, localePath } from '../i18n/routing';
+import { LANGUAGES } from '../data/languages';
+import { COUNTRIES, countriesForLanguage } from '../data/countries';
+import { flagSrc } from '../data/images';
+import { languageName } from '../utils/languages';
 
 interface Props {
   lang: Lang;
   path: string;
+  /** Published jobs that require each language code. */
+  counts: Record<string, number>;
 }
-const { lang, path } = Astro.props;
+const { lang, path, counts } = Astro.props;
 
 // The 404 page has no per-language variants, so point at each language's home.
 const alts = alternates(path === '404' ? '' : path);
@@ -29,12 +41,49 @@ const NATIVE: Record<Lang, string> = {
   en: 'English',
 };
 
-/** Localised description shown under each option. */
 const DESC_KEY = {
   mixed: 'langMenu.default',
   bn: 'langMenu.bnOnly',
   en: 'langMenu.enOnly',
 } as const;
+
+/* Job languages: used ones first (most jobs first), then alphabetical. */
+const ordered = [...LANGUAGES].sort((a, b) => {
+  const diff = (counts[b.code] ?? 0) - (counts[a.code] ?? 0);
+  return diff !== 0 ? diff : a.nameEn.localeCompare(b.nameEn);
+});
+
+const MAX_FLAGS = 3;
+
+/**
+ * Flags for a language that no destination country lists yet. Bengali is the
+ * reader's own language here, and Bangladesh is where they are, so the row
+ * shows that flag instead of an empty gap.
+ */
+const HOME_FLAGS: Record<string, string[]> = { bn: ['BD'] };
+
+/** ISO code → country, so a language row can name the countries it points at. */
+const COUNTRY_BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
+
+const rows = ordered.map((language) => {
+  const countries = countriesForLanguage(language.code);
+  const codes = countries.length > 0 ? countries : (HOME_FLAGS[language.code] ?? []);
+  const countryNames = countries.flatMap((code) => {
+    const country = COUNTRY_BY_CODE.get(code);
+    return country ? [country.nameBn, country.nameEn] : [];
+  });
+  return {
+    code: language.code,
+    name: languageName(language.code, lang),
+    native: language.native,
+    count: counts[language.code] ?? 0,
+    flags: codes.slice(0, MAX_FLAGS),
+    extraFlags: Math.max(0, codes.length - MAX_FLAGS),
+    search: [language.code, language.native, language.nameBn, language.nameEn, ...countryNames]
+      .join(' ')
+      .toLowerCase(),
+  };
+});
 ---
 
 <div class="drawer" id="language-menu" data-lang-menu hidden>
@@ -53,25 +102,85 @@ const DESC_KEY = {
     </div>
 
     <div class="drawer-list">
-      {
-        LANGS.map((code) => (
-          <a
-            class="drawer-option"
-            href={alts[code]}
-            hreflang={code === 'en' ? 'en' : 'bn-BD'}
-            aria-current={code === lang ? 'true' : undefined}
-            data-lang-option={code}
-          >
-            <span class="drawer-option-name" data-native-name>{NATIVE[code]}</span>
-            <span class="drawer-option-note">{t(lang, DESC_KEY[code])}</span>
-            {code === lang && (
-              <svg class="drawer-check" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12.5 10 17.5 19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            )}
-          </a>
-        ))
-      }
+      <section class="lang-section">
+        <h3 class="drawer-section-title">{t(lang, 'langMenu.siteLanguage')}</h3>
+        <div class="lang-modes" role="group" aria-label={t(lang, 'langMenu.siteLanguage')}>
+          {
+            LANGS.map((code) => (
+              <a
+                class="lang-mode"
+                href={alts[code]}
+                hreflang={code === 'en' ? 'en' : 'bn-BD'}
+                aria-current={code === lang ? 'true' : undefined}
+                data-lang-option={code}
+              >
+                <span data-native-name={code === 'en' ? undefined : ''}>{NATIVE[code]}</span>
+                <span class="lang-mode-note">{t(lang, DESC_KEY[code])}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="lang-section">
+        <h3 class="drawer-section-title">{t(lang, 'langMenu.jobLanguage')}</h3>
+        <p class="drawer-section-hint">{t(lang, 'langMenu.jobHint')}</p>
+
+        <div class="drawer-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="language-search"
+            data-language-search
+            placeholder={t(lang, 'drawer.searchLanguages')}
+            aria-label={t(lang, 'drawer.searchLanguages')}
+            autocomplete="off"
+          />
+        </div>
+
+        {
+          rows.map((row) => (
+            <a
+              class="drawer-option lang-row"
+              href={`${localePath(lang, 'jobs')}?language=${row.code}`}
+              data-lang-job={row.code}
+              data-search={row.search}
+            >
+              <span class="lang-flags" aria-hidden="true">
+                {row.flags.length === 0 ? (
+                  /* No destination country lists this language (Spanish, Hindi,
+                     Tagalog…). A globe keeps the column aligned and says
+                     "no single country" instead of leaving a hole. */
+                  <svg class="lang-flags-none" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+                    <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.3" />
+                    <path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.3" />
+                  </svg>
+                ) : (
+                  row.flags.map((code) => (
+                    <img src={flagSrc(code)} alt="" width="20" height="14" loading="lazy" />
+                  ))
+                )}
+                {row.extraFlags > 0 && <span class="lang-flags-more">+{row.extraFlags}</span>}
+              </span>
+              <span class="lang-row-text">
+                <span class="drawer-option-name">{row.name}</span>
+                <span class="drawer-option-native" data-native-name>{row.native}</span>
+              </span>
+              <span
+                class:list={['drawer-option-count', row.count === 0 && 'is-zero']}
+                aria-hidden="true"
+              >
+                {row.count === 0 ? '–' : row.count}
+              </span>
+            </a>
+          ))
+        }
+        <p class="drawer-empty" data-language-empty hidden>{t(lang, 'drawer.noMatch')}</p>
+      </section>
     </div>
   </div>
 </div>
@@ -82,14 +191,44 @@ const DESC_KEY = {
 
   if (menu && trigger) {
     const panel = menu.querySelector<HTMLElement>('.drawer-panel');
+    const search = menu.querySelector<HTMLInputElement>('[data-language-search]');
+    const empty = menu.querySelector<HTMLElement>('[data-language-empty]');
+    const jobRows = Array.from(menu.querySelectorAll<HTMLAnchorElement>('[data-lang-job]'));
     let lastFocus: HTMLElement | null = null;
+
+    /* The job list is the same one the jobs page filters, so a `?language=`
+       visit marks the row you are already looking at. */
+    const activeLanguage = new URLSearchParams(location.search).get('language');
+    if (activeLanguage) {
+      for (const row of jobRows) {
+        if (row.dataset.langJob === activeLanguage) row.setAttribute('aria-current', 'true');
+      }
+    }
+
+    function filterRows(query: string) {
+      const q = query.trim().toLowerCase().normalize('NFC');
+      let shown = 0;
+      for (const row of jobRows) {
+        const matches = !q || (row.dataset.search ?? '').includes(q);
+        row.hidden = !matches;
+        if (matches) shown += 1;
+      }
+      if (empty) empty.hidden = shown > 0;
+    }
 
     function open() {
       lastFocus = document.activeElement as HTMLElement | null;
       menu!.removeAttribute('hidden');
       trigger!.setAttribute('aria-expanded', 'true');
       document.body.classList.add('drawer-open');
-      panel?.querySelector<HTMLElement>('[aria-current="true"]')?.focus();
+      if (search) {
+        search.value = '';
+        filterRows('');
+      }
+      (panel?.querySelector<HTMLElement>('[aria-current="true"]') ?? search)?.focus();
+      panel
+        ?.querySelector<HTMLElement>('[aria-current="true"]')
+        ?.scrollIntoView({ block: 'nearest' });
     }
 
     function close() {
@@ -107,6 +246,8 @@ const DESC_KEY = {
       el.addEventListener('click', close);
     }
 
+    search?.addEventListener('input', () => filterRows(search.value));
+
     menu.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -114,7 +255,7 @@ const DESC_KEY = {
         return;
       }
       if (event.key !== 'Tab' || !panel) return;
-      const focusable = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button')).filter(
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button, input')).filter(
         (el) => !el.hidden && el.offsetParent !== null,
       );
       if (focusable.length === 0) return;

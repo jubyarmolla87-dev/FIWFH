@@ -4,16 +4,15 @@ import { t, jobTypeLabel } from '../i18n/ui';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
 import { SECTORS } from '../data/sectors';
-import LanguageDrawer from './LanguageDrawer.astro';
+import { LANGUAGES } from '../data/languages';
+import { languageName } from '../utils/languages';
 
 interface Props {
   lang: Lang;
   /** Currencies actually present in the current job set. */
   currencies: string[];
-  /** How many published jobs require each language code. */
-  languageCounts: Record<string, number>;
 }
-const { lang, currencies, languageCounts } = Astro.props;
+const { lang, currencies } = Astro.props;
 
 const regionName = (id: string) => {
   const r = REGIONS.find((x) => x.id === id);
@@ -70,7 +69,14 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       </select>
     </div>
 
-    <LanguageDrawer lang={lang} counts={languageCounts} />
+    {/* The language is chosen in the header drawer now, not here. This hidden
+        select stays as the form's state holder so `?language=xx` still restores
+        the filter, the reset button still clears it, and the filter script keeps
+        reading it through FormData. */}
+    <select id="f-language" name="language" hidden aria-hidden="true" tabindex="-1">
+      <option value=""></option>
+      {LANGUAGES.map((l) => <option value={l.code}>{languageName(l.code, lang)}</option>)}
+    </select>
 
     <div class="field">
       <label for="f-verify">{t(lang, 'filter.verification')}</label>

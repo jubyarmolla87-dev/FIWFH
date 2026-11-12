@@ -1,33 +1,25 @@
 ---
 /**
- * Interface-language trigger for the header.
+ * The header's language button, sitting next to the theme switch.
  *
- * The site has exactly three interface modes (mixed Bengali+English, Bengali
- * only, English only). All three used to sit in the header as a pill of links,
- * which ate the width the navigation needed at 1024–1440 px. The header now
- * shows one button — the mode you are reading in — and the other modes live in
- * a drawer next to the theme switch (`LanguageMenuDrawer.astro`).
+ * It opens `LanguageMenuDrawer`, which holds the three interface modes and all
+ * 37 job languages with their country flags. The visible label is just
+ * "ভাষা / Language": the drawer now covers more than the interface mode, so
+ * naming only the current mode would misdescribe it.
  *
  * The drawer is rendered by the layout, not here: `.site-header` uses
  * `backdrop-filter`, which makes it the containing block for `position: fixed`
  * children, so a drawer nested inside the header would be clipped to the header
- * height. Without JavaScript the three modes are still reachable from the
- * footer switcher, so this button is an enhancement, not the only path.
+ * height. Without JavaScript the three interface modes are still reachable from
+ * the footer switcher, so this button is an enhancement, not the only path.
  */
 import type { Lang } from '../data/site';
-import { t, type UIKey } from '../i18n/ui';
+import { t, navLabel, type UIKey } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-
-/** The short label used on the trigger at every width. */
-const LABEL: Record<Lang, string> = {
-  mixed: 'বাংলা + EN',
-  bn: 'বাংলা',
-  en: 'EN',
-};
 
 const NAME_KEY: Record<Lang, UIKey> = {
   mixed: 'langMenu.mixedName',
@@ -50,7 +42,7 @@ const NAME_KEY: Record<Lang, UIKey> = {
     <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.4" />
     <path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.4" />
   </svg>
-  <span class="lang-menu-label" data-native-name={lang === 'en' ? undefined : ''}>{LABEL[lang]}</span>
+  <span class="lang-menu-label">{navLabel(lang, 'langMenu.button')}</span>
   <svg class="lang-menu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
   </svg>

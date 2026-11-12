@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-import { COUNTRIES, getCountry } from '../src/data/countries.ts';
+import { COUNTRIES, getCountry, countriesForLanguage } from '../src/data/countries.ts';
 import { REGIONS } from '../src/data/regions.ts';
 import { LANGUAGES, getLanguage } from '../src/data/languages.ts';
 import { flagSrc } from '../src/data/images.ts';
@@ -90,6 +90,17 @@ test('the flag lookup is case-insensitive and never guesses a path', () => {
   assert.equal(flagSrc('it'), '/images/flags/it.svg');
   assert.equal(flagSrc('IT'), '/images/flags/it.svg');
   assert.equal(flagSrc('zz'), '/images/flags/_generic.svg');
+});
+
+test('the language drawer can find the countries that use a language', () => {
+  assert.deepEqual(countriesForLanguage('ja'), ['JP']);
+  assert.deepEqual(countriesForLanguage('de'), ['DE', 'AT', 'CH']);
+  assert.ok(countriesForLanguage('en').length >= 25, 'English should map to most countries');
+  assert.deepEqual(countriesForLanguage('xx'), []);
+  // Bengali is the reader's language, not a destination, so it has no country;
+  // the drawer shows the Bangladesh flag for it as a deliberate exception.
+  assert.deepEqual(countriesForLanguage('bn'), []);
+  assert.ok(existsSync(path.join(ROOT, 'public', flagSrc('BD'))), 'Bangladesh flag missing');
 });
 
 test('countries can be found by slug and by id', () => {

@@ -44,7 +44,7 @@ feature that the architecture cannot deliver.
 
 - **Visual testing is Chromium-only.** `npm run qa:visual` renders 156 pages
   (8 widths × 3 languages, light and dark), and `npm run qa:interaction` clicks
-  through the theme toggle and the language drawer, but real phones, Safari,
+  through the theme toggle and the header language menu, but real phones, Safari,
   Firefox and screen readers have not been tested.
 - Manual checklist: `docs/PREVIEW_TESTING_BN.md`.
 - **Guide articles exist only in Bengali.** The English guide pages show a

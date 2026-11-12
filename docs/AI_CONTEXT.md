@@ -64,16 +64,16 @@ node scripts/qa-visual.mjs   # Playwright renders + screenshots + QA_REPORT.md
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`main`, 11 November 2026)
+### Last verified run (`main`, 12 November 2026)
 
 | Check | Result |
 |---|---|
-| `npm run check` | 0 errors / 0 warnings / 0 hints — **69 files** |
-| `npm test` | **58 / 58 passing** |
+| `npm run check` | 0 errors / 0 warnings / 0 hints — **67 files** |
+| `npm test` | **59 / 59 passing** |
 | `npm run build` | **277 pages** |
-| `npm run check:links` | **14,234 links**, 0 problems |
+| `npm run check:links` | **35,840 links**, 0 problems |
 | `node scripts/qa-visual.mjs` | **156 renders** (light + dark), 0 problems |
-| `node scripts/qa-interaction.mjs` | **36 / 36 checks** (theme toggle, job-language drawer, interface-language menu) |
+| `node scripts/qa-interaction.mjs` | **42 / 42 checks** (theme toggle, header language menu: 3 UI modes + 37 job languages with flags) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -141,8 +141,10 @@ job details, country/region/sector pages, guides, utility pages, search, filters
 canonical URLs and `hreflang` alternates.
 
 The mode is switched from the header button next to the theme toggle
-(`LanguageMenu.astro` opens `LanguageMenuDrawer.astro`), which lists all three
-modes and marks the current one; mixed is the default. The footer keeps the
+(`LanguageMenu.astro` opens `LanguageMenuDrawer.astro`). That one drawer has two
+sections: **site language** (the three modes, current one marked, mixed default)
+and **job language** (all 37 registry languages, each with the flags of the
+countries that use it and a link to `/jobs/?language=xx`). The footer keeps the
 inline three-link switcher (`LanguageSwitcher.astro`) as the no-JS path.
 
 Never hard-code a Bengali string into an English-only page or the reverse. Use
@@ -152,8 +154,7 @@ Never hard-code a Bengali string into an English-only page or the reverse. Use
 `scripts/check-links.mjs` enforces this: Bengali text on an English page fails the
 build, with documented exemptions for guide bodies, job source titles, the
 language names written in their own script (`data-native-name`, used by the footer
-switcher, both drawers and the interface-language menu), `data-*` search
-attributes and `৳`.
+switcher and the header language drawer), `data-*` search attributes and `৳`.
 
 ## 6. Content areas and routes
 
@@ -225,7 +226,8 @@ This is a guide, not a full inventory.
 
 - One light editorial design system, navy `#12304A` + teal `#0F766E`, built on CSS
   custom properties in `src/styles/global.css`.
-- 20 CC0 photographs, 37 flags (14 PNG from flagcdn, 23 hand-drawn SVG) and 10
+- 20 CC0 photographs, 39 flag files (14 PNG from flagcdn, 25 hand-drawn SVG —
+  including Bangladesh, shown for the Bengali row of the language menu) and 10
   original SVG guide illustrations, all stored locally. Nothing is hotlinked;
   `docs/IMAGE_ASSET_SOURCES.md` records every source and licence.
 - **Dark mode** exists: `[data-theme="dark"]` swaps tokens only; the toggle lives in
@@ -234,8 +236,9 @@ This is a guide, not a full inventory.
   before first paint.
 - **Language requirements** exist: each job carries
   `languages: [{ code, level, certificate }]` from `src/data/languages.ts` (37
-  entries), shown as chips on cards and detail pages, as a drawer picker on
-  `/jobs/` (`?language=ja`) and as a "Popular languages" section on the home page.
+  entries), shown as chips on cards and detail pages, as the job-language half of
+  the header language menu (each with country flags) leading to
+  `/jobs/?language=ja`, and as a "Popular languages" section on the home page.
 - **Countries carry their languages**: `src/data/countries.ts` lists 37 countries,
   each with the `languages` a worker is expected to use there; country pages link
   each language to the filtered job list. A unit test keeps every code valid.

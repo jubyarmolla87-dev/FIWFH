@@ -345,6 +345,11 @@ const D = {
   'filter.anyShort': ['সব', 'সব', 'Any'],
   'filter.active': ['শুধু চালু চাকরি | Active only', 'শুধু চালু চাকরি', 'Active only'],
   'filter.language': ['ভাষা | Language', 'ভাষা', 'Language'],
+  'jobs.clearLanguage': [
+    'ভাষা ফিল্টার মুছুন | Clear the language filter',
+    'ভাষা ফিল্টার মুছুন',
+    'Clear the language filter',
+  ],
 
   // -------------------------------------------------------------- languages
   'language.required': ['ভাষার শর্ত | Language requirement', 'ভাষার শর্ত', 'Language requirement'],
@@ -387,22 +392,34 @@ const D = {
   ],
   'drawer.close': ['ভাষার তালিকা বন্ধ করুন | Close the language list', 'ভাষার তালিকা বন্ধ করুন', 'Close the language list'],
 
-  // ------------------------------------------------------- interface language
-  // The three site languages (mixed, Bengali, English). A Bengali reader who
-  // opens an English page still has to recognise "বাংলা", so the option names
-  // themselves are always written in their own script and marked
-  // `data-native-name`; only these descriptions are translated.
-  'langMenu.title': ['ভাষা বদলান | Change language', 'ভাষা বদলান', 'Change language'],
+  // -------------------------------------------------------------- languages
+  // One drawer, two jobs: the site's three interface modes and the 37 job
+  // languages. A reader who opens an English page still has to recognise
+  // "বাংলা", so language names stay in their own script and are marked
+  // `data-native-name`; only these labels and descriptions are translated.
+  'langMenu.title': ['ভাষা | Language', 'ভাষা', 'Language'],
   'langMenu.hint': [
-    'পুরো সাইটের ভাষা বদলাবে, পেজ একই থাকবে। | The whole site changes language; you stay on this page.',
-    'পুরো সাইটের ভাষা বদলাবে, পেজ একই থাকবে।',
-    'The whole site changes language; you stay on this page.',
+    'সাইটের ভাষা বদলান, অথবা চাকরির ভাষা বেছে নিন। | Change the site language, or pick the language a job requires.',
+    'সাইটের ভাষা বদলান, অথবা চাকরির ভাষা বেছে নিন।',
+    'Change the site language, or pick the language a job requires.',
   ],
-  'langMenu.open': ['ভাষা বদলান | Change the site language', 'ভাষা বদলান', 'Change the site language'],
+  'langMenu.button': ['ভাষা | Language', 'ভাষা', 'Language'],
+  'langMenu.open': [
+    'ভাষা মেনু খুলুন | Open the language menu',
+    'ভাষা মেনু খুলুন',
+    'Open the language menu',
+  ],
   'langMenu.close': [
     'ভাষার তালিকা বন্ধ করুন | Close the language list',
     'ভাষার তালিকা বন্ধ করুন',
     'Close the language list',
+  ],
+  'langMenu.siteLanguage': ['সাইটের ভাষা | Site language', 'সাইটের ভাষা', 'Site language'],
+  'langMenu.jobLanguage': ['চাকরির ভাষা | Job language', 'চাকরির ভাষা', 'Job language'],
+  'langMenu.jobHint': [
+    'ভাষা বেছে নিলে শুধু সেই ভাষার চাকরিগুলো দেখাবে। | Picking one shows only the jobs that require it.',
+    'ভাষা বেছে নিলে শুধু সেই ভাষার চাকরিগুলো দেখাবে।',
+    'Picking one shows only the jobs that require it.',
   ],
   'langMenu.default': ['ডিফল্ট | Default', 'ডিফল্ট', 'Default'],
   'langMenu.bnOnly': ['শুধু বাংলা | Bengali only', 'শুধু বাংলা', 'Bengali only'],

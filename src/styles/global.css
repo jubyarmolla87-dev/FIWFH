@@ -1696,8 +1696,7 @@ a.chip:hover {
   min-width: 0;
 }
 
-.field label,
-.field .field-label {
+.field label {
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--muted-strong);
@@ -1706,8 +1705,7 @@ a.chip:hover {
 
 /* Filter labels wrap to two lines on narrow screens; reserving the space keeps
    every select in a row on the same baseline. */
-.filters-grid .field label,
-.filters-grid .field .field-label {
+.filters-grid .field label {
   display: flex;
   align-items: flex-end;
   min-height: 2.7em;
@@ -1741,71 +1739,6 @@ a.chip:hover {
 
 .field input[type="number"] {
   min-width: 0;
-}
-
-/* --- language picker --------------------------------------------------- */
-
-.lang-trigger {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 11px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.9rem;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.lang-trigger:hover {
-  border-color: var(--teal);
-}
-
-.lang-trigger:focus-visible {
-  outline: none;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
-}
-
-.lang-trigger.is-active {
-  border-color: var(--teal);
-  background: var(--teal-50);
-  color: var(--teal-900);
-  font-weight: 600;
-}
-
-.lang-trigger-icon {
-  flex: none;
-  color: var(--teal);
-}
-
-.lang-trigger-text {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lang-trigger-count {
-  flex: none;
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  background: var(--teal);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.lang-trigger-chevron {
-  flex: none;
-  color: var(--muted);
 }
 
 /* The drawer is a plain fixed overlay rather than <dialog> so the panel can
@@ -1992,22 +1925,142 @@ body.drawer-open {
   font-weight: 500;
 }
 
-/* Interface-language rows: the translated description sits right of the name,
-   and the current mode gets a tick. */
-.drawer-option-note {
-  margin-inline-start: auto;
-  color: var(--muted);
-  font-size: 0.78rem;
-  white-space: nowrap;
+.drawer-option[aria-current="true"] .drawer-option-name {
+  color: var(--teal-800);
 }
 
-.drawer-check {
-  flex: none;
+/* --- language drawer ---------------------------------------------------- */
+
+.lang-section + .lang-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.drawer-section-title {
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-strong);
+}
+
+.drawer-section-hint {
+  margin: -2px 0 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The three interface modes, as a compact segmented control. They are links to
+   the same page in another mode, so they reload; the job languages below only
+   filter the directory. */
+.lang-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lang-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lang-mode:hover {
+  border-color: var(--teal);
+}
+
+.lang-mode[aria-current="true"] {
+  border-color: var(--teal);
+  background: var(--teal-50);
+  color: var(--teal-900);
+}
+
+.lang-mode-note {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lang-mode[aria-current="true"] .lang-mode-note {
   color: var(--teal-700);
 }
 
-.drawer-option[aria-current="true"] .drawer-option-name {
-  color: var(--teal-800);
+/* Job-language rows. The flag comes first: "জাপানি" alone does not say where
+   the job is, and the flag does. */
+.lang-flags {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+}
+
+.lang-flags img {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(18, 48, 74, 0.12);
+}
+
+.lang-flags-none {
+  flex: none;
+  width: 20px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.lang-flags-more {
+  margin-inline-start: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.lang-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.lang-row .drawer-option-native {
+  font-size: 0.74rem;
+}
+
+/* Results chip that shows an active `?language=` filter. */
+.chip-language {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-language:hover {
+  border-color: var(--teal);
+  color: var(--teal-700);
+}
+
+.chip-language-label {
+  color: var(--muted);
+}
+
+.chip-language strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .drawer-empty {
@@ -2064,6 +2117,15 @@ body.drawer-open {
 .results-bar [data-result-count] {
   font-weight: 700;
   color: var(--ink);
+}
+
+/* Result count and the active-language chip stay together on the left; the
+   sort control keeps the right edge. */
+.results-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 /* Sort control sits inside the results bar, not the filter grid. */
@@ -2739,6 +2801,12 @@ body.drawer-open {
   }
 
   .lang-menu-chevron {
+    display: none;
+  }
+
+  /* Three modes in ~110px each: the bilingual note would wrap onto three
+     lines, and the mode names already say which is which. */
+  .lang-mode-note {
     display: none;
   }
 

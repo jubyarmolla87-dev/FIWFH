@@ -320,8 +320,8 @@ export function guideArt(guideSlug: string): string {
  */
 const FLAG_PNG = new Set(['ae', 'bh', 'de', 'hr', 'jp', 'kr', 'kw', 'my', 'om', 'pl', 'qa', 'ro', 'sa', 'sg']);
 const FLAG_SVG = new Set([
-  'at', 'be', 'ch', 'cn', 'cz', 'dk', 'fi', 'fr', 'ge', 'gr', 'hu', 'id', 'ie', 'it', 'lt', 'lv', 'mv', 'nl', 'no',
-  'se', 'th', 'tr', 'vn',
+  'at', 'bd', 'be', 'ch', 'cn', 'cz', 'dk', 'fi', 'fr', 'ge', 'gr', 'hu', 'id', 'ie', 'it', 'lt', 'lv',
+  'mv', 'nl', 'no', 'se', 'th', 'tr', 'vn',
 ]);
 
 /** Flag asset path for an ISO 3166-1 alpha-2 code (any case). */

@@ -12,17 +12,17 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (69 files) |
-| Unit tests | ✅ 58 / 58 passing |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (67 files) |
+| Unit tests | ✅ 59 / 59 passing |
 | Production build | ✅ 277 pages |
-| Internal link + policy check | ✅ 14,234 links, 0 problems |
+| Internal link + policy check | ✅ 35,840 links, 0 problems |
 | Visual browser testing | ✅ 156 Chromium renders (light + dark, 8 widths, 3 languages), 0 problems |
-| Interaction testing | ✅ 36 / 36 click-level checks (theme toggle, job-language drawer, interface-language menu) |
+| Interaction testing | ✅ 42 / 42 click-level checks (theme toggle, header language menu) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
-| Language requirements | ✅ Per-job chips, searchable drawer picker, homepage section |
+| Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 37 (Middle East 6, Europe 20, Asia 11) with per-country working languages |
-| Language registry | ✅ 37 codes, every one reachable from the drawer |
-| Image assets | ✅ 20 CC0 photos, 37 flags (14 PNG + 23 hand-drawn SVG), 10 original SVG guide illustrations |
+| Language registry | ✅ 37 codes, every one reachable from the header language menu |
+| Image assets | ✅ 20 CC0 photos, 39 flag files (14 PNG + 25 hand-drawn SVG), 10 original SVG guide illustrations |
 | Brand mark | ✅ Gradient badge logo + matching favicon |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `fiwfh-visual-redesign` merged into `main` |
@@ -64,6 +64,11 @@
 15. **Interface-language menu** — the three UI modes moved out of the header into
     a drawer next to the theme switch; mixed stays the default, the footer keeps
     the inline switcher as the no-JS path (see `CHANGELOG.md` §1.4.1)
+16. **One language menu, flags for every job language** — the job-language filter
+    left the jobs page and joined the three UI modes in the header drawer, so all
+    37 job languages (with the flags of the countries that use them and a live job
+    count) are reachable from every page; an active `?language=` now shows as a
+    removable chip (see `CHANGELOG.md` §1.5.0)
 
 ---
 
@@ -74,8 +79,8 @@ astro.config.mjs, package.json, tsconfig.json, .env.example, .gitignore,
 vercel.json (Vercel headers/cache; `_headers` is the Cloudflare equivalent)
 AGENTS.md, README.md, PROJECT_STATUS.md, CHANGELOG.md
 public/            favicon.svg, og-default.png, _headers
-public/images/     20 CC0 photos (60 WebP variants), 37 flags (14 PNG +
-                   23 hand-drawn SVG), 10 guide SVGs
+public/images/     20 CC0 photos (60 WebP variants), 39 flag files (14 PNG +
+                   25 hand-drawn SVG), 10 guide SVGs
 scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
                    make-flags.mjs, make-guide-art.mjs, qa-visual.mjs,
                    qa-interaction.mjs, qa-live.mjs (+ `.vercelignore`)
@@ -90,8 +95,8 @@ src/data/          site, regions, countries, sectors, sources, pages, images,
                    languages
 src/i18n/          ui.ts, routing.ts
 src/utils/         dates, jobs, salary, search, urls, policy, content, languages
-src/components/    Header, Footer, JobCard, JobFilters, LanguageDrawer,
-                   LanguageMenu, LanguageMenuDrawer, LanguageSwitcher, Logo,
+src/components/    Header, Footer, JobCard, JobFilters, LanguageMenu,
+                   LanguageMenuDrawer, LanguageSwitcher, Logo,
                    VerificationBadge…
 src/layouts/       MainLayout, ArticleLayout
 src/views/         Home, JobsIndex, JobDetail, Region*, Country*, Sector*, Guide*, StaticPage, NotFound
@@ -108,7 +113,7 @@ src/content/guides/ 10 published guides
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
 - All 277 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (14,234 checked).
+- Every internal link resolves (35,840 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
 - English counts use correct singular/plural ("1 job", "12 jobs").

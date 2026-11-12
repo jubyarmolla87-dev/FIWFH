@@ -58,8 +58,7 @@ const crescent = (cx, cy, r, fill, bg, bite = 0.8) =>
 
 const flags = {
   /* ------------------------------------------------------------- Europe */
-  it: vbands('#009246', '#ffffff', '#CE2B37'),
-  fr: vbands('#002395', '#ffffff', '#ED2939'),
+  it: vbands('#009246', '#ffffff', '#CE2B37'),  fr: vbands('#002395', '#ffffff', '#ED2939'),
   ie: vbands('#169B62', '#ffffff', '#FF883E'),
   be: vbands('#000000', '#FDDA24', '#EF3340'),
   nl: hbands('#AE1C28', '#ffffff', '#21468B'),
@@ -122,6 +121,10 @@ const flags = {
     rect(0, 0, 60, 40, '#D21034') +
     rect(12, 9, 36, 22, '#007E3A') +
     crescent(28.5, 20, 7, '#ffffff', '#007E3A', 0.82),
+
+  /* Not a destination country: Bangladesh is where the reader is, and the
+     Bengali row in the header language drawer shows this flag. */
+  bd: rect(0, 0, 60, 40, '#006A4E') + '<circle cx="27" cy="20" r="8.5" fill="#F42A41"/>',
 };
 
 /* A neutral mark for a country code that has no artwork yet, so a missing file

@@ -2,6 +2,49 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.5.0] — 2026-11-12 — one language menu, flags for every job language
+
+### Changed
+- **The job-language filter left the jobs page.** All 37 job languages now live in
+  the same header drawer as the three interface modes, in two clearly separated
+  sections: *Site language* (a compact segmented control, unchanged behaviour) and
+  *Job language* (every code in `src/data/languages.ts`, ordered by job count and
+  then alphabetically, each linking to `/jobs/?language=xx`).
+- The header button is now labelled `ভাষা` / `Language` instead of naming the
+  current interface mode, because the drawer covers more than the interface
+  language.
+- `JobFilters.astro` no longer renders a language control. The hidden
+  `<select id="f-language">` stays as the form's state holder, so `?language=xx`
+  still restores the filter and the reset button still clears it.
+- An active job-language filter now shows as a removable chip in `.results-bar`
+  (`Language: Japanese ✕`), which clears only the language, not the other filters.
+- `LanguageDrawer.astro` was deleted; `LanguageMenuDrawer.astro` is the only
+  drawer. `MainLayout` computes the per-language job counts once and passes them
+  in, so the drawer works on every page, not just `/jobs/`.
+
+### Added
+- **Country flags on every job-language row** — up to three flags of the countries
+  that list the language, then `+N`. "জাপানি" alone does not say where the job is;
+  the flag does. New helper `countriesForLanguage()` in `src/data/countries.ts`.
+- A globe glyph for the nine languages no destination country lists (bn, es, he,
+  hi, ne, ru, si, tl, ur), so the column never has a hole — except Bengali, which
+  shows the Bangladesh flag because that is where the reader is. `bd.svg` was
+  added to `scripts/make-flags.mjs` for this (25 drawn SVGs now).
+- `langMenu.siteLanguage` / `langMenu.jobLanguage` / `langMenu.jobHint` and
+  `jobs.clearLanguage` strings in all three modes.
+- A test for `countriesForLanguage()` and the Bangladesh flag file.
+
+### Verified
+- `npm run check`: 0 errors / 0 warnings / 0 hints (67 files).
+- `npm test`: 59 / 59 passing.
+- `npm run build`: 277 pages.
+- `npm run check:links`: 35,840 links, 0 problems (the drawer adds ~40 links to
+  every page; accepted).
+- `npm run qa:visual`: 156 renders, 0 problems.
+- `npm run qa:interaction`: 42 / 42 checks — new ones cover 37 job-language rows
+  with flags, the globe fallback, the search box, the chip, and that picking a job
+  language really lands on `/en/jobs/?language=ja` with one card.
+
 ## [1.4.1] — 2026-11-12 — interface-language drawer in the header
 
 ### Changed
