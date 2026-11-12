@@ -31,6 +31,8 @@ All notable changes to FIWFH are recorded here.
 - `npm run qa:interaction`: 36 / 36 checks — 7 new ones drive the header menu
   (button present, names the current mode, three options listed, current one
   marked, Escape closes, Bengali loads `/bn/jobs/`, label follows the mode).
+- `npm run qa:live`: 23 / 23 on `https://fiwfh.vercel.app`, including the new
+  menu opening with all three modes.
 
 ## [1.4.0] — 2026-11-12 — more countries, a real language drawer, new brand mark
 
