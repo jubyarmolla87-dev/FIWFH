@@ -44,6 +44,9 @@ All notable changes to FIWFH are recorded here.
 - `npm run qa:interaction`: 42 / 42 checks — new ones cover 37 job-language rows
   with flags, the globe fallback, the search box, the chip, and that picking a job
   language really lands on `/en/jobs/?language=ja` with one card.
+- `npm run qa:live`: 22 / 22 on `https://fiwfh.vercel.app` (the old separate job
+  drawer and interface-menu checks are now one menu check), including the drawer
+  opening with 3 modes, 37 job languages and 49 flag/globe marks.
 
 ## [1.4.1] — 2026-11-12 — interface-language drawer in the header
 

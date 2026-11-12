@@ -95,7 +95,7 @@ instead of trusting them.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
   `node scripts/qa-live.mjs` audits the real URL: routes, canonical/OG/hreflang/
   RSS host, security headers, noindex coherence, links, renders, dark toggle and
-  the header language menu (3 modes + 37 job languages + flags) - 23/23 pass. It
+  the header language menu (3 modes + 37 job languages + flags) - 22/22 pass. It
   must stay green after every deploy.
 - Deployments are blocked by Vercel when the head-commit author email is not
   linked to the Vercel/GitHub account. `git config user.email` here is
