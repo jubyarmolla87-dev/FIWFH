@@ -16,119 +16,119 @@ of the built site — no result here is estimated.
 
 | Page | Theme | Lang | Width | HTTP | Horizontal overflow | Text contrast | Images | Console errors | Failed requests | Screenshot |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Homepage | light | bn | 360px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-360.png` |
-| Homepage | light | bn | 375px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-375.png` |
-| Homepage | light | bn | 390px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-390.png` |
-| Homepage | light | bn | 414px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-414.png` |
-| Homepage | light | bn | 768px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-768.png` |
-| Homepage | light | bn | 1024px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-1024.png` |
-| Homepage | light | bn | 1366px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-1366.png` |
-| Homepage | light | bn | 1440px | 200 | no | 11.94 | 62 | 0 | 0 | `home-mixed-1440.png` |
-| Jobs directory | light | bn | 360px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-mixed-360.png` |
-| Jobs directory | light | bn | 768px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-mixed-768.png` |
-| Jobs directory | light | bn | 1440px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-mixed-1440.png` |
-| Job details | light | bn | 360px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-mixed-360.png` |
-| Job details | light | bn | 768px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-mixed-768.png` |
-| Job details | light | bn | 1440px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-mixed-1440.png` |
-| Country page | light | bn | 360px | 200 | no | 11.94 | 43 | 0 | 0 | `country-mixed-360.png` |
-| Country page | light | bn | 768px | 200 | no | 11.94 | 43 | 0 | 0 | `country-mixed-768.png` |
-| Country page | light | bn | 1440px | 200 | no | 11.94 | 43 | 0 | 0 | `country-mixed-1440.png` |
-| Region page (Middle East) | light | bn | 360px | 200 | no | 11.94 | 54 | 0 | 0 | `region-mixed-360.png` |
-| Region page (Middle East) | light | bn | 768px | 200 | no | 11.94 | 54 | 0 | 0 | `region-mixed-768.png` |
-| Region page (Middle East) | light | bn | 1440px | 200 | no | 11.94 | 54 | 0 | 0 | `region-mixed-1440.png` |
-| Sector page | light | bn | 360px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-mixed-360.png` |
-| Sector page | light | bn | 768px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-mixed-768.png` |
-| Sector page | light | bn | 1440px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-mixed-1440.png` |
-| Guides index | light | bn | 360px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-mixed-360.png` |
-| Guides index | light | bn | 768px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-mixed-768.png` |
-| Guides index | light | bn | 1440px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-mixed-1440.png` |
-| Guide article | light | bn | 360px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-mixed-360.png` |
-| Guide article | light | bn | 768px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-mixed-768.png` |
-| Guide article | light | bn | 1440px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-mixed-1440.png` |
-| Verification page | light | bn | 360px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-mixed-360.png` |
-| Verification page | light | bn | 768px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-mixed-768.png` |
-| Verification page | light | bn | 1440px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-mixed-1440.png` |
-| Contact page | light | bn | 360px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-mixed-360.png` |
-| Contact page | light | bn | 768px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-mixed-768.png` |
-| Contact page | light | bn | 1440px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-mixed-1440.png` |
-| Homepage | light | bn | 360px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-360.png` |
-| Homepage | light | bn | 375px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-375.png` |
-| Homepage | light | bn | 390px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-390.png` |
-| Homepage | light | bn | 414px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-414.png` |
-| Homepage | light | bn | 768px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-768.png` |
-| Homepage | light | bn | 1024px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-1024.png` |
-| Homepage | light | bn | 1366px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-1366.png` |
-| Homepage | light | bn | 1440px | 200 | no | 11.94 | 62 | 0 | 0 | `home-bn-1440.png` |
-| Jobs directory | light | bn | 360px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-bn-360.png` |
-| Jobs directory | light | bn | 768px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-bn-768.png` |
-| Jobs directory | light | bn | 1440px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-bn-1440.png` |
-| Job details | light | bn | 360px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-bn-360.png` |
-| Job details | light | bn | 768px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-bn-768.png` |
-| Job details | light | bn | 1440px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-bn-1440.png` |
-| Country page | light | bn | 360px | 200 | no | 11.94 | 43 | 0 | 0 | `country-bn-360.png` |
-| Country page | light | bn | 768px | 200 | no | 11.94 | 43 | 0 | 0 | `country-bn-768.png` |
-| Country page | light | bn | 1440px | 200 | no | 11.94 | 43 | 0 | 0 | `country-bn-1440.png` |
-| Region page (Middle East) | light | bn | 360px | 200 | no | 11.94 | 54 | 0 | 0 | `region-bn-360.png` |
-| Region page (Middle East) | light | bn | 768px | 200 | no | 11.94 | 54 | 0 | 0 | `region-bn-768.png` |
-| Region page (Middle East) | light | bn | 1440px | 200 | no | 11.94 | 54 | 0 | 0 | `region-bn-1440.png` |
-| Sector page | light | bn | 360px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-bn-360.png` |
-| Sector page | light | bn | 768px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-bn-768.png` |
-| Sector page | light | bn | 1440px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-bn-1440.png` |
-| Guides index | light | bn | 360px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-bn-360.png` |
-| Guides index | light | bn | 768px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-bn-768.png` |
-| Guides index | light | bn | 1440px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-bn-1440.png` |
-| Guide article | light | bn | 360px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-bn-360.png` |
-| Guide article | light | bn | 768px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-bn-768.png` |
-| Guide article | light | bn | 1440px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-bn-1440.png` |
-| Verification page | light | bn | 360px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-bn-360.png` |
-| Verification page | light | bn | 768px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-bn-768.png` |
-| Verification page | light | bn | 1440px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-bn-1440.png` |
-| Contact page | light | bn | 360px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-bn-360.png` |
-| Contact page | light | bn | 768px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-bn-768.png` |
-| Contact page | light | bn | 1440px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-bn-1440.png` |
-| Homepage | light | en | 360px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-360.png` |
-| Homepage | light | en | 375px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-375.png` |
-| Homepage | light | en | 390px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-390.png` |
-| Homepage | light | en | 414px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-414.png` |
-| Homepage | light | en | 768px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-768.png` |
-| Homepage | light | en | 1024px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-1024.png` |
-| Homepage | light | en | 1366px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-1366.png` |
-| Homepage | light | en | 1440px | 200 | no | 11.94 | 62 | 0 | 0 | `home-en-1440.png` |
-| Jobs directory | light | en | 360px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-en-360.png` |
-| Jobs directory | light | en | 768px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-en-768.png` |
-| Jobs directory | light | en | 1440px | 200 | no | 11.94 | 53 | 0 | 0 | `jobs-en-1440.png` |
-| Job details | light | en | 360px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-en-360.png` |
-| Job details | light | en | 768px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-en-768.png` |
-| Job details | light | en | 1440px | 200 | no | 11.94 | 42 | 0 | 0 | `job-detail-en-1440.png` |
-| Country page | light | en | 360px | 200 | no | 11.94 | 43 | 0 | 0 | `country-en-360.png` |
-| Country page | light | en | 768px | 200 | no | 11.94 | 43 | 0 | 0 | `country-en-768.png` |
-| Country page | light | en | 1440px | 200 | no | 11.94 | 43 | 0 | 0 | `country-en-1440.png` |
-| Region page (Middle East) | light | en | 360px | 200 | no | 11.94 | 54 | 0 | 0 | `region-en-360.png` |
-| Region page (Middle East) | light | en | 768px | 200 | no | 11.94 | 54 | 0 | 0 | `region-en-768.png` |
-| Region page (Middle East) | light | en | 1440px | 200 | no | 11.94 | 54 | 0 | 0 | `region-en-1440.png` |
-| Sector page | light | en | 360px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-en-360.png` |
-| Sector page | light | en | 768px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-en-768.png` |
-| Sector page | light | en | 1440px | 200 | no | 11.94 | 44 | 0 | 0 | `sector-en-1440.png` |
-| Guides index | light | en | 360px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-en-360.png` |
-| Guides index | light | en | 768px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-en-768.png` |
-| Guides index | light | en | 1440px | 200 | no | 11.94 | 51 | 0 | 0 | `guides-en-1440.png` |
-| Guide article | light | en | 360px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-en-360.png` |
-| Guide article | light | en | 768px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-en-768.png` |
-| Guide article | light | en | 1440px | 200 | no | 11.94 | 44 | 0 | 0 | `guide-detail-en-1440.png` |
-| Verification page | light | en | 360px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-en-360.png` |
-| Verification page | light | en | 768px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-en-768.png` |
-| Verification page | light | en | 1440px | 200 | no | 11.94 | 41 | 0 | 0 | `verification-en-1440.png` |
-| Contact page | light | en | 360px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-en-360.png` |
-| Contact page | light | en | 768px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-en-768.png` |
-| Contact page | light | en | 1440px | 200 | no | 11.94 | 41 | 0 | 0 | `contact-en-1440.png` |
-| Homepage | dark | bn | 360px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-360-dark.png` |
-| Homepage | dark | bn | 375px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-375-dark.png` |
-| Homepage | dark | bn | 390px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-390-dark.png` |
-| Homepage | dark | bn | 414px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-414-dark.png` |
-| Homepage | dark | bn | 768px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-768-dark.png` |
-| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-1024-dark.png` |
-| Homepage | dark | bn | 1366px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-1366-dark.png` |
-| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 62 | 0 | 0 | `home-mixed-1440-dark.png` |
+| Homepage | light | bn | 360px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-360.png` |
+| Homepage | light | bn | 375px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-375.png` |
+| Homepage | light | bn | 390px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-390.png` |
+| Homepage | light | bn | 414px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-414.png` |
+| Homepage | light | bn | 768px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-768.png` |
+| Homepage | light | bn | 1024px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-1024.png` |
+| Homepage | light | bn | 1366px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-1366.png` |
+| Homepage | light | bn | 1440px | 200 | no | 12.05 | 80 | 0 | 0 | `home-mixed-1440.png` |
+| Jobs directory | light | bn | 360px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-mixed-360.png` |
+| Jobs directory | light | bn | 768px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-mixed-768.png` |
+| Jobs directory | light | bn | 1440px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-mixed-1440.png` |
+| Job details | light | bn | 360px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-mixed-360.png` |
+| Job details | light | bn | 768px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-mixed-768.png` |
+| Job details | light | bn | 1440px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-mixed-1440.png` |
+| Country page | light | bn | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `country-mixed-360.png` |
+| Country page | light | bn | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `country-mixed-768.png` |
+| Country page | light | bn | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `country-mixed-1440.png` |
+| Region page (Middle East) | light | bn | 360px | 200 | no | 12.05 | 54 | 0 | 0 | `region-mixed-360.png` |
+| Region page (Middle East) | light | bn | 768px | 200 | no | 12.05 | 54 | 0 | 0 | `region-mixed-768.png` |
+| Region page (Middle East) | light | bn | 1440px | 200 | no | 12.05 | 54 | 0 | 0 | `region-mixed-1440.png` |
+| Sector page | light | bn | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-mixed-360.png` |
+| Sector page | light | bn | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-mixed-768.png` |
+| Sector page | light | bn | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-mixed-1440.png` |
+| Guides index | light | bn | 360px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-mixed-360.png` |
+| Guides index | light | bn | 768px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-mixed-768.png` |
+| Guides index | light | bn | 1440px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-mixed-1440.png` |
+| Guide article | light | bn | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-mixed-360.png` |
+| Guide article | light | bn | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-mixed-768.png` |
+| Guide article | light | bn | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-mixed-1440.png` |
+| Verification page | light | bn | 360px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-mixed-360.png` |
+| Verification page | light | bn | 768px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-mixed-768.png` |
+| Verification page | light | bn | 1440px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-mixed-1440.png` |
+| Contact page | light | bn | 360px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-mixed-360.png` |
+| Contact page | light | bn | 768px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-mixed-768.png` |
+| Contact page | light | bn | 1440px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-mixed-1440.png` |
+| Homepage | light | bn | 360px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-360.png` |
+| Homepage | light | bn | 375px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-375.png` |
+| Homepage | light | bn | 390px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-390.png` |
+| Homepage | light | bn | 414px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-414.png` |
+| Homepage | light | bn | 768px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-768.png` |
+| Homepage | light | bn | 1024px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-1024.png` |
+| Homepage | light | bn | 1366px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-1366.png` |
+| Homepage | light | bn | 1440px | 200 | no | 12.05 | 80 | 0 | 0 | `home-bn-1440.png` |
+| Jobs directory | light | bn | 360px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-bn-360.png` |
+| Jobs directory | light | bn | 768px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-bn-768.png` |
+| Jobs directory | light | bn | 1440px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-bn-1440.png` |
+| Job details | light | bn | 360px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-bn-360.png` |
+| Job details | light | bn | 768px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-bn-768.png` |
+| Job details | light | bn | 1440px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-bn-1440.png` |
+| Country page | light | bn | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `country-bn-360.png` |
+| Country page | light | bn | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `country-bn-768.png` |
+| Country page | light | bn | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `country-bn-1440.png` |
+| Region page (Middle East) | light | bn | 360px | 200 | no | 12.05 | 54 | 0 | 0 | `region-bn-360.png` |
+| Region page (Middle East) | light | bn | 768px | 200 | no | 12.05 | 54 | 0 | 0 | `region-bn-768.png` |
+| Region page (Middle East) | light | bn | 1440px | 200 | no | 12.05 | 54 | 0 | 0 | `region-bn-1440.png` |
+| Sector page | light | bn | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-bn-360.png` |
+| Sector page | light | bn | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-bn-768.png` |
+| Sector page | light | bn | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-bn-1440.png` |
+| Guides index | light | bn | 360px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-bn-360.png` |
+| Guides index | light | bn | 768px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-bn-768.png` |
+| Guides index | light | bn | 1440px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-bn-1440.png` |
+| Guide article | light | bn | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-bn-360.png` |
+| Guide article | light | bn | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-bn-768.png` |
+| Guide article | light | bn | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-bn-1440.png` |
+| Verification page | light | bn | 360px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-bn-360.png` |
+| Verification page | light | bn | 768px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-bn-768.png` |
+| Verification page | light | bn | 1440px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-bn-1440.png` |
+| Contact page | light | bn | 360px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-bn-360.png` |
+| Contact page | light | bn | 768px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-bn-768.png` |
+| Contact page | light | bn | 1440px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-bn-1440.png` |
+| Homepage | light | en | 360px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-360.png` |
+| Homepage | light | en | 375px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-375.png` |
+| Homepage | light | en | 390px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-390.png` |
+| Homepage | light | en | 414px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-414.png` |
+| Homepage | light | en | 768px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-768.png` |
+| Homepage | light | en | 1024px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-1024.png` |
+| Homepage | light | en | 1366px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-1366.png` |
+| Homepage | light | en | 1440px | 200 | no | 12.05 | 80 | 0 | 0 | `home-en-1440.png` |
+| Jobs directory | light | en | 360px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-en-360.png` |
+| Jobs directory | light | en | 768px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-en-768.png` |
+| Jobs directory | light | en | 1440px | 200 | no | 12.05 | 53 | 0 | 0 | `jobs-en-1440.png` |
+| Job details | light | en | 360px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-en-360.png` |
+| Job details | light | en | 768px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-en-768.png` |
+| Job details | light | en | 1440px | 200 | no | 12.05 | 42 | 0 | 0 | `job-detail-en-1440.png` |
+| Country page | light | en | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `country-en-360.png` |
+| Country page | light | en | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `country-en-768.png` |
+| Country page | light | en | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `country-en-1440.png` |
+| Region page (Middle East) | light | en | 360px | 200 | no | 12.05 | 54 | 0 | 0 | `region-en-360.png` |
+| Region page (Middle East) | light | en | 768px | 200 | no | 12.05 | 54 | 0 | 0 | `region-en-768.png` |
+| Region page (Middle East) | light | en | 1440px | 200 | no | 12.05 | 54 | 0 | 0 | `region-en-1440.png` |
+| Sector page | light | en | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-en-360.png` |
+| Sector page | light | en | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-en-768.png` |
+| Sector page | light | en | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `sector-en-1440.png` |
+| Guides index | light | en | 360px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-en-360.png` |
+| Guides index | light | en | 768px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-en-768.png` |
+| Guides index | light | en | 1440px | 200 | no | 12.05 | 51 | 0 | 0 | `guides-en-1440.png` |
+| Guide article | light | en | 360px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-en-360.png` |
+| Guide article | light | en | 768px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-en-768.png` |
+| Guide article | light | en | 1440px | 200 | no | 12.05 | 44 | 0 | 0 | `guide-detail-en-1440.png` |
+| Verification page | light | en | 360px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-en-360.png` |
+| Verification page | light | en | 768px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-en-768.png` |
+| Verification page | light | en | 1440px | 200 | no | 12.05 | 41 | 0 | 0 | `verification-en-1440.png` |
+| Contact page | light | en | 360px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-en-360.png` |
+| Contact page | light | en | 768px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-en-768.png` |
+| Contact page | light | en | 1440px | 200 | no | 12.05 | 41 | 0 | 0 | `contact-en-1440.png` |
+| Homepage | dark | bn | 360px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-360-dark.png` |
+| Homepage | dark | bn | 375px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-375-dark.png` |
+| Homepage | dark | bn | 390px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-390-dark.png` |
+| Homepage | dark | bn | 414px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-414-dark.png` |
+| Homepage | dark | bn | 768px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-768-dark.png` |
+| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-1024-dark.png` |
+| Homepage | dark | bn | 1366px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-1366-dark.png` |
+| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 80 | 0 | 0 | `home-mixed-1440-dark.png` |
 | Jobs directory | dark | bn | 360px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-mixed-360-dark.png` |
 | Jobs directory | dark | bn | 768px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-mixed-768-dark.png` |
 | Jobs directory | dark | bn | 1440px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-mixed-1440-dark.png` |
@@ -138,14 +138,14 @@ of the built site — no result here is estimated.
 | Guide article | dark | bn | 360px | 200 | no | 12.4 | 44 | 0 | 0 | `guide-detail-mixed-360-dark.png` |
 | Guide article | dark | bn | 768px | 200 | no | 12.4 | 44 | 0 | 0 | `guide-detail-mixed-768-dark.png` |
 | Guide article | dark | bn | 1440px | 200 | no | 12.4 | 44 | 0 | 0 | `guide-detail-mixed-1440-dark.png` |
-| Homepage | dark | bn | 360px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-360-dark.png` |
-| Homepage | dark | bn | 375px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-375-dark.png` |
-| Homepage | dark | bn | 390px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-390-dark.png` |
-| Homepage | dark | bn | 414px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-414-dark.png` |
-| Homepage | dark | bn | 768px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-768-dark.png` |
-| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-1024-dark.png` |
-| Homepage | dark | bn | 1366px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-1366-dark.png` |
-| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 62 | 0 | 0 | `home-bn-1440-dark.png` |
+| Homepage | dark | bn | 360px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-360-dark.png` |
+| Homepage | dark | bn | 375px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-375-dark.png` |
+| Homepage | dark | bn | 390px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-390-dark.png` |
+| Homepage | dark | bn | 414px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-414-dark.png` |
+| Homepage | dark | bn | 768px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-768-dark.png` |
+| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-1024-dark.png` |
+| Homepage | dark | bn | 1366px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-1366-dark.png` |
+| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 80 | 0 | 0 | `home-bn-1440-dark.png` |
 | Jobs directory | dark | bn | 360px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-bn-360-dark.png` |
 | Jobs directory | dark | bn | 768px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-bn-768-dark.png` |
 | Jobs directory | dark | bn | 1440px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-bn-1440-dark.png` |
@@ -155,14 +155,14 @@ of the built site — no result here is estimated.
 | Guide article | dark | bn | 360px | 200 | no | 12.4 | 44 | 0 | 0 | `guide-detail-bn-360-dark.png` |
 | Guide article | dark | bn | 768px | 200 | no | 12.4 | 44 | 0 | 0 | `guide-detail-bn-768-dark.png` |
 | Guide article | dark | bn | 1440px | 200 | no | 12.4 | 44 | 0 | 0 | `guide-detail-bn-1440-dark.png` |
-| Homepage | dark | en | 360px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-360-dark.png` |
-| Homepage | dark | en | 375px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-375-dark.png` |
-| Homepage | dark | en | 390px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-390-dark.png` |
-| Homepage | dark | en | 414px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-414-dark.png` |
-| Homepage | dark | en | 768px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-768-dark.png` |
-| Homepage | dark | en | 1024px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-1024-dark.png` |
-| Homepage | dark | en | 1366px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-1366-dark.png` |
-| Homepage | dark | en | 1440px | 200 | no | 12.4 | 62 | 0 | 0 | `home-en-1440-dark.png` |
+| Homepage | dark | en | 360px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-360-dark.png` |
+| Homepage | dark | en | 375px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-375-dark.png` |
+| Homepage | dark | en | 390px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-390-dark.png` |
+| Homepage | dark | en | 414px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-414-dark.png` |
+| Homepage | dark | en | 768px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-768-dark.png` |
+| Homepage | dark | en | 1024px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-1024-dark.png` |
+| Homepage | dark | en | 1366px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-1366-dark.png` |
+| Homepage | dark | en | 1440px | 200 | no | 12.4 | 80 | 0 | 0 | `home-en-1440-dark.png` |
 | Jobs directory | dark | en | 360px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-en-360-dark.png` |
 | Jobs directory | dark | en | 768px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-en-768-dark.png` |
 | Jobs directory | dark | en | 1440px | 200 | no | 12.4 | 53 | 0 | 0 | `jobs-en-1440-dark.png` |

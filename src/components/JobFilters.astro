@@ -25,6 +25,11 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
 ---
 
 <form class="filters" id="job-filters" aria-label={t(lang, 'common.filters')}>
+  <div class="filters-head">
+    <h2>{t(lang, 'jobs.filterTitle')}</h2>
+    <p>{t(lang, 'jobs.filterSub')}</p>
+  </div>
+
   <div class="filters-grid">
     <div class="field field-q">
       <label for="f-q">{t(lang, 'common.search')}</label>
@@ -107,8 +112,8 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
   </div>
 
   <div class="filter-actions">
-    <button class="btn btn-primary btn-sm" type="submit">{t(lang, 'common.search')}</button>
-    <button class="btn btn-outline btn-sm" type="reset" data-reset-filters>
+    <button class="btn btn-primary" type="submit">{t(lang, 'common.search')}</button>
+    <button class="btn btn-outline" type="reset" data-reset-filters>
       {t(lang, 'common.reset')}
     </button>
   </div>

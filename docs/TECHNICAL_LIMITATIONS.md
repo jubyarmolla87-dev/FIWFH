@@ -63,7 +63,7 @@ these are reachable at runtime:
 | Package | Severity | Advisory | Reachable here? |
 |---|---|---|---|
 | `astro` | critical | XSS via `define:vars` | **No** — `define:vars` is never used (verified: 0 occurrences) |
-| `sharp` | high | libvips CVEs | No — used only by `scripts/fetch-images.mjs` on trusted downloads |
+| `sharp` | high | libvips CVEs | No — a declared devDependency, used only by `scripts/fetch-images.mjs` and `scripts/generate-og.mjs` on trusted downloads |
 | `zod` | high | memory exhaustion on oversized input | No — validates our own content at build time |
 | `zod-to-ts` | high | via `zod` | No — build-time types only |
 | `esbuild` | low | dev-server file read (Windows) | No — `npm run dev` only, not the built site |

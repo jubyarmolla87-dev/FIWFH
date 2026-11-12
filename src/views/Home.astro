@@ -1,4 +1,16 @@
 ---
+/**
+ * Homepage.
+ *
+ * Section order follows how a job seeker actually reads a page: what this is
+ * (hero), where to start (quick actions), where to go (destinations), what kind
+ * of work (categories), what is new (latest jobs), how it works, why to trust
+ * it, then the reading material and the community.
+ *
+ * Every number on this page is derived from published data — job counts from
+ * the eligible set, country/sector/guide counts from the registries. Nothing is
+ * a marketing figure.
+ */
 import { getCollection } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
@@ -13,7 +25,17 @@ import { loadSite } from '../utils/content';
 import { latestUpdateDate } from '../utils/jobs';
 import { HOME_LATEST_COUNT } from '../utils/policy';
 import { formatDate } from '../utils/dates';
-import { PHOTOS, photoSrc, photoSrcset, photoAlt, sectorPhoto, regionPhoto, guideArt } from '../data/images';
+import {
+  PHOTOS,
+  photoSrc,
+  photoSrcset,
+  photoAlt,
+  sectorPhoto,
+  regionPhoto,
+  countryPhoto,
+  guideArt,
+  flagSrc,
+} from '../data/images';
 import JobCard from '../components/JobCard.astro';
 import WarningBox from '../components/WarningBox.astro';
 
@@ -61,17 +83,106 @@ const guides = (await getCollection('guides'))
     description: lang === 'en' ? g.data.description.en : g.data.description.bn,
     updatedAt: g.data.updatedAt,
   }));
+const guideCount = (await getCollection('guides')).filter((g) => g.data.status === 'published').length;
 
 const hero = PHOTOS.hero!;
 const searchAction = localePath(lang, 'jobs');
 
 const quickCountries = COUNTRIES.filter((c) => ['saudi-arabia', 'uae', 'qatar', 'malaysia', 'japan'].includes(c.id));
 
+/* Popular destinations. Only countries that exist in the registry, and only
+   those with their own photograph: a card without a picture would have to
+   borrow another country's, which is exactly what this section must not do. */
+const DESTINATION_IDS = [
+  'saudi-arabia',
+  'uae',
+  'qatar',
+  'oman',
+  'malaysia',
+  'singapore',
+  'germany',
+  'japan',
+  'south-korea',
+] as const;
+const destinationCards = DESTINATION_IDS.flatMap((id) => {
+  const country = COUNTRIES.find((c) => c.id === id);
+  if (!country) return [];
+  const photo = countryPhoto(country.id);
+  if (!photo) return [];
+  const region = REGIONS.find((r) => r.id === country.region);
+  return [
+    {
+      ...country,
+      photo,
+      jobs: jobs.filter((j) => j.data.country === country.id).length,
+      regionName: region ? (lang === 'en' ? region.nameEn : region.nameBn) : '',
+    },
+  ];
+});
+
+const quickActions = [
+  {
+    key: 'jobs',
+    href: localePath(lang, 'jobs'),
+    title: t(lang, 'home.quickJobs'),
+    text: t(lang, 'home.quickJobsText'),
+    tone: 'blue',
+    icon: '<path d="M4 7h16v13H4z" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V4h6v3" stroke="currentColor" stroke-width="1.7"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.7"/>',
+  },
+  {
+    key: 'countries',
+    href: localePath(lang, 'countries'),
+    title: t(lang, 'home.quickCountries'),
+    text: t(lang, 'home.quickCountriesText'),
+    tone: 'teal',
+    icon: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.4"/><path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.4"/>',
+  },
+  {
+    key: 'guides',
+    href: localePath(lang, 'guides'),
+    title: t(lang, 'home.quickGuides'),
+    text: t(lang, 'home.quickGuidesText'),
+    tone: 'purple',
+    icon: '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15.5H6.5A2.5 2.5 0 004 21z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20" stroke="currentColor" stroke-width="1.7"/>',
+  },
+  {
+    key: 'visa',
+    href: localePath(lang, 'guides/05-visa-types'),
+    title: t(lang, 'home.quickVisa'),
+    text: t(lang, 'home.quickVisaText'),
+    tone: 'sky',
+    icon: '<rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  },
+  {
+    key: 'scams',
+    href: localePath(lang, 'guides/04-scam-signs'),
+    title: t(lang, 'home.quickScams'),
+    text: t(lang, 'home.quickScamsText'),
+    tone: 'orange',
+    icon: '<path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8.5v4M12 15.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  },
+  {
+    key: 'community',
+    href: '#community',
+    title: t(lang, 'home.quickCommunity'),
+    text: t(lang, 'home.quickCommunityText'),
+    tone: 'navy',
+    icon: '<circle cx="9" cy="9" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 13.6c2.6.2 4.5 2.1 4.5 4.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  },
+];
+
 const trustItems = [
   { title: t(lang, 'home.trust1'), text: lang === 'en' ? 'No fees, no subscription, no hidden charge for job seekers.' : 'কোনো ফি নেই, সাবস্ক্রিপশন নেই, চাকরিপ্রার্থীর কাছে লুকানো খরচ নেই।' },
   { title: t(lang, 'home.trust2'), text: lang === 'en' ? 'We publish information only. We never place or select workers.' : 'আমরা শুধু তথ্য প্রকাশ করি। আমরা কাউকে নিয়োগ বা বাছাই করি না।' },
   { title: t(lang, 'home.trust3'), text: lang === 'en' ? 'A verified listing is not a visa or a job offer.' : 'যাচাইকৃত বিজ্ঞপ্তি মানে ভিসা বা চাকরির নিশ্চয়তা নয়।' },
   { title: t(lang, 'home.trust4'), text: lang === 'en' ? 'Every listing links back to the employer or official source.' : 'প্রতিটি বিজ্ঞপ্তি নিয়োগকর্তা বা সরকারি সোর্সে ফিরে যায়।' },
+];
+
+const stats = [
+  { value: jobs.length, label: t(lang, 'home.statsJobs') },
+  { value: COUNTRIES.length, label: t(lang, 'home.statsCountries') },
+  { value: SECTORS.length, label: t(lang, 'home.statsSectors') },
+  { value: guideCount, label: t(lang, 'home.statsGuides') },
 ];
 ---
 
@@ -87,7 +198,7 @@ const trustItems = [
           {t(lang, 'home.freeNotice')}
         </span>
 
-        <h1>{t(lang, 'home.heroTitle')}</h1>
+        <h1>{t(lang, 'home.heroTitleLong')}</h1>
         <p class="hero-lede">{t(lang, 'home.heroSubtitle')}</p>
 
         <form class="hero-search" action={searchAction} method="get" role="search">
@@ -119,7 +230,7 @@ const trustItems = [
               </select>
             </div>
 
-            <button class="btn btn-primary" type="submit">
+            <button class="btn btn-primary btn-search" type="submit">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
                 <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -128,6 +239,11 @@ const trustItems = [
             </button>
           </div>
         </form>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-accent btn-lg" href={localePath(lang, 'jobs')}>{t(lang, 'home.ctaBrowse')}</a>
+          <a class="btn btn-outline btn-lg" href={localePath(lang, 'guides')}>{t(lang, 'home.exploreGuides')}</a>
+        </div>
 
         <div class="search-hint">
           <span>{t(lang, 'home.searchHint')}:</span>
@@ -179,11 +295,96 @@ const trustItems = [
   </section>
 
   <div class="container">
+    <!-- --------------------------------------------------------------- stats -->
+    <section class="stats-strip" aria-label={t(lang, 'home.statsJobs')}>
+      {
+        stats.map((stat) => (
+          <div class="stat">
+            <span class="stat-value">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- ------------------------------------------------------- quick actions -->
+    <section class="section" aria-labelledby="quick-title">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Start here' : 'এখান থেকে শুরু'}</span>
+          <h2 id="quick-title">{t(lang, 'home.quickTitle')}</h2>
+          <p class="section-sub">{t(lang, 'home.quickSub')}</p>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        {
+          quickActions.map((action) => (
+            <a class:list={['quick-card', `quick-${action.tone}`]} href={action.href}>
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" set:html={action.icon} />
+              </span>
+              <span class="quick-text">
+                <span class="quick-title">{action.title}</span>
+                <span class="quick-desc">{action.text}</span>
+              </span>
+              <svg class="quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------- popular destinations -->
+    <section class="section" aria-labelledby="dest-title">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">{lang === 'en' ? 'Destinations' : 'গন্তব্য'}</span>
+          <h2 id="dest-title">{t(lang, 'home.destTitle')}</h2>
+          <p class="section-sub">{t(lang, 'home.destSub')}</p>
+        </div>
+        <a class="link-more" href={localePath(lang, 'countries')}>{t(lang, 'home.destAll')} →</a>
+      </div>
+
+      <div class="dest-grid">
+        {
+          destinationCards.map((c) => (
+            <a class="dest-card" href={localePath(lang, `countries/${c.slug}`)}>
+              <span class="dest-media">
+                <img
+                  src={photoSrc(c.photo)}
+                  srcset={photoSrcset(c.photo)}
+                  sizes="(min-width: 1024px) 380px, (min-width: 560px) 45vw, 100vw"
+                  width="640"
+                  height="400"
+                  alt={photoAlt(c.photo, lang)}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class:list={['dest-count', c.jobs === 0 && 'is-empty']}>
+                  {c.jobs > 0 ? countLabel(lang, c.jobs, 'job') : '–'}
+                </span>
+                <span class="dest-flag">
+                  <img src={flagSrc(c.code)} alt="" width="26" height="18" loading="lazy" decoding="async" />
+                </span>
+              </span>
+              <span class="dest-body">
+                <span class="dest-name">{lang === 'en' ? c.nameEn : c.nameBn}</span>
+                <span class="dest-meta">{c.regionName}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
     <!-- ------------------------------------------------------- region cards -->
     <section class="section" aria-labelledby="regions-title">
       <div class="section-head">
         <div>
-          <span class="section-kicker">{lang === 'en' ? 'Destinations' : 'গন্তব্য'}</span>
+          <span class="section-kicker">{lang === 'en' ? 'By region' : 'অঞ্চল অনুযায়ী'}</span>
           <h2 id="regions-title">{t(lang, 'home.regionsTitle')}</h2>
         </div>
         <a class="link-more" href={localePath(lang, 'regions')}>{t(lang, 'common.viewAll')} →</a>
@@ -231,8 +432,8 @@ const trustItems = [
       <div class="section-head">
         <div>
           <span class="section-kicker">{lang === 'en' ? 'Occupations' : 'পেশা'}</span>
-          <h2 id="sectors-title">{t(lang, 'home.sectorsTitle')}</h2>
-          <p class="section-sub">{t(lang, 'home.sectorsSub')}</p>
+          <h2 id="sectors-title">{t(lang, 'home.categoriesTitle')}</h2>
+          <p class="section-sub">{t(lang, 'home.categoriesSub')}</p>
         </div>
         <a class="link-more" href={localePath(lang, 'sectors')}>{t(lang, 'home.sectorsAll')} →</a>
       </div>
@@ -264,42 +465,6 @@ const trustItems = [
         }
       </div>
     </section>
-
-    <!-- ---------------------------------------------------------- languages -->
-    {
-      languageCards.length > 0 && (
-        <section class="section" aria-labelledby="languages-title">
-          <div class="section-head">
-            <div>
-              <span class="section-kicker">{lang === 'en' ? 'Language' : 'ভাষা'}</span>
-              <h2 id="languages-title">{t(lang, 'home.languagesTitle')}</h2>
-              <p class="section-sub">{t(lang, 'home.languagesLede')}</p>
-            </div>
-            <a class="link-more" href={localePath(lang, 'jobs')}>
-              {t(lang, 'nav.jobs')} →
-            </a>
-          </div>
-
-          <ul class="language-grid">
-            {languageCards.map(({ language, count }) => (
-              <li>
-                <a
-                  class="language-card"
-                  href={`${localePath(lang, 'jobs')}?language=${language.code}`}
-                  data-language={language.code}
-                >
-                  <span class="language-native">{language.native}</span>
-                  <span class="language-name">
-                    {lang === 'en' ? language.nameEn : language.nameBn}
-                  </span>
-                  <span class="language-count">{countLabel(lang, count, 'job')}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
 
     <!-- -------------------------------------------------------- latest jobs -->
     <section class="section" aria-labelledby="latest-title">
@@ -344,12 +509,12 @@ const trustItems = [
           <p>{t(lang, 'home.step1Text')}</p>
         </li>
         <li>
-          <h3>{t(lang, 'home.step3')}</h3>
-          <p>{t(lang, 'home.step3Text')}</p>
-        </li>
-        <li>
           <h3>{t(lang, 'home.step2')}</h3>
           <p>{t(lang, 'home.step2Text')}</p>
+        </li>
+        <li>
+          <h3>{t(lang, 'home.step3')}</h3>
+          <p>{t(lang, 'home.step3Text')}</p>
         </li>
         <li>
           <h3>{t(lang, 'home.step4')}</h3>
@@ -391,6 +556,42 @@ const trustItems = [
         <WarningBox lang={lang} />
       </div>
     </section>
+
+    <!-- ---------------------------------------------------------- languages -->
+    {
+      languageCards.length > 0 && (
+        <section class="section" aria-labelledby="languages-title">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">{lang === 'en' ? 'Language' : 'ভাষা'}</span>
+              <h2 id="languages-title">{t(lang, 'home.languagesTitle')}</h2>
+              <p class="section-sub">{t(lang, 'home.languagesLede')}</p>
+            </div>
+            <a class="link-more" href={localePath(lang, 'jobs')}>
+              {t(lang, 'nav.jobs')} →
+            </a>
+          </div>
+
+          <ul class="language-grid">
+            {languageCards.map(({ language, count }) => (
+              <li>
+                <a
+                  class="language-card"
+                  href={`${localePath(lang, 'jobs')}?language=${language.code}`}
+                  data-language={language.code}
+                >
+                  <span class="language-native">{language.native}</span>
+                  <span class="language-name">
+                    {lang === 'en' ? language.nameEn : language.nameBn}
+                  </span>
+                  <span class="language-count">{countLabel(lang, count, 'job')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <!-- ------------------------------------------------------------ guides -->
     <section class="section" aria-labelledby="guides-title">
@@ -434,15 +635,53 @@ const trustItems = [
       </div>
     </section>
 
+    <!-- --------------------------------------------------------- community -->
+    <section class="section" id="community" aria-labelledby="community-title">
+      <div class="community-band">
+        <div class="community-copy">
+          <span class="section-kicker">{t(lang, 'nav.community')}</span>
+          <h2 id="community-title">{t(lang, 'home.communityTitle')}</h2>
+          <p>{t(lang, 'home.communitySub')}</p>
+          <p class="community-note">{t(lang, 'home.communityNote')}</p>
+        </div>
+        <div class="community-channels">
+          <div class="channel-card is-soon">
+            <span class="channel-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M20.5 11.6a8.5 8.5 0 01-12.3 7.6L3.5 20.5l1.3-4.6A8.5 8.5 0 1120.5 11.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M8.6 9.4c.4 2.6 2.4 4.6 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="channel-text">
+              <strong>{t(lang, 'home.communityWhatsapp')}</strong>
+              <span class="badge badge-type">{t(lang, 'home.communitySoon')}</span>
+            </span>
+          </div>
+          <div class="channel-card is-soon">
+            <span class="channel-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M21 4L3 11.2l5.4 1.9L21 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M21 4l-7.4 16-2.4-6.4L21 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="channel-text">
+              <strong>{t(lang, 'home.communityTelegram')}</strong>
+              <span class="badge badge-type">{t(lang, 'home.communitySoon')}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- --------------------------------------------------------------- CTA -->
     <section class="section" aria-labelledby="cta-title">
       <div class="cta-band">
         <h2 id="cta-title">{t(lang, 'home.ctaTitle')}</h2>
         <p>{t(lang, 'home.ctaText')}</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href={localePath(lang, 'jobs')}>{t(lang, 'home.ctaBrowse')}</a>
-          <a class="btn btn-outline" href={localePath(lang, 'guides')}>{t(lang, 'home.ctaGuides')}</a>
-          <a class="btn btn-outline" href={localePath(lang, 'verified')}>{t(lang, 'home.ctaVerification')}</a>
+          <a class="btn btn-accent btn-lg" href={localePath(lang, 'jobs')}>{t(lang, 'home.ctaBrowse')}</a>
+          <a class="btn btn-outline btn-lg" href={localePath(lang, 'guides')}>{t(lang, 'home.ctaGuides')}</a>
+          <a class="btn btn-outline btn-lg" href={localePath(lang, 'verified')}>{t(lang, 'home.ctaVerification')}</a>
         </div>
       </div>
     </section>

@@ -11,7 +11,7 @@
 
 import type { Lang } from './site';
 
-export type PhotoGroup = 'hero' | 'regions' | 'sectors';
+export type PhotoGroup = 'hero' | 'regions' | 'sectors' | 'countries';
 
 export interface Photo {
   id: string;
@@ -224,6 +224,96 @@ export const PHOTOS: Record<string, Photo> = {
       en: 'A drill press and tools on a workshop bench',
     },
   },
+  'country-saudi-arabia': {
+    id: 'country-saudi-arabia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'উঁচু থেকে তোলা রিয়াদ শহরের ছবি — সৌদি আরবের রাজধানী',
+      en: 'Aerial view over Riyadh, the capital of Saudi Arabia',
+    },
+  },
+  'country-uae': {
+    id: 'country-uae',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'আবু ধাবির আকাশরেখা ও পানিতে একটি পালতোলা নৌকা',
+      en: 'Abu Dhabi skyline with a sailing boat on the water',
+    },
+  },
+  'country-qatar': {
+    id: 'country-qatar',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'রাতে দোহা শহরের আলোকিত আকাশরেখা',
+      en: 'Doha skyline lit up at night',
+    },
+  },
+  'country-oman': {
+    id: 'country-oman',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'মাস্কাটে সুলতান কাবুস মসজিদের সাদা উঠান ও মিনার',
+      en: 'The white courtyard and minaret of the Sultan Qaboos Grand Mosque in Muscat',
+    },
+  },
+  'country-malaysia': {
+    id: 'country-malaysia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'সন্ধ্যায় কুয়ালালামপুরের আকাশরেখা',
+      en: 'Kuala Lumpur skyline at dusk',
+    },
+  },
+  'country-singapore': {
+    id: 'country-singapore',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'রাতে সিঙ্গাপুরের মেরিনা বে ও মারিনা বে স্যান্ডস',
+      en: 'Marina Bay and Marina Bay Sands in Singapore at night',
+    },
+  },
+  'country-germany': {
+    id: 'country-germany',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'সন্ধ্যায় ফ্রাঙ্কফুর্টের আকাশরেখা ও মাইন নদী',
+      en: 'Frankfurt skyline and the river Main at dusk',
+    },
+  },
+  'country-japan': {
+    id: 'country-japan',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'টোকিও টাওয়ার ও শহরের আকাশরেখা',
+      en: 'Tokyo Tower above the city skyline',
+    },
+  },
+  'country-south-korea': {
+    id: 'country-south-korea',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'হান নদীর পাশে সিউল শহরের আকাশরেখা',
+      en: 'Seoul skyline along the Han River',
+    },
+  },
 };
 
 /** Photograph used by each sector card, by sector id. */
@@ -251,6 +341,26 @@ const REGION_PHOTOS: Record<string, string> = {
   'middle-east': 'region-middle-east',
   europe: 'region-europe',
   asia: 'region-asia',
+};
+
+/**
+ * Destination cards on the homepage, by country id.
+ *
+ * Only the nine promoted destinations have a photograph. Every other country
+ * simply has no card on the homepage, so there is no fallback: a card is only
+ * rendered for a country that is listed here, which keeps nine different
+ * photographs from being replaced by one repeated stock image.
+ */
+const COUNTRY_PHOTOS: Record<string, string> = {
+  'saudi-arabia': 'country-saudi-arabia',
+  uae: 'country-uae',
+  qatar: 'country-qatar',
+  oman: 'country-oman',
+  malaysia: 'country-malaysia',
+  singapore: 'country-singapore',
+  germany: 'country-germany',
+  japan: 'country-japan',
+  'south-korea': 'country-south-korea',
 };
 
 /** Guide illustrations, by guide slug. */
@@ -297,6 +407,17 @@ export function sectorPhoto(sectorId: string): Photo {
 
 export function regionPhoto(regionId: string): Photo {
   return photoOr(REGION_PHOTOS[regionId]);
+}
+
+/**
+ * Destination-card photograph for a country, or `undefined` when the country
+ * has none. Returning undefined (rather than the hero fallback) is deliberate:
+ * a destination card without its own photograph must not silently borrow
+ * another country's picture.
+ */
+export function countryPhoto(countryId: string): Photo | undefined {
+  const id = COUNTRY_PHOTOS[countryId];
+  return id ? PHOTOS[id] : undefined;
 }
 
 /** Guide artwork is SVG, so it only needs a path. */

@@ -173,49 +173,76 @@ const jsonLd = structuredDataEligible
       </div>
     )}
 
-    <div class="page-head">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-        {d.demo ? (
-          <span class="badge badge-demo">DEMO</span>
-        ) : (
-          <VerificationBadge level={d.verification} lang={lang} withLabel />
-        )}
-        <span class="badge badge-type">{jobTypeLabel(lang, d.jobType)}</span>
-        {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
+    <div class="job-hero">
+      <div class="job-hero-main">
+        <div class="job-hero-badges">
+          {d.demo ? (
+            <span class="badge badge-demo">DEMO</span>
+          ) : (
+            <VerificationBadge level={d.verification} lang={lang} withLabel />
+          )}
+          <span class="badge badge-type">{jobTypeLabel(lang, d.jobType)}</span>
+          {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
+        </div>
+
+        <h1>{title}</h1>
+
+        <p class="job-hero-employer">
+          <strong>{employer}</strong>
+          {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
+        </p>
+
+        <div class="page-facts">
+          <span class="chip">
+            {country && <img class="job-flag" src={flagSrc(country.code)} alt="" width="18" height="13" loading="lazy" />}
+            {countryName}{city ? `, ${city}` : ''}
+          </span>
+          <span class="chip">{sectorName}</span>
+          <span class="chip">{regionName}</span>
+        </div>
       </div>
 
-      <h1>{title}</h1>
-
-      <p class="page-lede" style="margin-bottom:8px">
-        <strong style="color:var(--ink)">{employer}</strong>
-        {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
-      </p>
-
-      <div class="page-facts">
-        <span class="chip">
-          {country && <img class="job-flag" src={flagSrc(country.code)} alt="" width="18" height="13" loading="lazy" />}
-          {countryName}{city ? `, ${city}` : ''}
-        </span>
-        <span class="chip">{sectorName}</span>
-        <span class="chip">{regionName}</span>
-      </div>
-    </div>
-
-    <div class="job-layout">
-      <div class="job-main">
-        <!-- salary first: it is what people look for -->
-        <div class="salary-box">
+      <div class="job-hero-side">
+        <div class="job-hero-salary">
+          <span class="label">{t(lang, 'job.salary')}</span>
           {salary ? (
             <>
-              <span class="amount">{salary}</span>
+              <strong>{salary}</strong>
               {bdt && <span class="approx">{bdt}</span>}
             </>
           ) : (
-            <span class="missing">{t(lang, 'common.notSpecified')}</span>
+            <strong class="missing">{t(lang, 'common.notSpecified')}</strong>
           )}
-          {rateNote && <p class="small muted mb-0" style="margin-top:6px">{rateNote}</p>}
+          {rateNote && <span class="rate-note">{rateNote}</span>}
         </div>
+        {canApply ? (
+          <a class="btn btn-accent btn-lg btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+            {t(lang, 'common.apply')}
+          </a>
+        ) : (
+          <span class="btn btn-lg btn-block btn-disabled" aria-disabled="true">
+            {expired ? t(lang, 'job.closed') : t(lang, 'common.apply')}
+          </span>
+        )}
+        <p class="job-hero-domain">
+          {applyUrl
+            ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
+            : d.demo
+              ? t(lang, 'job.demoNoLink')
+              : t(lang, 'job.noLink')}
+        </p>
+        <p class="job-hero-nofee">{t(lang, 'job.noFee')}</p>
+        {d.deadline && (
+          <span class="job-hero-deadline">
+            {t(lang, 'job.deadline')}: {formatDate(d.deadline, lang)}
+            {left !== null && left >= 0 ? ` · ${daysLeftLabel(lang, left)}` : ''}
+          </span>
+        )}
+      </div>
+    </div>
 
+    <div class:list={['job-layout', related.length === 0 && 'is-single']}>
+      <div class="job-main">
         <!-- summary -->
         <section class="panel">
           <h2>{t(lang, 'job.overview')}</h2>
@@ -404,28 +431,8 @@ const jsonLd = structuredDataEligible
 
       <!-- ------------------------------------------------------------ side -->
       <aside class="job-side">
-        <div class="apply-box">
-          {canApply ? (
-            <a class="btn btn-primary btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-              {t(lang, 'common.apply')}
-            </a>
-          ) : (
-            <span class="btn btn-block btn-disabled" aria-disabled="true">
-              {expired ? t(lang, 'job.closed') : t(lang, 'common.apply')}
-            </span>
-          )}
-          <p class="domain">
-            {applyUrl
-              ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
-              : d.demo
-                ? t(lang, 'job.demoNoLink')
-                : t(lang, 'job.noLink')}
-          </p>
-          <p class="small muted" style="margin:8px 0 0;text-align:center">{t(lang, 'job.noFee')}</p>
-        </div>
-
         {related.length > 0 && (
-          <section class="panel" style="margin-top:16px">
+          <section class="panel">
             <h2>{t(lang, 'common.relatedJobs')}</h2>
             <div class="grid" style="gap:10px">
               {related.map((r) => <JobCard job={r} lang={lang} />)}

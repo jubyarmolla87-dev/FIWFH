@@ -21,6 +21,8 @@ const D = {
   'nav.contact': ['যোগাযোগ | Contact', 'যোগাযোগ', 'Contact'],
   'nav.report': ['রিপোর্ট | Report', 'রিপোর্ট', 'Report'],
   'nav.about': ['পরিচিতি | About', 'পরিচিতি', 'About'],
+  'nav.resources': ['রিসোর্স | Resources', 'রিসোর্স', 'Resources'],
+  'nav.community': ['কমিউনিটি | Community', 'কমিউনিটি', 'Community'],
   'nav.menu': ['মেনু | Menu', 'মেনু', 'Menu'],
   'nav.close': ['বন্ধ করুন | Close', 'বন্ধ করুন', 'Close'],
 
@@ -181,6 +183,75 @@ const D = {
   'home.lastUpdate': ['সর্বশেষ আপডেট | Last updated', 'সর্বশেষ আপডেট', 'Last updated'],
   'home.viewAllJobs': ['সব চাকরি দেখুন | View all jobs', 'সব চাকরি দেখুন', 'View all jobs'],
 
+  // ------------------------------------------- homepage (corporate redesign)
+  'home.heroTitleLong': [
+    'যাচাই করা বিদেশের চাকরি খুঁজুন, গড়ে তুলুন আপনার বৈশ্বিক ক্যারিয়ার',
+    'যাচাই করা বিদেশের চাকরি খুঁজুন, গড়ে তুলুন আপনার বৈশ্বিক ক্যারিয়ার',
+    'Find verified international jobs and build your global career',
+  ],
+  'home.exploreGuides': ['গাইড দেখুন | Explore guides', 'গাইড দেখুন', 'Explore guides'],
+  'home.quickTitle': ['কোথা থেকে শুরু করবেন? | Where would you like to start?', 'কোথা থেকে শুরু করবেন?', 'Where would you like to start?'],
+  'home.quickSub': [
+    'এক ক্লিকে আপনার প্রয়োজনীয় অংশে যান। | Jump straight to the part you need.',
+    'এক ক্লিকে আপনার প্রয়োজনীয় অংশে যান।',
+    'Jump straight to the part you need.',
+  ],
+  'home.quickJobs': ['চাকরি দেখুন | Browse jobs', 'চাকরি দেখুন', 'Browse jobs'],
+  'home.quickJobsText': ['দেশ, পেশা ও বেতন অনুযায়ী ফিল্টার করুন।', 'দেশ, পেশা ও বেতন অনুযায়ী ফিল্টার করুন।', 'Filter by country, occupation and salary.'],
+  'home.quickCountries': ['দেশ দেখুন | Explore countries', 'দেশ দেখুন', 'Explore countries'],
+  'home.quickCountriesText': ['৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '37 destination countries and their working languages.'],
+  'home.quickGuides': ['ক্যারিয়ার গাইড | Career guides', 'ক্যারিয়ার গাইড', 'Career guides'],
+  'home.quickGuidesText': ['খরচ, কাগজপত্র ও প্রক্রিয়া ধাপে ধাপে।', 'খরচ, কাগজপত্র ও প্রক্রিয়া ধাপে ধাপে।', 'Costs, documents and procedures, step by step.'],
+  'home.quickVisa': ['ভিসা ও অভিবাসন | Visa and immigration', 'ভিসা ও অভিবাসন', 'Visa and immigration'],
+  'home.quickVisaText': ['ভিসার ধরন ও অনুমোদিত পথগুলো বুঝে নিন।', 'ভিসার ধরন ও অনুমোদিত পথগুলো বুঝে নিন।', 'Understand visa types and lawful pathways.'],
+  'home.quickScams': ['প্রতারণা চিনুন | Avoid recruitment scams', 'প্রতারণা চিনুন', 'Avoid recruitment scams'],
+  'home.quickScamsText': ['টাকা চাওয়া ও ভুয়া এজেন্সির লক্ষণ জানুন।', 'টাকা চাওয়া ও ভুয়া এজেন্সির লক্ষণ জানুন।', 'Know the signs of fee demands and fake agencies.'],
+  'home.quickCommunity': ['কমিউনিটি | Join the community', 'কমিউনিটি', 'Join the community'],
+  'home.quickCommunityText': ['শীঘ্রই WhatsApp ও Telegram গ্রুপ।', 'শীঘ্রই WhatsApp ও Telegram গ্রুপ।', 'WhatsApp and Telegram groups, coming soon.'],
+  'home.destTitle': ['জনপ্রিয় গন্তব্য | Popular destinations', 'জনপ্রিয় গন্তব্য', 'Popular destinations'],
+  'home.destSub': [
+    'যেসব দেশে বাংলাদেশি কর্মীরা সবচেয়ে বেশি যান। | Where Bangladeshi workers most often go.',
+    'যেসব দেশে বাংলাদেশি কর্মীরা সবচেয়ে বেশি যান।',
+    'Where Bangladeshi workers most often go.',
+  ],
+  'home.destAll': ['সব দেশ | All countries', 'সব দেশ', 'All countries'],
+  'home.destOpen': ['দেশের পাতা | Country page', 'দেশের পাতা', 'Country page'],
+  'home.categoriesTitle': ['জনপ্রিয় কাজের ধরন | Popular job categories', 'জনপ্রিয় কাজের ধরন', 'Popular job categories'],
+  'home.categoriesSub': [
+    'পেশা বেছে নিন, তারপর দেখুন কোন দেশে সুযোগ আছে। | Pick an occupation, then see where the opportunities are.',
+    'পেশা বেছে নিন, তারপর দেখুন কোন দেশে সুযোগ আছে।',
+    'Pick an occupation, then see where the opportunities are.',
+  ],
+  'home.communityTitle': ['কমিউনিটি | Community', 'কমিউনিটি', 'Community'],
+  'home.communitySub': [
+    'শীঘ্রই আমরা WhatsApp ও Telegram-এ নিয়মিত আপডেট ও প্রশ্নোত্তরের গ্রুপ চালু করব।',
+    'শীঘ্রই আমরা WhatsApp ও Telegram-এ নিয়মিত আপডেট ও প্রশ্নোত্তরের গ্রুপ চালু করব।',
+    'We are preparing WhatsApp and Telegram groups for updates and questions.',
+  ],
+  'home.communityWhatsapp': ['WhatsApp গ্রুপ', 'WhatsApp গ্রুপ', 'WhatsApp group'],
+  'home.communityTelegram': ['Telegram চ্যানেল', 'Telegram চ্যানেল', 'Telegram channel'],
+  'home.communitySoon': ['শীঘ্রই আসছে', 'শীঘ্রই আসছে', 'Coming soon'],
+  'home.communityNote': [
+    'গ্রুপের লিংক তৈরি হলে এখানে দেওয়া হবে — এখনো কোনো গ্রুপ নেই, তাই কোনো লিংক নেই।',
+    'গ্রুপের লিংক তৈরি হলে এখানে দেওয়া হবে — এখনো কোনো গ্রুপ নেই, তাই কোনো লিংক নেই।',
+    'Links will appear here once the groups exist. There are no group links yet.',
+  ],
+  'home.statsJobs': ['প্রকাশিত চাকরি', 'প্রকাশিত চাকরি', 'Published jobs'],
+  'home.statsCountries': ['গন্তব্য দেশ', 'গন্তব্য দেশ', 'Destination countries'],
+  'home.statsGuides': ['গাইড', 'গাইড', 'Guides'],
+  'home.statsSectors': ['কাজের ধরন', 'কাজের ধরন', 'Job categories'],
+
+  // ----------------------------------------------------------- jobs filters
+  'jobs.activeFilters': ['চালু ফিল্টার | Active filters', 'চালু ফিল্টার', 'Active filters'],
+  'jobs.clearAll': ['সব ফিল্টার মুছুন | Clear all filters', 'সব ফিল্টার মুছুন', 'Clear all filters'],
+  'jobs.removeFilter': ['এই ফিল্টার সরান | Remove this filter', 'এই ফিল্টার সরান', 'Remove this filter'],
+  'jobs.filterTitle': ['চাকরি খুঁজুন | Find a job', 'চাকরি খুঁজুন', 'Find a job'],
+  'jobs.filterSub': [
+    'দেশ, পেশা, ভাষা বা বেতন দিয়ে তালিকা ছোট করুন।',
+    'দেশ, পেশা, ভাষা বা বেতন দিয়ে তালিকা ছোট করুন।',
+    'Narrow the list by country, occupation, language or salary.',
+  ],
+
   // ------------------------------------------------ homepage (redesign v2)
   'home.searchTitle': ['কী খুঁজছেন? | What are you looking for?', 'কী খুঁজছেন?', 'What are you looking for?'],
   /* Short form for the hero field label: the long question wraps onto three
@@ -288,6 +359,7 @@ const D = {
     'আপনি যে পেজটি খুঁজছেন সেটি নেই বা সরিয়ে ফেলা হয়েছে।',
     'The page you are looking for does not exist or has been moved.',
   ],
+  'page.tryInstead': ['অথবা এখান থেকে শুরু করুন | Or start here', 'অথবা এখান থেকে শুরু করুন', 'Or start here'],
   'page.breadcrumbHome': ['হোম | Home', 'হোম', 'Home'],
 
   // ------------------------------------------------------------ job detail
@@ -498,6 +570,8 @@ const D = {
   'footer.policies': ['নীতি | Policies', 'নীতি', 'Policies'],
   'footer.contact': ['যোগাযোগ | Contact', 'যোগাযোগ', 'Contact'],
   'footer.explore': ['ঘুরে দেখুন | Explore', 'ঘুরে দেখুন', 'Explore'],
+  'footer.destinations': ['গন্তব্য | Destinations', 'গন্তব্য', 'Destinations'],
+  'footer.categories': ['কাজের ধরন | Job categories', 'কাজের ধরন', 'Job categories'],
   'footer.aboutUs': ['আমাদের সম্পর্কে | About FIWFH', 'আমাদের সম্পর্কে', 'About FIWFH'],
   'footer.emailLabel': ['ইমেইল | Email', 'ইমেইল', 'Email'],
   'footer.rights': ['সব তথ্য সাধারণ মানুষের জন্য। | Information for everyone.', 'সব তথ্য সাধারণ মানুষের জন্য।', 'Information for everyone.'],

@@ -527,6 +527,78 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>If something looks wrong, <a href="/en/report/">report it</a>. A single report makes our review faster.</p>
 `,
   },
+
+  /* ------------------------------------------------------------- resources */
+  /* A hub, not new content: every item here already exists elsewhere on the
+     site. It gives the header's "Resources" link a real destination instead of
+     a dead one, and it does not add any claim that is not made on the page it
+     links to. */
+  {
+    slug: 'resources',
+    titleBn: 'রিসোর্স',
+    titleEn: 'Resources',
+    descriptionBn: 'FIWFH-এর সব সহায়ক পাতা এক জায়গায়: যাচাই নীতি, গাইড, সাহায্য, রিপোর্ট ও যোগাযোগ।',
+    descriptionEn: 'Every FIWFH support page in one place: verification policy, guides, help, reporting and contact.',
+    updatedAt: '2026-11-12',
+    bodyBn: `
+<p>এই পাতাটি একটি সূচি। নিচের প্রতিটি লিংক সাইটের অন্য একটি পাতায় নিয়ে যায় — এখানে নতুন কোনো দাবি বা তথ্য যোগ করা হয়নি।</p>
+
+<h2>শুরু করার আগে</h2>
+<ul>
+  <li><a href="/verified/">আমরা কীভাবে যাচাই করি</a> — স্তর A, B, C এবং মানব অনুমোদনের নিয়ম।</li>
+  <li><a href="/guides/">সব গাইড</a> — খরচ, কাগজপত্র, এজেন্সির লাইসেন্স, ভিসার ধরন ও প্রতারণা চেনা।</li>
+  <li><a href="/help/">সাহায্য ও সাধারণ প্রশ্ন</a> — সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের উত্তর।</li>
+</ul>
+
+<h2>চাকরি খোঁজা</h2>
+<ul>
+  <li><a href="/jobs/">সব চাকরির তালিকা</a> — দেশ, পেশা, ভাষা ও বেতন অনুযায়ী ফিল্টার।</li>
+  <li><a href="/countries/">দেশ অনুযায়ী</a> — ৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।</li>
+  <li><a href="/sectors/">পেশা অনুযায়ী</a> — নির্মাণ, স্বাস্থ্যসেবা, হোটেল-রেস্তোরাঁসহ সব পেশা।</li>
+</ul>
+
+<h2>সমস্যা হলে</h2>
+<ul>
+  <li><a href="/report/">কিছু রিপোর্ট করুন</a> — ভুল তথ্য, মেয়াদোত্তীর্ণ বিজ্ঞপ্তি বা সন্দেহজনক চাকরি।</li>
+  <li><a href="/contact/">যোগাযোগ</a> — ইমেইলে লিখুন।</li>
+  <li><a href="/privacy/">প্রাইভেসি নীতি</a> — আমরা কী তথ্য সংগ্রহ করি না।</li>
+</ul>
+
+<div class="alert alert-info">
+  <strong>জরুরি নিরাপত্তা ঝুঁকি</strong>
+  <p>কেউ যদি আপনাকে আটকে রাখে, পাসপোর্ট কেড়ে নেয় বা জোর করে কাজ করায় — সাথে সাথে স্থানীয় পুলিশ ও বাংলাদেশ দূতাবাসে যোগাযোগ করুন।</p>
+</div>
+`,
+    bodyEn: `
+<p>This page is an index. Every link below leads to an existing page on the site; nothing new is claimed here.</p>
+
+<h2>Before you start</h2>
+<ul>
+  <li><a href="/en/verified/">How we verify</a> — levels A, B, C and the human approval rule.</li>
+  <li><a href="/en/guides/">All guides</a> — costs, documents, agency licences, visa types and scam awareness.</li>
+  <li><a href="/en/help/">Help and FAQ</a> — answers to the most common questions.</li>
+</ul>
+
+<h2>Finding work</h2>
+<ul>
+  <li><a href="/en/jobs/">All jobs</a> — filter by country, occupation, language and salary.</li>
+  <li><a href="/en/countries/">By country</a> — 37 destination countries and their working languages.</li>
+  <li><a href="/en/sectors/">By occupation</a> — construction, healthcare, hospitality and more.</li>
+</ul>
+
+<h2>If something is wrong</h2>
+<ul>
+  <li><a href="/en/report/">Report an issue</a> — wrong information, expired listings or suspicious jobs.</li>
+  <li><a href="/en/contact/">Contact</a> — write to us by email.</li>
+  <li><a href="/en/privacy/">Privacy policy</a> — what we do not collect.</li>
+</ul>
+
+<div class="alert alert-info">
+  <strong>Immediate safety risk</strong>
+  <p>If you are being held, your passport has been taken, or you are being forced to work — contact local police and the Bangladesh embassy immediately.</p>
+</div>
+`,
+  },
 ];
 
 export const getStaticPage = (slug: string): StaticPage | undefined =>

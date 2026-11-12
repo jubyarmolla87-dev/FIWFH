@@ -2,6 +2,152 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.6.0] — 2026-11-12 — corporate redesign, country photographs, 404 rework
+
+Branch `redesign/corporate-ui`. **Not merged into `main` and not deployed** — the
+live site still runs the 1.5.0 build until the owner approves the merge.
+
+### Changed
+- **The homepage was rebuilt around a deep-navy hero.** The light radial-gradient
+  hero is gone: the headline, lede, popular searches, search card and the two
+  calls to action now sit on a `linear-gradient(158deg, #0b2237 → #1b4062)` panel
+  with two colour glows and a faint horizon line, in both themes (dark mode only
+  deepens the panel). The hero image keeps a 16:10 crop and a 62% focal point so
+  the two workers stay in frame at every width. The white search card, the
+  translucent badge, the outline button and the chips were all restyled for the
+  dark ground.
+- **Header navigation is now nine links in a fixed order:** Home, Jobs, Countries,
+  Regions, Sectors, Guides, Resources, Community, About FIWFH. Home is first and
+  immediately left of Jobs, there is no second Home anywhere, the current page is
+  marked with `aria-current`, and the desktop row appears from 1024px. Below that
+  the hamburger opens a full panel that closes on a link, on Escape, on resize and
+  on its own X button.
+- **Footer rebuilt as five balanced columns:** brand + free badge + email, Explore,
+  Destinations, Job categories, Policies/legal. Column headings use `navLabel`
+  instead of `t`, because the bilingual form (`কাজের ধরন | Job categories`) wrapped
+  to two lines in a ~200px column and pushed that column's links out of line with
+  the other four. Mobile switches to two columns from 375px instead of five long
+  stacks.
+- **Job detail consolidated into one hero panel.** Salary, closing date and the
+  single orange `btn-accent` "Apply at original source" now share
+  `.job-hero-side`; the separate `.salary-box` and `.apply-box` are gone. When a
+  job has no related listings, `.job-layout.is-single` drops the empty 340px
+  sidebar instead of leaving a hole.
+- **Jobs directory gained removable filter chips.** Every active filter is shown
+  in `.results-bar` with its own `×`, plus a "Clear all" action; `clearField()`
+  clears one filter without disturbing the others.
+- **Country, region and sector pages share one header pattern.** All three now use
+  `.page-head.with-media` with the entity's photograph on the right (country pages
+  previously had no picture). Article pages use the same panel for their title and
+  metadata, so guides no longer open with a bare heading on the page background.
+- **404 rebuilt.** The old dashed placeholder box pinned to the top of an otherwise
+  empty page is replaced by a centred panel in the same visual language as every
+  other page header: a gradient 404, the title and body, Jobs/Home buttons, and
+  four real starting points (Countries, Guides, Resources, Help) under a rule.
+- **`.chip` no longer inherits the browser underline.** Chips that were links
+  (sector and language lists on country pages, popular searches) were underlined
+  site-wide.
+- **`.hero-media` lost the browser's default `figure` margin.** A `<figure>` carries
+  `margin: 16px 40px`, which inset the hero image 40px and broke its alignment with
+  the text column. Every other `figure` in the stylesheet already reset it.
+- Brand tokens added (`--brand-blue`, `--brand-purple`, `--brand-orange`,
+  `--brand-sky` with dark-mode variants), page background moved to `#f7f9fc`,
+  buttons raised to 48px/54px, job cards, filter panel, stats, quick actions,
+  destination cards and community band restyled.
+
+### Added
+- **A `resources` static page in all three language modes** (277 → 280 pages).
+  It is an index of pages that already exist — verification, guides, help, jobs,
+  countries, sectors, report, contact, privacy — with no new claims.
+- **Nine CC0 country photographs, one per promoted destination** (Saudi Arabia,
+  UAE, Qatar, Oman, Malaysia, Singapore, Germany, Japan, South Korea) from
+  rawpixel, Wikimedia Commons and the WordPress Photo Directory. Each is a
+  different city; no skyline is reused under another country's name. They live in
+  `public/images/countries/` (320/640px WebP), are registered in
+  `src/data/images.ts` and `scripts/fetch-images.mjs`, and are listed with their
+  licences in `docs/IMAGE_ASSET_SOURCES.md` (29 photo rows now).
+- `countryPhoto()` returns `undefined` for a country with no photograph rather
+  than falling back to the hero image, and the homepage destination grid renders a
+  card only for countries that have one — so a card can never borrow another
+  country's picture.
+- `scripts/fetch-images.mjs --only=<group>` re-encodes a single group (used to add
+  the country set without rewriting every existing WebP). The sources document is
+  still generated from the complete list.
+- Homepage sections: stats strip, six quick actions, popular destinations with
+  photos and job counts, regions, job categories, latest jobs, how it works,
+  trust, popular languages, guides, community band and a closing call to action.
+- New i18n keys for navigation, resources, community, the homepage sections, the
+  jobs filter chips and the footer headings, in all three modes.
+
+### Verified
+- `npm run check`: 67 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 59 / 59 passing.
+- `npm run build`: 280 pages.
+- `npm run check:links`: 280 HTML files, 41,406 internal links, 0 problems.
+- `npm run qa:visual`: 156 Chromium renders, 0 problems; report regenerated at
+  `docs/screenshots/QA_REPORT.md`.
+- `npm run qa:interaction`: 42 / 42 checks.
+- Manual review at 360/390/768/1024/1440px in light and dark: no horizontal
+  overflow on any page type, footer columns aligned, destination cards even per
+  row, no repeated country photo.
+
+### Known limitations
+- `public/images/fiwfh-logo.png` does not exist yet. `Logo.astro` supports it and
+  falls back to the inline SVG badge, so the header is not broken — but the real
+  artwork still has to be supplied by the owner.
+- Orange buttons (`btn-accent`) used white text on `#f97316` (2.80:1) — **fixed
+  in 1.6.1**, see below.
+- `sharp` was used by `scripts/fetch-images.mjs` without being declared in
+  `package.json` — **fixed in 1.6.1**, see below.
+
+## [1.6.1] — 2026-11-12 — accessible orange CTA, declared image dependency
+
+### Fixed
+- **The orange call-to-action now passes WCAG AA.** White on `#f97316` measured
+  2.80:1, below the 4.5:1 needed for normal-size text. The button keeps exactly
+  the same vivid orange, size (48px, 54px for `btn-lg`), padding and shadow; only
+  the label changes to a near-black navy (`--btn-accent-ink: #0b1a29`). Measured
+  in Chromium: 6.27:1 at rest, 4.94:1 on the darker `#ea580c` hover/active, 7.77:1
+  at rest in dark mode and 10.43:1 on its lighter hover. All three `.btn-accent`
+  uses (hero, CTA band, job-detail apply) share the rule, so the change is
+  site-wide and consistent.
+- A dedicated `.btn-accent:active` state was added: the button returns to
+  `translateY(0)` and drops its lift, so a press now feels different from a hover
+  instead of inheriting the hover style.
+- **Focus rings on navy panels are visible.** The light-theme ring
+  (`--focus: #0f766e`) only reaches 2.48:1 against the navy hero, CTA band,
+  community band and footer. Those surfaces now use `--focus-on-dark`
+  (`#5eead4`, 9.2:1 on navy); the hero's white search card keeps the normal ring,
+  because mint on white is only 1.48:1. The dark theme's `--focus` now references
+  the same token, so the mint value lives in one place.
+- **`sharp` is declared.** It was only present as an optional dependency of
+  Astro, so a clean install could omit it and break `scripts/fetch-images.mjs`
+  and `scripts/generate-og.mjs`. It is now a direct devDependency (`^0.34.5`)
+  and `package-lock.json` records it as such.
+
+### Changed
+- **The supplied-PNG logo path no longer risks a squashed wordmark on phones.**
+  The `max-width: 559px` rule forced `.brand-mark` to 32×32, which would have
+  overridden `.brand-logo-img`'s aspect-ratio-preserving sizing for a wide PNG.
+  `.brand-logo-img` now re-declares `width: auto; height: 32px` after that rule.
+  No effect today: the PNG is still absent and the square SVG fallback is
+  unchanged.
+
+### Verified
+- `npm run check`: 67 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 59 / 59 passing.
+- `npm run build`: 280 pages.
+- `npm run check:links`: 280 HTML files, 41,406 internal links, 0 problems.
+- `npm run qa:visual`: 156 renders, 0 problems.
+- `npm run qa:interaction`: 42 / 42 checks.
+- CTA contrast measured in Chromium at 1440px and 390px, light and dark, in the
+  rest, hover, active and focus states (numbers above).
+- Logo: header mark renders as inline SVG at 38px (32px under 560px), footer at
+  36px, `0` `<img>` references to the missing PNG in `dist/`, no broken images.
+- Image pipeline: `node scripts/fetch-images.mjs --docs-only` regenerates the
+  sources document byte-identically and leaves every asset untouched; a
+  `sharp` resize + WebP encode of an existing asset succeeds.
+
 ## [1.5.0] — 2026-11-12 — one language menu, flags for every job language
 
 ### Changed

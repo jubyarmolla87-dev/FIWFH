@@ -1,4 +1,18 @@
 ---
+/**
+ * Site header.
+ *
+ * Navigation order is deliberate and shared by the desktop bar and the mobile
+ * panel: Home first (left of Jobs), then the directory, then the reading
+ * material, then the site itself. "Home" is a real link, not only the logo, so
+ * a reader who is deep in the site has an obvious way back.
+ *
+ * Two entries are not top-level pages:
+ *  - Community points at the homepage section (`#community`), because the
+ *    groups do not exist yet and a fake URL would be worse than a placeholder.
+ *  - Resources points at a real `/resources/` page that indexes the existing
+ *    policy, guide and help pages.
+ */
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
 import { t, navLabel } from '../i18n/ui';
@@ -13,25 +27,29 @@ interface Props {
 }
 const { lang, path } = Astro.props;
 
-/** Desktop navigation: the logo already links home, so "home" is omitted. */
 const nav = [
+  { key: 'nav.home', href: '' },
   { key: 'nav.jobs', href: 'jobs' },
   { key: 'nav.countries', href: 'countries' },
   { key: 'nav.regions', href: 'regions' },
   { key: 'nav.sectors', href: 'sectors' },
   { key: 'nav.guides', href: 'guides' },
-  { key: 'nav.verified', href: 'verified' },
-  { key: 'nav.help', href: 'help' },
-  { key: 'nav.contact', href: 'contact' },
+  { key: 'nav.resources', href: 'resources' },
+  /* A fragment, not a page: the homepage carries the community section. */
+  { key: 'nav.community', href: `${localePath(lang, '')}#community`, fragment: true },
+  { key: 'nav.about', href: 'about' },
 ] as const;
 
-const mobileNav = [{ key: 'nav.home', href: '' }, ...nav] as const;
+const url = (href: string) => (href.startsWith('/') ? href : localePath(lang, href));
 
-const isActive = (href: string) =>
-  href === '' ? path === '' : path === href || path.startsWith(`${href}/`);
+const isActive = (item: (typeof nav)[number]) => {
+  if ('fragment' in item) return false;
+  const href = item.href as string;
+  return href === '' ? path === '' : path === href || path.startsWith(`${href}/`);
+};
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container header-inner">
     <a class="brand" href={localePath(lang, '')} aria-label={SITE.brand}>
       <Logo class="brand-mark" gradientId="fiwfh-mark-header" />
@@ -45,8 +63,9 @@ const isActive = (href: string) =>
       {
         nav.map((item) => (
           <a
-            href={localePath(lang, item.href)}
-            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={['nav-link', isActive(item) && 'is-active']}
+            href={url(item.href)}
+            aria-current={isActive(item) ? 'page' : undefined}
           >
             {navLabel(lang, item.key)}
           </a>
@@ -83,8 +102,11 @@ const isActive = (href: string) =>
         data-menu-toggle
       >
         <span class="visually-hidden">{t(lang, 'nav.menu')}</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg class="menu-icon menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg class="menu-icon menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
       </button>
     </div>
@@ -93,13 +115,14 @@ const isActive = (href: string) =>
   <nav id="mobile-nav" class="nav-mobile" aria-label={t(lang, 'nav.menu')} hidden>
     <ul class="nav-list">
       {
-        mobileNav.map((item) => (
+        nav.map((item) => (
           <li>
             <a
-              href={localePath(lang, item.href)}
-              aria-current={isActive(item.href) ? 'page' : undefined}
+              href={url(item.href)}
+              aria-current={isActive(item) ? 'page' : undefined}
+              data-menu-link
             >
-              {t(lang, item.key)}
+              {navLabel(lang, item.key)}
             </a>
           </li>
         ))
@@ -120,12 +143,24 @@ const isActive = (href: string) =>
 
     toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')));
 
+    // Following a link inside the panel closes it, so the next page is not
+    // covered by a stale menu when the browser restores the view.
+    for (const link of menu.querySelectorAll('[data-menu-link]')) {
+      link.addEventListener('click', () => setOpen(false));
+    }
+
     // Escape closes the panel and returns focus to the button.
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
         setOpen(false);
         toggle.focus();
       }
+    });
+
+    // A resize to desktop hides the panel; leaving it open would strand it
+    // behind the desktop navigation.
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
     });
   }
 

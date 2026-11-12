@@ -31,6 +31,15 @@
 | `sectors/sector-hotel-restaurant` | Restaurant kitchen | Michael Browning | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/restaurant-kitchen-0HCMIT272C) | Hotel and restaurant sector card. |
 | `sectors/sector-domestic-work` | Mop and floor cleaning | Michal Jarmoluk | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/mop-sweeping-J4C1WJDMMU) | Domestic and cleaning work sector card. |
 | `sectors/sector-other` | Workbench machinery | Lisa Fotios | CC0 1.0 (public domain dedication) | [StockSnap.io](https://stocksnap.io/photo/workbench-machinery-RKR8CFTODQ) | Generic trades sector card ("Other"). |
+| `countries/country-saudi-arabia` | Riyadh aerial view | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/3290654/free-photo-image-aerial-view-building-cc0) | Homepage popular-destination card for Saudi Arabia. |
+| `countries/country-uae` | Abu Dhabi skyline | Makalu | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skylines_of_Abu_Dhabi_by_Makalu.jpg) | Homepage popular-destination card for the United Arab Emirates. |
+| `countries/country-qatar` | Doha skyline at night | Ahmed A. Ghaffar | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Night_skylines_of_Doha_by_Ahmed_A._Ghaffar.jpg) | Homepage popular-destination card for Qatar. |
+| `countries/country-oman` | Sultan Qaboos Grand Mosque, Muscat | Lokesh Prem Budhrani | CC0 1.0 (public domain dedication) | [WordPress Photo Directory](https://wordpress.org/photos/photo/5066305981/) | Homepage popular-destination card for Oman. |
+| `countries/country-malaysia` | Kuala Lumpur skyline at dusk | Zukiman Mohamad | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Skyline_at_dusk.jpg) | Homepage popular-destination card for Malaysia. |
+| `countries/country-singapore` | Marina Bay, Singapore | Ypsilon from Finland | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_from_Merlion.JPG) | Homepage popular-destination card for Singapore. |
+| `countries/country-germany` | Frankfurt skyline | Mathias Konrath | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg) | Homepage popular-destination card for Germany. |
+| `countries/country-japan` | Tokyo skyline with Tokyo Tower | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/6042841/photo-image-background-public-domain-free) | Homepage popular-destination card for Japan. |
+| `countries/country-south-korea` | Seoul skyline along the Han River | USAGI_POST | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Han_River_Seoul_skyline_Pixabay_1214950.jpg) | Homepage popular-destination card for South Korea. |
 
 ## পতাকা (Flags)
 
