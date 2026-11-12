@@ -20,6 +20,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { LANGUAGES } from '../src/data/languages.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -78,6 +79,14 @@ const resultCount = (page) =>
   });
 
 const bodyBg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+/** Opens the language drawer, picks a code ('' = any) and waits for it to close. */
+async function pickLanguage(page, code) {
+  await page.click('[data-language-open]');
+  await page.waitForSelector('[data-language-drawer]:not([hidden])');
+  await page.click(`[data-language-option="${code}"]`);
+  await page.waitForSelector('[data-language-drawer][hidden]', { state: 'attached', timeout: 3000 });
+}
 
 /** Relative luminance, so "dark" means actually dark rather than a token name. */
 function isDark(rgb) {
@@ -179,18 +188,45 @@ async function filterChecks(browser) {
   const allEn = await visibleCards(page);
   check('12 demo jobs render before filtering (en)', allEn === 12, String(allEn));
 
-  const options = await page.$$eval('#f-language option', (els) =>
-    els.map((e) => e.value).filter(Boolean),
+  const offered = await page.$$eval('[data-language-option]', (els) =>
+    els.map((e) => e.dataset.languageOption).filter(Boolean),
   );
-  check('language filter offers only languages used by published jobs', options.length > 0, options.join(','));
+  check(
+    'the language drawer lists every language in the registry',
+    offered.length === LANGUAGES.length,
+    `${offered.length}/${LANGUAGES.length}`,
+  );
 
-  await page.selectOption('#f-language', 'ja');
+  // The drawer searches by name in either language, and closes on Escape.
+  await page.click('[data-language-open]');
+  await page.waitForSelector('[data-language-drawer]:not([hidden])');
+  await page.fill('#language-search', 'italian');
+  const searched = await page.$$eval('[data-language-option]', (els) =>
+    els.filter((e) => !e.hidden).map((e) => e.dataset.languageOption),
+  );
+  check(
+    'searching the drawer narrows it to the matching language',
+    searched.includes('it') && searched.length < 5,
+    searched.join(','),
+  );
+  await page.keyboard.press('Escape');
+  check(
+    'Escape closes the drawer',
+    (await page.locator('[data-language-drawer][hidden]').count()) === 1,
+  );
+
+  await pickLanguage(page, 'ja');
   const jaCount = await resultCount(page);
   const jaCards = await visibleCards(page);
   check(
     'filtering by Japanese leaves exactly one job',
     jaCount === 1 && jaCards === 1,
     `count=${jaCount} cards=${jaCards}`,
+  );
+  check(
+    'the chosen language is shown on the filter button',
+    (await page.textContent('[data-language-label]'))?.trim() === 'Japanese',
+    await page.textContent('[data-language-label]'),
   );
   check(
     'the filter is written to the URL',
@@ -207,7 +243,7 @@ async function filterChecks(browser) {
   );
 
   // Clearing the filter restores the full list.
-  await page.selectOption('#f-language', '');
+  await pickLanguage(page, '');
   check('clearing the filter restores every job', (await visibleCards(page)) === 12);
   check(
     'clearing the filter removes it from the URL',
@@ -218,17 +254,23 @@ async function filterChecks(browser) {
   /* --- direct visit with ?language= ------------------------------------- */
   await page.goto(`${BASE}/en/jobs/?language=de`, { waitUntil: 'load' });
   const deSelected = await page.inputValue('#f-language');
+  const deLabel = (await page.textContent('[data-language-label]'))?.trim();
   const deCount = await visibleCards(page);
   check(
     'a direct ?language=de visit is pre-filtered',
     deSelected === 'de' && deCount === 1,
     `${deSelected} ${deCount}`,
   );
+  check(
+    'the filter button shows the language restored from the URL',
+    deLabel === 'German',
+    String(deLabel),
+  );
 
   /* --- Bengali list ---------------------------------------------------- */
   await page.goto(`${BASE}/bn/jobs/`, { waitUntil: 'load' });
   check('12 demo jobs render before filtering (bn)', (await visibleCards(page)) === 12);
-  await page.selectOption('#f-language', 'ja');
+  await pickLanguage(page, 'ja');
   check('Bengali filter by Japanese leaves one job', (await visibleCards(page)) === 1);
   const bnCountLabel = await page.evaluate(
     () => document.querySelector('[data-result-count]')?.textContent ?? '',

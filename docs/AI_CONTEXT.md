@@ -68,12 +68,12 @@ npm run preview      # serve dist/
 
 | Check | Result |
 |---|---|
-| `npm run check` | 0 errors / 0 warnings / 0 hints — **61 files** |
-| `npm test` | **48 / 48 passing** |
-| `npm run build` | **208 pages** |
-| `npm run check:links` | **10,562 links**, 0 problems |
+| `npm run check` | 0 errors / 0 warnings / 0 hints — **66 files** |
+| `npm test` | **58 / 58 passing** |
+| `npm run build` | **277 pages** |
+| `npm run check:links` | **14,234 links**, 0 problems |
 | `node scripts/qa-visual.mjs` | **156 renders** (light + dark), 0 problems |
-| `node scripts/qa-interaction.mjs` | **25 / 25 checks** (theme toggle, language filter) |
+| `node scripts/qa-interaction.mjs` | **29 / 29 checks** (theme toggle, language drawer) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -86,9 +86,8 @@ them after any change.
 ## 4. Hosting and deployment
 
 The site is **live on Vercel** at `https://fiwfh.vercel.app` (static output, free
-plan). The deployed build is older than commit `643071d`, so dark mode, the
-language filter and the homepage "Popular languages" section are not on the live
-site yet — a **redeploy** fixes that; no code change is needed.
+plan) and is rebuilt automatically when `main` is pushed. `node scripts/qa-live.mjs`
+audits the real URL after every deploy.
 
 Vercel project settings:
 
@@ -155,7 +154,7 @@ Home · Jobs · Job details · Regions (Middle East, Europe, Asia) · Countries 
 Sectors · Guides · Guide details · About · Disclaimer · Privacy · Terms · Help ·
 Contact · Report · Verified · custom 404.
 
-208 static pages in total. Confirm the current route list from `src/pages/` and
+277 static pages in total. Confirm the current route list from `src/pages/` and
 `dist/` before changing routing.
 
 ## 7. Job publication and visibility rules
@@ -219,16 +218,20 @@ This is a guide, not a full inventory.
 
 - One light editorial design system, navy `#12304A` + teal `#0F766E`, built on CSS
   custom properties in `src/styles/global.css`.
-- 20 CC0 photographs, 14 flags and 10 original SVG guide illustrations, all stored
-  locally. Nothing is hotlinked.
+- 20 CC0 photographs, 37 flags (14 PNG from flagcdn, 23 hand-drawn SVG) and 10
+  original SVG guide illustrations, all stored locally. Nothing is hotlinked;
+  `docs/IMAGE_ASSET_SOURCES.md` records every source and licence.
 - **Dark mode** exists: `[data-theme="dark"]` swaps tokens only; the toggle lives in
   the header and persists in `localStorage["fiwfh_theme"]`, falling back to
   `prefers-color-scheme`. A no-flash inline script in `MainLayout` sets the theme
   before first paint.
 - **Language requirements** exist: each job carries
-  `languages: [{ code, level, certificate }]` from `src/data/languages.ts`, shown as
-  chips on cards and detail pages, as a filter on `/jobs/` (`?language=ja`) and as a
-  "Popular languages" section on the home page.
+  `languages: [{ code, level, certificate }]` from `src/data/languages.ts` (37
+  entries), shown as chips on cards and detail pages, as a drawer picker on
+  `/jobs/` (`?language=ja`) and as a "Popular languages" section on the home page.
+- **Countries carry their languages**: `src/data/countries.ts` lists 37 countries,
+  each with the `languages` a worker is expected to use there; country pages link
+  each language to the filtered job list. A unit test keeps every code valid.
 
 Rules when changing UI:
 

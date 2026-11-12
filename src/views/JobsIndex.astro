@@ -16,7 +16,13 @@ const { lang } = Astro.props;
 
 const { jobs } = await loadSite();
 const currencies = [...new Set(jobs.map((j) => j.data.currency).filter(Boolean))] as string[];
-const jobLanguages = [...new Set(jobs.flatMap((j) => j.data.languages.map((l) => l.code)))].sort();
+/** How many published jobs ask for each language, for the drawer's counters. */
+const languageCounts: Record<string, number> = {};
+for (const job of jobs) {
+  for (const language of job.data.languages) {
+    languageCounts[language.code] = (languageCounts[language.code] ?? 0) + 1;
+  }
+}
 const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 ---
 
@@ -54,7 +60,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       </div>
     </div>
 
-    <JobFilters lang={lang} currencies={currencies} languages={jobLanguages} />
+    <JobFilters lang={lang} currencies={currencies} languageCounts={languageCounts} />
 
     <div class="results-bar">
       <span data-result-count aria-live="polite">
@@ -223,6 +229,8 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     syncSalaryState();
     apply(false);
+    // Lets the language drawer refresh its label after the URL restore.
+    document.dispatchEvent(new CustomEvent('fiwfh:filter-sync'));
 
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -237,6 +245,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       setTimeout(() => {
         syncSalaryState();
         apply();
+        document.dispatchEvent(new CustomEvent('fiwfh:filter-sync'));
       }, 0);
     });
     sortSel?.addEventListener('change', () => apply());

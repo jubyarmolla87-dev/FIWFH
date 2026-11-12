@@ -7,6 +7,12 @@ export interface Country {
   nameEn: string;
   region: Region['id'];
   code: string;
+  /**
+   * Languages a worker is realistically expected to use there, in the order
+   * that matters for a job seeker. Every code must exist in `languages.ts`;
+   * a unit test enforces that.
+   */
+  languages: string[];
   /** Extra search terms: local names, common misspellings, currency. */
   aliases: string[];
   descriptionBn: string;
@@ -26,6 +32,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Saudi Arabia',
     region: 'middle-east',
     code: 'SA',
+    languages: ['ar', 'en'],
     aliases: ['saudi', 'ksa', 'riyadh', 'jeddah', 'dammam', 'সৌদি'],
     descriptionBn:
       'সৌদি আরবে নির্মাণ, ড্রাইভিং, হোটেল, নিরাপত্তা ও কারখানার কাজের চাহিদা সবচেয়ে বেশি। নিয়োগ সাধারণত অনুমোদিত এজেন্সি ও সরকারি ডিমান্ড লেটারের মাধ্যমে হয়।',
@@ -39,6 +46,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'United Arab Emirates',
     region: 'middle-east',
     code: 'AE',
+    languages: ['ar', 'en'],
     aliases: ['uae', 'dubai', 'abu dhabi', 'sharjah', 'আমিরাত', 'দুবাই'],
     descriptionBn:
       'দুবাই ও আবু ধাবিতে নির্মাণ, আতিথেয়তা, খুচরা বিক্রয় ও ড্রাইভিং কাজ বেশি। নিয়োগকর্তার লেবার অ্যাপ্রুভাল ও সঠিক ভিসা প্রক্রিয়া যাচাই করা জরুরি।',
@@ -52,6 +60,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Qatar',
     region: 'middle-east',
     code: 'QA',
+    languages: ['ar', 'en'],
     aliases: ['doha', 'কাতার', 'দোহা'],
     descriptionBn:
       'কাতারে নির্মাণ, অবকাঠামো, হোটেল ও স্বাস্থ্যসেবায় কাজের সুযোগ আছে। চুক্তির শর্ত ও থাকা-খাওয়ার ব্যবস্থা লিখিতভাবে নিশ্চিত করা জরুরি।',
@@ -65,6 +74,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Kuwait',
     region: 'middle-east',
     code: 'KW',
+    languages: ['ar', 'en'],
     aliases: ['kuwait city', 'কুয়েত'],
     descriptionBn:
       'কুয়েতে গৃহকর্ম, নির্মাণ, পরিচ্ছন্নতা ও ড্রাইভিং কাজ বেশি। নিয়োগকর্তার নাম ও ঠিকানা যাচাই না করে কোনো ফি দেওয়া উচিত নয়।',
@@ -78,6 +88,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Oman',
     region: 'middle-east',
     code: 'OM',
+    languages: ['ar', 'en'],
     aliases: ['muscat', 'ওমান', 'মাস্কাট'],
     descriptionBn:
       'ওমানে নির্মাণ, কৃষি, মাছ ধরার কাজ ও ড্রাইভিংয়ে সুযোগ আছে। দেশটির শ্রম আইন ও ভিসার ধরন আগে থেকে জেনে নেওয়া ভালো।',
@@ -91,6 +102,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Bahrain',
     region: 'middle-east',
     code: 'BH',
+    languages: ['ar', 'en'],
     aliases: ['manama', 'বাহরাইন', 'মানামা'],
     descriptionBn:
       'বাহরাইনে ছোট আকারের নির্মাণ, আতিথেয়তা ও সেবাখাতের চাকরি বেশি। মধ্যপ্রাচ্যের মধ্যে এটি সবচেয়ে ছোট বাজার।',
@@ -106,6 +118,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Germany',
     region: 'europe',
     code: 'DE',
+    languages: ['de', 'en'],
     aliases: ['berlin', 'munich', 'জার্মানি'],
     descriptionBn:
       'জার্মানিতে নার্সিং, কেয়ারগিভিং, হেল্পলাইন ও দক্ষ কারিগরি কাজে চাহিদা আছে। সাধারণত জার্মান ভাষার সার্টিফিকেট ও স্বীকৃত প্রশিক্ষণ লাগে।',
@@ -119,6 +132,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Poland',
     region: 'europe',
     code: 'PL',
+    languages: ['pl', 'en'],
     aliases: ['warsaw', 'krakow', 'পোল্যান্ড'],
     descriptionBn:
       'পোল্যান্ডে কারখানা, গুদাম, নির্মাণ ও কৃষিতে কাজের সুযোগ আছে। ওয়ার্ক পারমিট নিয়োগকর্তা প্রক্রিয়া করে, তবে অনুমোদিত এজেন্সি যাচাই করা জরুরি।',
@@ -132,6 +146,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Romania',
     region: 'europe',
     code: 'RO',
+    languages: ['ro', 'en'],
     aliases: ['bucharest', 'রোমানিয়া'],
     descriptionBn:
       'রোমানিয়ায় নির্মাণ, হোটেল, ড্রাইভিং ও উৎপাদনে কাজ পাওয়া যায়। কাজের অনুমতি ও ভিসা প্রক্রিয়া কয়েক মাস সময় নিতে পারে।',
@@ -145,6 +160,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Croatia',
     region: 'europe',
     code: 'HR',
+    languages: ['hr', 'en'],
     aliases: ['zagreb', 'ক্রোয়েশিয়া'],
     descriptionBn:
       'ক্রোয়েশিয়ায় পর্যটন, নির্মাণ, জাহাজ নির্মাণ ও আতিথেয়তায় মৌসুমি ও দীর্ঘমেয়াদি কাজ আছে। মৌসুমি চুক্তিতে সময়সীমা স্পষ্ট থাকে।',
@@ -160,6 +176,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Japan',
     region: 'asia',
     code: 'JP',
+    languages: ['ja'],
     aliases: ['tokyo', 'osaka', 'জাপান'],
     descriptionBn:
       'জাপানে দক্ষ কর্মী ও কারখানার কাজে চাহিদা আছে। জাপানি ভাষা শেখা ও নির্দিষ্ট সরকারি কর্মসূচিতে অংশ নেওয়া সাধারণত বাধ্যতামূলক।',
@@ -173,6 +190,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'South Korea',
     region: 'asia',
     code: 'KR',
+    languages: ['ko'],
     aliases: ['korea', 'seoul', 'eps', 'কোরিয়া'],
     descriptionBn:
       'দক্ষিণ কোরিয়ায় Employment Permit System (EPS) কর্মসূচির মাধ্যমে কাজ পাওয়া যায়। কোরিয়ান ভাষার পরীক্ষা ও সরকারি নিবন্ধন লাগে।',
@@ -186,6 +204,7 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Malaysia',
     region: 'asia',
     code: 'MY',
+    languages: ['ms', 'en'],
     aliases: ['kuala lumpur', 'মালয়েশিয়া'],
     descriptionBn:
       'মালয়েশিয়ায় কারখানা, পাম বাগান ও নির্মাণে কাজের সুযোগ আছে। নিয়োগ প্রক্রিয়া সরকারি চ্যানেলে হয় কি না, সেটা অবশ্যই যাচাই করতে হবে।',
@@ -199,11 +218,337 @@ export const COUNTRIES: Country[] = [
     nameEn: 'Singapore',
     region: 'asia',
     code: 'SG',
+    languages: ['en', 'zh', 'ms'],
     aliases: ['singapore city', 'সিঙ্গাপুর'],
     descriptionBn:
       'সিঙ্গাপুরে নির্মাণ, জাহাজঘাট, নিরাপত্তা ও সেবাখাতে কাজ আছে। নিয়োগকর্তার অনুমোদিত লাইসেন্স ও সঠিক ওয়ার্ক পারমিট যাচাই করা জরুরি।',
     descriptionEn:
       'Singapore has work in construction, shipyards, security and services. The employer’s licence and the correct work permit must be verified.',
+  },
+// -------------------------------------------------------------------- Europe
+  {
+    id: 'italy',
+    slug: 'italy',
+    nameBn: 'ইতালি',
+    nameEn: 'Italy',
+    region: 'europe',
+    code: 'IT',
+    languages: ['it', 'en'],
+    aliases: ['rome', 'milan', 'naples', 'turin', 'ইতালি', 'রোম'],
+    descriptionBn:
+      'ইতালিতে কৃষি, হোটেল-রেস্তোরাঁ, নির্মাণ ও উৎপাদনে কাজের চাহিদা আছে। কাজের অনুমতি সাধারণত নিয়োগকর্তার মাধ্যমে সরকারি কোটা অনুযায়ী আসে; ইতালিয়ান ভাষা জানা সুবিধা দেয়।',
+    descriptionEn:
+      'Italy has demand in agriculture, hospitality, construction and manufacturing. Work permits usually arrive through the employer under a government quota, and knowing Italian helps.',
+  },
+  {
+    id: 'greece',
+    slug: 'greece',
+    nameBn: 'গ্রিস',
+    nameEn: 'Greece',
+    region: 'europe',
+    code: 'GR',
+    languages: ['el', 'en'],
+    aliases: ['athens', 'thessaloniki', 'গ্রিস', 'এথেন্স'],
+    descriptionBn:
+      'গ্রিসে পর্যটন, কৃষি, হোটেল ও খাদ্য প্রক্রিয়াকরণে মৌসুমি কাজ বেশি। গ্রিক বা ইংরেজি জানলে যোগাযোগ সহজ হয়; মৌসুমি চুক্তির মেয়াদ স্পষ্ট থাকে।',
+    descriptionEn:
+      'Greece has seasonal work in tourism, agriculture, hotels and food processing. Greek or English helps communication, and seasonal contracts state their dates clearly.',
+  },
+  {
+    id: 'netherlands',
+    slug: 'netherlands',
+    nameBn: 'নেদারল্যান্ডস',
+    nameEn: 'Netherlands',
+    region: 'europe',
+    code: 'NL',
+    languages: ['nl', 'en'],
+    aliases: ['holland', 'amsterdam', 'rotterdam', 'নেদারল্যান্ডস', 'হল্যান্ড'],
+    descriptionBn:
+      'নেদারল্যান্ডসে কৃষি ও গ্রিনহাউস, লজিস্টিকস, খাদ্য প্রক্রিয়াকরণ ও নির্মাণে কাজ আছে। অনুমোদিত নিয়োগকর্তা (recognised sponsor) ছাড়া ওয়ার্ক পারমিট হয় না।',
+    descriptionEn:
+      'The Netherlands offers work in agriculture and greenhouses, logistics, food processing and construction. A work permit needs a recognised sponsor employer.',
+  },
+  {
+    id: 'belgium',
+    slug: 'belgium',
+    nameBn: 'বেলজিয়াম',
+    nameEn: 'Belgium',
+    region: 'europe',
+    code: 'BE',
+    languages: ['nl', 'fr', 'en'],
+    aliases: ['brussels', 'antwerp', 'বেলজিয়াম', 'ব্রাসেলস'],
+    descriptionBn:
+      'বেলজিয়ামে লজিস্টিকস, নির্মাণ, হোটেল ও পরিচ্ছন্নতা কাজে চাহিদা আছে। অঞ্চলভেদে ডাচ বা ফরাসি ভাষা লাগে, আর আঞ্চলিক নিয়মও আলাদা হয়।',
+    descriptionEn:
+      'Belgium has demand in logistics, construction, hospitality and cleaning. Depending on the region the working language is Dutch or French, and regional rules differ.',
+  },
+  {
+    id: 'france',
+    slug: 'france',
+    nameBn: 'ফ্রান্স',
+    nameEn: 'France',
+    region: 'europe',
+    code: 'FR',
+    languages: ['fr', 'en'],
+    aliases: ['paris', 'lyon', 'marseille', 'ফ্রান্স', 'প্যারিস'],
+    descriptionBn:
+      'ফ্রান্সে হোটেল-রেস্তোরাঁ, কৃষি, নির্মাণ ও গৃহসেবায় কাজ পাওয়া যায়। ফরাসি ভাষা জানা প্রায়ই শর্ত; চুক্তি ও অনুমতি নিয়োগকর্তা প্রক্রিয়া করে।',
+    descriptionEn:
+      'France offers work in hospitality, agriculture, construction and domestic services. French is often expected, and the employer processes the contract and permit.',
+  },
+  {
+    id: 'austria',
+    slug: 'austria',
+    nameBn: 'অস্ট্রিয়া',
+    nameEn: 'Austria',
+    region: 'europe',
+    code: 'AT',
+    languages: ['de', 'en'],
+    aliases: ['vienna', 'salzburg', 'অস্ট্রিয়া', 'ভিয়েনা'],
+    descriptionBn:
+      'অস্ট্রিয়ায় পর্যটন, হোটেল, কেয়ার ও কারিগরি কাজে চাহিদা আছে। জার্মান ভাষার প্রাথমিক জ্ঞান সাধারণত দরকার হয়।',
+    descriptionEn:
+      'Austria has demand in tourism, hotels, care work and skilled trades. Basic German is usually needed.',
+  },
+  {
+    id: 'hungary',
+    slug: 'hungary',
+    nameBn: 'হাঙ্গেরি',
+    nameEn: 'Hungary',
+    region: 'europe',
+    code: 'HU',
+    languages: ['hu', 'en'],
+    aliases: ['budapest', 'হাঙ্গেরি', 'বুদাপেস্ট'],
+    descriptionBn:
+      'হাঙ্গেরিতে কারখানা, অটোমোবাইল যন্ত্রাংশ, নির্মাণ ও গুদামে কাজ আছে। হাঙ্গেরিয়ান বা ইংরেজি জানলে সুবিধা; অনুমতি নিয়োগকর্তা প্রক্রিয়া করে।',
+    descriptionEn:
+      'Hungary offers factory, automotive-parts, construction and warehouse work. Hungarian or English helps, and the employer processes the permit.',
+  },
+  {
+    id: 'czechia',
+    slug: 'czechia',
+    nameBn: 'চেক প্রজাতন্ত্র',
+    nameEn: 'Czechia',
+    region: 'europe',
+    code: 'CZ',
+    languages: ['cs', 'en'],
+    aliases: ['czech republic', 'prague', 'brno', 'চেক', 'প্রাগ'],
+    descriptionBn:
+      'চেক প্রজাতন্ত্রে অটোমোবাইল, যন্ত্রপাতি, গুদাম ও নির্মাণে কাজের সুযোগ আছে। দীর্ঘমেয়াদি কাজের জন্য কর্মী কার্ড লাগে; চেক বা ইংরেজি কাজে আসে।',
+    descriptionEn:
+      'Czechia offers automotive, engineering, warehouse and construction work. Longer stays need an employee card, and Czech or English helps.',
+  },
+  {
+    id: 'sweden',
+    slug: 'sweden',
+    nameBn: 'সুইডেন',
+    nameEn: 'Sweden',
+    region: 'europe',
+    code: 'SE',
+    languages: ['sv', 'en'],
+    aliases: ['stockholm', 'gothenburg', 'সুইডেন', 'স্টকহোম'],
+    descriptionBn:
+      'সুইডেনে স্বাস্থ্যসেবা, নির্মাণ, উৎপাদন ও আইটি কাজে চাহিদা আছে। সুইডিশ ভাষা ও স্বীকৃত যোগ্যতা সাধারণত শর্ত; ইউনিয়নের শর্ত মানা হয়।',
+    descriptionEn:
+      'Sweden has demand in healthcare, construction, manufacturing and IT. Swedish and recognised qualifications are usually required, and union terms apply.',
+  },
+  {
+    id: 'norway',
+    slug: 'norway',
+    nameBn: 'নরওয়ে',
+    nameEn: 'Norway',
+    region: 'europe',
+    code: 'NO',
+    languages: ['no', 'en'],
+    aliases: ['oslo', 'bergen', 'নরওয়ে', 'অসলো'],
+    descriptionBn:
+      'নরওয়েতে স্বাস্থ্যসেবা, নির্মাণ, সি-ফুড ও কারিগরি কাজে চাহিদা আছে। নরওয়েজিয়ান ভাষা ও স্বীকৃত প্রশিক্ষণ সাধারণত দরকার।',
+    descriptionEn:
+      'Norway has demand in healthcare, construction, seafood and skilled trades. Norwegian and recognised training are usually needed.',
+  },
+  {
+    id: 'denmark',
+    slug: 'denmark',
+    nameBn: 'ডেনমার্ক',
+    nameEn: 'Denmark',
+    region: 'europe',
+    code: 'DK',
+    languages: ['da', 'en'],
+    aliases: ['copenhagen', 'ডেনমার্ক', 'কোপেনহেগেন'],
+    descriptionBn:
+      'ডেনমার্কে কৃষি, হোটেল, স্বাস্থ্যসেবা ও উৎপাদনে কাজ আছে। ড্যানিশ ভাষা জানা বা শিখতে রাজি হওয়া গুরুত্বপূর্ণ।',
+    descriptionEn:
+      'Denmark offers work in agriculture, hospitality, healthcare and manufacturing. Knowing Danish, or being willing to learn, matters.',
+  },
+  {
+    id: 'finland',
+    slug: 'finland',
+    nameBn: 'ফিনল্যান্ড',
+    nameEn: 'Finland',
+    region: 'europe',
+    code: 'FI',
+    languages: ['fi', 'en'],
+    aliases: ['helsinki', 'ফিনল্যান্ড', 'হেলসিংকি'],
+    descriptionBn:
+      'ফিনল্যান্ডে স্বাস্থ্যসেবা, নির্মাণ, শিল্প ও পরিচ্ছন্নতায় চাহিদা আছে। ফিনিশ ভাষা সাধারণত দরকার; কিছু কাজে ইংরেজি চলে।',
+    descriptionEn:
+      'Finland has demand in healthcare, construction, industry and cleaning. Finnish is usually needed, though some roles run in English.',
+  },
+  {
+    id: 'switzerland',
+    slug: 'switzerland',
+    nameBn: 'সুইজারল্যান্ড',
+    nameEn: 'Switzerland',
+    region: 'europe',
+    code: 'CH',
+    languages: ['de', 'fr', 'it'],
+    aliases: ['zurich', 'geneva', 'bern', 'সুইজারল্যান্ড', 'জুরিখ'],
+    descriptionBn:
+      'সুইজারল্যান্ডে স্বাস্থ্যসেবা, হোটেল, নির্মাণ ও কারিগরি কাজে চাহিদা আছে। ভাষা অঞ্চলভেদে জার্মান, ফরাসি বা ইতালিয়ান; কোটা ও অনুমতি কঠোরভাবে নিয়ন্ত্রিত।',
+    descriptionEn:
+      'Switzerland has demand in healthcare, hotels, construction and skilled trades. The language is German, French or Italian by region, and quotas and permits are tightly controlled.',
+  },
+  {
+    id: 'ireland',
+    slug: 'ireland',
+    nameBn: 'আয়ারল্যান্ড',
+    nameEn: 'Ireland',
+    region: 'europe',
+    code: 'IE',
+    languages: ['en'],
+    aliases: ['dublin', 'cork', 'আয়ারল্যান্ড', 'ডাবলিন'],
+    descriptionBn:
+      'আয়ারল্যান্ডে স্বাস্থ্যসেবা, হোটেল, নির্মাণ ও আইটি কাজে চাহিদা আছে। কাজ ইংরেজিতে হয়; নির্দিষ্ট পেশায় স্বীকৃত যোগ্যতা লাগে।',
+    descriptionEn:
+      'Ireland has demand in healthcare, hospitality, construction and IT. Work runs in English, and regulated professions need recognised qualifications.',
+  },
+  {
+    id: 'lithuania',
+    slug: 'lithuania',
+    nameBn: 'লিথুয়ানিয়া',
+    nameEn: 'Lithuania',
+    region: 'europe',
+    code: 'LT',
+    languages: ['lt', 'en'],
+    aliases: ['vilnius', 'kaunas', 'লিথুয়ানিয়া', 'ভিলনিয়াস'],
+    descriptionBn:
+      'লিথুয়ানিয়ায় উৎপাদন, লজিস্টিকস, নির্মাণ ও গুদামে কাজ আছে। অনুমতি নিয়োগকর্তার মাধ্যমে আসে; লিথুয়ানিয়ান বা ইংরেজি কাজে লাগে।',
+    descriptionEn:
+      'Lithuania offers manufacturing, logistics, construction and warehouse work. The employer arranges the permit, and Lithuanian or English helps.',
+  },
+  {
+    id: 'latvia',
+    slug: 'latvia',
+    nameBn: 'লাটভিয়া',
+    nameEn: 'Latvia',
+    region: 'europe',
+    code: 'LV',
+    languages: ['lv', 'en'],
+    aliases: ['riga', 'লাটভিয়া', 'রিগা'],
+    descriptionBn:
+      'লাটভিয়ায় উৎপাদন, লজিস্টিকস ও নির্মাণে কাজের সুযোগ আছে। লাটভিয়ান বা রুশ ভাষা কাজে আসে; অনুমতি নিয়োগকর্তা প্রক্রিয়া করে।',
+    descriptionEn:
+      'Latvia offers manufacturing, logistics and construction work. Latvian or Russian helps, and the employer processes the permit.',
+  },
+
+  // ---------------------------------------------------------------------- Asia
+  {
+    id: 'turkey',
+    slug: 'turkey',
+    nameBn: 'তুরস্ক',
+    nameEn: 'Türkiye',
+    region: 'asia',
+    code: 'TR',
+    languages: ['tr', 'en'],
+    aliases: ['turkiye', 'istanbul', 'ankara', 'তুরস্ক', 'ইস্তাম্বুল'],
+    descriptionBn:
+      'তুরস্কে টেক্সটাইল, নির্মাণ, হোটেল ও উৎপাদনে কাজ আছে। তুর্কি ভাষা জানা গুরুত্বপূর্ণ; অনুমতি নিয়োগকর্তার মাধ্যমে হয়।',
+    descriptionEn:
+      'Türkiye has textile, construction, hospitality and manufacturing work. Turkish matters, and the employer handles the permit.',
+  },
+  {
+    id: 'vietnam',
+    slug: 'vietnam',
+    nameBn: 'ভিয়েতনাম',
+    nameEn: 'Vietnam',
+    region: 'asia',
+    code: 'VN',
+    languages: ['vi', 'en'],
+    aliases: ['hanoi', 'ho chi minh', 'ভিয়েতনাম'],
+    descriptionBn:
+      'ভিয়েতনামে ইলেকট্রনিকস, পোশাক, জুতা ও উৎপাদনে কাজের চাহিদা আছে। ভিয়েতনামি বা ইংরেজি জানলে সুবিধা; দক্ষ কর্মীর অনুমতি নিয়োগকর্তা করে।',
+    descriptionEn:
+      'Vietnam has demand in electronics, garments, footwear and manufacturing. Vietnamese or English helps, and the employer arranges permits for skilled staff.',
+  },
+  {
+    id: 'indonesia',
+    slug: 'indonesia',
+    nameBn: 'ইন্দোনেশিয়া',
+    nameEn: 'Indonesia',
+    region: 'asia',
+    code: 'ID',
+    languages: ['id', 'en'],
+    aliases: ['jakarta', 'surabaya', 'ইন্দোনেশিয়া', 'জাকার্তা'],
+    descriptionBn:
+      'ইন্দোনেশিয়ায় উৎপাদন, খাদ্য প্রক্রিয়াকরণ, বাগান ও হোটেলে কাজ আছে। ইন্দোনেশিয়ান বা ইংরেজি কাজে আসে; নিয়ম কঠোরভাবে প্রয়োগ হয়।',
+    descriptionEn:
+      'Indonesia offers manufacturing, food processing, plantation and hotel work. Indonesian or English helps, and rules are enforced strictly.',
+  },
+  {
+    id: 'thailand',
+    slug: 'thailand',
+    nameBn: 'থাইল্যান্ড',
+    nameEn: 'Thailand',
+    region: 'asia',
+    code: 'TH',
+    languages: ['th', 'en'],
+    aliases: ['bangkok', 'থাইল্যান্ড', 'ব্যাংকক'],
+    descriptionBn:
+      'থাইল্যান্ডে উৎপাদন, কৃষি, নির্মাণ ও হোটেলে কাজ আছে। থাই ভাষা জানা সুবিধা দেয়; বিদেশি কর্মীর জন্য নির্দিষ্ট অনুমতি লাগে।',
+    descriptionEn:
+      'Thailand has manufacturing, agriculture, construction and hotel work. Thai helps, and foreign workers need a specific permit.',
+  },
+  {
+    id: 'china',
+    slug: 'china',
+    nameBn: 'চীন',
+    nameEn: 'China',
+    region: 'asia',
+    code: 'CN',
+    languages: ['zh', 'en'],
+    aliases: ['beijing', 'shanghai', 'shenzhen', 'চীন', 'বেইজিং'],
+    descriptionBn:
+      'চীনে উৎপাদন, ইলেকট্রনিকস, লজিস্টিকস ও হোটেলে কাজ আছে। চাইনিজ বা ইংরেজি জানলে সুবিধা; অনুমতি ও ভিসার ধরন কঠোরভাবে যাচাই হয়।',
+    descriptionEn:
+      'China offers manufacturing, electronics, logistics and hotel work. Chinese or English helps, and permits and visa categories are checked strictly.',
+  },
+  {
+    id: 'georgia',
+    slug: 'georgia',
+    nameBn: 'জর্জিয়া',
+    nameEn: 'Georgia',
+    region: 'asia',
+    code: 'GE',
+    languages: ['ka', 'en'],
+    aliases: ['tbilisi', 'batumi', 'জর্জিয়া', 'তিবিলিসি'],
+    descriptionBn:
+      'জর্জিয়ায় পর্যটন, নির্মাণ, কৃষি ও সেবাখাতে কাজ আছে। জর্জিয়ান বা ইংরেজি কাজে আসে; বাজার ছোট, তাই চুক্তি লিখিত নেওয়া জরুরি।',
+    descriptionEn:
+      'Georgia has tourism, construction, agriculture and service work. Georgian or English helps; it is a small market, so keep the contract in writing.',
+  },
+  {
+    id: 'maldives',
+    slug: 'maldives',
+    nameBn: 'মালদ্বীপ',
+    nameEn: 'Maldives',
+    region: 'asia',
+    code: 'MV',
+    languages: ['dv', 'en'],
+    aliases: ['male', 'malé', 'মালদ্বীপ', 'মালে'],
+    descriptionBn:
+      'মালদ্বীপে রিসোর্ট, নির্মাণ, ডাইভিং ও সেবাখাতে কাজের সুযোগ আছে। ইংরেজি সাধারণত চলে; রিসোর্টের চুক্তিতে থাকা-খাওয়া স্পষ্ট থাকে।',
+    descriptionEn:
+      'Maldives offers resort, construction, diving and service work. English usually works, and resort contracts state accommodation and meals clearly.',
   },
 ];
 

@@ -305,7 +305,29 @@ export function guideArt(guideSlug: string): string {
   return `/images/guides/${key}.svg`;
 }
 
+/**
+ * Flag assets for the countries in `countries.ts`.
+ *
+ * Two sources on purpose:
+ *  - PNG files downloaded from a free flag source for the original 14
+ *    countries (see docs/IMAGE_ASSET_SOURCES.md);
+ *  - hand-drawn SVG files for the countries added later, so the repository
+ *    carries no extra third-party artwork and the flags stay sharp on any
+ *    screen (`node scripts/make-flags.mjs` redraws them).
+ *
+ * Anything unknown falls back to a neutral globe mark instead of guessing a
+ * path, so a new country can never ship a broken image.
+ */
+const FLAG_PNG = new Set(['ae', 'bh', 'de', 'hr', 'jp', 'kr', 'kw', 'my', 'om', 'pl', 'qa', 'ro', 'sa', 'sg']);
+const FLAG_SVG = new Set([
+  'at', 'be', 'ch', 'cn', 'cz', 'dk', 'fi', 'fr', 'ge', 'gr', 'hu', 'id', 'ie', 'it', 'lt', 'lv', 'mv', 'nl', 'no',
+  'se', 'th', 'tr', 'vn',
+]);
+
 /** Flag asset path for an ISO 3166-1 alpha-2 code (any case). */
 export function flagSrc(code: string): string {
-  return `/images/flags/${code.toLowerCase()}.png`;
+  const key = code.toLowerCase();
+  if (FLAG_PNG.has(key)) return `/images/flags/${key}.png`;
+  if (FLAG_SVG.has(key)) return `/images/flags/${key}.svg`;
+  return '/images/flags/_generic.svg';
 }

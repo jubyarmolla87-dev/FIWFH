@@ -67,25 +67,27 @@ npm run og         # regenerate public/og-default.png
 Run all four: `npm run check`, `npm test`, `npm run build`, `npm run check:links`.
 Never claim a deployment happened unless it actually did.
 
-## Verified state (2026-11-11, `main`)
+## Verified state (2026-11-12, `main`)
 
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
-- `npm run check`: 61 files, 0 errors, 0 warnings, 0 hints.
-- `npm test`: 48 / 48 passing.
-- `npm run build`: 208 pages.
-- `npm run check:links`: 208 HTML files, 10,562 internal links, 0 problems.
+- `npm run check`: 66 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 58 / 58 passing.
+- `npm run build`: 277 pages.
+- `npm run check:links`: 277 HTML files, 14,234 internal links, 0 problems.
 - `node scripts/qa-visual.mjs`: 156 Chromium renders at 360/375/390/414/768/
   1024/1366/1440 px, in all three language modes, light and dark; 0 problems,
   body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
   Chromium only — real devices, Safari, Firefox and screen readers are untested.
-- `node scripts/qa-interaction.mjs` (after a build): 25 click-level checks —
+- `node scripts/qa-interaction.mjs` (after a build): 29 click-level checks —
   theme toggle applies, persists and follows the OS preference; the language
-  filter narrows the list, writes `?language=`, restores it on a direct visit,
-  and the homepage cards land on the same filtered view. All pass.
+  drawer opens, lists all 37 registry languages, narrows on search, closes on
+  Escape, writes `?language=`, restores it on a direct visit, and the homepage
+  cards land on the same filtered view. All pass.
 - Content: 12 demo jobs (two further records exist only to prove the Level C and
-  draft gates), 10 Bengali guides, 20 CC0 photos, 14 flags, 10 original SVGs.
+  draft gates), 10 Bengali guides, 20 CC0 photos, 37 flags (14 PNG + 23 drawn
+  SVG), 10 original SVGs. 37 countries, 37 language codes.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
   `node scripts/qa-live.mjs` audits the real URL: routes, canonical/OG/hreflang/
   RSS host, security headers, noindex coherence, links, renders, dark toggle and
@@ -108,9 +110,17 @@ instead of trusting them.
   page will flash on load.
 - **Language requirements** are structured data, not prose:
   `languages: [{ code, level, certificate }]` in `src/content/jobs/*`, with codes
-  limited to the 22 entries in `src/data/languages.ts`. They drive the job chips,
-  the `?language=xx` filter and the homepage "Popular languages" section. Adding
-  a language means adding it to that registry first.
+  limited to the 37 entries in `src/data/languages.ts`. They drive the job chips,
+  the `?language=xx` drawer filter and the homepage "Popular languages" section.
+  Adding a language means adding it to that registry first.
+- **Country ↔ language pairs** live in `src/data/countries.ts` (`languages: [...]`
+  per country). Country pages link each language into `/jobs/?language=xx`, and
+  `tests/countries.test.mjs` fails on an unknown code, a duplicate country or a
+  missing flag file.
+- **Flags** come from two places: 14 PNG files from flagcdn for the original
+  countries, and 23 hand-drawn SVGs (`node scripts/make-flags.mjs`) for the ones
+  added later. `flagSrc()` in `src/data/images.ts` chooses per code and falls back
+  to `_generic.svg`, so a new country can never ship a broken image.
 
 ## Where the detail lives
 

@@ -243,6 +243,11 @@ const D = {
   'page.jobsInSection': ['এই অংশে চাকরি | Jobs in this section', 'এই অংশে চাকরি', 'Jobs in this section'],
   'page.countriesTitle': ['দেশসমূহ | Countries', 'দেশসমূহ', 'Countries'],
   'page.sectorsHere': ['এই দেশে যেসব পেশা আছে | Sectors in this country', 'এই দেশে যেসব পেশা আছে', 'Sectors in this country'],
+  'page.languagesHere': [
+    'কাজে যে ভাষা লাগে | Languages for work',
+    'কাজে যে ভাষা লাগে',
+    'Languages for work',
+  ],
   'page.officialSources': ['সরকারি সোর্স | Official sources', 'সরকারি সোর্স', 'Official sources'],
   'page.relatedGuides': ['সম্পর্কিত গাইড | Related guides', 'সম্পর্কিত গাইড', 'Related guides'],
   'page.countryCode': ['দেশ কোড | Country code', 'দেশ কোড', 'Country code'],
@@ -365,6 +370,22 @@ const D = {
     'বিদেশের কাজে কোন ভাষা কতটা দরকার, সেটা এখন এক জায়গায় দেখা যায়। ভাষা বেছে নিলে শুধু সেই শর্তের চাকরিগুলো দেখাবে।',
     'See at a glance which languages overseas jobs ask for. Pick one to see only the jobs that require it.',
   ],
+
+  // -------------------------------------------------------- language drawer
+  'drawer.languageTitle': ['ভাষা বেছে নিন | Choose a language', 'ভাষা বেছে নিন', 'Choose a language'],
+  'drawer.searchLanguages': [
+    'ভাষা খুঁজুন… | Search languages…',
+    'ভাষা খুঁজুন…',
+    'Search languages…',
+  ],
+  'drawer.anyLanguage': ['সব ভাষা | Any language', 'সব ভাষা', 'Any language'],
+  'drawer.allJobs': ['সব চাকরি | Every job', 'সব চাকরি', 'Every job'],
+  'drawer.noMatch': [
+    'এই নামে কোনো ভাষা পাওয়া যায়নি। | No language matches that name.',
+    'এই নামে কোনো ভাষা পাওয়া যায়নি।',
+    'No language matches that name.',
+  ],
+  'drawer.close': ['ভাষার তালিকা বন্ধ করুন | Close the language list', 'ভাষার তালিকা বন্ধ করুন', 'Close the language list'],
 
   // ------------------------------------------------------------------ theme
   'theme.toggle': ['থিম বদলান | Toggle theme', 'থিম বদলান', 'Toggle theme'],

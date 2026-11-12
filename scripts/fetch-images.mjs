@@ -427,8 +427,39 @@ const PHOTOS = [
   },
 ];
 
-/** ISO 3166-1 alpha-2 codes for every country the site lists. */
+/** ISO 3166-1 alpha-2 codes for the countries whose flags came from flagcdn. */
 const FLAGS = ["sa", "ae", "qa", "kw", "om", "bh", "de", "pl", "ro", "hr", "jp", "kr", "my", "sg"];
+
+/**
+ * Countries added later use hand-drawn SVG flags instead (`scripts/make-flags.mjs`),
+ * so the repository carries no extra third-party artwork and the flags stay
+ * sharp at any size. They are listed in the sources document too.
+ */
+const DRAWN_FLAGS = {
+  at: "Austria",
+  be: "Belgium",
+  ch: "Switzerland",
+  cn: "China",
+  cz: "Czechia",
+  dk: "Denmark",
+  fi: "Finland",
+  fr: "France",
+  ge: "Georgia",
+  gr: "Greece",
+  hu: "Hungary",
+  id: "Indonesia",
+  ie: "Ireland",
+  it: "Italy",
+  lt: "Lithuania",
+  lv: "Latvia",
+  mv: "Maldives",
+  nl: "Netherlands",
+  no: "Norway",
+  se: "Sweden",
+  th: "Thailand",
+  tr: "Türkiye",
+  vn: "Vietnam",
+};
 
 const FLAG_NAMES = {
   sa: "Saudi Arabia",
@@ -518,6 +549,13 @@ function sourcesDoc(results, flags) {
     )
     .join("\n");
 
+  const drawnRows = Object.entries(DRAWN_FLAGS)
+    .map(
+      ([c, name]) =>
+        `| \`flags/${c}.svg\` | ${name} | \`scripts/make-flags.mjs\` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |`
+    )
+    .join("\n");
+
   return `# ছবি ও ভিজ্যুয়াল অ্যাসেটের সূত্র (Image Asset Sources)
 
 এই ফাইলে FIWFH ওয়েবসাইটে ব্যবহৃত প্রতিটি ডাউনলোড করা ভিজ্যুয়াল অ্যাসেটের উৎস ও লাইসেন্স লিপিবদ্ধ আছে।
@@ -535,12 +573,21 @@ ${rows}
 
 ## পতাকা (Flags)
 
-পতাকা রাষ্ট্রীয় প্রতীক, সাধারণত কপিরাইট-মুক্ত। এগুলো [flagcdn.com](https://flagcdn.com/) থেকে
-ISO 3166-1 alpha-2 কোড অনুযায়ী \`w160\` আকারে ডাউনলোড করা হয়েছে এবং দেশের কার্ড/হেডারে ছোট ব্যাজ হিসেবে ব্যবহৃত হয়।
+পতাকা রাষ্ট্রীয় প্রতীক, সাধারণত কপিরাইট-মুক্ত। দুইভাবে যোগ করা হয়েছে:
+
+1. প্রথম ১৪টি দেশের পতাকা [flagcdn.com](https://flagcdn.com/) থেকে ISO 3166-1 alpha-2 কোড
+   অনুযায়ী \`w160\` আকারে PNG হিসেবে ডাউনলোড করা।
+2. পরে যোগ করা ২৩টি দেশের পতাকা **নিজে আঁকা SVG** — \`node scripts/make-flags.mjs\`
+   চালালে পুনরায় তৈরি হয়। কোনো তৃতীয় পক্ষের ফাইল বা ডাউনলোড নেই, তাই ছোট ফাইল
+   এবং যেকোনো স্ক্রিনে ঝকঝকে।
+
+দুটোই দেশের কার্ড ও পেজের হেডারে ছোট ব্যাজ হিসেবে ব্যবহৃত হয়। অজানা কোনো কোড এলে
+\`flags/_generic.svg\` ফলব্যাক দেখায় — ভাঙা ছবি কখনো দেখায় না।
 
 | ফাইল | দেশ | উৎস | লাইসেন্স | ব্যবহার |
 | --- | --- | --- | --- | --- |
 ${flagRows}
+${drawnRows}
 
 ## নিজে তৈরি করা SVG ইলাস্ট্রেশন
 
@@ -562,6 +609,15 @@ _এই ফাইলটি \`scripts/fetch-images.mjs\` দ্বারা স�
 
 async function main() {
   await mkdir(OUT, { recursive: true });
+
+  /* `--docs-only` rewrites the sources document from the lists above without
+     re-encoding a single photograph. Useful after adding a country or a flag. */
+  if (process.argv.includes("--docs-only")) {
+    const flags = await emitFlags();
+    await writeFile(path.join(ROOT, "docs", "IMAGE_ASSET_SOURCES.md"), sourcesDoc(PHOTOS, flags), "utf8");
+    console.log("docs/IMAGE_ASSET_SOURCES.md regenerated (images untouched)");
+    return;
+  }
 
   const results = [];
   for (const photo of PHOTOS) {

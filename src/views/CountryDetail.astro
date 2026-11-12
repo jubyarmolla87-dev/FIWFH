@@ -9,6 +9,7 @@ import { REGIONS } from '../data/regions';
 import { OFFICIAL_SOURCES } from '../data/sources';
 import type { JobRecord } from '../utils/jobs';
 import { flagSrc } from '../data/images';
+import { languageName } from '../utils/languages';
 import JobCard from '../components/JobCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
@@ -77,6 +78,21 @@ const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
         </section>
       )
     }
+
+    <section class="section section-tight">
+      <div class="section-head">
+        <h2>{t(lang, 'page.languagesHere')}</h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        {
+          country.languages.map((code) => (
+            <a class="chip" href={`${localePath(lang, 'jobs')}?language=${code}`}>
+              {languageName(code, lang)}
+            </a>
+          ))
+        }
+      </div>
+    </section>
 
     <section class="section">
       <div class="section-head">

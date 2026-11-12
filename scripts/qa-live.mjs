@@ -215,12 +215,27 @@ async function browserChecks(browser) {
     hasSelect: Boolean(document.getElementById('f-language')),
     value: document.getElementById('f-language')?.value ?? null,
     cards: document.querySelectorAll('[data-job-card]:not([hidden])').length,
+    label: document.querySelector('[data-language-label]')?.textContent?.trim() ?? null,
   }));
   check(
     'language filter is deployed and pre-applied from the URL',
-    filter.hasSelect && filter.value === 'ja' && filter.cards >= 1,
+    filter.hasSelect && filter.value === 'ja' && filter.cards >= 1 && filter.label === 'Japanese',
     JSON.stringify(filter),
   );
+
+  // The drawer is the visible control, so it has to open on the live site.
+  await page.click('[data-language-open]');
+  const drawer = await page
+    .waitForSelector('[data-language-drawer]:not([hidden])', { timeout: 5000 })
+    .then(() => true)
+    .catch(() => false);
+  const drawerLanguages = await page.$$eval('[data-language-option]', (els) => els.length);
+  check(
+    'the language drawer opens and lists every language',
+    drawer && drawerLanguages >= 30,
+    `open=${drawer} options=${drawerLanguages}`,
+  );
+  await page.keyboard.press('Escape');
 
   await context.close();
 }

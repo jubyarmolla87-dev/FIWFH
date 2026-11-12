@@ -3,7 +3,7 @@
 **Project:** FIWFH — Free International Work Finding Helper
 **Version:** 1.0 (preview / beta)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
-**Last updated:** 2026-11-11
+**Last updated:** 2026-11-12
 
 ---
 
@@ -12,14 +12,18 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints |
-| Unit tests | ✅ 48 / 48 passing |
-| Production build | ✅ 208 pages |
-| Internal link + policy check | ✅ 10,562 links, 0 problems |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (66 files) |
+| Unit tests | ✅ 58 / 58 passing |
+| Production build | ✅ 277 pages |
+| Internal link + policy check | ✅ 14,234 links, 0 problems |
 | Visual browser testing | ✅ 156 Chromium renders (light + dark, 8 widths, 3 languages), 0 problems |
+| Interaction testing | ✅ 29 / 29 click-level checks (theme toggle + language drawer) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
-| Language requirements | ✅ Per-job chips, filter, homepage section, searchable |
-| Image assets | ✅ 20 CC0 photos, 14 flags, 10 original SVG guide illustrations |
+| Language requirements | ✅ Per-job chips, searchable drawer picker, homepage section |
+| Destination countries | ✅ 37 (Middle East 6, Europe 20, Asia 11) with per-country working languages |
+| Language registry | ✅ 37 codes, every one reachable from the drawer |
+| Image assets | ✅ 20 CC0 photos, 37 flags (14 PNG + 23 hand-drawn SVG), 10 original SVG guide illustrations |
+| Brand mark | ✅ Gradient badge logo + matching favicon |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `fiwfh-visual-redesign` merged into `main` |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main`) |
@@ -53,6 +57,10 @@
     real host, `vercel.json` restores the security headers that `_headers` only
     gives on Cloudflare, and `scripts/qa-interaction.mjs` proves the theme toggle
     and language filter work by clicking them (see `docs/VERCEL_DEPLOYMENT_BN.md`)
+14. **More countries and a real language picker** — 23 new destinations (37 in
+    total) each carrying its working languages; the registry grew to 37 codes and
+    the job filter became a searchable slide-in drawer; new gradient brand mark,
+    hand-drawn SVG flags for the new countries (see `CHANGELOG.md` §1.4.0)
 
 ---
 
@@ -63,21 +71,24 @@ astro.config.mjs, package.json, tsconfig.json, .env.example, .gitignore,
 vercel.json (Vercel headers/cache; `_headers` is the Cloudflare equivalent)
 AGENTS.md, README.md, PROJECT_STATUS.md, CHANGELOG.md
 public/            favicon.svg, og-default.png, _headers
-public/images/     20 CC0 photos (60 WebP variants), 14 flags, 10 guide SVGs
+public/images/     20 CC0 photos (60 WebP variants), 37 flags (14 PNG +
+                   23 hand-drawn SVG), 10 guide SVGs
 scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
-                   make-guide-art.mjs, qa-visual.mjs, qa-interaction.mjs,
-                   qa-live.mjs (+ `.vercelignore` keeps uploads small)
+                   make-flags.mjs, make-guide-art.mjs, qa-visual.mjs,
+                   qa-interaction.mjs, qa-live.mjs (+ `.vercelignore`)
 tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs, i18n.test.mjs,
-                   languages.test.mjs
+                   languages.test.mjs, countries.test.mjs
 .github/workflows/ daily-rebuild.yml
 docs/              architecture, content, verification, deployment (Vercel +
                    Cloudflare), privacy, redesign report, theme & languages,
                    beta testing, future updates, image sources, AI context
 docs/screenshots/  169 QA screenshots + QA_REPORT.md
-src/data/          site, regions, countries, sectors, sources, pages, images
+src/data/          site, regions, countries, sectors, sources, pages, images,
+                   languages
 src/i18n/          ui.ts, routing.ts
-src/utils/         dates, jobs, salary, search, urls, policy, content
-src/components/    Header, Footer, JobCard, JobFilters, VerificationBadge…
+src/utils/         dates, jobs, salary, search, urls, policy, content, languages
+src/components/    Header, Footer, JobCard, JobFilters, LanguageDrawer,
+                   LanguageSwitcher, Logo, VerificationBadge…
 src/layouts/       MainLayout, ArticleLayout
 src/views/         Home, JobsIndex, JobDetail, Region*, Country*, Sector*, Guide*, StaticPage, NotFound
 src/pages/         index.astro, [...path].astro, 404.astro, robots.txt.ts, rss.xml.ts
@@ -92,8 +103,8 @@ src/content/guides/ 10 published guides
 - Draft records never appear in output (`dist/jobs/_draft-example/` absent).
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
-- All 208 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (10,562 checked).
+- All 277 pages carry title, meta description, canonical and `html lang`.
+- Every internal link resolves (14,234 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
 - English counts use correct singular/plural ("1 job", "12 jobs").

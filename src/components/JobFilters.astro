@@ -4,17 +4,16 @@ import { t, jobTypeLabel } from '../i18n/ui';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
 import { SECTORS } from '../data/sectors';
-import { getLanguage } from '../data/languages';
-import { languageName } from '../utils/languages';
+import LanguageDrawer from './LanguageDrawer.astro';
 
 interface Props {
   lang: Lang;
   /** Currencies actually present in the current job set. */
   currencies: string[];
-  /** Language codes actually required by the current job set. */
-  languages: string[];
+  /** How many published jobs require each language code. */
+  languageCounts: Record<string, number>;
 }
-const { lang, currencies, languages } = Astro.props;
+const { lang, currencies, languageCounts } = Astro.props;
 
 const regionName = (id: string) => {
   const r = REGIONS.find((x) => x.id === id);
@@ -71,17 +70,7 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       </select>
     </div>
 
-    <div class="field">
-      <label for="f-language">{t(lang, 'filter.language')}</label>
-      <select id="f-language" name="language">
-        <option value="">{t(lang, 'filter.any')}</option>
-        {languages
-          .filter((code) => getLanguage(code))
-          .map((code) => (
-            <option value={code}>{languageName(code, lang)}</option>
-          ))}
-      </select>
-    </div>
+    <LanguageDrawer lang={lang} counts={languageCounts} />
 
     <div class="field">
       <label for="f-verify">{t(lang, 'filter.verification')}</label>

@@ -2,6 +2,73 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.4.0] — 2026-11-12 — more countries, a real language drawer, new brand mark
+
+### Added
+- **23 new destination countries** — 16 in Europe (Italy, France, Netherlands,
+  Austria, Switzerland, Hungary, Czechia, Sweden, Norway, Denmark, Finland,
+  Lithuania, Latvia, Ireland, Belgium, Greece) and 7 in Asia (Türkiye, Vietnam,
+  Indonesia, Thailand, China, Georgia, Maldives). The registry is now
+  **37 countries**, still every entry generic and factual — no invented salary,
+  fee, employer or government rule.
+- **15 new languages** in `src/data/languages.ts` (Croatian, Greek, Dutch,
+  Hungarian, Czech, Swedish, Norwegian, Danish, Finnish, Lithuanian, Latvian,
+  Vietnamese, Indonesian, Dhivehi, Georgian) — **37 codes** in total.
+- `languages: string[]` on the `Country` interface: each country now states the
+  languages a worker is expected to use there, and its page shows them as chips
+  that link into `/jobs/?language=xx`.
+- **Language drawer** (`src/components/LanguageDrawer.astro`): the jobs filter now
+  opens a slide-in panel with a search box, one row per language, a live job count
+  and `aria-current` on the selected language. Every one of the 37 registry
+  languages is listed — used codes first by job count, the rest alphabetically —
+  so a language with no jobs yet is visible and explains itself with "–".
+  Escape, the backdrop and the close button all dismiss it; Tab is trapped.
+- `scripts/make-flags.mjs` — draws 23 country flags as public-domain SVG
+  geometry plus a `_generic.svg` fallback. `flagSrc()` picks PNG (original 14) or
+  SVG (new) per code and never guesses a path.
+- `tests/countries.test.mjs` — 9 tests: unique ids/slugs/codes, ISO format, known
+  regions, every language code resolves, bilingual names/descriptions, real flag
+  artwork on disk, fallback behaviour, and region coverage.
+- `scripts/fetch-images.mjs --docs-only` — regenerates
+  `docs/IMAGE_ASSET_SOURCES.md` (two-source flags section included) without
+  re-encoding any photograph.
+
+### Changed
+- **Logo redesigned.** `Logo.astro` is now a gradient badge with a globe and a
+  vertical ascending arrow, replacing the flat disc. Diagonal-arrow variants were
+  rejected because a circle with a diagonal bar reads as a "no entry" sign.
+  `public/favicon.svg` matches. Footer/header pass unique `gradientId` values so
+  two marks on one page cannot collide, and the white-disc workaround on the navy
+  footer is gone.
+- `JobFilters.astro` renders the drawer instead of a `<select>`; the `<select>` is
+  kept hidden as the state holder so the existing filter script and `?language=`
+  URL handling keep working unchanged.
+- `JobsIndex.astro` computes per-language job counts and dispatches
+  `fiwfh:filter-sync` after a URL restore and after a reset, so the button label
+  can never disagree with the hidden select.
+- Dark-mode overrides for the drawer were dropped in favour of token swaps
+  (`teal-50/100` are dark surfaces in the dark theme, `teal-800/900` are light
+  inks), consistent with the rest of the stylesheet.
+- `scripts/check-links.mjs` now strips any element carrying `data-native-name`,
+  not just `<a>`, so the drawer's native-language names do not read as Bengali
+  leaking into English pages.
+
+### Verified
+- `npm run check`: 0 errors / 0 warnings / 0 hints (66 files).
+- `npm test`: 58 / 58 passing.
+- `npm run build`: 277 pages.
+- `npm run check:links`: 14,234 links, 0 problems.
+- `npm run qa:visual`: 156 renders, 0 problems.
+- `npm run qa:interaction`: 29 / 29 checks (drawer opens, lists 37/37 languages,
+  search narrows, Escape closes, label and `?language=` stay in sync).
+
+### Known at this release
+- **No real jobs yet.** All 12 listings are still clearly labelled DEMO fixtures;
+  `JobPosting` structured data is emitted only for eligible real jobs (none).
+- The new country entries describe working conditions in general terms only.
+  Salaries, visa fees and government procedures are deliberately absent until a
+  human verifies them against an official source.
+
 ## [1.3.0] — 2026-11-11 — live-host corrections and interaction QA
 
 ### Added

@@ -34,8 +34,16 @@
 
 ## পতাকা (Flags)
 
-পতাকা রাষ্ট্রীয় প্রতীক, সাধারণত কপিরাইট-মুক্ত। এগুলো [flagcdn.com](https://flagcdn.com/) থেকে
-ISO 3166-1 alpha-2 কোড অনুযায়ী `w160` আকারে ডাউনলোড করা হয়েছে এবং দেশের কার্ড/হেডারে ছোট ব্যাজ হিসেবে ব্যবহৃত হয়।
+পতাকা রাষ্ট্রীয় প্রতীক, সাধারণত কপিরাইট-মুক্ত। দুইভাবে যোগ করা হয়েছে:
+
+1. প্রথম ১৪টি দেশের পতাকা [flagcdn.com](https://flagcdn.com/) থেকে ISO 3166-1 alpha-2 কোড
+   অনুযায়ী `w160` আকারে PNG হিসেবে ডাউনলোড করা।
+2. পরে যোগ করা ২৩টি দেশের পতাকা **নিজে আঁকা SVG** — `node scripts/make-flags.mjs`
+   চালালে পুনরায় তৈরি হয়। কোনো তৃতীয় পক্ষের ফাইল বা ডাউনলোড নেই, তাই ছোট ফাইল
+   এবং যেকোনো স্ক্রিনে ঝকঝকে।
+
+দুটোই দেশের কার্ড ও পেজের হেডারে ছোট ব্যাজ হিসেবে ব্যবহৃত হয়। অজানা কোনো কোড এলে
+`flags/_generic.svg` ফলব্যাক দেখায় — ভাঙা ছবি কখনো দেখায় না।
 
 | ফাইল | দেশ | উৎস | লাইসেন্স | ব্যবহার |
 | --- | --- | --- | --- | --- |
@@ -53,6 +61,29 @@ ISO 3166-1 alpha-2 কোড অনুযায়ী `w160` আকারে ড
 | `flags/kr.png` | South Korea | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
 | `flags/my.png` | Malaysia | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
 | `flags/sg.png` | Singapore | [flagcdn.com](https://flagcdn.com/) | Public domain (national flag artwork) | Country flag badge |
+| `flags/at.svg` | Austria | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/be.svg` | Belgium | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/ch.svg` | Switzerland | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/cn.svg` | China | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/cz.svg` | Czechia | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/dk.svg` | Denmark | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/fi.svg` | Finland | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/fr.svg` | France | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/ge.svg` | Georgia | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/gr.svg` | Greece | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/hu.svg` | Hungary | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/id.svg` | Indonesia | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/ie.svg` | Ireland | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/it.svg` | Italy | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/lt.svg` | Lithuania | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/lv.svg` | Latvia | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/mv.svg` | Maldives | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/nl.svg` | Netherlands | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/no.svg` | Norway | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/se.svg` | Sweden | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/th.svg` | Thailand | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/tr.svg` | Türkiye | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/vn.svg` | Vietnam | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
 
 ## নিজে তৈরি করা SVG ইলাস্ট্রেশন
 

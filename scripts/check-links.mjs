@@ -105,13 +105,14 @@ for (const file of htmlFiles) {
 
   const html = readFileSync(file, 'utf8');
   /* Three things are stripped before scanning, and all are deliberate:
-     - the language switcher names each language in its own script;
+     - elements marked `data-native-name` name a language in its own script
+       (the language switcher and the language drawer);
      - `data-*` attributes are a machine-readable search index, not content;
      - ৳ (U+09F3) is the Taka currency symbol, not Bengali prose. It stays in
        the English approximate-salary line because that is the currency readers
        convert to. */
   const scannable = html
-    .replace(/<a\b[^>]*data-native-name[^>]*>[\s\S]*?<\/a>/g, '')
+    .replace(/<(\w+)\b[^>]*data-native-name[^>]*>[\s\S]*?<\/\1>/g, '')
     .replace(/\sdata-[a-z-]+="[^"]*"/g, '')
     .replace(/৳/g, '');
   const hit = BENGALI.exec(scannable);
