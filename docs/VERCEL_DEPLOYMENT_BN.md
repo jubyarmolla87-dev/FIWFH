@@ -1,8 +1,8 @@
 # Vercel ডিপ্লয় (বাংলা)
 
 > **বর্তমান অবস্থা (১২ নভেম্বর ২০২৬):** সাইট লাইভ — `https://fiwfh.vercel.app`।
-> লাইভ অডিট `node scripts/qa-live.mjs` → **২১/২১ পাস** (canonical, হেডার,
-> noindex, ডার্ক মোড, ভাষা ফিল্টার সহ)। Deploy হয় Git ইন্টিগ্রেশন দিয়ে
+> লাইভ অডিট `node scripts/qa-live.mjs` → **২২/২২ পাস** (canonical, হেডার,
+> noindex, ডার্ক মোড, ভাষা ড্রয়ার সহ)। Deploy হয় Git ইন্টিগ্রেশন দিয়ে
 > (`main` push → স্বয়ংক্রিয় বিল্ড)।
 >
 > আগের পরিকল্পনা ছিল Cloudflare Pages; সেটি এখনো বিকল্প হিসেবে আছে

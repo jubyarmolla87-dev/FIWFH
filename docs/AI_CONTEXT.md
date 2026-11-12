@@ -306,9 +306,9 @@ database connection.
 Still unverified or unfinished:
 
 - **Live deployment is verified.** `node scripts/qa-live.mjs https://fiwfh.vercel.app`
-  passed 21/21 checks (routes, canonical/OG/hreflang/RSS host, security headers,
-  noindex coherence, 119 links, renders at 390 and 1440 px, dark toggle and
-  language filter on the real site).
+  passed 22/22 checks (routes, canonical/OG/hreflang/RSS host, security headers,
+  noindex coherence, 119 links, renders at 390 and 1440 px, dark toggle and the
+  language drawer on the real site).
 - Visual QA is Chromium-only. Real devices, Safari, Firefox and screen readers are
   untested.
 - Lighthouse and throttled-network performance are unmeasured.

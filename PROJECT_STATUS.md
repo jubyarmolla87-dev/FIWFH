@@ -27,7 +27,7 @@
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `fiwfh-visual-redesign` merged into `main` |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main`) |
-| Live site | ✅ `https://fiwfh.vercel.app` — latest `main` build; live audit 21/21 passed |
+| Live site | ✅ `https://fiwfh.vercel.app` — latest `main` build (commit `01bb2b7`); live audit 22/22 passed |
 | Vercel config | ✅ `vercel.json` (security headers + cache); `PUBLIC_SITE_URL` still needs setting in the dashboard |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
