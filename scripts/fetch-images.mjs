@@ -7,6 +7,8 @@
  * `docs/IMAGE_ASSET_SOURCES.md` from the single source of truth below.
  *
  * Usage:  node scripts/fetch-images.mjs
+ *         node scripts/fetch-images.mjs --only=countries   (one group only)
+ *         node scripts/fetch-images.mjs --docs-only        (no re-encoding)
  *
  * Every asset here is CC0 / public-domain. Nothing is hotlinked at runtime:
  * the site only ever serves the files this script writes into public/images/.
@@ -425,6 +427,187 @@ const PHOTOS = [
     source: "https://cdn.stocksnap.io/img-thumbs/960w/RKR8CFTODQ.jpg",
     use: "Generic trades sector card (\"Other\").",
   },
+  /* --- country cards -----------------------------------------------------
+     One photograph per promoted destination. Nine different cities on purpose:
+     repeating one skyline under nine country names would be a lie about what
+     the reader is looking at. All CC0, all downloaded locally. */
+  {
+    id: "country-saudi-arabia",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "উঁচু থেকে তোলা রিয়াদ শহরের ছবি — সৌদি আরবের রাজধানী",
+      en: "Aerial view over Riyadh, the capital of Saudi Arabia",
+    },
+    title: "Riyadh aerial view",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/3290654/free-photo-image-aerial-view-building-cc0",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYxODk5MjQ1LXdpa2ltZWRpYS1pbWFnZS1rb3dqdm9jaS5qcGc.jpg",
+    use: "Homepage popular-destination card for Saudi Arabia.",
+  },
+  {
+    id: "country-uae",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "আবু ধাবির আকাশরেখা ও পানিতে একটি পালতোলা নৌকা",
+      en: "Abu Dhabi skyline with a sailing boat on the water",
+    },
+    title: "Abu Dhabi skyline",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Makalu",
+    page: "https://commons.wikimedia.org/wiki/File:Skylines_of_Abu_Dhabi_by_Makalu.jpg",
+    source: "https://upload.wikimedia.org/wikipedia/commons/1/10/Skylines_of_Abu_Dhabi_by_Makalu.jpg",
+    use: "Homepage popular-destination card for the United Arab Emirates.",
+  },
+  {
+    id: "country-qatar",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "রাতে দোহা শহরের আলোকিত আকাশরেখা",
+      en: "Doha skyline lit up at night",
+    },
+    title: "Doha skyline at night",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Ahmed A. Ghaffar",
+    page: "https://commons.wikimedia.org/wiki/File:Night_skylines_of_Doha_by_Ahmed_A._Ghaffar.jpg",
+    source:
+      "https://upload.wikimedia.org/wikipedia/commons/4/47/Night_skylines_of_Doha_by_Ahmed_A._Ghaffar.jpg",
+    use: "Homepage popular-destination card for Qatar.",
+  },
+  {
+    id: "country-oman",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "মাস্কাটে সুলতান কাবুস মসজিদের সাদা উঠান ও মিনার",
+      en: "The white courtyard and minaret of the Sultan Qaboos Grand Mosque in Muscat",
+    },
+    title: "Sultan Qaboos Grand Mosque, Muscat",
+    provider: "WordPress Photo Directory",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Lokesh Prem Budhrani",
+    page: "https://wordpress.org/photos/photo/5066305981/",
+    source: "https://pd.w.org/2022/08/506630598190f7316.03658406-2048x1359.jpeg",
+    use: "Homepage popular-destination card for Oman.",
+  },
+  {
+    id: "country-malaysia",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "সন্ধ্যায় কুয়ালালামপুরের আকাশরেখা",
+      en: "Kuala Lumpur skyline at dusk",
+    },
+    title: "Kuala Lumpur skyline at dusk",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Zukiman Mohamad",
+    page: "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Skyline_at_dusk.jpg",
+    source: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Kuala_Lumpur_Skyline_at_dusk.jpg",
+    use: "Homepage popular-destination card for Malaysia.",
+  },
+  {
+    id: "country-singapore",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "রাতে সিঙ্গাপুরের মেরিনা বে ও মারিনা বে স্যান্ডস",
+      en: "Marina Bay and Marina Bay Sands in Singapore at night",
+    },
+    title: "Marina Bay, Singapore",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Ypsilon from Finland",
+    page: "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_from_Merlion.JPG",
+    source:
+      "https://upload.wikimedia.org/wikipedia/commons/f/f1/Singapore_Marina_Bay_from_Merlion.JPG",
+    use: "Homepage popular-destination card for Singapore.",
+  },
+  {
+    id: "country-germany",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "সন্ধ্যায় ফ্রাঙ্কফুর্টের আকাশরেখা ও মাইন নদী",
+      en: "Frankfurt skyline and the river Main at dusk",
+    },
+    title: "Frankfurt skyline",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Mathias Konrath",
+    page: "https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg",
+    source:
+      "https://upload.wikimedia.org/wikipedia/commons/9/90/Frankfurt_Skyline_at_night_%28Unsplash%29.jpg",
+    use: "Homepage popular-destination card for Germany.",
+  },
+  {
+    id: "country-japan",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "টোকিও টাওয়ার ও শহরের আকাশরেখা",
+      en: "Tokyo Tower above the city skyline",
+    },
+    title: "Tokyo skyline with Tokyo Tower",
+    provider: "rawpixel",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "rawpixel (public-domain collection)",
+    page: "https://www.rawpixel.com/image/6042841/photo-image-background-public-domain-free",
+    source:
+      "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmw0MDIzNzU2MzY4MS1pbWFnZS1reWJlaWlhcy5qcGc.jpg",
+    use: "Homepage popular-destination card for Japan.",
+  },
+  {
+    id: "country-south-korea",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "হান নদীর পাশে সিউল শহরের আকাশরেখা",
+      en: "Seoul skyline along the Han River",
+    },
+    title: "Seoul skyline along the Han River",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "USAGI_POST",
+    page: "https://commons.wikimedia.org/wiki/File:Han_River_Seoul_skyline_Pixabay_1214950.jpg",
+    source:
+      "https://upload.wikimedia.org/wikipedia/commons/c/cc/Han_River_Seoul_skyline_Pixabay_1214950.jpg",
+    use: "Homepage popular-destination card for South Korea.",
+  },
 ];
 
 /** ISO 3166-1 alpha-2 codes for the countries whose flags came from flagcdn. */
@@ -620,7 +803,14 @@ async function main() {
   }
 
   const results = [];
-  for (const photo of PHOTOS) {
+  /* `--only=countries` re-encodes just one group, so adding a handful of photos
+     does not rewrite every existing WebP file. The sources document is still
+     generated from the complete list. */
+  const only = (process.argv.find((a) => a.startsWith("--only=")) ?? "").split("=")[1];
+  const selected = only ? PHOTOS.filter((p) => p.group === only) : PHOTOS;
+  if (selected.length === 0) throw new Error(`--only=${only} matched no photo group`);
+
+  for (const photo of selected) {
     process.stdout.write(`  ${photo.group}/${photo.id} ... `);
     const info = await emitPhoto(photo);
     results.push(info);
@@ -631,7 +821,7 @@ async function main() {
   const flags = await emitFlags();
   console.log(`ok (${flags.length})`);
 
-  await writeFile(path.join(ROOT, "docs", "IMAGE_ASSET_SOURCES.md"), sourcesDoc(results, flags), "utf8");
+  await writeFile(path.join(ROOT, "docs", "IMAGE_ASSET_SOURCES.md"), sourcesDoc(PHOTOS, flags), "utf8");
   console.log("  docs/IMAGE_ASSET_SOURCES.md updated");
 
   const total = results.reduce((n, p) => n + p.widths.length + 1, 0) + flags.length;

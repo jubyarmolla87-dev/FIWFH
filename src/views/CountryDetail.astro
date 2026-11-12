@@ -8,7 +8,7 @@ import { getSector } from '../data/sectors';
 import { REGIONS } from '../data/regions';
 import { OFFICIAL_SOURCES } from '../data/sources';
 import type { JobRecord } from '../utils/jobs';
-import { flagSrc } from '../data/images';
+import { flagSrc, countryPhoto, photoSrc, photoSrcset, photoAlt } from '../data/images';
 import { languageName } from '../utils/languages';
 import JobCard from '../components/JobCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -26,6 +26,11 @@ const region = REGIONS.find((r) => r.id === country.region);
 const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : country.region;
 
 const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
+
+/* The header picture is the same one the homepage uses for this country. Only
+   the nine promoted destinations have one, so the panel simply keeps its plain
+   layout for every other country instead of borrowing an unrelated photo. */
+const photo = countryPhoto(country.id);
 ---
 
 <MainLayout
@@ -43,19 +48,37 @@ const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
       ]}
     />
 
-    <div class="page-head">
-      <span class="section-kicker">
-        <a href={localePath(lang, `regions/${country.region}`)} style="text-decoration:none">{regionName}</a>
-      </span>
-      <h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <img class="page-flag" src={flagSrc(country.code)} alt="" width="34" height="24" />
-        {name}
-      </h1>
-      <p class="page-lede">{lang === 'en' ? country.descriptionEn : country.descriptionBn}</p>
-      <div class="page-facts">
-        <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
-        <span class="chip">{t(lang, 'page.countryCode')}: {country.code}</span>
+    <div class:list={['page-head', photo && 'with-media']}>
+      <div class="page-head-copy">
+        <span class="section-kicker">
+          <a href={localePath(lang, `regions/${country.region}`)} style="text-decoration:none">{regionName}</a>
+        </span>
+        <h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <img class="page-flag" src={flagSrc(country.code)} alt="" width="34" height="24" />
+          {name}
+        </h1>
+        <p class="page-lede">{lang === 'en' ? country.descriptionEn : country.descriptionBn}</p>
+        <div class="page-facts">
+          <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
+          <span class="chip">{t(lang, 'page.countryCode')}: {country.code}</span>
+        </div>
       </div>
+
+      {
+        photo && (
+          <figure>
+            <img
+              src={photoSrc(photo)}
+              srcset={photoSrcset(photo)}
+              sizes="(min-width: 960px) 340px, 100vw"
+              width="640"
+              height="400"
+              alt={photoAlt(photo, lang)}
+              decoding="async"
+            />
+          </figure>
+        )
+      }
     </div>
 
     {

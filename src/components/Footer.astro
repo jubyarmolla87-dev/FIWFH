@@ -1,8 +1,24 @@
 ---
+/**
+ * Footer.
+ *
+ * Five columns: the brand and its promise, then the four things a reader
+ * actually looks for at the bottom of a job site — where to browse, which
+ * countries, which occupations, and the legal/contact pages. Every link points
+ * at a page that exists; nothing here is a placeholder.
+ *
+ * Column headings use `navLabel` rather than `t`: in bilingual mode `t` returns
+ * "কাজের ধরন | Job categories", which wraps to two lines in a ~200px column and
+ * pushes that column's links out of line with the other four. The links
+ * themselves stay bilingual; only the heading is shortened, exactly as the
+ * header navigation already does.
+ */
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
-import { t } from '../i18n/ui';
+import { t, navLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
+import { COUNTRIES } from '../data/countries';
+import { SECTORS } from '../data/sectors';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 
@@ -18,27 +34,59 @@ const exploreLinks = [
   { key: 'nav.regions', href: 'regions' },
   { key: 'nav.sectors', href: 'sectors' },
   { key: 'nav.guides', href: 'guides' },
+  { key: 'nav.resources', href: 'resources' },
 ] as const;
 
 const policyLinks = [
-  { key: 'nav.verified', href: 'verified' },
   { key: 'nav.about', href: 'about' },
+  { key: 'nav.verified', href: 'verified' },
   { key: 'nav.report', href: 'report' },
   { key: 'nav.help', href: 'help' },
+  { key: 'nav.contact', href: 'contact' },
 ] as const;
 
 const legalLinks = [
-  { key: 'nav.contact', href: 'contact' },
   { label: lang === 'en' ? 'Disclaimer' : 'ডিসক্লেইমার', href: 'disclaimer' },
   { label: lang === 'en' ? 'Privacy' : 'প্রাইভেসি', href: 'privacy' },
   { label: lang === 'en' ? 'Terms' : 'শর্তাবলি', href: 'terms' },
 ] as const;
+
+/* Popular destinations, in the order the homepage promotes them. */
+const DESTINATION_IDS = [
+  'saudi-arabia',
+  'uae',
+  'qatar',
+  'oman',
+  'malaysia',
+  'singapore',
+  'germany',
+] as const;
+const footerCountries = DESTINATION_IDS.flatMap((id) => {
+  const country = COUNTRIES.find((c) => c.id === id);
+  return country ? [country] : [];
+});
+
+const CATEGORY_IDS = [
+  'construction',
+  'healthcare',
+  'hospitality',
+  'agriculture',
+  'manufacturing',
+  'driving',
+  'it-technology',
+] as const;
+const footerSectors = CATEGORY_IDS.flatMap((id) => {
+  const sector = SECTORS.find((s) => s.id === id);
+  return sector ? [sector] : [];
+});
+
+const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item.nameEn : item.nameBn);
 ---
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="footer-brand-col">
         <div class="footer-brand">
           <Logo class="brand-mark" compact gradientId="fiwfh-mark-footer" />
           <span>
@@ -47,7 +95,12 @@ const legalLinks = [
           </span>
         </div>
         <p class="footer-about">{t(lang, 'footer.disclaimerShort')}</p>
-        <p class="footer-about" style="margin-bottom:14px">{t(lang, 'footer.rights')}</p>
+        <p class="footer-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          {t(lang, 'home.factFree')}
+        </p>
         <a class="footer-email" href={`mailto:${SITE.email}`}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7" />
@@ -58,23 +111,41 @@ const legalLinks = [
       </div>
 
       <div>
-        <h2>{t(lang, 'footer.explore')}</h2>
+        <h2>{navLabel(lang, 'footer.explore')}</h2>
         <ul class="footer-list">
           {exploreLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
         </ul>
       </div>
 
       <div>
-        <h2>{t(lang, 'footer.policies')}</h2>
+        <h2>{navLabel(lang, 'footer.destinations')}</h2>
         <ul class="footer-list">
-          {policyLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
+          {
+            footerCountries.map((c) => (
+              <li><a href={localePath(lang, `countries/${c.slug}`)}>{name(c)}</a></li>
+            ))
+          }
+          <li><a class="footer-more" href={localePath(lang, 'countries')}>{t(lang, 'home.destAll')} →</a></li>
         </ul>
       </div>
 
       <div>
-        <h2>{t(lang, 'footer.contact')}</h2>
+        <h2>{navLabel(lang, 'footer.categories')}</h2>
         <ul class="footer-list">
-          {legalLinks.map((l) => <li><a href={localePath(lang, l.href)}>{'key' in l ? t(lang, l.key) : l.label}</a></li>)}
+          {
+            footerSectors.map((s) => (
+              <li><a href={localePath(lang, `sectors/${s.slug}`)}>{name(s)}</a></li>
+            ))
+          }
+          <li><a class="footer-more" href={localePath(lang, 'sectors')}>{t(lang, 'home.sectorsAll')} →</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>{navLabel(lang, 'footer.policies')}</h2>
+        <ul class="footer-list">
+          {policyLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
+          {legalLinks.map((l) => <li><a href={localePath(lang, l.href)}>{l.label}</a></li>)}
         </ul>
       </div>
     </div>

@@ -55,6 +55,14 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     <JobFilters lang={lang} currencies={currencies} />
 
+    {/* Built by the filter script from the current form state, so it always
+        matches the selects and never drifts from them. */}
+    <div class="active-filters" data-active-filters data-clear-label={t(lang, 'jobs.removeFilter')} hidden>
+      <span class="active-filters-label">{t(lang, 'jobs.activeFilters')}:</span>
+      <div class="active-filters-list" data-active-filters-list></div>
+      <button class="filter-clear" type="button" data-clear-all>{t(lang, 'jobs.clearAll')}</button>
+    </div>
+
     <div class="results-bar">
       <div class="results-left">
         <span data-result-count aria-live="polite">
@@ -121,8 +129,12 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const currencySel = document.getElementById('f-currency') as HTMLSelectElement | null;
     const minInput = document.getElementById('f-min') as HTMLInputElement | null;
     const maxInput = document.getElementById('f-max') as HTMLInputElement | null;
+    const activeBox = document.querySelector<HTMLElement>('[data-active-filters]');
+    const activeList = document.querySelector<HTMLElement>('[data-active-filters-list]');
+    const clearAllBtn = document.querySelector<HTMLButtonElement>('[data-clear-all]');
 
     const labelResults = countEl?.textContent?.split(':')[0] ?? 'Results';
+    const clearLabel = activeBox?.dataset.clearLabel ?? '';
 
     const normalize = (input: string): string =>
       input
@@ -135,6 +147,74 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     let filtered: HTMLElement[] = [];
     let shown = 0;
+
+    /** Label of the option currently selected in a filter select. */
+    function selectedLabel(id: string): string {
+      const el = document.getElementById(id) as HTMLSelectElement | null;
+      return el?.selectedOptions[0]?.textContent?.trim() ?? '';
+    }
+
+    /** Field label, so a chip can say "Country: Germany" not just "Germany". */
+    function fieldLabel(id: string): string {
+      const label = document.querySelector<HTMLLabelElement>(`label[for="${id}"]`);
+      return label?.textContent?.trim().replace(/\s*\|.*$/, '') ?? '';
+    }
+
+    function renderActiveFilters() {
+      if (!activeBox || !activeList) return;
+      const s = collect();
+      activeList.replaceChildren();
+
+      const add = (name: string, text: string) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'filter-chip';
+        chip.dataset.clearFilter = name;
+        chip.title = clearLabel;
+        const value = document.createElement('span');
+        value.textContent = text;
+        const cross = document.createElement('span');
+        cross.className = 'filter-chip-x';
+        cross.setAttribute('aria-hidden', 'true');
+        cross.textContent = '✕';
+        chip.append(value, cross);
+        activeList.append(chip);
+      };
+
+      if (s.q) add('q', `“${s.q}”`);
+      if (s.region) add('region', `${fieldLabel('f-region')}: ${selectedLabel('f-region')}`);
+      if (s.country) add('country', `${fieldLabel('f-country')}: ${selectedLabel('f-country')}`);
+      if (s.sector) add('sector', `${fieldLabel('f-sector')}: ${selectedLabel('f-sector')}`);
+      if (s.type) add('type', `${fieldLabel('f-type')}: ${selectedLabel('f-type')}`);
+      if (s.verify) add('verify', `${fieldLabel('f-verify')}: ${s.verify}`);
+
+      // The salary range is one condition, so it gets one chip.
+      if (s.currency || s.min || s.max) {
+        const range =
+          s.min && s.max ? `${s.min}–${s.max}` : s.min ? `≥ ${s.min}` : s.max ? `≤ ${s.max}` : '';
+        add('salary', [range, s.currency].filter(Boolean).join(' '));
+      }
+
+      activeBox.hidden = activeList.childElementCount === 0;
+    }
+
+    function clearField(name: string) {
+      if (!form) return;
+      if (name === 'q') {
+        const q = document.getElementById('f-q') as HTMLInputElement | null;
+        if (q) q.value = '';
+      } else if (name === 'salary') {
+        for (const id of ['f-min', 'f-max', 'f-currency']) {
+          const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+          if (el) el.value = '';
+        }
+      } else {
+        const el = form.querySelector<HTMLSelectElement>(`[name="${name}"]`);
+        if (el) el.value = '';
+      }
+      syncSalaryState();
+      apply();
+    }
 
     function syncSalaryState() {
       const needsCurrency = Boolean(minInput?.value || maxInput?.value);
@@ -214,6 +294,8 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         }
       }
 
+      renderActiveFilters();
+
       if (pushState) {
         const params = new URLSearchParams();
         for (const [k, v] of Object.entries(s)) {
@@ -265,6 +347,19 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       if (languageSel) languageSel.value = '';
       apply();
     });
+
+    // Active-filter chips: one condition each, cleared by its own button.
+    activeList?.addEventListener('click', (event) => {
+      const chip = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-clear-filter]');
+      if (chip?.dataset.clearFilter) clearField(chip.dataset.clearFilter);
+    });
+
+    clearAllBtn?.addEventListener('click', () => {
+      form?.reset();
+      syncSalaryState();
+      apply();
+    });
+
     sortSel?.addEventListener('change', () => apply());
     moreBtn?.addEventListener('click', renderMore);
   }

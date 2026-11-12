@@ -64,14 +64,14 @@ node scripts/qa-visual.mjs   # Playwright renders + screenshots + QA_REPORT.md
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`main`, 12 November 2026)
+### Last verified run (`redesign/corporate-ui`, 12 November 2026)
 
 | Check | Result |
 |---|---|
 | `npm run check` | 0 errors / 0 warnings / 0 hints — **67 files** |
 | `npm test` | **59 / 59 passing** |
-| `npm run build` | **277 pages** |
-| `npm run check:links` | **35,840 links**, 0 problems |
+| `npm run build` | **280 pages** |
+| `npm run check:links` | **41,406 links**, 0 problems |
 | `node scripts/qa-visual.mjs` | **156 renders** (light + dark), 0 problems |
 | `node scripts/qa-interaction.mjs` | **42 / 42 checks** (theme toggle, header language menu: 3 UI modes + 37 job languages with flags) |
 
@@ -159,10 +159,10 @@ switcher and the header language drawer), `data-*` search attributes and `৳`.
 ## 6. Content areas and routes
 
 Home · Jobs · Job details · Regions (Middle East, Europe, Asia) · Countries ·
-Sectors · Guides · Guide details · About · Disclaimer · Privacy · Terms · Help ·
-Contact · Report · Verified · custom 404.
+Sectors · Guides · Guide details · Resources · About · Disclaimer · Privacy ·
+Terms · Help · Contact · Report · Verified · custom 404.
 
-277 static pages in total. Confirm the current route list from `src/pages/` and
+280 static pages in total. Confirm the current route list from `src/pages/` and
 `dist/` before changing routing.
 
 ## 7. Job publication and visibility rules
@@ -224,12 +224,25 @@ This is a guide, not a full inventory.
 
 ## 10. Design and visual direction
 
-- One light editorial design system, navy `#12304A` + teal `#0F766E`, built on CSS
-  custom properties in `src/styles/global.css`.
-- 20 CC0 photographs, 39 flag files (14 PNG from flagcdn, 25 hand-drawn SVG —
-  including Bangladesh, shown for the Bengali row of the language menu) and 10
-  original SVG guide illustrations, all stored locally. Nothing is hotlinked;
-  `docs/IMAGE_ASSET_SOURCES.md` records every source and licence.
+- One light editorial design system, navy `#12304A` + teal `#0F766E`, plus the
+  corporate accents `--brand-blue` / `--brand-purple` / `--brand-orange` /
+  `--brand-sky`, all as CSS custom properties in `src/styles/global.css`.
+- **The hero is a deep navy panel in both themes** (`linear-gradient(158deg,
+  #0b2237 → #1b4062)` with two glows and a horizon line). Its white search card,
+  translucent badge, outline button and chips are styled for that dark ground —
+  do not move the hero back onto the page background.
+- **Header order is fixed:** Home, Jobs, Countries, Regions, Sectors, Guides,
+  Resources, Community, About FIWFH (Home first, desktop row from 1024px).
+- **Every page type opens with the same panel:** `.page-head` (`.with-media` when
+  a photo exists) for country/region/sector/static pages, `.article-head` for
+  guides, `.nf-card` for 404.
+- 29 CC0 photographs — 20 shared (hero, regions, sectors) and **9 country
+  photographs, one per promoted destination** — 39 flag files (14 PNG from
+  flagcdn, 25 hand-drawn SVG — including Bangladesh, shown for the Bengali row of
+  the language menu) and 10 original SVG guide illustrations, all stored locally.
+  Nothing is hotlinked; `docs/IMAGE_ASSET_SOURCES.md` records every source and
+  licence. `countryPhoto(id)` returns `undefined` instead of a fallback, so a
+  destination card can never show another country's picture.
 - **Dark mode** exists: `[data-theme="dark"]` swaps tokens only; the toggle lives in
   the header and persists in `localStorage["fiwfh_theme"]`, falling back to
   `prefers-color-scheme`. A no-flash inline script in `MainLayout` sets the theme
@@ -297,9 +310,11 @@ Recorded history:
 - `f1b8995` — Harden JSON-LD output and record dependency advisories
 - `643071d` — Language requirements, dark mode and UX polish
 
-`main` and `fiwfh-visual-redesign` both point at the same commit; `main` is the
-default branch. Git Credential Manager holds the token in Windows Credential
-Manager, so `git push` needs no token in the URL. `.git/config` contains no secret.
+`main` is the default branch and auto-deploys to Vercel. `redesign/corporate-ui`
+carries the 1.6.0 corporate redesign and is **deliberately unmerged and
+undeployed** until the owner approves it. Git Credential Manager holds the token in
+Windows Credential Manager, so `git push` needs no token in the URL. `.git/config`
+contains no secret.
 
 Before any deployment change: `git status`, `git branch --show-current`,
 `git log -5 --oneline`, `git remote -v`.

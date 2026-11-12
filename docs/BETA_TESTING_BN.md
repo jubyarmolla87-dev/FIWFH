@@ -188,7 +188,7 @@ cd "D:\OC Ai agent all file\FIWFH all files"
 
 npm run check        # টাইপ
 npm test             # ইউনিট
-npm run build        # ২৭৭ পেজ
+npm run build        # ২৮০ পেজ
 npm run check:links  # লিংক/ভাষা/alt/ব্যাকরণ
 npm run qa:visual        # ১৫৬ রেন্ডার + স্ক্রিনশট
 npm run qa:interaction   # ৪২টি ইন্টারঅ্যাকশন চেক

@@ -1,4 +1,12 @@
 ---
+/**
+ * 404 page.
+ *
+ * The old version was a dashed placeholder box pinned to the top of an
+ * otherwise empty page, which read as a broken layout rather than a page. It now
+ * uses the same solid panel as every other page header, sits centred in the
+ * viewport, and offers a few real starting points instead of a dead end.
+ */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
@@ -8,18 +16,34 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+
+/* Every link below is a page that exists; nothing here is a placeholder. */
+const quickLinks = [
+  { key: 'nav.countries', href: 'countries' },
+  { key: 'nav.guides', href: 'guides' },
+  { key: 'nav.resources', href: 'resources' },
+  { key: 'nav.help', href: 'help' },
+] as const;
 ---
 
 <MainLayout lang={lang} path="404" title={t(lang, 'page.notFoundTitle')} noindex>
   <div class="container">
-    <div class="empty-state" style="max-width:620px;margin:32px auto;padding:44px 24px">
-      <p style="font-size:3rem;font-weight:800;color:var(--ink);margin:0;line-height:1">404</p>
-      <h1 style="margin:10px 0 8px;font-size:1.4rem">{t(lang, 'page.notFoundTitle')}</h1>
-      <p style="margin-bottom:22px">{t(lang, 'page.notFoundBody')}</p>
-      <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0">
-        <a class="btn btn-primary" href={localePath(lang, 'jobs')}>{t(lang, 'nav.jobs')}</a>
-        <a class="btn btn-outline" href={localePath(lang, '')}>{t(lang, 'nav.home')}</a>
-      </p>
-    </div>
+    <section class="nf">
+      <div class="nf-card">
+        <p class="nf-code" aria-hidden="true">404</p>
+        <h1 class="nf-title">{t(lang, 'page.notFoundTitle')}</h1>
+        <p class="nf-body">{t(lang, 'page.notFoundBody')}</p>
+
+        <div class="nf-actions">
+          <a class="btn btn-primary" href={localePath(lang, 'jobs')}>{t(lang, 'nav.jobs')}</a>
+          <a class="btn btn-outline" href={localePath(lang, '')}>{t(lang, 'nav.home')}</a>
+        </div>
+
+        <div class="nf-links">
+          <span class="nf-links-label">{t(lang, 'page.tryInstead')}</span>
+          {quickLinks.map((l) => <a class="chip" href={localePath(lang, l.href)}>{t(lang, l.key)}</a>)}
+        </div>
+      </div>
+    </section>
   </div>
 </MainLayout>

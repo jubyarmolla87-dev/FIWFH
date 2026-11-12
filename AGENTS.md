@@ -48,6 +48,32 @@ stage flags live in `src/data/site.ts`; countries, regions and sectors live in
 - Never add a heavy dependency. No Tailwind, no React, no icon fonts, no CDN.
 - New public strings go in `src/i18n/ui.ts` as `[mixed, bn, en]`.
 
+## Design system — do not drift from this
+
+- **Header order is fixed:** Home, Jobs, Countries, Regions, Sectors, Guides,
+  Resources, Community, About FIWFH. Home is first and immediately left of Jobs;
+  there is no second Home in the footer, a floating button or anywhere else. The
+  desktop row appears at `min-width: 1024px`; below that the hamburger panel
+  closes on a link, Escape, resize and its own X.
+- **The hero is a deep navy panel in both themes** (`linear-gradient(158deg,
+  #0b2237 → #1b4062)` plus two glows and a horizon line). Do not put it back on
+  the page background: the white search card, the translucent badge, the outline
+  button and the chips are all styled for a dark ground.
+- **One photograph per promoted destination.** `countryPhoto(id)` returns
+  `undefined` rather than a fallback, and the homepage renders a card only for
+  countries that have their own photo. Never let two country cards share an image.
+- **Every page type opens with the same panel:** `.page-head` (with `.with-media`
+  when there is a photo) for country/region/sector/static pages, `.article-head`
+  for guides, `.nf-card` for 404. A new page type should reuse one of them.
+- **`.chip` sets `text-decoration: none`** because chips are often links; and any
+  `<figure>` must reset the browser's `margin: 16px 40px` (this broke the hero
+  once).
+- **Footer column headings use `navLabel`, not `t`.** In bilingual mode `t`
+  returns "কাজের ধরন | Job categories", which wraps in a ~200px column and pushes
+  that column's links out of line. Links inside the footer stay bilingual.
+- Orange (`btn-accent`) is the main action on a screen (browse, apply); blue
+  (`btn-primary`) is an in-card action such as the search submit.
+
 ## Commands
 
 ```
@@ -67,15 +93,15 @@ npm run og         # regenerate public/og-default.png
 Run all four: `npm run check`, `npm test`, `npm run build`, `npm run check:links`.
 Never claim a deployment happened unless it actually did.
 
-## Verified state (2026-11-12, `main`)
+## Verified state (2026-11-12, `redesign/corporate-ui`)
 
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
 - `npm run check`: 67 files, 0 errors, 0 warnings, 0 hints.
 - `npm test`: 59 / 59 passing.
-- `npm run build`: 277 pages.
-- `npm run check:links`: 277 HTML files, 35,840 internal links, 0 problems.
+- `npm run build`: 280 pages.
+- `npm run check:links`: 280 HTML files, 41,406 internal links, 0 problems.
 - `node scripts/qa-visual.mjs`: 156 Chromium renders at 360/375/390/414/768/
   1024/1366/1440 px, in all three language modes, light and dark; 0 problems,
   body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
@@ -89,14 +115,17 @@ instead of trusting them.
   `/jobs/?language=xx` pre-filtered with a chip that clears just that filter).
   All pass.
 - Content: 12 demo jobs (two further records exist only to prove the Level C and
-  draft gates), 10 Bengali guides, 20 CC0 photos, 39 flag files (14 PNG + 25 drawn
-  SVG, including Bangladesh for the Bengali row), 10 original SVGs. 37 countries,
-  37 language codes.
+  draft gates), 10 Bengali guides, 29 CC0 photos (20 shared + 9 country
+  photographs), 39 flag files (14 PNG + 25 drawn SVG, including Bangladesh for the
+  Bengali row), 10 original SVGs. 37 countries, 37 language codes.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
   `node scripts/qa-live.mjs` audits the real URL: routes, canonical/OG/hreflang/
   RSS host, security headers, noindex coherence, links, renders, dark toggle and
   the header language menu (3 modes + 37 job languages + flags) - 22/22 pass. It
   must stay green after every deploy.
+- **The live site still serves 1.5.0.** The 1.6.0 corporate redesign lives on
+  `redesign/corporate-ui` and must not be merged into `main` (which auto-deploys)
+  without the owner's explicit approval.
 - Deployments are blocked by Vercel when the head-commit author email is not
   linked to the Vercel/GitHub account. `git config user.email` here is
   `jubyarmolla87@gmail.com`; changing it re-introduces "Blocked" deploys.
