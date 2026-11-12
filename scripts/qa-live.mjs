@@ -237,6 +237,23 @@ async function browserChecks(browser) {
   );
   await page.keyboard.press('Escape');
 
+  // The interface-language menu sits next to the theme switch on the live site.
+  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await page.click('[data-lang-menu-open]');
+  const menu = await page
+    .waitForSelector('[data-lang-menu]:not([hidden])', { timeout: 5000 })
+    .then(() => true)
+    .catch(() => false);
+  const modes = await page.$$eval('[data-lang-option]', (els) =>
+    els.map((el) => `${el.dataset.langOption}=${el.getAttribute('href')}`),
+  );
+  check(
+    'the interface-language menu opens with all three modes',
+    menu && modes.length === 3 && modes.join(' ') === 'mixed=/ bn=/bn/ en=/en/',
+    `open=${menu} ${modes.join(' ')}`,
+  );
+  await page.keyboard.press('Escape');
+
   await context.close();
 }
 

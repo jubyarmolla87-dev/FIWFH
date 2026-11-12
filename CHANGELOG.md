@@ -2,6 +2,36 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.4.1] — 2026-11-12 — interface-language drawer in the header
+
+### Changed
+- The three interface modes (mixed Bengali+English, Bengali only, English only)
+  no longer sit in the header as a pill of links. The header now shows **one
+  button next to the theme switch** with the mode you are reading in
+  (`বাংলা + EN`, `বাংলা`, `EN`); the other modes live in a slide-in drawer, and
+  mixed stays the default.
+- The drawer is rendered by `MainLayout` **outside** `.site-header`: the header's
+  `backdrop-filter` makes it the containing block for `position: fixed`
+  children, so a nested drawer was clipped to the header's height.
+- `LanguageMenu.astro` is now the trigger only; the drawer is
+  `LanguageMenuDrawer.astro`. The footer keeps the inline three-link switcher, so
+  every mode stays reachable without JavaScript.
+
+### Added
+- Interface-menu strings (`langMenu.*`) in all three modes. Option names stay in
+  their own script (`বাংলা + English`) and are marked `data-native-name`, so the
+  English-page Bengali scan still passes; only the descriptions are translated.
+
+### Verified
+- `npm run check`: 0 errors / 0 warnings / 0 hints (69 files).
+- `npm test`: 58 / 58 passing.
+- `npm run build`: 277 pages.
+- `npm run check:links`: 14,234 links, 0 problems.
+- `npm run qa:visual`: 156 renders, 0 problems.
+- `npm run qa:interaction`: 36 / 36 checks — 7 new ones drive the header menu
+  (button present, names the current mode, three options listed, current one
+  marked, Escape closes, Bengali loads `/bn/jobs/`, label follows the mode).
+
 ## [1.4.0] — 2026-11-12 — more countries, a real language drawer, new brand mark
 
 ### Added

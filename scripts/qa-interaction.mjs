@@ -301,6 +301,76 @@ async function filterChecks(browser) {
   await context.close();
 }
 
+/* ------------------------------------------------- interface-language menu */
+
+/**
+ * The three interface modes used to be a pill of links in the header. They now
+ * live behind one button next to the theme switch, so the checks are: the
+ * button names the mode you are in, the drawer offers all three, the current
+ * one is marked, Escape closes it, and picking Bengali really loads /bn/.
+ */
+async function menuChecks(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  const trigger = page.locator('[data-lang-menu-open]');
+  check('the header carries the interface-language button', (await trigger.count()) === 1);
+  check(
+    'the button shows the current mode (mixed is the default)',
+    (await trigger.innerText()).includes('বাংলা') &&
+      (await page.getAttribute('[data-lang-menu-open]', 'aria-expanded')) === 'false',
+    (await trigger.innerText()).replace(/\s+/g, ' ').trim(),
+  );
+
+  await trigger.click();
+  await page.waitForSelector('[data-lang-menu]:not([hidden])');
+  const options = await page.$$eval('[data-lang-option]', (els) =>
+    els.map((el) => ({
+      code: el.dataset.langOption,
+      href: el.getAttribute('href'),
+      current: el.getAttribute('aria-current'),
+    })),
+  );
+  check(
+    'the drawer lists all three interface modes',
+    options.length === 3 && options.map((o) => o.code).join(',') === 'mixed,bn,en',
+    options.map((o) => `${o.code}:${o.href}`).join(' '),
+  );
+  check(
+    'the mode you are reading is marked and the others are not',
+    options.filter((o) => o.current === 'true').length === 1 &&
+      options.find((o) => o.current === 'true')?.code === 'mixed',
+    options.map((o) => `${o.code}=${o.current ?? '-'}`).join(' '),
+  );
+
+  await page.keyboard.press('Escape');
+  check(
+    'Escape closes the interface-language drawer',
+    (await page.locator('[data-lang-menu][hidden]').count()) === 1,
+  );
+
+  // Picking Bengali must load the same page in the Bengali mode.
+  await page.goto(`${BASE}/en/jobs/`, { waitUntil: 'load' });
+  await page.click('[data-lang-menu-open]');
+  await page.waitForSelector('[data-lang-menu]:not([hidden])');
+  await page.click('[data-lang-option="bn"]');
+  await page.waitForLoadState('load');
+  const landed = await page.evaluate(() => location.pathname);
+  check(
+    'choosing Bengali loads the same page in Bengali',
+    landed === '/bn/jobs/',
+    landed,
+  );
+  check(
+    'the Bengali page shows the Bengali label on the button',
+    (await page.innerText('[data-lang-menu-open]')).includes('বাংলা'),
+    (await page.innerText('[data-lang-menu-open]')).replace(/\s+/g, ' ').trim(),
+  );
+
+  await context.close();
+}
+
 /* ------------------------------------------------------------------- main */
 
 const server = await startServer();
@@ -308,6 +378,7 @@ const browser = await chromium.launch();
 try {
   await themeChecks(browser);
   await filterChecks(browser);
+  await menuChecks(browser);
 } finally {
   await browser.close();
   server.close();

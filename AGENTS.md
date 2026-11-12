@@ -72,7 +72,7 @@ Never claim a deployment happened unless it actually did.
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
-- `npm run check`: 66 files, 0 errors, 0 warnings, 0 hints.
+- `npm run check`: 69 files, 0 errors, 0 warnings, 0 hints.
 - `npm test`: 58 / 58 passing.
 - `npm run build`: 277 pages.
 - `npm run check:links`: 277 HTML files, 14,234 internal links, 0 problems.
@@ -80,11 +80,12 @@ instead of trusting them.
   1024/1366/1440 px, in all three language modes, light and dark; 0 problems,
   body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
   Chromium only — real devices, Safari, Firefox and screen readers are untested.
-- `node scripts/qa-interaction.mjs` (after a build): 29 click-level checks —
-  theme toggle applies, persists and follows the OS preference; the language
+- `node scripts/qa-interaction.mjs` (after a build): 36 click-level checks —
+  theme toggle applies, persists and follows the OS preference; the job-language
   drawer opens, lists all 37 registry languages, narrows on search, closes on
-  Escape, writes `?language=`, restores it on a direct visit, and the homepage
-  cards land on the same filtered view. All pass.
+  Escape, writes `?language=`, restores it on a direct visit; the homepage cards
+  land on the same filtered view; and the interface-language menu lists all three
+  UI modes and loads the same page in the chosen one. All pass.
 - Content: 12 demo jobs (two further records exist only to prove the Level C and
   draft gates), 10 Bengali guides, 20 CC0 photos, 37 flags (14 PNG + 23 drawn
   SVG), 10 original SVGs. 37 countries, 37 language codes.
@@ -101,13 +102,25 @@ instead of trusting them.
 - Header/cache policy: Vercel reads `vercel.json`; `public/_headers` only works
   on Cloudflare Pages. Keep both, edit the one for the host in use.
 
-## Two features that are easy to break
+## Features that are easy to break
 
 - **Dark mode** swaps tokens only, inside `[data-theme="dark"]` in
   `src/styles/global.css`. No component may hard-code a light-only colour.
   The theme is read from `localStorage["fiwfh_theme"]` and `prefers-color-scheme`
   by an inline script in `src/layouts/MainLayout.astro` — keep it inline or the
   page will flash on load.
+- **Two different language drawers**, do not merge them:
+  - `LanguageDrawer.astro` filters *jobs by the language they require*
+    (`?language=ja`). It lives inside the filter form and the hidden
+    `<select id="f-language">` is its state holder.
+  - `LanguageMenu.astro` (trigger) + `LanguageMenuDrawer.astro` (panel) switch
+    the *interface language* (`/`, `/bn/`, `/en/`). They are navigation links, so
+    choosing one reloads the page. The panel is rendered by `MainLayout` outside
+    `.site-header` on purpose: that element's `backdrop-filter` makes it the
+    containing block for `position: fixed` children, and a nested drawer gets
+    clipped to the header height.
+  The footer keeps `LanguageSwitcher.astro` (three inline links) so the modes
+  stay reachable without JavaScript.
 - **Language requirements** are structured data, not prose:
   `languages: [{ code, level, certificate }]` in `src/content/jobs/*`, with codes
   limited to the 37 entries in `src/data/languages.ts`. They drive the job chips,

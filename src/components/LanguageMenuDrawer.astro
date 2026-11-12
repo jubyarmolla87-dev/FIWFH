@@ -1,0 +1,132 @@
+---
+/**
+ * The interface-language drawer, rendered once per page by `MainLayout` right
+ * after the header. It is deliberately a sibling of `.site-header`: that element
+ * has `backdrop-filter`, which makes it the containing block for
+ * `position: fixed` children, so a drawer nested inside it would be clipped to
+ * the header height.
+ *
+ * These are navigation links, not filters: each one loads the same page in the
+ * other language mode, so choosing one navigates away and closes the drawer.
+ */
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { alternates, LANGS } from '../i18n/routing';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+
+// The 404 page has no per-language variants, so point at each language's home.
+const alts = alternates(path === '404' ? '' : path);
+
+/** Written in that language, the way a reader recognises it. */
+const NATIVE: Record<Lang, string> = {
+  mixed: 'বাংলা + English',
+  bn: 'বাংলা',
+  en: 'English',
+};
+
+/** Localised description shown under each option. */
+const DESC_KEY = {
+  mixed: 'langMenu.default',
+  bn: 'langMenu.bnOnly',
+  en: 'langMenu.enOnly',
+} as const;
+---
+
+<div class="drawer" id="language-menu" data-lang-menu hidden>
+  <div class="drawer-backdrop" data-lang-menu-close></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="language-menu-title">
+    <div class="drawer-head">
+      <div>
+        <h2 id="language-menu-title">{t(lang, 'langMenu.title')}</h2>
+        <p class="drawer-sub">{t(lang, 'langMenu.hint')}</p>
+      </div>
+      <button class="drawer-close" type="button" data-lang-menu-close aria-label={t(lang, 'langMenu.close')}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-list">
+      {
+        LANGS.map((code) => (
+          <a
+            class="drawer-option"
+            href={alts[code]}
+            hreflang={code === 'en' ? 'en' : 'bn-BD'}
+            aria-current={code === lang ? 'true' : undefined}
+            data-lang-option={code}
+          >
+            <span class="drawer-option-name" data-native-name>{NATIVE[code]}</span>
+            <span class="drawer-option-note">{t(lang, DESC_KEY[code])}</span>
+            {code === lang && (
+              <svg class="drawer-check" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12.5 10 17.5 19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-lang-menu]');
+  const trigger = document.querySelector<HTMLButtonElement>('[data-lang-menu-open]');
+
+  if (menu && trigger) {
+    const panel = menu.querySelector<HTMLElement>('.drawer-panel');
+    let lastFocus: HTMLElement | null = null;
+
+    function open() {
+      lastFocus = document.activeElement as HTMLElement | null;
+      menu!.removeAttribute('hidden');
+      trigger!.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('drawer-open');
+      panel?.querySelector<HTMLElement>('[aria-current="true"]')?.focus();
+    }
+
+    function close() {
+      menu!.setAttribute('hidden', '');
+      trigger!.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('drawer-open');
+      lastFocus?.focus();
+    }
+
+    trigger.addEventListener('click', () =>
+      menu.hasAttribute('hidden') ? open() : close(),
+    );
+
+    for (const el of menu.querySelectorAll('[data-lang-menu-close]')) {
+      el.addEventListener('click', close);
+    }
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== 'Tab' || !panel) return;
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button')).filter(
+        (el) => !el.hidden && el.offsetParent !== null,
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+</script>

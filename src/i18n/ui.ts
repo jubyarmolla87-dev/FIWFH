@@ -387,6 +387,30 @@ const D = {
   ],
   'drawer.close': ['ভাষার তালিকা বন্ধ করুন | Close the language list', 'ভাষার তালিকা বন্ধ করুন', 'Close the language list'],
 
+  // ------------------------------------------------------- interface language
+  // The three site languages (mixed, Bengali, English). A Bengali reader who
+  // opens an English page still has to recognise "বাংলা", so the option names
+  // themselves are always written in their own script and marked
+  // `data-native-name`; only these descriptions are translated.
+  'langMenu.title': ['ভাষা বদলান | Change language', 'ভাষা বদলান', 'Change language'],
+  'langMenu.hint': [
+    'পুরো সাইটের ভাষা বদলাবে, পেজ একই থাকবে। | The whole site changes language; you stay on this page.',
+    'পুরো সাইটের ভাষা বদলাবে, পেজ একই থাকবে।',
+    'The whole site changes language; you stay on this page.',
+  ],
+  'langMenu.open': ['ভাষা বদলান | Change the site language', 'ভাষা বদলান', 'Change the site language'],
+  'langMenu.close': [
+    'ভাষার তালিকা বন্ধ করুন | Close the language list',
+    'ভাষার তালিকা বন্ধ করুন',
+    'Close the language list',
+  ],
+  'langMenu.default': ['ডিফল্ট | Default', 'ডিফল্ট', 'Default'],
+  'langMenu.bnOnly': ['শুধু বাংলা | Bengali only', 'শুধু বাংলা', 'Bengali only'],
+  'langMenu.enOnly': ['শুধু ইংরেজি | English only', 'শুধু ইংরেজি', 'English only'],
+  'langMenu.mixedName': ['বাংলা + English', 'বাংলা + ইংরেজি', 'Bengali + English'],
+  'langMenu.bnName': ['বাংলা', 'বাংলা', 'Bengali'],
+  'langMenu.enName': ['English', 'ইংরেজি', 'English'],
+
   // ------------------------------------------------------------------ theme
   'theme.toggle': ['থিম বদলান | Toggle theme', 'থিম বদলান', 'Toggle theme'],
   'theme.toDark': ['ডার্ক মোডে দেখুন | Switch to dark mode', 'ডার্ক মোডে দেখুন', 'Switch to dark mode'],

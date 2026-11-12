@@ -12,12 +12,12 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (66 files) |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (69 files) |
 | Unit tests | ✅ 58 / 58 passing |
 | Production build | ✅ 277 pages |
 | Internal link + policy check | ✅ 14,234 links, 0 problems |
 | Visual browser testing | ✅ 156 Chromium renders (light + dark, 8 widths, 3 languages), 0 problems |
-| Interaction testing | ✅ 29 / 29 click-level checks (theme toggle + language drawer) |
+| Interaction testing | ✅ 36 / 36 click-level checks (theme toggle, job-language drawer, interface-language menu) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
 | Language requirements | ✅ Per-job chips, searchable drawer picker, homepage section |
 | Destination countries | ✅ 37 (Middle East 6, Europe 20, Asia 11) with per-country working languages |
@@ -61,6 +61,9 @@
     total) each carrying its working languages; the registry grew to 37 codes and
     the job filter became a searchable slide-in drawer; new gradient brand mark,
     hand-drawn SVG flags for the new countries (see `CHANGELOG.md` §1.4.0)
+15. **Interface-language menu** — the three UI modes moved out of the header into
+    a drawer next to the theme switch; mixed stays the default, the footer keeps
+    the inline switcher as the no-JS path (see `CHANGELOG.md` §1.4.1)
 
 ---
 
@@ -88,7 +91,8 @@ src/data/          site, regions, countries, sectors, sources, pages, images,
 src/i18n/          ui.ts, routing.ts
 src/utils/         dates, jobs, salary, search, urls, policy, content, languages
 src/components/    Header, Footer, JobCard, JobFilters, LanguageDrawer,
-                   LanguageSwitcher, Logo, VerificationBadge…
+                   LanguageMenu, LanguageMenuDrawer, LanguageSwitcher, Logo,
+                   VerificationBadge…
 src/layouts/       MainLayout, ArticleLayout
 src/views/         Home, JobsIndex, JobDetail, Region*, Country*, Sector*, Guide*, StaticPage, NotFound
 src/pages/         index.astro, [...path].astro, 404.astro, robots.txt.ts, rss.xml.ts

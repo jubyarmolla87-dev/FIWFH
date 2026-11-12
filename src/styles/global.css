@@ -463,6 +463,57 @@ main {
   display: block;
 }
 
+/* Interface-language trigger. The other two modes live in a drawer, so the
+   header gives its width to the navigation instead of a three-link pill. */
+.lang-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-menu-btn:hover {
+  background: var(--surface-sunken);
+  border-color: var(--line-strong);
+}
+
+.lang-menu-btn:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+.lang-menu-btn[aria-expanded="true"] {
+  border-color: var(--teal);
+  background: var(--teal-50);
+  color: var(--teal-900);
+}
+
+.lang-menu-icon {
+  flex: none;
+  color: var(--teal);
+}
+
+.lang-menu-label {
+  flex: none;
+}
+
+.lang-menu-chevron {
+  flex: none;
+  color: var(--muted);
+}
+
 .nav-mobile {
   border-top: 1px solid var(--line);
   background: var(--surface);
@@ -1885,6 +1936,7 @@ body.drawer-open {
   color: var(--text);
   font: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -1938,6 +1990,24 @@ body.drawer-open {
   background: transparent;
   color: var(--muted);
   font-weight: 500;
+}
+
+/* Interface-language rows: the translated description sits right of the name,
+   and the current mode gets a tick. */
+.drawer-option-note {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.drawer-check {
+  flex: none;
+  color: var(--teal-700);
+}
+
+.drawer-option[aria-current="true"] .drawer-option-name {
+  color: var(--teal-800);
 }
 
 .drawer-empty {
@@ -2623,8 +2693,8 @@ body.drawer-open {
 
 /* ------------------------------------------------------------ responsive */
 
-/* Phones: the header carries a wordmark, a three-way language switcher and a
-   menu button, so everything is tightened rather than allowed to wrap. */
+/* Phones: the header carries a wordmark, the language button, the theme button
+   and a menu button, so everything is tightened rather than allowed to wrap. */
 @media (max-width: 559px) {
   .brand {
     gap: 8px;
@@ -2659,6 +2729,17 @@ body.drawer-open {
   .theme-toggle {
     width: 38px;
     height: 38px;
+  }
+
+  .lang-menu-btn {
+    height: 38px;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 0.74rem;
+  }
+
+  .lang-menu-chevron {
+    display: none;
   }
 
   .hero-badge {
@@ -2935,6 +3016,12 @@ body.drawer-open {
 
   .lang-switch a {
     padding: 4px 7px;
+  }
+
+  .lang-menu-btn {
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 0.76rem;
   }
 }
 

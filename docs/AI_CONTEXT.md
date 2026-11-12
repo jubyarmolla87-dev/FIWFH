@@ -68,12 +68,12 @@ npm run preview      # serve dist/
 
 | Check | Result |
 |---|---|
-| `npm run check` | 0 errors / 0 warnings / 0 hints — **66 files** |
+| `npm run check` | 0 errors / 0 warnings / 0 hints — **69 files** |
 | `npm test` | **58 / 58 passing** |
 | `npm run build` | **277 pages** |
 | `npm run check:links` | **14,234 links**, 0 problems |
 | `node scripts/qa-visual.mjs` | **156 renders** (light + dark), 0 problems |
-| `node scripts/qa-interaction.mjs` | **29 / 29 checks** (theme toggle, language drawer) |
+| `node scripts/qa-interaction.mjs` | **36 / 36 checks** (theme toggle, job-language drawer, interface-language menu) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -140,13 +140,20 @@ Preserve these modes across navigation, footer, titles, descriptions, job cards,
 job details, country/region/sector pages, guides, utility pages, search, filters,
 canonical URLs and `hreflang` alternates.
 
+The mode is switched from the header button next to the theme toggle
+(`LanguageMenu.astro` opens `LanguageMenuDrawer.astro`), which lists all three
+modes and marks the current one; mixed is the default. The footer keeps the
+inline three-link switcher (`LanguageSwitcher.astro`) as the no-JS path.
+
 Never hard-code a Bengali string into an English-only page or the reverse. Use
 `src/i18n/ui.ts` (`t`, `navLabel`, `countLabel`, `daysLeftLabel`,
 `readingTimeLabel`, `jobTypeLabel`).
 
 `scripts/check-links.mjs` enforces this: Bengali text on an English page fails the
-build, with documented exemptions for guide bodies, job source titles, the language
-switcher's native names (`data-native-name`), `data-*` search attributes and `৳`.
+build, with documented exemptions for guide bodies, job source titles, the
+language names written in their own script (`data-native-name`, used by the footer
+switcher, both drawers and the interface-language menu), `data-*` search
+attributes and `৳`.
 
 ## 6. Content areas and routes
 
