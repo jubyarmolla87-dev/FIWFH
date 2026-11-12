@@ -86,9 +86,13 @@ instead of trusting them.
   and the homepage cards land on the same filtered view. All pass.
 - Content: 12 demo jobs (two further records exist only to prove the Level C and
   draft gates), 10 Bengali guides, 20 CC0 photos, 14 flags, 10 original SVGs.
-- Live site: `https://fiwfh.vercel.app` (Vercel, static). The deployed build is
-  older than `643071d`, so the live pages still lack dark mode and the language
-  filter — a redeploy is the fix, not a code change.
+- Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
+  `node scripts/qa-live.mjs` audits the real URL: routes, canonical/OG/hreflang/
+  RSS host, security headers, noindex coherence, links, renders, dark toggle and
+  language filter — 21/21 pass. It must stay green after every deploy.
+- Deployments are blocked by Vercel when the head-commit author email is not
+  linked to the Vercel/GitHub account. `git config user.email` here is
+  `jubyarmolla87@gmail.com`; changing it re-introduces "Blocked" deploys.
 - `PUBLIC_SITE_URL` must equal the real host: it feeds canonical URLs, hreflang,
   Open Graph and RSS. Default is `https://fiwfh.vercel.app`; set the env var when
   a custom domain is connected.

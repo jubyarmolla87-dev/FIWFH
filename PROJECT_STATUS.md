@@ -23,7 +23,7 @@
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `fiwfh-visual-redesign` merged into `main` |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main`) |
-| Live site | ✅ `https://fiwfh.vercel.app` up — but serving a build older than `643071d` (no dark mode / language filter yet) |
+| Live site | ✅ `https://fiwfh.vercel.app` — latest `main` build; live audit 21/21 passed |
 | Vercel config | ✅ `vercel.json` (security headers + cache); `PUBLIC_SITE_URL` still needs setting in the dashboard |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -65,7 +65,8 @@ AGENTS.md, README.md, PROJECT_STATUS.md, CHANGELOG.md
 public/            favicon.svg, og-default.png, _headers
 public/images/     20 CC0 photos (60 WebP variants), 14 flags, 10 guide SVGs
 scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
-                   make-guide-art.mjs, qa-visual.mjs, qa-interaction.mjs
+                   make-guide-art.mjs, qa-visual.mjs, qa-interaction.mjs,
+                   qa-live.mjs (+ `.vercelignore` keeps uploads small)
 tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs, i18n.test.mjs,
                    languages.test.mjs
 .github/workflows/ daily-rebuild.yml
@@ -119,10 +120,11 @@ src/content/guides/ 10 published guides
 6. **Guide articles are Bengali only.** English guide pages carry an explicit
    notice and still show the Bengali article. Translating the 10 guides is the
    next content task; nothing is auto-translated.
-7. **The live Vercel build is stale.** Redeploy from `main` and set
-   `PUBLIC_SITE_URL=https://fiwfh.vercel.app`; until then the live site shows
-   neither dark mode nor the language filter, and every canonical URL points at
-   `fiwfh.pages.dev`. See `docs/VERCEL_DEPLOYMENT_BN.md`.
+7. **Deploys require the right Git author.** Vercel blocks every deployment whose
+   head-commit author email is not linked to the Vercel/GitHub account. The
+   local `user.email` is now `jubyarmolla87@gmail.com` and the site deploys
+   automatically from `main`; if commits are made with a different identity,
+   deployments show "Blocked" again — see `docs/VERCEL_DEPLOYMENT_BN.md` §9.
 
 ---
 

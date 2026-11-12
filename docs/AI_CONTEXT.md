@@ -302,12 +302,10 @@ database connection.
 
 Still unverified or unfinished:
 
-- The live Vercel build is stale (pre-`643071d`). It has been checked only by DOM
-  inspection at one viewport width, not by the full 156-render QA.
-- Canonical, hreflang, Open Graph and RSS used to point at `fiwfh.pages.dev`
-  because `PUBLIC_SITE_URL` was unset; the source default is now
-  `https://fiwfh.vercel.app`, but the Vercel environment variable still has to
-  match and the project still has to be redeployed.
+- **Live deployment is verified.** `node scripts/qa-live.mjs https://fiwfh.vercel.app`
+  passed 21/21 checks (routes, canonical/OG/hreflang/RSS host, security headers,
+  noindex coherence, 119 links, renders at 390 and 1440 px, dark toggle and
+  language filter on the real site).
 - Visual QA is Chromium-only. Real devices, Safari, Firefox and screen readers are
   untested.
 - Lighthouse and throttled-network performance are unmeasured.

@@ -35,9 +35,10 @@ All notable changes to FIWFH are recorded here.
 - `npm run qa:interaction`: 25 / 25 checks pass (run twice).
 
 ### Known at this release
-- The live Vercel deployment still serves a build older than `643071d`, so it
-  shows neither dark mode nor the language filter. A redeploy — together with
-  setting `PUBLIC_SITE_URL` in the dashboard — is the remaining owner step.
+- The first production deploy from `main` was blocked for hours because the
+  commit-author email was not linked to the Vercel account; the local
+  `user.email` was corrected and `scripts/qa-live.mjs` now audits the live URL
+  (21/21 checks pass on `fiwfh.vercel.app`).
 
 ## [1.2.0] — 2026-11-11 — language requirements, dark mode, UX polish
 
