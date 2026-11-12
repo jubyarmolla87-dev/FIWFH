@@ -45,6 +45,13 @@
   --brand-orange-600: #ea580c;
   --brand-orange-50: #fff3e8;
   --brand-orange-100: #ffe3cc;
+  /* Label colour for the orange call-to-action. White on #f97316 measures only
+     2.80:1, below WCAG AA for normal-size text, so the button keeps its vivid
+     orange and takes a near-black navy label instead. Measured with the WCAG
+     relative-luminance formula: 6.27:1 on the #f97316 base, 4.94:1 on the
+     #ea580c hover/active, and 7.77:1 on the dark-theme #fb923c. One value
+     serves both themes, so it is deliberately not overridden below. */
+  --btn-accent-ink: #0b1a29;
   --brand-sky: #0ea5e9;
   --brand-sky-50: #e8f6fe;
 
@@ -54,6 +61,10 @@
   --header-bg: rgba(255, 255, 255, 0.94);
   /* Keyboard focus ring: dark teal on light, mint on dark. */
   --focus: #0f766e;
+  /* The ring for elements sitting on a navy panel. The dark-teal ring above is
+     only 2.48:1 against navy, so the hero, the CTA band, the community band and
+     the footer use this mint instead (9.2:1 on navy). Same value in both themes. */
+  --focus-on-dark: #5eead4;
 
   /* surfaces ------------------------------------------------------- */
   --white: #ffffff;
@@ -147,7 +158,7 @@
   --muted-strong: #a9bccd;
   --line: #22303d;
   --line-strong: #32465a;
-  --focus: #5eead4;
+  --focus: var(--focus-on-dark);
 
   --teal-50: #0b2321;
   --teal-100: #10312e;
@@ -256,6 +267,28 @@ a:hover {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
   border-radius: var(--radius-xs);
+}
+
+/* The dark panels need a ring that survives navy. The hero's white search card
+   is excluded: mint on white is only 1.48:1, so it keeps the normal ring, which is
+   already correct in both themes. */
+.hero :focus-visible,
+.cta-band :focus-visible,
+.community-band :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+/* Buttons set their own ring in section 5, later in the file and at equal
+   specificity, so the dark panels have to out-specify that rule to win. */
+.hero .btn:focus-visible,
+.cta-band .btn:focus-visible,
+.community-band .btn:focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.hero .hero-search :focus-visible {
+  outline-color: var(--focus);
 }
 
 h1,
@@ -743,19 +776,30 @@ main {
   transform: translateY(-1px);
 }
 
-/* The "leave this site and apply" action. Orange is reserved for it so it is
-   never confused with in-site navigation. */
+/* The main action on a screen: browse the jobs directory, or leave for the
+   original application. The label is near-black navy, not white, because white
+   on this orange fails WCAG AA (see --btn-accent-ink). */
 .btn-accent {
   background: var(--brand-orange);
-  color: #fff;
+  color: var(--btn-accent-ink);
   box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
 }
 
 .btn-accent:hover {
   background: var(--brand-orange-600);
-  color: #fff;
+  color: var(--btn-accent-ink);
   box-shadow: 0 6px 18px rgba(249, 115, 22, 0.34);
   transform: translateY(-1px);
+}
+
+/* Pressed: the button sits back down and loses its lift. The background stays on
+   the hover shade, which is the darker orange in the light theme and the lighter
+   one in the dark theme — both keep the label above 4.5:1. */
+.btn-accent:active {
+  background: var(--brand-orange-600);
+  color: var(--btn-accent-ink);
+  box-shadow: 0 1px 3px rgba(249, 115, 22, 0.35);
+  transform: translateY(0);
 }
 
 .btn-navy {
@@ -3587,6 +3631,15 @@ body.drawer-open {
 
   .brand-mark {
     width: 32px;
+    height: 32px;
+  }
+
+  /* A supplied PNG logo keeps its own aspect ratio on phones. This has to come
+     after .brand-mark above, which would otherwise squash a wide wordmark into a
+     32px square. No effect while the PNG is absent (the SVG fallback is square
+     by design). */
+  .brand-logo-img {
+    width: auto;
     height: 32px;
   }
 

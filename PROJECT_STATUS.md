@@ -161,11 +161,11 @@ src/content/guides/ 10 published guides
     shows those nine; the other 28 country pages keep the plain header. Adding a
     photo means adding it to `scripts/fetch-images.mjs` **and**
     `src/data/images.ts` (`countryPhoto()` has no fallback on purpose).
-11. **Orange button labels are below WCAG AA.** White on `#f97316` is ~2.8:1.
-    The automated QA measures body text only, so it does not flag this. Darkening
-    the background or using navy text would fix it.
-12. **`sharp` is undeclared.** `scripts/fetch-images.mjs` needs it, but it is not
-    in `package.json`, so the image pipeline fails on a clean `npm install`.
+11. ~~Orange button labels are below WCAG AA.~~ **Fixed in 1.6.1:** the label is
+    now `--btn-accent-ink` (`#0b1a29`), measured at 6.27:1 at rest and 4.94:1 on
+    hover/active (7.77:1 in dark mode).
+12. ~~`sharp` is undeclared.~~ **Fixed in 1.6.1:** it is a direct devDependency
+    (`^0.34.5`) and recorded in `package-lock.json`.
 
 ---
 

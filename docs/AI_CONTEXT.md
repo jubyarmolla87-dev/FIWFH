@@ -262,6 +262,11 @@ Rules when changing UI:
   Using `--navy` for text breaks dark mode.
 - Never hard-code `#fff` or a brand hex in a component; use `--surface`, `--line`,
   `--ink`, `--muted`.
+- The orange CTA (`.btn-accent`) takes its label from `--btn-accent-ink`
+  (`#0b1a29`), not white: white on `#f97316` is 2.80:1 and fails WCAG AA. Measured
+  with the dark label: 6.27:1 at rest, 4.94:1 on hover/active, 7.77:1 in dark mode.
+- On navy panels use `--focus-on-dark` for the focus ring; the normal `--focus`
+  ring is only 2.48:1 against navy. The hero's white search card keeps `--focus`.
 - Keep Bengali typography readable (line-height ≥ 1.7 for body text).
 - Check focus states, contrast, hover states, touch targets and 360px width.
 - Do not introduce a second design system.

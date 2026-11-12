@@ -73,6 +73,13 @@ stage flags live in `src/data/site.ts`; countries, regions and sectors live in
   that column's links out of line. Links inside the footer stay bilingual.
 - Orange (`btn-accent`) is the main action on a screen (browse, apply); blue
   (`btn-primary`) is an in-card action such as the search submit.
+- **The orange CTA label is `--btn-accent-ink` (`#0b1a29`), never white.** White on
+  `#f97316` is 2.80:1 and fails WCAG AA. Do not "fix" this by changing the orange:
+  the vivid background is the brand, the dark label is what makes it readable
+  (6.27:1 at rest, 4.94:1 on hover/active, 7.77:1 in dark mode).
+- **Focus rings on navy use `--focus-on-dark` (`#5eead4`).** The normal `--focus`
+  ring is only 2.48:1 against navy; the hero, CTA band, community band and footer
+  override it. The hero's white search card must keep the normal ring.
 
 ## Commands
 
