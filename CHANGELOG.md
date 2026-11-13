@@ -4,8 +4,11 @@ All notable changes to FIWFH are recorded here.
 
 ## [1.7.0] — 2026-11-13 — brand asset set, community removal, six-step process, CSP
 
-Branch `redesign/corporate-ui`. **Not committed, not merged, not deployed.** The
-live site still runs the 1.5.0 build until the owner reviews this branch.
+Released from `redesign/corporate-ui` (commit `0a3b293`), merged into `main` as
+**PR #2** (merge commit `9e27a87`) and deployed to production at
+`https://fiwfh.vercel.app`. The live deployment was verified afterwards: indexable
+metadata, sitemap, security headers, English guides, filters and the DEMO
+`noindex` behaviour all checked on the real site.
 
 ### Added
 - **All ten guides now have a real English body.** Each Bengali guide keeps its
@@ -100,8 +103,7 @@ live site still runs the 1.5.0 build until the owner reviews this branch.
 
 ## [1.6.0] — 2026-11-12 — corporate redesign, country photographs, 404 rework
 
-Branch `redesign/corporate-ui`. **Not merged into `main` and not deployed** — the
-live site still runs the 1.5.0 build until the owner approves the merge.
+Merged into `main` as **PR #1** (merge commit `43024d4`) and superseded by 1.7.0.
 
 ### Changed
 - **The homepage was rebuilt around a deep-navy hero.** The light radial-gradient
