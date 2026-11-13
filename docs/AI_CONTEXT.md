@@ -5,7 +5,7 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 11 November 2026, against `main` (numbers re-measured that day)
+> **Last verified:** 14 November 2026, against `main` at `3e11f3b` (v1.8.0 released)
 
 ---
 
@@ -60,20 +60,27 @@ npm run check        # Astro + TypeScript diagnostics
 npm test             # unit tests
 npm run build        # static build into dist/
 npm run check:links  # links, language leaks, img alt, number grammar
-node scripts/qa-visual.mjs   # Playwright renders + screenshots + QA_REPORT.md
+npm run qa:visual    # Playwright renders + screenshots + QA_REPORT.md
+npm run qa:interaction  # theme toggle, header language menu, filters
+npm run qa:cross     # Chromium + Firefox + WebKit
+npm run qa:live      # audit the deployed URL (needs network)
+npm run verify:sources  # re-open every published job's source URL
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`redesign/corporate-ui`, 12 November 2026)
+### Last verified run (`main` at `3e11f3b`, 14 November 2026)
 
 | Check | Result |
 |---|---|
-| `npm run check` | 0 errors / 0 warnings / 0 hints — **67 files** |
-| `npm test` | **59 / 59 passing** |
-| `npm run build` | **280 pages** |
-| `npm run check:links` | **41,406 links**, 0 problems |
-| `node scripts/qa-visual.mjs` | **156 renders** (light + dark), 0 problems |
-| `node scripts/qa-interaction.mjs` | **42 / 42 checks** (theme toggle, header language menu: 3 UI modes + 37 job languages with flags) |
+| `npm run check` | 0 errors / 0 warnings / 0 hints — **76 files** |
+| `npm test` | **68 / 68 passing** |
+| `npm run build` | **382 pages** |
+| `npm run check:links` | **73,748 links** across 382 files, 0 problems |
+| `npm run qa:visual` | **237 renders** (light + dark), 0 problems |
+| `npm run qa:interaction` | **42 / 42 checks** (theme toggle, header language menu: 3 UI modes + 46 job languages with flags) |
+| `npm run qa:cross` | **54 renders** in Chromium, Firefox and WebKit, 0 problems |
+| `npm run qa:live` | **28 / 28 checks** against `https://fiwfh.vercel.app` |
+| `npm run verify:sources` | **3 / 3** published job sources answered HTTP 200 |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -143,7 +150,7 @@ canonical URLs and `hreflang` alternates.
 The mode is switched from the header button next to the theme toggle
 (`LanguageMenu.astro` opens `LanguageMenuDrawer.astro`). That one drawer has two
 sections: **site language** (the three modes, current one marked, mixed default)
-and **job language** (all 37 registry languages, each with the flags of the
+and **job language** (all 46 registry languages, each with the flags of the
 countries that use it and a link to `/jobs/?language=xx`). The footer keeps the
 inline three-link switcher (`LanguageSwitcher.astro`) as the no-JS path.
 
@@ -158,12 +165,21 @@ switcher and the header language drawer), `data-*` search attributes and `৳`.
 
 ## 6. Content areas and routes
 
-Home · Jobs · Job details · Regions (Middle East, Europe, Asia) · Countries ·
-Sectors · Guides · Guide details · Resources · About · Disclaimer · Privacy ·
-Terms · Help · Contact · Report · Verified · custom 404.
+Home · Jobs · Job details · Regions (7: Middle East, Europe, Asia, North
+America, Oceania, Africa, Latin America) · Countries (61) · Sectors · Guides ·
+Guide details · Resources · Community · My Profile · About · Disclaimer ·
+Privacy · Terms · Help · Contact · Report · Verified · custom 404.
 
-280 static pages in total. Confirm the current route list from `src/pages/` and
+382 static pages in total. Confirm the current route list from `src/pages/` and
 `dist/` before changing routing.
+
+**Community and My Profile are permanent pages** (added in 1.8.0). `/community/`
+is indexable; `/profile/` is `noindex, nofollow` and excluded from the sitemap.
+Neither has a login, an account, a form that stores data, or a social link — the
+WhatsApp/Telegram cards say "Coming Soon" on purpose. `src/data/community.ts` is
+the single source for those channel URLs, and they are `null` until the owner
+supplies real ones; `tests/community.test.mjs` only allows `wa.me`,
+`chat.whatsapp.com` and `t.me`.
 
 ## 7. Job publication and visibility rules
 
@@ -193,9 +209,14 @@ does not make a listing publishable.
 - Expired listings are removed from listings and from the sitemap.
 - Preview mode uses `noindex, nofollow` and generates no sitemap.
 - Never expose private contact details, internal review notes or draft content.
-- `JobPosting` JSON-LD is emitted only for complete, real, eligible jobs. Currently
-  there are none, so the built output contains zero `JobPosting` blocks — that is
-  correct, not a bug.
+- `JobPosting` JSON-LD is emitted only for complete, real, eligible jobs. Three
+  Canada Job Bank listings are published and carry it; the 12 demo records never
+  do.
+- A job may only be published when its `eligibility` is evidenced:
+  `explicitly-open` or `unclear` with recorded `eligibilityEvidence`, never
+  `restricted`. `qualificationLevel` likewise needs `qualificationEvidence`.
+- A posting republished by a licensed third-party agency is rejected even when
+  the employer is named — see `docs/job-research/2026-11-14-canada-jobbank.md`.
 
 Detailed policy: `docs/VERIFICATION_POLICY_BN.md`.
 
@@ -204,8 +225,9 @@ Detailed policy: `docs/VERIFICATION_POLICY_BN.md`.
 ```text
 src/
   content/jobs/       one Markdown file per job
-  content/guides/     guide articles
-  data/               site, regions, countries, sectors, sources, pages, images, languages
+  content/guides/     Bengali guide articles
+  content/guides-en/  English guide articles (optional, mirrors a Bengali slug)
+  data/               site, regions, countries, sectors, sources, pages, images, languages, community
   i18n/               ui.ts (dictionary), routing.ts
   utils/              dates, jobs, salary, search, urls, policy, content, languages
   components/         Header, Footer, JobCard, JobFilters, VerificationBadge…
@@ -213,9 +235,10 @@ src/
   views/              page-level components
   pages/              index, [...path], 404, robots.txt, rss.xml
   styles/             global.css (whole design system)
+public/brand/         fiwfh-mark.svg — the one logo source
 public/images/        photos (WebP), flags, guide SVGs — all local
-scripts/              fetch-images, make-guide-art, check-links, qa-visual
-docs/                 Bengali documentation + screenshots/ + QA_REPORT.md
+scripts/              fetch-images, make-guide-art, check-links, qa-visual, qa-live
+docs/                 Bengali documentation + screenshots/ + QA_REPORT.md + reports/
 tests/                node:test suites
 .cache/               downloaded image originals (gitignored, never deployed)
 ```
@@ -227,34 +250,42 @@ This is a guide, not a full inventory.
 - One light editorial design system, navy `#12304A` + teal `#0F766E`, plus the
   corporate accents `--brand-blue` / `--brand-purple` / `--brand-orange` /
   `--brand-sky`, all as CSS custom properties in `src/styles/global.css`.
+  v1.8.0 added its surfaces in an additive `v18-` section at the end of the file;
+  earlier rules were not rewritten.
+- **The logo is one SVG** (`public/brand/fiwfh-mark.svg`): deep-navy tile, white
+  globe, orange arrow. Favicon, Apple touch icon, manifest icons and the social
+  card are all generated from it. Do not reintroduce the 1.7.0 gradient badge.
 - **The hero is a deep navy panel in both themes** (`linear-gradient(158deg,
-  #0b2237 → #1b4062)` with two glows and a horizon line). Its white search card,
-  translucent badge, outline button and chips are styled for that dark ground —
-  do not move the hero back onto the page background.
+  #0b2237 → #1b4062)` with two glows and a horizon line). Its search card is a
+  real `GET` form posting to `/jobs/`.
 - **Header order is fixed:** Home, Jobs, Countries, Regions, Sectors, Guides,
-  Resources, Community, About FIWFH (Home first, desktop row from 1024px).
+  Resources, Community, About FIWFH — plus a search `<dialog>` trigger and a
+  **My Profile** action button. At 1280px it is one row of 10 links; 1024–1279px
+  collapses the tail into a "More" disclosure; below that a hamburger panel.
 - **Every page type opens with the same panel:** `.page-head` (`.with-media` when
   a photo exists) for country/region/sector/static pages, `.article-head` for
   guides, `.nf-card` for 404.
 - 29 CC0 photographs — 20 shared (hero, regions, sectors) and **9 country
-  photographs, one per promoted destination** — 39 flag files (14 PNG from
-  flagcdn, 25 hand-drawn SVG — including Bangladesh, shown for the Bengali row of
-  the language menu) and 10 original SVG guide illustrations, all stored locally.
-  Nothing is hotlinked; `docs/IMAGE_ASSET_SOURCES.md` records every source and
-  licence. `countryPhoto(id)` returns `undefined` instead of a fallback, so a
-  destination card can never show another country's picture.
+  photographs, one per promoted destination** — plus **63 flag files** (38
+  public-domain PNGs from flagcdn `w160`, 25 hand-drawn SVGs) and 10 original SVG
+  guide illustrations, all stored locally. Nothing is hotlinked;
+  `docs/IMAGE_ASSET_SOURCES.md` records every source and licence.
+  `countryPhoto(id)` returns `undefined` instead of a fallback; `regionPhoto(id)`
+  does the same, so the 4 new regions without their own photo render a navy globe
+  panel instead of borrowing another region's image.
 - **Dark mode** exists: `[data-theme="dark"]` swaps tokens only; the toggle lives in
   the header and persists in `localStorage["fiwfh_theme"]`, falling back to
   `prefers-color-scheme`. A no-flash inline script in `MainLayout` sets the theme
   before first paint.
 - **Language requirements** exist: each job carries
-  `languages: [{ code, level, certificate }]` from `src/data/languages.ts` (37
+  `languages: [{ code, level, certificate }]` from `src/data/languages.ts` (46
   entries), shown as chips on cards and detail pages, as the job-language half of
   the header language menu (each with country flags) leading to
   `/jobs/?language=ja`, and as a "Popular languages" section on the home page.
-- **Countries carry their languages**: `src/data/countries.ts` lists 37 countries,
-  each with the `languages` a worker is expected to use there; country pages link
-  each language to the filtered job list. A unit test keeps every code valid.
+- **Countries carry their languages**: `src/data/countries.ts` lists 61 countries
+  in 7 regions, each with the `languages` a worker is expected to use there;
+  country pages link each language to the filtered job list. A unit test keeps
+  every code valid and every flag file present.
 
 Rules when changing UI:
 
@@ -271,11 +302,13 @@ Rules when changing UI:
 - Check focus states, contrast, hover states, touch targets and 360px width.
 - Do not introduce a second design system.
 
-Key documents: `PROJECT_STATUS.md`, `CHANGELOG.md`, `docs/REDESIGN_REPORT_BN.md`,
+Key documents: `PROJECT_STATUS.md`, `CHANGELOG.md`,
+`docs/reports/FIWFH-v1.8.0-final-report.md`, `docs/REDESIGN_REPORT_BN.md`,
 `docs/BETA_TESTING_BN.md`, `docs/FUTURE_UPDATES_BN.md`,
 `docs/THEME_AND_LANGUAGES_BN.md`, `docs/IMAGE_ASSET_SOURCES.md`,
-`docs/VERIFICATION_POLICY_BN.md`, `docs/screenshots/QA_REPORT.md`,
-`docs/CLOUDFLARE_DEPLOYMENT_BN.md`, `docs/TECHNICAL_LIMITATIONS.md`.
+`docs/VERIFICATION_POLICY_BN.md`, `docs/job-research/2026-11-14-canada-jobbank.md`,
+`docs/screenshots/QA_REPORT.md`, `docs/CLOUDFLARE_DEPLOYMENT_BN.md`,
+`docs/TECHNICAL_LIMITATIONS.md`.
 
 ## 11. Workflow for AI assistants
 
@@ -314,12 +347,18 @@ Recorded history:
 - `5559f56` — Visual redesign: design system, CC0 photography, 105-render QA
 - `f1b8995` — Harden JSON-LD output and record dependency advisories
 - `643071d` — Language requirements, dark mode and UX polish
+- `8195006` — 1.8.0 regions/countries/languages/flags/schema
+- `18c53af` — 1.8.0 brand, homepage, header, Community/Profile
+- `cf8c79b` — 1.8.0 real jobs, guide 11, filters, release metadata
+- `a70fd90` — stop tracking the owner's local chat dump
+- `3e11f3b` — **PR #4** merges `release/v1.8.0` into `main` (v1.8.0 shipped)
+- `ced6488` — v1.8.0 final report and live production screenshots
 
-`main` is the default branch and auto-deploys to Vercel. `redesign/corporate-ui`
-carries the 1.6.0 corporate redesign and is **deliberately unmerged and
-undeployed** until the owner approves it. Git Credential Manager holds the token in
-Windows Credential Manager, so `git push` needs no token in the URL. `.git/config`
-contains no secret.
+`main` is the default branch and auto-deploys to Vercel. `release/v1.8.0` was
+merged as PR #4 and `backup/pre-1.8.0` (`00e0462`) keeps the pre-release state.
+`redesign/corporate-ui` still exists and is intentionally left unmerged. Git
+Credential Manager holds the token in Windows Credential Manager, so `git push`
+needs no token in the URL. `.git/config` contains no secret.
 
 Before any deployment change: `git status`, `git branch --show-current`,
 `git log -5 --oneline`, `git remote -v`.
@@ -336,15 +375,26 @@ database connection.
 Still unverified or unfinished:
 
 - **Live deployment is verified.** `node scripts/qa-live.mjs https://fiwfh.vercel.app`
-  passed 22/22 checks (routes, canonical/OG/hreflang/RSS host, security headers,
-  noindex coherence, 119 links, renders at 390 and 1440 px, dark toggle and the
-  header language menu — 3 UI modes + 37 job languages with flags — on the real
-  site).
-- Visual QA is Chromium-only. Real devices, Safari, Firefox and screen readers are
-  untested.
+  passed 28/28 checks (routes, 404, canonical/OG/hreflang/RSS host, security
+  headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 342
+  sitemap URLs excluding `/profile/`, 160 crawled links, renders at 390 and 1440
+  px, dark toggle and the header language menu — 3 UI modes + 46 job languages
+  with flags — on the real site).
+- Visual QA is Chromium-first; `qa:cross` covers Firefox and WebKit, but real
+  devices and screen readers are untested.
 - Lighthouse and throttled-network performance are unmeasured.
-- Guide articles are Bengali only; English pages show an explicit notice.
-- All 12 job records are demo records.
+- All 11 guides have a Bengali and an English body (`src/content/guides-en/`
+  mirrors `src/content/guides/`). A missing English body falls back to the Bengali
+  article with an explicit notice, and the "Bengali only" badge only appears then.
+- 3 real Canada jobs and 12 demo records are public. Demo records carry a visible
+  demo label and never emit `JobPosting`.
+- 4 of the 7 regions (North America, Oceania, Africa, Latin America) have no
+  region photograph yet and render the navy globe panel.
+- Community has no WhatsApp/Telegram link yet; the cards say "Coming Soon".
+- There are no accounts: `/profile/` is a static, `noindex` page that explains
+  this — it stores nothing and has no login.
+- The CSP still contains `'unsafe-inline'`; do not describe the site as
+  security-certified.
 - `npm audit` reports 5 build-time advisories (documented in
   `docs/TECHNICAL_LIMITATIONS.md`); the only fix is a major Astro upgrade.
 

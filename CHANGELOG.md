@@ -5,8 +5,10 @@ All notable changes to FIWFH are recorded here.
 ## [1.8.0] - 2026-11-14 - corporate redesign, new brand, 7 regions / 61 countries, first real jobs
 
 Released from `release/v1.8.0` (branched from `origin/main` at `00e0462`;
-`backup/pre-1.8.0` keeps that commit). Full detail and the QA numbers are in
-`docs/reports/FIWFH-v1.8.0-final-report.md`.
+`backup/pre-1.8.0` keeps that commit), merged into `main` as **PR #4** (merge
+commit `3e11f3b`) and deployed to production at `https://fiwfh.vercel.app`. The
+final report and live screenshots were committed afterwards as `ced6488`. Full
+detail and the QA numbers are in `docs/reports/FIWFH-v1.8.0-final-report.md`.
 
 ### Added
 - **A new brand mark.** `public/brand/fiwfh-mark.svg` is redrawn as a deep-navy
@@ -77,12 +79,15 @@ Released from `release/v1.8.0` (branched from `origin/main` at `00e0462`;
 
 ### Verification
 - `npm test`: **68 / 68** (was 62).
-- `npm run check`: 0 errors, 0 warnings, 0 hints across 79 files.
+- `npm run check`: 0 errors, 0 warnings, 0 hints across 76 files.
 - `npm run build`: **382 pages** (was 280).
 - `npm run qa:visual`: **237 renders**, 0 problems.
 - `npm run qa:interaction`: 42 / 42 checks.
 - `npm run qa:cross`: 54 renders across Chromium, Firefox and WebKit, 0 problems.
 - `npm run check:links`: 382 files, 73,748 internal links, 0 problems.
+- `npm run qa:live`: **28 / 28** checks against the deployed site, including
+  `/profile/` staying `noindex`, `/community/` being indexable, and the 342-URL
+  sitemap excluding `/profile/`.
 - `npm run verify:sources`: all three published sources answered 200 inside the
   review window.
 

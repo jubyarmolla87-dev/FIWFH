@@ -11,6 +11,7 @@
  */
 
 import { chromium } from 'playwright';
+import { LANGUAGES } from '../src/data/languages.ts';
 
 const BASE = (process.argv[2] ?? 'https://fiwfh.vercel.app').replace(/\/$/, '');
 const HOST = new URL(BASE).host;
@@ -41,6 +42,17 @@ async function surfaceChecks() {
     '/guides/',
     '/en/guides/01-official-cost-check/',
     '/en/jobs/demo-nurse-japan/',
+    /* Added in 1.8.0: the permanent pages, a new region, a new country, a real
+       published job and the new guide. */
+    '/community/',
+    '/bn/community/',
+    '/en/community/',
+    '/profile/',
+    '/en/profile/',
+    '/regions/north-america/',
+    '/countries/canada/',
+    '/jobs/canada-baker-bliss-gourmet/',
+    '/en/guides/11-canada-jobbank/',
     '/rss.xml',
     '/robots.txt',
   ];
@@ -125,6 +137,52 @@ async function indexingChecks() {
     'demo labelling is visible while demo records are published',
     /demo/i.test(body),
     noindex ? 'demo mode' : 'check manually',
+  );
+
+  /* The permanent pages added in 1.8.0 make promises about indexing: Profile is
+     reachable but never indexed, Community is a real indexable page. */
+  const profile = await get('/profile/');
+  const profileRobots = (
+    profile.body.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? ''
+  ).toLowerCase();
+  check(
+    'the profile page is served but stays noindex',
+    profile.status === 200 && profileRobots.includes('noindex'),
+    `status=${profile.status} robots=${profileRobots || 'none'}`,
+  );
+
+  const community = await get('/community/');
+  check(
+    'the community page is a real indexable page',
+    community.status === 200 && community.body.length > 5000,
+    `status=${community.status} bytes=${community.body.length}`,
+  );
+
+  /* A preview deployment has no sitemap on purpose, so nothing below applies. */
+  if (!hasSitemap) return;
+
+  let urls = [];
+  const child = sitemap.body.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  if (child) {
+    const { body: xml } = await get(new URL(child).pathname);
+    urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  }
+  check('the sitemap lists URLs', urls.length > 100, `${urls.length} URLs`);
+  check(
+    'the sitemap excludes /profile/',
+    !urls.some((u) => /\/profile\/$/.test(u)),
+    urls.filter((u) => u.includes('/profile')).join(', '),
+  );
+  check(
+    'the sitemap includes the permanent community page',
+    urls.some((u) => /\/community\/$/.test(u)),
+    '',
+  );
+  check(
+    'the sitemap includes the published Canada job and a new region',
+    urls.some((u) => u.includes('/jobs/canada-baker-bliss-gourmet/')) &&
+      urls.some((u) => u.includes('/regions/north-america/')),
+    '',
   );
 }
 
@@ -240,13 +298,13 @@ async function browserChecks(browser) {
     (els) => els.length,
   );
   check(
-    'the language menu opens with all three modes, 37 job languages and flags',
+    `the language menu opens with all three modes, ${LANGUAGES.length} job languages and flags`,
     menu &&
       modes.length === 3 &&
       modes.join(' ') === 'mixed=/ bn=/bn/ en=/en/' &&
-      jobLanguages === 37 &&
-      flagMarks >= 37,
-    `open=${menu} modes=${modes.join(' ')} languages=${jobLanguages} flags=${flagMarks}`,
+      jobLanguages === LANGUAGES.length &&
+      flagMarks >= LANGUAGES.length,
+    `open=${menu} modes=${modes.join(' ')} languages=${jobLanguages}/${LANGUAGES.length} flags=${flagMarks}`,
   );
   await page.keyboard.press('Escape');
 

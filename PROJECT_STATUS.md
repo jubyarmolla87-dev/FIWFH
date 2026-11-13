@@ -12,13 +12,14 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (79 files) |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (76 files) |
 | Unit tests | ✅ 68 / 68 passing |
 | Production build | ✅ 382 pages |
 | Internal link + policy check | ✅ 73,748 links, 0 problems |
 | Visual browser testing | ✅ 237 Chromium renders (light + dark, 8 widths, 3 languages, 16 page types), 0 problems |
 | Interaction testing | ✅ 42 / 42 click-level checks (theme toggle, header language menu, filters) |
 | Cross-browser testing | ✅ 1.8.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Live deployment audit | ✅ 1.8.0: `npm run qa:live` — 28 / 28 checks against `https://fiwfh.vercel.app` (routes, headers, `/profile/` noindex, `/community/` indexable, 342-URL sitemap excluding `/profile/`, links, 390/1440 renders, dark mode, language menu) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
@@ -33,7 +34,7 @@
 | Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP and a tested CSP (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 1.8.0 released from `release/v1.8.0`, branched from `main` at `00e0462`, with `backup/pre-1.8.0` holding that commit |
-| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main` = `9e27a87`) |
+| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main` = `ced6488`) |
 | Live site | ✅ `https://fiwfh.vercel.app` — 1.8.0 production deployment, verified live (indexable metadata, canonical + hreflang, sitemap without `/profile/`, 7 regions, 3 real jobs, security headers) |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
@@ -89,6 +90,15 @@
     review package were produced (see `CHANGELOG.md` §1.7.0,
     `docs/BRAND_LOGO_BN.md`, `docs/SECURITY_AUDIT_BN.md`,
     `docs/job-research/2026-11-13-verified-candidates.md`).
+19. **1.8.0 release** — new globe-and-arrow brand mark, corporate homepage,
+    header search dialog, permanent Community and My Profile pages, 24 new
+    countries in four new regions (61 countries / 7 regions), 9 new languages
+    (46 codes), eligibility + qualification schema with mandatory evidence, three
+    real Canada Job Bank listings, guide 11 in Bengali and English, and a live
+    audit extended to 28 checks. Released from `release/v1.8.0` as **PR #4**
+    (merge commit `3e11f3b`), report committed as `ced6488` (see
+    `CHANGELOG.md` §1.8.0, `docs/reports/FIWFH-v1.8.0-final-report.md`,
+    `docs/job-research/2026-11-14-canada-jobbank.md`).
 
 ---
 
@@ -102,9 +112,9 @@ public/            favicon.svg, favicon-32.png, apple-touch-icon.png,
                    site.webmanifest, og-default.png, _headers
 public/brand/      fiwfh-mark.svg (canonical), fiwfh-mark-compact.svg,
                    fiwfh-mark-192.png, fiwfh-mark-512.png
-public/images/     29 CC0 photos (20 shared + 9 country photographs; 87 WebP
-                   variants), 39 flag files (14 PNG + 25 hand-drawn SVG),
-                   10 guide SVGs
+public/images/     29 CC0 photos (20 shared + 9 country photographs; 89 WebP
+                   variants), 63 flag files (38 PNG + 25 hand-drawn SVG),
+                   11 guide SVGs
 scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
                    make-flags.mjs, make-guide-art.mjs, make-brand-assets.mjs,
                    verify-job-sources.mjs, qa-visual.mjs, qa-interaction.mjs,

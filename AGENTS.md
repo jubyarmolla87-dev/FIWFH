@@ -52,9 +52,17 @@ stage flags live in `src/data/site.ts`; countries, regions and sectors live in
 
 - **Header order is fixed:** Home, Jobs, Countries, Regions, Sectors, Guides,
   Resources, Community, About FIWFH. Home is first and immediately left of Jobs;
-  there is no second Home in the footer, a floating button or anywhere else. The
-  desktop row appears at `min-width: 1024px`; below that the hamburger panel
-  closes on a link, Escape, resize and its own X.
+  there is no second Home in the footer, a floating button or anywhere else. At
+  `min-width: 1280px` the ten links sit on one row; 1024–1279px moves the tail
+  into a "More" disclosure; below that the hamburger panel closes on a link,
+  Escape, resize and its own X. A search `<dialog>` trigger and the **My Profile**
+  action button sit at the end of the row.
+- **Community and My Profile are permanent.** `/community/` is indexable and
+  `/profile/` is `noindex, nofollow` (excluded from the sitemap). Neither has a
+  login, an account, a stored form or an invented social link; the WhatsApp and
+  Telegram cards say "Coming Soon". Channel URLs come only from
+  `src/data/community.ts`, and `tests/community.test.mjs` restricts them to
+  `wa.me`, `chat.whatsapp.com` and `t.me`.
 - **The hero is a deep navy panel in both themes** (`linear-gradient(158deg,
   #0b2237 → #1b4062)` plus two glows and a horizon line). Do not put it back on
   the page background: the white search card, the translucent badge, the outline
@@ -62,6 +70,8 @@ stage flags live in `src/data/site.ts`; countries, regions and sectors live in
 - **One photograph per promoted destination.** `countryPhoto(id)` returns
   `undefined` rather than a fallback, and the homepage renders a card only for
   countries that have their own photo. Never let two country cards share an image.
+  `regionPhoto(id)` behaves the same way: the four regions added in 1.8.0 without
+  their own photo render a navy globe panel, never another region's picture.
 - **Every page type opens with the same panel:** `.page-head` (with `.with-media`
   when there is a photo) for country/region/sector/static pages, `.article-head`
   for guides, `.nf-card` for 404. A new page type should reuse one of them.
@@ -90,49 +100,52 @@ npm run preview    # serve the built site
 npm run check      # Astro + TypeScript diagnostics (must be 0 errors)
 npm test           # unit tests (must all pass)
 npm run check:links # post-build integrity + policy checks
-npm run qa:visual  # 156 real Chromium renders + screenshots in docs/screenshots
-npm run qa:interaction # 42 click-level checks: theme toggle, language menu
+npm run qa:visual  # 237 real Chromium renders + screenshots in docs/screenshots
+npm run qa:interaction # 42 click-level checks: theme toggle, language menu, filters
+npm run qa:cross   # 54 renders in Chromium, Firefox and WebKit
+npm run qa:live    # audit the deployed URL (needs network)
+npm run verify:sources # re-open every published job's source URL
 npm run og         # regenerate public/og-default.png
 ```
 
 ## Before declaring work finished
 
 Run all four: `npm run check`, `npm test`, `npm run build`, `npm run check:links`.
-Never claim a deployment happened unless it actually did.
+When UI is involved also run `npm run qa:visual` and `npm run qa:interaction`; after
+a deploy run `npm run qa:live`. Never claim a deployment happened unless it
+actually did.
 
-## Verified state (2026-11-12, `redesign/corporate-ui`)
+## Verified state (2026-11-14, `main` at `3e11f3b`, v1.8.0)
 
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
-- `npm run check`: 67 files, 0 errors, 0 warnings, 0 hints.
-- `npm test`: 59 / 59 passing.
-- `npm run build`: 280 pages.
-- `npm run check:links`: 280 HTML files, 41,406 internal links, 0 problems.
-- `node scripts/qa-visual.mjs`: 156 Chromium renders at 360/375/390/414/768/
-  1024/1366/1440 px, in all three language modes, light and dark; 0 problems,
-  body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
-  Chromium only — real devices, Safari, Firefox and screen readers are untested.
-- `node scripts/qa-interaction.mjs` (after a build): 42 click-level checks —
-  theme toggle applies, persists and follows the OS preference; the header
-  language menu opens, lists the three UI modes and all 37 job languages with
-  country flags (or a globe where no destination country lists the language),
-  narrows on search, closes on Escape, marks the active `?language=`, and both
-  halves navigate correctly (UI mode reloads the same page; a job language opens
-  `/jobs/?language=xx` pre-filtered with a chip that clears just that filter).
-  All pass.
-- Content: 12 demo jobs (two further records exist only to prove the Level C and
-  draft gates), 10 Bengali guides, 29 CC0 photos (20 shared + 9 country
-  photographs), 39 flag files (14 PNG + 25 drawn SVG, including Bangladesh for the
-  Bengali row), 10 original SVGs. 37 countries, 37 language codes.
+- `npm run check`: 76 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 68 / 68 passing.
+- `npm run build`: 382 pages.
+- `npm run check:links`: 382 HTML files, 73,748 internal links, 0 problems.
+- `npm run qa:visual`: 237 Chromium renders at 360/375/390/414/768/1024/1366/1440
+  px, across 16 page types, in all three language modes, light and dark; 0
+  problems, body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
+- `npm run qa:interaction` (after a build): 42 click-level checks — theme toggle
+  applies, persists and follows the OS preference; the header language menu opens,
+  lists the three UI modes and all 46 job languages with country flags (or a globe
+  where no destination country lists the language), narrows on search, closes on
+  Escape, marks the active `?language=`, and both halves navigate correctly. All
+  pass.
+- `npm run qa:cross`: 54 renders in Chromium, Firefox and WebKit; 0 problems.
+  Real devices and screen readers remain untested.
+- Content: 3 real Canada jobs (published, with `JobPosting`) + 12 demo jobs (two
+  further records exist only to prove the Level C and draft gates), 11 Bengali
+  guides (guide 11 also has an English body), 29 CC0 photos (20 shared + 9 country
+  photographs), 63 flag files (38 PNG from flagcdn + 25 drawn SVG, including
+  Bangladesh for the Bengali row), 10 original SVGs. 61 countries in 7 regions,
+  46 language codes.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
-  `node scripts/qa-live.mjs` audits the real URL: routes, canonical/OG/hreflang/
-  RSS host, security headers, noindex coherence, links, renders, dark toggle and
-  the header language menu (3 modes + 37 job languages + flags) - 22/22 pass. It
-  must stay green after every deploy.
-- **The live site still serves 1.5.0.** The 1.6.0 corporate redesign lives on
-  `redesign/corporate-ui` and must not be merged into `main` (which auto-deploys)
-  without the owner's explicit approval.
+  `node scripts/qa-live.mjs` audits the real URL: 28/28 pass, including
+  `/profile/` staying `noindex`, `/community/` being indexable, the 342-URL
+  sitemap excluding `/profile/`, and the three published Canada jobs. It must stay
+  green after every deploy.
 - Deployments are blocked by Vercel when the head-commit author email is not
   linked to the Vercel/GitHub account. `git config user.email` here is
   `jubyarmolla87@gmail.com`; changing it re-introduces "Blocked" deploys.
@@ -141,6 +154,8 @@ instead of trusting them.
   a custom domain is connected.
 - Header/cache policy: Vercel reads `vercel.json`; `public/_headers` only works
   on Cloudflare Pages. Keep both, edit the one for the host in use.
+- The CSP still contains `'unsafe-inline'`. Never describe the site as
+  security-certified.
 
 ## Features that are easy to break
 
@@ -154,7 +169,7 @@ instead of trusting them.
   is the panel it opens, with:
   - *Site language* — the three interface modes (`/`, `/bn/`, `/en/`) as a
     segmented control. They are navigation links, so choosing one reloads.
-  - *Job language* — all 37 codes from `src/data/languages.ts`, each with the
+  - *Job language* — all 46 codes from `src/data/languages.ts`, each with the
     flags of the countries that use it (`countriesForLanguage()` in
     `src/data/countries.ts`), its job count, and a link to
     `/jobs/?language=xx`. This replaced the old `LanguageDrawer.astro` filter,
@@ -168,19 +183,23 @@ instead of trusting them.
   without JavaScript.
 - **Language requirements** are structured data, not prose:
   `languages: [{ code, level, certificate }]` in `src/content/jobs/*`, with codes
-  limited to the 37 entries in `src/data/languages.ts`. They drive the job chips,
+  limited to the 46 entries in `src/data/languages.ts`. They drive the job chips,
   the `?language=xx` header-menu links and the homepage "Popular languages"
   section. Adding a language means adding it to that registry first.
 - **Country ↔ language pairs** live in `src/data/countries.ts` (`languages: [...]`
   per country). Country pages link each language into `/jobs/?language=xx`, and
   `tests/countries.test.mjs` fails on an unknown code, a duplicate country or a
   missing flag file.
-- **Flags** come from two places: 14 PNG files from flagcdn for the original
-  countries, and 25 hand-drawn SVGs (`node scripts/make-flags.mjs`) for the ones
-  added later plus Bangladesh, which the language menu shows for the Bengali row
-  even though Bangladesh is not a destination country. `flagSrc()` in
-  `src/data/images.ts` chooses per code and falls back to `_generic.svg`, so a new
-  country can never ship a broken image.
+- **Flags** come from two places: 38 PNG files from flagcdn (the 14 original
+  countries plus the 24 added in 1.8.0), and 25 hand-drawn SVGs
+  (`node scripts/make-flags.mjs`) including Bangladesh, which the language menu
+  shows for the Bengali row even though Bangladesh is not a destination country.
+  `flagSrc()` in `src/data/images.ts` chooses per code and falls back to
+  `_generic.svg`, so a new country can never ship a broken image.
+- **Region IDs drive the job schema.** `src/content.config.ts` derives its region
+  enum from `REGION_IDS` in `src/data/regions.ts`, so adding a region cannot leave
+  the Zod schema stale. The 1.8.0 regions are `middle-east`, `europe`, `asia`,
+  `north-america`, `oceania`, `africa`, `latin-america`.
 
 ## Where the detail lives
 

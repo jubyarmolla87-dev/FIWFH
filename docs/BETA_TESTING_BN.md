@@ -5,6 +5,14 @@
 **ব্রাঞ্চ:** `fiwfh-visual-redesign`
 **পরিবেশ:** Windows, Node.js 26, Astro 5, Playwright 1.65 + Chromium 158
 
+> **হালনাগাদ (2026-11-14, v1.8.0):** এই রিপোর্টটি ১.৬.০-এর সময়কার ঐতিহাসিক
+> রেকর্ড — নিচের সংখ্যাগুলো (৬১ ফাইল, ৪৮ টেস্ট, ২০৮ পেজ, ১৫৬ রেন্ডার) তখনকার।
+> বর্তমান অবস্থা: `npm run check` ৭৬ ফাইল ০/০/০, `npm test` **৬৮ / ৬৮**,
+> `npm run build` **৩৮২ পেজ**, `npm run check:links` **৭৩,৭৪৮ লিংক**,
+> `npm run qa:visual` **২৩৭ রেন্ডার**, `npm run qa:cross` **৫৪ রেন্ডার**,
+> `npm run qa:live` **২৮ / ২৮**। সর্বশেষ ফলাফল:
+> [`docs/reports/FIWFH-v1.8.0-final-report.md`](reports/FIWFH-v1.8.0-final-report.md)।
+
 ---
 
 ## ১. সংক্ষেপে ফলাফল

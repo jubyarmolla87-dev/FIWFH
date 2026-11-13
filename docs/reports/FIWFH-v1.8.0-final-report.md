@@ -151,6 +151,7 @@ Canada Job Bank, 2026-11-14-এ লাইভ দেখা হয়েছে:
 | `npm run qa:interaction` | **42 / 42** check pass |
 | `npm run qa:cross` | **54 renders** — Chromium, Firefox, WebKit — 0 problem |
 | `npm run check:links` | 382 file, **73,748** internal link, 0 problem |
+| `npm run qa:live` | **28 / 28** check pass (লাইভ সাইট, নিচের সেকশন) |
 | `npm run verify:sources` | 3 / 3 সোর্স HTTP 200, review window-এর ভিতরে |
 
 ### এই সাইকেলে ধরা পড়া ও ঠিক করা বাগ
@@ -164,6 +165,8 @@ Canada Job Bank, 2026-11-14-এ লাইভ দেখা হয়েছে:
 ---
 
 ## ৪. লাইভ যাচাই (https://fiwfh.vercel.app)
+
+`npm run qa:live` — **28 / 28** check pass। এর মধ্যে আছে:
 
 - সব পরীক্ষিত URL **HTTP 200**: `/`, `/en/`, `/bn/`, `/jobs/`, তিনটি Canada job, `/community/`, `/profile/`, `/regions/north-america/`, `/countries/canada/`, `/guides/11-canada-jobbank/`, `/en/guides/11-canada-jobbank/`।
 - `robots`: index পেজে `index, follow, max-image-preview:large`; `/profile/`-এ `noindex, nofollow`।

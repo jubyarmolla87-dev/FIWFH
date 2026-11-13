@@ -42,17 +42,38 @@ feature that the architecture cannot deliver.
 
 ## Testing gaps
 
-- **Visual testing is Chromium-only.** `npm run qa:visual` renders 156 pages
-  (8 widths × 3 languages, light and dark), and `npm run qa:interaction` clicks
-  through the theme toggle and the header language menu, but real phones, Safari,
-  Firefox and screen readers have not been tested.
+- **Visual testing is Chromium-first.** `npm run qa:visual` renders 237 pages
+  (16 page types at 8 widths × 3 languages, light and dark), and
+  `npm run qa:interaction` clicks through the theme toggle, the header language
+  menu and the job filters. `npm run qa:cross` repeats 54 of those renders in
+  Firefox and WebKit. Real phones and screen readers have still not been tested.
 - Manual checklist: `docs/PREVIEW_TESTING_BN.md`.
-- **Guide articles exist only in Bengali.** The English guide pages show a
-  notice and the Bengali article. This is a content gap, not a translation
-  engine.
+- **Guide translations are complete but manual.** All 11 guides have an English
+  body in `src/content/guides-en/`. A guide without a translation falls back to the
+  Bengali article with a notice, and the index shows a "Bengali only" badge for it.
+  There is no translation engine and none is planned.
 - Lighthouse scores have not been measured here. Run Lighthouse against
   `npm run preview` before claiming any performance number.
-- **Nothing has been tested on the deployed URL** — the site is not live yet.
+- `npm run qa:live` audits the deployed URL (28 checks) and must be re-run after
+  every deploy; a green local build does not prove a correct deployment.
+
+## v1.8.0-specific limitations
+
+- **Four of the seven regions have no photograph.** `regionPhoto()` returns
+  `undefined` for North America, Oceania, Africa and Latin America, so those pages
+  show a navy globe panel. The alternative — reusing another region's photo — was
+  rejected on purpose.
+- **Community has no WhatsApp or Telegram link yet.** `src/data/community.ts`
+  holds `null` URLs and the cards say "Coming Soon". No link will be invented.
+- **There are no accounts.** `/profile/` is a static, `noindex` page that explains
+  this. It has no login, no saved jobs and no form that stores data, so "My
+  Profile" is a label, not a feature.
+- **The CSP still allows `'unsafe-inline'`.** Astro's inlined theme script and
+  styles require it today. Do not describe the site as security-certified or as
+  having a strict CSP.
+- **`/profile/` is deliberately excluded from the sitemap** while `/community/` is
+  indexed. Changing either one requires editing the sitemap filter in
+  `astro.config.mjs` and the assertions in `tests/` and `scripts/qa-live.mjs`.
 
 ## Dependency advisories (`npm audit`, 2026-11-11)
 

@@ -24,6 +24,10 @@
 | `deadline` | থাকলে ভবিষ্যতের তারিখ |
 | `sources` | অন্তত একটি, `accessedAt` সহ |
 | `applicationUrl` | আসল নিয়োগকর্তা/সরকারি লিংক |
+| `eligibility` | `explicitly-open` বা `unclear` — `restricted` কখনো প্রকাশ হবে না |
+| `eligibilityEvidence` | সোর্সের ঠিক যে বাক্যে যোগ্যতা বলা আছে (হুবহু) |
+| `qualificationLevel` | `none` / `secondary` / `vocational` / `degree` |
+| `qualificationEvidence` | শিক্ষা/দক্ষতার দাবির সোর্স বাক্য |
 
 4. `summary`, `title`, `occupation`, `city`, `skills` — সব `{ bn, en }` জোড়ায়
    লিখুন, যাতে ইংরেজি পেজে বাংলা না আসে।
@@ -51,8 +55,10 @@ npm run check:links
   slug: 'new-country',
   nameBn: '...',
   nameEn: '...',
-  region: 'middle-east' | 'europe' | 'asia',
+  region: 'middle-east' | 'europe' | 'asia' | 'north-america'
+        | 'oceania' | 'africa' | 'latin-america',
   code: 'XX',            // ISO 3166-1 alpha-2
+  languages: ['en'],     // src/data/languages.ts-এর কোড
   aliases: ['...'],
   descriptionBn: '...',
   descriptionEn: '...',
@@ -92,6 +98,10 @@ npm run check:links
 `src/data/images.ts`-এ `REGION_PHOTOS` ম্যাপিং। দেশগুলোর `region` ফিল্ড নতুন
 অঞ্চলের id-তে বদলাতে হবে।
 
+> `src/content.config.ts`-এর region enum `REGION_IDS` থেকে আসে, তাই নতুন অঞ্চল
+> যোগ করলে schema আলাদা করে বদলাতে হয় না। ছবি না থাকলে `regionPhoto()` `undefined`
+> ফেরায় এবং পেজে নেভি গ্লোব প্যানেল দেখায় — অন্যের ছবি ধার করা যাবে না।
+
 ---
 
 ## ৫. নতুন গাইড যোগ করা
@@ -105,6 +115,22 @@ npm run check:links
 
 > গাইডের মূল লেখা **বাংলায়** থাকবে। ইংরেজি পেজে স্বচ্ছ নোটিশ দেখানো হয়;
 > মেশিন ট্রান্সলেশন যোগ করবেন না। অনুবাদ করলে হাতে, যাচাই করে করুন।
+
+ইংরেজি body যোগ করতে `src/content/guides-en/<same-id>.md` তৈরি করুন। ফাইলটি না
+থাকলে `/en/guides/…` বাংলা লেখাটাই নোটিশসহ দেখায়, আর গাইড কার্ডে "Bengali only"
+ব্যাজ আসে — সেটাই সঠিক আচরণ।
+
+---
+
+## ৫ক. কমিউনিটি লিংক চালু করা (v1.8.0)
+
+`/community/` পেজ তৈরি, কিন্তু WhatsApp/Telegram লিংক এখনো `null` — তাই কার্ডে
+"Coming Soon" দেখায়। আসল লিংক পেলে:
+
+1. `src/data/community.ts`-এ শুধু URL বসান।
+2. `npm test` চালান — `tests/community.test.mjs` শুধু `wa.me`,
+   `chat.whatsapp.com` ও `t.me` হোস্ট গ্রহণ করবে; অন্য ডোমেইন বিল্ড ফেল করাবে।
+3. লিংক অনুমান করবেন না, নিজে গ্রুপ/চ্যানেল খুলে দেখা URL-ই বসান।
 
 ---
 
