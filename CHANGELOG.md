@@ -2,7 +2,99 @@
 
 All notable changes to FIWFH are recorded here.
 
-## [1.7.0] — 2026-11-13 — brand asset set, community removal, six-step process, CSP
+## [1.8.0] - 2026-11-14 - corporate redesign, new brand, 7 regions / 61 countries, first real jobs
+
+Released from `release/v1.8.0` (branched from `origin/main` at `00e0462`;
+`backup/pre-1.8.0` keeps that commit). Full detail and the QA numbers are in
+`docs/reports/FIWFH-v1.8.0-final-report.md`.
+
+### Added
+- **A new brand mark.** `public/brand/fiwfh-mark.svg` is redrawn as a deep-navy
+  tile carrying a white globe and an orange rising arrow. `npm run brand`
+  regenerates the favicon, the two manifest PNGs, the Apple touch icon and
+  `site.webmanifest` from it; `npm run og` regenerates the 1200x630 social card
+  in the same palette. `theme-color` is now `#0B1B33` in both schemes.
+- **A corporate homepage.** Navy hero with an inline globe/arrow illustration,
+  an overlapping search card that submits a real GET to `/jobs/`, derived stats,
+  six quick actions, a 3x3 destination grid, the seven regions, occupations,
+  latest listings, the three verification levels, an eligibility panel, the
+  language section, guides, trust and safety, community/profile bands and a
+  closing call to action. Every number comes from the registries or the content
+  collection.
+- **Header search.** A button opens a native `<dialog>` with a GET form
+  (`q`, `country`, `sector`) pointing at `/jobs/`, so the result URL stays
+  shareable. Escape, the backdrop and the close button all dismiss it.
+- **Permanent Community and Profile pages.** `/community/` describes the planned
+  WhatsApp and Telegram channels with honest "coming soon" cards and no Join
+  button; `/profile/` explains that no account or login exists yet, and is
+  `noindex` plus excluded from the sitemap. `src/data/community.ts` holds both
+  channel URLs as `null`, and `tests/community.test.mjs` rejects any host other
+  than `wa.me`, `chat.whatsapp.com` and `t.me`.
+- **24 new destination countries** across four new regions, taking the registry
+  from 37 to **61 countries in 7 regions**: United Kingdom, Spain, Portugal,
+  Slovakia, Slovenia, Malta, Luxembourg, Iceland, Estonia, Bulgaria, Cyprus,
+  Canada, United States, Brunei, Hong Kong, Taiwan, Kazakhstan, Australia, New
+  Zealand, Mauritius, Seychelles, South Africa, Chile and Panama.
+- **9 new languages** (pt, sk, sl, mt, lb, is, et, bg, kk) with Bengali names,
+  taking the job-language registry from 37 to **46 codes**.
+- **24 public-domain flag PNGs** from `flagcdn.com/w160`, recorded in
+  `docs/IMAGE_ASSET_SOURCES.md`.
+- **Job schema: eligibility and qualification.** `eligibility`
+  (`explicitly-open` | `unclear` | `restricted`) and `qualificationLevel`
+  (`none` | `secondary` | `vocational` | `degree`), each with an evidence field
+  that `superRefine` requires whenever the claim is made. The job detail page
+  shows both, with the quoted source sentence underneath.
+- **Two job filters**: qualification level and "verified only", which excludes
+  the DEMO fixtures.
+- **Three real, verified Canada jobs** published from live Job Bank postings
+  (Baker in Winnipeg, Construction labourer in Edmonton, Restaurant manager in
+  Burnaby), each with the source's "who can apply" sentence quoted. Research and
+  the four rejected postings: `docs/job-research/2026-11-14-canada-jobbank.md`.
+- **Guide 11, "How to read a Canada Job Bank posting"**, in Bengali and English,
+  with its own generated illustration.
+
+### Changed
+- The job schema's `region` enum is now **derived from `REGIONS`**, so adding a
+  region cannot leave validation behind.
+- `regionPhoto()` returns `Photo | undefined`. The four new regions have no
+  licence-clear photograph, so their cards render a navy globe panel instead of
+  borrowing another region's picture; `tests/i18n.test.mjs` pins that gap.
+- Hardcoded "37 countries" / "37 languages" strings are gone. The homepage
+  sentence uses a `{n}` placeholder filled from `COUNTRIES.length`, and the
+  guides index derives its language chip from the translations that exist.
+- The guides index no longer stamps "Bengali only" on every English guide card;
+  the badge now appears only for a guide without an English body.
+- `global.css` gains an additive section 23 (`v18-*` tokens and components) plus
+  the header-fit and badge-wrap fixes. No existing rule was rewritten.
+
+### Fixed
+- The header row no longer overflows between 1280 and 1440 px: the nav keeps its
+  natural width, the brand strapline is hidden below 1400 px, and My Profile is
+  an action button rather than an eleventh nav link.
+- The hero grid keeps the container gutter instead of resetting it to zero.
+- The eligibility badge wraps at 360 px instead of pushing the job page 69 px
+  past the viewport.
+
+### Verification
+- `npm test`: **68 / 68** (was 62).
+- `npm run check`: 0 errors, 0 warnings, 0 hints across 79 files.
+- `npm run build`: **382 pages** (was 280).
+- `npm run qa:visual`: **237 renders**, 0 problems.
+- `npm run qa:interaction`: 42 / 42 checks.
+- `npm run qa:cross`: 54 renders across Chromium, Firefox and WebKit, 0 problems.
+- `npm run check:links`: 382 files, 73,748 internal links, 0 problems.
+- `npm run verify:sources`: all three published sources answered 200 inside the
+  review window.
+
+### Known limitations
+- The CSP still contains `'unsafe-inline'` for style and script, so this release
+  does not claim a hardened content-security posture (see
+  `docs/TECHNICAL_LIMITATIONS.md`).
+- Four regions have no photograph yet.
+- There is still no account system, no saved jobs and no community channel; the
+  pages say so rather than pretending.
+
+## [1.7.0] - 2026-11-13 - brand asset set, community removal, six-step process, CSP
 
 Released from `redesign/corporate-ui` (commit `0a3b293`), merged into `main` as
 **PR #2** (merge commit `9e27a87`) and deployed to production at

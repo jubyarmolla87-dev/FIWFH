@@ -1,22 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
   <!--
-    Compact FIWFH mark: the same approved badge without the arrow, for places
-    where the mark is small or paired with the wordmark at low contrast (the
-    footer). Derived from `fiwfh-mark.svg`; keep the geometry in sync.
+    Compact FIWFH mark, v1.8.0: the navy tile and globe only, for the footer and
+    other places where the orange arrow would sit too close to surrounding text.
+    Same geometry as `fiwfh-mark.svg` so the two never look like different brands.
   -->
-  <defs>
-    <linearGradient id="fiwfh-mark-gradient" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#17B8A6"/>
-      <stop offset="0.52" stop-color="#0F766E"/>
-      <stop offset="1" stop-color="#12304A"/>
-    </linearGradient>
-  </defs>
-  <rect width="48" height="48" rx="13" fill="url(#fiwfh-mark-gradient)"/>
-  <rect x="0.85" y="0.85" width="46.3" height="46.3" rx="12.3" fill="none"
-        stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
-  <g fill="none" stroke="#ECFEFF">
-    <circle cx="24" cy="24" r="12" stroke-width="2" stroke-opacity="0.92"/>
-    <ellipse cx="24" cy="24" rx="5" ry="12" stroke-width="1.4" stroke-opacity="0.55"/>
-    <path d="M13.2 20.4h21.6M13.2 27.6h21.6" stroke-width="1.4" stroke-opacity="0.55"/>
+  <rect width="48" height="48" rx="12" fill="#0B1B33"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <circle cx="24" cy="24" r="11" stroke-width="1.8" stroke-opacity="0.94"/>
+    <ellipse cx="24" cy="24" rx="4.7" ry="11" stroke-width="1.25" stroke-opacity="0.5"/>
+    <path d="M13.3 21h21.4M13.3 27h21.4" stroke-width="1.25" stroke-opacity="0.5"/>
   </g>
+  <circle cx="33.5" cy="14.5" r="3.1" fill="#F97316"/>
 </svg>

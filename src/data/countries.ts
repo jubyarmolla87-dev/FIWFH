@@ -550,6 +550,354 @@ export const COUNTRIES: Country[] = [
     descriptionEn:
       'Maldives offers resort, construction, diving and service work. English usually works, and resort contracts state accommodation and meals clearly.',
   },
+
+  // ------------------------------------------------------------ Europe (new)
+  {
+    id: 'united-kingdom',
+    slug: 'united-kingdom',
+    nameBn: 'যুক্তরাজ্য',
+    nameEn: 'United Kingdom',
+    region: 'europe',
+    code: 'GB',
+    languages: ['en'],
+    aliases: ['uk', 'britain', 'england', 'scotland', 'wales', 'london', 'যুক্তরাজ্য', 'লন্ডন'],
+    descriptionBn:
+      'যুক্তরাজ্যে কাজের জন্য সাধারণত নিয়োগকর্তার স্পনসর লাইসেন্স ও Skilled Worker ভিসা লাগে। স্বাস্থ্য ও কেয়ার, নির্মাণ এবং আতিথেয়তায় চাহিদা আছে; ইংরেজি দক্ষতা ও স্বীকৃত যোগ্যতা যাচাই হয়।',
+    descriptionEn:
+      'Working in the United Kingdom normally needs a licensed sponsor employer and a Skilled Worker visa. Health and care, construction and hospitality show demand, and English ability and recognised qualifications are checked.',
+  },
+  {
+    id: 'spain',
+    slug: 'spain',
+    nameBn: 'স্পেন',
+    nameEn: 'Spain',
+    region: 'europe',
+    code: 'ES',
+    languages: ['es', 'en'],
+    aliases: ['madrid', 'barcelona', 'valencia', 'স্পেন', 'মাদ্রিদ'],
+    descriptionBn:
+      'স্পেনে কৃষি, পর্যটন, নির্মাণ ও খাদ্য প্রক্রিয়াকরণে মৌসুমি কাজ আছে। স্প্যানিশ ভাষা প্রায়ই শর্ত; কাজের অনুমতি নিয়োগকর্তার আবেদনের ভিত্তিতে সরকারি কোটা অনুযায়ী আসে।',
+    descriptionEn:
+      'Spain has seasonal work in agriculture, tourism, construction and food processing. Spanish is often required, and work permits follow an employer application under a government quota.',
+  },
+  {
+    id: 'portugal',
+    slug: 'portugal',
+    nameBn: 'পর্তুগাল',
+    nameEn: 'Portugal',
+    region: 'europe',
+    code: 'PT',
+    languages: ['pt', 'en'],
+    aliases: ['lisbon', 'porto', 'পর্তুগাল', 'লিসবন'],
+    descriptionBn:
+      'পর্তুগালে কৃষি, পর্যটন, নির্মাণ ও পরিচ্ছন্নতায় কাজের সুযোগ আছে। কাজের ভিসা বা রেসিডেন্স পারমিট নিয়োগকর্তার চুক্তির ভিত্তিতে হয়; পর্তুগিজ ভাষা জানলে সুবিধা।',
+    descriptionEn:
+      'Portugal offers work in agriculture, tourism, construction and cleaning. A work visa or residence permit is based on an employer contract, and Portuguese helps.',
+  },
+  {
+    id: 'slovakia',
+    slug: 'slovakia',
+    nameBn: 'স্লোভাকিয়া',
+    nameEn: 'Slovakia',
+    region: 'europe',
+    code: 'SK',
+    languages: ['sk', 'en'],
+    aliases: ['bratislava', 'slovak republic', 'স্লোভাকিয়া', 'ব্রাতিস্লাভা'],
+    descriptionBn:
+      'স্লোভাকিয়ায় অটোমোবাইল, যন্ত্রপাতি ও গুদামের কাজে চাহিদা আছে। অনুমতি নিয়োগকর্তার মাধ্যমে আসে এবং প্রক্রিয়া কয়েক মাস নিতে পারে; স্লোভাক বা ইংরেজি কাজে লাগে।',
+    descriptionEn:
+      'Slovakia has demand in automotive, engineering and warehouse work. The employer arranges the permit and the process can take months; Slovak or English helps.',
+  },
+  {
+    id: 'slovenia',
+    slug: 'slovenia',
+    nameBn: 'স্লোভেনিয়া',
+    nameEn: 'Slovenia',
+    region: 'europe',
+    code: 'SI',
+    languages: ['sl', 'en'],
+    aliases: ['ljubljana', 'স্লোভেনিয়া', 'লুব্লিয়ানা'],
+    descriptionBn:
+      'স্লোভেনিয়ায় নির্মাণ, উৎপাদন, পরিবহন ও আতিথেয়তায় কাজ আছে। নিয়োগকর্তাকে প্রথমে শ্রম বাজারের অনুমোদন নিতে হয়; স্লোভেনীয় ভাষা জানা সুবিধা দেয়।',
+    descriptionEn:
+      'Slovenia offers construction, manufacturing, transport and hospitality work. The employer must first obtain a labour market approval, and Slovenian helps.',
+  },
+  {
+    id: 'malta',
+    slug: 'malta',
+    nameBn: 'মাল্টা',
+    nameEn: 'Malta',
+    region: 'europe',
+    code: 'MT',
+    languages: ['mt', 'en'],
+    aliases: ['valletta', 'মাল্টা', 'ভালেতা'],
+    descriptionBn:
+      'মাল্টায় পর্যটন, আতিথেয়তা, আইজেমিং (গেমিং) ও পরিচ্ছন্নতায় কাজের সুযোগ আছে। ইংরেজি ব্যাপকভাবে চলে; কাজের অনুমতি নিয়োগকর্তা প্রক্রিয়া করে এবং আবাসন প্রায়ই চুক্তিতে থাকে।',
+    descriptionEn:
+      'Malta offers work in tourism, hospitality, iGaming and cleaning. English is widely used, the employer processes the permit, and accommodation is often part of the contract.',
+  },
+  {
+    id: 'luxembourg',
+    slug: 'luxembourg',
+    nameBn: 'লুক্সেমবার্গ',
+    nameEn: 'Luxembourg',
+    region: 'europe',
+    code: 'LU',
+    languages: ['lb', 'fr', 'de'],
+    aliases: ['luxemburg', 'লুক্সেমবার্গ'],
+    descriptionBn:
+      'লুক্সেমবার্গে আর্থিক সেবা, লজিস্টিকস, নির্মাণ ও আতিথেয়তায় কাজ আছে। বাজার ছোট ও প্রতিযোগিতা বেশি; ফরাসি বা জার্মান ভাষা এবং অনুমোদিত নিয়োগকর্তা দরকার।',
+    descriptionEn:
+      'Luxembourg has work in financial services, logistics, construction and hospitality. The market is small and competitive; French or German and an approved employer are needed.',
+  },
+  {
+    id: 'iceland',
+    slug: 'iceland',
+    nameBn: 'আইসল্যান্ড',
+    nameEn: 'Iceland',
+    region: 'europe',
+    code: 'IS',
+    languages: ['is', 'en'],
+    aliases: ['reykjavik', 'আইসল্যান্ড', 'রেইকিয়াভিক'],
+    descriptionBn:
+      'আইসল্যান্ডে মাছ প্রক্রিয়াকরণ, পর্যটন, নির্মাণ ও পরিচ্ছন্নতায় কাজ আছে। কাজের অনুমতি নিয়োগকর্তার মাধ্যমে হয় এবং ইউনিয়নের শর্ত প্রযোজ্য; আইসল্যান্ডিক বা ইংরেজি দরকার।',
+    descriptionEn:
+      'Iceland offers work in fish processing, tourism, construction and cleaning. The employer arranges the permit, union terms apply, and Icelandic or English is needed.',
+  },
+  {
+    id: 'estonia',
+    slug: 'estonia',
+    nameBn: 'এস্তোনিয়া',
+    nameEn: 'Estonia',
+    region: 'europe',
+    code: 'EE',
+    languages: ['et', 'en'],
+    aliases: ['tallinn', 'এস্তোনিয়া', 'তালিন'],
+    descriptionBn:
+      'এস্তোনিয়ায় উৎপাদন, লজিস্টিকস, নির্মাণ ও আইটি সাপোর্টে কাজ আছে। নিয়োগকর্তাকে প্রথমে কাজের অনুমতি নিতে হয়; এস্তোনীয় বা ইংরেজি জানলে সুবিধা।',
+    descriptionEn:
+      'Estonia offers manufacturing, logistics, construction and IT support work. The employer must obtain a work permit first, and Estonian or English helps.',
+  },
+  {
+    id: 'bulgaria',
+    slug: 'bulgaria',
+    nameBn: 'বুলগেরিয়া',
+    nameEn: 'Bulgaria',
+    region: 'europe',
+    code: 'BG',
+    languages: ['bg', 'en'],
+    aliases: ['sofia', 'বুলগেরিয়া', 'সোফিয়া'],
+    descriptionBn:
+      'বুলগেরিয়ায় উৎপাদন, পোশাক, নির্মাণ ও আতিথেয়তায় কাজের সুযোগ আছে। কাজের অনুমতি নিয়োগকর্তা প্রক্রিয়া করে; বুলগেরীয় ভাষা জানা গুরুত্বপূর্ণ এবং ইউরো ব্যবহার চালু হয়েছে।',
+    descriptionEn:
+      'Bulgaria offers manufacturing, garment, construction and hospitality work. The employer processes the permit, Bulgarian matters, and the euro is now the currency.',
+  },
+  {
+    id: 'cyprus',
+    slug: 'cyprus',
+    nameBn: 'সাইপ্রাস',
+    nameEn: 'Cyprus',
+    region: 'europe',
+    code: 'CY',
+    languages: ['el', 'en'],
+    aliases: ['nicosia', 'limassol', 'সাইপ্রাস', 'নিকোশিয়া'],
+    descriptionBn:
+      'সাইপ্রাসে পর্যটন, আতিথেয়তা, নির্মাণ ও গৃহসেবায় কাজ আছে। ইংরেজি ব্যাপকভাবে চলে; কাজের অনুমতি নিয়োগকর্তার মাধ্যমে আসে এবং নির্দিষ্ট সেক্টরে কোটা থাকে।',
+    descriptionEn:
+      'Cyprus offers tourism, hospitality, construction and domestic work. English is widely used, the employer arranges the permit, and some sectors have quotas.',
+  },
+
+  // ------------------------------------------------------- North America (new)
+  {
+    id: 'canada',
+    slug: 'canada',
+    nameBn: 'কানাডা',
+    nameEn: 'Canada',
+    region: 'north-america',
+    code: 'CA',
+    languages: ['en', 'fr'],
+    aliases: ['toronto', 'vancouver', 'montreal', 'calgary', 'কানাডা', 'টরন্টো'],
+    descriptionBn:
+      'কানাডায় বেশিরভাগ বিদেশি কর্মী নিয়োগকর্তার স্পনসরশিপ ও LMIA-ভিত্তিক ওয়ার্ক পারমিটে যান। Job Bank-এর বিজ্ঞপ্তিতে "কে আবেদন করতে পারবেন" স্পষ্ট লেখা থাকে; ইংরেজি বা ফরাসি পরীক্ষার স্কোর লাগতে পারে।',
+    descriptionEn:
+      'Most foreign workers in Canada arrive through employer sponsorship and an LMIA-based work permit. Job Bank advertisements state who can apply, and an English or French test score may be required.',
+  },
+  {
+    id: 'united-states',
+    slug: 'united-states',
+    nameBn: 'যুক্তরাষ্ট্র',
+    nameEn: 'United States',
+    region: 'north-america',
+    code: 'US',
+    languages: ['en'],
+    aliases: ['usa', 'us', 'america', 'new york', 'যুক্তরাষ্ট্র', 'আমেরিকা'],
+    descriptionBn:
+      'যুক্তরাষ্ট্রে কাজের ভিসা (H-2B, H-1B ইত্যাদি) নিয়োগকর্তার আবেদনে হয় এবং সংখ্যা সীমিত। সরাসরি আবেদনের সুযোগ কম; নিয়োগকর্তার নিজের সাইট ও সরকারি লেবার ডিপার্টমেন্টের তথ্যই নির্ভরযোগ্য।',
+    descriptionEn:
+      'US work visas such as H-2B and H-1B are employer-sponsored and numerically capped. Direct applications are limited; employer sites and official Department of Labor information are the reliable sources.',
+  },
+
+  // ------------------------------------------------------------- Asia (new)
+  {
+    id: 'brunei',
+    slug: 'brunei',
+    nameBn: 'ব্রুনাই',
+    nameEn: 'Brunei',
+    region: 'asia',
+    code: 'BN',
+    languages: ['ms', 'en'],
+    aliases: ['bandar seri begawan', 'ব্রুনাই'],
+    descriptionBn:
+      'ব্রুনাইয়ে তেল-গ্যাস, নির্মাণ, আতিথেয়তা ও খুচরা বিক্রয়ে কাজ আছে। কাজের অনুমতি নিয়োগকর্তার মাধ্যমে আসে এবং দেশটির কোটা নীতি কঠোর; মালয় বা ইংরেজি কাজে লাগে।',
+    descriptionEn:
+      'Brunei offers oil and gas, construction, hospitality and retail work. The employer arranges the permit under a strict quota policy, and Malay or English helps.',
+  },
+  {
+    id: 'hong-kong',
+    slug: 'hong-kong',
+    nameBn: 'হংকং',
+    nameEn: 'Hong Kong',
+    region: 'asia',
+    code: 'HK',
+    languages: ['zh', 'en'],
+    aliases: ['hongkong', 'হংকং'],
+    descriptionBn:
+      'হংকংয়ে গৃহকর্ম, আতিথেয়তা, নির্মাণ ও সেবাখাতে কাজ আছে। বৈদেশিক গৃহকর্মীর জন্য নির্দিষ্ট চুক্তি ও বেতন নিয়ম প্রযোজ্য; ক্যান্টোনিজ বা ইংরেজি দরকার।',
+    descriptionEn:
+      'Hong Kong offers domestic work, hospitality, construction and services. Foreign domestic helpers work under a specific contract and wage rule, and Cantonese or English is needed.',
+  },
+  {
+    id: 'taiwan',
+    slug: 'taiwan',
+    nameBn: 'তাইওয়ান',
+    nameEn: 'Taiwan',
+    region: 'asia',
+    code: 'TW',
+    languages: ['zh'],
+    aliases: ['taipei', 'তাইওয়ান', 'তাইপেই'],
+    descriptionBn:
+      'তাইওয়ানে কারখানা, জাহাজ নির্মাণ, নির্মাণ ও গৃহসেবায় বিদেশি কর্মী নেওয়া হয়। সরকারি অনুমোদিত এজেন্সি ও চুক্তি লাগে; ম্যান্ডারিন চাইনিজ জানা গুরুত্বপূর্ণ।',
+    descriptionEn:
+      'Taiwan hires foreign workers for factories, shipbuilding, construction and domestic care. A government-approved agency and contract are required, and Mandarin Chinese matters.',
+  },
+  {
+    id: 'kazakhstan',
+    slug: 'kazakhstan',
+    nameBn: 'কাজাখস্তান',
+    nameEn: 'Kazakhstan',
+    region: 'asia',
+    code: 'KZ',
+    languages: ['kk', 'ru'],
+    aliases: ['almaty', 'astana', 'কাজাখস্তান', 'আলমাটি'],
+    descriptionBn:
+      'কাজাখস্তানে তেল-গ্যাস, নির্মাণ, খনি ও লজিস্টিকসে কাজ আছে। কাজের অনুমতি নিয়োগকর্তার কোটা অনুযায়ী হয়; কাজাখ বা রুশ ভাষা জানা সাধারণত দরকার।',
+    descriptionEn:
+      'Kazakhstan offers oil and gas, construction, mining and logistics work. Permits follow an employer quota, and Kazakh or Russian is usually needed.',
+  },
+
+  // ----------------------------------------------------------- Oceania (new)
+  {
+    id: 'australia',
+    slug: 'australia',
+    nameBn: 'অস্ট্রেলিয়া',
+    nameEn: 'Australia',
+    region: 'oceania',
+    code: 'AU',
+    languages: ['en'],
+    aliases: ['sydney', 'melbourne', 'brisbane', 'perth', 'অস্ট্রেলিয়া', 'সিডনি'],
+    descriptionBn:
+      'অস্ট্রেলিয়ায় দক্ষতা-ভিত্তিক ভিসা ও নিয়োগকর্তার স্পনসরশিপই প্রধান পথ। পয়েন্ট, ইংরেজি পরীক্ষা ও স্বীকৃত যোগ্যতা লাগে; পর্যটন ভিসায় কাজ নিষিদ্ধ।',
+    descriptionEn:
+      'Australia relies on points-based skilled visas and employer sponsorship. Points, an English test and recognised qualifications are required, and working on a visitor visa is prohibited.',
+  },
+  {
+    id: 'new-zealand',
+    slug: 'new-zealand',
+    nameBn: 'নিউজিল্যান্ড',
+    nameEn: 'New Zealand',
+    region: 'oceania',
+    code: 'NZ',
+    languages: ['en'],
+    aliases: ['auckland', 'wellington', 'নিউজিল্যান্ড', 'অকল্যান্ড'],
+    descriptionBn:
+      'নিউজিল্যান্ডে Accredited Employer Work Visa-এর মাধ্যমে নিয়োগ হয়। নিয়োগকর্তাকে প্রথমে অনুমোদিত হতে হয়; ইংরেজি দক্ষতা ও নির্দিষ্ট পেশায় নিবন্ধন লাগে।',
+    descriptionEn:
+      'New Zealand hires through the Accredited Employer Work Visa. The employer must be accredited first, and English ability plus registration in regulated trades are required.',
+  },
+
+  // ------------------------------------------------------------ Africa (new)
+  {
+    id: 'mauritius',
+    slug: 'mauritius',
+    nameBn: 'মরিশাস',
+    nameEn: 'Mauritius',
+    region: 'africa',
+    code: 'MU',
+    languages: ['en', 'fr'],
+    aliases: ['port louis', 'মরিশাস'],
+    descriptionBn:
+      'মরিশাসে পোশাক, আতিথেয়তা, নির্মাণ ও সেবাখাতে সীমিত সংখ্যায় বিদেশি কর্মী নেওয়া হয়। কাজের অনুমতি নিয়োগকর্তার আবেদনে হয়; ইংরেজি বা ফরাসি কাজে লাগে।',
+    descriptionEn:
+      'Mauritius hires a limited number of foreign workers in garments, hospitality, construction and services. The employer applies for the permit, and English or French helps.',
+  },
+  {
+    id: 'seychelles',
+    slug: 'seychelles',
+    nameBn: 'সেশেলস',
+    nameEn: 'Seychelles',
+    region: 'africa',
+    code: 'SC',
+    languages: ['en', 'fr'],
+    aliases: ['victoria', 'সেশেলস'],
+    descriptionBn:
+      'সেশেলসে পর্যটন, নির্মাণ, মাছ ধরার কাজ ও সেবাখাতে সীমিত সুযোগ আছে। Gainful Occupation Permit নিয়োগকর্তার মাধ্যমে আসে; ইংরেজি বা ফরাসি দরকার।',
+    descriptionEn:
+      'Seychelles offers limited work in tourism, construction, fishing and services. A Gainful Occupation Permit is arranged through the employer, and English or French is needed.',
+  },
+  {
+    id: 'south-africa',
+    slug: 'south-africa',
+    nameBn: 'দক্ষিণ আফ্রিকা',
+    nameEn: 'South Africa',
+    region: 'africa',
+    code: 'ZA',
+    languages: ['en'],
+    aliases: ['johannesburg', 'cape town', 'durban', 'দক্ষিণ আফ্রিকা'],
+    descriptionBn:
+      'দক্ষিণ আফ্রিকায় খনি, নির্মাণ, কৃষি ও সেবাখাতে কাজ আছে, তবে বিদেশি কর্মীর জন্য সাধারণ কাজের ভিসা পাওয়া কঠিন। দক্ষতা-ভিত্তিক ভিসা ও নিয়োগকর্তার সমর্থন দরকার।',
+    descriptionEn:
+      'South Africa has mining, construction, agriculture and service work, but general work visas for foreign staff are hard to obtain. A skills-based visa and employer support are needed.',
+  },
+
+  // ------------------------------------------------------- Latin America (new)
+  {
+    id: 'chile',
+    slug: 'chile',
+    nameBn: 'চিলি',
+    nameEn: 'Chile',
+    region: 'latin-america',
+    code: 'CL',
+    languages: ['es'],
+    aliases: ['santiago', 'চিলি', 'সান্তিয়াগো'],
+    descriptionBn:
+      'চিলিতে খনি, নির্মাণ, কৃষি ও লজিস্টিকসে কাজ আছে। স্প্যানিশ ভাষা ও নিয়োগকর্তার চুক্তি ছাড়া কাজের ভিসা পাওয়া কঠিন; প্রক্রিয়া দেশের বাইরে থেকেও শুরু করা যায়।',
+    descriptionEn:
+      'Chile offers mining, construction, agriculture and logistics work. A work visa is hard without Spanish and an employer contract, though the process can start from abroad.',
+  },
+  {
+    id: 'panama',
+    slug: 'panama',
+    nameBn: 'পানামা',
+    nameEn: 'Panama',
+    region: 'latin-america',
+    code: 'PA',
+    languages: ['es'],
+    aliases: ['panama city', 'পানামা'],
+    descriptionBn:
+      'পানামায় লজিস্টিকস, নির্মাণ, পর্যটন ও সেবাখাতে কাজ আছে। কাজের অনুমতি নিয়োগকর্তার আবেদনে হয় এবং স্প্যানিশ ভাষা প্রায়ই শর্ত; বাজার ছোট।',
+    descriptionEn:
+      'Panama offers logistics, construction, tourism and service work. The employer applies for the permit, Spanish is often required, and the market is small.',
+  },
 ];
 
 export const getCountry = (idOrSlug: string): Country | undefined =>

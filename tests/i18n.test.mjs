@@ -88,14 +88,23 @@ test('unknown job types fall back to the raw id, never a guessed label', () => {
 
 /* ------------------------------------------------------------------ images */
 
-test('every sector and region has a photograph', () => {
+test('every sector has a photograph and every region is explicit about one', () => {
   for (const sector of SECTORS) {
     const photo = sectorPhoto(sector.id);
     assert.ok(photo && photo.id, `sector ${sector.id} has no photo`);
     assert.ok(photo.group === 'sectors', `${sector.id} → ${photo.group}`);
   }
+  /* The four regions added in v1.8.0 have no licence-clear photograph yet and
+     render a plain panel instead. That gap is deliberate and pinned here, so a
+     future region cannot quietly borrow another region's picture. */
+  const withoutPhoto = new Set(['north-america', 'oceania', 'africa', 'latin-america']);
   for (const region of REGIONS) {
-    assert.ok(regionPhoto(region.id).group === 'regions', region.id);
+    const photo = regionPhoto(region.id);
+    if (withoutPhoto.has(region.id)) {
+      assert.equal(photo, undefined, `${region.id} should not have a photo yet`);
+      continue;
+    }
+    assert.ok(photo && photo.group === 'regions', region.id);
   }
 });
 

@@ -187,6 +187,10 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       if (s.sector) add('sector', `${fieldLabel('f-sector')}: ${selectedLabel('f-sector')}`);
       if (s.type) add('type', `${fieldLabel('f-type')}: ${selectedLabel('f-type')}`);
       if (s.verify) add('verify', `${fieldLabel('f-verify')}: ${s.verify}`);
+      if (s.qualification) {
+        add('qualification', `${fieldLabel('f-qualification')}: ${selectedLabel('f-qualification')}`);
+      }
+      if (s.verified) add('verified', selectedLabel('f-verified'));
 
       // The salary range is one condition, so it gets one chip.
       if (s.currency || s.min || s.max) {
@@ -240,6 +244,8 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         type: String(fd.get('type') ?? ''),
         language: String(fd.get('language') ?? ''),
         verify: String(fd.get('verify') ?? ''),
+        qualification: String(fd.get('qualification') ?? ''),
+        verified: String(fd.get('verified') ?? ''),
         currency: String(fd.get('currency') ?? ''),
         min: String(fd.get('min') ?? ''),
         max: String(fd.get('max') ?? ''),
@@ -263,6 +269,10 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         if (s.type && d.type !== s.type) return false;
         if (s.language && !(d.languages ?? '').split(' ').includes(s.language)) return false;
         if (s.verify && d.verify !== s.verify) return false;
+        if (s.qualification && d.qualification !== s.qualification) return false;
+        /* "Verified only" means real, published listings: demo fixtures are
+           sample data and must never appear in a verified-only view. */
+        if (s.verified === '1' && d.demo === '1') return false;
         if (s.currency) {
           if (d.currency !== s.currency) return false;
           if (min !== null && Number(d.salaryMax || 0) < min) return false;

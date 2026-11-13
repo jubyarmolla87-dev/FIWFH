@@ -24,6 +24,11 @@ const D = {
   'nav.resources': ['রিসোর্স | Resources', 'রিসোর্স', 'Resources'],
   'nav.menu': ['মেনু | Menu', 'মেনু', 'Menu'],
   'nav.close': ['বন্ধ করুন | Close', 'বন্ধ করুন', 'Close'],
+  'nav.more': ['আরও | More', 'আরও', 'More'],
+  'nav.community': ['কমিউনিটি | Community', 'কমিউনিটি', 'Community'],
+  'nav.profile': ['আমার প্রোফাইল | My profile', 'আমার প্রোফাইল', 'My profile'],
+  'nav.search': ['খুঁজুন | Search', 'খুঁজুন', 'Search'],
+  'nav.openSearch': ['চাকরি খুঁজুন | Search jobs', 'চাকরি খুঁজুন', 'Search jobs'],
 
   // --------------------------------------------------------------- common
   'common.search': ['খুঁজুন | Search', 'খুঁজুন', 'Search'],
@@ -97,6 +102,16 @@ const D = {
   'job.experience': ['অভিজ্ঞতা | Experience', 'অভিজ্ঞতা', 'Experience'],
   'job.language': ['ভাষার শর্ত | Language', 'ভাষার শর্ত', 'Language'],
   'job.gender': ['লিঙ্গ | Gender', 'লিঙ্গ', 'Gender'],
+  'job.eligibility': ['কে আবেদন করতে পারবেন | Who can apply', 'কে আবেদন করতে পারবেন', 'Who can apply'],
+  'job.qualification': ['শিক্ষাগত স্তর | Qualification level', 'শিক্ষাগত স্তর', 'Qualification level'],
+  'job.evidence': ['সোর্সের ভাষ্য | Source wording', 'সোর্সের ভাষ্য', 'Source wording'],
+  'eligibility.explicitly-open': ['সব দেশের প্রার্থী আবেদন করতে পারবেন', 'সব দেশের প্রার্থী আবেদন করতে পারবেন', 'Open to applicants from any country'],
+  'eligibility.unclear': ['বিজ্ঞপ্তিতে স্পষ্ট নয়', 'বিজ্ঞপ্তিতে স্পষ্ট নয়', 'Not stated in the advertisement'],
+  'eligibility.restricted': ['শুধু নির্দিষ্ট গ্রুপের জন্য', 'শুধু নির্দিষ্ট গ্রুপের জন্য', 'Restricted to a specific group'],
+  'qualification.none': ['কোনো ডিগ্রি বা সার্টিফিকেট লাগে না', 'কোনো ডিগ্রি বা সার্টিফিকেট লাগে না', 'No degree or certificate required'],
+  'qualification.secondary': ['মাধ্যমিক (হাই স্কুল)', 'মাধ্যমিক (হাই স্কুল)', 'Secondary (high school)'],
+  'qualification.vocational': ['ভোকেশনাল / কলেজ ডিপ্লোমা', 'ভোকেশনাল / কলেজ ডিপ্লোমা', 'Vocational or college diploma'],
+  'qualification.degree': ['বিশ্ববিদ্যালয় ডিগ্রি', 'বিশ্ববিদ্যালয় ডিগ্রি', 'University degree'],
   'job.benefits': ['সুবিধা | Benefits', 'সুবিধা', 'Benefits'],
   'job.overtime': ['ওভারটাইম | Overtime', 'ওভারটাইম', 'Overtime'],
   'job.accommodation': ['থাকার ব্যবস্থা | Accommodation', 'থাকার ব্যবস্থা', 'Accommodation'],
@@ -223,7 +238,9 @@ const D = {
   'home.quickJobs': ['চাকরি দেখুন | Browse jobs', 'চাকরি দেখুন', 'Browse jobs'],
   'home.quickJobsText': ['দেশ, পেশা ও বেতন অনুযায়ী ফিল্টার করুন।', 'দেশ, পেশা ও বেতন অনুযায়ী ফিল্টার করুন।', 'Filter by country, occupation and salary.'],
   'home.quickCountries': ['দেশ দেখুন | Explore countries', 'দেশ দেখুন', 'Explore countries'],
-  'home.quickCountriesText': ['৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '37 destination countries and their working languages.'],
+  /* `{n}` is replaced with COUNTRIES.length at the call site, so the sentence
+     can never drift from the registry again. */
+  'home.quickCountriesText': ['{n}টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '{n}টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '{n} destination countries and their working languages.'],
   'home.quickGuides': ['ক্যারিয়ার গাইড | Career guides', 'ক্যারিয়ার গাইড', 'Career guides'],
   'home.quickGuidesText': ['খরচ, কাগজপত্র ও প্রক্রিয়া ধাপে ধাপে।', 'খরচ, কাগজপত্র ও প্রক্রিয়া ধাপে ধাপে।', 'Costs, documents and procedures, step by step.'],
   'home.quickVisa': ['ভিসা ও অভিবাসন | Visa and immigration', 'ভিসা ও অভিবাসন', 'Visa and immigration'],
@@ -428,6 +445,11 @@ const D = {
   'filter.maxSalary': ['সর্বোচ্চ বেতন | Max salary', 'সর্বোচ্চ বেতন', 'Max salary'],
   'filter.currency': ['মুদ্রা | Currency', 'মুদ্রা', 'Currency'],
   'filter.verification': ['যাচাইয়ের স্তর | Verification', 'যাচাইয়ের স্তর', 'Verification'],
+  'filter.qualification': ['শিক্ষাগত স্তর | Qualification', 'শিক্ষাগত স্তর', 'Qualification'],
+  'filter.verifiedOnly': ['শুধু যাচাইকৃত | Verified only', 'শুধু যাচাইকৃত', 'Verified only'],
+  'filter.verifiedOnlyAll': ['সব তালিকা | All listings', 'সব তালিকা', 'All listings'],
+  'filter.verifiedOnlyYes': ['শুধু যাচাইকৃত (ডেমো বাদে) | Verified only (no demos)', 'শুধু যাচাইকৃত (ডেমো বাদে)', 'Verified only (no demos)'],
+  'filter.anyQualification': ['যেকোনো স্তর | Any level', 'যেকোনো স্তর', 'Any level'],
   'filter.deadline': ['শেষ তারিখ | Closing date', 'শেষ তারিখ', 'Closing date'],
   'filter.any': ['সব | Any', 'সব', 'Any'],
   /* The hero search is narrow, so its "all" option drops the second language
@@ -483,8 +505,8 @@ const D = {
   'drawer.close': ['ভাষার তালিকা বন্ধ করুন | Close the language list', 'ভাষার তালিকা বন্ধ করুন', 'Close the language list'],
 
   // -------------------------------------------------------------- languages
-  // One drawer, two jobs: the site's three interface modes and the 37 job
-  // languages. A reader who opens an English page still has to recognise
+  // One drawer, two jobs: the site's three interface modes and every job
+  // language in the registry. A reader who opens an English page still has to recognise
   // "বাংলা", so language names stay in their own script and are marked
   // `data-native-name`; only these labels and descriptions are translated.
   'langMenu.title': ['ভাষা | Language', 'ভাষা', 'Language'],

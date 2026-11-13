@@ -47,18 +47,20 @@ const photo = regionPhoto(region.id);
           <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
         </div>
       </div>
-      <figure>
-        <img
-          src={photoSrc(photo)}
-          srcset={photoSrcset(photo)}
-          sizes="(min-width: 768px) 340px, 100vw"
-          width="800"
-          height="600"
-          alt={photoAlt(photo, lang)}
-          fetchpriority="high"
-          decoding="async"
-        />
-      </figure>
+      {photo && (
+        <figure>
+          <img
+            src={photoSrc(photo)}
+            srcset={photoSrcset(photo)}
+            sizes="(min-width: 768px) 340px, 100vw"
+            width="800"
+            height="600"
+            alt={photoAlt(photo, lang)}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      )}
     </div>
 
     <section class="section section-tight">

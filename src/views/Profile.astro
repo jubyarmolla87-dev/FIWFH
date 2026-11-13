@@ -1,0 +1,179 @@
+---
+/**
+ * My Profile page.
+ *
+ * The owner requires the destination to be visible, and it is deliberately
+ * honest: there is no account system, no login, no form and no data collection.
+ * The page explains what is planned and what the site will never do, then sends
+ * the reader to the things that actually work today.
+ *
+ * It is `noindex, follow` because a "coming soon" page should not compete with
+ * real content in search results. It is also excluded from the sitemap.
+ */
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+
+const title = L('আমার প্রোফাইল', 'My Profile');
+
+const planned = [
+  {
+    title: L('সেভ করা চাকরি', 'Saved jobs'),
+    text: L(
+      'পছন্দের বিজ্ঞপ্তি সংরক্ষণ করে পরে দেখতে পারবেন।',
+      'Keep the listings you like and come back to them later.',
+    ),
+  },
+  {
+    title: L('আবেদনের ইতিহাস', 'Application history'),
+    text: L(
+      'কোথায় কবে আবেদন করেছেন, নিজের জন্য লিখে রাখতে পারবেন।',
+      'Record where and when you applied, for your own reference.',
+    ),
+  },
+  {
+    title: L('ভাষা ও দেশের পছন্দ', 'Language and country preferences'),
+    text: L(
+      'আপনার পছন্দের দেশ ও ভাষা মনে রাখবে, যাতে প্রতিবার ফিল্টার না করতে হয়।',
+      'Remember the countries and languages you follow, so you do not filter every time.',
+    ),
+  },
+  {
+    title: L('মেয়াদ শেষের সতর্কতা', 'Deadline reminders'),
+    text: L(
+      'আবেদনের শেষ তারিখের আগে মনে করিয়ে দেবে — শুধু আপনি চাইলে।',
+      'Remind you before an application deadline — only if you ask for it.',
+    ),
+  },
+];
+
+const promises = [
+  L('অ্যাকাউন্ট ছাড়াই সব চাকরি ও গাইড দেখা যাবে।', 'Every job and guide stays visible without an account.'),
+  L('কোনো পাসপোর্ট, বায়োমেট্রিক বা পেমেন্ট তথ্য চাওয়া হবে না।', 'No passport, biometric or payment details will ever be requested.'),
+  L('প্রোফাইল কখনো বিক্রি বা বিজ্ঞাপনদাতার সাথে শেয়ার করা হবে না।', 'A profile will never be sold or shared with advertisers.'),
+  L('অ্যাকাউন্ট মুছে ফেলার সহজ উপায় থাকবে।', 'Deleting an account will be a single, obvious action.'),
+];
+
+const nowLinks = [
+  { href: localePath(lang, 'jobs'), label: t(lang, 'nav.jobs'), text: L('দেশ, পেশা ও ভাষা অনুযায়ী ফিল্টার করুন।', 'Filter by country, occupation and language.') },
+  { href: localePath(lang, 'guides'), label: t(lang, 'nav.guides'), text: L('খরচ, কাগজপত্র ও প্রতারণার লক্ষণ জানুন।', 'Learn the costs, documents and scam signs.') },
+  { href: localePath(lang, 'verified'), label: t(lang, 'nav.verified'), text: L('যাচাই কীভাবে হয়, দেখে নিন।', 'See how verification works.') },
+  { href: localePath(lang, 'community'), label: t(lang, 'nav.community'), text: L('কমিউনিটি চ্যানেলের অবস্থা দেখুন।', 'Check the status of the community channels.') },
+];
+---
+
+<MainLayout
+  lang={lang}
+  path="profile"
+  title={title}
+  description={L(
+    'FIWFH অ্যাকাউন্ট এখনো নেই। কী পরিকল্পনা আছে এবং কী তথ্য কখনো চাওয়া হবে না, তা এখানে লেখা আছে।',
+    'FIWFH accounts do not exist yet. What is planned, and what data will never be requested, is explained here.',
+  )}
+  noindex
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
+    />
+
+    <div class="page-head">
+      <span class="section-kicker">{L('শীঘ্রই আসছে', 'Coming soon')}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">
+        {L(
+          'এখন কোনো অ্যাকাউন্ট, লগইন বা পাসওয়ার্ড নেই। এই পেজটি ভবিষ্যতের প্রোফাইল কী করবে তা ব্যাখ্যা করে — কোনো ফর্ম বা তথ্য সংগ্রহের বক্স নেই।',
+          'There is no account, login or password today. This page explains what a future profile will do — there is no form and no data-collection box.',
+        )}
+      </p>
+      <p class="badge badge-demo" style="margin-top:12px">
+        {L('কোনো লগইন নেই', 'No login exists')}
+      </p>
+    </div>
+
+    <section class="section section-tight" aria-labelledby="planned-title">
+      <div class="section-head">
+        <div>
+          <h2 id="planned-title">{L('কী আসছে', 'What is planned')}</h2>
+          <p class="section-sub">
+            {L(
+              'নিচের সবই পরিকল্পনা, এখনো তৈরি হয়নি। তারিখ দেওয়া হয়নি কারণ এখনই প্রতিশ্রুতি দিতে চাই না।',
+              'Everything below is planned, not built. No dates are given because we will not promise one before it works.',
+            )}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        {planned.map((item) => (
+          <article class="panel">
+            <h3 style="margin-top:0">{item.title}</h3>
+            <p class="muted" style="margin-bottom:0">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="promise-title">
+      <div class="v18-split">
+        <div class="v18-panel">
+          <span class="v18-kicker">{L('প্রতিশ্রুতি', 'Our promise')}</span>
+          <h2 id="promise-title">{L('প্রোফাইল যেসব কাজ কখনো করবে না', 'What a profile will never do')}</h2>
+          <ul class="v18-check-list">
+            {promises.map((p) => (
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="v18-panel is-dark">
+          <span class="v18-kicker" style="color:#fdba74">{L('এখনই ব্যবহার করুন', 'Use now')}</span>
+          <h2>{L('অ্যাকাউন্ট ছাড়াই যা করা যায়', 'What works without an account')}</h2>
+          <ul class="v18-check-list">
+            {nowLinks.map((l) => (
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <a href={l.href} style="color:inherit;text-decoration:underline">
+                  {l.label}
+                </a>
+                — {l.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="v18-band">
+        <div>
+          <h2>{L('প্রোফাইল নিয়ে মতামত দিন', 'Tell us what a profile should do')}</h2>
+          <p>
+            {L(
+              'কোন তথ্য সেভ করতে চান, কী কাজে লাগবে — ইমেইলে লিখুন। পরিকল্পনা বদলানোর আগে ব্যবহারকারীর মত শোনা হয়।',
+              'Write to us about what you would save and what would help. User feedback is heard before the plan changes.',
+            )}
+          </p>
+        </div>
+        <div class="v18-band-actions">
+          <a class="btn btn-primary" href={localePath(lang, 'contact')}>{t(lang, 'nav.contact')}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>

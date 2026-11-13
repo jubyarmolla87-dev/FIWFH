@@ -54,3 +54,13 @@ test('every English guide keeps the Bengali section structure', () => {
     assert.ok(en.trim().length > 500, `${id}: English body looks truncated`);
   }
 });
+
+test('every published guide has an illustration on disk', () => {
+  /* The card renders `/images/guides/<id>.svg`; a missing file is a broken
+     image on the homepage and the guides index. */
+  const ART = path.join(ROOT, 'public', 'images', 'guides');
+  const missing = ids(BN_DIR)
+    .filter((id) => isPublished(path.join(BN_DIR, `${id}.md`)))
+    .filter((id) => !readdirSync(ART).includes(`${id}.svg`));
+  assert.deepEqual(missing, [], `guides without artwork: ${missing.join(', ')}`);
+});

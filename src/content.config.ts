@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { REGION_IDS } from './data/regions';
 
 /* -------------------------------------------------------------------------
  * Shared building blocks
@@ -55,7 +56,9 @@ const jobSchema = z
     originalTitle: z.string().optional(),
     occupation: localizedText,
     sector: z.string(),
-    region: z.enum(['middle-east', 'europe', 'asia']),
+    /* The enum is derived from the region registry, so adding a region there
+       cannot leave the job schema behind. */
+    region: z.enum(REGION_IDS),
     country: z.string(),
     city: bilingual.optional(),
 
@@ -115,6 +118,21 @@ const jobSchema = z
     /** Only set when the original advertisement explicitly states it. */
     gender: z.enum(['any', 'male', 'female']).default('any'),
 
+    /* eligibility ----------------------------------------------------- */
+    /**
+     * Whether the advertisement says who may apply.
+     *
+     * `explicitly-open` is a claim about the source, so it must be backed by a
+     * short quotation in `eligibilityEvidence`. `restricted` means the source
+     * names a group the reader is unlikely to belong to (citizens, permanent
+     * residents, EU nationals only). `unclear` is the honest default.
+     */
+    eligibility: z.enum(['explicitly-open', 'unclear', 'restricted']).default('unclear'),
+    eligibilityEvidence: z.string().optional(),
+    /** Highest formal qualification the source asks for, when it says so. */
+    qualificationLevel: z.enum(['none', 'secondary', 'vocational', 'degree']).optional(),
+    qualificationEvidence: z.string().optional(),
+
     /* application ---------------------------------------------------- */
     visaType: localizedText.optional(),
     documents: z.array(localizedText).default([]),
@@ -172,6 +190,22 @@ const jobSchema = z
         code: 'custom',
         path: ['verification'],
         message: 'Verification level C can never be published',
+      });
+    }
+    // "Anyone may apply" is a claim about the source, so it needs a quotation.
+    if (job.eligibility === 'explicitly-open' && !job.eligibilityEvidence) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['eligibilityEvidence'],
+        message: 'eligibility: explicitly-open requires eligibilityEvidence quoting the source',
+      });
+    }
+    // Likewise, a qualification level must point at what the source says.
+    if (job.qualificationLevel && !job.qualificationEvidence) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['qualificationEvidence'],
+        message: 'qualificationLevel requires qualificationEvidence quoting the source',
       });
     }
     // A real (non-demo) published job needs an application destination.

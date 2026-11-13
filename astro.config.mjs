@@ -39,7 +39,11 @@ export default defineConfig({
              *    that asks for a page to be indexed while the page says noindex
              *    is a contradiction, and the demo fixtures are not real jobs.
              */
-            filter: (page) => !page.includes('/404') && !/\/jobs\/demo-[^/]*\/?$/.test(page),
+            filter: (page) =>
+              !page.includes('/404') &&
+              !/\/jobs\/demo-[^/]*\/?$/.test(page) &&
+              /* /profile/ is an honest "coming soon" page carrying noindex. */
+              !/\/profile\/?$/.test(page),
           }),
         ]
       : []),

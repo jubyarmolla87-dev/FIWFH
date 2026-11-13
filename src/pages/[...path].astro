@@ -20,6 +20,8 @@ import SectorDetail from '../views/SectorDetail.astro';
 import GuidesIndex from '../views/GuidesIndex.astro';
 import GuideDetail from '../views/GuideDetail.astro';
 import StaticPageView from '../views/StaticPage.astro';
+import Community from '../views/Community.astro';
+import Profile from '../views/Profile.astro';
 
 export const getStaticPaths = (async () => {
   const { jobs } = await loadSite();
@@ -91,6 +93,11 @@ export const getStaticPaths = (async () => {
       });
     }
 
+    /* Permanent destinations: the owner requires both, and neither is a
+       placeholder route that redirects somewhere else. */
+    add(lang, 'community', { page: 'community' });
+    add(lang, 'profile', { page: 'profile' });
+
     add(lang, 'guides', {
       page: 'guides',
       guides: guides.map((g) => ({
@@ -102,6 +109,9 @@ export const getStaticPaths = (async () => {
         /* Used for the reading-time estimate on the guide cards. English
            readers are shown the translated body, so they get its count. */
         words: wordCount(lang === 'en' ? (guidesEn.get(g.id)?.body ?? g.body) : g.body),
+        /* Whether an English body exists, so the card can stop claiming
+           "Bengali only" for a guide that is in fact translated. */
+        hasEn: guidesEn.has(g.id),
       })),
     });
     for (const guide of guides) {
@@ -143,6 +153,8 @@ const VIEWS: Record<string, any> = {
   guides: GuidesIndex,
   guide: GuideDetail,
   static: StaticPageView,
+  community: Community,
+  profile: Profile,
 };
 
 const View = VIEWS[page];

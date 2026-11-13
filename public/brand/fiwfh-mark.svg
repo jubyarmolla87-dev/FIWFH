@@ -1,27 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
   <!--
-    FIWFH brand mark — the approved v1.4.0 concept: a teal-to-navy gradient
-    badge carrying a globe and a vertical upward arrow. This file is the single
-    source of truth; `scripts/make-brand-assets.mjs` derives the favicon and the
-    PNG sizes from it, and `Logo.astro` inlines it (replacing the gradient id so
-    two marks on one page stay valid).
+    FIWFH brand mark, v1.8.0.
+
+    Concept: a deep-navy tile holding a white globe with an orange arrow rising
+    out of it — "work abroad, moving upward". It is drawn from primitives here,
+    not traced from any other logo, and this file is the single source of truth:
+    `scripts/make-brand-assets.mjs` derives the favicon and PNG icons from it,
+    and `Logo.astro` inlines it in the header and footer.
+
+    Palette: navy #0B1B33, orange #F97316, white globe lines.
   -->
-  <defs>
-    <linearGradient id="fiwfh-mark-gradient" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#17B8A6"/>
-      <stop offset="0.52" stop-color="#0F766E"/>
-      <stop offset="1" stop-color="#12304A"/>
-    </linearGradient>
-  </defs>
-  <rect width="48" height="48" rx="13" fill="url(#fiwfh-mark-gradient)"/>
-  <rect x="0.85" y="0.85" width="46.3" height="46.3" rx="12.3" fill="none"
-        stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
-  <g fill="none" stroke="#ECFEFF">
-    <circle cx="24" cy="24" r="11.4" stroke-width="1.9" stroke-opacity="0.92"/>
-    <ellipse cx="24" cy="24" rx="4.7" ry="11.4" stroke-width="1.35" stroke-opacity="0.55"/>
+  <rect width="48" height="48" rx="12" fill="#0B1B33"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <circle cx="23" cy="26" r="10.4" stroke-width="1.7" stroke-opacity="0.94"/>
+    <ellipse cx="23" cy="26" rx="4.4" ry="10.4" stroke-width="1.2" stroke-opacity="0.5"/>
+    <path d="M12.9 23.1h20.2M12.9 28.9h20.2" stroke-width="1.2" stroke-opacity="0.5"/>
   </g>
-  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 31.2V18.6" stroke-width="3.6"/>
-    <path d="M18.8 23.7 24 18.5l5.2 5.2" stroke-width="3.6"/>
+  <g fill="none" stroke="#F97316" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.8 35.2c8.6-1.4 13.6-6.8 17.6-15.4"/>
+    <path d="M25.2 20.6l6.6-1.6 1.4 6.6"/>
   </g>
 </svg>

@@ -1,0 +1,196 @@
+---
+/**
+ * Community page.
+ *
+ * The owner requires a Community destination to exist, and this page is honest
+ * about the state of it: no group or channel is open yet. The cards are real
+ * descriptions of what each channel will be used for, with no Join button until
+ * `src/data/community.ts` carries a valid link on an allowed host.
+ */
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { SITE } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { COMMUNITY_CHANNELS, isAllowedCommunityUrl } from '../data/community';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+
+const title = L('কমিউনিটি', 'Community');
+const channels = COMMUNITY_CHANNELS.map((c) => ({
+  ...c,
+  open: isAllowedCommunityUrl(c.url),
+  name: lang === 'en' ? c.nameEn : c.nameBn,
+  description: lang === 'en' ? c.descriptionEn : c.descriptionBn,
+  purpose: lang === 'en' ? c.purposeEn : c.purposeBn,
+}));
+const anyOpen = channels.some((c) => c.open);
+
+const rules = [
+  {
+    title: L('কোনো ফি নয়', 'No fees'),
+    text: L(
+      'কেউ গ্রুপে চাকরি বা ভিসার জন্য টাকা চাইলে সেটি রিপোর্ট করুন। FIWFH কখনো ফি নেয় না।',
+      'If anyone in a group asks for money for a job or visa, report it. FIWFH never charges a fee.',
+    ),
+  },
+  {
+    title: L('পাসপোর্ট বা টাকা পাঠাবেন না', 'Never send a passport or cash'),
+    text: L(
+      'গ্রুপে কেউ পাসপোর্টের ছবি বা টাকা চাইলে তা কখনো পাঠাবেন না। এজেন্সির লাইসেন্স BMET-এ যাচাই করুন।',
+      'Never send a passport photo or money to someone in a group. Verify any agency licence with BMET.',
+    ),
+  },
+  {
+    title: L('শুধু যাচাইকৃত তথ্য', 'Verified information only'),
+    text: L(
+      'গ্রুপে ফরওয়ার্ড করা ছবি বা "পার্সোনাল নম্বর" দিয়ে চাকরির দাবি গ্রহণ করা হয় না।',
+      'Forwarded screenshots and “personal number” job claims are not accepted in the group.',
+    ),
+  },
+  {
+    title: L('সম্মান ও গোপনীয়তা', 'Respect and privacy'),
+    text: L(
+      'কারো ব্যক্তিগত তথ্য, ছবি বা নম্বর অনুমতি ছাড়া শেয়ার করা নিষিদ্ধ।',
+      'Sharing anyone’s personal details, photos or phone number without permission is not allowed.',
+    ),
+  },
+];
+
+---
+
+<MainLayout
+  lang={lang}
+  path="community"
+  title={title}
+  description={L(
+    'FIWFH কমিউনিটি: WhatsApp ও Telegram চ্যানেলের বর্তমান অবস্থা এবং গ্রুপের নিয়ম।',
+    'FIWFH Community: the current status of the WhatsApp and Telegram channels, and the rules they will follow.',
+  )}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
+    />
+
+    <div class="page-head">
+      <span class="section-kicker">{L('মানুষের সাথে যোগাযোগ', 'Stay in touch')}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">
+        {L(
+          'নতুন যাচাইকৃত চাকরি, গাইড আপডেট ও প্রতারণার সতর্কতা এক জায়গায় পেতে একটি কমিউনিটি থাকবে। এখনো কোনো গ্রুপ চালু হয়নি — তাই কোনো লিংক বা Join বাটন নেই।',
+          'A community will carry new verified listings, guide updates and scam warnings in one place. No group is open yet, so there is no link and no Join button.',
+        )}
+      </p>
+      {!anyOpen && (
+        <p class="badge badge-demo" style="margin-top:12px">
+          {L('শীঘ্রই আসছে — লিংক এখনো নেই', 'Coming soon — no link yet')}
+        </p>
+      )}
+    </div>
+
+    <section class="section section-tight" aria-labelledby="channels-title">
+      <div class="section-head">
+        <div>
+          <h2 id="channels-title">{L('চ্যানেল', 'Channels')}</h2>
+          <p class="section-sub">
+            {L(
+              'প্রতিটি চ্যানেল কী কাজে ব্যবহার হবে, সেটা আগেই লেখা আছে।',
+              'Each channel states what it will be used for before it opens.',
+            )}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        {channels.map((c) => (
+          <article class="panel" aria-labelledby={`channel-${c.id}`}>
+            <div class="section-head" style="margin-bottom:10px">
+              <h2 id={`channel-${c.id}`} style="font-size:1.1rem;margin:0">{c.name}</h2>
+              <span class:list={['badge', c.open ? 'badge-a' : 'badge-demo']}>
+                {c.open ? L('চালু', 'Open') : L('শীঘ্রই আসছে', 'Coming soon')}
+              </span>
+            </div>
+            <p>{c.description}</p>
+            <ul class="v18-check-list">
+              {c.purpose.map((p) => (
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            {c.open ? (
+              <a class="btn btn-primary" href={c.url!} rel="noopener noreferrer" target="_blank">
+                {L('গ্রুপে যোগ দিন', 'Join the group')}
+              </a>
+            ) : (
+              <p class="muted small" style="margin-top:16px">
+                {L(
+                  'লিংক এখনো নেই। ভুয়া গ্রুপে যোগ দেবেন না।',
+                  'There is no link yet. Do not join an unofficial group.',
+                )}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="rules-title">
+      <div class="section-head">
+        <div>
+          <h2 id="rules-title">{L('গ্রুপের নিয়ম', 'Group rules')}</h2>
+          <p class="section-sub">
+            {L(
+              'গ্রুপ খোলার আগেই নিয়মগুলো ঠিক করা আছে, যাতে পরে বদলাতে না হয়।',
+              'The rules are fixed before the group opens, so they cannot change later.',
+            )}
+          </p>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        {rules.map((r) => (
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="contact-title">
+      <div class="v18-band">
+        <div>
+          <h2 id="contact-title">{L('এখনই কিছু জানাতে চান?', 'Need to tell us something now?')}</h2>
+          <p>
+            {L(
+              'গ্রুপ খোলার আগে ইমেইলই সবচেয়ে ভালো উপায়। ভুল তথ্য, মেয়াদোত্তীর্ণ বিজ্ঞপ্তি বা সন্দেহজনক চাকরি জানাতে পারেন।',
+              'Email is the best route until the group opens. You can report wrong information, an expired listing or a suspicious job.',
+            )}
+          </p>
+        </div>
+        <div class="v18-band-actions">
+          <a class="btn btn-primary" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a class="btn btn-outline" href={localePath(lang, 'report')}>{t(lang, 'nav.report')}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>

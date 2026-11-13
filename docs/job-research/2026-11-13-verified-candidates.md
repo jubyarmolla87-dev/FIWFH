@@ -1,7 +1,12 @@
-# Job research — verified candidates (2026-11-13)
+# Job research - verified candidates (2026-11-13)
 
 **Status:** research record only. **Nothing in this file is published on the site.**
-The site currently lists only the 12 clearly labelled DEMO fixtures.
+
+**Superseded in part:** the Canada research that did lead to publication is
+recorded separately in `docs/job-research/2026-11-14-canada-jobbank.md`
+(three Job Bank postings published on 2026-11-14). The candidates below were
+either restricted to Canadian citizens/residents or could not be confirmed at
+the time, so none of them was published.
 
 Why: `docs/VERIFICATION_POLICY_BN.md` requires a human `ownerApproved: true` on
 every published record, and `src/content.config.ts` fails the build without it.

@@ -36,19 +36,29 @@ const title = lang === 'en' ? 'Regions' : 'অঞ্চল';
           const countries = COUNTRIES.filter((c) => c.region === r.id).length;
           const photo = regionPhoto(r.id);
           return (
-            <a class="region-card" href={localePath(lang, `regions/${r.id}`)}>
-              <figure>
-                <img
-                  src={photoSrc(photo)}
-                  srcset={photoSrcset(photo)}
-                  sizes="(min-width: 768px) 360px, 100vw"
-                  width="800"
-                  height="600"
-                  alt={photoAlt(photo, lang)}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
+            <a class:list={['region-card', !photo && 'region-card-plain']} href={localePath(lang, `regions/${r.id}`)}>
+              {photo ? (
+                <figure>
+                  <img
+                    src={photoSrc(photo)}
+                    srcset={photoSrcset(photo)}
+                    sizes="(min-width: 768px) 360px, 100vw"
+                    width="800"
+                    height="600"
+                    alt={photoAlt(photo, lang)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ) : (
+                <figure class="region-art" aria-hidden="true">
+                  <svg width="56" height="56" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" />
+                    <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.2" />
+                  </svg>
+                </figure>
+              )}
               <div class="region-body">
                 <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>
                 <p>{lang === 'en' ? r.descriptionEn : r.descriptionBn}</p>
