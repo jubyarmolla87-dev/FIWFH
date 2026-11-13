@@ -2,14 +2,15 @@
 /**
  * FIWFH brand mark.
  *
- * The approved concept is the v1.4.0 gradient badge: a teal-to-navy rounded
- * square carrying a globe and a vertical upward arrow. It is authored once in
- * `public/brand/fiwfh-mark.svg` (and `fiwfh-mark-compact.svg` without the
- * arrow) and inlined here so the header and footer need no extra request and
- * the mark stays sharp at every size.
+ * v1.8.0 concept: a deep-navy tile carrying a white globe and an orange arrow
+ * rising out of it. It is authored once in `public/brand/fiwfh-mark.svg` (and
+ * `fiwfh-mark-compact.svg`, the globe-only variant) and inlined here so the
+ * header and footer need no extra request and the mark stays sharp at every
+ * size. The FIWFH wordmark itself is real text next to the mark, styled navy in
+ * the light theme and near-white in the dark theme so it stays legible.
  *
- * `gradientId` is replaced in the inlined markup because two marks on one page
- * with the same gradient id would make the second one reference the first.
+ * `gradientId` is kept for backwards compatibility: the v1.8.0 mark has no
+ * gradient, but the replace is harmless and older cached SVGs still work.
  *
  * An owner-supplied `public/images/fiwfh-logo.png`, when present, still wins:
  * it is rendered at its natural aspect ratio (height fixed, width auto) so a

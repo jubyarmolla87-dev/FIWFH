@@ -20,6 +20,8 @@ import SectorDetail from '../views/SectorDetail.astro';
 import GuidesIndex from '../views/GuidesIndex.astro';
 import GuideDetail from '../views/GuideDetail.astro';
 import StaticPageView from '../views/StaticPage.astro';
+import Community from '../views/Community.astro';
+import Profile from '../views/Profile.astro';
 
 export const getStaticPaths = (async () => {
   const { jobs } = await loadSite();
@@ -91,6 +93,11 @@ export const getStaticPaths = (async () => {
       });
     }
 
+    /* Permanent destinations: the owner requires both, and neither is a
+       placeholder route that redirects somewhere else. */
+    add(lang, 'community', { page: 'community' });
+    add(lang, 'profile', { page: 'profile' });
+
     add(lang, 'guides', {
       page: 'guides',
       guides: guides.map((g) => ({
@@ -143,6 +150,8 @@ const VIEWS: Record<string, any> = {
   guides: GuidesIndex,
   guide: GuideDetail,
   static: StaticPageView,
+  community: Community,
+  profile: Profile,
 };
 
 const View = VIEWS[page];

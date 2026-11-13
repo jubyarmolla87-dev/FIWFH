@@ -24,6 +24,11 @@ const D = {
   'nav.resources': ['রিসোর্স | Resources', 'রিসোর্স', 'Resources'],
   'nav.menu': ['মেনু | Menu', 'মেনু', 'Menu'],
   'nav.close': ['বন্ধ করুন | Close', 'বন্ধ করুন', 'Close'],
+  'nav.more': ['আরও | More', 'আরও', 'More'],
+  'nav.community': ['কমিউনিটি | Community', 'কমিউনিটি', 'Community'],
+  'nav.profile': ['আমার প্রোফাইল | My profile', 'আমার প্রোফাইল', 'My profile'],
+  'nav.search': ['খুঁজুন | Search', 'খুঁজুন', 'Search'],
+  'nav.openSearch': ['চাকরি খুঁজুন | Search jobs', 'চাকরি খুঁজুন', 'Search jobs'],
 
   // --------------------------------------------------------------- common
   'common.search': ['খুঁজুন | Search', 'খুঁজুন', 'Search'],

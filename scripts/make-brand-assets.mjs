@@ -2,7 +2,7 @@
  * Brand asset generator.
  *
  * `public/brand/fiwfh-mark.svg` is the single source of truth for the approved
- * logo concept (gradient badge + globe + vertical arrow). This script derives
+ * v1.8.0 logo concept (navy tile + globe + orange rising arrow). This script derives
  * everything else from it so the favicon and the PNG icons can never drift:
  *
  *   public/favicon.svg              the mark, minus the explanatory comments
@@ -38,10 +38,10 @@ const renderAt = (size) => {
 await writeFile(path.join(publicDir, 'favicon.svg'), clean + '\n', 'utf8');
 
 await renderAt(32).toFile(path.join(publicDir, 'favicon-32.png'));
-/* iOS composites transparency onto black, so the touch icon gets the badge's
-   own navy corner colour as a background instead of a see-through square. */
+/* iOS composites transparency onto black, so the touch icon gets the mark's
+   own navy tile colour as a background instead of a see-through square. */
 await renderAt(180)
-  .flatten({ background: '#0b2239' })
+  .flatten({ background: '#0B1B33' })
   .toFile(path.join(publicDir, 'apple-touch-icon.png'));
 await renderAt(192).toFile(path.join(brandDir, 'fiwfh-mark-192.png'));
 await renderAt(512).toFile(path.join(brandDir, 'fiwfh-mark-512.png'));
