@@ -160,7 +160,7 @@ const quickActions = [
     key: 'countries',
     href: localePath(lang, 'countries'),
     title: t(lang, 'home.quickCountries'),
-    text: t(lang, 'home.quickCountriesText'),
+    text: t(lang, 'home.quickCountriesText').replace('{n}', String(COUNTRIES.length)),
     tone: 'teal',
     icon: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.4"/><path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.4"/>',
   },
@@ -456,17 +456,25 @@ const stats = [
         {
           regionCards.map((r) => (
             <a class="region-card" href={localePath(lang, `regions/${r.id}`)}>
-              <figure>
-                <img
-                  src={photoSrc(r.photo)}
-                  srcset={photoSrcset(r.photo)}
-                  sizes="(min-width: 768px) 360px, 100vw"
-                  width="800"
-                  height="600"
-                  alt={photoAlt(r.photo, lang)}
-                  loading="lazy"
-                  decoding="async"
-                />
+              <figure class:list={[!r.photo && 'region-art']} aria-hidden={!r.photo ? 'true' : undefined}>
+                {r.photo ? (
+                  <img
+                    src={photoSrc(r.photo)}
+                    srcset={photoSrcset(r.photo)}
+                    sizes="(min-width: 768px) 360px, 100vw"
+                    width="800"
+                    height="600"
+                    alt={photoAlt(r.photo, lang)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <svg width="56" height="56" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" />
+                    <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.2" />
+                  </svg>
+                )}
               </figure>
               <div class="region-body">
                 <h3>{lang === 'en' ? r.nameEn : r.nameBn}</h3>

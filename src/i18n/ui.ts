@@ -223,7 +223,9 @@ const D = {
   'home.quickJobs': ['চাকরি দেখুন | Browse jobs', 'চাকরি দেখুন', 'Browse jobs'],
   'home.quickJobsText': ['দেশ, পেশা ও বেতন অনুযায়ী ফিল্টার করুন।', 'দেশ, পেশা ও বেতন অনুযায়ী ফিল্টার করুন।', 'Filter by country, occupation and salary.'],
   'home.quickCountries': ['দেশ দেখুন | Explore countries', 'দেশ দেখুন', 'Explore countries'],
-  'home.quickCountriesText': ['৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '37 destination countries and their working languages.'],
+  /* `{n}` is replaced with COUNTRIES.length at the call site, so the sentence
+     can never drift from the registry again. */
+  'home.quickCountriesText': ['{n}টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '{n}টি গন্তব্য দেশ ও তাদের কাজের ভাষা।', '{n} destination countries and their working languages.'],
   'home.quickGuides': ['ক্যারিয়ার গাইড | Career guides', 'ক্যারিয়ার গাইড', 'Career guides'],
   'home.quickGuidesText': ['খরচ, কাগজপত্র ও প্রক্রিয়া ধাপে ধাপে।', 'খরচ, কাগজপত্র ও প্রক্রিয়া ধাপে ধাপে।', 'Costs, documents and procedures, step by step.'],
   'home.quickVisa': ['ভিসা ও অভিবাসন | Visa and immigration', 'ভিসা ও অভিবাসন', 'Visa and immigration'],
@@ -483,8 +485,8 @@ const D = {
   'drawer.close': ['ভাষার তালিকা বন্ধ করুন | Close the language list', 'ভাষার তালিকা বন্ধ করুন', 'Close the language list'],
 
   // -------------------------------------------------------------- languages
-  // One drawer, two jobs: the site's three interface modes and the 37 job
-  // languages. A reader who opens an English page still has to recognise
+  // One drawer, two jobs: the site's three interface modes and every job
+  // language in the registry. A reader who opens an English page still has to recognise
   // "বাংলা", so language names stay in their own script and are marked
   // `data-native-name`; only these labels and descriptions are translated.
   'langMenu.title': ['ভাষা | Language', 'ভাষা', 'Language'],

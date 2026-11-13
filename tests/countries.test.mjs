@@ -1,10 +1,12 @@
 /**
  * Country registry integrity.
  *
- * The site advertises 37 destination countries, each with the languages a
- * worker is expected to use there. Those two lists are easy to drift apart —
- * a new country with a typo in `languages`, or a code with no flag file — so
- * they are checked here instead of surfacing as a broken chip or image.
+ * The site advertises a growing list of destination countries, each with the
+ * languages a worker is expected to use there. Those two lists are easy to
+ * drift apart — a new country with a typo in `languages`, or a code with no
+ * flag file — so they are checked here instead of surfacing as a broken chip
+ * or image. Nothing here hardcodes the country total: it is read from the
+ * registry, so adding a country cannot silently break the suite.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -94,7 +96,8 @@ test('the flag lookup is case-insensitive and never guesses a path', () => {
 
 test('the language drawer can find the countries that use a language', () => {
   assert.deepEqual(countriesForLanguage('ja'), ['JP']);
-  assert.deepEqual(countriesForLanguage('de'), ['DE', 'AT', 'CH']);
+  assert.deepEqual(countriesForLanguage('de'), ['DE', 'AT', 'CH', 'LU']);
+  assert.deepEqual(countriesForLanguage('es'), ['ES', 'CL', 'PA']);
   assert.ok(countriesForLanguage('en').length >= 25, 'English should map to most countries');
   assert.deepEqual(countriesForLanguage('xx'), []);
   // Bengali is the reader's language, not a destination, so it has no country;
@@ -111,13 +114,36 @@ test('countries can be found by slug and by id', () => {
   assert.equal(getCountry('not-a-country'), undefined);
 });
 
-test('the registry covers the two regions the site advertises', () => {
-  const europe = COUNTRIES.filter((c) => c.region === 'europe');
-  const asia = COUNTRIES.filter((c) => c.region === 'asia');
-  const middleEast = COUNTRIES.filter((c) => c.region === 'middle-east');
-  assert.ok(europe.length >= 15, `only ${europe.length} European countries`);
-  assert.ok(asia.length >= 8, `only ${asia.length} Asian countries`);
-  assert.ok(middleEast.length >= 6, `only ${middleEast.length} Middle East countries`);
+test('every advertised region carries a meaningful number of countries', () => {
+  const minimum = {
+    'middle-east': 6,
+    europe: 15,
+    asia: 8,
+    'north-america': 2,
+    oceania: 2,
+    africa: 3,
+    'latin-america': 2,
+  };
+  for (const region of REGIONS) {
+    const count = COUNTRIES.filter((c) => c.region === region.id).length;
+    assert.ok(
+      count >= (minimum[region.id] ?? 1),
+      `${region.id}: only ${count} countries`,
+    );
+  }
+});
+
+test('every country description names a real, non-duplicated destination', () => {
+  // A country page with no content is worse than no page: the registry must
+  // never carry an entry that only exists to raise the total.
+  assert.ok(COUNTRIES.length >= 55, `only ${COUNTRIES.length} countries`);
+  for (const country of COUNTRIES) {
+    assert.ok(country.aliases.length > 0, `${country.id}: no search aliases`);
+    assert.ok(
+      country.descriptionBn.length >= 40 && country.descriptionEn.length >= 60,
+      `${country.id}: description too short`,
+    );
+  }
 });
 
 test('every language the countries point at has Bengali and English names', () => {

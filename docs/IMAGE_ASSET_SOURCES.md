@@ -112,6 +112,30 @@
 | `flags/th.svg` | Thailand | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
 | `flags/tr.svg` | Türkiye | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
 | `flags/vn.svg` | Vietnam | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
+| `flags/gb.png` | United Kingdom | [flagcdn.com](https://flagcdn.com/) `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/es.png` | Spain | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/pt.png` | Portugal | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/sk.png` | Slovakia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/si.png` | Slovenia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/mt.png` | Malta | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/lu.png` | Luxembourg | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/is.png` | Iceland | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/ee.png` | Estonia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/bg.png` | Bulgaria | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/cy.png` | Cyprus | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/ca.png` | Canada | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/us.png` | United States | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/bn.png` | Brunei | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/hk.png` | Hong Kong | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/tw.png` | Taiwan | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/kz.png` | Kazakhstan | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/au.png` | Australia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/nz.png` | New Zealand | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/mu.png` | Mauritius | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/sc.png` | Seychelles | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/za.png` | South Africa | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/cl.png` | Chile | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
+| `flags/pa.png` | Panama | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
 
 ## নিজে তৈরি করা SVG ইলাস্ট্রেশন
 

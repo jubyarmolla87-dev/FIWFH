@@ -553,7 +553,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>চাকরি খোঁজা</h2>
 <ul>
   <li><a href="/jobs/">সব চাকরির তালিকা</a> — দেশ, পেশা, ভাষা ও বেতন অনুযায়ী ফিল্টার।</li>
-  <li><a href="/countries/">দেশ অনুযায়ী</a> — ৩৭টি গন্তব্য দেশ ও তাদের কাজের ভাষা।</li>
+  <li><a href="/countries/">দেশ অনুযায়ী</a> — প্রতিটি গন্তব্য দেশ ও তাদের কাজের ভাষা।</li>
   <li><a href="/sectors/">পেশা অনুযায়ী</a> — নির্মাণ, স্বাস্থ্যসেবা, হোটেল-রেস্তোরাঁসহ সব পেশা।</li>
 </ul>
 
@@ -582,7 +582,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>Finding work</h2>
 <ul>
   <li><a href="/en/jobs/">All jobs</a> — filter by country, occupation, language and salary.</li>
-  <li><a href="/en/countries/">By country</a> — 37 destination countries and their working languages.</li>
+  <li><a href="/en/countries/">By country</a> — every destination country and its working languages.</li>
   <li><a href="/en/sectors/">By occupation</a> — construction, healthcare, hospitality and more.</li>
 </ul>
 

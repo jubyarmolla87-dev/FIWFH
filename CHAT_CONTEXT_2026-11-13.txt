@@ -1,0 +1,362 @@
+================================================================================
+FIWFH v1.7.0 — CHAT CONTEXT / WORK RECORD
+================================================================================
+তারিখ        : 2026-11-13
+প্রজেক্ট     : FIWFH — Free International Work Finding Helper
+ডিরেক্টরি    : D:\OC Ai agent all file\FIWFH all files
+টেক স্ট্যাক  : Astro 5, TypeScript, static site generation (SSG), Vercel
+ভাষা         : ব্যবহারকারী বাংলায়; টেকনিক্যাল টার্ম ইংরেজিতে
+ফাইলটি       : untracked (git-এ commit করা হয়নি) — শুধু রেফারেন্সের জন্য
+================================================================================
+
+
+১. ব্যবহারকারীর মূল নির্দেশ (দুই ধাপে)
+--------------------------------------------------------------------------------
+ধাপ ১ — v1.7.0 সম্পূর্ণ করা:
+  P1 থেকে P18 পর্যন্ত বাকি কাজ শেষ করা, প্রতিটি ধাপের পর টেস্ট, ভুয়া তথ্য নিষিদ্ধ,
+  community বাদ, DEMO লেবেল অটুট, ৩৭ job-language অটুট।
+
+ধাপ ২ — Production release:
+  একই branch-এ কাজ শেষ করে টেস্ট, commit/push, PR, merge to main, Vercel deploy
+  এবং live production verification — সব সত্য তথ্যের ভিত্তিতে।
+  ব্যবহারকারী প্রকাশ্যে প্রকাশের (publication) অনুমতি দিয়েছেন।
+
+কঠোর নিষেধ (পুরো কাজ জুড়ে মানা হয়েছে):
+  - শুধু redesign/corporate-ui branch-এ কাজ; history rewrite / force-push নিষিদ্ধ
+  - git reset --hard, git clean, git checkout -- ., git restore ., destructive stash
+    — কোনোটিই চালানো হয়নি
+  - ভুয়া employer / job / salary / apply URL / sponsorship / Bangladesh eligibility /
+    credential / deployment দাবি নিষিদ্ধ
+  - CAPTCHA বা access control bypass নিষিদ্ধ
+  - টেস্ট দুর্বল করা নিষিদ্ধ
+  - opencode.jsonc বা কোনো secret কখনো print/copy করা যাবে না
+  - Community (WhatsApp/Telegram group/link/button/placeholder) এই release-এ নেই;
+    job-share link শুধু user-initiated share হিসেবে অনুমোদিত
+  - DEMO লেবেল অটুট, DEMO job-এ Apply button নয়
+
+
+২. শুরুর অবস্থা (inspect করা, ধরে নেওয়া নয়)
+--------------------------------------------------------------------------------
+branch          : redesign/corporate-ui
+HEAD            : b0e730e  "fix(a11y): accessible orange CTA, visible focus rings and
+                  a declared sharp dependency"  (2026-11-12 21:53 +0600)
+remote          : https://github.com/jubyarmolla87-dev/FIWFH.git
+origin/main     : 43024d4  (Merge PR #1 — redesign/corporate-ui → main)
+local main      : 25a3e48 (পুরোনো, পিছিয়ে ছিল)
+uncommitted     : ~201+ পরিবর্তন (P1, P2 ও পরের কাজ)
+gh CLI          : নেই
+vercel CLI      : নেই
+.env.local      : বিদ্যমান, gitignore-এ
+env vars        : GH_TOKEN (GitHub API-র জন্য), VERCEL_OIDC_TOKEN (Vercel API token নয়)
+.vercel/project : projectName "fiwfh", org "team_...", projectId "prj_6vzo..."
+GitHub repo     : private, default branch main, token-এ admin permission
+main protection : API বলছে 403 (branch protection পড়া যায়নি)
+
+
+৩. ডেটা সংরক্ষণ (backup)
+--------------------------------------------------------------------------------
+- non-destructive উপায়ে worktree snapshot:
+    sha = git stash create "pre-release 1.7.0 backup"
+    git update-ref refs/heads/backup/pre-1.7.0 <sha>
+  ফল: backup/pre-1.7.0 → 19991258ca
+- কোনো stash pop/drop বা reset হয়নি; কাজের কিছুই হারায়নি।
+- P1/P2 কাজ, original AI hero (assets/source/hero-ai-original.jpg) — সব অটুট।
+
+
+৪. নেওয়া সিদ্ধান্ত ও কারণ
+--------------------------------------------------------------------------------
+(ক) লোগো:
+    অনুমোদিত concept = v1.4.0 gradient badge (teal→navy + globe + vertical arrow)।
+    owner-এর আলাদা artwork নেই, তাই এটাই canonical asset set। নতুন লোগো বানানো হয়নি।
+    একটি বাগ ধরা পড়ে ও ঠিক হয়: gradient id-তে replace() শুধু প্রথম occurrence বদলাত,
+    ফলে পাতায় দ্বিতীয় mark (footer) রঙ হারাত → replaceAll করা হয়।
+
+(খ) Community:
+    কোনো group/channel নেই, তাই dead button/placeholder না দিয়ে সেকশনটিই বাদ।
+    quick card-এর জায়গায় আসল /verified কার্ড।
+
+(গ) How It Works:
+    ৪ → ৬ ধাপ + "স্বতন্ত্র তথ্য প্ল্যাটফর্ম, রিক্রুটমেন্ট এজেন্সি নয়" নোট।
+
+(ঘ) চাকরি প্রকাশ:
+    ownerApproved: true (মানব-অনুমোদন) ছাড়া publish অসম্ভব।
+    গবেষণায় পাওয়া candidate শুধু dossier-এ রাখা হয়, publish নয়।
+
+(ঙ) English guides:
+    আলাদা guidesEn collection (শুধু body), বাংলা ফাইলই metadata-র একক মালিক
+    (title, description, order, sources, তারিখ)। অনুবাদ না থাকলে বাংলা লেখা +
+    "Bengali only" notice — অর্ধ-অনুবাদকে ইংরেজি বলে দেখানো হয় না।
+
+(চ) Launch stage:
+    Vercel dashboard-এ env var সেট করার অধিকার নেই, তাই VERCEL_ENV থেকে derive করা হয়।
+    production = launch/indexable/sitemap; preview = noindex/preview bar।
+    PUBLIC_SITE_STAGE / PUBLIC_INDEXING_ENABLED override করে।
+
+(ছ) Sitemap:
+    DEMO job pages বাদ, কারণ তারা নিজেরাই noindex — পরস্পরবিরোধী সংকেত ঠিক নয়।
+
+(জ) RAIMS URL:
+    পুরোনো raims.bmet.gov.bd timeout দেয়। BMET-র নিজের হোমপেজ যে লিংক দেয়
+    ("রিক্রুটিং এজেন্সির তালিকা") সেটি raims.oep.gov.bd/agencies — 200, লাইসেন্স তালিকা দেখায়।
+
+(ঝ) Contact/report:
+    কোনো form service/credential নেই → ভুয়া form নয়, mailto fallback।
+
+
+৫. যা করা হয়েছে (ধাপে ধাপে)
+--------------------------------------------------------------------------------
+P1/P2  : অপরিবর্তিত (আগেই সম্পূর্ণ ছিল)
+P3     : লোগো — canonical SVG (public/brand/fiwfh-mark.svg) + favicon-32.png,
+         apple-touch-icon.png, 192/512 icon, site.webmanifest;
+         scripts/make-brand-assets.mjs (npm run brand) সব derivative তৈরি করে;
+         replaceAll gradient-id fix
+P4     : হোমপেজ — hero, search card, quick cards (৬টি, শেষটি /verified), destinations,
+         regions, sectors, latest jobs, trust, languages, guides, CTA, footer
+P5     : destinations / regions / sectors পেজ
+P8     : How It Works ৬ ধাপ + independent-platform নোট
+P11    : community exclusion (কোনো link/button/placeholder নেই)
+P14    : JSON-LD — শুধু WebSite + Organization (factual); DEMO-এর জন্য JobPosting নেই
+P15    : CSP — vercel.json + public/_headers
+P18    : final review package
+
+Official URL যাচাই (Chromium, 2026-11-13):
+  https://bmet.gov.bd/            → 200, title "হোম | জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো"
+  https://boesl.gov.bd/           → 200, title "হোম | বাংলাদেশ ওভারসিজ এমপ্লয়মেন্ট..."
+  https://raims.oep.gov.bd/agencies → 200, "OEP RAIMS ... RECRUITING AGENTS' INFORMATION SYSTEM"
+  https://raims.bmet.gov.bd/      → ERR_CONNECTION_TIMED_OUT (তাই সরানো হয়েছে)
+  src/data/sources.ts-এ তিনটিই urlConfirmed: true
+
+Guide translation:
+  - ১০টি গাইডের ১০টি English body: src/content/guides-en/01..10-*.md
+  - src/content.config.ts: নতুন guidesEn collection (schema খালি, শুধু body)
+  - guideSchema-র sources.title / sources.note এখন `bilingual`
+    (পুরোনো plain string-ও বৈধ থাকে)
+  - src/pages/[...path].astro: guidesEn Map, guideEn prop, per-language word count
+  - src/views/GuideDetail.astro: EN body render + notice fallback + দ্বিভাষিক sources
+  - tests/guides.test.mjs: ৩টি টেস্ট (প্রতিটি published গাইডের অনুবাদ আছে,
+    EN body-তে বাংলা নেই, section সংখ্যা মিলে, body ছোট নয়)
+
+Launch stage logic:
+  - astro.config.mjs: VERCEL_ENV পড়ে stage ঠিক করে, vite.define-এ __VERCEL_ENV__ দেয়,
+    sitemap gate করে এবং DEMO job URL filter করে
+  - src/data/site.ts: STAGE / IS_PREVIEW / INDEXING_ENABLED derive
+
+Docs:
+  - docs/VERCEL_DEPLOYMENT_BN.md — env var টেবিল নতুন আচরণ অনুযায়ী
+  - docs/TECHNICAL_LIMITATIONS.md — source URL সংক্রান্ত অংশ আপডেট
+  - docs/BRAND_LOGO_BN.md, docs/SECURITY_AUDIT_BN.md
+  - docs/job-research/2026-11-13-verified-candidates.md
+  - docs/review/final-website/ (৯টি লোকাল capture + README)
+  - docs/review/production/ (৬টি live capture + README)
+
+
+৬. টেস্ট ফলাফল (চূড়ান্ত, commit-এর উপর চালানো)
+--------------------------------------------------------------------------------
+npm run build                  → 280 pages
+npm run check                  → 70 files, 0 errors / 0 warnings / 0 hints
+node scripts/check-links.mjs   → 280 HTML, 41,399 internal links, 0 সমস্যা
+node scripts/qa-visual.mjs     → 156 renders, 0 problems
+node scripts/qa-interaction.mjs→ 42/42
+node scripts/qa-cross-browser.mjs → 54 renders (Chromium+Firefox+WebKit, 390/1440), 0 problems
+node --test tests/             → 62/62 pass
+
+নতুন স্ক্রিপ্ট: scripts/qa-cross-browser.mjs, package.json-এ "qa:cross"।
+Firefox ও WebKit Playwright browser install করা হয়েছে।
+
+Launch-stage যাচাই (build output):
+  preview build   : robots "noindex, nofollow", preview bar আছে, sitemap নেই,
+                    robots.txt "User-agent: *\nAllow: /"
+  VERCEL_ENV=production build : robots "index, follow, max-image-preview:large",
+                    preview bar নেই, sitemap আছে,
+                    robots.txt-এ "Sitemap: https://fiwfh.vercel.app/sitemap-index.xml"
+  sitemap: 243 URL (81 mixed + 81 bn + 81 en), DEMO URL 0, 404 নেই
+
+
+৭. Git ও রিলিজ
+--------------------------------------------------------------------------------
+Release commit : 0a3b293
+  "feat(release): 1.7.0 brand assets, English guides, launch stage, CSP"
+  249 files changed, +2120 / −588
+  push → origin/redesign/corporate-ui ✅
+
+Docs commit    : 74c608e
+  "docs(release): record the 1.7.0 merge, deployment and production review"
+  9 files, +69 / −21 (CHANGELOG, PROJECT_STATUS, production screenshots + README)
+
+PR #2 : https://github.com/jubyarmolla87-dev/FIWFH/pull/2
+  title "FIWFH 1.7.0 — brand assets, English guides, launch readiness"
+  mergeable: true, state: clean, check runs: Vercel Preview Comments success
+  merge → merge commit 9e27a87
+
+PR #3 : https://github.com/jubyarmolla87-dev/FIWFH/pull/3
+  title "FIWFH 1.7.0 — release record and production review captures"
+  merge → merge commit 00e0462
+
+origin/main : 00e0462 (PR #3 merge)
+local branch: redesign/corporate-ui @ 74c608e (pushed, মুছে ফেলা হয়নি)
+working tree: clean
+
+Commit message-এ যেসব দাবি করা হয়েছে তা টেস্টে প্রমাণিত; কোনো অতিরঞ্জিত দাবি নেই।
+
+
+৮. Deployment ও live verification
+--------------------------------------------------------------------------------
+Production URL : https://fiwfh.vercel.app
+Vercel status  : "Deployment has completed" (commit 9e27a87 ও 00e0462 দুটোর জন্য)
+Server         : Vercel, region bom1
+
+HTTP level (fetch):
+  /                       200, robots "index, follow, max-image-preview:large",
+                          preview bar নেই
+  /brand/fiwfh-mark.svg   200 image/svg+xml
+  /favicon-32.png         200 image/png
+  /site.webmanifest       200 application/manifest+json
+  /sitemap-index.xml      200 application/xml
+  /robots.txt             Sitemap লাইন আছে, /report/ disallow
+  /en/guides/04-scam-signs/  ইংরেজি body (The 10 signs), বাংলা body নেই
+  /bn/guides/04-scam-signs/  বাংলা body আছে
+  /jobs/                  DEMO লেবেল ২৪টি
+  /jobs/demo-caregiver-germany/  robots noindex, কোনো apply link নেই
+  /countries/germany/     sources "all confirmed" (কোনো "লিংক যাচাই বাকি" নেই)
+  canonical               https://fiwfh.vercel.app/
+  hreflang                ৩টি
+
+Security headers (live response):
+  content-security-policy, strict-transport-security (max-age=63072000; includeSubDomains),
+  x-content-type-options: nosniff, x-frame-options: SAMEORIGIN,
+  referrer-policy: strict-origin-when-cross-origin,
+  permissions-policy: geolocation=(), microphone=(), camera=(), payment=(),
+  cross-origin-opener-policy: same-origin,
+  cache-control: public, max-age=0, must-revalidate
+
+Browser verification (Playwright, production):
+  routes 10/10 clean — home mixed/bn/en, jobs, jobs filtered, demo job detail,
+  country, EN guide, /verified, 404 (404 পাতার console 404 প্রত্যাশিত)
+  কোনো page error নেই, কোনো failed request নেই, horizontal overflow নেই,
+  broken image নেই, প্রতিটি পাতায় h1 = 1
+
+Interaction (production):
+  theme toggle: light → dark → light ✅
+  language drawer: খোলে, ৩৭ job-language + ৩ UI mode (mixed/bn/en), Escape-এ বন্ধ ✅
+  ?q=baker → Results: 1 / chip “baker” / ১টি কার্ড ✅
+  ?country=germany → chip "দেশ: জার্মানি", Results: 1, ১টি কার্ড ✅
+  chip সরালে → ?language=de; Clear all → /jobs/ ✅
+  ভুল কিওয়ার্ড → empty state ("কোনো চাকরি পাওয়া যায়নি") ✅
+  demo job: apply-ish link শুধু "Sample source (demo only)" → example.com,
+  DEMO badge ২টি, কোনো Apply button নেই ✅
+
+Screenshots (docs/review/production/):
+  01-production-home-desktop.png
+  02-production-home-mobile-bengali.png
+  03-production-home-desktop-dark.png
+  04-production-guide-english.png
+  05-production-jobs-germany.png
+  06-production-404.png
+  README.md
+  (capture-এ শুধু দুটি capture-only adjustment: lazy image → eager + scroll,
+   আর sticky header → static; সাইটের কিছুই বদলানো হয়নি)
+  প্রথম capture-এ guide illustration ফাঁকা ও header মাঝপাতায় ছিল — সেটি capture
+  artifact ছিল, সাইটের বাগ নয়; ঠিক করে আবার capture করা হয়েছে এবং চোখে যাচাই করা হয়েছে।
+
+
+৯. নিরাপত্তা
+--------------------------------------------------------------------------------
+- staged diff স্ক্যান: কোনো API key / token / private key / bearer token পাওয়া যায়নি
+- .env.local gitignore-এ; commit-এ কোনো secret নেই
+- external link: rel="noopener noreferrer nofollow"
+- unsafe HTML rendering: আগের escaping বাগ ঠিক করা হয়েছে
+- npm audit: ৫টি advisory (astro/zod/zod-to-ts/esbuild/sharp) — সব build-time,
+  fix করতে breaking major দরকার (Astro 7, sharp 0.35); তাই আপগ্রেড করা হয়নি
+- CSP-তে 'unsafe-inline' আছে (Astro inline script/style) — documented limitation
+- define:vars কোথাও নেই, তাই critical XSS reachable নয়
+
+
+১০. অবশিষ্ট সীমাবদ্ধতা (সত্য অবস্থা)
+--------------------------------------------------------------------------------
+1. আসল verified চাকরি: ০ (শূন্য)। ১২টি DEMO record স্পষ্ট লেবেলসহ।
+   কারণ: candidate হয় ৩৭-দেশ registry-র বাইরে, নয়তো সোর্সে বাংলাদেশ eligibility স্পষ্ট নয়।
+2. Contact/report form নেই — কোনো service/credential নেই, mailto fallback
+   (tanjilamim904@gmail.com)।
+3. CSP-তে 'unsafe-inline' — nonce/hash build step ভবিষ্যতের কাজ।
+4. npm audit ৫টি advisory — build-time dependency, breaking major ছাড়া fix হয় না।
+5. ৩৭ দেশের মধ্যে ৯টির ছবি আছে; বাকি ২৮টির পাতায় সাধারণ header।
+6. আসল ডিভাইস ও screen reader টেস্ট হয়নি (Chromium/Firefox/WebKit automated হয়েছে)।
+7. কাস্টম ডোমেইন নেই — ইচ্ছাকৃতভাবে fiwfh.vercel.app canonical।
+8. ইংরেজি গাইড অনুবাদ — বাংলা মূল লেখাই reference; অনুবাদে নতুন দাবি যোগ হয়নি।
+
+
+১১. এই কাজে তৈরি/পরিবর্তিত গুরুত্বপূর্ণ ফাইল
+--------------------------------------------------------------------------------
+নতুন:
+  src/content/guides-en/01..10-*.md          (১০টি English body)
+  src/content.config.ts → guidesEn collection, bilingual sources
+  scripts/qa-cross-browser.mjs               (npm run qa:cross)
+  scripts/make-brand-assets.mjs              (npm run brand)
+  scripts/verify-job-sources.mjs             (npm run verify:sources)
+  public/brand/fiwfh-mark.svg, public/favicon-32.png,
+  public/apple-touch-icon.png, public/site.webmanifest, public/brand/*.png
+  tests/guides.test.mjs                      (৩টি টেস্ট)
+  docs/BRAND_LOGO_BN.md, docs/SECURITY_AUDIT_BN.md
+  docs/job-research/2026-11-13-verified-candidates.md
+  docs/review/final-website/, docs/review/production/
+  assets/source/hero-ai-original.jpg (source, committed)
+
+পরিবর্তিত:
+  astro.config.mjs            (VERCEL_ENV → stage, sitemap gate + DEMO filter)
+  src/data/site.ts            (STAGE/IS_PREVIEW/INDEXING_ENABLED derive)
+  src/data/sources.ts         (তিনটি URL confirmed, RAIMS সরানো)
+  src/pages/[...path].astro   (guidesEn, word count)
+  src/views/GuideDetail.astro (EN body + notice + bilingual sources)
+  src/content/guides/*.md     (bilingual source title/note)
+  src/views/Home.astro, src/styles/global.css, src/layouts/MainLayout.astro
+  vercel.json, public/_headers (CSP)
+  CHANGELOG.md, PROJECT_STATUS.md, package.json
+  docs/VERCEL_DEPLOYMENT_BN.md, docs/TECHNICAL_LIMITATIONS.md
+
+মুছে ফেলা হয়েছে (temp/debug, commit হয়নি):
+  .probe-*.mjs, .scan-staged.mjs, .commit-msg.txt,
+  .gh-probe.mjs, .gh-pr.mjs, .gh-check.mjs, .gh-deploy.mjs, .gh-status.mjs,
+  .gh-comments.mjs, .gh-merge.mjs, .gh-pr3.mjs, .gh-merge3.mjs,
+  .verify-live*.mjs, .verify-deploy3.mjs, .verify-guides-live.mjs,
+  .verify-live-headers.mjs
+  (এছাড়া পুরোনো duplicate docs/review/production/05-production-jobs.png)
+
+ইচ্ছাকৃত deletion: public/images/hero/hero-768.webp (P1 re-encode; source committed)
+
+
+১২. কাজ চালিয়ে যেতে
+--------------------------------------------------------------------------------
+  cd "D:\OC Ai agent all file\FIWFH all files"
+  npm install          # শুধু node_modules না থাকলে
+  npm run dev          # http://localhost:4321
+  npm run build
+  npm run check
+  node scripts/check-links.mjs
+  node scripts/qa-visual.mjs
+  node scripts/qa-interaction.mjs
+  node scripts/qa-cross-browser.mjs
+  node --test tests/
+
+  git checkout redesign/corporate-ui   # HEAD 74c608e
+  git log --oneline -5
+
+আসল চাকরি যোগ করার আগে যা দরকার (docs/job-research/... §4):
+  - registry-ভুক্ত দেশের official source যেখানে বাংলাদেশ-ভিত্তিক আবেদন স্পষ্ট
+  - human review + ownerApproved: true
+  - employer, position, location, eligibility, apply link, closing date, salary
+    — সব মূল সোর্সে প্রতিষ্ঠিত
+
+
+১৩. এক নজরে চূড়ান্ত অবস্থা
+--------------------------------------------------------------------------------
+  Release       : 1.7.0 — live, indexable, যাচাইকৃত
+  Branch        : redesign/corporate-ui @ 74c608e (pushed, রাখা হয়েছে)
+  main          : 00e0462
+  PR            : #2 (9e27a87), #3 (00e0462) — দুটোই merged
+  Deploy        : https://fiwfh.vercel.app — Vercel "Deployment has completed"
+  Real jobs     : 0 (শূন্য), 12 DEMO records
+  Tests         : build 280 / check 0-0-0 / links 41,399 / visual 156 /
+                  interaction 42 / cross 54 / unit 62 — সব পাস
+  Security      : headers live, কোনো secret leak নেই, ২টি documented limitation
+  SEO           : indexable production, preview noindex, sitemap 243 URL
+================================================================================

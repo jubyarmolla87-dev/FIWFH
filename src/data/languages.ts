@@ -53,6 +53,15 @@ export const LANGUAGES: Language[] = [
   { code: 'tl', nameBn: 'তাগালগ', nameEn: 'Tagalog', native: 'Tagalog' },
   { code: 'dv', nameBn: 'দিভেহি', nameEn: 'Dhivehi', native: 'ދިވެހި' },
   { code: 'ka', nameBn: 'জর্জিয়ান', nameEn: 'Georgian', native: 'ქართული' },
+  { code: 'pt', nameBn: 'পর্তুগিজ', nameEn: 'Portuguese', native: 'Português' },
+  { code: 'sk', nameBn: 'স্লোভাক', nameEn: 'Slovak', native: 'Slovenčina' },
+  { code: 'sl', nameBn: 'স্লোভেনীয়', nameEn: 'Slovenian', native: 'Slovenščina' },
+  { code: 'mt', nameBn: 'মালটীয়', nameEn: 'Maltese', native: 'Malti' },
+  { code: 'lb', nameBn: 'লুক্সেমবার্গিশ', nameEn: 'Luxembourgish', native: 'Lëtzebuergesch' },
+  { code: 'is', nameBn: 'আইসল্যান্ডিক', nameEn: 'Icelandic', native: 'Íslenska' },
+  { code: 'et', nameBn: 'এস্তোনীয়', nameEn: 'Estonian', native: 'Eesti' },
+  { code: 'bg', nameBn: 'বুলগেরীয়', nameEn: 'Bulgarian', native: 'Български' },
+  { code: 'kk', nameBn: 'কাজাখ', nameEn: 'Kazakh', native: 'Қазақ тілі' },
 ];
 
 const BY_CODE = new Map(LANGUAGES.map((l) => [l.code, l]));

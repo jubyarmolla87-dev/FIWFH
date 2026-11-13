@@ -412,8 +412,17 @@ export function sectorPhoto(sectorId: string): Photo {
   return photoOr(SECTOR_PHOTOS[sectorId]);
 }
 
-export function regionPhoto(regionId: string): Photo {
-  return photoOr(REGION_PHOTOS[regionId]);
+/**
+ * Region photograph, or `undefined` when the region has none yet.
+ *
+ * The four regions added in v1.8.0 (North America, Oceania, Africa, Latin
+ * America) have no licence-clear photograph. They deliberately get no image
+ * rather than borrowing another region's, and the card falls back to a plain
+ * navy panel with a globe mark.
+ */
+export function regionPhoto(regionId: string): Photo | undefined {
+  const id = REGION_PHOTOS[regionId];
+  return id ? PHOTOS[id] : undefined;
 }
 
 /**
@@ -446,7 +455,14 @@ export function guideArt(guideSlug: string): string {
  * Anything unknown falls back to a neutral globe mark instead of guessing a
  * path, so a new country can never ship a broken image.
  */
-const FLAG_PNG = new Set(['ae', 'bh', 'de', 'hr', 'jp', 'kr', 'kw', 'my', 'om', 'pl', 'qa', 'ro', 'sa', 'sg']);
+const FLAG_PNG = new Set([
+  /* original 14 */
+  'ae', 'bh', 'de', 'hr', 'jp', 'kr', 'kw', 'my', 'om', 'pl', 'qa', 'ro', 'sa', 'sg',
+  /* v1.8.0 expansion — public-domain PNGs from flagcdn.com (see
+     docs/IMAGE_ASSET_SOURCES.md) */
+  'au', 'bg', 'bn', 'ca', 'cl', 'cy', 'ee', 'es', 'gb', 'hk', 'is', 'kz', 'lu', 'mt',
+  'mu', 'nz', 'pa', 'pt', 'sc', 'si', 'sk', 'tw', 'us', 'za',
+]);
 const FLAG_SVG = new Set([
   'at', 'bd', 'be', 'ch', 'cn', 'cz', 'dk', 'fi', 'fr', 'ge', 'gr', 'hu', 'id', 'ie', 'it', 'lt', 'lv',
   'mv', 'nl', 'no', 'se', 'th', 'tr', 'vn',
