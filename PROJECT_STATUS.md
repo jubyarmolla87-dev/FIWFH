@@ -1,9 +1,9 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 1.7.0 — live at `https://fiwfh.vercel.app` (beta content: DEMO job records only, no verified real vacancies yet)
+**Version:** 1.8.0 — live at `https://fiwfh.vercel.app` (3 real verified jobs plus 12 clearly labelled DEMO records)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-14
 
 ---
 
@@ -12,32 +12,33 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (70 files) |
-| Unit tests | ✅ 62 / 62 passing |
-| Production build | ✅ 280 pages |
-| Internal link + policy check | ✅ 41,399 links, 0 problems |
-| Visual browser testing | ✅ 156 Chromium renders (light + dark, 8 widths, 3 languages), 0 problems |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (79 files) |
+| Unit tests | ✅ 68 / 68 passing |
+| Production build | ✅ 382 pages |
+| Internal link + policy check | ✅ 73,748 links, 0 problems |
+| Visual browser testing | ✅ 237 Chromium renders (light + dark, 8 widths, 3 languages, 16 page types), 0 problems |
 | Interaction testing | ✅ 42 / 42 click-level checks (theme toggle, header language menu, filters) |
-| Cross-browser testing | ✅ 1.7.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Cross-browser testing | ✅ 1.8.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
-| Destination countries | ✅ 37 (Middle East 6, Europe 20, Asia 11) with per-country working languages |
-| Language registry | ✅ 37 codes, every one reachable from the header language menu |
-| Image assets | ✅ 29 CC0 photos (20 shared + 9 country photographs), 39 flag files (14 PNG + 25 hand-drawn SVG), 10 original SVG guide illustrations |
-| Brand mark | ✅ 1.7.0: one canonical SVG (`public/brand/fiwfh-mark.svg`) drives the header, footer, favicon, Apple touch icon and web manifest; owner PNG override still supported |
-| Community features | ✅ 1.7.0: deliberately absent — no group/channel link, no dead button, no placeholder section anywhere (job-detail share buttons are share intents, not community links) |
-| Guide translations | ✅ 1.7.0: all 10 guides have an English body (`src/content/guides-en/`), guarded by 3 tests |
+| Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
+| Language registry | ✅ 46 codes, every one reachable from the header language menu |
+| Image assets | ✅ 29 CC0 photos (20 shared + 9 country photographs), 63 flag files (38 PNG + 25 hand-drawn SVG), 11 original SVG guide illustrations |
+| Brand mark | ✅ 1.8.0: redrawn globe-and-arrow mark (navy tile, white globe, orange arrow) in `public/brand/fiwfh-mark.svg`; drives the header, footer, favicon, Apple touch icon and web manifest; owner PNG override still supported |
+| Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null` and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me` |
+| My Profile | ✅ 1.8.0: permanent `/profile/` page that states no account or login exists, collects no data, is `noindex` and is excluded from the sitemap |
+| Guide translations | ✅ 1.8.0: all 11 guides have an English body (`src/content/guides-en/`), guarded by 4 tests |
 | Launch stage | ✅ 1.7.0: derived from Vercel's `VERCEL_ENV` — production builds are indexable with a sitemap, preview deployments stay `noindex` with the preview bar |
 | Official source URLs | ✅ 1.7.0: BMET, BOESL and RAIMS opened and confirmed; RAIMS moved to `raims.oep.gov.bd/agencies` (the old host times out) |
 | Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP and a tested CSP (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
-| Redesign branch | ✅ `redesign/corporate-ui` — 1.7.0 merged into `main` as PR #2 (merge commit `9e27a87`); branch kept, not deleted |
+| Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 1.8.0 released from `release/v1.8.0`, branched from `main` at `00e0462`, with `backup/pre-1.8.0` holding that commit |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main` = `9e27a87`) |
-| Live site | ✅ `https://fiwfh.vercel.app` — 1.7.0 production deployment, verified live (indexable metadata, sitemap, security headers, English guides, filters, DEMO `noindex`) |
+| Live site | ✅ `https://fiwfh.vercel.app` — 1.8.0 production deployment, verified live (indexable metadata, canonical + hreflang, sitemap without `/profile/`, 7 regions, 3 real jobs, security headers) |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
-| Real verified job listings | ⏳ None publishable yet — only 12 clearly labelled DEMO records; the 2026-11-13 research is recorded in `docs/job-research/2026-11-13-verified-candidates.md` |
+| Real verified job listings | ✅ 3 published from live Job Bank postings (Canada, 2026-11-14), each with the source's "who can apply" sentence quoted; 12 DEMO records remain clearly labelled and are excluded from verified counts, JobPosting markup and the sitemap. Record: `docs/job-research/2026-11-14-canada-jobbank.md` |
 | Google Forms (contact/report) | ⏳ Not configured — email fallback active |
 
 ---
@@ -140,15 +141,17 @@ src/content/guides/ 10 published guides
 - Draft records never appear in output (`dist/jobs/_draft-example/` absent).
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
-- All 280 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (41,409 checked).
+- All 382 pages carry title, meta description, canonical and `html lang`.
+- Every internal link resolves (73,748 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
 - English counts use correct singular/plural ("1 job", "12 jobs").
-- `JobPosting` structured data is emitted only for eligible real jobs (currently none).
-- No sitemap is generated while indexing is disabled.
-- 156 Chromium renders show no horizontal overflow, broken image, console error
-  or failed request (105 light + 51 dark).
+- `JobPosting` structured data is emitted only for eligible real jobs (currently
+  the three published Canada records; DEMO records never emit it).
+- No sitemap is generated while indexing is disabled, and `/profile/` is excluded
+  from the sitemap even in a launch build.
+- 237 Chromium renders show no horizontal overflow, broken image, console error
+  or failed request (light + dark, 16 page types).
 - No interface string is empty in any of the three modes, and no raw i18n key
   reaches the built HTML.
 - The two brand marks on a page (header + footer) carry unique gradient ids, so
@@ -184,17 +187,20 @@ src/content/guides/ 10 published guides
    local `user.email` is now `jubyarmolla87@gmail.com` and the site deploys
    automatically from `main`; if commits are made with a different identity,
    deployments show "Blocked" again — see `docs/VERCEL_DEPLOYMENT_BN.md` §9.
-8. ~~The 1.6.0 redesign is not live.~~ **Resolved:** 1.6.0 merged as PR #1 and
-   1.7.0 as PR #2 (`9e27a87`); production now serves 1.7.0.
+8. ~~The 1.6.0 redesign is not live.~~ **Resolved:** 1.6.0 merged as PR #1,
+   1.7.0 as PR #2 (`9e27a87`) and 1.8.0 from `release/v1.8.0`; production now
+   serves 1.8.0.
 9. ~~The real logo file is missing.~~ **Resolved in 1.7.0:** the approved
    v1.4.0 concept (gradient badge + globe + arrow) is now one canonical SVG with
    a generated favicon, Apple touch icon, 192/512 px PNGs and a web manifest.
    `public/images/fiwfh-logo.png` is still read first if the owner ever supplies a
    custom wordmark — see `docs/BRAND_LOGO_BN.md`.
-10. **Only 9 of 37 countries have a photograph.** The homepage destination grid
-    shows those nine; the other 28 country pages keep the plain header. Adding a
-    photo means adding it to `scripts/fetch-images.mjs` **and**
-    `src/data/images.ts` (`countryPhoto()` has no fallback on purpose).
+10. **Only 9 of 61 countries have a photograph.** The homepage destination grid
+    shows those nine; the other 52 country pages keep the plain header, and the
+    four regions added in 1.8.0 render a navy globe panel instead of borrowing
+    another region's picture. Adding a photo means adding it to
+    `scripts/fetch-images.mjs` **and** `src/data/images.ts` (`countryPhoto()` has
+    no fallback on purpose).
 11. ~~Orange button labels are below WCAG AA.~~ **Fixed in 1.6.1:** the label is
     now `--btn-accent-ink` (`#0b1a29`), measured at 6.27:1 at rest and 4.94:1 on
     hover/active (7.77:1 in dark mode).
@@ -212,16 +218,19 @@ src/content/guides/ 10 published guides
     breaking major (Astro 7, sharp 0.35). None of them ships to the browser and
     the Astro `define:vars` XSS advisory is not reachable — the codebase never uses
     `define:vars`. Upgrading is a separate, testable task, not a pre-merge fix.
-15. **Community channels are intentionally absent.** No WhatsApp/Telegram group
-    exists, so the release ships without the section, the nav entry or the quick
-    card rather than with dead buttons. A real `/verified` card replaced the old
-    placeholder.
-16. **No real job can be published yet.** Research found genuine openings, but
-    none is publishable under `docs/VERIFICATION_POLICY_BN.md`: either the country
-    is outside the 37-country registry or the posting does not state that a
-    Bangladesh-based applicant may apply. See
-    `docs/job-research/2026-11-13-verified-candidates.md` §4 for the exact
-    conditions that would unblock the next batch.
+15. **Community channels do not exist yet, and the page says so.** `/community/`
+    describes the planned WhatsApp and Telegram channels with "coming soon"
+    cards, no Join button and no invented link; `src/data/community.ts` holds both
+    URLs as `null` and a test rejects any host other than `wa.me`,
+    `chat.whatsapp.com` and `t.me`. `/profile/` likewise explains that no account
+    or login exists and collects no data.
+16. **Three real jobs are published; a fourth is blocked by a recruiter copy.**
+    The three Canada Job Bank postings in
+    `docs/job-research/2026-11-14-canada-jobbank.md` state that "other candidates,
+    with or without a valid Canadian work permit" may apply, so they were
+    published. Postings that say "Do not apply if you are not authorized to work
+    in Canada", and postings made by a licensed third-party rather than the
+    employer, are still not publishable. None of the three offers sponsorship.
 
 ---
 

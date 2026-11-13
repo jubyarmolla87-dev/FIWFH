@@ -40,6 +40,15 @@ const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
 const langs = sortedLanguages(d.languages);
 
+/* Eligibility and qualification are shown only as the source states them. The
+   badges are deliberately plain: "open" is a fact about the advertisement, not
+   a promise about the visa. */
+const eligibilityText = t(lang, `eligibility.${d.eligibility}` as Parameters<typeof t>[1]);
+const qualificationText = d.qualificationLevel
+  ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1])
+  : null;
+const eligibilityTone = d.eligibility === 'explicitly-open' ? 'badge-a' : d.eligibility === 'restricted' ? 'badge-c' : 'badge-demo';
+
 const today = dateInZone(OPERATIONAL_TIMEZONE);
 const expired = isExpired(d, today);
 const overdue = needsReview(d, today);
@@ -304,6 +313,30 @@ const jsonLd = structuredDataEligible
               </dd>
             </div>
             <div><dt>{t(lang, 'job.gender')}</dt><dd>{genderLabel[d.gender]}</dd></div>
+            <div>
+              <dt>{t(lang, 'job.eligibility')}</dt>
+              <dd>
+                <span class:list={['badge', 'badge-wrap', eligibilityTone]}>{eligibilityText}</span>
+                {d.eligibilityEvidence && (
+                  <p class="small muted" style="margin:6px 0 0">
+                    “{d.eligibilityEvidence}”
+                  </p>
+                )}
+              </dd>
+            </div>
+            {qualificationText && (
+              <div>
+                <dt>{t(lang, 'job.qualification')}</dt>
+                <dd>
+                  {qualificationText}
+                  {d.qualificationEvidence && (
+                    <p class="small muted" style="margin:6px 0 0">
+                      “{d.qualificationEvidence}”
+                    </p>
+                  )}
+                </dd>
+              </div>
+            )}
           </dl>
         </section>
 

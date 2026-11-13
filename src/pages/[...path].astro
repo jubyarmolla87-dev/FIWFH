@@ -109,6 +109,9 @@ export const getStaticPaths = (async () => {
         /* Used for the reading-time estimate on the guide cards. English
            readers are shown the translated body, so they get its count. */
         words: wordCount(lang === 'en' ? (guidesEn.get(g.id)?.body ?? g.body) : g.body),
+        /* Whether an English body exists, so the card can stop claiming
+           "Bengali only" for a guide that is in fact translated. */
+        hasEn: guidesEn.has(g.id),
       })),
     });
     for (const guide of guides) {

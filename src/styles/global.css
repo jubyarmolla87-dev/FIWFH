@@ -5388,3 +5388,14 @@ body.drawer-open {
     display: none;
   }
 }
+
+/* A badge that carries a whole sentence ("open to applicants from any
+   country") must wrap: the pill's `white-space: nowrap` pushed it past the
+   right edge of a 360px job page. */
+.badge-wrap {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}

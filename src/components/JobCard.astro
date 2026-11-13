@@ -69,6 +69,9 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
   data-salary-max={d.salaryMax ?? ''}
   data-currency={d.currency ?? ''}
   data-languages={langs.map((l) => l.code).join(' ')}
+  data-qualification={d.qualificationLevel ?? ''}
+  data-eligibility={d.eligibility}
+  data-demo={d.demo ? '1' : '0'}
   data-deadline={d.deadline ?? ''}
   data-published={d.publishedAt}
 >

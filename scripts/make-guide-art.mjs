@@ -108,6 +108,17 @@ const GUIDES = [
       <circle cx="12" cy="12" r="4" />
       <path d="M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" />`,
   },
+  {
+    /* Canada Job Bank: a document holding a globe, i.e. reading a foreign
+       posting. Added in v1.8.0 with the Canada guide. */
+    slug: "11-canada-jobbank",
+    accent: C.navy,
+    icon: `
+      <path d="M14 3H6v18h12V7l-4-4z" />
+      <path d="M14 3v4h4" />
+      <circle cx="12" cy="14" r="3.4" />
+      <path d="M8.6 14h6.8M12 10.6v6.8" />`,
+  },
 ];
 
 function svg({ slug, accent, icon }) {

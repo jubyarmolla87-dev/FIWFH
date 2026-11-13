@@ -73,6 +73,9 @@ const sectorCards = (populatedSectors.length > 0 ? populatedSectors : countedSec
 const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map((l) => l.code)));
 
 const allGuides = (await getCollection('guides')).filter((g) => g.data.status === 'published');
+/* Ids that have an English body. The card badge must not claim "Bengali only"
+   for a guide the reader can actually open in English. */
+const guidesWithEn = new Set((await getCollection('guidesEn')).map((g) => g.id));
 const guides = allGuides
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3)
@@ -81,6 +84,7 @@ const guides = allGuides
     title: lang === 'en' ? g.data.title.en : g.data.title.bn,
     description: lang === 'en' ? g.data.description.en : g.data.description.bn,
     updatedAt: g.data.updatedAt,
+    hasEn: guidesWithEn.has(g.id),
   }));
 const guideCount = allGuides.length;
 
@@ -657,7 +661,7 @@ const eligibilityPoints = [
             <div class="guide-body">
               <span class="guide-tag">
                 {t(lang, 'nav.guides')}
-                {lang === 'en' && <span class="badge badge-demo">{t(lang, 'guide.bnOnlyBadge')}</span>}
+                {lang === 'en' && !g.hasEn && <span class="badge badge-demo">{t(lang, 'guide.bnOnlyBadge')}</span>}
               </span>
               <h3>{g.title}</h3>
               <p>{g.description}</p>

@@ -14,6 +14,8 @@ interface GuideSummary {
   updatedAt: string;
   lastCheckedAt: string;
   words: number;
+  /** True when an English body exists in `src/content/guides-en`. */
+  hasEn: boolean;
 }
 
 interface Props {
@@ -22,6 +24,17 @@ interface Props {
 }
 const { lang, guides } = Astro.props;
 const title = lang === 'en' ? 'Guides' : 'গাইড';
+/* The language chip and the "Bengali only" badge are claims about the content,
+   so they are derived from what actually exists rather than hardcoded. */
+const allTranslated = guides.length > 0 && guides.every((g) => g.hasEn);
+const languageChip =
+  lang === 'en'
+    ? allTranslated
+      ? 'Bengali and English'
+      : 'Some guides in Bengali only'
+    : allTranslated
+      ? 'বাংলা ও ইংরেজি'
+      : 'কিছু গাইড শুধু বাংলায়';
 ---
 
 <MainLayout
@@ -45,7 +58,7 @@ const title = lang === 'en' ? 'Guides' : 'গাইড';
       <p class="page-lede">{t(lang, 'page.guidesIntro')}</p>
       <div class="page-facts">
         <span class="chip">{countLabel(lang, guides.length, 'guide')}</span>
-        <span class="chip">{lang === 'en' ? 'Written in Bengali' : 'বাংলায় লেখা'}</span>
+        <span class="chip">{languageChip}</span>
       </div>
     </div>
 
@@ -60,7 +73,7 @@ const title = lang === 'en' ? 'Guides' : 'গাইড';
               <div class="guide-body">
                 <span class="guide-tag">
                   {lang === 'en' ? 'Guide' : 'গাইড'}
-                  {lang === 'en' && <span class="badge badge-demo">{t(lang, 'guide.bnOnlyBadge')}</span>}
+                  {lang === 'en' && !g.hasEn && <span class="badge badge-demo">{t(lang, 'guide.bnOnlyBadge')}</span>}
                 </span>
                 <h3>{g.title}</h3>
                 <p>{g.description}</p>

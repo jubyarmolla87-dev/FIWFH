@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t-11-canada-jobbank">
+  <title id="t-11-canada-jobbank">FIWFH guide illustration</title>
+  <defs>
+    <linearGradient id="bg-11-canada-jobbank" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBFCFD" />
+      <stop offset="1" stop-color="#E7EFF6" />
+    </linearGradient>
+    <linearGradient id="ink-11-canada-jobbank" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12304A" />
+      <stop offset="1" stop-color="#12304A" />
+    </linearGradient>
+    <pattern id="dots-11-canada-jobbank" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="1.6" fill="#12304A" opacity="0.055" />
+    </pattern>
+    <filter id="soft-11-canada-jobbank" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#12304A" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg-11-canada-jobbank)" />
+  <rect width="800" height="500" fill="url(#dots-11-canada-jobbank)" />
+
+  <!-- oversized outline motif -->
+  <circle cx="628" cy="96" r="152" fill="none" stroke="#12304A" stroke-width="1.5" opacity="0.2" />
+  <circle cx="628" cy="96" r="100" fill="#12304A" opacity="0.07" />
+  <path d="M0 424c126-62 236-62 358 0s250 60 442-8v84H0z" fill="#12304A" opacity="0.07" />
+
+  <!-- the "page" tile that carries the icon -->
+  <g filter="url(#soft-11-canada-jobbank)">
+    <rect x="150" y="96" width="300" height="308" rx="34" transform="rotate(-5 300 250)" fill="#FFFFFF" />
+  </g>
+  <rect x="150" y="96" width="300" height="308" rx="34" transform="rotate(-5 300 250)" fill="none" stroke="#12304A" stroke-width="1.5" opacity="0.16" />
+
+  <!-- abstract article lines: this is a guide, not a poster -->
+  <g fill="#12304A" opacity="0.13">
+    <rect x="520" y="286" width="196" height="12" rx="6" />
+    <rect x="520" y="316" width="164" height="12" rx="6" />
+    <rect x="520" y="346" width="180" height="12" rx="6" />
+  </g>
+  <rect x="520" y="246" width="86" height="12" rx="6" fill="#12304A" opacity="0.55" />
+
+  <!-- icon -->
+  <g transform="translate(300 250) scale(11.5) translate(-12 -12)" fill="none"
+     stroke="url(#ink-11-canada-jobbank)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 3H6v18h12V7l-4-4z" />
+      <path d="M14 3v4h4" />
+      <circle cx="12" cy="14" r="3.4" />
+      <path d="M8.6 14h6.8M12 10.6v6.8" />
+  </g>
+</svg>

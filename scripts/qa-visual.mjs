@@ -32,11 +32,17 @@ const PAGES = [
   { key: 'home', path: '', label: 'Homepage' },
   { key: 'jobs', path: 'jobs', label: 'Jobs directory' },
   { key: 'job-detail', path: 'jobs/demo-construction-kuwait', label: 'Job details' },
+  { key: 'job-real', path: 'jobs/canada-construction-labourer-jmk', label: 'Real (non-demo) job details' },
   { key: 'country', path: 'countries/saudi-arabia', label: 'Country page' },
+  { key: 'country-new', path: 'countries/canada', label: 'Country page (new region)' },
   { key: 'region', path: 'regions/middle-east', label: 'Region page (Middle East)' },
+  { key: 'region-new', path: 'regions/north-america', label: 'Region page (no photo yet)' },
   { key: 'sector', path: 'sectors/construction', label: 'Sector page' },
   { key: 'guides', path: 'guides', label: 'Guides index' },
   { key: 'guide-detail', path: 'guides/03-agency-licence-check', label: 'Guide article' },
+  { key: 'guide-new', path: 'guides/11-canada-jobbank', label: 'Guide article (v1.8.0)' },
+  { key: 'community', path: 'community', label: 'Community page' },
+  { key: 'profile', path: 'profile', label: 'My Profile page' },
   { key: 'verification', path: 'verified', label: 'Verification page' },
   { key: 'contact', path: 'contact', label: 'Contact page' },
 ];
@@ -48,12 +54,12 @@ const LANGS = [
 ];
 
 /* Both themes are real renders. Dark mode is checked on the page types where a
-   theme bug would actually show up, not on all ten, to keep the run short. */
+   theme bug would actually show up, not on all of them, to keep the run short. */
 const THEMES = [
   { id: 'light', scheme: 'light' },
   { id: 'dark', scheme: 'dark' },
 ];
-const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'guide-detail']);
+const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'job-real', 'guide-detail', 'community', 'profile']);
 
 /* ------------------------------------------------------------ tiny server */
 

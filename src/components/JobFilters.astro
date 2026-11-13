@@ -93,6 +93,25 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
     </div>
 
     <div class="field">
+      <label for="f-qualification">{t(lang, 'filter.qualification')}</label>
+      <select id="f-qualification" name="qualification">
+        <option value="">{t(lang, 'filter.anyQualification')}</option>
+        <option value="none">{t(lang, 'qualification.none')}</option>
+        <option value="secondary">{t(lang, 'qualification.secondary')}</option>
+        <option value="vocational">{t(lang, 'qualification.vocational')}</option>
+        <option value="degree">{t(lang, 'qualification.degree')}</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="f-verified">{t(lang, 'filter.verifiedOnly')}</label>
+      <select id="f-verified" name="verified">
+        <option value="">{t(lang, 'filter.verifiedOnlyAll')}</option>
+        <option value="1">{t(lang, 'filter.verifiedOnlyYes')}</option>
+      </select>
+    </div>
+
+    <div class="field">
       <label for="f-currency">{t(lang, 'filter.currency')}</label>
       <select id="f-currency" name="currency">
         <option value="">{t(lang, 'filter.any')}</option>
