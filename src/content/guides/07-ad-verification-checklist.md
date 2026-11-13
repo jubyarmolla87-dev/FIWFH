@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BMET"
     url: "https://bmet.gov.bd/"
-    note: "এজেন্সি ও অনুমোদন যাচাইয়ের সরকারি সোর্স।"
+    note:
+      bn: "এজেন্সি ও অনুমোদন যাচাইয়ের সরকারি সোর্স।"
+      en: "The official source for agency and approval verification."
 ---
 
 ## ৬০ সেকেন্ডের চেকলিস্ট

@@ -2,19 +2,21 @@
 /**
  * FIWFH brand mark.
  *
- * The supplied logo file, when it exists, wins: `public/images/fiwfh-logo.png`
- * is used at its natural aspect ratio (height fixed, width auto) so it is never
- * stretched. While that file is absent — as it is today — the site falls back to
- * this inline SVG badge plus the text wordmark next to it, which is a real
- * text-based mark rather than a reference to a missing file.
+ * The approved concept is the v1.4.0 gradient badge: a teal-to-navy rounded
+ * square carrying a globe and a vertical upward arrow. It is authored once in
+ * `public/brand/fiwfh-mark.svg` (and `fiwfh-mark-compact.svg` without the
+ * arrow) and inlined here so the header and footer need no extra request and
+ * the mark stays sharp at every size.
  *
- * The fallback is pure inline SVG: no external request, no third-party artwork,
- * sharp at any size, and it follows the theme through the page colours baked
- * into the gradient. `gradientId` keeps the SVG ids unique when the mark appears
- * more than once on a page (header + footer); `compact` drops the arrow for the
- * small footer use.
+ * `gradientId` is replaced in the inlined markup because two marks on one page
+ * with the same gradient id would make the second one reference the first.
+ *
+ * An owner-supplied `public/images/fiwfh-logo.png`, when present, still wins:
+ * it is rendered at its natural aspect ratio (height fixed, width auto) so a
+ * future wordmark lockup is never stretched. That override is optional — the
+ * SVG below is a complete, real mark, not a placeholder.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 interface Props {
@@ -22,10 +24,21 @@ interface Props {
   class?: string;
   gradientId?: string;
 }
-const { compact = false, class: className = '', gradientId = 'fiwfh-logo-gradient' } = Astro.props;
+const { compact = false, class: className = '', gradientId = 'fiwfh-mark-gradient' } = Astro.props;
 
 const LOGO_FILE = '/images/fiwfh-logo.png';
 const hasLogoFile = existsSync(path.join(process.cwd(), 'public', 'images', 'fiwfh-logo.png'));
+
+const file = compact ? 'fiwfh-mark-compact.svg' : 'fiwfh-mark.svg';
+const svg = readFileSync(path.join(process.cwd(), 'public', 'brand', file), 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  /* Both the gradient definition and the `url(#…)` reference must change, or the
+     badge loses its fill and only the white globe remains. */
+  .replaceAll('fiwfh-mark-gradient', gradientId)
+  .replace(
+    '<svg ',
+    `<svg class="${className}" role="img" aria-label="FIWFH" focusable="false" `,
+  );
 ---
 
 {
@@ -38,53 +51,6 @@ const hasLogoFile = existsSync(path.join(process.cwd(), 'public', 'images', 'fiw
       decoding="async"
     />
   ) : (
-    <svg
-      class={className}
-      viewBox="0 0 48 48"
-      width="38"
-      height="38"
-      role="img"
-      aria-label="FIWFH"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id={gradientId} x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#17B8A6" />
-          <stop offset="0.52" stop-color="#0F766E" />
-          <stop offset="1" stop-color="#12304A" />
-        </linearGradient>
-      </defs>
-
-      <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill={`url(#${gradientId})`} />
-      <rect
-        x="2.6"
-        y="2.6"
-        width="42.8"
-        height="42.8"
-        rx="12"
-        stroke="#FFFFFF"
-        stroke-opacity="0.18"
-        stroke-width="1.4"
-      />
-
-      <circle cx="24" cy="24" r="11.2" stroke="#ECFEFF" stroke-opacity="0.9" stroke-width="1.8" />
-      <ellipse cx="24" cy="24" rx="4.6" ry="11.2" stroke="#ECFEFF" stroke-opacity="0.5" stroke-width="1.3" />
-
-      {
-        !compact && (
-          <>
-            <path d="M24 31V18.4" stroke="#FFFFFF" stroke-width="3.7" stroke-linecap="round" />
-            <path
-              d="M18.9 23.5 24 18.4l5.1 5.1"
-              stroke="#FFFFFF"
-              stroke-width="3.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </>
-        )
-      }
-    </svg>
+    <Fragment set:html={svg} />
   )
 }

@@ -1,8 +1,12 @@
 # ছবি ও ভিজ্যুয়াল অ্যাসেটের সূত্র (Image Asset Sources)
 
-এই ফাইলে FIWFH ওয়েবসাইটে ব্যবহৃত প্রতিটি ডাউনলোড করা ভিজ্যুয়াল অ্যাসেটের উৎস ও লাইসেন্স লিপিবদ্ধ আছে।
-সব ছবি **CC0 1.0 (Public Domain Dedication)** — বাণিজ্যিক ব্যবহারসহ যেকোনো উদ্দেশ্যে অবাধে ব্যবহারযোগ্য,
-অ্যাট্রিবিউশন বাধ্যতামূলক নয়। তবুও স্বচ্ছতার জন্য স্রষ্টা ও উৎসের নাম এখানে সংরক্ষণ করা হয়েছে।
+এই ফাইলে FIWFH ওয়েবসাইটে ব্যবহৃত প্রতিটি ভিজ্যুয়াল অ্যাসেটের উৎস ও লাইসেন্স লিপিবদ্ধ আছে।
+নিচের তালিকার ডাউনলোড করা ছবিগুলো **CC0 1.0 (Public Domain Dedication)** — বাণিজ্যিক ব্যবহারসহ
+যেকোনো উদ্দেশ্যে অবাধে ব্যবহারযোগ্য, অ্যাট্রিবিউশন বাধ্যতামূলক নয়। তবুও স্বচ্ছতার জন্য স্রষ্টা ও
+উৎসের নাম এখানে সংরক্ষণ করা হয়েছে।
+
+> ব্যতিক্রম: হোমপেজের হিরো ছবিটি ডাউনলোড করা বা CC0 নয় — সেটি কাস্টম AI-নির্মিত এবং
+> প্রকল্প মালিকের দেওয়া (নিচে আলাদা বিভাগ দেখুন)।
 
 > নিয়ম: কোনো ছবি হটলিংক করা হয় না। ওয়েবসাইট শুধু `public/images/`-এ থাকা ফাইল পরিবেশন করে।
 > সব ছবি WebP-তে রূপান্তরিত, নির্দিষ্ট অনুপাতে ক্রপ করা এবং একাধিক রেসপন্সিভ প্রস্থে সংরক্ষিত।
@@ -11,7 +15,6 @@
 
 | ফাইল | শিরোনাম | স্রষ্টা | লাইসেন্স | উৎস পৃষ্ঠা | ব্যবহার |
 | --- | --- | --- | --- | --- | --- |
-| `hero/hero` | Builders construction site | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/6022306/photo-image-public-domain-person-mountain) | Homepage hero photograph (international workforce theme). |
 | `regions/region-middle-east` | Dubai city skyline | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5905208/dubai-city-skyline-free-public-domain-cc0-photo) | Middle East region card and region page header. |
 | `regions/region-europe` | Warsaw skyline, Poland | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5917396/photo-image-public-domain-free-city) | Europe region card and region page header. |
 | `regions/region-asia` | Singapore skyline | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5915024/photo-image-public-domain-free-city) | Asia region card and region page header. |
@@ -40,6 +43,22 @@
 | `countries/country-germany` | Frankfurt skyline | Mathias Konrath | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg) | Homepage popular-destination card for Germany. |
 | `countries/country-japan` | Tokyo skyline with Tokyo Tower | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/6042841/photo-image-background-public-domain-free) | Homepage popular-destination card for Japan. |
 | `countries/country-south-korea` | Seoul skyline along the Han River | USAGI_POST | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Han_River_Seoul_skyline_Pixabay_1214950.jpg) | Homepage popular-destination card for South Korea. |
+
+## AI-নির্মিত হিরো ছবি
+
+হোমপেজের হিরো ব্যাকগ্রাউন্ড একটি **কাস্টম AI-নির্মিত কম্পোজিট**, প্রকল্প মালিকের দেওয়া।
+এটি কোনো স্টক ফটোগ্রাফ নয়, কোনো CC0 অ্যাসেট নয়, এবং কোনো তৃতীয় পক্ষের লাইসেন্স এই
+ছবিতে প্রযোজ্য নয়। ছবিতে দেখানো ব্যক্তি কোনো নির্দিষ্ট FIWFH কর্মী, গ্রাহক বা সফলতার
+গল্পের অংশ নন — Alt টেক্সট ও ক্যাপশনে সেটি স্পষ্ট রাখা হয়েছে।
+
+| ফাইল | বিবরণ | উৎস | লাইসেন্স | ব্যবহার |
+| --- | --- | --- | --- | --- |
+| `hero/hero-640.webp`, `hero-960.webp`, `hero-1280.webp`, `hero-1671.webp`, `hero.webp` | ব্যাকপ্যাক পরা তরুণ চাকরিপ্রার্থী, আন্তর্জাতিক ল্যান্ডমার্ক, বিমান ও ড্যাশ-লাইন ফ্লাইট পাথ | প্রকল্প মালিক (AI-নির্মিত, ২০২৬-১১-১৩) | প্রকল্প-মালিকানাধীন; স্টক লাইসেন্স নয় | হোমপেজ হিরো ব্যাকগ্রাউন্ড |
+
+মূল ফাইল `assets/source/hero-ai-original.jpg` (1671×941, JPEG) — এটি `public/`-এর বাইরে
+থাকে, তাই সরাসরি পরিবেশন হয় না। WebP ভ্যারিয়েন্ট তৈরি হয় `node scripts/encode-hero.mjs`
+দিয়ে। `scripts/fetch-images.mjs` এই ছবিটি জানে না, তাই ওই স্ক্রিপ্ট চালালেও হিরো
+ওভাররাইট হয় না।
 
 ## পতাকা (Flags)
 

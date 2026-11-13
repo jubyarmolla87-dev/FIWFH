@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!--
+    FIWFH brand mark — the approved v1.4.0 concept: a teal-to-navy gradient
+    badge carrying a globe and a vertical upward arrow. This file is the single
+    source of truth; `scripts/make-brand-assets.mjs` derives the favicon and the
+    PNG sizes from it, and `Logo.astro` inlines it (replacing the gradient id so
+    two marks on one page stay valid).
+  -->
+  <defs>
+    <linearGradient id="fiwfh-mark-gradient" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#17B8A6"/>
+      <stop offset="0.52" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#12304A"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="url(#fiwfh-mark-gradient)"/>
+  <rect x="0.85" y="0.85" width="46.3" height="46.3" rx="12.3" fill="none"
+        stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+  <g fill="none" stroke="#ECFEFF">
+    <circle cx="24" cy="24" r="11.4" stroke-width="1.9" stroke-opacity="0.92"/>
+    <ellipse cx="24" cy="24" rx="4.7" ry="11.4" stroke-width="1.35" stroke-opacity="0.55"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 31.2V18.6" stroke-width="3.6"/>
+    <path d="M18.8 23.7 24 18.5l5.2 5.2" stroke-width="3.6"/>
+  </g>
+</svg>

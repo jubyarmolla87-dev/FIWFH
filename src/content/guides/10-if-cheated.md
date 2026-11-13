@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BMET"
     url: "https://bmet.gov.bd/"
-    note: "অভিযোগ ও সহায়তার সরকারি পথ।"
+    note:
+      bn: "অভিযোগ ও সহায়তার সরকারি পথ।"
+      en: "The official route for complaints and support."
 ---
 
 ## প্রথমে — প্রমাণ সংরক্ষণ করুন

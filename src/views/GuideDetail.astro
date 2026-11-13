@@ -9,25 +9,30 @@ import { guideArt } from '../data/images';
 
 interface Props {
   guide: CollectionEntry<'guides'>;
+  /** English body for this guide, when a translation exists. */
+  guideEn?: CollectionEntry<'guidesEn'>;
   lang: Lang;
   related: { slug: string; title: string }[];
 }
-const { guide, lang, related } = Astro.props;
+const { guide, guideEn, lang, related } = Astro.props;
 const d = guide.data;
 
 const title = lang === 'en' ? d.title.en : d.title.bn;
 const description = lang === 'en' ? d.description.en : d.description.bn;
 
-const { Content, headings } = await render(guide);
+/* Render the translated body when the reader asked for English and the
+   translation exists; otherwise the Bengali article is shown. */
+const body = lang === 'en' && guideEn ? guideEn : guide;
+const { Content, headings } = await render(body as CollectionEntry<'guides'>);
 
 /**
- * The guide bodies are written in Bengali. English readers get an explicit
- * notice instead of a silent language switch — the article itself is still
- * shown, because hiding it would help nobody.
+ * English readers of an untranslated guide get an explicit notice instead of a
+ * silent language switch — the article itself is still shown, because hiding it
+ * would help nobody.
  */
-const showLanguageNotice = lang === 'en';
+const showLanguageNotice = lang === 'en' && !guideEn;
 
-const words = (guide.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const words = (body.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const readTime = readingTimeLabel(lang, words);
 
 /* Only h2 headings make a useful table of contents. */
@@ -87,11 +92,13 @@ const crumbs = [
           {d.sources.map((s) => (
             <li>
               {s.url ? (
-                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a>
+                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">
+                  {lang === 'en' ? s.title.en : s.title.bn}
+                </a>
               ) : (
-                s.title
+                lang === 'en' ? s.title.en : s.title.bn
               )}
-              {s.note && <div class="small muted">{s.note}</div>}
+              {s.note && <div class="small muted">{lang === 'en' ? s.note.en : s.note.bn}</div>}
             </li>
           ))}
         </ul>

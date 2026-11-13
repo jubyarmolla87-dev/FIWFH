@@ -200,13 +200,31 @@ const guideSchema = z.object({
   sources: z
     .array(
       z.object({
-        title: z.string(),
+        /* `bilingual` keeps older plain-string records valid while letting a
+           source title and note read naturally in both languages. */
+        title: bilingual,
         url: z.string().url().optional(),
-        note: z.string().optional(),
+        note: bilingual.optional(),
       }),
     )
     .default([]),
 });
+
+/**
+ * English guide bodies.
+ *
+ * The Bengali file stays the single owner of a guide's metadata — title,
+ * description, order, sources and the checked/updated dates — because those
+ * facts must not be duplicated and drift apart. This collection supplies only
+ * the translated body, matched to the Bengali guide by the same file id
+ * (`04-scam-signs.md` ↔ `04-scam-signs.md`).
+ *
+ * Keeping the bodies in a separate collection means a missing translation is
+ * detectable at build time: `GuideDetail` falls back to the Bengali article and
+ * shows the "Bengali only" notice, so a half-translated guide is never presented
+ * as an English one.
+ */
+const guidesEnSchema = z.object({});
 
 export const collections = {
   jobs: defineCollection({
@@ -216,6 +234,10 @@ export const collections = {
   guides: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
     schema: guideSchema,
+  }),
+  guidesEn: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/guides-en' }),
+    schema: guidesEnSchema,
   }),
 };
 

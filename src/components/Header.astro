@@ -7,11 +7,9 @@
  * material, then the site itself. "Home" is a real link, not only the logo, so
  * a reader who is deep in the site has an obvious way back.
  *
- * Two entries are not top-level pages:
- *  - Community points at the homepage section (`#community`), because the
- *    groups do not exist yet and a fake URL would be worse than a placeholder.
- *  - Resources points at a real `/resources/` page that indexes the existing
- *    policy, guide and help pages.
+ * There is deliberately no Community entry: no group or channel exists, and a
+ * link to a placeholder would be worse than leaving it out. It returns when the
+ * owner has real links.
  */
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
@@ -35,16 +33,13 @@ const nav = [
   { key: 'nav.sectors', href: 'sectors' },
   { key: 'nav.guides', href: 'guides' },
   { key: 'nav.resources', href: 'resources' },
-  /* A fragment, not a page: the homepage carries the community section. */
-  { key: 'nav.community', href: `${localePath(lang, '')}#community`, fragment: true },
   { key: 'nav.about', href: 'about' },
 ] as const;
 
 const url = (href: string) => (href.startsWith('/') ? href : localePath(lang, href));
 
-const isActive = (item: (typeof nav)[number]) => {
-  if ('fragment' in item) return false;
-  const href = item.href as string;
+const isActive = (item: { href: string }) => {
+  const href = item.href;
   return href === '' ? path === '' : path === href || path.startsWith(`${href}/`);
 };
 ---

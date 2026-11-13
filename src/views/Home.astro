@@ -5,7 +5,10 @@
  * Section order follows how a job seeker actually reads a page: what this is
  * (hero), where to start (quick actions), where to go (destinations), what kind
  * of work (categories), what is new (latest jobs), how it works, why to trust
- * it, then the reading material and the community.
+ * it, then the reading material and the final call to action.
+ *
+ * There is no community section: no group or channel exists yet, and the
+ * release deliberately ships without one rather than showing dead buttons.
  *
  * Every number on this page is derived from published data — job counts from
  * the eligible set, country/sector/guide counts from the registries. Nothing is
@@ -14,7 +17,7 @@
 import { getCollection } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { SITE } from '../data/site';
+import { SITE, SITE_URL } from '../data/site';
 import { t, countLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { REGIONS } from '../data/regions';
@@ -87,6 +90,30 @@ const guideCount = (await getCollection('guides')).filter((g) => g.data.status =
 
 const hero = PHOTOS.hero!;
 const searchAction = localePath(lang, 'jobs');
+
+/* Factual structured data only: who publishes the site and what it is. No
+   ratings, reviews, prices or vacancy counts — the site cannot prove those. */
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.brand,
+    alternateName: SITE.fullName,
+    url: `${SITE_URL}${localePath(lang, '')}`,
+    inLanguage: lang === 'en' ? 'en' : 'bn',
+    description: lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.brand,
+    legalName: SITE.fullName,
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/fiwfh-mark-512.png`,
+    email: SITE.email,
+    description: lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn,
+  },
+];
 
 const quickCountries = COUNTRIES.filter((c) => ['saudi-arabia', 'uae', 'qatar', 'malaysia', 'japan'].includes(c.id));
 
@@ -162,12 +189,12 @@ const quickActions = [
     icon: '<path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8.5v4M12 15.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   },
   {
-    key: 'community',
-    href: '#community',
-    title: t(lang, 'home.quickCommunity'),
-    text: t(lang, 'home.quickCommunityText'),
+    key: 'verify',
+    href: localePath(lang, 'verified'),
+    title: t(lang, 'home.quickVerify'),
+    text: t(lang, 'home.quickVerifyText'),
     tone: 'navy',
-    icon: '<circle cx="9" cy="9" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 13.6c2.6.2 4.5 2.1 4.5 4.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    icon: '<path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 12.2l2.5 2.5 4.4-5.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
   },
 ];
 
@@ -178,18 +205,54 @@ const trustItems = [
   { title: t(lang, 'home.trust4'), text: lang === 'en' ? 'Every listing links back to the employer or official source.' : 'প্রতিটি বিজ্ঞপ্তি নিয়োগকর্তা বা সরকারি সোর্সে ফিরে যায়।' },
 ];
 
+/* Only counts the site can actually prove: published (demo) listings, countries
+   in the registry, sectors in the registry, published guides. No visitor, user
+   or placement numbers, because the site has no way to verify those. */
 const stats = [
-  { value: jobs.length, label: t(lang, 'home.statsJobs') },
-  { value: COUNTRIES.length, label: t(lang, 'home.statsCountries') },
-  { value: SECTORS.length, label: t(lang, 'home.statsSectors') },
-  { value: guideCount, label: t(lang, 'home.statsGuides') },
+  {
+    value: jobs.length,
+    label: t(lang, 'home.statsJobs'),
+    tone: 'blue',
+    icon: '<path d="M4 7h16v13H4z" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V4h6v3" stroke="currentColor" stroke-width="1.7"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.7"/>',
+  },
+  {
+    value: COUNTRIES.length,
+    label: t(lang, 'home.statsCountries'),
+    tone: 'teal',
+    icon: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.4"/><path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.4"/>',
+  },
+  {
+    value: SECTORS.length,
+    label: t(lang, 'home.statsSectors'),
+    tone: 'purple',
+    icon: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/>',
+  },
+  {
+    value: guideCount,
+    label: t(lang, 'home.statsGuides'),
+    tone: 'orange',
+    icon: '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15.5H6.5A2.5 2.5 0 004 21z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20" stroke="currentColor" stroke-width="1.7"/>',
+  },
 ];
 ---
 
-<MainLayout lang={lang} path="" title={SITE.brand} description={lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn}>
+<MainLayout lang={lang} path="" title={SITE.brand} description={lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn} jsonLd={jsonLd}>
   <!-- ---------------------------------------------------------------- hero -->
   <section class="hero">
-    <div class="container hero-grid">
+    <img
+      class="hero-bg"
+      src={photoSrc(hero)}
+      srcset={photoSrcset(hero)}
+      sizes="100vw"
+      width="1671"
+      height="941"
+      alt={photoAlt(hero, lang)}
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="hero-scrim" aria-hidden="true"></span>
+
+    <div class="container hero-inner">
       <div class="hero-copy">
         <span class="hero-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -201,57 +264,9 @@ const stats = [
         <h1>{t(lang, 'home.heroTitleLong')}</h1>
         <p class="hero-lede">{t(lang, 'home.heroSubtitle')}</p>
 
-        <form class="hero-search" action={searchAction} method="get" role="search">
-          <div class="hero-search-grid">
-            <div class="field field-query">
-              <label for="hero-q">{t(lang, 'home.searchLabel')}</label>
-              <input
-                id="hero-q"
-                type="search"
-                name="q"
-                placeholder={t(lang, 'common.searchPlaceholder')}
-                autocomplete="off"
-              />
-            </div>
-
-            <div class="field">
-              <label for="hero-country">{t(lang, 'filter.country')}</label>
-              <select id="hero-country" name="country">
-                <option value="">{t(lang, 'filter.anyShort')}</option>
-                {COUNTRIES.map((c) => <option value={c.id}>{lang === 'en' ? c.nameEn : c.nameBn}</option>)}
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="hero-sector">{t(lang, 'filter.sector')}</label>
-              <select id="hero-sector" name="sector">
-                <option value="">{t(lang, 'filter.anyShort')}</option>
-                {SECTORS.map((s) => <option value={s.id}>{lang === 'en' ? s.nameEn : s.nameBn}</option>)}
-              </select>
-            </div>
-
-            <button class="btn btn-primary btn-search" type="submit">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
-                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-              </svg>
-              {t(lang, 'common.search')}
-            </button>
-          </div>
-        </form>
-
         <div class="hero-cta-row">
           <a class="btn btn-accent btn-lg" href={localePath(lang, 'jobs')}>{t(lang, 'home.ctaBrowse')}</a>
           <a class="btn btn-outline btn-lg" href={localePath(lang, 'guides')}>{t(lang, 'home.exploreGuides')}</a>
-        </div>
-
-        <div class="search-hint">
-          <span>{t(lang, 'home.searchHint')}:</span>
-          {quickCountries.map((c) => (
-            <a class="chip" href={localePath(lang, `countries/${c.slug}`)}>
-              {lang === 'en' ? c.nameEn : c.nameBn}
-            </a>
-          ))}
         </div>
 
         <ul class="hero-facts">
@@ -277,39 +292,69 @@ const stats = [
           </li>
         </ul>
       </div>
-
-      <figure class="hero-media">
-        <img
-          src={photoSrc(hero)}
-          srcset={photoSrcset(hero)}
-          sizes="(min-width: 960px) 560px, 100vw"
-          width="1280"
-          height="720"
-          alt={photoAlt(hero, lang)}
-          fetchpriority="high"
-          decoding="async"
-        />
-        <figcaption>{t(lang, 'home.photoCaption')}</figcaption>
-      </figure>
     </div>
   </section>
 
   <div class="container">
-    <!-- --------------------------------------------------------------- stats -->
-    <section class="stats-strip" aria-label={t(lang, 'home.statsJobs')}>
-      {
-        stats.map((stat) => (
-          <div class="stat">
-            <span class="stat-value">{stat.value}</span>
-            <span class="stat-label">{stat.label}</span>
+    <!-- ----------------------------------------------------------- job search -->
+    <section class="hero-search-section">
+      <form class="hero-search" action={searchAction} method="get" role="search" aria-label={t(lang, 'home.searchLabel')}>
+        <div class="hero-search-grid">
+          <div class="field field-query">
+            <label for="hero-q">{t(lang, 'home.searchLabel')}</label>
+            <input
+              id="hero-q"
+              type="search"
+              name="q"
+              placeholder={t(lang, 'common.searchPlaceholder')}
+              autocomplete="off"
+            />
           </div>
-        ))
-      }
+
+          <div class="field">
+            <label for="hero-country">{t(lang, 'filter.country')}</label>
+            <select id="hero-country" name="country">
+              <option value="">{t(lang, 'filter.anyShort')}</option>
+              {COUNTRIES.map((c) => <option value={c.id}>{lang === 'en' ? c.nameEn : c.nameBn}</option>)}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="hero-sector">{t(lang, 'filter.sector')}</label>
+            <select id="hero-sector" name="sector">
+              <option value="">{t(lang, 'filter.anyShort')}</option>
+              {SECTORS.map((s) => <option value={s.id}>{lang === 'en' ? s.nameEn : s.nameBn}</option>)}
+            </select>
+          </div>
+
+          <button class="btn btn-primary btn-search" type="submit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            {t(lang, 'common.search')}
+          </button>
+        </div>
+      </form>
+
+      <div class="search-hint">
+        <span>{t(lang, 'home.searchHint')}:</span>
+        {quickCountries.map((c) => (
+          <a class="chip" href={localePath(lang, `countries/${c.slug}`)}>
+            {lang === 'en' ? c.nameEn : c.nameBn}
+          </a>
+        ))}
+      </div>
+
+      <p class="hero-credit">{t(lang, 'home.photoCaption')}</p>
     </section>
 
     <!-- ------------------------------------------------------- quick actions -->
-    <section class="section" aria-labelledby="quick-title">
-      <div class="section-head">
+    <!-- Sits directly under the hero search, as in the reference design. The
+         heading stays in the DOM for screen readers and for the section's
+         accessible name; visually the coloured cards carry the section. -->
+    <section class="section section-quick" aria-labelledby="quick-title">
+      <div class="section-head visually-hidden">
         <div>
           <span class="section-kicker">{lang === 'en' ? 'Start here' : 'এখান থেকে শুরু'}</span>
           <h2 id="quick-title">{t(lang, 'home.quickTitle')}</h2>
@@ -335,6 +380,23 @@ const stats = [
           ))
         }
       </div>
+    </section>
+
+    <!-- --------------------------------------------------------------- stats -->
+    <section class="stats-strip" aria-label={t(lang, 'home.statsLabel')}>
+      {
+        stats.map((stat) => (
+          <div class="stat">
+            <span class:list={['stat-icon', `stat-${stat.tone}`]} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={stat.icon} />
+            </span>
+            <span class="stat-body">
+              <span class="stat-value">{stat.value}</span>
+              <span class="stat-label">{stat.label}</span>
+            </span>
+          </div>
+        ))
+      }
     </section>
 
     <!-- --------------------------------------------------- popular destinations -->
@@ -503,7 +565,7 @@ const stats = [
           <p class="section-sub">{t(lang, 'home.howSub')}</p>
         </div>
       </div>
-      <ol class="steps">
+      <ol class="steps steps-6">
         <li>
           <h3>{t(lang, 'home.step1')}</h3>
           <p>{t(lang, 'home.step1Text')}</p>
@@ -520,7 +582,16 @@ const stats = [
           <h3>{t(lang, 'home.step4')}</h3>
           <p>{t(lang, 'home.step4Text')}</p>
         </li>
+        <li>
+          <h3>{t(lang, 'home.step5')}</h3>
+          <p>{t(lang, 'home.step5Text')}</p>
+        </li>
+        <li>
+          <h3>{t(lang, 'home.step6')}</h3>
+          <p>{t(lang, 'home.step6Text')}</p>
+        </li>
       </ol>
+      <p class="steps-note">{t(lang, 'home.howNote')}</p>
     </section>
 
     <!-- -------------------------------------------------------- trust -->
@@ -632,44 +703,6 @@ const stats = [
             </a>
           ))
         }
-      </div>
-    </section>
-
-    <!-- --------------------------------------------------------- community -->
-    <section class="section" id="community" aria-labelledby="community-title">
-      <div class="community-band">
-        <div class="community-copy">
-          <span class="section-kicker">{t(lang, 'nav.community')}</span>
-          <h2 id="community-title">{t(lang, 'home.communityTitle')}</h2>
-          <p>{t(lang, 'home.communitySub')}</p>
-          <p class="community-note">{t(lang, 'home.communityNote')}</p>
-        </div>
-        <div class="community-channels">
-          <div class="channel-card is-soon">
-            <span class="channel-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M20.5 11.6a8.5 8.5 0 01-12.3 7.6L3.5 20.5l1.3-4.6A8.5 8.5 0 1120.5 11.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-                <path d="M8.6 9.4c.4 2.6 2.4 4.6 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span class="channel-text">
-              <strong>{t(lang, 'home.communityWhatsapp')}</strong>
-              <span class="badge badge-type">{t(lang, 'home.communitySoon')}</span>
-            </span>
-          </div>
-          <div class="channel-card is-soon">
-            <span class="channel-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M21 4L3 11.2l5.4 1.9L21 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-                <path d="M21 4l-7.4 16-2.4-6.4L21 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <span class="channel-text">
-              <strong>{t(lang, 'home.communityTelegram')}</strong>
-              <span class="badge badge-type">{t(lang, 'home.communitySoon')}</span>
-            </span>
-          </div>
-        </div>
       </div>
     </section>
 

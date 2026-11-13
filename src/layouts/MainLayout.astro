@@ -82,7 +82,8 @@ const ogImage = `${SITE_URL}/og-default.png`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#12304A" />
+    <meta name="theme-color" content="#12304A" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1a29" media="(prefers-color-scheme: dark)" />
     {/* Theme is applied before the first paint so a dark-mode reader never sees
         a white flash. Keep this inline: a bundled script would run too late. */}
     <script is:inline>
@@ -102,7 +103,9 @@ const ogImage = `${SITE_URL}/og-default.png`;
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="alternate" type="application/rss+xml" title={`${SITE.brand} — Jobs`} href="/rss.xml" />
 

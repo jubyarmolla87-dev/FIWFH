@@ -27,6 +27,11 @@ export const getStaticPaths = (async () => {
     .filter((g) => g.data.status === 'published')
     .sort((a, b) => a.data.order - b.data.order);
 
+  /* English bodies, matched by file id. A guide with no translation keeps the
+     Bengali article and the "Bengali only" notice. */
+  const guidesEn = new Map((await getCollection('guidesEn')).map((g) => [g.id, g]));
+  const wordCount = (body?: string) => (body ?? '').trim().split(/\s+/).filter(Boolean).length;
+
   const routes: any[] = [];
 
   const add = (lang: (typeof LANGS)[number], logical: string, props: Record<string, unknown>) => {
@@ -94,14 +99,16 @@ export const getStaticPaths = (async () => {
         description: lang === 'en' ? g.data.description.en : g.data.description.bn,
         updatedAt: g.data.updatedAt,
         lastCheckedAt: g.data.lastCheckedAt,
-        /* Used for the reading-time estimate on the guide cards. */
-        words: (g.body ?? '').trim().split(/\s+/).filter(Boolean).length,
+        /* Used for the reading-time estimate on the guide cards. English
+           readers are shown the translated body, so they get its count. */
+        words: wordCount(lang === 'en' ? (guidesEn.get(g.id)?.body ?? g.body) : g.body),
       })),
     });
     for (const guide of guides) {
       add(lang, `guides/${guide.id}`, {
         page: 'guide',
         guide,
+        guideEn: lang === 'en' ? guidesEn.get(guide.id) : undefined,
         related: guides
           .filter((g) => g.id !== guide.id)
           .slice(0, 3)

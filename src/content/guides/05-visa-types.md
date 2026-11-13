@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BMET"
     url: "https://bmet.gov.bd/"
-    note: "দেশভিত্তিক ভিসা ও অনুমোদনের তথ্য সরকারি সোর্সে যাচাই করুন।"
+    note:
+      bn: "দেশভিত্তিক ভিসা ও অনুমোদনের তথ্য সরকারি সোর্সে যাচাই করুন।"
+      en: "Verify country-specific visa and approval information at the official source."
 ---
 
 ## কেন ভিসার ধরন এত গুরুত্বপূর্ণ

@@ -22,7 +22,6 @@ const D = {
   'nav.report': ['রিপোর্ট | Report', 'রিপোর্ট', 'Report'],
   'nav.about': ['পরিচিতি | About', 'পরিচিতি', 'About'],
   'nav.resources': ['রিসোর্স | Resources', 'রিসোর্স', 'Resources'],
-  'nav.community': ['কমিউনিটি | Community', 'কমিউনিটি', 'Community'],
   'nav.menu': ['মেনু | Menu', 'মেনু', 'Menu'],
   'nav.close': ['বন্ধ করুন | Close', 'বন্ধ করুন', 'Close'],
 
@@ -147,27 +146,52 @@ const D = {
   'home.howTitle': ['কীভাবে কাজ করে | How FIWFH works', 'কীভাবে কাজ করে', 'How FIWFH works'],
   'home.step1': ['চাকরি খুঁজুন | Find a job', 'চাকরি খুঁজুন', 'Find a job'],
   'home.step1Text': [
-    'দেশ, পেশা বা বেতন দিয়ে সার্চ করুন।',
-    'দেশ, পেশা বা বেতন দিয়ে সার্চ করুন।',
-    'Search by country, occupation or salary.',
+    'দেশ, পেশা, বেতন বা ভাষা দিয়ে সার্চ করুন।',
+    'দেশ, পেশা, বেতন বা ভাষা দিয়ে সার্চ করুন।',
+    'Search by country, occupation, salary or language.',
   ],
-  'home.step2': ['প্রমাণ দেখুন | Check the evidence', 'প্রমাণ দেখুন', 'Check the evidence'],
+  'home.step2': ['যোগ্যতা পড়ুন | Read the requirements', 'যোগ্যতা পড়ুন', 'Read the requirements'],
   'home.step2Text': [
-    'যাচাইয়ের স্তর ও সোর্সের লিংক দেখে নিশ্চিত হোন।',
-    'যাচাইয়ের স্তর ও সোর্সের লিংক দেখে নিশ্চিত হোন।',
-    'Review the verification level and the source links.',
-  ],
-  'home.step3': ['যোগ্যতা পড়ুন | Read the requirements', 'যোগ্যতা পড়ুন', 'Read the requirements'],
-  'home.step3Text': [
     'বয়স, শিক্ষা, অভিজ্ঞতা ও ভাষার শর্ত মিলিয়ে দেখুন।',
     'বয়স, শিক্ষা, অভিজ্ঞতা ও ভাষার শর্ত মিলিয়ে দেখুন।',
     'Compare age, education, experience and language requirements.',
   ],
-  'home.step4': ['মূল সোর্সে আবেদন করুন | Apply at the source', 'মূল সোর্সে আবেদন করুন', 'Apply at the source'],
+  'home.step3': [
+    'নিয়োগকর্তা ও সোর্স যাচাই করুন | Verify the employer and source',
+    'নিয়োগকর্তা ও সোর্স যাচাই করুন',
+    'Verify the employer and source',
+  ],
+  'home.step3Text': [
+    'যাচাইয়ের স্তর, নিয়োগকর্তার নাম ও প্রতিটি সোর্সের লিংক দেখুন।',
+    'যাচাইয়ের স্তর, নিয়োগকর্তার নাম ও প্রতিটি সোর্সের লিংক দেখুন।',
+    'Check the verification level, the employer name and every source link.',
+  ],
+  'home.step4': ['কাগজপত্র প্রস্তুত করুন | Prepare your documents', 'কাগজপত্র প্রস্তুত করুন', 'Prepare your documents'],
   'home.step4Text': [
-    'আমরা মধ্যস্থ নই — সরাসরি নিয়োগকর্তা বা সরকারি সোর্সে আবেদন করুন।',
-    'আমরা মধ্যস্থ নই — সরাসরি নিয়োগকর্তা বা সরকারি সোর্সে আবেদন করুন।',
-    'We are not an intermediary. Apply directly to the employer or official source.',
+    'পাসপোর্ট, সনদ, সিভি ও নিয়োগকর্তার চাওয়া লাইসেন্স ঠিক করুন।',
+    'পাসপোর্ট, সনদ, সিভি ও নিয়োগকর্তার চাওয়া লাইসেন্স ঠিক করুন।',
+    'Get your passport, certificates, CV and any licence the employer asks for ready.',
+  ],
+  'home.step5': ['মূল সোর্সে আবেদন করুন | Apply at the original source', 'মূল সোর্সে আবেদন করুন', 'Apply at the original source'],
+  'home.step5Text': [
+    'সরাসরি নিয়োগকর্তা বা সরকারি পোর্টালে আবেদন করুন। FIWFH কোনো আবেদন বা ফি নেয় না।',
+    'সরাসরি নিয়োগকর্তা বা সরকারি পোর্টালে আবেদন করুন। FIWFH কোনো আবেদন বা ফি নেয় না।',
+    'Apply directly to the employer or official portal. FIWFH takes no application and no fee.',
+  ],
+  'home.step6': [
+    'সরকারি ভিসা প্রক্রিয়া অনুসরণ করুন | Follow the official visa process',
+    'সরকারি ভিসা প্রক্রিয়া অনুসরণ করুন',
+    'Follow the official visa process',
+  ],
+  'home.step6Text': [
+    'ওয়ার্ক পারমিট ও ভিসার ধাপ সরকারি কর্তৃপক্ষের মাধ্যমে — এই সাইটের মাধ্যমে নয়।',
+    'ওয়ার্ক পারমিট ও ভিসার ধাপ সরকারি কর্তৃপক্ষের মাধ্যমে — এই সাইটের মাধ্যমে নয়।',
+    'Work permit and visa steps go through the government authority — never through this site.',
+  ],
+  'home.howNote': [
+    'FIWFH একটি স্বতন্ত্র তথ্য প্ল্যাটফর্ম, কোনো রিক্রুটমেন্ট এজেন্সি নয়।',
+    'FIWFH একটি স্বতন্ত্র তথ্য প্ল্যাটফর্ম, কোনো রিক্রুটমেন্ট এজেন্সি নয়।',
+    'FIWFH is an independent information platform, not a recruitment agency.',
   ],
   'home.trustTitle': ['আমাদের নীতি | Our policy', 'আমাদের নীতি', 'Our policy'],
   'home.trust1': ['আমরা সম্পূর্ণ ফ্রি', 'আমরা সম্পূর্ণ ফ্রি', 'We are completely free'],
@@ -185,9 +209,9 @@ const D = {
 
   // ------------------------------------------- homepage (corporate redesign)
   'home.heroTitleLong': [
-    'যাচাই করা বিদেশের চাকরি খুঁজুন, গড়ে তুলুন আপনার বৈশ্বিক ক্যারিয়ার',
-    'যাচাই করা বিদেশের চাকরি খুঁজুন, গড়ে তুলুন আপনার বৈশ্বিক ক্যারিয়ার',
-    'Find verified international jobs and build your global career',
+    'বিদেশের চাকরি খুঁজুন, প্রমাণসহ দেখুন | Jobs abroad, with evidence',
+    'বিদেশের চাকরি খুঁজুন, প্রমাণসহ দেখুন',
+    'Find jobs abroad, with the evidence',
   ],
   'home.exploreGuides': ['গাইড দেখুন | Explore guides', 'গাইড দেখুন', 'Explore guides'],
   'home.quickTitle': ['কোথা থেকে শুরু করবেন? | Where would you like to start?', 'কোথা থেকে শুরু করবেন?', 'Where would you like to start?'],
@@ -206,8 +230,12 @@ const D = {
   'home.quickVisaText': ['ভিসার ধরন ও অনুমোদিত পথগুলো বুঝে নিন।', 'ভিসার ধরন ও অনুমোদিত পথগুলো বুঝে নিন।', 'Understand visa types and lawful pathways.'],
   'home.quickScams': ['প্রতারণা চিনুন | Avoid recruitment scams', 'প্রতারণা চিনুন', 'Avoid recruitment scams'],
   'home.quickScamsText': ['টাকা চাওয়া ও ভুয়া এজেন্সির লক্ষণ জানুন।', 'টাকা চাওয়া ও ভুয়া এজেন্সির লক্ষণ জানুন।', 'Know the signs of fee demands and fake agencies.'],
-  'home.quickCommunity': ['কমিউনিটি | Join the community', 'কমিউনিটি', 'Join the community'],
-  'home.quickCommunityText': ['শীঘ্রই WhatsApp ও Telegram গ্রুপ।', 'শীঘ্রই WhatsApp ও Telegram গ্রুপ।', 'WhatsApp and Telegram groups, coming soon.'],
+  'home.quickVerify': ['যাচাই করুন | Check a listing', 'যাচাই করুন', 'Check a listing'],
+  'home.quickVerifyText': [
+    'কোনো বিজ্ঞপ্তি কতটা যাচাই করা, দেখে নিন। | See how a listing is checked before you trust it.',
+    'কোনো বিজ্ঞপ্তি কতটা যাচাই করা, দেখে নিন।',
+    'See how a listing is checked before you trust it.',
+  ],
   'home.destTitle': ['জনপ্রিয় গন্তব্য | Popular destinations', 'জনপ্রিয় গন্তব্য', 'Popular destinations'],
   'home.destSub': [
     'যেসব দেশে বাংলাদেশি কর্মীরা সবচেয়ে বেশি যান। | Where Bangladeshi workers most often go.',
@@ -222,21 +250,11 @@ const D = {
     'পেশা বেছে নিন, তারপর দেখুন কোন দেশে সুযোগ আছে।',
     'Pick an occupation, then see where the opportunities are.',
   ],
-  'home.communityTitle': ['কমিউনিটি | Community', 'কমিউনিটি', 'Community'],
-  'home.communitySub': [
-    'শীঘ্রই আমরা WhatsApp ও Telegram-এ নিয়মিত আপডেট ও প্রশ্নোত্তরের গ্রুপ চালু করব।',
-    'শীঘ্রই আমরা WhatsApp ও Telegram-এ নিয়মিত আপডেট ও প্রশ্নোত্তরের গ্রুপ চালু করব।',
-    'We are preparing WhatsApp and Telegram groups for updates and questions.',
-  ],
-  'home.communityWhatsapp': ['WhatsApp গ্রুপ', 'WhatsApp গ্রুপ', 'WhatsApp group'],
-  'home.communityTelegram': ['Telegram চ্যানেল', 'Telegram চ্যানেল', 'Telegram channel'],
-  'home.communitySoon': ['শীঘ্রই আসছে', 'শীঘ্রই আসছে', 'Coming soon'],
-  'home.communityNote': [
-    'গ্রুপের লিংক তৈরি হলে এখানে দেওয়া হবে — এখনো কোনো গ্রুপ নেই, তাই কোনো লিংক নেই।',
-    'গ্রুপের লিংক তৈরি হলে এখানে দেওয়া হবে — এখনো কোনো গ্রুপ নেই, তাই কোনো লিংক নেই।',
-    'Links will appear here once the groups exist. There are no group links yet.',
-  ],
-  'home.statsJobs': ['প্রকাশিত চাকরি', 'প্রকাশিত চাকরি', 'Published jobs'],
+  /* The homepage band counts demo records, so it must not claim they are
+     published vacancies. The number stays (it is the real record count); only
+     the label is honest about what it counts. */
+  'home.statsJobs': ['ডেমো চাকরির তালিকা', 'ডেমো চাকরির তালিকা', 'Demo job listings'],
+  'home.statsLabel': ['সংখ্যায় FIWFH | FIWFH in numbers', 'সংখ্যায় FIWFH', 'FIWFH in numbers'],
   'home.statsCountries': ['গন্তব্য দেশ', 'গন্তব্য দেশ', 'Destination countries'],
   'home.statsGuides': ['গাইড', 'গাইড', 'Guides'],
   'home.statsSectors': ['কাজের ধরন', 'কাজের ধরন', 'Job categories'],
@@ -257,14 +275,14 @@ const D = {
   /* Short form for the hero field label: the long question wraps onto three
      lines and pushes the whole search row out of alignment. */
   'home.searchLabel': ['কী খুঁজছেন? | Keyword', 'কী খুঁজছেন?', 'Keyword'],
-  'home.searchHint': ['জনপ্রিয় খোঁজ | Popular searches', 'জনপ্রিয় খোঁজ', 'Popular searches'],
+  'home.searchHint': ['দ্রুত খোঁজ | Quick searches', 'দ্রুত খোঁজ', 'Quick searches'],
   'home.factFree': ['কোনো ফি নেই', 'কোনো ফি নেই', 'No fees, ever'],
   'home.factVerified': ['সোর্স যাচাই করা', 'সোর্স যাচাই করা', 'Sources checked'],
   'home.factSource': ['মূল সোর্সের লিংক', 'মূল সোর্সের লিংক', 'Original source links'],
   'home.photoCaption': [
-    'ছবি: প্রতীকী (CC0)। এটি কোনো নির্দিষ্ট চাকরি বা নিয়োগকর্তার ছবি নয়।',
-    'ছবি: প্রতীকী (CC0)। এটি কোনো নির্দিষ্ট চাকরি বা নিয়োগকর্তার ছবি নয়।',
-    'Illustrative photo (CC0). Not a specific vacancy or employer.',
+    'চিত্র: AI-নির্মিত প্রতীকী ছবি — নির্দিষ্ট কোনো ব্যক্তি বা নিয়োগকর্তা নয়। | AI-generated illustration — not a specific person or employer.',
+    'চিত্র: AI-নির্মিত প্রতীকী ছবি — নির্দিষ্ট কোনো ব্যক্তি বা নিয়োগকর্তা নয়।',
+    'Illustration: AI-generated — not a specific person or employer.',
   ],
   'home.regionLink': ['সুযোগ দেখুন | View opportunities', 'সুযোগ দেখুন', 'View opportunities'],
   'home.sectorsTitle': ['জনপ্রিয় পেশা | Popular job sectors', 'জনপ্রিয় পেশা', 'Popular job sectors'],

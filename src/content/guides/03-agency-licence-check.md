@@ -11,8 +11,10 @@ lastCheckedAt: 2026-11-11
 updatedAt: 2026-11-11
 sources:
   - title: "BMET RAIMS"
-    url: "https://raims.bmet.gov.bd/"
-    note: "এজেন্সির লাইসেন্স যাচাইয়ের সরকারি ব্যবস্থা। লিংকটি নিজে খুলে নিশ্চিত হয়ে নিন।"
+    url: "https://raims.oep.gov.bd/agencies"
+    note:
+      bn: "এজেন্সির লাইসেন্স যাচাইয়ের সরকারি ব্যবস্থা (লাইসেন্স নম্বর, এজেন্সির নাম ও মেয়াদ)।"
+      en: "The official agency-licence lookup (licence number, agency name and validity)."
   - title: "BMET"
     url: "https://bmet.gov.bd/"
 ---

@@ -6,6 +6,14 @@
 
 const env = import.meta.env;
 
+/**
+ * `VERCEL_ENV` is injected by `astro.config.mjs` (`vite.define`), because Vite
+ * only exposes `PUBLIC_`-prefixed variables through `import.meta.env`. It is
+ * `production` on a production deployment, `preview` on a preview deployment
+ * and an empty string everywhere else (local dev, CI, tests).
+ */
+declare const __VERCEL_ENV__: string;
+
 export type Lang = 'mixed' | 'bn' | 'en';
 
 export const SITE = {
@@ -33,11 +41,20 @@ export const SITE = {
   timezone: 'Asia/Dhaka',
 } as const;
 
-/** Build stage flags. Safe defaults = preview, demo on, indexing off. */
-export const STAGE = env.PUBLIC_SITE_STAGE ?? 'preview';
+/**
+ * Build stage flags. Safe defaults = preview, demo on, indexing off.
+ *
+ * Precedence: an explicit `PUBLIC_SITE_STAGE` always wins, then the platform's
+ * own signal (`VERCEL_ENV`, injected at build time by `astro.config.mjs`), then
+ * preview. Vercel sets `VERCEL_ENV=production` only for a production
+ * deployment, so a preview deployment of the same commit stays noindex without
+ * anyone having to remember a second variable.
+ */
+export const STAGE = env.PUBLIC_SITE_STAGE ?? (__VERCEL_ENV__ === 'production' ? 'launch' : 'preview');
 export const IS_PREVIEW = STAGE !== 'launch';
 export const DEMO_MODE = (env.PUBLIC_DEMO_MODE ?? 'true') !== 'false';
-export const INDEXING_ENABLED = (env.PUBLIC_INDEXING_ENABLED ?? 'false') === 'true';
+export const INDEXING_ENABLED =
+  (env.PUBLIC_INDEXING_ENABLED ?? (IS_PREVIEW ? 'false' : 'true')) === 'true';
 /**
  * Public base URL. It must match the host the site is actually served from,
  * because it feeds canonical URLs, hreflang, Open Graph and the RSS feed.

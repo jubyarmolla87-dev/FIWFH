@@ -82,4 +82,8 @@ One related hardening is already in place: `JobPosting` JSON-LD escapes `<` as
 - We never invent salaries, government fees, or official procedures.
 - We never charge job seekers, and we are not a recruitment agency.
 - Official source URLs in `src/data/sources.ts` are marked
-  `urlConfirmed: false` until a human opens and confirms each one.
+  `urlConfirmed: false` until a human opens and confirms each one. All three
+  (BMET, BOESL, RAIMS) were opened and confirmed on 2026-11-13; the RAIMS entry
+  moved to `raims.oep.gov.bd/agencies`, because the old `raims.bmet.gov.bd`
+  host no longer answers and the new address is the one BMET's own homepage
+  links to.

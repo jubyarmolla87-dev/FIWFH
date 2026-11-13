@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BMET"
     url: "https://bmet.gov.bd/"
-    note: "দেশভিত্তিক প্রয়োজনীয় কাগজের তালিকা সরকারি নির্দেশনায় দেখুন।"
+    note:
+      bn: "দেশভিত্তিক প্রয়োজনীয় কাগজের তালিকা সরকারি নির্দেশনায় দেখুন।"
+      en: "See the country-specific document list in the official instructions."
 ---
 
 ## মূল কাগজপত্র
