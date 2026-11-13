@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BMET"
     url: "https://bmet.gov.bd/"
-    note: "প্রতারণার অভিযোগ ও এজেন্সি যাচাইয়ের সরকারি পথ।"
+    note:
+      bn: "প্রতারণার অভিযোগ ও এজেন্সি যাচাইয়ের সরকারি পথ।"
+      en: "The official route for fraud complaints and agency verification."
 ---
 
 ## ১০টি লক্ষণ

@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BOESL"
     url: "https://boesl.gov.bd/"
-    note: "সরকারি চ্যানেলে নিবন্ধনের তথ্য।"
+    note:
+      bn: "সরকারি চ্যানেলে নিবন্ধনের তথ্য।"
+      en: "Registration information for the government channel."
   - title: "BMET"
     url: "https://bmet.gov.bd/"
 ---

@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BMET"
     url: "https://bmet.gov.bd/"
-    note: "নিবন্ধন ও অনুমোদনের সর্বশেষ নিয়ম এখানে যাচাই করুন।"
+    note:
+      bn: "নিবন্ধন ও অনুমোদনের সর্বশেষ নিয়ম এখানে যাচাই করুন।"
+      en: "Verify the latest registration and approval rules here."
 ---
 
 ## BMET কী

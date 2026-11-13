@@ -274,7 +274,6 @@ a:hover {
    already correct in both themes. */
 .hero :focus-visible,
 .cta-band :focus-visible,
-.community-band :focus-visible,
 .site-footer :focus-visible {
   outline-color: var(--focus-on-dark);
 }
@@ -282,8 +281,7 @@ a:hover {
 /* Buttons set their own ring in section 5, later in the file and at equal
    specificity, so the dark panels have to out-specify that rule to win. */
 .hero .btn:focus-visible,
-.cta-band .btn:focus-visible,
-.community-band .btn:focus-visible {
+.cta-band .btn:focus-visible {
   outline-color: var(--focus-on-dark);
 }
 
@@ -402,6 +400,7 @@ main {
   background: var(--header-bg);
   backdrop-filter: saturate(160%) blur(10px);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(8, 28, 48, 0.05);
 }
 
 .header-inner {
@@ -472,11 +471,11 @@ main {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 8px 9px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   color: var(--muted-strong);
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 650;
   white-space: nowrap;
   transition: color 0.15s ease, background-color 0.15s ease;
@@ -946,46 +945,68 @@ a.chip:hover {
 
 /* ---------------------------------------------------------------- 6. hero */
 
-/* The hero is a deep navy panel in both themes: the reference design puts the
-   brand colour behind the headline, and a white search card reads far better on
-   it than on the page background. Only the two glows change in dark mode. */
+/* The hero is a full-bleed photograph with a navy scrim. The photograph is a
+   custom AI-generated composite supplied by the project owner (see
+   docs/IMAGE_ASSET_SOURCES.md): the person sits right of centre and the left
+   half is deliberately open, so the headline lives there and the scrim only has
+   to darken that side. */
 .hero {
   position: relative;
-  padding-block: clamp(32px, 4.6vw, 56px) clamp(30px, 4vw, 50px);
-  color: #e8f1f9;
-  background:
-    radial-gradient(820px 480px at 6% -18%, rgba(37, 99, 235, 0.5), transparent 66%),
-    radial-gradient(760px 440px at 96% 4%, rgba(15, 118, 110, 0.42), transparent 68%),
-    linear-gradient(158deg, #0b2237 0%, #12304a 46%, #1b4062 100%);
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(440px, 48vw, 560px);
+  padding-block: clamp(36px, 5vw, 64px) clamp(88px, 9vw, 128px);
+  color: #eaf2fa;
+  background: #08192b;
   overflow: hidden;
 }
 
-/* A faint horizon line stops the panel reading as a flat colour block. */
-.hero::before {
-  content: "";
+.hero-bg {
   position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+}
+
+/* Left-to-right scrim: strong behind the headline, nearly clear over the
+   person. The second layer darkens the bottom edge so the search card that
+   overlaps it always sits on a calm surface, whatever the photograph does. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(6, 22, 38, 0.95) 0%, rgba(6, 22, 38, 0.88) 32%, rgba(6, 22, 38, 0.62) 62%, rgba(6, 22, 38, 0.24) 100%),
+    linear-gradient(to top, rgba(6, 22, 38, 0.72) 0%, rgba(6, 22, 38, 0) 30%);
   pointer-events: none;
 }
 
-[data-theme="dark"] .hero {
-  background:
-    radial-gradient(820px 480px at 6% -18%, rgba(37, 99, 235, 0.34), transparent 66%),
-    radial-gradient(760px 440px at 96% 4%, rgba(15, 118, 110, 0.3), transparent 68%),
-    linear-gradient(158deg, #081826 0%, #0d2438 48%, #14304c 100%);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: center;
+.hero-inner {
+  display: flex;
 }
 
 .hero-copy {
   min-width: 0;
+  max-width: 640px;
+}
+
+/* Between tablet and desktop the photograph is still wide, so the copy column
+   is capped as a share of the width: the headline then stays over the dark end
+   of the scrim instead of drifting onto the bright sky. */
+@media (min-width: 768px) {
+  .hero-copy {
+    max-width: 60%;
+  }
+}
+
+@media (min-width: 1180px) {
+  .hero-copy {
+    max-width: 640px;
+  }
 }
 
 .hero-badge {
@@ -1003,57 +1024,21 @@ a.chip:hover {
 }
 
 .hero h1 {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   color: #fff;
-  font-size: clamp(1.85rem, 1.35rem + 2.2vw, 3rem);
+  font-size: clamp(1.7rem, 1.05rem + 2.4vw, 2.85rem);
   letter-spacing: -0.02em;
   line-height: 1.22;
   text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(3, 12, 22, 0.45);
 }
 
 .hero p.hero-lede {
-  color: #c6d8e9;
-  font-size: clamp(0.98rem, 0.95rem + 0.2vw, 1.08rem);
-  max-width: 48ch;
+  color: #d8e6f2;
+  font-size: clamp(0.98rem, 0.95rem + 0.2vw, 1.1rem);
+  max-width: 46ch;
   margin-bottom: 20px;
-}
-
-.hero-media {
-  position: relative;
-  margin: 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 26px 64px rgba(3, 12, 22, 0.48);
-  background: #0b2237;
-}
-
-.hero-media img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  /* The workers sit right of centre, so the crop leans that way; at the wide
-     crop the same offset keeps them in frame. */
-  object-position: 62% center;
-}
-
-.hero-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(18, 48, 74, 0) 45%, rgba(18, 48, 74, 0.55) 100%);
-  pointer-events: none;
-}
-
-.hero-media figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  padding: 14px 16px;
-  color: #fff;
-  font-size: 0.76rem;
-  line-height: 1.4;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 12px rgba(3, 12, 22, 0.5);
 }
 
 /* search box */
@@ -1093,6 +1078,15 @@ a.chip:hover {
   flex: 0 0 auto;
 }
 
+/* The search card overlaps the bottom edge of the hero, the way the reference
+   design does. It is a sibling of the hero (not a child) so the hero can keep
+   `overflow: hidden` for the photograph without clipping the card. */
+.hero-search-section {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(-64px, -4.5vw, -40px);
+}
+
 .search-hint {
   display: flex;
   flex-wrap: wrap;
@@ -1100,21 +1094,21 @@ a.chip:hover {
   align-items: center;
   margin-top: 12px;
   font-size: 0.8rem;
-  color: #a9c0d4;
+  color: var(--muted);
 }
 
 .search-hint .chip {
-  padding: 3px 10px;
-  font-size: 0.76rem;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #dbe7f1;
+  padding: 4px 11px;
+  font-size: 0.78rem;
 }
 
-.search-hint a.chip:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.45);
-  color: #fff;
+/* The photograph is AI-generated, so it says so in the page itself rather than
+   only in the repository. */
+.hero-credit {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* hero search: query + country + sector + button */
@@ -1122,9 +1116,9 @@ a.chip:hover {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 12px;
-  box-shadow: 0 20px 50px rgba(3, 12, 22, 0.42);
-  max-width: 700px;
+  padding: 14px;
+  box-shadow: 0 22px 54px rgba(3, 12, 22, 0.32);
+  max-width: 860px;
 }
 
 .hero-search .hero-search-grid {
@@ -1204,9 +1198,59 @@ a.chip:hover {
   flex: 0 0 auto;
 }
 
+/* On phones the photograph is cropped hard (height governs, so only the
+   horizontal window can move). The person sits at the right edge of the frame
+   and the copy stays left of them, so the headline never crosses the face. The
+   scrim therefore runs left-to-right instead of top-to-bottom. */
+@media (max-width: 767px) {
+  .hero {
+    min-height: 480px;
+    padding-block: 26px 72px;
+  }
+
+  .hero-bg {
+    object-position: 52% center;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(6, 22, 38, 0.97) 0%,
+        rgba(6, 22, 38, 0.94) 55%,
+        rgba(6, 22, 38, 0.86) 72%,
+        rgba(6, 22, 38, 0.42) 90%,
+        rgba(6, 22, 38, 0.22) 100%
+      ),
+      linear-gradient(to top, rgba(6, 22, 38, 0.86) 0%, rgba(6, 22, 38, 0.34) 22%, rgba(6, 22, 38, 0) 45%);
+  }
+
+  .hero-search-section {
+    margin-top: -48px;
+  }
+
+  /* Three lines in mixed mode instead of four: the Bengali line, the separator
+     and the English line still all render, just at a phone-sized scale. */
+  .hero h1 {
+    max-width: 18ch;
+    font-size: clamp(1.55rem, 1.15rem + 1.8vw, 1.9rem);
+  }
+
+  .hero p.hero-lede {
+    max-width: 32ch;
+  }
+
+  .hero-cta-row .btn {
+    flex: 1 1 150px;
+    max-width: none;
+  }
+}
+
 /* --------------------------------------------- 6b. homepage building blocks */
 
-/* Real numbers only: jobs published, countries covered, sectors, guides. */
+/* Real numbers only: jobs published, countries covered, sectors, guides.
+   Each figure keeps its own icon and colour so the strip reads at a glance
+   without inventing a fifth metric the site cannot verify. */
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1221,14 +1265,32 @@ a.chip:hover {
 
 .stat {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 16px 18px;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
   background: var(--surface);
+  min-width: 0;
+}
+
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+}
+
+.stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
 }
 
 .stat-value {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.02em;
@@ -1236,13 +1298,51 @@ a.chip:hover {
 }
 
 .stat-label {
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--muted);
+  line-height: 1.3;
 }
 
-/* Quick actions: six large, colour-coded entry points. Each colour is paired
-   with an icon and a label, so the colour is decoration, not information. */
+.stat-blue {
+  background: var(--brand-blue-50);
+  color: var(--brand-blue);
+}
+
+.stat-teal {
+  background: var(--teal-50);
+  color: var(--teal);
+}
+
+.stat-purple {
+  background: var(--brand-purple-50);
+  color: var(--brand-purple);
+}
+
+.stat-orange {
+  background: var(--brand-orange-50);
+  color: var(--brand-orange-600);
+}
+
+/* Quick actions: six large, colour-coded entry points sitting directly under
+   the hero search, as in the reference design. Each card keeps a strong colour
+   identity, a white icon tile, a title, a short description and a visible
+   action indicator. Text is pure white on every gradient so contrast never
+   drops below 4.5:1; hierarchy comes from weight and size, not from fading. */
+.section.section-quick {
+  margin-top: 26px;
+  margin-bottom: 0;
+}
+
+/* The heading block stays for screen readers only; the coloured cards carry the
+   section visually. It must not keep the flex layout of `.section-head`, because
+   flex items size to their content and would then sit past the viewport edge
+   even though the wrapper is clipped to 1px. */
+.section-quick .section-head.visually-hidden {
+  display: block;
+  max-width: 1px;
+}
+
 .quick-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1253,36 +1353,38 @@ a.chip:hover {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px;
-  min-height: 84px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
+  padding: 15px 16px;
+  min-height: 92px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  background-image: var(--quick-bg);
+  color: #fff;
   text-decoration: none;
-  box-shadow: var(--shadow-xs);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
 .quick-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--line-strong);
+  filter: saturate(1.06) brightness(1.04);
 }
 
 .quick-card:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .quick-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
 
 .quick-text {
@@ -1301,53 +1403,51 @@ a.chip:hover {
 
 .quick-desc {
   font-size: 0.8rem;
-  color: var(--muted);
   line-height: 1.45;
+  color: #fff;
 }
 
 .quick-arrow {
   flex: 0 0 auto;
-  color: var(--muted);
-  transition: transform 0.16s ease, color 0.16s ease;
+  color: #fff;
+  opacity: 0.85;
+  transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
 .quick-card:hover .quick-arrow {
   transform: translateX(3px);
-  color: var(--ink);
+  opacity: 1;
 }
 
-.quick-blue .quick-icon {
-  background: var(--brand-blue-50);
-  color: var(--brand-blue);
+/* Each tone is a two-stop gradient of one hue. The lighter stop still keeps
+   white text at 4.5:1 or better, including the sky and orange families where
+   the brighter brand tints would not. */
+.quick-blue {
+  --quick-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
 }
 
-.quick-teal .quick-icon {
-  background: var(--teal-50);
-  color: var(--teal);
+.quick-teal {
+  --quick-bg: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
 }
 
-.quick-purple .quick-icon {
-  background: var(--brand-purple-50);
-  color: var(--brand-purple);
+.quick-purple {
+  --quick-bg: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
 }
 
-.quick-sky .quick-icon {
-  background: var(--brand-sky-50);
-  color: var(--brand-sky);
+.quick-sky {
+  --quick-bg: linear-gradient(135deg, #0369a1 0%, #075985 100%);
 }
 
-.quick-orange .quick-icon {
-  background: var(--brand-orange-50);
-  color: var(--brand-orange-600);
+.quick-orange {
+  --quick-bg: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
 }
 
-.quick-navy .quick-icon {
-  background: var(--surface-sunken);
-  color: var(--navy);
+.quick-navy {
+  --quick-bg: linear-gradient(135deg, #12304a 0%, #0b2239 100%);
 }
 
-[data-theme="dark"] .quick-navy .quick-icon {
-  color: var(--ink);
+[data-theme="dark"] .quick-card {
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 /* Destination cards: one photograph per country, with the flag as a badge on
@@ -1464,91 +1564,6 @@ a.chip:hover {
   background: rgba(255, 255, 255, 0.9);
   color: var(--muted-strong);
   font-weight: 600;
-}
-
-/* Community: prepared, not fake. The channel cards are not links because the
-   groups do not exist yet; "coming soon" is the honest state. */
-.community-band {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  padding: 26px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--navy) 0%, #1b4062 100%);
-  color: #dbe7f1;
-  box-shadow: var(--shadow-md);
-}
-
-.community-band h2 {
-  color: #fff;
-  margin-bottom: 8px;
-}
-
-.community-copy p {
-  margin: 0 0 8px;
-  max-width: 52ch;
-  line-height: 1.65;
-}
-
-.community-copy .section-kicker {
-  color: #8fd8ce;
-}
-
-.community-note {
-  font-size: 0.8rem;
-  color: #a9bfd2;
-}
-
-.community-channels {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  align-content: start;
-}
-
-.channel-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.channel-card.is-soon {
-  border-style: dashed;
-}
-
-.channel-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-
-.channel-text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.channel-text strong {
-  color: #fff;
-  font-size: 0.92rem;
-}
-
-.channel-card .badge-type {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #e7f0f8;
 }
 
 /* ---------------------------------------------------------------- 7. cards */
@@ -2161,6 +2176,18 @@ a.chip:hover {
   font-size: 0.85rem;
   color: var(--muted);
   line-height: 1.6;
+}
+
+/* The process has six steps. Two columns on tablet and three on desktop keep
+   every row full; the four-column rule for the older four-step list would leave
+   a ragged second row. */
+.steps-note {
+  margin: 14px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted-strong);
+  border-left: 3px solid var(--teal-200, #b6e3dc);
+  padding-left: 12px;
 }
 
 /* --- trust ------------------------------------------------------------- */
@@ -3743,19 +3770,11 @@ body.drawer-open {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .stats-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .quick-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .dest-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .community-channels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3864,8 +3883,28 @@ body.drawer-open {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .quick-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Four real metrics fit on one row from tablet width up; below that the
+     strip stays a 2x2 block so the labels never have to squeeze. */
+  .stats-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stat {
+    gap: 11px;
+    padding: 15px 16px;
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stat-value {
+    font-size: 1.45rem;
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
   }
 
   .page-head {
@@ -3901,28 +3940,24 @@ body.drawer-open {
   }
 
   .hero {
-    padding-block: 56px 52px;
+    padding-block: 64px 96px;
   }
 
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 40px;
+  .hero h1 {
+    max-width: 22ch;
   }
 
-  .hero-media img {
-    aspect-ratio: 4 / 3.1;
-    /* The two workers sit right of centre in the source photograph; the taller
-       desktop crop needs the window shifted right to keep them in frame. */
-    object-position: 64% center;
+  .hero-bg {
+    object-position: 72% center;
   }
 
   .hero-search .hero-search-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
     align-items: end;
   }
 
   .hero-search .hero-search-grid .field-query {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
 
   .hero-search .btn {
@@ -3964,8 +3999,8 @@ body.drawer-open {
   .nav-desktop {
     display: flex;
     align-items: center;
-    gap: 1px;
-    margin-left: 16px;
+    gap: 2px;
+    margin-left: 20px;
     min-width: 0;
     flex: 0 1 auto;
   }
@@ -3988,16 +4023,6 @@ body.drawer-open {
 
   .dest-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .community-band {
-    grid-template-columns: 1.35fr 1fr;
-    align-items: center;
-    padding: 34px;
-  }
-
-  .community-channels {
-    grid-template-columns: 1fr;
   }
 
   .footer-grid {
@@ -4066,9 +4091,24 @@ body.drawer-open {
   .breadcrumbs,
   .filters,
   .no-print,
-  .hero-media,
+  .hero-bg,
+  .hero-scrim,
   .search-form {
     display: none !important;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-block: 0 12px;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .hero h1,
+  .hero p.hero-lede,
+  .hero-facts {
+    color: #000 !important;
+    text-shadow: none;
   }
 
   body {
@@ -4094,5 +4134,14 @@ body.drawer-open {
 
   .job-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------- 22. step layout
+   The six-step process uses three columns on desktop; this has to come after
+   the generic four-column `.steps` rule so it wins at equal specificity. */
+@media (min-width: 1024px) {
+  .steps-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

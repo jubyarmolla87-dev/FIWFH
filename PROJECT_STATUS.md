@@ -1,9 +1,9 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 1.0 (preview / beta)
+**Version:** 1.7.0 (preview / beta)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-13
 
 ---
 
@@ -12,10 +12,10 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (67 files) |
-| Unit tests | ✅ 59 / 59 passing |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (70 files) |
+| Unit tests | ✅ 62 / 62 passing |
 | Production build | ✅ 280 pages |
-| Internal link + policy check | ✅ 41,406 links, 0 problems |
+| Internal link + policy check | ✅ 41,409 links, 0 problems |
 | Visual browser testing | ✅ 156 Chromium renders (light + dark, 8 widths, 3 languages), 0 problems |
 | Interaction testing | ✅ 42 / 42 click-level checks (theme toggle, header language menu) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
@@ -23,15 +23,20 @@
 | Destination countries | ✅ 37 (Middle East 6, Europe 20, Asia 11) with per-country working languages |
 | Language registry | ✅ 37 codes, every one reachable from the header language menu |
 | Image assets | ✅ 29 CC0 photos (20 shared + 9 country photographs), 39 flag files (14 PNG + 25 hand-drawn SVG), 10 original SVG guide illustrations |
-| Brand mark | ✅ Gradient badge logo + matching favicon; `public/images/fiwfh-logo.png` still to be supplied by the owner (SVG fallback in use) |
+| Brand mark | ✅ 1.7.0: one canonical SVG (`public/brand/fiwfh-mark.svg`) drives the header, footer, favicon, Apple touch icon and web manifest; owner PNG override still supported |
+| Community features | ✅ 1.7.0: deliberately absent — no group/channel link, no dead button, no placeholder section anywhere (job-detail share buttons are share intents, not community links) |
+| Guide translations | ✅ 1.7.0: all 10 guides have an English body (`src/content/guides-en/`), guarded by 3 tests |
+| Launch stage | ✅ 1.7.0: derived from Vercel's `VERCEL_ENV` — production builds are indexable with a sitemap, preview deployments stay `noindex` with the preview bar |
+| Official source URLs | ✅ 1.7.0: BMET, BOESL and RAIMS opened and confirmed; RAIMS moved to `raims.oep.gov.bd/agencies` (the old host times out) |
+| Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP and a tested CSP (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
-| Redesign branch | ⏳ `redesign/corporate-ui` — 1.6.0 corporate redesign, **not merged, not deployed** (awaiting owner approval) |
+| Redesign branch | ⏳ `redesign/corporate-ui` — 1.7.0 work, **not merged, not deployed** (awaiting owner approval) |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main`) |
-| Live site | ✅ `https://fiwfh.vercel.app` — latest `main` build (commit `387ebd5`); live audit 22/22 passed |
+| Live site | ✅ `https://fiwfh.vercel.app` — latest `main` build (commit `387ebd5`, 1.5.0); live audit 22/22 passed |
 | Vercel config | ✅ `vercel.json` (security headers + cache); `PUBLIC_SITE_URL` still needs setting in the dashboard |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
-| Real verified job listings | ⏳ None yet — only 12 clearly labelled DEMO records |
+| Real verified job listings | ⏳ None publishable yet — only 12 clearly labelled DEMO records; the 2026-11-13 research is recorded in `docs/job-research/2026-11-13-verified-candidates.md` |
 | Google Forms (contact/report) | ⏳ Not configured — email fallback active |
 
 ---
@@ -74,6 +79,14 @@
     one shared header pattern for country/region/sector/article pages, a rebuilt
     404, and nine CC0 country photographs (see `CHANGELOG.md` §1.6.0). Work sits
     on `redesign/corporate-ui` and is **not merged or deployed**.
+18. **1.7.0 completion pass** — the brand mark became one canonical SVG with a
+    generated favicon/icon/manifest set; the community placeholder was removed
+    instead of shipped; How It Works grew to the six required steps; homepage
+    structured data (WebSite + Organization, factual only) and a tested CSP were
+    added; job research, a source re-verification script and the final visual
+    review package were produced (see `CHANGELOG.md` §1.7.0,
+    `docs/BRAND_LOGO_BN.md`, `docs/SECURITY_AUDIT_BN.md`,
+    `docs/job-research/2026-11-13-verified-candidates.md`).
 
 ---
 
@@ -83,19 +96,27 @@
 astro.config.mjs, package.json, tsconfig.json, .env.example, .gitignore,
 vercel.json (Vercel headers/cache; `_headers` is the Cloudflare equivalent)
 AGENTS.md, README.md, PROJECT_STATUS.md, CHANGELOG.md
-public/            favicon.svg, og-default.png, _headers
+public/            favicon.svg, favicon-32.png, apple-touch-icon.png,
+                   site.webmanifest, og-default.png, _headers
+public/brand/      fiwfh-mark.svg (canonical), fiwfh-mark-compact.svg,
+                   fiwfh-mark-192.png, fiwfh-mark-512.png
 public/images/     29 CC0 photos (20 shared + 9 country photographs; 87 WebP
                    variants), 39 flag files (14 PNG + 25 hand-drawn SVG),
                    10 guide SVGs
 scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
-                   make-flags.mjs, make-guide-art.mjs, qa-visual.mjs,
-                   qa-interaction.mjs, qa-live.mjs (+ `.vercelignore`)
+                   make-flags.mjs, make-guide-art.mjs, make-brand-assets.mjs,
+                   verify-job-sources.mjs, qa-visual.mjs, qa-interaction.mjs,
+                   qa-live.mjs (+ `.vercelignore`)
 tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs, i18n.test.mjs,
                    languages.test.mjs, countries.test.mjs
 .github/workflows/ daily-rebuild.yml
 docs/              architecture, content, verification, deployment (Vercel +
                    Cloudflare), privacy, redesign report, theme & languages,
-                   beta testing, future updates, image sources, AI context
+                   beta testing, future updates, image sources, AI context,
+                   brand & logo decision, security audit
+docs/job-research/ 2026-11-13-verified-candidates.md (research record, not
+                   published data)
+docs/review/       p1-visual-review/, final-website/ (10 labelled PNGs)
 docs/screenshots/  169 QA screenshots + QA_REPORT.md
 src/data/          site, regions, countries, sectors, sources, pages, images,
                    languages
@@ -119,7 +140,7 @@ src/content/guides/ 10 published guides
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
 - All 280 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (41,406 checked).
+- Every internal link resolves (41,409 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
 - English counts use correct singular/plural ("1 job", "12 jobs").
@@ -127,6 +148,12 @@ src/content/guides/ 10 published guides
 - No sitemap is generated while indexing is disabled.
 - 156 Chromium renders show no horizontal overflow, broken image, console error
   or failed request (105 light + 51 dark).
+- No interface string is empty in any of the three modes, and no raw i18n key
+  reaches the built HTML.
+- The two brand marks on a page (header + footer) carry unique gradient ids, so
+  neither falls back to an unfilled shape.
+- No `target="_blank"` link is missing `rel="noopener"`; the built output
+  contains no API-key-like string.
 
 ---
 
@@ -136,16 +163,20 @@ src/content/guides/ 10 published guides
    verified job requires a human review and `ownerApproved: true`.
 2. **Contact/report forms are not live.** `PUBLIC_CONTACT_FORM_URL` and
    `PUBLIC_REPORT_FORM_URL` are empty, so the site shows an email fallback.
-3. **Official source links are unconfirmed.** `src/data/sources.ts` marks
-   BMET / BOESL / RAIMS with `urlConfirmed: false`. Confirm each URL before launch.
+3. ~~Official source links are unconfirmed.~~ **Resolved in 1.7.0:** all three
+   were opened on 2026-11-13 and marked `urlConfirmed: true`. RAIMS moved to
+   `https://raims.oep.gov.bd/agencies`, because `raims.bmet.gov.bd` no longer
+   answers and the new address is the one BMET's own homepage links to.
 4. **Git remote and deployment are owner actions.** See
    `docs/GITHUB_SETUP_BN.md` and `docs/CLOUDFLARE_DEPLOYMENT_BN.md`.
 5. **Visual QA is Chromium-only.** 156 renders at 360–1440px pass, but real
    devices, Safari, Firefox and screen readers have not been tested. See
    `docs/BETA_TESTING_BN.md` §6.
-6. **Guide articles are Bengali only.** English guide pages carry an explicit
-   notice and still show the Bengali article. Translating the 10 guides is the
-   next content task; nothing is auto-translated.
+6. ~~Guide articles are Bengali only.~~ **Resolved in 1.7.0:** every guide has an
+   English body in `src/content/guides-en/`, rendered on the `/en/guides/…`
+   routes; the "Bengali only" notice now appears only if a translation is ever
+   missing. The English bodies are translations of the Bengali originals — same
+   sections, same official sources, no new claims.
 7. **Deploys require the right Git author.** Vercel blocks every deployment whose
    head-commit author email is not linked to the Vercel/GitHub account. The
    local `user.email` is now `jubyarmolla87@gmail.com` and the site deploys
@@ -154,9 +185,11 @@ src/content/guides/ 10 published guides
 8. **The 1.6.0 redesign is not live.** It sits on `redesign/corporate-ui`, which
    is deliberately unmerged; `main` still auto-deploys 1.5.0. Merging is the
    owner's decision.
-9. **The real logo file is missing.** `Logo.astro` prefers
-   `public/images/fiwfh-logo.png` and falls back to the inline SVG badge, so
-   nothing is broken — but the owner still has to drop the artwork in.
+9. ~~The real logo file is missing.~~ **Resolved in 1.7.0:** the approved
+   v1.4.0 concept (gradient badge + globe + arrow) is now one canonical SVG with
+   a generated favicon, Apple touch icon, 192/512 px PNGs and a web manifest.
+   `public/images/fiwfh-logo.png` is still read first if the owner ever supplies a
+   custom wordmark — see `docs/BRAND_LOGO_BN.md`.
 10. **Only 9 of 37 countries have a photograph.** The homepage destination grid
     shows those nine; the other 28 country pages keep the plain header. Adding a
     photo means adding it to `scripts/fetch-images.mjs` **and**
@@ -166,6 +199,28 @@ src/content/guides/ 10 published guides
     hover/active (7.77:1 in dark mode).
 12. ~~`sharp` is undeclared.~~ **Fixed in 1.6.1:** it is a direct devDependency
     (`^0.34.5`) and recorded in `package-lock.json`.
+13. **The CSP still allows inline styles and inline scripts.** Astro emits small
+    inline `<script>` blocks (theme bootstrap, filters) and the pages carry inline
+    `style` attributes, so removing `'unsafe-inline'` needs a nonce/hash build step
+    that this static setup does not have. The policy is still a real improvement
+    (no third-party scripts, `object-src 'none'`, `frame-ancestors 'self'`,
+    `form-action 'self'`). Details and the exact policy are in
+    `docs/SECURITY_AUDIT_BN.md`.
+14. **`npm audit` reports 5 advisories in build-time dependencies** (Astro 5's
+    bundled `zod`/`zod-to-ts`, `esbuild`, `sharp`/libvips). Every fix requires a
+    breaking major (Astro 7, sharp 0.35). None of them ships to the browser and
+    the Astro `define:vars` XSS advisory is not reachable — the codebase never uses
+    `define:vars`. Upgrading is a separate, testable task, not a pre-merge fix.
+15. **Community channels are intentionally absent.** No WhatsApp/Telegram group
+    exists, so the release ships without the section, the nav entry or the quick
+    card rather than with dead buttons. A real `/verified` card replaced the old
+    placeholder.
+16. **No real job can be published yet.** Research found genuine openings, but
+    none is publishable under `docs/VERIFICATION_POLICY_BN.md`: either the country
+    is outside the 37-country registry or the posting does not state that a
+    Bangladesh-based applicant may apply. See
+    `docs/job-research/2026-11-13-verified-candidates.md` §4 for the exact
+    conditions that would unblock the next batch.
 
 ---
 

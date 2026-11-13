@@ -32,12 +32,18 @@ Vercel-এর ডিফল্ট আচরণের সাথে মেলে �
 Vercel → **Settings → Environment Variables**। Production ও Preview — দুটোতেই
 একই মান দিন (না দিলে `src/data/site.ts`-এর ডিফল্ট চলবে)।
 
+> **১.৭.০ থেকে স্টেজ স্বয়ংক্রিয়:** `PUBLIC_SITE_STAGE` না দিলে Vercel-এর নিজের
+> `VERCEL_ENV` দেখে সিদ্ধান্ত হয় — production deployment হলে `launch`, বাকি সব
+> ক্ষেত্রে `preview`। অর্থাৎ production ডিপ্লয় ইনডেক্স হবে, কিন্তু একই কমিটের
+> preview ডিপ্লয় noindex-ই থাকবে। নিচের ভেরিয়েবলগুলো শুধু তখনই দরকার যখন এই
+> আচরণ বদলাতে চান।
+
 | নাম | এখনকার মান | নোট |
 |---|---|---|
 | `PUBLIC_SITE_URL` | `https://fiwfh.vercel.app` | **সবচেয়ে গুরুত্বপূর্ণ** — canonical, hreflang, OG, RSS সব এখান থেকেই |
-| `PUBLIC_SITE_STAGE` | `preview` | লঞ্চের সময় `launch` |
+| `PUBLIC_SITE_STAGE` | *(খালি)* | খালি থাকলে `VERCEL_ENV` থেকে ঠিক হয়; জোর করে `preview` রাখতে চাইলে এটি দিন |
 | `PUBLIC_DEMO_MODE` | `true` | আসল চাকরি যোগ হলে `false` |
-| `PUBLIC_INDEXING_ENABLED` | `false` | লঞ্চের সময় `true` (তখন sitemap তৈরি হবে) |
+| `PUBLIC_INDEXING_ENABLED` | *(খালি)* | খালি থাকলে launch-এ `true`, preview-তে `false`; জোর করে বন্ধ করতে `false` দিন |
 | `PUBLIC_CONTACT_EMAIL` | `tanjilamim904@gmail.com` | |
 | `PUBLIC_CONTACT_FORM_URL` | *(খালি)* | Google Form বানালে দিন |
 | `PUBLIC_REPORT_FORM_URL` | *(খালি)* | |

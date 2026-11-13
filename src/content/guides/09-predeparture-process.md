@@ -12,7 +12,9 @@ updatedAt: 2026-11-11
 sources:
   - title: "BMET"
     url: "https://bmet.gov.bd/"
-    note: "প্রতিটি ধাপের সর্বশেষ নিয়ম সরকারি সোর্সে যাচাই করুন।"
+    note:
+      bn: "প্রতিটি ধাপের সর্বশেষ নিয়ম সরকারি সোর্সে যাচাই করুন।"
+      en: "Verify the latest rule for each step at the official source."
 ---
 
 ## ধাপ ১ — চাকরি ও নিয়োগকর্তা যাচাই

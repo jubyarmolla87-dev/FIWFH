@@ -10,12 +10,20 @@ description:
 lastCheckedAt: 2026-11-11
 updatedAt: 2026-11-11
 sources:
-  - title: "BMET — জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো"
+  - title:
+      bn: "BMET — জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো"
+      en: "BMET — Bureau of Manpower, Employment and Training"
     url: "https://bmet.gov.bd/"
-    note: "সরকারি খরচ ও প্রক্রিয়ার তথ্য এখানেই যাচাই করুন। লিংক খোলার পর নিশ্চিত হয়ে নিন।"
-  - title: "BOESL — বাংলাদেশ ওভারসিজ এমপ্লয়মেন্ট অ্যান্ড সার্ভিসেস লিমিটেড"
+    note:
+      bn: "সরকারি খরচ ও প্রক্রিয়ার তথ্য এখানেই যাচাই করুন। লিংক খোলার পর নিশ্চিত হয়ে নিন।"
+      en: "Verify official costs and procedures here. Open the link and confirm it yourself."
+  - title:
+      bn: "BOESL — বাংলাদেশ ওভারসিজ এমপ্লয়মেন্ট অ্যান্ড সার্ভিসেস লিমিটেড"
+      en: "BOESL — Bangladesh Overseas Employment and Services Limited"
     url: "https://boesl.gov.bd/"
-    note: "সরকারি চ্যানেলে যাওয়ার প্রক্রিয়া ও নিবন্ধন।"
+    note:
+      bn: "সরকারি চ্যানেলে যাওয়ার প্রক্রিয়া ও নিবন্ধন।"
+      en: "The process and registration for the government channel."
 ---
 
 ## প্রথম কথা

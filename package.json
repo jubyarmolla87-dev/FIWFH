@@ -11,10 +11,13 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
+    "verify:sources": "node scripts/verify-job-sources.mjs",
     "qa:visual": "node scripts/qa-visual.mjs",
     "qa:interaction": "node scripts/qa-interaction.mjs",
+    "qa:cross": "node scripts/qa-cross-browser.mjs",
     "qa:live": "node scripts/qa-live.mjs",
     "og": "node scripts/generate-og.mjs",
+    "brand": "node scripts/make-brand-assets.mjs",
     "test": "node --test tests/"
   },
   "dependencies": {

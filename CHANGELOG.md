@@ -2,6 +2,102 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.7.0] — 2026-11-13 — brand asset set, community removal, six-step process, CSP
+
+Branch `redesign/corporate-ui`. **Not committed, not merged, not deployed.** The
+live site still runs the 1.5.0 build until the owner reviews this branch.
+
+### Added
+- **All ten guides now have a real English body.** Each Bengali guide keeps its
+  metadata (title, description, order, sources, dates) and gains a translated
+  body in `src/content/guides-en/<same id>.md`, a separate collection so a
+  missing translation is detectable: the English route falls back to the Bengali
+  article with the "Bengali only" notice instead of pretending. Reading time,
+  the table of contents and the section structure come from whichever body is
+  rendered. Three tests guard it (`tests/guides.test.mjs`): every published guide
+  has a translation, the English body carries no Bengali, and the English body
+  keeps the Bengali section count.
+- **Guide source titles and notes are bilingual** (`bilingual` schema field), so
+  the Sources block on an English guide is in English instead of Bengali.
+- **Launch stage is derived from the platform.** `astro.config.mjs` reads
+  Vercel's own `VERCEL_ENV` and passes it to `src/data/site.ts`; a production
+  deployment builds as `launch` (indexable, sitemap, no preview bar) while a
+  preview deployment of the same commit stays `preview` (noindex, no sitemap,
+  preview bar). `PUBLIC_SITE_STAGE` / `PUBLIC_INDEXING_ENABLED` still override.
+- **The production sitemap excludes the DEMO job pages**, which are `noindex` on
+  purpose: asking a crawler to index a page that says noindex is a contradiction.
+  243 URLs (81 mixed + 81 Bengali + 81 English) in a launch build.
+- A **single canonical brand mark with a complete generated asset set.**
+  `public/brand/fiwfh-mark.svg` (the approved 1.4.0 gradient badge: globe + vertical
+  arrow) is now the only source; `fiwfh-mark-compact.svg` is the same badge without
+  the arrow. `scripts/make-brand-assets.mjs` (`npm run brand`) derives
+  `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (opaque for iOS),
+  `fiwfh-mark-192.png`, `fiwfh-mark-512.png` and `site.webmanifest`. The layout now
+  links the SVG icon, the 32px PNG, the Apple touch icon and the manifest, and
+  declares `theme-color` for light and dark separately. Decision record:
+  `docs/BRAND_LOGO_BN.md`.
+- **Homepage structured data:** one `WebSite` + one `Organization` block, factual
+  only (name, url, logo, e-mail, description). No ratings, reviews, prices or
+  vacancy counts — the site cannot prove those.
+- **A Content Security Policy** in both `vercel.json` and `public/_headers`
+  (`object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'self'`,
+  `form-action 'self'`, no third-party scripts). `'unsafe-inline'` is kept for
+  Astro's inline script/style blocks; that limitation and the audit are written up
+  in `docs/SECURITY_AUDIT_BN.md`.
+- **A job-source re-verification script:** `npm run verify:sources`
+  (`scripts/verify-job-sources.mjs`) walks every non-demo record, re-requests each
+  source URL and flags records past the 7-day review window. It currently reports
+  "no published real jobs", which is the honest state.
+- **Job research record:** `docs/job-research/2026-11-13-verified-candidates.md`
+  documents the sources opened on 2026-11-13, the one genuinely open posting whose
+  eligibility was stated in the source (Bliss Gourmet, Winnipeg — Canada is outside
+  the 37-country registry), a rejected posting used as an example of the rule
+  working, and the exact conditions that would make the next batch publishable.
+- **A final visual review package:** `docs/review/final-website/` — nine labelled
+  full-page captures (homepage mobile BN/EN, desktop mixed, desktop dark,
+  destination, job listing, job detail, guide, logo sheet) plus a contact sheet.
+- Six-step "How FIWFH works" copy (`home.step1–6`, `home.howNote`) in all three
+  modes, including the explicit "FIWFH is an independent information platform, not
+  a recruitment agency" line.
+
+### Changed
+- **The three official source URLs were opened and confirmed** on 2026-11-13:
+  `bmet.gov.bd` and `boesl.gov.bd` both return 200 with the expected official
+  titles, and RAIMS moved to `https://raims.oep.gov.bd/agencies` — the licence
+  lookup BMET's own homepage links to, which returns the recruiting-agents list.
+  The old `raims.bmet.gov.bd` host times out. All three are now
+  `urlConfirmed: true`, so country pages stop showing "link to be confirmed".
+- **How It Works is now six steps** (find → read requirements → verify employer and
+  source → prepare documents → apply at the original source → follow the official
+  visa process). `.steps-6` uses three columns from 1024px so both rows stay full;
+  the four-column rule for the old four-step list would have left a ragged row.
+- **The homepage quick-action card that pointed at the community placeholder is now
+  a real `/verified` card** ("Check a listing — see how a listing is checked before
+  you trust it"), so every card on that row leads to a page that exists.
+- `Logo.astro` inlines the canonical SVG instead of holding its own copy, and
+  replaces **all** gradient ids. The old `replace()` only rewrote the first
+  occurrence, so the second mark on a page (footer) referenced a gradient that no
+  longer existed and lost its fill.
+
+### Removed
+- **Community, entirely** (Part 11 of the brief): the header nav entry, the
+  homepage section, the quick card, the `.community-band`/`.channel-card` CSS and
+  the `home.community*` strings are gone. No WhatsApp/Telegram group or channel
+  link, no dead button, no "coming soon" panel; the homepage HTML contains none of
+  those words. (The job-detail page keeps its existing per-listing **share**
+  buttons — `wa.me/?text=…` and `t.me/share/url?…` — which post a link to the
+  reader's own contacts; they are not FIWFH community channels and predate this
+  release.)
+- The `.community-*` focus-ring rules and the responsive overrides that only
+  existed for that band.
+
+### Fixed
+- Two capture-time defects found while producing the review package: the contact
+  sheet cropped tall mobile pages, and lazy-loaded card images (sectors, guides)
+  were captured as empty boxes because a full-page screenshot does not scroll. The
+  capture script now forces eager loading, scrolls the document and waits for every
+  rendered image before shooting.
+
 ## [1.6.0] — 2026-11-12 — corporate redesign, country photographs, 404 rework
 
 Branch `redesign/corporate-ui`. **Not merged into `main` and not deployed** — the
