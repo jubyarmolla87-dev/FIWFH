@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 1.7.0 (preview / beta)
+**Version:** 1.7.0 — live at `https://fiwfh.vercel.app` (beta content: DEMO job records only, no verified real vacancies yet)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-13
 
@@ -15,9 +15,10 @@
 | TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (70 files) |
 | Unit tests | ✅ 62 / 62 passing |
 | Production build | ✅ 280 pages |
-| Internal link + policy check | ✅ 41,409 links, 0 problems |
+| Internal link + policy check | ✅ 41,399 links, 0 problems |
 | Visual browser testing | ✅ 156 Chromium renders (light + dark, 8 widths, 3 languages), 0 problems |
-| Interaction testing | ✅ 42 / 42 click-level checks (theme toggle, header language menu) |
+| Interaction testing | ✅ 42 / 42 click-level checks (theme toggle, header language menu, filters) |
+| Cross-browser testing | ✅ 1.7.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 37 (Middle East 6, Europe 20, Asia 11) with per-country working languages |
@@ -30,10 +31,10 @@
 | Official source URLs | ✅ 1.7.0: BMET, BOESL and RAIMS opened and confirmed; RAIMS moved to `raims.oep.gov.bd/agencies` (the old host times out) |
 | Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP and a tested CSP (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
-| Redesign branch | ⏳ `redesign/corporate-ui` — 1.7.0 work, **not merged, not deployed** (awaiting owner approval) |
-| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main`) |
-| Live site | ✅ `https://fiwfh.vercel.app` — latest `main` build (commit `387ebd5`, 1.5.0); live audit 22/22 passed |
-| Vercel config | ✅ `vercel.json` (security headers + cache); `PUBLIC_SITE_URL` still needs setting in the dashboard |
+| Redesign branch | ✅ `redesign/corporate-ui` — 1.7.0 merged into `main` as PR #2 (merge commit `9e27a87`); branch kept, not deleted |
+| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main` = `9e27a87`) |
+| Live site | ✅ `https://fiwfh.vercel.app` — 1.7.0 production deployment, verified live (indexable metadata, sitemap, security headers, English guides, filters, DEMO `noindex`) |
+| Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
 | Real verified job listings | ⏳ None publishable yet — only 12 clearly labelled DEMO records; the 2026-11-13 research is recorded in `docs/job-research/2026-11-13-verified-candidates.md` |
@@ -77,8 +78,8 @@
 17. **Corporate redesign (1.6.0)** — navy hero, nine-link header in the required
     order, five-column footer, photo-led destination cards, a `resources` page,
     one shared header pattern for country/region/sector/article pages, a rebuilt
-    404, and nine CC0 country photographs (see `CHANGELOG.md` §1.6.0). Work sits
-    on `redesign/corporate-ui` and is **not merged or deployed**.
+    404, and nine CC0 country photographs (see `CHANGELOG.md` §1.6.0). Merged as
+    PR #1 (`43024d4`).
 18. **1.7.0 completion pass** — the brand mark became one canonical SVG with a
     generated favicon/icon/manifest set; the community placeholder was removed
     instead of shipped; How It Works grew to the six required steps; homepage
@@ -167,11 +168,12 @@ src/content/guides/ 10 published guides
    were opened on 2026-11-13 and marked `urlConfirmed: true`. RAIMS moved to
    `https://raims.oep.gov.bd/agencies`, because `raims.bmet.gov.bd` no longer
    answers and the new address is the one BMET's own homepage links to.
-4. **Git remote and deployment are owner actions.** See
-   `docs/GITHUB_SETUP_BN.md` and `docs/CLOUDFLARE_DEPLOYMENT_BN.md`.
-5. **Visual QA is Chromium-only.** 156 renders at 360–1440px pass, but real
-   devices, Safari, Firefox and screen readers have not been tested. See
-   `docs/BETA_TESTING_BN.md` §6.
+4. **Deployment is now automated.** `main` is the production branch on Vercel;
+   a merge triggers the production build. `docs/GITHUB_SETUP_BN.md` and
+   `docs/CLOUDFLARE_DEPLOYMENT_BN.md` remain as reference.
+5. **Visual QA covered Chromium, Firefox and WebKit.** 156 Chromium renders at
+   360–1440px plus 54 cross-engine renders pass; real devices and screen readers
+   have still not been tested. See `docs/BETA_TESTING_BN.md` §6.
 6. ~~Guide articles are Bengali only.~~ **Resolved in 1.7.0:** every guide has an
    English body in `src/content/guides-en/`, rendered on the `/en/guides/…`
    routes; the "Bengali only" notice now appears only if a translation is ever
@@ -182,9 +184,8 @@ src/content/guides/ 10 published guides
    local `user.email` is now `jubyarmolla87@gmail.com` and the site deploys
    automatically from `main`; if commits are made with a different identity,
    deployments show "Blocked" again — see `docs/VERCEL_DEPLOYMENT_BN.md` §9.
-8. **The 1.6.0 redesign is not live.** It sits on `redesign/corporate-ui`, which
-   is deliberately unmerged; `main` still auto-deploys 1.5.0. Merging is the
-   owner's decision.
+8. ~~The 1.6.0 redesign is not live.~~ **Resolved:** 1.6.0 merged as PR #1 and
+   1.7.0 as PR #2 (`9e27a87`); production now serves 1.7.0.
 9. ~~The real logo file is missing.~~ **Resolved in 1.7.0:** the approved
    v1.4.0 concept (gradient badge + globe + arrow) is now one canonical SVG with
    a generated favicon, Apple touch icon, 192/512 px PNGs and a web manifest.
