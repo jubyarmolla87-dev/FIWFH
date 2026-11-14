@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 1.8.0 — live at `https://fiwfh.vercel.app` (3 real verified jobs plus 12 clearly labelled DEMO records)
+**Version:** 1.9.0 — new homepage, English by default, two-row header (3 real verified jobs plus 12 clearly labelled DEMO records)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-14
 
@@ -14,13 +14,15 @@
 | Local implementation | ✅ Complete |
 | TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (76 files) |
 | Unit tests | ✅ 68 / 68 passing |
-| Production build | ✅ 382 pages |
-| Internal link + policy check | ✅ 73,748 links, 0 problems |
-| Visual browser testing | ✅ 237 Chromium renders (light + dark, 8 widths, 3 languages, 16 page types), 0 problems |
-| Interaction testing | ✅ 42 / 42 click-level checks (theme toggle, header language menu, filters) |
-| Cross-browser testing | ✅ 1.8.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
-| Live deployment audit | ✅ 1.8.0: `npm run qa:live` — 28 / 28 checks against `https://fiwfh.vercel.app` (routes, headers, `/profile/` noindex, `/community/` indexable, 342-URL sitemap excluding `/profile/`, links, 390/1440 renders, dark mode, language menu) |
+| Production build | ✅ 255 pages (English at `/`, Bengali under `/bn/`) |
+| Internal link + policy check | ✅ 57,100 links, 0 problems |
+| Visual browser testing | ✅ 158 Chromium renders (light + dark, 8 widths, 2 languages, 16 page types), 0 problems |
+| Interaction testing | ✅ 51 / 51 click-level checks (theme toggle, header language menu, filters, 11 new header/nav checks) |
+| Cross-browser testing | ✅ 1.9.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Live deployment audit | ✅ 1.8.0 baseline: `npm run qa:live` — 28 / 28 checks against `https://fiwfh.vercel.app`; re-run for 1.9.0 after deploy |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
+| Interface languages | ✅ 1.9.0: English is the default at `/`, Bengali at `/bn/`; the bilingual "mixed" mode is retired, so no page renders two interface languages |
+| Homepage | ✅ 1.9.0: teal/navy hero with photo and curve, overlapping search card, five gradient feature cards, five derived stats, Popular Countries, three-step How It Works |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
 | Language registry | ✅ 46 codes, every one reachable from the header language menu |
@@ -33,9 +35,9 @@
 | Official source URLs | ✅ 1.7.0: BMET, BOESL and RAIMS opened and confirmed; RAIMS moved to `raims.oep.gov.bd/agencies` (the old host times out) |
 | Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP and a tested CSP (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
-| Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 1.8.0 released from `release/v1.8.0`, branched from `main` at `00e0462`, with `backup/pre-1.8.0` holding that commit |
-| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private, `main` = `ced6488`) |
-| Live site | ✅ `https://fiwfh.vercel.app` — 1.8.0 production deployment, verified live (indexable metadata, canonical + hreflang, sitemap without `/profile/`, 7 regions, 3 real jobs, security headers) |
+| Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 1.9.0 released from `release/v1.9.0`, branched from `main` at `9f9fc8f`, with `backup/pre-1.9.0` holding that commit |
+| GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
+| Live site | ✅ `https://fiwfh.vercel.app` — 1.8.0 production deployment verified live; 1.9.0 deploy status recorded in `docs/reports/FIWFH-v1.9.0-final-report.md` |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -99,6 +101,15 @@
     (merge commit `3e11f3b`), report committed as `ced6488` (see
     `CHANGELOG.md` §1.8.0, `docs/reports/FIWFH-v1.8.0-final-report.md`,
     `docs/job-research/2026-11-14-canada-jobbank.md`).
+20. **1.9.0 release** — the homepage was rebuilt against the reference design
+    (two-row white/navy header, teal hero with travel photo and curve,
+    overlapping search card, five gradient feature cards, derived stats,
+    Popular Countries, three-step process), English became the default language
+    at `/` with `/bn/` for Bengali, the bilingual "mixed" mode was retired, the
+    interface dictionary moved to `[bn, en]`, `/en/*` became permanent redirects,
+    `global.css` was reorganised rather than appended to, and the interaction
+    suite grew to 51 checks. See `CHANGELOG.md` §1.9.0 and
+    `docs/reports/FIWFH-v1.9.0-final-report.md`.
 
 ---
 
@@ -151,8 +162,8 @@ src/content/guides/ 10 published guides
 - Draft records never appear in output (`dist/jobs/_draft-example/` absent).
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
-- All 382 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (73,748 checked).
+- All 255 pages carry title, meta description, canonical and `html lang`.
+- Every internal link resolves (57,100 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
 - English counts use correct singular/plural ("1 job", "12 jobs").
@@ -160,10 +171,10 @@ src/content/guides/ 10 published guides
   the three published Canada records; DEMO records never emit it).
 - No sitemap is generated while indexing is disabled, and `/profile/` is excluded
   from the sitemap even in a launch build.
-- 237 Chromium renders show no horizontal overflow, broken image, console error
+- 158 Chromium renders show no horizontal overflow, broken image, console error
   or failed request (light + dark, 16 page types).
-- No interface string is empty in any of the three modes, and no raw i18n key
-  reaches the built HTML.
+- No interface string is empty in either language, and no raw i18n key reaches
+  the built HTML.
 - The two brand marks on a page (header + footer) carry unique gradient ids, so
   neither falls back to an unfilled shape.
 - No `target="_blank"` link is missing `rel="noopener"`; the built output
@@ -173,8 +184,10 @@ src/content/guides/ 10 published guides
 
 ## Known limitations / next actions
 
-1. **No real jobs yet.** All listings are DEMO fixtures. Adding the first real
-   verified job requires a human review and `ownerApproved: true`.
+1. ~~No real jobs yet.~~ **Resolved in 1.8.0:** three real Canada Job Bank
+   postings are published, each with the source's "who can apply" sentence
+   quoted; the 12 DEMO fixtures stay labelled and are excluded from verified
+   counts, `JobPosting` markup and the sitemap.
 2. **Contact/report forms are not live.** `PUBLIC_CONTACT_FORM_URL` and
    `PUBLIC_REPORT_FORM_URL` are empty, so the site shows an email fallback.
 3. ~~Official source links are unconfirmed.~~ **Resolved in 1.7.0:** all three
@@ -184,14 +197,14 @@ src/content/guides/ 10 published guides
 4. **Deployment is now automated.** `main` is the production branch on Vercel;
    a merge triggers the production build. `docs/GITHUB_SETUP_BN.md` and
    `docs/CLOUDFLARE_DEPLOYMENT_BN.md` remain as reference.
-5. **Visual QA covered Chromium, Firefox and WebKit.** 156 Chromium renders at
+5. **Visual QA covered Chromium, Firefox and WebKit.** 158 Chromium renders at
    360–1440px plus 54 cross-engine renders pass; real devices and screen readers
    have still not been tested. See `docs/BETA_TESTING_BN.md` §6.
 6. ~~Guide articles are Bengali only.~~ **Resolved in 1.7.0:** every guide has an
-   English body in `src/content/guides-en/`, rendered on the `/en/guides/…`
-   routes; the "Bengali only" notice now appears only if a translation is ever
-   missing. The English bodies are translations of the Bengali originals — same
-   sections, same official sources, no new claims.
+   English body in `src/content/guides-en/`, rendered on the unprefixed
+   `/guides/…` routes; the "Bengali only" notice now appears only if a
+   translation is ever missing. The English bodies are translations of the
+   Bengali originals — same sections, same official sources, no new claims.
 7. **Deploys require the right Git author.** Vercel blocks every deployment whose
    head-commit author email is not linked to the Vercel/GitHub account. The
    local `user.email` is now `jubyarmolla87@gmail.com` and the site deploys
@@ -241,6 +254,15 @@ src/content/guides/ 10 published guides
     published. Postings that say "Do not apply if you are not authorized to work
     in Canada", and postings made by a licensed third-party rather than the
     employer, are still not publishable. None of the three offers sponsorship.
+17. **The 1.9.0 hero photograph shows one traveller, not two.** Image generation
+    was unavailable (no credits on the account), so the release reuses the
+    owner-supplied AI composite: world landmarks, an aeroplane and a single
+    backpacker. The reference design has two travellers; this is the one known
+    visual-fidelity gap in the release.
+18. **`/en/*` is a redirect, not a route.** `vercel.json` sends `/en` and
+    `/en/*` to their unprefixed URLs with a 301, but no static stub is emitted,
+    so `astro preview` returns 404 for those paths locally. Production is
+    correct; a local check of the redirect needs the deployed host.
 
 ---
 

@@ -91,16 +91,17 @@ for (const path of forbidden) {
 }
 
 // --- language leak checks ------------------------------------------------
-// An English page must not contain Bengali interface text. Two page types are
-// exempt because Bengali there is the actual content, not a translation bug:
-// the guide bodies (deliberately Bengali-only) and job detail pages (the
-// original source title and source notes are quoted verbatim).
+// English is the default and lives at the root, so every page outside /bn/
+// must be free of Bengali interface text. Two page types are exempt because
+// Bengali there is the actual content, not a translation bug: guide bodies that
+// have no English translation yet, and job detail pages (the original source
+// title and source notes are quoted verbatim).
 const BENGALI = /[\u0980-\u09FF]/;
-const BENGALI_ALLOWED = [/^en\/guides\/[^/]+\/index\.html$/, /^en\/jobs\/[^/]+\/index\.html$/];
+const BENGALI_ALLOWED = [/^guides\/[^/]+\/index\.html$/, /^jobs\/[^/]+\/index\.html$/];
 
 for (const file of htmlFiles) {
   const rel = relative(dist, file).replace(/\\/g, '/');
-  if (!rel.startsWith('en/')) continue;
+  if (rel.startsWith('bn/')) continue;
   if (BENGALI_ALLOWED.some((re) => re.test(rel))) continue;
 
   const html = readFileSync(file, 'utf8');
@@ -129,7 +130,7 @@ for (const file of htmlFiles) {
 // "1 jobs" and friends: number grammar must be correct in English mode.
 for (const file of htmlFiles) {
   const rel = relative(dist, file).replace(/\\/g, '/');
-  if (!rel.startsWith('en/')) continue;
+  if (rel.startsWith('bn/')) continue;
   const html = readFileSync(file, 'utf8');
   const bad = html.match(/\b1 (jobs|countries|sectors|guides|regions|days left)\b/);
   if (bad) errors.push(`${rel}: wrong number grammar — "${bad[0]}"`);

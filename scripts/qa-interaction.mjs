@@ -105,7 +105,7 @@ function isDark(rgb) {
 async function themeChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
   const lightBg = await bodyBg(page);
   check('light is the default with no saved choice', !isDark(lightBg), lightBg);
@@ -160,7 +160,7 @@ async function themeChecks(browser) {
   );
 
   // The toggle must exist in every language mode.
-  for (const prefix of ['/', '/bn/', '/en/']) {
+  for (const prefix of ['/', '/bn/']) {
     await page.goto(`${BASE}${prefix}`, { waitUntil: 'load' });
     check(
       `theme toggle present at ${prefix}`,
@@ -175,7 +175,7 @@ async function themeChecks(browser) {
     colorScheme: 'dark',
   });
   const sysPage = await sys.newPage();
-  await sysPage.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await sysPage.goto(`${BASE}/`, { waitUntil: 'load' });
   const sysTheme = await sysPage.evaluate(() => document.documentElement.dataset.theme ?? null);
   check(
     'prefers-color-scheme: dark is honoured before a choice is made',
@@ -190,7 +190,7 @@ async function filterChecks(browser) {
   const page = await context.newPage();
 
   /* --- English jobs list ------------------------------------------------ */
-  await page.goto(`${BASE}/en/jobs/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
   const allEn = await visibleCards(page);
   check('12 demo jobs render before filtering (en)', allEn === 12, String(allEn));
 
@@ -262,7 +262,7 @@ async function filterChecks(browser) {
   );
 
   /* --- direct visit with ?language= ------------------------------------- */
-  await page.goto(`${BASE}/en/jobs/?language=de`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/jobs/?language=de`, { waitUntil: 'load' });
   const deSelected = await page.inputValue('#f-language');
   const deLabel = (await page.textContent('[data-language-chip-text]'))?.trim();
   const deCount = await visibleCards(page);
@@ -292,7 +292,7 @@ async function filterChecks(browser) {
   );
 
   /* --- homepage "Popular languages" card ------------------------------- */
-  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
   const first = page.locator('a[data-language]').first();
   check('the homepage shows popular-language cards', (await first.count()) > 0);
   const code = await first.getAttribute('data-language');
@@ -314,10 +314,11 @@ async function filterChecks(browser) {
 /* ------------------------------------------------------- header menu */
 
 /**
- * One button next to the theme switch opens a drawer with two sections: the
- * three interface modes and all 37 job languages (each with country flags).
- * The checks cover both halves: the button, the modes, the flags, the search,
- * Escape, and that picking a job language really opens the filtered directory.
+ * One button next to the theme switch opens a drawer with two sections: the two
+ * site languages and all job languages (each with country flags).
+ * The checks cover both halves: the button, the languages, the flags, the
+ * search, Escape, and that picking a job language really opens the filtered
+ * directory.
  */
 async function menuChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -329,7 +330,7 @@ async function menuChecks(browser) {
   check(
     'the button is closed and labelled in the current language',
     (await page.getAttribute('[data-lang-menu-open]', 'aria-expanded')) === 'false' &&
-      (await trigger.innerText()).trim() === 'ভাষা',
+      (await trigger.innerText()).trim() === 'Language',
     (await trigger.innerText()).replace(/\s+/g, ' ').trim(),
   );
 
@@ -343,14 +344,14 @@ async function menuChecks(browser) {
     })),
   );
   check(
-    'the drawer lists all three interface modes',
-    options.length === 3 && options.map((o) => o.code).join(',') === 'mixed,bn,en',
+    'the drawer lists both site languages, English first',
+    options.length === 2 && options.map((o) => o.code).join(',') === 'en,bn',
     options.map((o) => `${o.code}:${o.href}`).join(' '),
   );
   check(
-    'the mode you are reading is marked and the others are not',
+    'the language you are reading is marked and the other is not',
     options.filter((o) => o.current === 'true').length === 1 &&
-      options.find((o) => o.current === 'true')?.code === 'mixed',
+      options.find((o) => o.current === 'true')?.code === 'en',
     options.map((o) => `${o.code}=${o.current ?? '-'}`).join(' '),
   );
 
@@ -393,7 +394,7 @@ async function menuChecks(browser) {
   );
 
   // Picking Bengali must load the same page in the Bengali mode.
-  await page.goto(`${BASE}/en/jobs/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
   await page.click('[data-lang-menu-open]');
   await page.waitForSelector('[data-lang-menu]:not([hidden])');
   await page.click('[data-lang-option="bn"]');
@@ -411,16 +412,115 @@ async function menuChecks(browser) {
   );
 
   // Picking a job language opens the directory filtered to it.
-  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
   await pickJobLanguage(page, 'ja');
   const landedJobs = await page.evaluate(() => location.pathname + location.search);
   check(
     'choosing Japanese opens the filtered job directory',
-    landedJobs === '/en/jobs/?language=ja' && (await visibleCards(page)) === 1,
+    landedJobs === '/jobs/?language=ja' && (await visibleCards(page)) === 1,
     `${landedJobs} cards=${await visibleCards(page)}`,
   );
 
   await context.close();
+}
+
+/* ---------------------------------------------------------- header and nav */
+
+/**
+ * The v1.9.0 header is two rows: a white utility row with the global search and
+ * a navy navigation bar with eight destinations. These checks prove the bar is
+ * really there, that a disclosure opens from the keyboard, and that the mobile
+ * panel still lists everything.
+ */
+async function navChecks(browser) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
+
+  const items = await page.$$eval('.nav-bar > .nav-item', (els) =>
+    els.map((el) => ({
+      label: (el.querySelector('.nav-label')?.textContent ?? '').trim(),
+      active: el.classList.contains('is-active'),
+      tag: el.tagName.toLowerCase(),
+    })),
+  );
+  check(
+    'the navy bar carries the eight primary destinations',
+    items.length === 8,
+    items.map((i) => i.label).join(' | '),
+  );
+  check(
+    'the bar lists Home, Jobs, Countries, Guides, Visa & Migration, Resources, Community and About FIWFH',
+    ['Home', 'Jobs', 'Countries', 'Guides', 'Visa & Migration', 'Resources', 'Community', 'About FIWFH'].every(
+      (label) => items.some((i) => i.label === label),
+    ),
+    items.map((i) => i.label).join(' | '),
+  );
+  check(
+    'the current section is marked once, and it is Jobs',
+    items.filter((i) => i.active).length === 1 && items.find((i) => i.active)?.label === 'Jobs',
+    items.filter((i) => i.active).map((i) => i.label).join(','),
+  );
+
+  const bar = await page.evaluate(() => {
+    const nav = document.querySelector('.header-nav');
+    return nav ? getComputedStyle(nav).backgroundImage : '';
+  });
+  check('the navigation bar is a navy gradient, not the page background', /gradient/.test(bar), bar.slice(0, 80));
+
+  // Keyboard: focus the Jobs summary, open it with Enter, Escape it shut.
+  const summary = page.locator('.nav-bar details .nav-link').first();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  const opened = await page.evaluate(() => {
+    const drop = document.querySelector('.nav-bar details');
+    if (!drop) return null;
+    const links = Array.from(drop.querySelectorAll('.nav-panel a')).map((a) => a.getAttribute('href'));
+    return { open: drop.open, links };
+  });
+  check(
+    'a disclosure opens from the keyboard and lists real routes',
+    opened?.open === true && (opened?.links.length ?? 0) >= 2 && opened.links.every((h) => h?.startsWith('/')),
+    JSON.stringify(opened),
+  );
+
+  await page.keyboard.press('Escape');
+  const closed = await page.evaluate(() => document.querySelector('.nav-bar details')?.open);
+  check('Escape closes the open disclosure', closed === false, String(closed));
+
+  // The global search is a GET form pointing at the real jobs filter.
+  await page.fill('#header-q', 'welder');
+  await page.press('#header-q', 'Enter');
+  await page.waitForLoadState('load');
+  const searched = await page.evaluate(() => location.pathname + location.search);
+  check('the header search lands on the filtered jobs page', searched === '/jobs/?q=welder', searched);
+
+  await context.close();
+
+  // Phone: the bar collapses into the panel, and nothing is lost.
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const small = await phone.newPage();
+  await small.goto(`${BASE}/`, { waitUntil: 'load' });
+  const barHidden = await small.evaluate(() => {
+    const nav = document.querySelector('.header-nav');
+    return !nav || getComputedStyle(nav).display === 'none';
+  });
+  check('the desktop bar is hidden on a phone', barHidden);
+
+  await small.click('[data-menu-toggle]');
+  await small.waitForSelector('#mobile-nav:not([hidden])');
+  const mobileLinks = await small.$$eval('#mobile-nav a', (els) => els.map((a) => a.getAttribute('href')));
+  check(
+    'the mobile panel lists every destination plus profile',
+    mobileLinks.length >= 9 && mobileLinks.includes('/jobs/') && mobileLinks.includes('/profile/'),
+    mobileLinks.join(' '),
+  );
+  await small.keyboard.press('Escape');
+  check(
+    'Escape closes the mobile panel',
+    (await small.locator('#mobile-nav[hidden]').count()) === 1,
+  );
+  await phone.close();
 }
 
 /* ------------------------------------------------------------------- main */
@@ -431,6 +531,7 @@ try {
   await themeChecks(browser);
   await filterChecks(browser);
   await menuChecks(browser);
+  await navChecks(browser);
 } finally {
   await browser.close();
   server.close();

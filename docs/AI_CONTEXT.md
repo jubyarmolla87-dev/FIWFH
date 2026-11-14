@@ -5,14 +5,15 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 14 November 2026, against `main` at `3e11f3b` (v1.8.0 released)
+> **Last verified:** 14 November 2026, against `release/v1.9.0` (v1.9.0 prepared)
 
 ---
 
 ## 1. Project overview
 
-FIWFH is a free, Bangla-first information website that helps people from Bangladesh
-explore overseas job opportunities more safely.
+FIWFH is a free information website that helps people from Bangladesh explore
+overseas job opportunities more safely. English is the default language (`/`);
+Bengali lives at `/bn/`.
 
 The site organises information about jobs, countries, regions, work sectors and
 practical guides. It helps visitors understand a vacancy and verify important
@@ -36,8 +37,9 @@ verify employers, agencies, costs and official requirements.
    cost guidance, document checklists, visa types and legal pathways.
 6. **No fabricated job details** — never invent employers, application URLs,
    salaries, deadlines, vacancies, eligibility or official requirements.
-7. **Language consistency** — preserve the three language modes and never leak text
-   from one mode into another.
+7. **Language consistency** — every page is fully in one language; English is the
+   default (`/`) and Bengali is `/bn/`. Never leak text from one language into
+   the other, and never reintroduce a mixed page.
 8. **Responsive design** — usable on mobile, tablet and desktop.
 9. **Static-first architecture** — no database, backend, login or payments.
 
@@ -61,26 +63,25 @@ npm test             # unit tests
 npm run build        # static build into dist/
 npm run check:links  # links, language leaks, img alt, number grammar
 npm run qa:visual    # Playwright renders + screenshots + QA_REPORT.md
-npm run qa:interaction  # theme toggle, header language menu, filters
+npm run qa:interaction  # theme toggle, header language menu, filters, header nav
 npm run qa:cross     # Chromium + Firefox + WebKit
 npm run qa:live      # audit the deployed URL (needs network)
 npm run verify:sources  # re-open every published job's source URL
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`main` at `3e11f3b`, 14 November 2026)
+### Last verified run (`release/v1.9.0`, 14 November 2026)
 
 | Check | Result |
 |---|---|
 | `npm run check` | 0 errors / 0 warnings / 0 hints — **76 files** |
 | `npm test` | **68 / 68 passing** |
-| `npm run build` | **382 pages** |
-| `npm run check:links` | **73,748 links** across 382 files, 0 problems |
-| `npm run qa:visual` | **237 renders** (light + dark), 0 problems |
-| `npm run qa:interaction` | **42 / 42 checks** (theme toggle, header language menu: 3 UI modes + 46 job languages with flags) |
+| `npm run build` | **255 pages** |
+| `npm run check:links` | **57,100 links** across 255 files, 0 problems |
+| `npm run qa:visual` | **158 renders** (light + dark, 2 languages), 0 problems |
+| `npm run qa:interaction` | **51 / 51 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, header nav: 8 destinations) |
 | `npm run qa:cross` | **54 renders** in Chromium, Firefox and WebKit, 0 problems |
-| `npm run qa:live` | **28 / 28 checks** against `https://fiwfh.vercel.app` |
-| `npm run verify:sources` | **3 / 3** published job sources answered HTTP 200 |
+| `npm run qa:live` | 28 / 28 checks recorded for 1.8.0; re-run after the 1.9.0 deploy |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -137,31 +138,32 @@ Launch requires an explicit owner decision:
 
 ## 5. Languages and URL modes
 
-| URL | Mode |
+| URL | Language |
 |---|---|
-| `/` | Bengali + English (mixed) |
-| `/bn/` | Bengali only |
-| `/en/` | English only |
+| `/` | English (default) |
+| `/bn/` | Bengali |
 
-Preserve these modes across navigation, footer, titles, descriptions, job cards,
+Preserve this split across navigation, footer, titles, descriptions, job cards,
 job details, country/region/sector pages, guides, utility pages, search, filters,
-canonical URLs and `hreflang` alternates.
+canonical URLs and `hreflang` alternates. `/en` and `/en/*` are permanent
+redirects to the unprefixed URL (declared in `vercel.json`); no static stub is
+built for them.
 
-The mode is switched from the header button next to the theme toggle
+The language is switched from the header button next to the theme toggle
 (`LanguageMenu.astro` opens `LanguageMenuDrawer.astro`). That one drawer has two
-sections: **site language** (the three modes, current one marked, mixed default)
-and **job language** (all 46 registry languages, each with the flags of the
-countries that use it and a link to `/jobs/?language=xx`). The footer keeps the
-inline three-link switcher (`LanguageSwitcher.astro`) as the no-JS path.
+sections: **site language** (the two languages, current one marked, English
+default) and **job language** (all 46 registry languages, each with the flags of
+the countries that use it and a link to `/jobs/?language=xx`). The footer keeps
+the inline two-link switcher (`LanguageSwitcher.astro`) as the no-JS path.
 
 Never hard-code a Bengali string into an English-only page or the reverse. Use
 `src/i18n/ui.ts` (`t`, `navLabel`, `countLabel`, `daysLeftLabel`,
 `readingTimeLabel`, `jobTypeLabel`).
 
-`scripts/check-links.mjs` enforces this: Bengali text on an English page fails the
-build, with documented exemptions for guide bodies, job source titles, the
-language names written in their own script (`data-native-name`, used by the footer
-switcher and the header language drawer), `data-*` search attributes and `৳`.
+`scripts/check-links.mjs` enforces this: Bengali interface text on an English page
+fails the build, with documented exemptions for guide bodies, job source titles,
+the language names written in their own script (`data-native-name`), `data-*`
+search attributes and `৳`.
 
 ## 6. Content areas and routes
 
@@ -170,7 +172,7 @@ America, Oceania, Africa, Latin America) · Countries (61) · Sectors · Guides 
 Guide details · Resources · Community · My Profile · About · Disclaimer ·
 Privacy · Terms · Help · Contact · Report · Verified · custom 404.
 
-382 static pages in total. Confirm the current route list from `src/pages/` and
+255 static pages in total. Confirm the current route list from `src/pages/` and
 `dist/` before changing routing.
 
 **Community and My Profile are permanent pages** (added in 1.8.0). `/community/`
@@ -250,18 +252,26 @@ This is a guide, not a full inventory.
 - One light editorial design system, navy `#12304A` + teal `#0F766E`, plus the
   corporate accents `--brand-blue` / `--brand-purple` / `--brand-orange` /
   `--brand-sky`, all as CSS custom properties in `src/styles/global.css`.
-  v1.8.0 added its surfaces in an additive `v18-` section at the end of the file;
-  earlier rules were not rewritten.
+  v1.9.0 introduced the `hp-` palette (`--hp-navy` `#082B50`, `--hp-navy-700`
+  `#103B65`, `--hp-teal` `#087F91`, `--hp-turquoise` `#12A7A7`,
+  `--hp-orange` `#FF6B0A`, `--hp-yellow` `#FFD52A`, `--hp-bg` `#F4F7FB`) and
+  moved the homepage's own rules into a scoped `<style>` block in
+  `src/views/Home.astro`; `global.css` keeps only shared components.
 - **The logo is one SVG** (`public/brand/fiwfh-mark.svg`): deep-navy tile, white
   globe, orange arrow. Favicon, Apple touch icon, manifest icons and the social
   card are all generated from it. Do not reintroduce the 1.7.0 gradient badge.
-- **The hero is a deep navy panel in both themes** (`linear-gradient(158deg,
-  #0b2237 → #1b4062)` with two glows and a horizon line). Its search card is a
-  real `GET` form posting to `/jobs/`.
-- **Header order is fixed:** Home, Jobs, Countries, Regions, Sectors, Guides,
-  Resources, Community, About FIWFH — plus a search `<dialog>` trigger and a
-  **My Profile** action button. At 1280px it is one row of 10 links; 1024–1279px
-  collapses the tail into a "More" disclosure; below that a hamburger panel.
+- **The homepage hero (v1.9.0) is a teal-to-navy gradient**
+  (`#073a63 → #087f91 → #12a7a7`, two glows) with a curved SVG transition into
+  `--bg` and a travel photograph in the right column. The overlapping white
+  search card is a real `GET` form posting to `/jobs/`. The closing CTA and the
+  Community/Profile bands keep the older deep-navy panel
+  (`#0b2237 → #1b4062`).
+- **Header (v1.9.0) is two rows:** a white utility row (brand + tagline, global
+  search, theme, language, **My Profile**) and a navy bar with Home, Jobs,
+  Countries, Guides, Visa & Migration, Resources, Community, About FIWFH. Each
+  navy item has an icon, one active indicator and, where several real pages sit
+  behind it, a keyboard-accessible `<details>` panel. Below 1024 px the bar
+  becomes the mobile panel.
 - **Every page type opens with the same panel:** `.page-head` (`.with-media` when
   a photo exists) for country/region/sector/static pages, `.article-head` for
   guides, `.nf-card` for 404.
@@ -269,7 +279,10 @@ This is a guide, not a full inventory.
   photographs, one per promoted destination** — plus **63 flag files** (38
   public-domain PNGs from flagcdn `w160`, 25 hand-drawn SVGs) and 10 original SVG
   guide illustrations, all stored locally. Nothing is hotlinked;
-  `docs/IMAGE_ASSET_SOURCES.md` records every source and licence.
+  `docs/IMAGE_ASSET_SOURCES.md` records every source and licence. The 1.9.0 hero
+  is the owner-supplied AI composite already in `assets/source/` (landmarks,
+  aeroplane, one traveller); image generation was unavailable, so the
+  two-traveller reference shot was not produced.
   `countryPhoto(id)` returns `undefined` instead of a fallback; `regionPhoto(id)`
   does the same, so the 4 new regions without their own photo render a navy globe
   panel instead of borrowing another region's image.
@@ -303,7 +316,7 @@ Rules when changing UI:
 - Do not introduce a second design system.
 
 Key documents: `PROJECT_STATUS.md`, `CHANGELOG.md`,
-`docs/reports/FIWFH-v1.8.0-final-report.md`, `docs/REDESIGN_REPORT_BN.md`,
+`docs/reports/FIWFH-v1.9.0-final-report.md`, `docs/REDESIGN_REPORT_BN.md`,
 `docs/BETA_TESTING_BN.md`, `docs/FUTURE_UPDATES_BN.md`,
 `docs/THEME_AND_LANGUAGES_BN.md`, `docs/IMAGE_ASSET_SOURCES.md`,
 `docs/VERIFICATION_POLICY_BN.md`, `docs/job-research/2026-11-14-canada-jobbank.md`,
@@ -354,8 +367,8 @@ Recorded history:
 - `3e11f3b` — **PR #4** merges `release/v1.8.0` into `main` (v1.8.0 shipped)
 - `ced6488` — v1.8.0 final report and live production screenshots
 
-`main` is the default branch and auto-deploys to Vercel. `release/v1.8.0` was
-merged as PR #4 and `backup/pre-1.8.0` (`00e0462`) keeps the pre-release state.
+`main` is the default branch and auto-deploys to Vercel. `release/v1.9.0` was
+branched from `main` at `9f9fc8f`; `backup/pre-1.9.0` keeps that commit.
 `redesign/corporate-ui` still exists and is intentionally left unmerged. Git
 Credential Manager holds the token in Windows Credential Manager, so `git push`
 needs no token in the URL. `.git/config` contains no secret.
@@ -374,12 +387,17 @@ database connection.
 
 Still unverified or unfinished:
 
-- **Live deployment is verified.** `node scripts/qa-live.mjs https://fiwfh.vercel.app`
-  passed 28/28 checks (routes, 404, canonical/OG/hreflang/RSS host, security
-  headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 342
-  sitemap URLs excluding `/profile/`, 160 crawled links, renders at 390 and 1440
-  px, dark toggle and the header language menu — 3 UI modes + 46 job languages
-  with flags — on the real site).
+- **Live deployment is verified for 1.8.0.** `node scripts/qa-live.mjs
+  https://fiwfh.vercel.app` passed 28/28 checks (routes, 404,
+  canonical/OG/hreflang/RSS host, security headers, noindex coherence,
+  `/profile/` noindex, `/community/` indexable, sitemap excluding `/profile/`,
+  crawled links, renders at 390 and 1440 px, dark toggle and the header language
+  menu). The 1.9.0 result is in `docs/reports/FIWFH-v1.9.0-final-report.md`.
+- **The 1.9.0 hero shows one traveller, not two.** Image generation was
+  unavailable (no credits), so the owner-supplied AI composite is reused. This is
+  the one known visual-fidelity gap against the reference design.
+- **`/en/*` is a redirect, not a route.** `vercel.json` sends those URLs to the
+  unprefixed path with a 301; `astro preview` therefore 404s on them locally.
 - Visual QA is Chromium-first; `qa:cross` covers Firefox and WebKit, but real
   devices and screen readers are untested.
 - Lighthouse and throttled-network performance are unmeasured.
@@ -399,10 +417,10 @@ Still unverified or unfinished:
   `docs/TECHNICAL_LIMITATIONS.md`); the only fix is a major Astro upgrade.
 
 Before launch, verify: the deployed commit is the intended one, `PUBLIC_SITE_URL`
-matches the real host, all three language modes work, deep links and 404 work on
-the real domain, assets load, search and filters work, no draft/demo/expired
-listing is public, utility pages are reachable, mobile and desktop layouts are
-usable, and preview deployments are not indexed.
+matches the real host, both language versions work, deep links and 404 work on
+the real domain, `/en/*` redirects, assets load, search and filters work, no
+draft/demo/expired listing is public, utility pages are reachable, mobile and
+desktop layouts are usable, and preview deployments are not indexed.
 
 ## 14. Instructions to the next AI assistant
 
@@ -411,8 +429,9 @@ truth. If they conflict, inspect the code, then explain the discrepancy instead 
 guessing.
 
 Make focused, safe, testable changes. Preserve the free, informational,
-safety-first purpose, the three language modes, the publication rules and the
-static Astro architecture unless the owner explicitly approves a change.
+safety-first purpose, the two-language structure (English default at `/`, Bengali
+at `/bn/`), the publication rules and the static Astro architecture unless the
+owner explicitly approves a change.
 
 When guiding the owner through GitHub, Vercel or Cloudflare, give one actionable
 step at a time, use the exact labels on their screen, and wait for confirmation.

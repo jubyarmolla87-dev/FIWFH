@@ -331,7 +331,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>Yes. Browsing, searching and contacting us is free. We never charge job seekers.</p>
 
 <h2>What are Level A and Level B?</h2>
-<p>They describe how much we verified. Level A means the information came directly from a primary source such as an employer’s official page or a government portal. Level B means it was cross-checked against an authorised source with supporting evidence. See the <a href="/en/verified/">verification policy</a>.</p>
+<p>They describe how much we verified. Level A means the information came directly from a primary source such as an employer’s official page or a government portal. Level B means it was cross-checked against an authorised source with supporting evidence. See the <a href="/verified/">verification policy</a>.</p>
 
 <h2>What happens when a job is old?</h2>
 <p>Once the deadline passes, the job is removed from listings. Opening the direct link shows a “closed” notice.</p>
@@ -340,13 +340,13 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>Email us the link to the original advertisement. We will review it, and publish it if it can be verified. There is no charge.</p>
 
 <h2>Someone is asking me for money. What should I do?</h2>
-<p>Do not pay. Verify the agency licence with BMET. If you have been targeted, use our <a href="/en/report/">report</a> page.</p>
+<p>Do not pay. Verify the agency licence with BMET. If you have been targeted, use our <a href="/report/">report</a> page.</p>
 
 <h2>How much does a visa cost?</h2>
 <p>Costs vary by country and visa type and change over time. We do not publish guessed figures. Check BMET and the relevant embassy’s official source.</p>
 
 <h2>Is my information safe?</h2>
-<p>We do not run accounts or collect passport data. See the <a href="/en/privacy/">privacy policy</a>.</p>
+<p>We do not run accounts or collect passport data. See the <a href="/privacy/">privacy policy</a>.</p>
 `,
   },
 
@@ -524,7 +524,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>We use official information from BMET, BOESL and relevant authorities. We never guess a URL — we publish it only after checking.</p>
 
 <h2>How you can help</h2>
-<p>If something looks wrong, <a href="/en/report/">report it</a>. A single report makes our review faster.</p>
+<p>If something looks wrong, <a href="/report/">report it</a>. A single report makes our review faster.</p>
 `,
   },
 
@@ -574,23 +574,23 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <h2>Before you start</h2>
 <ul>
-  <li><a href="/en/verified/">How we verify</a> — levels A, B, C and the human approval rule.</li>
-  <li><a href="/en/guides/">All guides</a> — costs, documents, agency licences, visa types and scam awareness.</li>
-  <li><a href="/en/help/">Help and FAQ</a> — answers to the most common questions.</li>
+  <li><a href="/verified/">How we verify</a> — levels A, B, C and the human approval rule.</li>
+  <li><a href="/guides/">All guides</a> — costs, documents, agency licences, visa types and scam awareness.</li>
+  <li><a href="/help/">Help and FAQ</a> — answers to the most common questions.</li>
 </ul>
 
 <h2>Finding work</h2>
 <ul>
-  <li><a href="/en/jobs/">All jobs</a> — filter by country, occupation, language and salary.</li>
-  <li><a href="/en/countries/">By country</a> — every destination country and its working languages.</li>
-  <li><a href="/en/sectors/">By occupation</a> — construction, healthcare, hospitality and more.</li>
+  <li><a href="/jobs/">All jobs</a> — filter by country, occupation, language and salary.</li>
+  <li><a href="/countries/">By country</a> — every destination country and its working languages.</li>
+  <li><a href="/sectors/">By occupation</a> — construction, healthcare, hospitality and more.</li>
 </ul>
 
 <h2>If something is wrong</h2>
 <ul>
-  <li><a href="/en/report/">Report an issue</a> — wrong information, expired listings or suspicious jobs.</li>
-  <li><a href="/en/contact/">Contact</a> — write to us by email.</li>
-  <li><a href="/en/privacy/">Privacy policy</a> — what we do not collect.</li>
+  <li><a href="/report/">Report an issue</a> — wrong information, expired listings or suspicious jobs.</li>
+  <li><a href="/contact/">Contact</a> — write to us by email.</li>
+  <li><a href="/privacy/">Privacy policy</a> — what we do not collect.</li>
 </ul>
 
 <div class="alert alert-info">

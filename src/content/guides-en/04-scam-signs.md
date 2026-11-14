@@ -35,7 +35,7 @@ Your passport should stay in your hands. If it is kept by force, there is a risk
 - Stop paying.
 - Keep every receipt, chat and phone number.
 - Complain to BMET and to the local administration.
-- Tell us on our <a href="/en/report/">report page</a> so that others can be warned.
+- Tell us on our <a href="/report/">report page</a> so that others can be warned.
 
 ## The most important thing
 

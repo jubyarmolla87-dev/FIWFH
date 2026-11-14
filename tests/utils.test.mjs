@@ -49,21 +49,20 @@ test('search matches every token in either language', () => {
   assert.equal(matchesAll(haystack, ''), true);
 });
 
-test('locale paths are consistent across the three modes', () => {
-  assert.equal(localePath('mixed', 'jobs'), '/jobs/');
+test('locale paths put English at the root and Bengali under /bn/', () => {
+  assert.equal(localePath('en', 'jobs'), '/jobs/');
   assert.equal(localePath('bn', 'jobs'), '/bn/jobs/');
-  assert.equal(localePath('en', ''), '/en/');
-  assert.equal(localePath('mixed', ''), '/');
+  assert.equal(localePath('en', ''), '/');
+  assert.equal(localePath('bn', ''), '/bn/');
   assert.equal(localePath('bn', '/jobs/demo-job/'), '/bn/jobs/demo-job/');
 });
 
 test('alternates and logicalPath round-trip', () => {
   const alts = alternates('jobs/abc');
   assert.deepEqual(alts, {
-    mixed: '/jobs/abc/',
+    en: '/jobs/abc/',
     bn: '/bn/jobs/abc/',
-    en: '/en/jobs/abc/',
   });
   assert.deepEqual(logicalPath('/bn/jobs/abc/'), { lang: 'bn', path: 'jobs/abc' });
-  assert.deepEqual(logicalPath('/jobs/abc/'), { lang: 'mixed', path: 'jobs/abc' });
+  assert.deepEqual(logicalPath('/jobs/abc/'), { lang: 'en', path: 'jobs/abc' });
 });

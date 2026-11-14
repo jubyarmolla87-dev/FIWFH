@@ -34,7 +34,6 @@ const {
 const canonical = `${SITE_URL}${localePath(lang, path)}`;
 const alts = alternates(path);
 const htmlLang = lang === 'en' ? 'en' : 'bn';
-
 /* The header language drawer lists every job language with its live job count,
    so the layout needs the published set. `loadSite` is build-time only and the
    content collection is cached, so this is cheap. */
@@ -69,6 +68,10 @@ const ogImage = `${SITE_URL}/og-default.png`;
       Object.entries(alts).map(([l, href]) => (
         <link rel="alternate" hreflang={hreflang(l as Lang)} href={`${SITE_URL}${href}`} />
       ))}
+
+    {/* English is the default for a reader with no language preference, so the
+        x-default entry points at the unprefixed URL rather than Bengali. */}
+    {path !== '404' && <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${alts.en}`} />}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.brand} />
