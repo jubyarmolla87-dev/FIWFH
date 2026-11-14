@@ -1,7 +1,8 @@
 # FIWFH v3.0.0 — চূড়ান্ত রিলিজ রিপোর্ট
 
 **তারিখ:** 2026-11-14
-**ব্র্যাঞ্চ:** `release/v3.0.0` → `main` (PR এখনো খোলা)
+**ব্র্যাঞ্চ:** `release/v3.0.0` → `main`
+**PR:** #7 · **রিলিজ কমিট:** `5f9e850`
 **বেস কমিট:** `b16adf4` (`main`, v2.0.0 ডিপ্লয়ের রেকর্ড) · **ব্যাকআপ ব্র্যাঞ্চ:** `backup/pre-3.0.0`
 **লাইভ সাইট:** https://fiwfh.vercel.app — এখনো **2.0.0** সার্ভ হচ্ছে; 3.0.0 ডিপ্লয় হয়নি
 
@@ -34,6 +35,7 @@
 | Visual QA | **182 render** — 0 problem | ✅ Completed |
 | Interaction QA | **51 / 51** | ✅ Completed |
 | Cross-browser QA | **66 render** (Chromium + Firefox + WebKit) — 0 problem | ✅ Completed |
+| Vercel preview build | সফল; ভেতরের যাচাই SSO-তে আটকে | 🟡 Partially Completed |
 | প্রোডাকশন ডিপ্লয় | হয়নি — মালিকের অনুমোদনের অপেক্ষায় | ⏳ Pending owner approval |
 
 ---
@@ -345,8 +347,17 @@ Firebase-অনুপস্থিতির একটি warning stderr-এ য�
 
 - **প্রোডাকশন:** https://fiwfh.vercel.app — এখনো **2.0.0** (PR #6, merge
   `a262bb1`)। 3.0.0 ডিপ্লয় হয়নি।
-- `release/v3.0.0` পুশ করা হয়েছে এবং PR খোলা হয়েছে (নম্বর এই রিপোর্টের শেষ
-  হালনাগাদে যোগ হবে)। Vercel preview ডিপ্লয় যাচাই করা হয়েছে।
+- **PR #7** — https://github.com/jubyarmolla87-dev/FIWFH/pull/7
+  (`release/v3.0.0` → `main`)।
+- **Vercel preview build সফল** — `fiwfh-git-release-v300-jubayer15.vercel.app`
+  ডিপ্লয় হয়েছে (Vercel status: success)।
+- **Preview-এর ভেতরের বিষয়বস্তু যাচাই করা যায়নি:** প্রজেক্টে Vercel Deployment
+  Protection (SSO) চালু, তাই unauthenticated রিকোয়েস্ট `vercel.com/sso-api`-তে
+  302 হয় এবং পেজের বদলে "Log in to Vercel" আসে। এটা সাইটের বাগ নয় — সুরক্ষা।
+  মালিক নিজের অ্যাকাউন্টে preview খুলে দেখতে পারবেন; অথবা bypass token /
+  protection বন্ধ করলে স্বয়ংক্রিয় যাচাই চালানো যাবে।
+- লোকাল বিল্ডের উপর পূর্ণ অডিট হয়েছে (২৭৯ পেজ, ১৮২ + ৬৬ + ৫১ ব্রাউজার চেক,
+  ৬৩,০৩১ লিংক) — preview-এর জন্য আলাদা করে শুধু "বিল্ড সফল" প্রমাণিত।
 - **মালিকের অনুমোদন ছাড়া `main`-এ merge করা হবে না।** অনুমোদনের পরে merge →
   প্রোডাকশন বিল্ড → `npm run qa:live` চালিয়ে ফলাফল জানানো হবে।
 
@@ -390,6 +401,9 @@ Firebase-অনুপস্থিতির একটি warning stderr-এ য�
   ভ্রমণকারী।
 - **চাকরির কভারেজ** — ৩টি আসল চাকরি একটিমাত্র পথে (কানাডা); বাকি ৮টি পথে
   চাকরি নেই।
+- **Vercel preview** — বিল্ড সফল, কিন্তু Deployment Protection (SSO) থাকায়
+  স্বয়ংক্রিয় ব্রাউজারে পেজের বিষয়বস্তু যাচাই করা যায়নি; মালিকের অ্যাকাউন্টে
+  খুলে দেখা দরকার।
 
 ### ⏳ Pending Owner Information
 - WhatsApp/Telegram গ্রুপ URL (`src/data/community.ts`)।
@@ -409,6 +423,8 @@ Firebase-অনুপস্থিতির একটি warning stderr-এ য�
 - **দুই ভ্রমণকারীর হিরো ছবি** — অনুমোদিত অ্যাসেট নেই, ইমেজ জেনারেশন ব্যবহার
   করা হয়নি।
 - **Community "Join" বাটন** — আসল গ্রুপ লিংক নেই, তাই ভুয়া লিংক বসানো হয়নি।
+- **Preview-এর বিষয়বস্তু যাচাই** — Vercel SSO প্রোটেকশন; bypass token বা মালিকের
+  সেশন ছাড়া অসম্ভব।
 
 ---
 

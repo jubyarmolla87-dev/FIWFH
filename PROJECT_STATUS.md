@@ -40,7 +40,7 @@
 | Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP (`same-origin-allow-popups`) and a CSP that allows the Firebase auth endpoints and the Google frame (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
-| Release branch (3.0.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4`; `backup/pre-3.0.0` keeps that commit |
+| Release branch (3.0.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); PR #7 open |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
 | Live site | ✅ `https://fiwfh.vercel.app` — 2.0.0 production deployment (**PR #6**, merge `a262bb1`), live audit 32/32; 3.0.0 is on `release/v3.0.0` pending preview review and owner approval |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |

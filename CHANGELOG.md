@@ -5,7 +5,8 @@ All notable changes to FIWFH are recorded here.
 ## [3.0.0] - 2026-11-14 - country → work route → job, homepage reference pass
 
 Released from `release/v3.0.0` (branched from `main` at `b16adf4`;
-`backup/pre-3.0.0` keeps that commit). The release adds the missing middle layer
+`backup/pre-3.0.0` keeps that commit), opened as **PR #7** and pending owner
+approval before merge. The release adds the missing middle layer
 between a country and its vacancies — a verified **work route** (visa or
 programme) with its own page and job categories — and moves the homepage closer
 to the owner's reference image. No job data, country registry, route URL or
