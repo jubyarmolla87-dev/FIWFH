@@ -11,7 +11,7 @@ of the built site — no result here is estimated.
   4.5:1 is reported as a problem.
 - Elements inside a deliberate horizontal scroll strip are not counted as
   overflow (the homepage destination cards below 1180px); the document itself
-  is still measured for horizontal overflow on every render. 922 card(s) were reachable only by scrolling that strip.
+  is still measured for horizontal overflow on every render. 922 element(s) inside such a strip were reachable by scrolling it.
 - Renders checked: **190**
 - Renders with a problem: **0**
 

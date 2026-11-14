@@ -40,6 +40,117 @@ const ENGINES = [
 
 let failures = 0;
 let renders = 0;
+let homepageChecksRun = 0;
+
+/* ---------------------------------------------------------- homepage areas */
+
+/**
+ * The release brief names the homepage areas that must survive every engine:
+ * the hero image, the five feature cards, the eight-destination row and its
+ * mobile scroll strip, the search form, the filters, the language control and
+ * dark mode. These are clicked or measured, not assumed.
+ */
+async function homepageChecks(engineName, browser) {
+  const checks = [];
+  const add = (name, ok, detail = '') => checks.push({ name, ok, detail });
+
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  try {
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle', timeout: 45000 });
+    const desktop = await page.evaluate(() => {
+      const hero = document.querySelector('.hp-hero-media img');
+      const cards = Array.from(document.querySelectorAll('.hp-feature'));
+      const strip = document.querySelector('.hp-country-grid');
+      const tops = Array.from(document.querySelectorAll('.hp-country')).map((c) =>
+        Math.round(c.getBoundingClientRect().top),
+      );
+      const form = document.querySelector('.hp-search');
+      return {
+        heroLoaded: !!hero && hero.complete && hero.naturalWidth > 0,
+        heroWidth: hero ? Math.round(hero.getBoundingClientRect().width) : 0,
+        heroRight: hero ? Math.round(hero.getBoundingClientRect().right) : 0,
+        viewport: window.innerWidth,
+        features: cards.length,
+        supportIsLink: cards.some((c) => c.tagName === 'A' && /support/i.test(c.textContent ?? '')),
+        countryCount: tops.length,
+        oneRow: new Set(tops).size === 1,
+        stripScroll: strip ? strip.scrollWidth - strip.clientWidth : -1,
+        form: form ? `${form.tagName}|${form.getAttribute('method')}|${form.getAttribute('action')}` : '',
+        langLabel: (document.querySelector('[data-lang-menu-open]')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      };
+    });
+    add('hero image loads', desktop.heroLoaded);
+    add(
+      'hero image spans the right side of the band',
+      desktop.heroWidth >= desktop.viewport * 0.45 && Math.abs(desktop.heroRight - desktop.viewport) <= 1,
+      `${desktop.heroWidth}px wide, right edge ${desktop.heroRight}/${desktop.viewport}`,
+    );
+    add('five feature cards render', desktop.features === 5, String(desktop.features));
+    add('the Support card is not a link', !desktop.supportIsLink);
+    add(
+      'eight destinations share one row at 1440',
+      desktop.countryCount === 8 && desktop.oneRow,
+      `${desktop.countryCount} cards, one row=${desktop.oneRow}`,
+    );
+    add('the destination row does not scroll at 1440', desktop.stripScroll === 0, String(desktop.stripScroll));
+    add(
+      'the homepage search is a GET form to the jobs filter',
+      /^FORM\|get\|.*\/jobs\/$/.test(desktop.form),
+      desktop.form,
+    );
+    add('the language control is labelled', /language/i.test(desktop.langLabel), desktop.langLabel);
+
+    await page.click('[data-theme-toggle]');
+    await page.waitForTimeout(350);
+    const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? '');
+    add('dark mode applies', theme === 'dark', theme);
+
+    await page.goto(`${BASE}/jobs/`, { waitUntil: 'networkidle', timeout: 45000 });
+    await page.selectOption('#f-country', 'canada');
+    const count = (await page.evaluate(() => document.querySelector('[data-result-count]')?.textContent ?? '')).trim();
+    add('the country filter works', /\b3$/.test(count), count);
+  } catch (error) {
+    add('homepage checks completed', false, error.message.split('\n')[0]);
+  } finally {
+    await context.close();
+  }
+
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const small = await phone.newPage();
+  try {
+    await small.goto(`${BASE}/`, { waitUntil: 'networkidle', timeout: 45000 });
+    const strip = await small.evaluate(async () => {
+      const el = document.querySelector('.hp-country-grid');
+      if (!el) return { present: false };
+      const before = el.scrollLeft;
+      el.scrollLeft = 400;
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      return {
+        present: true,
+        overflow: el.scrollWidth > el.clientWidth,
+        scrolled: el.scrollLeft > before,
+        cards: el.querySelectorAll('.hp-country').length,
+      };
+    });
+    add(
+      'the destination strip scrolls on a phone',
+      strip.present && strip.overflow && strip.scrolled && strip.cards === 8,
+      JSON.stringify(strip),
+    );
+  } catch (error) {
+    add('phone strip check completed', false, error.message.split('\n')[0]);
+  } finally {
+    await phone.close();
+  }
+
+  for (const c of checks) {
+    homepageChecksRun += 1;
+    if (!c.ok) failures += 1;
+    console.log(`${c.ok ? 'ok  ' : 'FAIL'}  ${engineName} · ${c.name}${c.detail ? `  — ${c.detail}` : ''}`);
+  }
+  return checks;
+}
 
 for (const [engineName, engine] of ENGINES) {
   let browser;
@@ -119,8 +230,12 @@ for (const [engineName, engine] of ENGINES) {
     }
   }
 
+  await homepageChecks(engineName, browser);
+
   await browser.close();
 }
 
-console.log(`\n${renders} renders checked across ${ENGINES.length} engines, ${failures} with problems.`);
+console.log(
+  `\n${renders} renders and ${homepageChecksRun} homepage checks across ${ENGINES.length} engines, ${failures} with problems.`,
+);
 process.exit(failures === 0 ? 0 : 1);

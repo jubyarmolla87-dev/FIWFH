@@ -24,9 +24,9 @@
 | Internal link check | **63,025 link, 0 problem** |
 | Visual QA (Chromium) | **190 render, 0 problem** (360–1920px, 10 width, 2 ভাষা, light+dark) |
 | Interaction QA | **64 / 64 check pass** |
-| Cross-browser QA | **66 render, 0 problem** (Chromium, Firefox, WebKit) |
+| Cross-browser QA | **66 render + 33 homepage check, 0 problem** (Chromium, Firefox, WebKit) |
 | Live QA | **32 / 32 check pass** |
-| Production page spot-check | **14 page + dark mode, 0 problem** |
+| Production page spot-check | **14 page type × 2 width = 28 render**, 0 problem; 15 production capture |
 | Merge commit | `5554816fcf1c6c1cea15566cc32456fde84dcf7c` |
 | Production স্ট্যাটাস | **সফল, লাইভ** |
 
@@ -67,11 +67,30 @@ Reference image-এর সঙ্গে মিল (বাস্তব, দাব�
 | ৫টি রঙিন কার্ড | Browse Jobs (সবুজ), Visa & Immigration (কমলা), Guides & Resources (নীল), Join Community (বেগুনি), Support FIWFH (গোলাপি) — centered, 46px গোল icon |
 | এক সারিতে ৮টি দেশের কার্ড | UAE, Saudi Arabia, Qatar, Malaysia, Singapore, Germany, Canada, UK — পতাকা, সংক্ষিপ্ত নাম, **শুধু বাস্তব** job count |
 | "View All Countries" | বর্ডারযুক্ত pill button, দেশের সূচি পেজে যায় |
-| নিচের feature strip, "Tools" menu, bell icon, ভুয়া "2,350+ Jobs" | **ইচ্ছাকৃতভাবে কপি করা হয়নি** |
 
 Hero-র ছবি: hero band-এর নিচ পর্যন্ত বিস্তৃত, caption এখন ছবির উপর translucent
 pill ("Illustration: AI-generated — not a specific person or employer."),
 1180px-এর নিচে ছবিটি 16:9 banner হিসেবে নিচে নামে এবং caption সাধারণ লাইনে যায়।
+
+#### Reference থেকে ইচ্ছাকৃত পার্থক্য (কপি করা হয়নি)
+
+নিচের প্রতিটি পার্থক্য সচেতন সিদ্ধান্ত — অসম্পূর্ণতা নয়। কারণসহ লেখা হলো, যাতে
+কেউ ভুলে "১০০% হুবহু মিল" না ভাবে।
+
+| Reference-এ আছে | FIWFH-এ সিদ্ধান্ত | কারণ |
+|---|---|---|
+| Bell / notification icon | **যোগ করা হয়নি** | owner-এর আগের স্পষ্ট নির্দেশ; বাস্তব notification system নেই, তাই icon-টি fake হতো |
+| "Tools" menu | **যোগ করা হয়নি** | FIWFH-এ "Tools" নামে কোনো বাস্তব feature নেই; nav-এর ৮টি item অপরিবর্তিত |
+| নিচের ৫-আইটেম information strip (Job Alert, Save Jobs, Cost Calculator, Verify & Avoid Scams, Job Insights) | **তৈরি করা হয়নি**; সেই জায়গায় আগের ৫-আইটেম **বাস্তব** stats band আছে | Job Alert, Save Jobs ও Cost Calculator — তিনটিরই কোনো functionality নেই; শুধু দেখতে মিলিয়ে button বসানো মানে fake feature। Job Insights-ও আংশিক |
+| Purple hero CTA | **কমলা** ("Find Jobs Now") | কমলা FIWFH-র নিজস্ব brand/logo-orbit রঙ; রঙ বদলালে বাকি site-এর primary button-এর সঙ্গেই অমিল হতো |
+| "2,350+ Jobs" (UAE), "1,820+" (Saudi) ইত্যাদি | **কপি করা হয়নি**; Canada-তে **3** (বাস্তব), বাকি ৭ দেশে region নাম | Reference-এর সংখ্যাগুলো FIWFH-র যাচাই করা সংখ্যা নয়; ভুয়া job count নিষিদ্ধ |
+| দুইজন traveller | **একজন** | brief-এ বলা আছে দুইজন বাধ্যতামূলক নয়; দুই-যাত্রীর licensed/AI ছবি পাওয়া যায়নি (F.1) |
+| Globe logo, blue globe + orange orbit, tagline, vertical divider, brand description | **মূল asset-ই রাখা হয়েছে** | নতুন logo বানানো হয়নি; header-এর গঠনও অপরিবর্তিত |
+| Header-এ search icon | **সম্পূর্ণ search bar** (input + button) | icon-only করলে বাস্তব search functionality লুকিয়ে যেত; header-এর বাকি সব উপাদান (language pill, My Profile) reference-এর মতোই |
+
+সব মিলিয়ে: layout, রঙ, typography, spacing, card ও hero composition reference
+অনুসরণ করে; যেখানে reference-এ ভুয়া data বা অস্তিত্বহীন feature ছিল, শুধু সেখানেই
+সচেতনভাবে ভিন্ন।
 
 ### A.3 Header ও Navigation
 
@@ -175,7 +194,7 @@ pill ("Illustration: AI-generated — not a specific person or employer."),
 | `npm.cmd run check:links` | 279 HTML, **63,025 internal link**, সব integrity check pass |
 | `npm.cmd run qa:visual` | **190 render, 0 problem** |
 | `npm.cmd run qa:interaction` | **64 / 64 check pass** |
-| `npm.cmd run qa:cross` | **66 render** (Chromium/Firefox/WebKit), 0 problem |
+| `npm.cmd run qa:cross` | **66 render + 33 homepage check** (Chromium/Firefox/WebKit), 0 problem |
 | `npm.cmd run qa:live` | **32 / 32 check pass** (production) |
 
 > নোট: PowerShell-এ `npm run build`-এর exit code 1 দেখায়, কারণ Firebase
@@ -200,9 +219,13 @@ keyboard disclosure, Escape, mobile panel — সব pass।
 
 ### B.4 Cross-browser QA
 
-11টি route × 2 width (390, 1440) × 3 engine = **66 render**; Chromium, Firefox,
-WebKit — horizontal overflow, unloaded image, console error, failed request,
-missing h1 কোনোটি নেই।
+11টি route × 2 width (390, 1440) × 3 engine = **66 render**, এবং প্রতিটি engine-এ
+**11টি homepage check** (মোট **33**) — Chromium, Firefox, WebKit। যাচাই করা:
+hero ছবি লোড ও ডান দিক জুড়ে থাকা (1440-এ 749px, right edge 1440/1440), ৫টি feature
+card, Support card link নয়, ৮টি destination এক সারিতে ও 1440-এ scroll করে না,
+390-এ strip সত্যিই scroll করে (৮টি card), search `GET /jobs/` form, "Language"
+লেবেল, dark mode apply, country filter = 3। কোনো engine-এ horizontal overflow,
+unloaded image, console error, failed request বা missing h1 নেই।
 
 ### B.5 Responsive ফল
 
@@ -231,6 +254,12 @@ missing h1 কোনোটি নেই।
 broken image 0, overflow 0, console error 0। `/jobs/`-এ ১৫টি কার্ড, তার মধ্যে
 ১২টি DEMO badge সহ।
 
+এর সঙ্গে ১৪টি page type × ২ width (1440 ও 390) = **২৮টি render** sweep —
+homepage, `/resources/`, `/regions/middle-east/`, `/sectors/construction/`,
+`/verified/`, `/community/`, `/bn/guides/` সহ — সবগুলোতেই overflow 0, broken
+image 0, console error 0। এদের **১৫টি production capture** (কয়েকটির full-page
+সহ) `docs/screenshots/production/`-এ আছে।
+
 ### B.8 Screenshot
 
 - Local sweep: `docs/screenshots/` (190টি render, `QA_REPORT.md` টেবিল সহ)
@@ -251,10 +280,11 @@ broken image 0, overflow 0, console error 0। `/jobs/`-এ ১৫টি কা�
 | Merge | PR #7 → `main`, merge commit `5554816fcf1c6c1cea15566cc32456fde84dcf7c` |
 | Vercel Preview | build **success** (`https://fiwfh-git-release-v300-jubayer15.vercel.app`) — Vercel Deployment Protection (SSO) চালু, তাই preview-র ভিতরের content যাচাই করা যায়নি; কোনো bypass করা হয়নি |
 | Production deploy | merge-এর পর স্বয়ংক্রিয় build; ১৬:১৩ UTC-এ লাইভ সাইট নতুন বিল্ড দেখাতে শুরু করে |
+| Docs deploy | `3f00eb4` (final report + docs) → production deployment **success**; site code অপরিবর্তিত, লাইভ সাইটে 3.1.0-ই আছে |
 | Production URL | <https://fiwfh.vercel.app> |
-| Live QA | **32 / 32** pass |
-| Production spot-check | 14 page + dark mode, **0 problem** |
-| Production screenshot | `docs/screenshots/production/` |
+| Live QA | **32 / 32** pass — দুইবার চালানো হয়েছে (`3f00eb4` deploy-এর পরেও) |
+| Production spot-check | 14 page type × 2 width = **28 render**, 0 problem |
+| Production screenshot | `docs/screenshots/production/` (১৫টি capture + full-page) |
 
 **Deployment blocker:** কোনোটি নেই। Preview-এর SSO protection একটি সীমাবদ্ধতা
 (নিচে F.4), ডিপ্লয়ের বাধা নয়।

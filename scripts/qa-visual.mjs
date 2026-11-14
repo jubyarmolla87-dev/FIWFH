@@ -15,7 +15,7 @@
  */
 
 import { createServer } from 'node:http';
-import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -206,7 +206,14 @@ async function inspect(page) {
 
 /* -------------------------------------------------------------------- main */
 
-await rm(SHOTS, { recursive: true, force: true });
+/* The local sweep owns the top-level screenshots and its report. The
+   `production/` subfolder holds the post-deploy captures and must survive a
+   local run, so only files at the top level are cleared. */
+for (const entry of await readdir(SHOTS, { withFileTypes: true })) {
+  if (entry.isFile() && (entry.name.endsWith('.png') || entry.name === 'QA_REPORT.md')) {
+    await rm(path.join(SHOTS, entry.name), { force: true });
+  }
+}
 await mkdir(SHOTS, { recursive: true });
 
 const server = await startServer();

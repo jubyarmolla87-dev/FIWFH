@@ -18,7 +18,7 @@
 | Internal link + policy check | ✅ 63,025 links, 0 problems |
 | Visual browser testing | ✅ 3.1.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
 | Interaction testing | ✅ 3.1.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
-| Cross-browser testing | ✅ 3.1.0: 66 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Cross-browser testing | ✅ 3.1.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Live deployment audit | ✅ 3.1.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |

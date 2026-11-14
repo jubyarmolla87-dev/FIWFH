@@ -56,7 +56,9 @@ before returning that data — hiding a control in the browser is not security.
   light and dark), and `npm run qa:interaction` runs 64 click-level checks
   (theme toggle, header language menu, country/sector/verified/salary filters,
   clear-all, header and navigation). `npm run qa:cross` repeats 66 of those
-  renders in Firefox and WebKit. Real phones and screen readers have still not
+  renders in Firefox and WebKit and adds 33 homepage checks (hero image,
+  feature cards, destination row, phone strip, search form, language label,
+  dark mode, country filter). Real phones and screen readers have still not
   been tested.
 - Manual checklist: `docs/PREVIEW_TESTING_BN.md`.
 - **Guide translations are complete but manual.** All 11 guides have an English

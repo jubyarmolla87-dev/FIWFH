@@ -83,7 +83,7 @@ npm run preview      # serve dist/
 | `npm run check:links` | **63,025 links** across 279 files, 0 problems |
 | `npm run qa:visual` | **190 renders** (light + dark, 2 languages, 19 page types, 10 widths 360–1920), 0 problems |
 | `npm run qa:interaction` | **64 / 64 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, country/sector/verified/salary filters, clear-all, header nav: 8 destinations) |
-| `npm run qa:cross` | **66 renders** in Chromium, Firefox and WebKit, 0 problems |
+| `npm run qa:cross` | **66 renders + 33 homepage checks** in Chromium, Firefox and WebKit, 0 problems |
 | `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 3.1.0 deploy (PR #7, `5554816`) |
 | Production spot-check | 15 captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community), 0 problems |
 | Google sign-in | Both build states verified locally; **real OAuth untested** (no Firebase project yet) |
