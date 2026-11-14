@@ -1,0 +1,190 @@
+/**
+ * v2.0.0 guard rails.
+ *
+ * These are source-level assertions, not a test of Google's servers. They pin
+ * the promises the owner made for this release so a later edit cannot quietly
+ * break them:
+ *
+ *  - Google is the only sign-in method (no password/phone/Facebook/Supabase);
+ *  - the site never fakes a signed-in state when Firebase is unconfigured;
+ *  - the Content-Security-Policy and the COOP header stay compatible with the
+ *    popup OAuth flow;
+ *  - `.env.example` documents the Firebase variables with placeholders only;
+ *  - the header language trigger keeps the visible word "Language" on phones;
+ *  - every region in the registry has its own photograph.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
+
+import {
+  FIREBASE_CONFIG,
+  FIREBASE_CONFIGURED,
+  MISSING_FIREBASE_KEYS,
+} from '../src/lib/firebase-config.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
+
+/** Every source file under src/, so the "no Supabase" rule covers all of it. */
+function sourceFiles(dir = path.join(ROOT, 'src')) {
+  const out = [];
+  for (const entry of readdirSync(dir)) {
+    const full = path.join(dir, entry);
+    if (statSync(full).isDirectory()) out.push(...sourceFiles(full));
+    else if (/\.(astro|ts|mjs|js|css)$/.test(entry)) out.push(full);
+  }
+  return out;
+}
+
+// --------------------------------------------------------------- configuration
+
+test('with no build-time variables the page reports "not configured"', () => {
+  assert.equal(FIREBASE_CONFIGURED, false);
+  assert.equal(FIREBASE_CONFIG, null);
+  assert.deepEqual([...MISSING_FIREBASE_KEYS].sort(), [
+    'PUBLIC_FIREBASE_API_KEY',
+    'PUBLIC_FIREBASE_APP_ID',
+    'PUBLIC_FIREBASE_AUTH_DOMAIN',
+    'PUBLIC_FIREBASE_PROJECT_ID',
+  ]);
+});
+
+test('.env.example documents the Firebase variables with empty placeholders', () => {
+  const env = read('.env.example');
+  for (const key of [
+    'PUBLIC_FIREBASE_API_KEY',
+    'PUBLIC_FIREBASE_AUTH_DOMAIN',
+    'PUBLIC_FIREBASE_PROJECT_ID',
+    'PUBLIC_FIREBASE_APP_ID',
+  ]) {
+    const line = env.split(/\r?\n/).find((l) => l.startsWith(`${key}=`));
+    assert.ok(line, `${key} is missing from .env.example`);
+    // A placeholder file must never carry a real-looking value.
+    assert.equal(line.slice(key.length + 1).trim(), '', `${key} must be empty`);
+  }
+});
+
+// -------------------------------------------------------------------- provider
+
+test('Google is the only sign-in provider', () => {
+  const client = read('src/lib/auth-client.ts');
+  assert.match(client, /GoogleAuthProvider/);
+  for (const forbidden of [
+    'signInWithPassword',
+    'createUserWithEmailAndPassword',
+    'signInWithEmailAndPassword',
+    'signInWithPhoneNumber',
+    'FacebookAuthProvider',
+    'OAuthProvider',
+    'TwitterAuthProvider',
+    'GithubAuthProvider',
+  ]) {
+    assert.equal(client.includes(forbidden), false, `auth-client must not use ${forbidden}`);
+  }
+});
+
+test('Supabase is not a dependency and appears nowhere in the source', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  assert.equal(
+    Object.keys(deps).some((name) => name.toLowerCase().includes('supabase')),
+    false,
+  );
+
+  for (const file of sourceFiles()) {
+    const text = readFileSync(file, 'utf8');
+    assert.equal(
+      /supabase/i.test(text),
+      false,
+      `${path.relative(ROOT, file)} mentions Supabase`,
+    );
+  }
+});
+
+test('the profile page never simulates a signed-in state', () => {
+  const profile = read('src/views/Profile.astro');
+  // The only button label comes from the dictionary key the owner specified.
+  assert.match(profile, /auth\.cta/);
+  assert.match(profile, /disabled=\{!FIREBASE_CONFIGURED\}/);
+  assert.match(profile, /auth\.unconfiguredText/);
+  // The SDK must not be requested when there is nothing to configure.
+  assert.match(profile, /FIREBASE_CONFIG &&/);
+});
+
+// ------------------------------------------------------------------ transport
+
+test('CSP allows the Firebase and Google origins the popup flow needs', () => {
+  const vercel = JSON.parse(read('vercel.json'));
+  const headers = vercel.headers.find((h) => h.source === '/(.*)').headers;
+  const csp = headers.find((h) => h.key === 'Content-Security-Policy').value;
+
+  for (const origin of [
+    'https://identitytoolkit.googleapis.com',
+    'https://securetoken.googleapis.com',
+    'https://firebaseinstallations.googleapis.com',
+    'https://apis.google.com',
+    'https://accounts.google.com',
+    'https://*.googleusercontent.com',
+  ]) {
+    assert.ok(csp.includes(origin), `CSP is missing ${origin}`);
+  }
+
+  // The frame and image origins are what the Google button actually loads.
+  assert.match(csp, /frame-src[^;]*accounts\.google\.com/);
+  assert.match(csp, /img-src[^;]*googleusercontent\.com/);
+});
+
+test('COOP is relaxed exactly enough for signInWithPopup', () => {
+  const vercel = JSON.parse(read('vercel.json'));
+  const headers = vercel.headers.find((h) => h.source === '/(.*)').headers;
+  const coop = headers.find((h) => h.key === 'Cross-Origin-Opener-Policy').value;
+  assert.equal(coop, 'same-origin-allow-popups');
+});
+
+// ------------------------------------------------------------------ language
+
+test('the header language button renders the word "Language" as visible text', () => {
+  const menu = read('src/components/LanguageMenu.astro');
+  assert.match(menu, /class="lang-menu-word"/);
+  assert.match(menu, /navLabel\(lang, 'langMenu\.button'\)/);
+
+  const ui = read('src/i18n/ui.ts');
+  const line = ui.split(/\r?\n/).find((l) => l.includes("'langMenu.button'"));
+  assert.ok(line, 'langMenu.button is missing');
+  assert.match(line, /Language/);
+  assert.match(line, /ভাষা/);
+});
+
+test('the phone breakpoint hides only the current language and the caret', () => {
+  const css = read('src/styles/global.css');
+  // The rule that folds the label away on phones.
+  const block = css.match(
+    /@media \(max-width: 559px\) \{[\s\S]*?\.lang-menu-current,[\s\S]*?\}/,
+  );
+  assert.ok(block, 'the <=559px language rule is missing');
+  assert.match(block[0], /\.lang-menu-current/);
+  assert.match(block[0], /\.lang-menu-sep/);
+  assert.match(block[0], /\.lang-menu-chevron/);
+  assert.equal(
+    /\.lang-menu-label\s*[,{]/.test(block[0]),
+    false,
+    'the label wrapper must stay visible on phones',
+  );
+  assert.equal(
+    /\.lang-menu-word\s*[,{]/.test(block[0]),
+    false,
+    'the word itself must stay visible on phones',
+  );
+});
+
+// -------------------------------------------------------------------- images
+
+test('every region in the registry has its own photograph', async () => {
+  const { REGIONS } = await import('../src/data/regions.ts');
+  const { regionPhoto } = await import('../src/data/images.ts');
+  for (const region of REGIONS) {
+    assert.ok(regionPhoto(region.id), `region ${region.id} has no photograph`);
+  }
+});

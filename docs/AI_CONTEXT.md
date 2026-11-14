@@ -5,7 +5,7 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 14 November 2026, against `main` at `a75c893` (v1.9.0 deployed)
+> **Last verified:** 14 November 2026, against `release/v2.0.0` branched from `main` at `9a76c5e` (v2.0.0; production still runs 1.9.0 until the merge deploys)
 
 ---
 
@@ -41,7 +41,9 @@ verify employers, agencies, costs and official requirements.
    default (`/`) and Bengali is `/bn/`. Never leak text from one language into
    the other, and never reintroduce a mixed page.
 8. **Responsive design** — usable on mobile, tablet and desktop.
-9. **Static-first architecture** — no database, backend, login or payments.
+9. **Static-first architecture** — no database, backend or payments. The only
+   account surface is `/profile/`, which uses Firebase Authentication with the
+   **Google provider only** and stores nothing server-side.
 
 ## 3. Technology stack
 
@@ -52,7 +54,8 @@ verify employers, agencies, costs and official requirements.
 | Styling | CSS custom properties / design tokens (`src/styles/global.css`) |
 | Interactivity | Vanilla JavaScript only |
 | Content | Markdown + Astro Content Collections + Zod |
-| Tests | `node --test` + Playwright (Chromium) |
+| Auth | Firebase Authentication (Google provider only), dynamic `import()` on `/profile/` |
+| Tests | `node --test` + Playwright (Chromium, Firefox, WebKit) |
 | Hosting target | Vercel (static) — live; Cloudflare Pages kept as an alternative |
 
 ### Build and validation commands
@@ -64,24 +67,25 @@ npm run build        # static build into dist/
 npm run check:links  # links, language leaks, img alt, number grammar
 npm run qa:visual    # Playwright renders + screenshots + QA_REPORT.md
 npm run qa:interaction  # theme toggle, header language menu, filters, header nav
-npm run qa:cross     # Chromium + Firefox + WebKit
+npm run qa:cross     # Chromium + Firefox + WebKit (needs a server on :4321)
 npm run qa:live      # audit the deployed URL (needs network)
 npm run verify:sources  # re-open every published job's source URL
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`release/v1.9.0`, 14 November 2026)
+### Last verified run (`release/v2.0.0`, 14 November 2026)
 
 | Check | Result |
 |---|---|
-| `npm run check` | 0 errors / 0 warnings / 0 hints — **76 files** |
-| `npm test` | **68 / 68 passing** |
+| `npm run check` | 0 errors / 0 warnings / 0 hints — **79 files** |
+| `npm test` | **78 / 78 passing** (9 new auth/guard tests) |
 | `npm run build` | **255 pages** |
-| `npm run check:links` | **57,100 links** across 255 files, 0 problems |
+| `npm run check:links` | **57,118 links** across 255 files, 0 problems |
 | `npm run qa:visual` | **158 renders** (light + dark, 2 languages), 0 problems |
 | `npm run qa:interaction` | **51 / 51 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, header nav: 8 destinations) |
 | `npm run qa:cross` | **54 renders** in Chromium, Firefox and WebKit, 0 problems |
-| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` (1.9.0 deployed) |
+| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` (1.9.0 deployed at the time) |
+| Google sign-in | Both build states verified locally; **real OAuth untested** (no Firebase project yet) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -177,11 +181,14 @@ Privacy · Terms · Help · Contact · Report · Verified · custom 404.
 
 **Community and My Profile are permanent pages** (added in 1.8.0). `/community/`
 is indexable; `/profile/` is `noindex, nofollow` and excluded from the sitemap.
-Neither has a login, an account, a form that stores data, or a social link — the
-WhatsApp/Telegram cards say "Coming Soon" on purpose. `src/data/community.ts` is
-the single source for those channel URLs, and they are `null` until the owner
-supplies real ones; `tests/community.test.mjs` only allows `wa.me`,
-`chat.whatsapp.com` and `t.me`.
+Community still has no social link — the WhatsApp/Telegram cards say "Coming
+Soon" on purpose. `src/data/community.ts` is the single source for those channel
+URLs, and they are `null` until the owner supplies real ones;
+`tests/community.test.mjs` only allows `wa.me`, `chat.whatsapp.com` and `t.me`.
+`/profile/` is the one account surface: **Firebase Authentication, Google
+provider only** (v2.0.0), popup with a redirect fallback, `browserLocalPersistence`,
+and a logout. It stores nothing server-side and shows only the Google name,
+email and picture. `docs/AUTH_SETUP.md` is the setup checklist.
 
 ## 7. Job publication and visibility rules
 
@@ -249,43 +256,53 @@ This is a guide, not a full inventory.
 
 ## 10. Design and visual direction
 
-- One light editorial design system, navy `#12304A` + teal `#0F766E`, plus the
-  corporate accents `--brand-blue` / `--brand-purple` / `--brand-orange` /
-  `--brand-sky`, all as CSS custom properties in `src/styles/global.css`.
-  v1.9.0 introduced the `hp-` palette (`--hp-navy` `#082B50`, `--hp-navy-700`
-  `#103B65`, `--hp-teal` `#087F91`, `--hp-turquoise` `#12A7A7`,
-  `--hp-orange` `#FF6B0A`, `--hp-yellow` `#FFD52A`, `--hp-bg` `#F4F7FB`) and
-  moved the homepage's own rules into a scoped `<style>` block in
-  `src/views/Home.astro`; `global.css` keeps only shared components.
+- One light editorial design system. **v2.0.0 adopted the owner's "Design 2"
+  reference** and the raw palette now lives in `:root` as `--d2-*` in
+  `src/styles/global.css`: background `#F4F8FC`, surface `#FFFFFF`, navy
+  `#082B50` / `#103B65`, blue `#0878D1`, sky `#39A9F5`, teal `#087F91`, orange
+  `#FF6B0A`, yellow `#FFD52A`, text `#10243A`, muted `#526477`, border
+  `#DCE6F0`. The older semantic tokens (`--navy`, `--teal`, `--brand-blue*`,
+  `--blue-*`, `--link`, `--focus`) are aliases of those, so retint by editing the
+  `--d2-*` values. The homepage's own rules stay in a scoped `<style>` block in
+  `src/views/Home.astro` (`hp-` prefix, mapped onto the `--d2-*` tokens);
+  `global.css` keeps only shared components.
 - **The logo is one SVG** (`public/brand/fiwfh-mark.svg`): deep-navy tile, white
   globe, orange arrow. Favicon, Apple touch icon, manifest icons and the social
   card are all generated from it. Do not reintroduce the 1.7.0 gradient badge.
-- **The homepage hero (v1.9.0) is a teal-to-navy gradient**
-  (`#073a63 → #087f91 → #12a7a7`, two glows) with a curved SVG transition into
-  `--bg` and a travel photograph in the right column. The overlapping white
-  search card is a real `GET` form posting to `/jobs/`. The closing CTA and the
-  Community/Profile bands keep the older deep-navy panel
-  (`#0b2237 → #1b4062`).
-- **Header (v1.9.0) is two rows:** a white utility row (brand + tagline, global
-  search, theme, language, **My Profile**) and a navy bar with Home, Jobs,
-  Countries, Guides, Visa & Migration, Resources, Community, About FIWFH. Each
-  navy item has an icon, one active indicator and, where several real pages sit
-  behind it, a keyboard-accessible `<details>` panel. Below 1024 px the bar
-  becomes the mobile panel.
+- **The homepage hero (v2.0.0) is a light white-to-sky wash** (`#ffffff →
+  #f1f8fe → #e7f2fc` with two blue radial glows), a navy headline with a blue
+  accent, and the travel photograph in a rounded white-ringed frame in the right
+  column. A `[data-theme="dark"]` variant keeps the same arrangement on a deep
+  navy wash. The overlapping white search card is a real `GET` form posting to
+  `/jobs/`. The closing CTA and the Community/Profile bands keep the older
+  deep-navy panel (`#0b2237 → #1b4062`).
+- **Header (v2.0.0) is two rows:** a white utility row (brand + tagline, global
+  search, theme, language, **My Profile**) and a **rounded navy bar inset from the
+  page edges** with Home, Jobs, Countries, Guides, Visa & Migration, Resources,
+  Community, About FIWFH. Each navy item has an icon, one active indicator (a
+  solid blue pill) and, where several real pages sit behind it, a
+  keyboard-accessible `<details>` panel with a blue top edge. Below 1024 px the
+  bar becomes the mobile panel.
+- **The language trigger always shows the word "Language"** (`Language: English`
+  / `ভাষা: বাংলা`). On phones only `.lang-menu-current`, `.lang-menu-sep` and
+  `.lang-menu-chevron` are hidden; the label and the word stay. Verified at 390,
+  375 and 360 px in both themes, and pinned by `tests/auth.test.mjs`.
 - **Every page type opens with the same panel:** `.page-head` (`.with-media` when
   a photo exists) for country/region/sector/static pages, `.article-head` for
   guides, `.nf-card` for 404.
-- 29 CC0 photographs — 20 shared (hero, regions, sectors) and **9 country
-  photographs, one per promoted destination** — plus **63 flag files** (38
-  public-domain PNGs from flagcdn `w160`, 25 hand-drawn SVGs) and 10 original SVG
-  guide illustrations, all stored locally. Nothing is hotlinked;
-  `docs/IMAGE_ASSET_SOURCES.md` records every source and licence. The 1.9.0 hero
-  is the owner-supplied AI composite already in `assets/source/` (landmarks,
-  aeroplane, one traveller); image generation was unavailable, so the
-  two-traveller reference shot was not produced.
+- 33 CC0 photographs — 20 shared (hero, sectors), **4 region photographs added in
+  2.0.0** (Toronto, Auckland, Cape Town, São Paulo) and **9 country photographs,
+  one per promoted destination** — plus **63 flag files** (38 public-domain PNGs
+  from flagcdn `w160`, 25 hand-drawn SVGs) and 10 original SVG guide
+  illustrations, all stored locally. Nothing is hotlinked;
+  `docs/IMAGE_ASSET_SOURCES.md` records every source and licence. The hero is the
+  owner-supplied AI composite already in `assets/source/` (landmarks, aeroplane,
+  one traveller); image generation was unavailable, so the two-traveller
+  reference shot was not produced.
   `countryPhoto(id)` returns `undefined` instead of a fallback; `regionPhoto(id)`
-  does the same, so the 4 new regions without their own photo render a navy globe
-  panel instead of borrowing another region's image.
+  does the same, so a region added without an asset renders a navy globe panel
+  instead of borrowing another region's image. All seven current regions have
+  their own photograph.
 - **Dark mode** exists: `[data-theme="dark"]` swaps tokens only; the toggle lives in
   the header and persists in `localStorage["fiwfh_theme"]`, falling back to
   `prefers-color-scheme`. A no-flash inline script in `MainLayout` sets the theme
@@ -307,21 +324,21 @@ Rules when changing UI:
 - Never hard-code `#fff` or a brand hex in a component; use `--surface`, `--line`,
   `--ink`, `--muted`.
 - The orange CTA (`.btn-accent`) takes its label from `--btn-accent-ink`
-  (`#0b1a29`), not white: white on `#f97316` is 2.80:1 and fails WCAG AA. Measured
-  with the dark label: 6.27:1 at rest, 4.94:1 on hover/active, 7.77:1 in dark mode.
+  (`#0b1a29`), not white: white on `#FF6B0A` fails WCAG AA. Keep the dark label.
 - On navy panels use `--focus-on-dark` for the focus ring; the normal `--focus`
-  ring is only 2.48:1 against navy. The hero's white search card keeps `--focus`.
+  ring is not visible enough against navy. The hero's white search card keeps
+  `--focus`.
 - Keep Bengali typography readable (line-height ≥ 1.7 for body text).
 - Check focus states, contrast, hover states, touch targets and 360px width.
 - Do not introduce a second design system.
 
 Key documents: `PROJECT_STATUS.md`, `CHANGELOG.md`,
-`docs/reports/FIWFH-v1.9.0-final-report.md`, `docs/REDESIGN_REPORT_BN.md`,
-`docs/BETA_TESTING_BN.md`, `docs/FUTURE_UPDATES_BN.md`,
-`docs/THEME_AND_LANGUAGES_BN.md`, `docs/IMAGE_ASSET_SOURCES.md`,
-`docs/VERIFICATION_POLICY_BN.md`, `docs/job-research/2026-11-14-canada-jobbank.md`,
-`docs/screenshots/QA_REPORT.md`, `docs/CLOUDFLARE_DEPLOYMENT_BN.md`,
-`docs/TECHNICAL_LIMITATIONS.md`.
+`docs/reports/FIWFH-v2.0.0-final-report.md`, `docs/AUTH_SETUP.md`,
+`docs/REDESIGN_REPORT_BN.md`, `docs/BETA_TESTING_BN.md`,
+`docs/FUTURE_UPDATES_BN.md`, `docs/THEME_AND_LANGUAGES_BN.md`,
+`docs/IMAGE_ASSET_SOURCES.md`, `docs/VERIFICATION_POLICY_BN.md`,
+`docs/job-research/2026-11-14-canada-jobbank.md`, `docs/screenshots/QA_REPORT.md`,
+`docs/CLOUDFLARE_DEPLOYMENT_BN.md`, `docs/TECHNICAL_LIMITATIONS.md`.
 
 ## 11. Workflow for AI assistants
 
@@ -368,9 +385,10 @@ Recorded history:
 - `ced6488` — v1.8.0 final report and live production screenshots
 - `1b20b71` — 1.9.0 homepage, two-row header, English by default
 - `a75c893` — **PR #5** merges `release/v1.9.0` into `main` (v1.9.0 shipped)
+- (2.0.0) — Design 2 restyle, Firebase Google sign-in, four region photographs
 
-`main` is the default branch and auto-deploys to Vercel. `release/v1.9.0` was
-branched from `main` at `9f9fc8f`; `backup/pre-1.9.0` keeps that commit.
+`main` is the default branch and auto-deploys to Vercel. `release/v2.0.0` was
+branched from `main` at `9a76c5e`; `backup/pre-2.0.0` keeps that commit.
 `redesign/corporate-ui` still exists and is intentionally left unmerged. Git
 Credential Manager holds the token in Windows Credential Manager, so `git push`
 needs no token in the URL. `.git/config` contains no secret.
@@ -382,10 +400,12 @@ Never force-push. Never commit `.env`, tokens or credentials.
 
 ## 13. Known limitations
 
-FIWFH does **not** have, and should not be described as having: a database,
-server-side API, user accounts, authentication, payments, an admin dashboard, a
+FIWFH does **not** have, and should not be described as having: a database, a
+server-side API, stored user profiles, payments, an admin dashboard, a
 job-submission backend, automatic employer verification, or a live government
-database connection.
+database connection. It **does** have Google sign-in on `/profile/` (Firebase
+Authentication, Google provider only), which reads the Google profile in the
+browser and stores nothing.
 
 Still unverified or unfinished:
 
@@ -394,10 +414,16 @@ Still unverified or unfinished:
   OG/hreflang/RSS host, security headers, noindex coherence, `/profile/`
   noindex, `/community/` indexable, 228-URL sitemap excluding `/profile/`,
   123 crawled links, renders at 390 and 1440 px, dark toggle, job-language
-  filter and the two-language header menu).
-- **The 1.9.0 hero shows one traveller, not two.** Image generation was
-  unavailable (no credits), so the owner-supplied AI composite is reused. This is
-  the one known visual-fidelity gap against the reference design.
+  filter and the two-language header menu). 2.0.0 had not been deployed when this
+  was written.
+- **Google sign-in is implemented but not production-tested.** No Firebase
+  project exists, so the popup round trip has never run against Google. Both
+  build states are verified locally (disabled button + no SDK request when
+  unconfigured; config JSON + enabled button when configured). Owner checklist:
+  `docs/AUTH_SETUP.md`.
+- **The hero shows one traveller, not two.** Image generation was unavailable (no
+  credits), so the owner-supplied AI composite is reused. This is the one known
+  visual-fidelity gap against the reference design.
 - **`/en/*` is a redirect, not a route.** `vercel.json` sends those URLs to the
   unprefixed path with a 301; `astro preview` therefore 404s on them locally.
 - Visual QA is Chromium-first; `qa:cross` covers Firefox and WebKit, but real
@@ -408,11 +434,10 @@ Still unverified or unfinished:
   article with an explicit notice, and the "Bengali only" badge only appears then.
 - 3 real Canada jobs and 12 demo records are public. Demo records carry a visible
   demo label and never emit `JobPosting`.
-- 4 of the 7 regions (North America, Oceania, Africa, Latin America) have no
-  region photograph yet and render the navy globe panel.
+- **All 7 regions now have a photograph** (2.0.0 added North America, Oceania,
+  Africa and Latin America). **9 of 61 country pages** have one; the other 52
+  render the fallback panel, because no licence-clear image was found for them.
 - Community has no WhatsApp/Telegram link yet; the cards say "Coming Soon".
-- There are no accounts: `/profile/` is a static, `noindex` page that explains
-  this — it stores nothing and has no login.
 - The CSP still contains `'unsafe-inline'`; do not describe the site as
   security-certified.
 - `npm audit` reports 5 build-time advisories (documented in

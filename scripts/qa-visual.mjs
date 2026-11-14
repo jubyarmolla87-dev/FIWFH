@@ -131,8 +131,11 @@ async function inspect(page) {
       }
     }
 
+    /* An image that has no `src` yet — the profile avatar before a Google
+       account is known — never requests anything and is hidden, so it is not a
+       broken image. A hidden image that *does* have a src is still checked. */
     const brokenImages = Array.from(document.images)
-      .filter((img) => img.complete && img.naturalWidth === 0)
+      .filter((img) => img.getAttribute('src') && img.complete && img.naturalWidth === 0)
       .map((img) => img.getAttribute('src'));
 
     const imagesWithoutAlt = Array.from(document.images).filter((img) => !img.hasAttribute('alt')).length;

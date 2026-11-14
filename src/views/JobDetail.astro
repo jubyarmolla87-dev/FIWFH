@@ -389,6 +389,11 @@ const jsonLd = structuredDataEligible
             <li>{t(lang, 'job.applyStep4')}</li>
           </ol>
 
+          <div class="not-agency">
+            <p class="not-agency-title">{t(lang, 'job.notAgencyTitle')}</p>
+            <p class="not-agency-text">{t(lang, 'job.notAgencyText')}</p>
+          </div>
+
           {d.applicationNote && (
             <p class="small muted">{lang === 'en' ? d.applicationNote.en : d.applicationNote.bn}</p>
           )}

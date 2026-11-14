@@ -7,16 +7,21 @@ feature that the architecture cannot deliver.
 
 | Limitation | Why | Workaround if ever needed |
 |---|---|---|
-| User accounts / login | No backend, no database | Would require a real backend + auth provider |
+| Server-side authorisation | No backend; auth is client-side only | Would require a real backend that verifies the Firebase ID token |
 | Saved jobs synced across devices | No storage server | Browser `localStorage` only (not implemented) |
 | CV upload / storage | Deliberate policy decision + no storage | None — never add |
 | Live job search API | Static output | Rebuild on content change (current model) |
-| Employer self-service posting | No auth, no moderation queue | Would need a backend + moderation |
+| Employer self-service posting | No moderation queue | Would need a backend + moderation |
 | Payments / sponsored checkout | No backend, and out of scope for v1 | Featured listings can be added manually as content |
 | Real-time chat | No server | Email / Telegram link |
 | AI assistant | Deliberate removal (hallucination + cost) | Human reply by email |
 | Automatic job discovery | Deliberate removal (accuracy + legal risk) | Manual research + human approval |
-| Password-protected pages | Static hosting | Cloudflare Access (paid/free tier limits) |
+| Password-protected pages | Static hosting; Google is the only provider | Cloudflare Access (paid/free tier limits) |
+
+Google sign-in (`/profile/`, v2.0.0) is Firebase Authentication on the client. It
+proves *who is looking at their own page*; it does not protect anything. If a
+future feature needs private data, verify the Firebase ID token on a server
+before returning that data — hiding a control in the browser is not security.
 
 ## Constraints that matter in practice
 
@@ -42,8 +47,8 @@ feature that the architecture cannot deliver.
 
 ## Testing gaps
 
-- **Visual testing is Chromium-first.** `npm run qa:visual` renders 237 pages
-  (16 page types at 8 widths × 3 languages, light and dark), and
+- **Visual testing is Chromium-first.** `npm run qa:visual` renders 158 page
+  combinations (16 page types at 8 widths × 2 languages, light and dark), and
   `npm run qa:interaction` clicks through the theme toggle, the header language
   menu and the job filters. `npm run qa:cross` repeats 54 of those renders in
   Firefox and WebKit. Real phones and screen readers have still not been tested.
@@ -54,20 +59,45 @@ feature that the architecture cannot deliver.
   There is no translation engine and none is planned.
 - Lighthouse scores have not been measured here. Run Lighthouse against
   `npm run preview` before claiming any performance number.
-- `npm run qa:live` audits the deployed URL (28 checks) and must be re-run after
+- `npm run qa:live` audits the deployed URL (32 checks) and must be re-run after
   every deploy; a green local build does not prove a correct deployment.
+- **Google sign-in has no automated end-to-end test.** An OAuth round trip cannot
+  be scripted without a real Google account and a real Firebase project, so the
+  flow is covered by source-level guards (`tests/auth.test.mjs`) and by two manual
+  build inspections. The owner must run the eight-step check in
+  `docs/AUTH_SETUP.md` §7 before the feature is called working.
+
+## v2.0.0-specific limitations
+
+- **All seven regions have a photograph, but only 9 of 61 countries do.** The
+  other 52 country pages render the fallback panel. Filling them needs a
+  licence-clear source per country or an owner-supplied asset; borrowing another
+  country's picture or inventing a URL was rejected.
+- **The hero photograph still shows one traveller.** Image generation was
+  unavailable, so the owner-supplied AI composite is kept; the caption and alt
+  text call it an illustration.
+- **Google sign-in is implemented, not production-tested.** See the testing gap
+  above and `docs/AUTH_SETUP.md`.
+- **The CSP now allows more origins than before** — the Firebase auth endpoints,
+  `apis.google.com`, `www.gstatic.com`, `accounts.google.com` (frame) and
+  `*.googleusercontent.com` (avatar). That is the minimum the popup flow needs,
+  and it is still a permissive policy: `'unsafe-inline'` remains, so do not
+  describe the site as security-certified.
+- **The header keeps one "My profile" entry.** The owner's structure lock forbids
+  adding a nav item or an account menu, so the header shows no signed-in state;
+  the Google name lives on `/profile/` only.
 
 ## v1.8.0-specific limitations
 
-- **Four of the seven regions have no photograph.** `regionPhoto()` returns
-  `undefined` for North America, Oceania, Africa and Latin America, so those pages
-  show a navy globe panel. The alternative — reusing another region's photo — was
-  rejected on purpose.
+- ~~**Four of the seven regions have no photograph.**~~ Fixed in 2.0.0: all seven
+  regions now have their own CC0 photograph. `regionPhoto()` still returns
+  `undefined` for a region added without an asset, so the navy globe panel remains
+  the honest fallback.
 - **Community has no WhatsApp or Telegram link yet.** `src/data/community.ts`
   holds `null` URLs and the cards say "Coming Soon". No link will be invented.
-- **There are no accounts.** `/profile/` is a static, `noindex` page that explains
-  this. It has no login, no saved jobs and no form that stores data, so "My
-  Profile" is a label, not a feature.
+- ~~**There are no accounts.**~~ Changed in 2.0.0: `/profile/` now has a real
+  Google sign-in through Firebase. It still has no saved jobs and no form that
+  stores data.
 - **The CSP still allows `'unsafe-inline'`.** Astro's inlined theme script and
   styles require it today. Do not describe the site as security-certified or as
   having a strict CSP.

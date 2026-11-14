@@ -328,9 +328,9 @@ async function menuChecks(browser) {
   const trigger = page.locator('[data-lang-menu-open]');
   check('the header carries the language button', (await trigger.count()) === 1);
   check(
-    'the button is closed and labelled in the current language',
+    'the button names the control and the language being read',
     (await page.getAttribute('[data-lang-menu-open]', 'aria-expanded')) === 'false' &&
-      (await trigger.innerText()).trim() === 'Language',
+      /^Language\s*:?\s*English$/.test((await trigger.innerText()).replace(/\s+/g, ' ').trim()),
     (await trigger.innerText()).replace(/\s+/g, ' ').trim(),
   );
 
@@ -407,7 +407,9 @@ async function menuChecks(browser) {
   );
   check(
     'the Bengali page labels the button in Bengali',
-    (await page.innerText('[data-lang-menu-open]')).trim() === 'ভাষা',
+    /^ভাষা\s*:?\s*বাংলা$/.test(
+      (await page.innerText('[data-lang-menu-open]')).replace(/\s+/g, ' ').trim(),
+    ),
     (await page.innerText('[data-lang-menu-open]')).replace(/\s+/g, ' ').trim(),
   );
 
@@ -462,8 +464,10 @@ async function navChecks(browser) {
     items.filter((i) => i.active).map((i) => i.label).join(','),
   );
 
+  /* Design 2 draws the navy bar as a rounded panel inset from the page edges,
+     so the gradient lives on `.header-nav-inner`, not on `.header-nav`. */
   const bar = await page.evaluate(() => {
-    const nav = document.querySelector('.header-nav');
+    const nav = document.querySelector('.header-nav-inner');
     return nav ? getComputedStyle(nav).backgroundImage : '';
   });
   check('the navigation bar is a navy gradient, not the page background', /gradient/.test(bar), bar.slice(0, 80));

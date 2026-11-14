@@ -18,6 +18,10 @@
 | `regions/region-middle-east` | Dubai city skyline | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5905208/dubai-city-skyline-free-public-domain-cc0-photo) | Middle East region card and region page header. |
 | `regions/region-europe` | Warsaw skyline, Poland | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5917396/photo-image-public-domain-free-city) | Europe region card and region page header. |
 | `regions/region-asia` | Singapore skyline | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5915024/photo-image-public-domain-free-city) | Asia region card and region page header. |
+| `regions/region-north-america` | Toronto skyline, Ontario, Canada | Peter Glyn | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toronto_Skyline,_Ontario_Canada.jpg) | North America region card and region page header. |
+| `regions/region-oceania` | Auckland skyline and harbour, New Zealand | Daderot | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skyline_-_Auckland,_NZ_-_DSC07092.jpg) | Oceania region card and region page header. |
+| `regions/region-africa` | Cape Town City Hall and Table Mountain, South Africa | lumoplank | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cape_Town,_assorted_-_CapeTown4059.jpg) | Africa region card and region page header. |
+| `regions/region-latin-america` | Downtown São Paulo skyline, Brazil | Wilfredor | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Avenue_and_the_downtown_skyline_of_Sao_Paulo.jpg) | Latin America region card and region page header. |
 | `sectors/sector-construction` | Construction site worker | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5927506/photo-image-public-domain-construction-free) | Construction sector card. |
 | `sectors/sector-welding` | Welder crafting metal sparks | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5969941/welder) | Welding sector card. |
 | `sectors/sector-manufacturing` | Factory production line | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/5964269/free-public-domain-cc0-photo) | Manufacturing sector card. |
@@ -59,14 +63,6 @@
 থাকে, তাই সরাসরি পরিবেশন হয় না। WebP ভ্যারিয়েন্ট তৈরি হয় `node scripts/encode-hero.mjs`
 দিয়ে। `scripts/fetch-images.mjs` এই ছবিটি জানে না, তাই ওই স্ক্রিপ্ট চালালেও হিরো
 ওভাররাইট হয় না।
-
-**v1.9.0 নোট:** নতুন ডিজাইনের রেফারেন্সে **দুইজন তরুণ ভ্রমণকারী** ছিলেন, কিন্তু এই
-রিলিজে নতুন ছবি তৈরি করা যায়নি — ইমেজ-জেনারেশন অ্যাকাউন্টে ক্রেডিট ছিল না। তাই
-একই মালিক-সরবরাহকৃত কম্পোজিট পুনরায় ব্যবহার করা হয়েছে, যেখানে **একজন** ভ্রমণকারী
-আছেন (ল্যান্ডমার্ক, বিমান ও ফ্লাইট-পাথ একই)। এটি লেআউট বাগ নয়, বরং রেফারেন্সের
-সঙ্গে একটি জ্ঞাত ভিজ্যুয়াল-মিলের ঘাটতি; ছবির Alt টেক্সট ও ক্যাপশন একজন ভ্রমণকারীই
-বলে। ভবিষ্যতে দুই-ভ্রমণকারীর ছবি যোগ করলে `assets/source/`-এ রেখে
-`node scripts/encode-hero.mjs` চালালেই যথেষ্ট।
 
 ## পতাকা (Flags)
 
@@ -120,30 +116,6 @@
 | `flags/th.svg` | Thailand | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
 | `flags/tr.svg` | Türkiye | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
 | `flags/vn.svg` | Vietnam | `scripts/make-flags.mjs` (hand-drawn geometry) | Public domain (national flag artwork) | Country flag badge |
-| `flags/gb.png` | United Kingdom | [flagcdn.com](https://flagcdn.com/) `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/es.png` | Spain | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/pt.png` | Portugal | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/sk.png` | Slovakia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/si.png` | Slovenia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/mt.png` | Malta | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/lu.png` | Luxembourg | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/is.png` | Iceland | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/ee.png` | Estonia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/bg.png` | Bulgaria | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/cy.png` | Cyprus | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/ca.png` | Canada | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/us.png` | United States | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/bn.png` | Brunei | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/hk.png` | Hong Kong | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/tw.png` | Taiwan | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/kz.png` | Kazakhstan | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/au.png` | Australia | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/nz.png` | New Zealand | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/mu.png` | Mauritius | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/sc.png` | Seychelles | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/za.png` | South Africa | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/cl.png` | Chile | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
-| `flags/pa.png` | Panama | flagcdn.com `w160` | Public domain (national flag artwork) | Country flag badge (v1.8.0) |
 
 ## নিজে তৈরি করা SVG ইলাস্ট্রেশন
 
