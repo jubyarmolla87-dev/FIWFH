@@ -11,6 +11,8 @@ occupation:
 sector: hotel-restaurant
 region: north-america
 country: canada
+workRoute: canada-tfwp
+workCategory: hospitality
 city:
   bn: "বার্নাবি, ব্রিটিশ কলাম্বিয়া"
   en: "Burnaby, British Columbia"

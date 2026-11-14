@@ -296,16 +296,18 @@ async function filterChecks(browser) {
   const first = page.locator('a[data-language]').first();
   check('the homepage shows popular-language cards', (await first.count()) > 0);
   const code = await first.getAttribute('data-language');
-  const label = (await first.innerText()).replace(/\s+/g, ' ').trim();
-  const expected = Number((label.match(/(\d+)/) ?? [])[1]);
   await first.click();
   await page.waitForLoadState('load');
   const landed = await page.evaluate(() => location.pathname + location.search);
   const cardCount = await visibleCards(page);
+  /* The card deliberately prints no job count (in demo mode those numbers came
+     from DEMO records), so the check is that the link opens the language filter
+     and that the filtered page either lists jobs or shows its empty state. */
+  const emptyState = await page.locator('.empty-state').count();
   check(
     `a homepage card for "${code}" opens the filtered list`,
-    landed.includes(`language=${code}`) && cardCount === expected,
-    `${landed} cards=${cardCount} expected=${expected}`,
+    landed.includes(`language=${code}`) && (cardCount > 0 || emptyState > 0),
+    `${landed} cards=${cardCount} empty=${emptyState}`,
   );
 
   await context.close();

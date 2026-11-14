@@ -361,6 +361,26 @@ export const PHOTOS: Record<string, Photo> = {
       en: 'Seoul skyline along the Han River',
     },
   },
+  'country-canada': {
+    id: 'country-canada',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'পার্লামেন্ট হিল থেকে দেখা অটোয়ার শহরকেন্দ্রের আকাশরেখা',
+      en: 'Downtown Ottawa skyline seen from Parliament Hill',
+    },
+  },
+  'country-united-kingdom': {
+    id: 'country-united-kingdom',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: 'অক্সফোর্ডের হার্টফোর্ড কলেজের ‘ব্রিজ অব সাইস’ সেতু',
+      en: 'The Bridge of Sighs at Hertford College, Oxford',
+    },
+  },
 };
 
 /** Photograph used by each sector card, by sector id. */
@@ -397,9 +417,9 @@ const REGION_PHOTOS: Record<string, string> = {
 /**
  * Destination cards on the homepage, by country id.
  *
- * Only the nine promoted destinations have a photograph. Every other country
+ * Only the eleven promoted destinations have a photograph. Every other country
  * simply has no card on the homepage, so there is no fallback: a card is only
- * rendered for a country that is listed here, which keeps nine different
+ * rendered for a country that is listed here, which keeps eleven different
  * photographs from being replaced by one repeated stock image.
  */
 const COUNTRY_PHOTOS: Record<string, string> = {
@@ -412,6 +432,8 @@ const COUNTRY_PHOTOS: Record<string, string> = {
   germany: 'country-germany',
   japan: 'country-japan',
   'south-korea': 'country-south-korea',
+  canada: 'country-canada',
+  'united-kingdom': 'country-united-kingdom',
 };
 
 /** Guide illustrations, by guide slug. */

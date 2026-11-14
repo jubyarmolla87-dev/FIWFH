@@ -24,6 +24,8 @@ const ROUTES = [
   ['/bn/jobs/', 'jobs · bn'],
   ['/jobs/demo-caregiver-germany/', 'job detail'],
   ['/countries/germany/', 'country'],
+  ['/countries/germany/routes/ausbildung/', 'work route'],
+  ['/bn/countries/canada/routes/tfwp/', 'work route · bn'],
   ['/guides/', 'guides index'],
   ['/guides/04-scam-signs/', 'guide · en'],
 ];

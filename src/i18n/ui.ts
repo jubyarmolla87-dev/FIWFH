@@ -241,7 +241,7 @@ const D = {
     'কোনো বিজ্ঞপ্তি কতটা যাচাই করা, দেখে নিন।',
     'See how a listing is checked before you trust it.',
   ],
-  'home.destTitle': ['জনপ্রিয় দেশ', 'Popular countries'],
+  'home.destTitle': ['জনপ্রিয় গন্তব্য', 'Popular Job Destinations'],
   'home.destSub': [
     'রেজিস্ট্রিতে থাকা দেশ, পতাকা ও কাজের ভাষাসহ। ক্রমটি সম্পাদকীয়, চাহিদার র‌্যাঙ্কিং নয়।',
     'Registry countries with flag, working languages and a full profile. The order is editorial, not a demand ranking.',
@@ -329,6 +329,11 @@ const D = {
   'page.sectorsHere': ['এই দেশে যেসব পেশা আছে', 'Sectors in this country'],
   'page.languagesHere': ['কাজে যে ভাষা লাগে', 'Languages for work'],
   'page.officialSources': ['সরকারি সোর্স', 'Official sources'],
+  'page.workRoutes': ['কর্মপথ ও ভিসা', 'Work routes and visa paths'],
+  'page.researchRequired': ['তথ্য যাচাই বাকি', 'Research required'],
+  'route.noOpenJobs': ['এখন কোনো খোলা চাকরি নেই', 'No open job right now'],
+  'job.workRoute': ['কর্মপথ', 'Work route'],
+  'job.workCategory': ['কর্মপথের কাজের ধরন', 'Job category on this route'],
   'page.relatedGuides': ['সম্পর্কিত গাইড', 'Related guides'],
   'page.countryCode': ['দেশ কোড', 'Country code'],
   'page.coveredCountries': ['আমরা যেসব দেশ কভার করি', 'Countries covered'],
@@ -462,24 +467,25 @@ const D = {
     'Salary, requirements, visa route and where to apply — in one place, with the original source linked. No agency fee, no guesswork.',
   ],
   'home.heroTrustSources': ['যাচাই করা সোর্স', 'Verified Sources'],
-  'home.heroTrustGuides': ['ধাপে ধাপে গাইড', 'Step-by-Step Guides'],
-  'home.heroTrustGlobal': ['বিশ্বজুড়ে সুযোগ', 'Global Opportunities'],
-  'home.heroTrustFree': ['সম্পূর্ণ ফ্রি', '100% Free'],
+  'home.heroTrustGuides': ['বাংলাদেশিদের জন্য সহায়ক গাইড', 'Bangladeshi-Friendly Guides'],
+  'home.heroTrustFree': ['সবার জন্য ফ্রি ও উন্মুক্ত', 'Free & Open for All'],
+  'home.heroCtaJobs': ['এখনই চাকরি খুঁজুন', 'Find Jobs Now'],
+  'home.heroCtaGuide': ['আবেদনের গাইড', 'Application Guide'],
   'home.heroSearchPlaceholder': ['চাকরি, গাইড বা দেশ খুঁজুন…', 'Search jobs, guides, countries…'],
   'home.heroCategory': ['ক্যাটাগরি', 'Category'],
   'home.heroAllCategories': ['সব ক্যাটাগরি', 'All categories'],
   'home.heroChips': ['জনপ্রিয় খোঁজ', 'Popular searches'],
-  'home.featureJobs': ['চাকরি খুঁজুন', 'Find Jobs'],
+  'home.featureJobs': ['চাকরি দেখুন', 'Browse Jobs'],
   'home.featureJobsText': [
     'দেশ, পেশা ও ভাষা অনুযায়ী ফিল্টার করা যাচাই করা বিজ্ঞপ্তি।',
     'Checked listings, filtered by country, occupation and language.',
   ],
-  'home.featureGuides': ['ক্যারিয়ার গাইড', 'Career Guides'],
+  'home.featureGuides': ['গাইড ও রিসোর্স', 'Guides & Resources'],
   'home.featureGuidesText': [
     'খরচ, কাগজপত্র ও প্রক্রিয়া — ধাপে ধাপে লেখা গাইড।',
     'Costs, documents and procedures, written step by step.',
   ],
-  'home.featureVisa': ['ভিসা ও অভিবাসন', 'Visa & Migration'],
+  'home.featureVisa': ['ভিসা ও অভিবাসন', 'Visa & Immigration'],
   'home.featureVisaText': [
     'ভিসার ধরন, ওয়ার্ক পারমিট ও অনুমোদিত পথ।',
     'Visa types, work permits and the lawful pathways.',
@@ -494,6 +500,12 @@ const D = {
     'প্রশ্ন করুন, অভিজ্ঞতা ভাগ করুন — গ্রুপ লিংক আসলে যোগ হবে।',
     'Ask questions and share experience — real group links when they exist.',
   ],
+  'home.featureSupport': ['FIWFH-কে সহায়তা করুন', 'Support FIWFH'],
+  'home.featureSupportText': [
+    'সাইটটি ফ্রি এবং কোনো ডোনেশন নেওয়া হয় না। ভুল তথ্য রিপোর্ট করা বা যাচাই করা বিজ্ঞপ্তি শেয়ার করাই সবচেয়ে বড় সহায়তা।',
+    'The site is free and takes no donations. Reporting wrong information or sharing a verified listing is the best help.',
+  ],
+  'home.supportTag': ['ডোনেশন নেই', 'No donations'],
   'home.stepFind': ['সুযোগ খুঁজুন', 'Find Opportunities'],
   'home.stepFindText': [
     'দেশ, পেশা বা ভাষা দিয়ে যাচাই করা বিজ্ঞপ্তি খুঁজুন।',
@@ -516,6 +528,78 @@ const D = {
   ],
   'home.regionsLede': ['অঞ্চল বেছে নিন', 'Or start from a region'],
   'home.communitySoon': ['শীঘ্রই আসছে', 'Coming soon'],
+
+  // ------------------------------------------------------------ work routes
+  // The middle layer between a country and its jobs. Labels here are shared by
+  // the route page, the country panel, the job chips and the category page, so
+  // one wording change reaches every surface.
+  'route.kicker': ['কর্মপথ', 'Work route'],
+  'route.kindLabel': ['ধরন', 'Route type'],
+  'route.kind.work-visa': ['ওয়ার্ক ভিসা', 'Work visa'],
+  'route.kind.employer-sponsored': ['নিয়োগকর্তা-স্পনসরকৃত', 'Employer-sponsored'],
+  'route.kind.training-programme': ['প্রশিক্ষণ কর্মসূচি', 'Training programme'],
+  'route.kind.volunteer-service': ['স্বেচ্ছাসেবা', 'Volunteer service'],
+  'route.kind.points-based': ['পয়েন্ট-ভিত্তিক', 'Points-based'],
+  'route.nature': ['এই কর্মপথটি কী', 'What this route is'],
+  'route.eligibility': ['কে আবেদন করতে পারেন', 'Who can apply'],
+  'route.education': ['শিক্ষাগত যোগ্যতা', 'Education'],
+  'route.language': ['ভাষার প্রয়োজন', 'Language'],
+  'route.age': ['বয়স', 'Age'],
+  'route.salary': ['বেতন', 'Pay'],
+  'route.permit': ['ভিসা ও পারমিট', 'Visa and permit'],
+  'route.steps': ['আবেদনের ধাপ', 'Application process'],
+  'route.categories': ['এই কর্মপথের কাজের ধরন', 'Job categories on this route'],
+  'route.categoryJobs': ['এই ধরনের যাচাইকৃত চাকরি', 'Verified jobs in this category'],
+  'route.jobsTitle': ['এই কর্মপথে যাচাইকৃত চাকরি', 'Verified jobs on this route'],
+  'route.jobsSub': [
+    'শুধু সেই বিজ্ঞপ্তিগুলো দেখানো হচ্ছে যেগুলো এই কর্মপথের সঙ্গে মিলিয়ে যাচাই করা হয়েছে এবং এখনো খোলা।',
+    'Only listings checked against this route and still open are shown.',
+  ],
+  'route.noJobs': [
+    'এই কর্মপথে এখন কোনো যাচাইকৃত চাকরি খোলা নেই। নতুন বিজ্ঞপ্তি যাচাই হলে এখানে দেখা যাবে — জায়গা ভরাতে কোনো ভুয়া চাকরি যোগ করা হয় না।',
+    'No verified vacancy is open on this route right now. Checked listings appear here when they exist — no fake jobs are added to fill the space.',
+  ],
+  'route.sources': ['সরকারি তথ্যসূত্র', 'Official information'],
+  'route.sourcesNote': [
+    'প্রতিটি লিংক সংশ্লিষ্ট সরকারি পোর্টালে নিয়ে যায়। ফি, বেতনসীমা ও সময়সীমা বদলায়, তাই আবেদনের আগে সর্বশেষ সংখ্যা সেখানেই দেখুন।',
+    'Every link opens the relevant government portal. Fees, salary thresholds and deadlines change, so check the latest figures there before applying.',
+  ],
+  'route.warnings': ['আবেদনের আগে জেনে নিন', 'Before you apply'],
+  'route.lastChecked': ['কর্মপথের তথ্য যাচাই', 'Route checked'],
+  'route.countryRoutes': ['এই দেশের কর্মপথ ও ভিসা', 'Work routes and visa paths in this country'],
+  'route.countryRoutesSub': [
+    'শুধু সেই কর্মপথগুলো দেখানো হয় যেগুলোর সরকারি সোর্স যাচাই করা হয়েছে। একটি বেছে নিলে যোগ্যতা, পারমিট ও সেই পথের চাকরি দেখা যাবে।',
+    'Only routes whose official sources have been checked are listed. Open one to see eligibility, the permit and the jobs on that path.',
+  ],
+  'route.viewRoute': ['কর্মপথ দেখুন', 'View route'],
+  'route.researchTitle': [
+    'এই দেশের কর্মপথ এখনো যাচাই করা হয়নি',
+    'Work routes for this country are not verified yet',
+  ],
+  'route.researchBody': [
+    'আমরা এই দেশের ভিসা বা ওয়ার্ক পারমিটের ধরন এখনো সরকারি সোর্সে যাচাই করিনি। তাই এখানে কোনো ভিসার নাম অনুমান করে লেখা হয়নি।',
+    'We have not yet checked this country’s visa or work-permit categories against an official source, so no visa name is guessed here.',
+  ],
+  'route.researchNote': [
+    'নিচের সরকারি সোর্স থেকে নিজে দেখতে পারেন, অথবা আমাদের কাছে যাচাই করা লিংক পাঠাতে পারেন।',
+    'You can check the official sources below yourself, or send us a verified link.',
+  ],
+  'route.otherRoutes': ['এই দেশের অন্য কর্মপথ', 'Other routes in this country'],
+  'route.backToCountry': ['দেশের পাতা', 'Country page'],
+  'route.policy': [
+    'FIWFH কোনো এজেন্সি নয়, কোনো ফি নেয় না এবং চাকরি বা ভিসার নিশ্চয়তা দেয় না। আবেদন সবসময় মূল নিয়োগকর্তা বা সরকারি সোর্সে।',
+    'FIWFH is not an agency, charges no fee and guarantees no job or visa. Always apply through the original employer or official source.',
+  ],
+  'route.categoryKicker': ['কাজের ধরন', 'Job category'],
+  'route.categoryJobsSub': [
+    'এই ধরনের কাজের যে বিজ্ঞপ্তিগুলো এই কর্মপথের সঙ্গে যাচাই করা হয়েছে এবং এখনো খোলা আছে।',
+    'Listings in this category that were checked against this route and are still open.',
+  ],
+  'route.categoryEmpty': [
+    'এই ধরনের কাজের কোনো যাচাইকৃত বিজ্ঞপ্তি এখন খোলা নেই।',
+    'No verified listing in this category is open right now.',
+  ],
+  'route.openJobs': ['খোলা চাকরি', 'Open jobs'],
 
   // -------------------------------------------------------- language drawer
   'drawer.languageTitle': ['ভাষা বেছে নিন', 'Choose a language'],
@@ -726,6 +810,26 @@ export type JobType = keyof typeof JOB_TYPE_KEYS;
 export function jobTypeLabel(lang: Lang, id: string): string {
   const key = (JOB_TYPE_KEYS as Record<string, UIKey | undefined>)[id];
   return key ? t(lang, key) : id;
+}
+
+/**
+ * Work-route kind labels ("Work visa", "Volunteer service" …).
+ *
+ * Kept here for the same reason as job types: one table, one fallback. The raw
+ * id is returned when a new kind has no label yet, so a route can never render
+ * an empty badge.
+ */
+const ROUTE_KIND_KEYS = {
+  'work-visa': 'route.kind.work-visa',
+  'employer-sponsored': 'route.kind.employer-sponsored',
+  'training-programme': 'route.kind.training-programme',
+  'volunteer-service': 'route.kind.volunteer-service',
+  'points-based': 'route.kind.points-based',
+} as const satisfies Record<string, UIKey>;
+
+export function routeKindLabel(lang: Lang, kind: string): string {
+  const key = (ROUTE_KIND_KEYS as Record<string, UIKey | undefined>)[kind];
+  return key ? t(lang, key) : kind;
 }
 
 /* ------------------------------------------------------------------ counts */

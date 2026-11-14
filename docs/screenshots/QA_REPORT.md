@@ -9,21 +9,21 @@ of the built site — no result here is estimated.
 - Themes: light (all pages) and dark (home, jobs, job detail, guide article)
 - Body-text contrast is measured against the page background; anything below
   4.5:1 is reported as a problem.
-- Renders checked: **158**
+- Renders checked: **182**
 - Renders with a problem: **0**
 
 ## Results
 
 | Page | Theme | Lang | Width | HTTP | Horizontal overflow | Text contrast | Images | Console errors | Failed requests | Screenshot |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Homepage | light | en | 360px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-360.png` |
-| Homepage | light | en | 375px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-375.png` |
-| Homepage | light | en | 390px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-390.png` |
-| Homepage | light | en | 414px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-414.png` |
-| Homepage | light | en | 768px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-768.png` |
-| Homepage | light | en | 1024px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-1024.png` |
-| Homepage | light | en | 1280px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-1280.png` |
-| Homepage | light | en | 1440px | 200 | no | 14.74 | 85 | 0 | 0 | `home-en-1440.png` |
+| Homepage | light | en | 360px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-360.png` |
+| Homepage | light | en | 375px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-375.png` |
+| Homepage | light | en | 390px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-390.png` |
+| Homepage | light | en | 414px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-414.png` |
+| Homepage | light | en | 768px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-768.png` |
+| Homepage | light | en | 1024px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-1024.png` |
+| Homepage | light | en | 1280px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-1280.png` |
+| Homepage | light | en | 1440px | 200 | no | 14.74 | 88 | 0 | 0 | `home-en-1440.png` |
 | Jobs directory | light | en | 360px | 200 | no | 14.74 | 72 | 0 | 0 | `jobs-en-360.png` |
 | Jobs directory | light | en | 768px | 200 | no | 14.74 | 72 | 0 | 0 | `jobs-en-768.png` |
 | Jobs directory | light | en | 1440px | 200 | no | 14.74 | 72 | 0 | 0 | `jobs-en-1440.png` |
@@ -36,9 +36,18 @@ of the built site — no result here is estimated.
 | Country page | light | en | 360px | 200 | no | 14.74 | 60 | 0 | 0 | `country-en-360.png` |
 | Country page | light | en | 768px | 200 | no | 14.74 | 60 | 0 | 0 | `country-en-768.png` |
 | Country page | light | en | 1440px | 200 | no | 14.74 | 60 | 0 | 0 | `country-en-1440.png` |
-| Country page (new region) | light | en | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `country-new-en-360.png` |
-| Country page (new region) | light | en | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `country-new-en-768.png` |
-| Country page (new region) | light | en | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `country-new-en-1440.png` |
+| Country page (new region) | light | en | 360px | 200 | no | 14.74 | 62 | 0 | 0 | `country-new-en-360.png` |
+| Country page (new region) | light | en | 768px | 200 | no | 14.74 | 62 | 0 | 0 | `country-new-en-768.png` |
+| Country page (new region) | light | en | 1440px | 200 | no | 14.74 | 62 | 0 | 0 | `country-new-en-1440.png` |
+| Country page (work routes not verified) | light | en | 360px | 200 | no | 14.74 | 58 | 0 | 0 | `country-research-en-360.png` |
+| Country page (work routes not verified) | light | en | 768px | 200 | no | 14.74 | 58 | 0 | 0 | `country-research-en-768.png` |
+| Country page (work routes not verified) | light | en | 1440px | 200 | no | 14.74 | 58 | 0 | 0 | `country-research-en-1440.png` |
+| Work route page | light | en | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `route-en-360.png` |
+| Work route page | light | en | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `route-en-768.png` |
+| Work route page | light | en | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `route-en-1440.png` |
+| Work route category page | light | en | 360px | 200 | no | 14.74 | 59 | 0 | 0 | `route-category-en-360.png` |
+| Work route category page | light | en | 768px | 200 | no | 14.74 | 59 | 0 | 0 | `route-category-en-768.png` |
+| Work route category page | light | en | 1440px | 200 | no | 14.74 | 59 | 0 | 0 | `route-category-en-1440.png` |
 | Region page (Middle East) | light | en | 360px | 200 | no | 14.74 | 70 | 0 | 0 | `region-en-360.png` |
 | Region page (Middle East) | light | en | 768px | 200 | no | 14.74 | 70 | 0 | 0 | `region-en-768.png` |
 | Region page (Middle East) | light | en | 1440px | 200 | no | 14.74 | 70 | 0 | 0 | `region-en-1440.png` |
@@ -69,14 +78,14 @@ of the built site — no result here is estimated.
 | Contact page | light | en | 360px | 200 | no | 14.74 | 57 | 0 | 0 | `contact-en-360.png` |
 | Contact page | light | en | 768px | 200 | no | 14.74 | 57 | 0 | 0 | `contact-en-768.png` |
 | Contact page | light | en | 1440px | 200 | no | 14.74 | 57 | 0 | 0 | `contact-en-1440.png` |
-| Homepage | light | bn | 360px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-360.png` |
-| Homepage | light | bn | 375px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-375.png` |
-| Homepage | light | bn | 390px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-390.png` |
-| Homepage | light | bn | 414px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-414.png` |
-| Homepage | light | bn | 768px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-768.png` |
-| Homepage | light | bn | 1024px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-1024.png` |
-| Homepage | light | bn | 1280px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-1280.png` |
-| Homepage | light | bn | 1440px | 200 | no | 14.74 | 85 | 0 | 0 | `home-bn-1440.png` |
+| Homepage | light | bn | 360px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-360.png` |
+| Homepage | light | bn | 375px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-375.png` |
+| Homepage | light | bn | 390px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-390.png` |
+| Homepage | light | bn | 414px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-414.png` |
+| Homepage | light | bn | 768px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-768.png` |
+| Homepage | light | bn | 1024px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-1024.png` |
+| Homepage | light | bn | 1280px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-1280.png` |
+| Homepage | light | bn | 1440px | 200 | no | 14.74 | 88 | 0 | 0 | `home-bn-1440.png` |
 | Jobs directory | light | bn | 360px | 200 | no | 14.74 | 72 | 0 | 0 | `jobs-bn-360.png` |
 | Jobs directory | light | bn | 768px | 200 | no | 14.74 | 72 | 0 | 0 | `jobs-bn-768.png` |
 | Jobs directory | light | bn | 1440px | 200 | no | 14.74 | 72 | 0 | 0 | `jobs-bn-1440.png` |
@@ -89,9 +98,18 @@ of the built site — no result here is estimated.
 | Country page | light | bn | 360px | 200 | no | 14.74 | 60 | 0 | 0 | `country-bn-360.png` |
 | Country page | light | bn | 768px | 200 | no | 14.74 | 60 | 0 | 0 | `country-bn-768.png` |
 | Country page | light | bn | 1440px | 200 | no | 14.74 | 60 | 0 | 0 | `country-bn-1440.png` |
-| Country page (new region) | light | bn | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `country-new-bn-360.png` |
-| Country page (new region) | light | bn | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `country-new-bn-768.png` |
-| Country page (new region) | light | bn | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `country-new-bn-1440.png` |
+| Country page (new region) | light | bn | 360px | 200 | no | 14.74 | 62 | 0 | 0 | `country-new-bn-360.png` |
+| Country page (new region) | light | bn | 768px | 200 | no | 14.74 | 62 | 0 | 0 | `country-new-bn-768.png` |
+| Country page (new region) | light | bn | 1440px | 200 | no | 14.74 | 62 | 0 | 0 | `country-new-bn-1440.png` |
+| Country page (work routes not verified) | light | bn | 360px | 200 | no | 14.74 | 58 | 0 | 0 | `country-research-bn-360.png` |
+| Country page (work routes not verified) | light | bn | 768px | 200 | no | 14.74 | 58 | 0 | 0 | `country-research-bn-768.png` |
+| Country page (work routes not verified) | light | bn | 1440px | 200 | no | 14.74 | 58 | 0 | 0 | `country-research-bn-1440.png` |
+| Work route page | light | bn | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `route-bn-360.png` |
+| Work route page | light | bn | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `route-bn-768.png` |
+| Work route page | light | bn | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `route-bn-1440.png` |
+| Work route category page | light | bn | 360px | 200 | no | 14.74 | 59 | 0 | 0 | `route-category-bn-360.png` |
+| Work route category page | light | bn | 768px | 200 | no | 14.74 | 59 | 0 | 0 | `route-category-bn-768.png` |
+| Work route category page | light | bn | 1440px | 200 | no | 14.74 | 59 | 0 | 0 | `route-category-bn-1440.png` |
 | Region page (Middle East) | light | bn | 360px | 200 | no | 14.74 | 70 | 0 | 0 | `region-bn-360.png` |
 | Region page (Middle East) | light | bn | 768px | 200 | no | 14.74 | 70 | 0 | 0 | `region-bn-768.png` |
 | Region page (Middle East) | light | bn | 1440px | 200 | no | 14.74 | 70 | 0 | 0 | `region-bn-1440.png` |
@@ -122,14 +140,14 @@ of the built site — no result here is estimated.
 | Contact page | light | bn | 360px | 200 | no | 14.74 | 57 | 0 | 0 | `contact-bn-360.png` |
 | Contact page | light | bn | 768px | 200 | no | 14.74 | 57 | 0 | 0 | `contact-bn-768.png` |
 | Contact page | light | bn | 1440px | 200 | no | 14.74 | 57 | 0 | 0 | `contact-bn-1440.png` |
-| Homepage | dark | en | 360px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-360-dark.png` |
-| Homepage | dark | en | 375px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-375-dark.png` |
-| Homepage | dark | en | 390px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-390-dark.png` |
-| Homepage | dark | en | 414px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-414-dark.png` |
-| Homepage | dark | en | 768px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-768-dark.png` |
-| Homepage | dark | en | 1024px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-1024-dark.png` |
-| Homepage | dark | en | 1280px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-1280-dark.png` |
-| Homepage | dark | en | 1440px | 200 | no | 12.4 | 85 | 0 | 0 | `home-en-1440-dark.png` |
+| Homepage | dark | en | 360px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-360-dark.png` |
+| Homepage | dark | en | 375px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-375-dark.png` |
+| Homepage | dark | en | 390px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-390-dark.png` |
+| Homepage | dark | en | 414px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-414-dark.png` |
+| Homepage | dark | en | 768px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-768-dark.png` |
+| Homepage | dark | en | 1024px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-1024-dark.png` |
+| Homepage | dark | en | 1280px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-1280-dark.png` |
+| Homepage | dark | en | 1440px | 200 | no | 12.4 | 88 | 0 | 0 | `home-en-1440-dark.png` |
 | Jobs directory | dark | en | 360px | 200 | no | 12.4 | 72 | 0 | 0 | `jobs-en-360-dark.png` |
 | Jobs directory | dark | en | 768px | 200 | no | 12.4 | 72 | 0 | 0 | `jobs-en-768-dark.png` |
 | Jobs directory | dark | en | 1440px | 200 | no | 12.4 | 72 | 0 | 0 | `jobs-en-1440-dark.png` |
@@ -139,6 +157,9 @@ of the built site — no result here is estimated.
 | Real (non-demo) job details | dark | en | 360px | 200 | no | 12.4 | 61 | 0 | 0 | `job-real-en-360-dark.png` |
 | Real (non-demo) job details | dark | en | 768px | 200 | no | 12.4 | 61 | 0 | 0 | `job-real-en-768-dark.png` |
 | Real (non-demo) job details | dark | en | 1440px | 200 | no | 12.4 | 61 | 0 | 0 | `job-real-en-1440-dark.png` |
+| Work route page | dark | en | 360px | 200 | no | 12.4 | 61 | 0 | 0 | `route-en-360-dark.png` |
+| Work route page | dark | en | 768px | 200 | no | 12.4 | 61 | 0 | 0 | `route-en-768-dark.png` |
+| Work route page | dark | en | 1440px | 200 | no | 12.4 | 61 | 0 | 0 | `route-en-1440-dark.png` |
 | Guide article | dark | en | 360px | 200 | no | 12.4 | 60 | 0 | 0 | `guide-detail-en-360-dark.png` |
 | Guide article | dark | en | 768px | 200 | no | 12.4 | 60 | 0 | 0 | `guide-detail-en-768-dark.png` |
 | Guide article | dark | en | 1440px | 200 | no | 12.4 | 60 | 0 | 0 | `guide-detail-en-1440-dark.png` |
@@ -148,14 +169,14 @@ of the built site — no result here is estimated.
 | My Profile page | dark | en | 360px | 200 | no | 12.4 | 58 | 0 | 0 | `profile-en-360-dark.png` |
 | My Profile page | dark | en | 768px | 200 | no | 12.4 | 58 | 0 | 0 | `profile-en-768-dark.png` |
 | My Profile page | dark | en | 1440px | 200 | no | 12.4 | 58 | 0 | 0 | `profile-en-1440-dark.png` |
-| Homepage | dark | bn | 360px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-360-dark.png` |
-| Homepage | dark | bn | 375px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-375-dark.png` |
-| Homepage | dark | bn | 390px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-390-dark.png` |
-| Homepage | dark | bn | 414px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-414-dark.png` |
-| Homepage | dark | bn | 768px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-768-dark.png` |
-| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-1024-dark.png` |
-| Homepage | dark | bn | 1280px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-1280-dark.png` |
-| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 85 | 0 | 0 | `home-bn-1440-dark.png` |
+| Homepage | dark | bn | 360px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-360-dark.png` |
+| Homepage | dark | bn | 375px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-375-dark.png` |
+| Homepage | dark | bn | 390px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-390-dark.png` |
+| Homepage | dark | bn | 414px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-414-dark.png` |
+| Homepage | dark | bn | 768px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-768-dark.png` |
+| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-1024-dark.png` |
+| Homepage | dark | bn | 1280px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-1280-dark.png` |
+| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 88 | 0 | 0 | `home-bn-1440-dark.png` |
 | Jobs directory | dark | bn | 360px | 200 | no | 12.4 | 72 | 0 | 0 | `jobs-bn-360-dark.png` |
 | Jobs directory | dark | bn | 768px | 200 | no | 12.4 | 72 | 0 | 0 | `jobs-bn-768-dark.png` |
 | Jobs directory | dark | bn | 1440px | 200 | no | 12.4 | 72 | 0 | 0 | `jobs-bn-1440-dark.png` |
@@ -165,6 +186,9 @@ of the built site — no result here is estimated.
 | Real (non-demo) job details | dark | bn | 360px | 200 | no | 12.4 | 61 | 0 | 0 | `job-real-bn-360-dark.png` |
 | Real (non-demo) job details | dark | bn | 768px | 200 | no | 12.4 | 61 | 0 | 0 | `job-real-bn-768-dark.png` |
 | Real (non-demo) job details | dark | bn | 1440px | 200 | no | 12.4 | 61 | 0 | 0 | `job-real-bn-1440-dark.png` |
+| Work route page | dark | bn | 360px | 200 | no | 12.4 | 61 | 0 | 0 | `route-bn-360-dark.png` |
+| Work route page | dark | bn | 768px | 200 | no | 12.4 | 61 | 0 | 0 | `route-bn-768-dark.png` |
+| Work route page | dark | bn | 1440px | 200 | no | 12.4 | 61 | 0 | 0 | `route-bn-1440-dark.png` |
 | Guide article | dark | bn | 360px | 200 | no | 12.4 | 60 | 0 | 0 | `guide-detail-bn-360-dark.png` |
 | Guide article | dark | bn | 768px | 200 | no | 12.4 | 60 | 0 | 0 | `guide-detail-bn-768-dark.png` |
 | Guide article | dark | bn | 1440px | 200 | no | 12.4 | 60 | 0 | 0 | `guide-detail-bn-1440-dark.png` |

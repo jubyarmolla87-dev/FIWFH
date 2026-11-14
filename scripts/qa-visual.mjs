@@ -35,6 +35,9 @@ const PAGES = [
   { key: 'job-real', path: 'jobs/canada-construction-labourer-jmk', label: 'Real (non-demo) job details' },
   { key: 'country', path: 'countries/saudi-arabia', label: 'Country page' },
   { key: 'country-new', path: 'countries/canada', label: 'Country page (new region)' },
+  { key: 'country-research', path: 'countries/italy', label: 'Country page (work routes not verified)' },
+  { key: 'route', path: 'countries/canada/routes/tfwp', label: 'Work route page' },
+  { key: 'route-category', path: 'countries/canada/routes/tfwp/food-service', label: 'Work route category page' },
   { key: 'region', path: 'regions/middle-east', label: 'Region page (Middle East)' },
   { key: 'region-new', path: 'regions/north-america', label: 'Region page (no photo yet)' },
   { key: 'sector', path: 'sectors/construction', label: 'Sector page' },
@@ -58,7 +61,7 @@ const THEMES = [
   { id: 'light', scheme: 'light' },
   { id: 'dark', scheme: 'dark' },
 ];
-const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'job-real', 'guide-detail', 'community', 'profile']);
+const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'job-real', 'guide-detail', 'community', 'profile', 'route']);
 
 /* ------------------------------------------------------------ tiny server */
 

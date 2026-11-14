@@ -47,6 +47,8 @@
 | `countries/country-germany` | Frankfurt skyline | Mathias Konrath | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg) | Homepage popular-destination card for Germany. |
 | `countries/country-japan` | Tokyo skyline with Tokyo Tower | rawpixel (public-domain collection) | CC0 1.0 (public domain dedication) | [rawpixel](https://www.rawpixel.com/image/6042841/photo-image-background-public-domain-free) | Homepage popular-destination card for Japan. |
 | `countries/country-south-korea` | Seoul skyline along the Han River | USAGI_POST | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Han_River_Seoul_skyline_Pixabay_1214950.jpg) | Homepage popular-destination card for South Korea. |
+| `countries/country-canada` | Downtown Ottawa skyline from Parliament Hill | Salwa Farwaneh Dameh | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg) | Homepage popular-destination card for Canada. |
+| `countries/country-united-kingdom` | The Bridge of Sighs, Hertford College, Oxford | Michael D Beckwith | CC0 1.0 (public domain dedication) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:University_Of_Oxford_The_Bridge_Of_Sighs.jpg) | Homepage popular-destination card for the United Kingdom. |
 
 ## AI-নির্মিত হিরো ছবি
 

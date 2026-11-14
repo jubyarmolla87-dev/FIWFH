@@ -11,8 +11,10 @@ and it has no accounts, no database and no backend.
 
 ## Golden rules — never break these
 
-1. **No accounts, login, CV upload, payments, comments, chat or AI chatbot.**
-   These were deliberately removed for legal and trust reasons.
+1. **No CV upload, payments, comments, chat or AI chatbot.** These were
+   deliberately removed for legal and trust reasons. The only account surface is
+   `/profile/`, and it is Google sign-in only (see the Community/Profile note
+   below); there is no database and nothing is stored server-side.
 2. **Never fabricate data.** No invented salaries, fees, government rules,
    employers, URLs or verification claims. If a fact is unknown, write
    `বিজ্ঞপ্তিতে উল্লেখ নেই` / "Not stated".
@@ -39,8 +41,17 @@ in Markdown collections (`src/content/jobs`, `src/content/guides`,
 `src/content/guides-en`) validated by Zod in `src/content.config.ts`. Pure logic
 lives in `src/utils/*` (dates, eligibility, salary, search, URLs) and is unit
 tested with `node --test`. Brand, contact and stage flags live in
-`src/data/site.ts`; countries, regions and sectors live in `src/data/*.ts`.
-Nothing else is hard-coded per page.
+`src/data/site.ts`; countries, regions, sectors and work routes live in
+`src/data/*.ts`. Nothing else is hard-coded per page.
+
+The site's spine is **country → work route → job category → vacancy**.
+`src/data/work-routes.ts` is the middle layer: a verified visa or programme
+(Japan SSW/TITP, Germany Ausbildung/Skilled Worker/FSJ/BFD, Korea EPS, Canada
+TFWP, UK Skilled Worker) with eligibility, permit, steps, categories and official
+sources. A job opts into that layer with two optional frontmatter fields
+(`workRoute`, `workCategory`) that the schema validates against the registry and
+the job's own country. A country without a verified route renders a "research
+required" panel and names no visa.
 
 ## Conventions
 
@@ -51,6 +62,19 @@ Nothing else is hard-coded per page.
 - All colour/spacing tokens are CSS custom properties in `src/styles/global.css`.
 - Never add a heavy dependency. No Tailwind, no React, no icon fonts, no CDN.
 - New public strings go in `src/i18n/ui.ts` as `[bn, en]`.
+- **Job → route mapping is opt-in and validated.** Only add `workRoute` /
+  `workCategory` to a job when its visa path was actually checked against the
+  route's official source. The schema rejects an unknown route, a route from
+  another country, an unknown category, and any demo record on a route. A job
+  left unmapped is correct, not a bug — do not attach it to the nearest-looking
+  route.
+- **Route copy avoids volatile numbers.** No salary thresholds, fees or
+  processing times in `src/data/work-routes.ts`; state the kind of requirement
+  and link the official portal. Add an age rule only where that portal states
+  one, and bump `lastCheckedAt` whenever you re-open the sources.
+- **Route URLs are `/{lang}/countries/{country}/routes/{route}/`**, with a
+  category page only when at least one verified vacancy is mapped to it. Never
+  generate an empty category page.
 
 ## Design system — do not drift from this
 
@@ -108,7 +132,8 @@ Nothing else is hard-coded per page.
   countries that have their own photo. Never let two country cards share an image.
   `regionPhoto(id)` behaves the same way, and since 2.0.0 **all seven regions**
   have their own CC0 photograph; a future region added without an asset renders
-  the navy globe panel, never another region's picture.
+  the navy globe panel, never another region's picture. 11 of 61 countries have a
+  photograph (Ottawa and Oxford joined in 3.0.0); the rest keep the fallback panel.
 - **Every page type opens with the same panel:** `.page-head` (with `.with-media`
   when there is a photo) for country/region/sector/static pages, `.article-head`
   for guides, `.nf-card` for 404. A new page type should reuse one of them.
@@ -137,9 +162,9 @@ npm run preview    # serve the built site
 npm run check      # Astro + TypeScript diagnostics (must be 0 errors)
 npm test           # unit tests (must all pass)
 npm run check:links # post-build integrity + policy checks
-npm run qa:visual  # 158 real Chromium renders + screenshots in docs/screenshots
+npm run qa:visual  # 182 real Chromium renders + screenshots in docs/screenshots
 npm run qa:interaction # 51 click-level checks: theme, language menu, filters, header nav
-npm run qa:cross   # 54 renders in Chromium, Firefox and WebKit
+npm run qa:cross   # 66 renders in Chromium, Firefox and WebKit (needs `npm run preview`)
 npm run qa:live    # audit the deployed URL (needs network)
 npm run verify:sources # re-open every published job's source URL
 npm run og         # regenerate public/og-default.png
@@ -152,17 +177,17 @@ When UI is involved also run `npm run qa:visual` and `npm run qa:interaction`; a
 a deploy run `npm run qa:live`. Never claim a deployment happened unless it
 actually did.
 
-## Verified state (2026-11-14, v2.0.0 — `release/v2.0.0` from `main` at `9a76c5e`, merged as PR #6 `a262bb1`)
+## Verified state (2026-11-14, v3.0.0 — `release/v3.0.0` from `main` at `b16adf4`)
 
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
-- `npm run check`: 79 files, 0 errors, 0 warnings, 0 hints.
-- `npm test`: 78 / 78 passing (9 new in `tests/auth.test.mjs`).
-- `npm run build`: 255 pages.
-- `npm run check:links`: 255 HTML files, 57,118 internal links, 0 problems.
-- `npm run qa:visual`: 158 Chromium renders at 360/375/390/414/768/1024/1280/1440
-  px, across 16 page types, in both languages, light and dark; 0 problems,
+- `npm run check`: 82 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 90 / 90 passing (12 new in `tests/work-routes.test.mjs`).
+- `npm run build`: 279 pages.
+- `npm run check:links`: 279 HTML files, 63,031 internal links, 0 problems.
+- `npm run qa:visual`: 182 Chromium renders at 360/375/390/414/768/1024/1280/1440
+  px, across 19 page types, in both languages, light and dark; 0 problems,
   body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
 - `npm run qa:interaction` (after a build): 51 click-level checks — theme toggle
   applies, persists and follows the OS preference; the header language menu opens,
@@ -171,14 +196,15 @@ instead of trusting them.
   the eight destinations with one active item, a keyboard disclosure, Escape, a
   header search that lands on `/jobs/?q=…`, and a phone panel listing every
   destination. All pass.
-- `npm run qa:cross`: 54 renders in Chromium, Firefox and WebKit; 0 problems.
+- `npm run qa:cross`: 66 renders in Chromium, Firefox and WebKit; 0 problems.
   Real devices and screen readers remain untested.
-- Content: 3 real Canada jobs (published, with `JobPosting`) + 12 demo jobs (two
-  further records exist only to prove the Level C and draft gates), 11 Bengali
-  guides (all 11 also have an English body), 33 CC0 photos (20 shared + 9 country
-  + 4 region photographs), 63 flag files (38 PNG from flagcdn + 25 drawn SVG,
-  including Bangladesh for the Bengali row), 10 original SVGs. 61 countries in 7
-  regions, 46 language codes.
+- Content: 3 real Canada jobs (published, with `JobPosting`, all mapped to
+  `canada-tfwp`) + 12 demo jobs (unmapped; two further records exist only to prove
+  the Level C and draft gates), 11 Bengali guides (all 11 also have an English
+  body), 35 CC0 photos (20 shared + 11 country + 4 region photographs), 63 flag
+  files (38 PNG from flagcdn + 25 drawn SVG, including Bangladesh for the Bengali
+  row), 10 original SVGs. 61 countries in 7 regions, 46 language codes, 9 work
+  routes in 5 countries.
 - Google sign-in: implemented; both build states verified locally (unconfigured
   shows a disabled button and never requests the SDK chunk; configured with
   placeholder variables emits the config and enables the button). **Real OAuth is
@@ -251,14 +277,34 @@ instead of trusting them.
   enum from `REGION_IDS` in `src/data/regions.ts`, so adding a region cannot leave
   the Zod schema stale. The 1.8.0 regions are `middle-east`, `europe`, `asia`,
   `north-america`, `oceania`, `africa`, `latin-america`.
+- **The work-route layer (3.0.0) is generated, not hand-written per page.**
+  `src/pages/[...path].astro` loops `routesForCountry(country.id)` and adds a
+  route path per verified route, plus a category path only when
+  `routeJobs.some(j => j.data.workCategory === category.id)`. One view
+  (`src/views/RouteDetail.astro`) serves both, so eligibility, permit, warning and
+  source blocks cannot drift between a route and its category URLs. The country
+  panel and the job chips read the same registry. Adding a route means adding it
+  to `src/data/work-routes.ts` and re-running `tests/work-routes.test.mjs`; adding
+  a route whose country has no jobs is fine, and the page then shows an honest
+  "no verified vacancy is open" panel. Do not hand-write a route page.
+- **A demo record must never sit on a verified route.** The schema rejects it, and
+  `tests/work-routes.test.mjs` re-checks the frontmatter. The route page presents
+  its jobs as real vacancies from official sources; a fixture there would be a
+  false claim, not a placeholder.
+- **"Research required" is a feature, not a gap to fill with a guess.** 56 of 61
+  country pages render that panel and name no visa. Copying another country's
+  categories into them (e.g. calling every Gulf state "skilled worker") would be
+  fabricated data under golden rule 2.
 
 ## Where the detail lives
 
 - `docs/AI_CONTEXT.md` — verified current-state context for a new session.
+- `docs/reports/FIWFH-v3.0.0-final-report.md` — the 3.0.0 release record (Bengali):
+  what was built, what was verified, what is still open.
 - `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,
   Vercel variables, and the exact steps to verify a real sign-in.
 - `docs/TECHNICAL_LIMITATIONS.md` — the standing gaps (hero image, country
-  imagery, CSP, device testing).
+  imagery, CSP, device testing, unverified routes).
 - `docs/THEME_AND_LANGUAGES_BN.md` — how dark mode and language requirements work.
 - `docs/VERCEL_DEPLOYMENT_BN.md` — live hosting, env vars, headers, redeploy.
 - `PROJECT_STATUS.md` — status table and known limitations (its link count may

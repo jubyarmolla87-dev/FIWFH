@@ -1,0 +1,460 @@
+---
+/**
+ * Work-route page: the middle layer between a country and its jobs.
+ *
+ * Country → route (visa / programme) → job category → specific vacancy.
+ *
+ * One component serves both the route page and its category pages, because the
+ * two differ only in scope: the route page lists every verified vacancy on the
+ * route, the category page lists one category's vacancies. Keeping them in one
+ * file means the eligibility, permit, warning and source blocks can never drift
+ * between the two URLs.
+ *
+ * Nothing on this page is generated from a template of guesses: every sentence
+ * comes from `src/data/work-routes.ts`, where each route records the official
+ * portals it was written from and the date it was last checked.
+ */
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t, countLabel, routeKindLabel } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import type { Country } from '../data/countries';
+import type { RouteCategory, WorkRoute } from '../data/work-routes';
+import { routesForCountry } from '../data/work-routes';
+import type { JobRecord } from '../utils/jobs';
+import { formatDate } from '../utils/dates';
+import { externalHost, isSafeExternalUrl } from '../utils/urls';
+import { flagSrc } from '../data/images';
+import JobCard from '../components/JobCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  route: WorkRoute;
+  country: Country;
+  lang: Lang;
+  /** Every publicly eligible job mapped to this route. */
+  jobs: JobRecord[];
+  /** Set only on a category page. */
+  category?: RouteCategory;
+}
+const { route, country, lang, jobs, category } = Astro.props;
+
+const L = (value: { bn: string; en: string }) => (lang === 'en' ? value.en : value.bn);
+
+const countryName = lang === 'en' ? country.nameEn : country.nameBn;
+const routeName = L(route.name);
+const routeShort = L(route.shortName);
+const kindLabel = routeKindLabel(lang, route.kind);
+
+const countryPath = localePath(lang, `countries/${country.slug}`);
+const routePath = localePath(lang, `countries/${country.slug}/routes/${route.slug}`);
+
+const isCategory = Boolean(category);
+const heading = category ? L(category.name) : routeName;
+const lede = category ? L(category.note) : L(route.summary);
+
+const routeJobs = jobs.filter((job) => job.data.workRoute === route.id);
+const shownJobs = category ? routeJobs.filter((job) => job.data.workCategory === category.id) : routeJobs;
+
+/** A category is only a link when it actually has a verified vacancy behind it. */
+const categoryJobs = (id: string) => routeJobs.filter((job) => job.data.workCategory === id);
+const otherRoutes = routesForCountry(country.id).filter((r) => r.id !== route.id);
+
+const pagePath = category
+  ? `countries/${country.slug}/routes/${route.slug}/${category.id}`
+  : `countries/${country.slug}/routes/${route.slug}`;
+
+const title = category ? `${heading} — ${routeShort}` : routeName;
+const description = category ? `${L(category.note)} ${L(route.summary)}` : L(route.summary);
+---
+
+<MainLayout lang={lang} path={pagePath} title={title} description={description} ogType="article">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+        { label: lang === 'en' ? 'Countries' : 'দেশ', href: localePath(lang, 'countries') },
+        { label: countryName, href: countryPath },
+        ...(category
+          ? [
+              { label: routeShort, href: routePath },
+              { label: heading },
+            ]
+          : [{ label: routeName }]),
+      ]}
+    />
+
+    <div class="page-head">
+      <div class="page-head-copy">
+        <span class="section-kicker">
+          <a href={countryPath} style="text-decoration:none">{countryName}</a>
+          {' · '}
+          {kindLabel}
+        </span>
+        <h1>{heading}</h1>
+        <p class="page-lede">{lede}</p>
+        <div class="page-facts">
+          <span class="chip">
+            <img class="rt-flag" src={flagSrc(country.code)} alt="" width="18" height="13" />
+            {countryName}
+          </span>
+          <span class="chip">{kindLabel}</span>
+          {isCategory ? (
+            <a class="chip" href={routePath}>{routeShort}</a>
+          ) : (
+            <span class="chip">{routeShort}</span>
+          )}
+          <span class="chip">{countLabel(lang, shownJobs.length, 'job')}</span>
+        </div>
+      </div>
+    </div>
+
+    {
+      !isCategory && (
+        <div class="rt-intro-grid">
+          <section class="panel">
+            <h2>{t(lang, 'route.nature')}</h2>
+            <p style="margin-bottom:0">{L(route.nature)}</p>
+          </section>
+
+          <section class="panel">
+            <h2>{t(lang, 'route.salary')}</h2>
+            <p>{L(route.salary)}</p>
+            <h2 style="margin-top:16px">{t(lang, 'route.permit')}</h2>
+            <p style="margin-bottom:0">{L(route.permit)}</p>
+          </section>
+        </div>
+      )
+    }
+
+    {
+      !isCategory && (
+        <section class="section section-tight">
+          <div class="section-head">
+            <h2>{t(lang, 'route.eligibility')}</h2>
+          </div>
+          <dl class="dl rt-dl">
+            <div>
+              <dt>{t(lang, 'route.eligibility')}</dt>
+              <dd>{L(route.eligibility)}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'route.education')}</dt>
+              <dd>{L(route.education)}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'route.language')}</dt>
+              <dd>{L(route.language)}</dd>
+            </div>
+            {route.age && (
+              <div>
+                <dt>{t(lang, 'route.age')}</dt>
+                <dd>{L(route.age)}</dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      )
+    }
+
+    {
+      !isCategory && (
+        <section class="section section-tight">
+          <div class="section-head">
+            <h2>{t(lang, 'route.steps')}</h2>
+          </div>
+          <ol class="rt-steps">
+            {route.steps.map((step, index) => (
+              <li>
+                <span class="rt-step-number" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <p>{L(step)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      !isCategory && (
+        <section class="section section-tight">
+          <div class="section-head">
+            <div>
+              <h2>{t(lang, 'route.categories')}</h2>
+              <p class="section-sub">{t(lang, 'route.jobsSub')}</p>
+            </div>
+          </div>
+          <div class="rt-cat-grid">
+            {route.categories.map((item) => {
+              const count = categoryJobs(item.id).length;
+              const body = (
+                <>
+                  <strong>{L(item.name)}</strong>
+                  <span>{L(item.note)}</span>
+                  <span class="rt-cat-count">
+                    {count > 0 ? countLabel(lang, count, 'job') : t(lang, 'route.openJobs') + ': 0'}
+                  </span>
+                </>
+              );
+              return count > 0 ? (
+                <a class="rt-cat is-link" href={`${routePath}/${item.id}`}>
+                  {body}
+                </a>
+              ) : (
+                <div class="rt-cat">{body}</div>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section" aria-labelledby="route-jobs-title">
+      <div class="section-head">
+        <div>
+          <h2 id="route-jobs-title">
+            {isCategory ? t(lang, 'route.categoryJobs') : t(lang, 'route.jobsTitle')}
+          </h2>
+          <p class="section-sub">
+            {isCategory ? t(lang, 'route.categoryJobsSub') : t(lang, 'route.jobsSub')}
+          </p>
+        </div>
+        <a class="link-more" href={localePath(lang, 'jobs')}>
+          {t(lang, 'home.viewAllJobs')} →
+        </a>
+      </div>
+      {shownJobs.length > 0 ? (
+        <div class="grid grid-3">
+          {shownJobs.map((job) => (
+            <JobCard job={job} lang={lang} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">
+          <strong>{isCategory ? t(lang, 'route.categoryEmpty') : t(lang, 'route.noJobs')}</strong>
+        </p>
+      )}
+    </section>
+
+    {
+      isCategory && (
+        <section class="section section-tight">
+          <div class="panel">
+            <h2>{routeName}</h2>
+            <p>{L(route.summary)}</p>
+            <p class="small muted" style="margin-bottom:0">
+              {L(route.nature)}
+            </p>
+            <a class="btn btn-outline btn-sm" href={routePath} style="margin-top:12px">
+              {t(lang, 'route.viewRoute')}
+            </a>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section section-tight">
+      <div class="section-head">
+        <div>
+          <h2>{t(lang, 'route.sources')}</h2>
+          <p class="section-sub">{t(lang, 'route.sourcesNote')}</p>
+        </div>
+      </div>
+      <ul class="source-list">
+        {route.sources.map((source) => (
+          <li>
+            <span class="source-type">{lang === 'en' ? 'official' : 'সরকারি'}</span>
+            {isSafeExternalUrl(source.url) ? (
+              <a href={source.url} target="_blank" rel="noopener noreferrer nofollow">
+                {L(source.name)}
+              </a>
+            ) : (
+              L(source.name)
+            )}
+            <div class="small muted">{L(source.covers)}</div>
+            <div class="small muted">{externalHost(source.url)}</div>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted" style="margin-top:10px">
+        {t(lang, 'route.lastChecked')}: {formatDate(route.lastCheckedAt, lang)}
+      </p>
+    </section>
+
+    <section class="section section-tight">
+      <div class="section-head">
+        <h2>{t(lang, 'route.warnings')}</h2>
+      </div>
+      <ul class="rt-warnings">
+        {route.warnings.map((warning) => <li>{L(warning)}</li>)}
+      </ul>
+      <p class="small muted rt-policy">{t(lang, 'route.policy')}</p>
+    </section>
+
+    {
+      otherRoutes.length > 0 && (
+        <section class="section section-tight">
+          <div class="section-head">
+            <h2>{t(lang, 'route.otherRoutes')}</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            {otherRoutes.map((other) => (
+              <a class="chip" href={localePath(lang, `countries/${country.slug}/routes/${other.slug}`)}>
+                {L(other.shortName)} · {routeKindLabel(lang, other.kind)}
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="section-tight">
+      <a class="link-more" href={countryPath}>← {t(lang, 'route.backToCountry')}: {countryName}</a>
+    </p>
+  </div>
+</MainLayout>
+
+<style>
+  .rt-flag {
+    width: 18px;
+    height: 13px;
+    object-fit: cover;
+    border-radius: 2px;
+    vertical-align: -1px;
+    margin-right: 6px;
+  }
+
+  .rt-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .rt-dl {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 4px 18px;
+  }
+
+  .rt-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: rt-step;
+  }
+
+  .rt-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .rt-steps p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .rt-step-number {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--d2-blue-50);
+    color: var(--d2-blue-700);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .rt-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+
+  .rt-cat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .rt-cat.is-link:hover {
+    border-color: var(--d2-blue);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+  }
+
+  .rt-cat strong {
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+
+  .rt-cat span {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted-strong);
+  }
+
+  .rt-cat .rt-cat-count {
+    margin-top: auto;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--d2-blue-700);
+  }
+
+  .rt-warnings {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-warnings li {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--brand-orange-50, #fff4e6);
+    border-left: 4px solid var(--amber);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .rt-policy {
+    margin-top: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .rt-intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .rt-cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

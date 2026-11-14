@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { REGION_IDS } from './data/regions';
+import { getRouteCategory, getWorkRoute } from './data/work-routes';
 
 /* -------------------------------------------------------------------------
  * Shared building blocks
@@ -135,6 +136,19 @@ const jobSchema = z
 
     /* application ---------------------------------------------------- */
     visaType: localizedText.optional(),
+
+    /* work route ----------------------------------------------------- */
+    /**
+     * Which verified route in `src/data/work-routes.ts` this vacancy sits on.
+     *
+     * Optional on purpose: a real job whose visa route has not been checked is
+     * left unmapped rather than attached to a route that merely looks close.
+     * The route page, the country page and the job page all read the mapping
+     * from here, so a route can never list a job that does not point back.
+     */
+    workRoute: z.string().optional(),
+    /** Category id inside that route, e.g. `construction`. */
+    workCategory: z.string().optional(),
     documents: z.array(localizedText).default([]),
     applicationUrl: z.string().url().optional(),
     applicationNote: localizedText.optional(),
@@ -214,6 +228,48 @@ const jobSchema = z
         code: 'custom',
         path: ['applicationUrl'],
         message: 'A published real job requires an applicationUrl',
+      });
+    }
+    // Work-route mappings must resolve, and must agree with the job's country.
+    // A dangling id would otherwise render an empty route page.
+    if (job.workRoute) {
+      const route = getWorkRoute(job.workRoute);
+      if (!route) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['workRoute'],
+          message: `Unknown work route "${job.workRoute}"`,
+        });
+      } else {
+        if (route.country !== job.country) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['workRoute'],
+            message: `Work route "${route.id}" belongs to ${route.country}, not ${job.country}`,
+          });
+        }
+        if (job.workCategory && !getRouteCategory(route, job.workCategory)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['workCategory'],
+            message: `Work route "${route.id}" has no category "${job.workCategory}"`,
+          });
+        }
+        // A demo fixture must never appear on a verified route: the route page
+        // presents its jobs as real vacancies from official sources.
+        if (job.demo) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['workRoute'],
+            message: 'A demo record cannot be attached to a verified work route',
+          });
+        }
+      }
+    } else if (job.workCategory) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['workCategory'],
+        message: 'workCategory requires workRoute',
       });
     }
   });

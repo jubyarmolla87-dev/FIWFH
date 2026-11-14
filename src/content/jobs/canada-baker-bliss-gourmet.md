@@ -11,6 +11,8 @@ occupation:
 sector: hospitality
 region: north-america
 country: canada
+workRoute: canada-tfwp
+workCategory: food-service
 city:
   bn: "উইনিপেগ, ম্যানিটোবা"
   en: "Winnipeg, Manitoba"

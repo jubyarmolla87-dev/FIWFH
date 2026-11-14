@@ -1,13 +1,14 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t, countLabel } from '../i18n/ui';
+import { t, countLabel, routeKindLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import type { Country } from '../data/countries';
 import { getSector } from '../data/sectors';
 import { REGIONS } from '../data/regions';
 import { OFFICIAL_SOURCES } from '../data/sources';
 import type { JobRecord } from '../utils/jobs';
+import { routesForCountry } from '../data/work-routes';
 import { flagSrc, countryPhoto, photoSrc, photoSrcset, photoAlt } from '../data/images';
 import { languageName } from '../utils/languages';
 import JobCard from '../components/JobCard.astro';
@@ -31,6 +32,12 @@ const sectorIds = [...new Set(jobs.map((j) => j.data.sector))];
    the nine promoted destinations have one, so the panel simply keeps its plain
    layout for every other country instead of borrowing an unrelated photo. */
 const photo = countryPhoto(country.id);
+
+/* Work routes are only listed where the registry holds a verified route. A
+   country without one gets an honest "research required" panel rather than a
+   guessed visa name. */
+const routes = routesForCountry(country.id);
+const routeJobs = (routeId: string) => jobs.filter((j) => j.data.workRoute === routeId);
 ---
 
 <MainLayout
@@ -80,6 +87,58 @@ const photo = countryPhoto(country.id);
         )
       }
     </div>
+
+    <section class="section section-tight" aria-labelledby="work-routes-title">
+      <div class="section-head">
+        <div>
+          <h2 id="work-routes-title">{t(lang, 'page.workRoutes')}</h2>
+          <p class="section-sub">{t(lang, 'route.countryRoutesSub')}</p>
+        </div>
+      </div>
+      {
+        routes.length > 0 ? (
+          <div class="cd-route-grid">
+            {routes.map((route) => {
+              const count = routeJobs(route.id).length;
+              return (
+                <a
+                  class="cd-route"
+                  href={localePath(lang, `countries/${country.slug}/routes/${route.slug}`)}
+                >
+                  <span class="cd-route-kind">
+                    {routeKindLabel(lang, route.kind)}
+                  </span>
+                  <strong>{lang === 'en' ? route.name.en : route.name.bn}</strong>
+                  <span class="cd-route-text">
+                    {lang === 'en' ? route.summary.en : route.summary.bn}
+                  </span>
+                  <span class="cd-route-meta">
+                    {count > 0
+                      ? countLabel(lang, count, 'job')
+                      : t(lang, 'route.noOpenJobs')}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="cd-research">
+            <span class="cd-research-tag">{t(lang, 'page.researchRequired')}</span>
+            <h3>{t(lang, 'route.researchTitle')}</h3>
+            <p>{t(lang, 'route.researchBody')}</p>
+            <p class="small muted">{t(lang, 'route.researchNote')}</p>
+            <div class="cd-research-actions">
+              <a class="btn btn-outline btn-sm" href={localePath(lang, 'contact')}>
+                {t(lang, 'nav.contact')}
+              </a>
+              <a class="btn btn-outline btn-sm" href={localePath(lang, 'verified')}>
+                {t(lang, 'nav.verified')}
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </section>
 
     {
       sectorIds.length > 0 && (
@@ -179,3 +238,105 @@ const photo = countryPhoto(country.id);
     </section>
   </div>
 </MainLayout>
+
+<style>
+  .cd-route-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .cd-route {
+    /* A country with a single route should not leave a 250px card floating in a
+       1120px row, and a country with four should not produce 1120px-wide cards. */
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cd-route:hover {
+    border-color: var(--d2-blue);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+  }
+
+  .cd-route-kind {
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--d2-blue-700);
+  }
+
+  .cd-route strong {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .cd-route-text {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--muted-strong);
+  }
+
+  .cd-route-meta {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.76rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+
+  .cd-research {
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px dashed var(--line-strong);
+    background: var(--surface);
+  }
+
+  .cd-research-tag {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--brand-orange-50, #fff4e6);
+    color: #b34700;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cd-research h3 {
+    margin: 10px 0 0;
+    font-size: 1.05rem;
+  }
+
+  .cd-research p {
+    margin: 8px 0 0;
+    max-width: 70ch;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted-strong);
+  }
+
+  .cd-research-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .cd-route-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

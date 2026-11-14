@@ -674,6 +674,46 @@ const PHOTOS = [
       "https://upload.wikimedia.org/wikipedia/commons/c/cc/Han_River_Seoul_skyline_Pixabay_1214950.jpg",
     use: "Homepage popular-destination card for South Korea.",
   },
+  {
+    id: "country-canada",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "পার্লামেন্ট হিল থেকে দেখা অটোয়ার শহরকেন্দ্রের আকাশরেখা",
+      en: "Downtown Ottawa skyline seen from Parliament Hill",
+    },
+    title: "Downtown Ottawa skyline from Parliament Hill",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Salwa Farwaneh Dameh",
+    page: "https://commons.wikimedia.org/wiki/File:Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg",
+    source:
+      "https://upload.wikimedia.org/wikipedia/commons/a/ab/Skyline_view_of_Downtown_Ottawa_from_Parliament_Hill_-_July_2010.jpg",
+    use: "Homepage popular-destination card for Canada.",
+  },
+  {
+    id: "country-united-kingdom",
+    group: "countries",
+    widths: [320, 640],
+    ratio: 16 / 10,
+    quality: 72,
+    alt: {
+      bn: "অক্সফোর্ডের হার্টফোর্ড কলেজের ‘ব্রিজ অব সাইস’ সেতু",
+      en: "The Bridge of Sighs at Hertford College, Oxford",
+    },
+    title: "The Bridge of Sighs, Hertford College, Oxford",
+    provider: "Wikimedia Commons",
+    license: "CC0 1.0 (public domain dedication)",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    creator: "Michael D Beckwith",
+    page: "https://commons.wikimedia.org/wiki/File:University_Of_Oxford_The_Bridge_Of_Sighs.jpg",
+    source:
+      "https://upload.wikimedia.org/wikipedia/commons/a/a5/University_Of_Oxford_The_Bridge_Of_Sighs.jpg",
+    use: "Homepage popular-destination card for the United Kingdom.",
+  },
 ];
 
 /** ISO 3166-1 alpha-2 codes for the countries whose flags came from flagcdn. */

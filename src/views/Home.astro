@@ -107,7 +107,6 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
 const heroTrust = [
   { key: 'home.heroTrustSources' as const, icon: 'shield' },
   { key: 'home.heroTrustGuides' as const, icon: 'steps' },
-  { key: 'home.heroTrustGlobal' as const, icon: 'globe' },
   { key: 'home.heroTrustFree' as const, icon: 'tag' },
 ];
 
@@ -134,6 +133,8 @@ const ICONS: Record<string, string> = {
   compass:
     '<circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 8.6l-2 5.2-5.2 2 2-5.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
   apply: '<path d="M4 12.5V19a2 2 0 002 2h12a2 2 0 002-2v-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3.5v11M7.8 10.3L12 14.5l4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  heart:
+    '<path d="M12 20.3l-1.4-1.3C5.6 14.5 2.5 11.7 2.5 8.2A4.7 4.7 0 017.2 3.5c1.7 0 3.3.8 4.8 2.5 1.5-1.7 3.1-2.5 4.8-2.5a4.7 4.7 0 014.7 4.7c0 3.5-3.1 6.3-8.1 10.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 };
 
 /* --------------------------------------------------------- search + chips */
@@ -154,20 +155,18 @@ const chips = [
 
 /* ---------------------------------------------------------- feature cards */
 
+/**
+ * Five cards, in the order the reference layout uses. Four are links; the fifth
+ * ("Support FIWFH") is deliberately not a link, because there is no donation
+ * page and no payment system — a button here would imply money is accepted.
+ */
 const features = [
   {
     title: t(lang, 'home.featureJobs'),
     text: t(lang, 'home.featureJobsText'),
     href: link('jobs'),
-    tone: 'violet',
-    icon: 'briefcase',
-  },
-  {
-    title: t(lang, 'home.featureGuides'),
-    text: t(lang, 'home.featureGuidesText'),
-    href: link('guides'),
     tone: 'green',
-    icon: 'book',
+    icon: 'briefcase',
   },
   {
     title: t(lang, 'home.featureVisa'),
@@ -177,18 +176,25 @@ const features = [
     icon: 'passport',
   },
   {
-    title: t(lang, 'home.featureCountries'),
-    text: t(lang, 'home.featureCountriesText'),
-    href: link('countries'),
-    tone: 'pink',
-    icon: 'globe',
+    title: t(lang, 'home.featureGuides'),
+    text: t(lang, 'home.featureGuidesText'),
+    href: link('guides'),
+    tone: 'blue',
+    icon: 'book',
   },
   {
     title: t(lang, 'home.featureCommunity'),
     text: t(lang, 'home.featureCommunityText'),
     href: link('community'),
-    tone: 'blue',
+    tone: 'purple',
     icon: 'community',
+  },
+  {
+    title: t(lang, 'home.featureSupport'),
+    text: t(lang, 'home.featureSupportText'),
+    href: null,
+    tone: 'pink',
+    icon: 'heart',
   },
 ];
 
@@ -204,7 +210,17 @@ const stats = [
 
 /* ---------------------------------------------------- popular countries */
 
-const popularCountryIds = ['saudi-arabia', 'uae', 'qatar', 'germany', 'japan'] as const;
+const popularCountryIds = [
+  'saudi-arabia',
+  'uae',
+  'qatar',
+  'oman',
+  'malaysia',
+  'singapore',
+  'japan',
+  'germany',
+  'canada',
+] as const;
 const popularCountries = popularCountryIds.flatMap((id) => {
   const country = COUNTRIES.find((c) => c.id === id);
   if (!country) return [];
@@ -213,7 +229,10 @@ const popularCountries = popularCountryIds.flatMap((id) => {
     {
       ...country,
       photo: countryPhoto(country.id),
-      jobs: jobs.filter((j) => j.data.country === country.id).length,
+      /* Demo fixtures are excluded: "1 job" next to a country must never be a
+         demo record dressed up as a real vacancy. With none left, the card
+         shows the region name instead of a number. */
+      jobs: jobs.filter((j) => !j.data.demo && j.data.country === country.id).length,
       regionName: region ? name(region) : '',
     },
   ];
@@ -236,7 +255,7 @@ const steps = [
 
 const countedSectors = SECTORS.map((s) => ({
   ...s,
-  count: jobs.filter((j) => j.data.sector === s.id).length,
+  count: jobs.filter((j) => !j.data.demo && j.data.sector === s.id).length,
   photo: sectorPhoto(s.id),
 }));
 const populatedSectors = countedSectors
@@ -315,7 +334,21 @@ const trustItems = [
   },
 ];
 
-const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map((l) => l.code)));
+/**
+ * Language panel.
+ *
+ * Ordering still follows the published listings, but no job count is printed:
+ * in demo mode those counts come from clearly-labelled demo records, and a
+ * number next to a language reads as a promise of real vacancies. With no
+ * listing carrying a structured language code (the current Canada jobs publish
+ * a sentence, not codes), the panel falls back to the six most common
+ * destination languages so the block is never empty.
+ */
+const languageCodes = jobs.flatMap((j) => j.data.languages.map((l) => l.code));
+const languageCards =
+  languageCodes.length > 0
+    ? popularLanguages(languageCodes, 6)
+    : popularLanguages(['en', 'ar', 'de', 'ja', 'ko', 'zh'], 6);
 ---
 
 <MainLayout
@@ -335,12 +368,20 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
         </span>
 
         <h1>
-          {t(lang, 'home.heroTitleLead')}<br />
+          {t(lang, 'home.heroTitleLead')}{' '}
           <em>{t(lang, 'home.heroTitleAccent')}</em>
           <span class="hp-title-tail">{t(lang, 'home.heroTitleTail')}</span>
         </h1>
 
         <p class="hp-lede">{t(lang, 'home.heroLede')}</p>
+
+        <div class="hp-hero-actions">
+          <a class="btn btn-accent btn-lg" href={link('jobs')}>
+            {t(lang, 'home.heroCtaJobs')}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.arrow} />
+          </a>
+          <a class="btn btn-outline btn-lg" href={link('guides')}>{t(lang, 'home.heroCtaGuide')}</a>
+        </div>
 
         <ul class="hp-trust">
           {
@@ -421,18 +462,29 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
       <h2 id="features-title" class="visually-hidden">{t(lang, 'home.quickTitle')}</h2>
       <div class="hp-feature-grid">
         {
-          features.map((feature) => (
-            <a class:list={['hp-feature', `is-${feature.tone}`]} href={feature.href}>
-              <span class="hp-feature-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" set:html={ICONS[feature.icon]} />
-              </span>
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
-              <span class="hp-feature-more" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" set:html={ICONS.arrow} />
-              </span>
-            </a>
-          ))
+          features.map((feature) =>
+            feature.href ? (
+              <a class:list={['hp-feature', `is-${feature.tone}`]} href={feature.href}>
+                <span class="hp-feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" set:html={ICONS[feature.icon]} />
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+                <span class="hp-feature-more" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" set:html={ICONS.arrow} />
+                </span>
+              </a>
+            ) : (
+              <div class:list={['hp-feature', 'is-static', `is-${feature.tone}`]}>
+                <span class="hp-feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" set:html={ICONS[feature.icon]} />
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+                <span class="hp-feature-tag">{t(lang, 'home.supportTag')}</span>
+              </div>
+            ),
+          )
         }
       </div>
     </section>
@@ -511,16 +563,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
           ))
         }
 
-        <a class="hp-country hp-country-all" href={link('countries')}>
-          <span class="hp-country-all-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" set:html={ICONS.globe} />
-          </span>
-          <span class="hp-country-all-body">
-            <strong>{t(lang, 'home.destAll')}</strong>
-            <span>{countLabel(lang, COUNTRIES.length, 'country')}</span>
-          </span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.arrow} />
-        </a>
       </div>
 
       <div class="hp-region-row">
@@ -703,7 +745,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
           <p>{t(lang, 'home.languagesLede')}</p>
           <ul class="hp-language-list">
             {
-              languageCards.slice(0, 6).map(({ language, count }) => (
+              languageCards.map(({ language }) => (
                 <li>
                   <a
                     class="hp-language"
@@ -712,7 +754,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
                   >
                     <span class="hp-language-native" data-native-name>{language.native}</span>
                     <span>{lang === 'en' ? language.nameEn : language.nameBn}</span>
-                    <span class="hp-language-count">{countLabel(lang, count, 'job')}</span>
                   </a>
                 </li>
               ))
@@ -889,6 +930,19 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     font-size: 1rem;
     line-height: 1.7;
     color: var(--muted-strong);
+  }
+
+  .hp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hp-hero-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .hp-trust {
@@ -1144,6 +1198,9 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   .hp-feature.is-violet {
     background: linear-gradient(150deg, #8b5cf6, #6d4bd8);
   }
+  .hp-feature.is-purple {
+    background: linear-gradient(150deg, #8b5cf6, #6d4bd8);
+  }
   .hp-feature.is-green {
     background: linear-gradient(150deg, #17a673, #0d8a60);
   }
@@ -1155,6 +1212,30 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   }
   .hp-feature.is-blue {
     background: linear-gradient(150deg, #2b8fe0, #0b6fc4);
+  }
+
+  /* The Support card is not a link: there is no donation page to open. It keeps
+     the card shape but drops the link affordances. */
+  .hp-feature.is-static {
+    cursor: default;
+  }
+
+  .hp-feature.is-static:hover {
+    transform: none;
+    box-shadow: 0 14px 28px -20px rgba(8, 43, 80, 0.55);
+  }
+
+  .hp-feature-tag {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .hp-feature-icon {
@@ -1392,50 +1473,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     font-size: 0.78rem;
     color: var(--muted);
     text-align: right;
-  }
-
-  .hp-country-all {
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 26px 18px;
-    text-align: center;
-    /* Literal stops, not the ink token: this is a fill and must stay dark in
-       both themes so the white label keeps its contrast. */
-    background: linear-gradient(150deg, #082b50, #0a4e8a);
-    border-color: transparent;
-    color: #ffffff;
-  }
-
-  .hp-country-all:hover {
-    color: #ffffff;
-  }
-
-  .hp-country-all-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.16);
-    color: var(--hp-yellow);
-  }
-
-  .hp-country-all-body {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .hp-country-all-body strong {
-    font-size: 1.02rem;
-    color: #ffffff;
-  }
-
-  .hp-country-all-body span {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.8);
   }
 
   .hp-region-row {
@@ -1684,7 +1721,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-language {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     align-items: center;
     gap: 8px;
     padding: 9px 11px;
@@ -1702,12 +1739,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-language-native {
     font-weight: 700;
-  }
-
-  .hp-language-count {
-    font-size: 0.72rem;
-    color: rgba(232, 246, 248, 0.72);
-    white-space: nowrap;
   }
 
   .hp-panel.is-dark .btn {

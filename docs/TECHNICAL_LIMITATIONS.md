@@ -44,13 +44,17 @@ before returning that data — hiding a control in the browser is not security.
    downloaded, which keeps the site fast but means glyph quality varies slightly
    by OS.
 8. **No offline mode.** No service worker is installed.
+9. **Visa and work-route rules are a static snapshot.** A route page records what
+   the official portal said on its `lastCheckedAt` date. There is no feed from any
+   immigration authority and no automatic change detection, so a rule can go stale
+   between two reviews. The page always links the official source and says so.
 
 ## Testing gaps
 
-- **Visual testing is Chromium-first.** `npm run qa:visual` renders 158 page
-  combinations (16 page types at 8 widths × 2 languages, light and dark), and
+- **Visual testing is Chromium-first.** `npm run qa:visual` renders 182 page
+  combinations (19 page types at 8 widths × 2 languages, light and dark), and
   `npm run qa:interaction` clicks through the theme toggle, the header language
-  menu and the job filters. `npm run qa:cross` repeats 54 of those renders in
+  menu and the job filters. `npm run qa:cross` repeats 66 of those renders in
   Firefox and WebKit. Real phones and screen readers have still not been tested.
 - Manual checklist: `docs/PREVIEW_TESTING_BN.md`.
 - **Guide translations are complete but manual.** All 11 guides have an English
@@ -67,10 +71,46 @@ before returning that data — hiding a control in the browser is not security.
   build inspections. The owner must run the eight-step check in
   `docs/AUTH_SETUP.md` §7 before the feature is called working.
 
+## v3.0.0-specific limitations
+
+- **Nine work routes exist in five countries; 56 countries have none.** Japan
+  (SSW, TITP), Germany (Ausbildung, Skilled Worker, FSJ, BFD), South Korea (EPS),
+  Canada (TFWP) and the United Kingdom (Skilled Worker) were written from official
+  portals opened on 2026-11-14. Every other country page renders a "work routes not
+  verified yet" panel and names no visa. The Gulf destinations — the largest share
+  of this audience — are in that group, so their route layer is the highest-value
+  next research task.
+- **Route copy avoids volatile numbers.** Salary thresholds, fees and processing
+  times change without notice, so a route describes the *kind* of requirement and
+  links the official portal for the current figure. Age rules appear only where
+  the official source states one. Each route carries a `lastCheckedAt` date; treat
+  a route older than a few months as due for re-checking.
+- **Only three vacancies are mapped to a route.** They are the three real Canada
+  Job Bank postings, on `canada-tfwp`. The Japan, Germany, Korea and UK route pages
+  therefore show their eligibility, permit, steps and sources but an honest "no
+  verified vacancy is open" panel. Demo fixtures are unmapped by design and the
+  schema rejects a demo record on a route.
+- **Category pages exist only where a job exists.** Three Canada categories
+  (`food-service`, `construction`, `hospitality`) have a page; every other
+  category appears as an anchored section on its route page. An empty category
+  page is never generated.
+- **The work-route research is desk research, not a legal opinion.** Statements
+  were written from the official pages cited on each route page; no immigration
+  lawyer or embassy reviewed them, and the site tells users to confirm on the
+  official source before applying.
+- **Two countries gained a photograph; 50 still have none.** Ottawa (Salwa
+  Farwaneh Dameh) and the Bridge of Sighs, Oxford (Michael D Beckwith) are CC0 and
+  stored locally. Nothing was borrowed from another country.
+- **The hero still shows one traveller.** No image was generated or obtained for
+  3.0.0; the owner-supplied composite is kept and documented as the remaining
+  visual gap against the reference.
+- **Firebase is untouched by 3.0.0.** `Profile.astro`, `auth-client.ts` and
+  `firebase-config.ts` were not modified; the unconfigured state remains honest.
+
 ## v2.0.0-specific limitations
 
-- **All seven regions have a photograph, but only 9 of 61 countries do.** The
-  other 52 country pages render the fallback panel. Filling them needs a
+- **All seven regions have a photograph, but only 11 of 61 countries do.** The
+  other 50 country pages render the fallback panel. Filling them needs a
   licence-clear source per country or an owner-supplied asset; borrowing another
   country's picture or inventing a URL was rejected.
 - **The hero photograph still shows one traveller.** Image generation was
