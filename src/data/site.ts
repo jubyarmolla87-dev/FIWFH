@@ -14,7 +14,7 @@ const env = import.meta.env;
  */
 declare const __VERCEL_ENV__: string;
 
-export type Lang = 'mixed' | 'bn' | 'en';
+export type Lang = 'en' | 'bn';
 
 export const SITE = {
   /** Short brand used in the logo and titles. */

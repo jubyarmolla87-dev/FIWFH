@@ -1,8 +1,7 @@
 ---
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
-import { alternates } from '../i18n/routing';
-import { LANG_LABELS, LANGS } from '../i18n/routing';
+import { alternates, LANG_LABELS, LANGS } from '../i18n/routing';
 
 interface Props {
   lang: Lang;
@@ -21,11 +20,11 @@ const alts = alternates(target);
       <a
         href={alts[l]}
         aria-current={l === lang ? 'true' : undefined}
-        hreflang={l === 'en' ? 'en' : 'bn-BD'}
+        hreflang={l === 'bn' ? 'bn-BD' : 'en'}
         title={LANG_LABELS[l].long}
         data-native-name={l === 'en' ? undefined : ''}
       >
-        {l === 'mixed' ? 'বাংলা+EN' : l === 'bn' ? 'বাংলা' : 'EN'}
+        {l === 'bn' ? 'বাংলা' : 'EN'}
       </a>
     ))
   }

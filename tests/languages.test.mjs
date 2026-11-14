@@ -58,13 +58,13 @@ test('every language used in job content exists in the registry', () => {
 test('language names are translated per interface language', () => {
   assert.equal(languageName('ja', 'en'), 'Japanese');
   assert.match(languageName('ja', 'bn'), BENGALI);
-  assert.match(languageName('ja', 'mixed'), BENGALI);
+  assert.match(languageName('ja', 'bn'), BENGALI);
   assert.equal(languageName('xx', 'en'), 'XX', 'unknown codes fall back to the code');
 });
 
 test('every requirement level has a real label in both languages', () => {
   for (const level of LANGUAGE_LEVELS) {
-    for (const lang of ['mixed', 'bn', 'en']) {
+    for (const lang of ['bn', 'en']) {
       const label = languageLevelLabel(level, lang);
       assert.ok(label.length > 0);
       assert.ok(!label.startsWith('language.'), `${level}/${lang} fell back to a key`);

@@ -37,13 +37,14 @@ export const getStaticPaths = (async () => {
   const routes: any[] = [];
 
   const add = (lang: (typeof LANGS)[number], logical: string, props: Record<string, unknown>) => {
-    const path = lang === 'mixed' ? logical : logical ? `${lang}/${logical}` : lang;
+    const path = lang === 'en' ? logical : logical ? `${lang}/${logical}` : lang;
     routes.push({ params: { path }, props: { lang, ...props } });
   };
 
   for (const lang of LANGS) {
-    /* home: mixed is served by /src/pages/index.astro */
-    if (lang !== 'mixed') add(lang, '', { page: 'home' });
+    /* home: English is served by /src/pages/index.astro, so only the Bengali
+       root is generated here. */
+    if (lang === 'bn') add(lang, '', { page: 'home' });
 
     add(lang, 'jobs', { page: 'jobs' });
 

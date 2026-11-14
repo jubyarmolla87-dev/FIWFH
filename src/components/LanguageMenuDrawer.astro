@@ -3,8 +3,8 @@
  * The one language menu in the header, opened from the button next to the
  * theme switch. It holds two different things, deliberately kept apart:
  *
- *  1. **Site language** — the three interface modes (`/`, `/bn/`, `/en/`).
- *     These are links to the same page in another mode, so they reload.
+ *  1. **Site language** — the two interface languages (`/`, `/bn/`).
+ *     These are links to the same page in the other language, so they reload.
  *  2. **Job language** — all 37 languages from the job registry, each with the
  *     flags of the countries that use it and the number of published jobs that
  *     require it. These link to `/jobs/?language=xx`, replacing the old filter
@@ -36,13 +36,11 @@ const alts = alternates(path === '404' ? '' : path);
 
 /** Written in that language, the way a reader recognises it. */
 const NATIVE: Record<Lang, string> = {
-  mixed: 'বাংলা + English',
   bn: 'বাংলা',
   en: 'English',
 };
 
 const DESC_KEY = {
-  mixed: 'langMenu.default',
   bn: 'langMenu.bnOnly',
   en: 'langMenu.enOnly',
 } as const;
@@ -110,7 +108,7 @@ const rows = ordered.map((language) => {
               <a
                 class="lang-mode"
                 href={alts[code]}
-                hreflang={code === 'en' ? 'en' : 'bn-BD'}
+                hreflang={code === 'bn' ? 'bn-BD' : 'en'}
                 aria-current={code === lang ? 'true' : undefined}
                 data-lang-option={code}
               >

@@ -2,16 +2,16 @@
 /**
  * The header's language button, sitting next to the theme switch.
  *
- * It opens `LanguageMenuDrawer`, which holds the three interface modes and all
- * 37 job languages with their country flags. The visible label is just
- * "ভাষা / Language": the drawer now covers more than the interface mode, so
- * naming only the current mode would misdescribe it.
+ * It opens `LanguageMenuDrawer`, which holds the two site languages and all
+ * job languages with their country flags. The visible label is just
+ * "ভাষা / Language": the drawer covers more than the interface language, so
+ * naming only the current one would misdescribe it.
  *
  * The drawer is rendered by the layout, not here: `.site-header` uses
  * `backdrop-filter`, which makes it the containing block for `position: fixed`
  * children, so a drawer nested inside the header would be clipped to the header
- * height. Without JavaScript the three interface modes are still reachable from
- * the footer switcher, so this button is an enhancement, not the only path.
+ * height. Without JavaScript both site languages are still reachable from the
+ * footer switcher, so this button is an enhancement, not the only path.
  */
 import type { Lang } from '../data/site';
 import { t, navLabel, type UIKey } from '../i18n/ui';
@@ -22,7 +22,6 @@ interface Props {
 const { lang } = Astro.props;
 
 const NAME_KEY: Record<Lang, UIKey> = {
-  mixed: 'langMenu.mixedName',
   bn: 'langMenu.bnName',
   en: 'langMenu.enName',
 };

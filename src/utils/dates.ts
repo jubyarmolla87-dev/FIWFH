@@ -90,7 +90,7 @@ const MONTHS_EN = [
  * Human readable date. Latin digits are used in every mode because they are
  * clearer for salaries, deadlines and phone-free reading on small screens.
  */
-export function formatDate(dateStr: string, lang: 'mixed' | 'bn' | 'en'): string {
+export function formatDate(dateStr: string, lang: 'bn' | 'en'): string {
   if (!isValidDateString(dateStr)) return dateStr;
   const [y, m, d] = dateStr.split('-').map(Number) as [number, number, number];
   const month = lang === 'en' ? MONTHS_EN[m - 1] : MONTHS_BN[m - 1];

@@ -2,6 +2,75 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [1.9.0] - 2026-11-14 - new homepage, English by default, two-row header
+
+Released from `release/v1.9.0` (branched from `main` at `9f9fc8f`;
+`backup/pre-1.9.0` keeps that commit). Full detail and the QA numbers are in
+`docs/reports/FIWFH-v1.9.0-final-report.md`.
+
+### Added
+- **A rebuilt homepage.** Teal-to-navy hero with a curved transition and a
+  travel photograph, an overlapping search card with a real category select and
+  an orange Search button, popular-search chips, five gradient feature cards, a
+  five-item stats strip, Popular Countries with region chips, a three-step
+  "How it works" band, then the existing editorial sections (latest jobs,
+  occupations, guides, visa resources and popular languages, the three
+  verification levels, trust items, community band and closing call to action).
+- **A two-row header.** A white utility row (brand and tagline, global search
+  field, theme, language, My Profile) over a navy navigation bar with eight
+  destinations, each with an icon, an active indicator, and a
+  keyboard-accessible `<details>` disclosure where more than one real page sits
+  behind the link. Below 1024 px the bar becomes the mobile panel, which now
+  also lists each section's sub-links.
+- **English as the default language.** `/` renders English; `/bn/` renders
+  Bengali. `vercel.json` permanently redirects the old `/en` and `/en/*` URLs
+  to their unprefixed equivalents, and `x-default` now points at the English
+  URL. The RSS feed is English.
+- **Homepage-scoped styles.** The new layout lives in a scoped `<style>` block
+  inside `src/views/Home.astro` with an `hp-` prefix, so the global stylesheet
+  keeps only shared components.
+- **11 new interaction checks** for the header and navigation (eight
+  destinations, single active item, navy gradient, keyboard disclosure, Escape,
+  header search landing on `/jobs/?q=…`, phone panel) and a language-leak check
+  in `check:links`.
+
+### Changed
+- **The bilingual ("mixed") interface mode is retired.** `Lang` is now
+  `'en' | 'bn'`; the interface dictionary is `[bn, en]` (299 entries, rewritten
+  by a one-off script rather than by hand). No page can render two interface
+  languages at once. `/en/*` routes are no longer generated, which is why the
+  build dropped from 382 to 255 pages.
+- `global.css` was reorganised rather than appended to: section 4 is the new
+  two-row header, the responsive header block was replaced, and the tail of the
+  file is the v1.9.0 palette plus the shared `v18-` panels that Community and
+  Profile still use. `.nav-flat`, `.nav-more*` and the retired homepage rules
+  were deleted (104,690 → ~93,285 characters).
+- The brand tagline, hero headline size and phone language button adapt to
+  Bengali and to narrow screens; the duplicate search icon button is hidden once
+  the real search field is on screen.
+
+### Verification
+- `npm test`: **68 / 68**.
+- `npm run check`: 0 errors, 0 warnings, 0 hints across 76 files.
+- `npm run build`: **255 pages**.
+- `npm run check:links`: 255 files, 57,100 internal links, 0 problems.
+- `npm run qa:visual`: **158 renders**, 0 problems.
+- `npm run qa:interaction`: **51 / 51** checks.
+- `npm run qa:cross`: 54 renders across Chromium, Firefox and WebKit, 0 problems.
+
+### Known limitations
+- **The hero photograph shows one traveller, not two.** Image generation was
+  unavailable (the account has no credits), so the release reuses the existing
+  owner-supplied AI composite: landmarks, an aeroplane and a single backpacker.
+  The reference design has two travellers; this is a visual-fidelity gap, not a
+  layout bug.
+- `/en/*` is handled by a Vercel redirect only. There are no static stubs, so a
+  local `astro preview` returns 404 for those URLs even though production
+  redirects them.
+- CSP still contains `'unsafe-inline'`; this release makes no security
+  certification claim.
+- The community groups still do not exist, and there is still no account system.
+
 ## [1.8.0] - 2026-11-14 - corporate redesign, new brand, 7 regions / 61 countries, first real jobs
 
 Released from `release/v1.8.0` (branched from `origin/main` at `00e0462`;

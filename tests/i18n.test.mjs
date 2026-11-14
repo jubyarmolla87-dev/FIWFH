@@ -73,9 +73,9 @@ test('every English interface string is free of Bengali characters', () => {
   assert.deepEqual(offenders, [], `untranslated keys: ${offenders.join(', ')}`);
 });
 
-test('every interface string is non-empty in all three modes', () => {
+test('every interface string is non-empty in both languages', () => {
   for (const key of UI_KEYS) {
-    for (const lang of ['mixed', 'bn', 'en']) {
+    for (const lang of ['bn', 'en']) {
       assert.ok(t(lang, key).trim().length > 0, `${key} is empty in ${lang}`);
     }
   }

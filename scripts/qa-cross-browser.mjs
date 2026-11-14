@@ -17,15 +17,15 @@ const argBase = process.argv.indexOf('--base');
 const BASE = argBase > -1 ? process.argv[argBase + 1] : 'http://localhost:4321';
 
 const ROUTES = [
-  ['/', 'home · mixed'],
+  ['/', 'home · en (default)'],
   ['/bn/', 'home · bn'],
-  ['/en/', 'home · en'],
-  ['/jobs/', 'jobs · mixed'],
-  ['/en/jobs/?language=de', 'jobs · filtered'],
+  ['/jobs/', 'jobs · en'],
+  ['/jobs/?language=de', 'jobs · filtered'],
+  ['/bn/jobs/', 'jobs · bn'],
   ['/jobs/demo-caregiver-germany/', 'job detail'],
   ['/countries/germany/', 'country'],
   ['/guides/', 'guides index'],
-  ['/en/guides/04-scam-signs/', 'guide · en'],
+  ['/guides/04-scam-signs/', 'guide · en'],
 ];
 
 const WIDTHS = [390, 1440];

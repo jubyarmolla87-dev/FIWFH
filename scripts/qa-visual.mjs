@@ -25,7 +25,7 @@ const DIST = path.join(ROOT, 'dist');
 const SHOTS = path.join(ROOT, 'docs', 'screenshots');
 const PORT = 4399;
 
-const WIDTHS = [360, 375, 390, 414, 768, 1024, 1366, 1440];
+const WIDTHS = [360, 375, 390, 414, 768, 1024, 1280, 1440];
 
 /** Page types required by the brief, one representative route each. */
 const PAGES = [
@@ -48,9 +48,8 @@ const PAGES = [
 ];
 
 const LANGS = [
-  { id: 'mixed', prefix: '' },
+  { id: 'en', prefix: '' },
   { id: 'bn', prefix: 'bn/' },
-  { id: 'en', prefix: 'en/' },
 ];
 
 /* Both themes are real renders. Dark mode is checked on the page types where a
@@ -316,7 +315,7 @@ of the built site — no result here is estimated.
 
 - Browser: Chromium ${browser.version?.() ?? ''} (Playwright)
 - Widths tested: ${WIDTHS.join(', ')} px
-- Language modes: mixed (\`/\`), Bengali (\`/bn/\`), English (\`/en/\`)
+- Language modes: English (\`/\`, the default) and Bengali (\`/bn/\`)
 - Themes: light (all pages) and dark (home, jobs, job detail, guide article)
 - Body-text contrast is measured against the page background; anything below
   4.5:1 is reported as a problem.

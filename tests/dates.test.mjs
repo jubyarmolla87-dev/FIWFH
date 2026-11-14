@@ -45,5 +45,5 @@ test('isValidDateString rejects impossible dates', () => {
 test('formatDate renders Bengali and English months', () => {
   assert.equal(formatDate('2026-11-11', 'bn'), '11 নভেম্বর 2026');
   assert.equal(formatDate('2026-11-11', 'en'), '11 November 2026');
-  assert.equal(formatDate('2026-01-05', 'mixed'), '5 জানুয়ারি 2026');
+  assert.equal(formatDate('2026-01-05', 'bn'), '5 জানুয়ারি 2026');
 });

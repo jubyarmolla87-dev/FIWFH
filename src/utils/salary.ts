@@ -38,7 +38,7 @@ export function currencySymbol(code: string): string {
  */
 export function formatSalary(
   data: Pick<JobData, 'salaryMin' | 'salaryMax' | 'currency' | 'salaryPeriod'>,
-  lang: 'mixed' | 'bn' | 'en',
+  lang: 'bn' | 'en',
 ): string | null {
   const { salaryMin, salaryMax, currency, salaryPeriod } = data;
   if (salaryMin === undefined && salaryMax === undefined) return null;
@@ -59,7 +59,7 @@ export function formatSalary(
 /** Approximate BDT line, only when the record carries a reviewed estimate. */
 export function formatBdtEstimate(
   data: Pick<JobData, 'bdtEstimate'>,
-  lang: 'mixed' | 'bn' | 'en',
+  lang: 'bn' | 'en',
 ): string | null {
   if (!data.bdtEstimate) return null;
   const value = `≈ ৳${formatAmount(data.bdtEstimate)}`;

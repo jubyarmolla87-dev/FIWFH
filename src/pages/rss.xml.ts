@@ -18,19 +18,19 @@ export const GET: APIRoute = async () => {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escape(SITE.brand)} — ${escape('International jobs')}</title>
-    <link>${SITE_URL}${localePath('mixed', 'jobs')}</link>
-    <description>${escape(SITE.descriptionBn)}</description>
-    <language>bn</language>
+    <link>${SITE_URL}${localePath('en', 'jobs')}</link>
+    <description>${escape(SITE.descriptionEn)}</description>
+    <language>en</language>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
 ${items
   .map((job) => {
-    const url = `${SITE_URL}${localePath('mixed', `jobs/${job.id}`)}`;
+    const url = `${SITE_URL}${localePath('en', `jobs/${job.id}`)}`;
     return `    <item>
-      <title>${escape(job.data.title.bn)}</title>
+      <title>${escape(job.data.title.en)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date(`${job.data.publishedAt}T00:00:00+06:00`).toUTCString()}</pubDate>
-      <description>${escape(job.data.summary.bn)}</description>
+      <description>${escape(job.data.summary.en)}</description>
     </item>`;
   })
   .join('\n')}
