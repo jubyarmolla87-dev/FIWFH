@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 3.0.0 — country → work route → job, homepage reference pass (3 real verified jobs plus 12 clearly labelled DEMO records)
+**Version:** 3.1.0 — reference hero, eight-destination row, production release (3 real verified jobs plus 12 clearly labelled DEMO records)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-14
 
@@ -15,15 +15,15 @@
 | TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (82 files) |
 | Unit tests | ✅ 90 / 90 passing (12 new in `tests/work-routes.test.mjs`) |
 | Production build | ✅ 279 pages (English at `/`, Bengali under `/bn/`) |
-| Internal link + policy check | ✅ 63,031 links, 0 problems |
-| Visual browser testing | ✅ 182 Chromium renders (light + dark, 8 widths, 2 languages, 19 page types), 0 problems |
-| Interaction testing | ✅ 51 / 51 click-level checks (theme toggle, header language menu, filters, header/nav checks) |
-| Cross-browser testing | ✅ 3.0.0: 66 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Internal link + policy check | ✅ 63,025 links, 0 problems |
+| Visual browser testing | ✅ 3.1.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
+| Interaction testing | ✅ 3.1.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
+| Cross-browser testing | ✅ 3.1.0: 66 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Live deployment audit | ✅ 2.0.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 228-URL sitemap, 123 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
-| Homepage | ✅ 3.0.0: reference pass — hero CTAs ("Find Jobs Now", "Application Guide"), trust trio, five reference cards in reference order/colour, nine destination cards; demo records no longer inflate the country/sector counters |
+| Homepage | ✅ 3.1.0: full-bleed hero photograph on a concave right band (no rounded card), reference headline/lede, briefcase + book CTAs, three coloured trust icons, five centred colour cards, and the reference's **eight** destinations in one desktop row with flags and real counts only (horizontal snap strip below 1180px); demo records still never inflate a counter |
 | Work routes | ✅ 3.0.0: 9 verified routes in 5 countries (Japan SSW/TITP, Germany Ausbildung/Skilled Worker/FSJ/BFD, Korea EPS, Canada TFWP, UK Skilled Worker); route + category pages generated from `src/data/work-routes.ts`; 56 countries show a "research required" panel instead of a guessed visa |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
@@ -40,7 +40,7 @@
 | Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP (`same-origin-allow-popups`) and a CSP that allows the Firebase auth endpoints and the Google frame (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
-| Release branch (3.0.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); PR #7 open |
+| Release branch (3.0.0 → 3.1.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); 3.0.0 work plus the 3.1.0 homepage/QA release; PR #7 |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
 | Live site | ✅ `https://fiwfh.vercel.app` — 2.0.0 production deployment (**PR #6**, merge `a262bb1`), live audit 32/32; 3.0.0 is on `release/v3.0.0` pending preview review and owner approval |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |

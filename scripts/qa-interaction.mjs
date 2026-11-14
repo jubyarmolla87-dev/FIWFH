@@ -428,6 +428,131 @@ async function menuChecks(browser) {
   await context.close();
 }
 
+/* ------------------------------------------------------- jobs filters */
+
+/**
+ * The brief asks specifically for the country, sector, salary and verification
+ * filters and for "clear all". The language filter is covered above; these
+ * checks drive the other controls the way a reader would and read the result
+ * counter, the URL and the rendered cards back.
+ */
+async function jobFilterChecks(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
+
+  const total = await page.evaluate(
+    () => document.querySelectorAll('[data-job-card]').length,
+  );
+  check('the directory holds every published listing', total === 15, String(total));
+  check('the unfiltered counter matches the listings', (await resultCount(page)) === total);
+
+  /* --- country ---------------------------------------------------------- */
+  await page.selectOption('#f-country', 'canada');
+  const canadaCount = await resultCount(page);
+  const canadaCards = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
+    els.map((e) => e.dataset.country),
+  );
+  check(
+    'the country filter narrows the list to that country',
+    canadaCount === 3 && canadaCards.length === 3 && canadaCards.every((c) => c === 'canada'),
+    `count=${canadaCount} cards=${canadaCards.join(',')}`,
+  );
+  check(
+    'the country filter is written to the URL',
+    (await page.evaluate(() => location.search)) === '?country=canada',
+    await page.evaluate(() => location.search),
+  );
+  check(
+    'the country filter gets a removable chip',
+    (await page.locator('[data-clear-filter="country"]').count()) === 1,
+  );
+
+  /* --- clear all -------------------------------------------------------- */
+  await page.click('[data-clear-all]');
+  check('clear all restores every listing', (await resultCount(page)) === total);
+  check(
+    'clear all empties the query string',
+    (await page.evaluate(() => location.search)) === '',
+    await page.evaluate(() => location.search),
+  );
+
+  /* --- sector ----------------------------------------------------------- */
+  const constructionTotal = await page.evaluate(
+    () => document.querySelectorAll('[data-job-card][data-sector="construction"]').length,
+  );
+  await page.selectOption('#f-sector', 'construction');
+  const sectorCards = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
+    els.map((e) => e.dataset.sector),
+  );
+  check(
+    'the sector filter shows only that sector',
+    (await resultCount(page)) === constructionTotal &&
+      sectorCards.length > 0 &&
+      sectorCards.every((s) => s === 'construction'),
+    `count=${await resultCount(page)} expected=${constructionTotal} cards=${sectorCards.join(',')}`,
+  );
+
+  /* --- verified only ---------------------------------------------------- */
+  await page.click('[data-clear-all]');
+  await page.selectOption('#f-verified', '1');
+  const verifiedDemo = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
+    els.filter((e) => e.dataset.demo === '1').length,
+  );
+  check(
+    'the verified-only filter hides every demo record',
+    (await resultCount(page)) === 3 && verifiedDemo === 0,
+    `count=${await resultCount(page)} demos=${verifiedDemo}`,
+  );
+
+  /* --- salary range ----------------------------------------------------- */
+  await page.click('[data-clear-all]');
+  await page.selectOption('#f-currency', 'CAD');
+  await page.fill('#f-min', '999999');
+  await page.dispatchEvent('#f-min', 'change');
+  const emptyVisible = await page.evaluate(() => {
+    const el = document.querySelector('[data-empty]');
+    return el ? !el.hasAttribute('hidden') : false;
+  });
+  check(
+    'an impossible salary range shows the empty state, not a blank page',
+    (await resultCount(page)) === 0 && emptyVisible,
+    `count=${await resultCount(page)} empty=${emptyVisible}`,
+  );
+  await page.click('[data-clear-all-empty]');
+  check(
+    'the empty state offers a way back to every listing',
+    (await resultCount(page)) === total &&
+      (await page.evaluate(() => document.querySelector('[data-empty]')?.hasAttribute('hidden'))),
+    `count=${await resultCount(page)}`,
+  );
+
+  /* --- reset button ----------------------------------------------------- */
+  await page.selectOption('#f-country', 'germany');
+  await page.click('[data-reset-filters]');
+  check(
+    'the reset button clears the filters',
+    (await resultCount(page)) === total &&
+      (await page.inputValue('#f-country')) === '' &&
+      (await page.evaluate(() => location.search)) === '',
+    `count=${await resultCount(page)} country=${await page.inputValue('#f-country')}`,
+  );
+
+  /* --- Bengali control labels ------------------------------------------ */
+  await page.goto(`${BASE}/bn/jobs/?country=canada`, { waitUntil: 'load' });
+  const bnCount = await resultCount(page);
+  const bnLabel = await page.evaluate(
+    () => document.querySelector('[data-result-count]')?.textContent ?? '',
+  );
+  check(
+    'a filtered Bengali page counts in Bengali',
+    bnCount === 3 && bnLabel.trim().startsWith('ফলাফল'),
+    bnLabel,
+  );
+
+  await context.close();
+}
+
 /* ---------------------------------------------------------- header and nav */
 
 /**
@@ -536,6 +661,7 @@ const browser = await chromium.launch();
 try {
   await themeChecks(browser);
   await filterChecks(browser);
+  await jobFilterChecks(browser);
   await menuChecks(browser);
   await navChecks(browser);
 } finally {

@@ -243,10 +243,10 @@ const D = {
   ],
   'home.destTitle': ['জনপ্রিয় গন্তব্য', 'Popular Job Destinations'],
   'home.destSub': [
-    'রেজিস্ট্রিতে থাকা দেশ, পতাকা ও কাজের ভাষাসহ। ক্রমটি সম্পাদকীয়, চাহিদার র‌্যাঙ্কিং নয়।',
-    'Registry countries with flag, working languages and a full profile. The order is editorial, not a demand ranking.',
+    'বাংলাদেশি পেশাজীবীদের জন্য শীর্ষ দেশগুলোতে কাজের সুযোগ দেখুন।',
+    'Explore job opportunities in top countries for Bangladeshi professionals.',
   ],
-  'home.destAll': ['সব দেশ', 'All countries'],
+  'home.destAll': ['সব দেশ দেখুন', 'View All Countries'],
   'home.destOpen': ['দেশের পাতা', 'Country page'],
   'home.categoriesTitle': ['জনপ্রিয় কাজের ধরন', 'Popular job categories'],
   'home.categoriesSub': [
@@ -457,14 +457,12 @@ const D = {
     'See at a glance which languages overseas jobs ask for. Pick one to see only the jobs that require it.',
   ],
 
-  // ------------------------------------------------- homepage (v1.9.0 hero)
-  'home.heroKicker': ['প্রমাণসহ বিদেশের চাকরি', 'Overseas jobs, with evidence'],
-  'home.heroTitleLead': ['বিদেশে নির্ভরযোগ্য চাকরি,', 'Find Trusted International Jobs,'],
-  'home.heroTitleAccent': ['ক্যারিয়ার গাইড ও ভিসার তথ্য', 'Career Guides & Visa Information'],
-  'home.heroTitleTail': ['— সব এক জায়গায়।', '— All in One Place.'],
+  // ------------------------------------------------- homepage (v3.1.0 hero)
+  'home.heroTitleLead': ['যাচাই করা বিদেশি চাকরি খুঁজুন,', 'Find Verified Foreign Jobs & Build'],
+  'home.heroTitleAccent': ['গড়ুন আপনার বৈশ্বিক ক্যারিয়ার', 'Your Global Career'],
   'home.heroLede': [
-    'বেতন, যোগ্যতা, ভিসার পথ ও আবেদনের ঠিকানা — সব এক জায়গায়, মূল সোর্সের লিংকসহ। কোনো এজেন্সি ফি নেই, কোনো অনুমান নয়।',
-    'Salary, requirements, visa route and where to apply — in one place, with the original source linked. No agency fee, no guesswork.',
+    'নতুন চাকরির খবর, আবেদনের গাইড, ভিসার তথ্য ও দেশভিত্তিক পরামর্শ — বাংলাদেশিদের জন্য সব এক জায়গায়।',
+    'Trusted job updates, application guides, visa information and country insights — all in one place for Bangladeshis.',
   ],
   'home.heroTrustSources': ['যাচাই করা সোর্স', 'Verified Sources'],
   'home.heroTrustGuides': ['বাংলাদেশিদের জন্য সহায়ক গাইড', 'Bangladeshi-Friendly Guides'],

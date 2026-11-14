@@ -2,6 +2,67 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.1.0] - 2026-11-14 — reference hero, eight-destination row, production release
+
+Released from `release/v3.0.0` on top of the 3.0.0 work (PR #7), merged to
+`main` and deployed to production at <https://fiwfh.vercel.app>. This release
+finishes the homepage redesign against the owner's reference image, hardens the
+QA suite, and changes no job, employer, salary, visa rule or country registry
+entry. Full detail is in `docs/reports/FIWFH-final-production-report.md`.
+
+### Changed
+- **Hero composition.** The photograph is no longer a rounded card next to the
+  copy: it fills the whole right side of the band (52% wide, absolutely placed)
+  and joins the background through a large concave left edge, as in the
+  reference. The copy column is capped at 520px so it can never reach the curve;
+  below 1180px the band stacks (copy, then a 16:9 banner) instead of squeezing
+  both columns. The eyebrow badge, the decorative bottom curve and the separate
+  caption line are gone; the credit is now a translucent pill on the image and a
+  plain line under it on narrow screens.
+- **Hero copy.** Headline "Find Verified Foreign Jobs & Build Your Global
+  Career" (Bengali: "যাচাই করা বিদেশি চাকরি খুঁজুন, গড়ুন আপনার বৈশ্বিক
+  ক্যারিয়ার"), the reference lede, briefcase/arrow and book icons on the two
+  CTAs, and the three trust items with coloured circular icons (shield green,
+  community teal, bolt orange).
+- **Five feature cards** are centred (icon, title, text), use a 46px circular
+  icon and no longer carry a decorative arrow; the colour set and the
+  non-link "Support FIWFH" card are unchanged.
+- **Popular Job Destinations** is now the reference's eight-country row in its
+  order — UAE, Saudi Arabia, Qatar, Malaysia, Singapore, Germany, Canada, United
+  Kingdom — with the flag inside the card body, a short display name (UAE, UK)
+  and only a **real** job count (Canada 3); countries without a live vacancy show
+  their region instead. Desktop is an 8-up grid; below 1180px the row becomes a
+  snap-scrolling strip of 132–148px cards, which the brief allows.
+- **Section head** for destinations: a plane tile, the heading, and "View All
+  Countries" as a bordered pill button instead of a text link.
+- **Search card** no longer overlaps the hero (`margin-top: 24px`, 18px on
+  mobile), because the hero photograph now runs to the band's bottom edge.
+- **Hero image `sizes`** now matches the real layout (`52vw` above 1180px,
+  `100vw` below), so browsers pick the right WebP variant.
+
+### Added
+- **`qa:visual` covers 1536px and 1920px** as the brief requires (190 renders)
+  and ignores elements inside a deliberate horizontal scroll strip when it looks
+  for overflow, while still failing any render whose document is wider than the
+  viewport. The report states how many elements were reached by scrolling.
+- **Thirteen job-filter checks in `qa:interaction`**: country, sector,
+  verified-only, salary range → empty state, "clear all", the empty-state reset,
+  the reset button and a filtered Bengali count, on top of the existing theme,
+  language-menu, header and navigation checks (64 checks in total).
+
+### Fixed
+- **`home.heroTitleTail` / `home.heroKicker` removed** after the redesign left
+  them unused; the i18n test that forbids empty strings caught the leftover
+  empty value.
+- **Duplicate `.hp-feature.is-violet` rule** removed (the purple card uses
+  `.is-purple`).
+
+### QA (this release)
+- `npm test` 90/90 · `astro check` 0 errors · build 279 pages ·
+  `check:links` 63,025 links, 0 problems · `qa:visual` 190 renders, 0 problems ·
+  `qa:interaction` 64/64 · `qa:cross` 66 renders across Chromium/Firefox/WebKit,
+  0 problems · `qa:live` after the production deploy (see the final report).
+
 ## [3.0.0] - 2026-11-14 - country → work route → job, homepage reference pass
 
 Released from `release/v3.0.0` (branched from `main` at `b16adf4`;

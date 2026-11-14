@@ -51,11 +51,13 @@ before returning that data — hiding a control in the browser is not security.
 
 ## Testing gaps
 
-- **Visual testing is Chromium-first.** `npm run qa:visual` renders 182 page
-  combinations (19 page types at 8 widths × 2 languages, light and dark), and
-  `npm run qa:interaction` clicks through the theme toggle, the header language
-  menu and the job filters. `npm run qa:cross` repeats 66 of those renders in
-  Firefox and WebKit. Real phones and screen readers have still not been tested.
+- **Visual testing is Chromium-first.** `npm run qa:visual` renders 190 page
+  combinations (19 page types at 10 widths from 360 to 1920 px × 2 languages,
+  light and dark), and `npm run qa:interaction` runs 64 click-level checks
+  (theme toggle, header language menu, country/sector/verified/salary filters,
+  clear-all, header and navigation). `npm run qa:cross` repeats 66 of those
+  renders in Firefox and WebKit. Real phones and screen readers have still not
+  been tested.
 - Manual checklist: `docs/PREVIEW_TESTING_BN.md`.
 - **Guide translations are complete but manual.** All 11 guides have an English
   body in `src/content/guides-en/`. A guide without a translation falls back to the
@@ -70,6 +72,35 @@ before returning that data — hiding a control in the browser is not security.
   flow is covered by source-level guards (`tests/auth.test.mjs`) and by two manual
   build inspections. The owner must run the eight-step check in
   `docs/AUTH_SETUP.md` §7 before the feature is called working.
+
+## v3.1.0-specific limitations
+
+- **The hero still shows one traveller, not two.** The reference asks for two
+  adults. Image generation was attempted again in this phase and failed — the
+  image account has no credits (`Insufficient credits`) — and no licensed
+  two-traveller photograph was obtained, so the owner-supplied AI composite is
+  kept. Its alt text and caption say it is an illustration, and no claim is made
+  that it matches the reference exactly.
+- **The hero is an AI illustration, not a photograph of real people.** The
+  caption reads "Illustration: AI-generated — not a specific person or
+  employer." in both languages; keep that caption if the file is ever replaced.
+- **50 of 61 countries still have no photograph.** All seven regions have their
+  own CC0 image, and the eleven promoted countries have their own photographs,
+  but a further 50 country pages fall back to the globe panel. Wikimedia Commons
+  was probed again for CC0 city photographs in this phase; the usable hits were
+  sparse, and the well-composed alternatives were CC BY-SA, which would need an
+  on-page credit the card design does not carry. No image was borrowed from
+  another country and no URL was invented. The final report records this gap.
+- **The homepage destination row scrolls horizontally below 1180px.** That is
+  the responsive pattern the brief allows; the QA overflow check therefore
+  exempts elements inside a deliberate scroll container while still failing any
+  document that grows wider than the viewport.
+- **The header was audited, not restructured.** The two-row header (utility row
+  + navy navigation) already matched the reference's structure, and the eight
+  destinations, dropdowns, order and hierarchy are locked by tests. Only the
+  hero, feature cards and destination row were redesigned in this release.
+- **Firebase, community links and job data are untouched.** See the deferred
+  list in `docs/reports/FIWFH-final-production-report.md` §D.
 
 ## v3.0.0-specific limitations
 
