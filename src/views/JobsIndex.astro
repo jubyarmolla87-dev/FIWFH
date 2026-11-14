@@ -95,11 +95,15 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
               <JobCard job={job} lang={lang} />
             ))}
           </div>
-          <p class="empty-state" data-empty hidden>
+          {/* An empty result is a dead end unless it offers a way out, so the
+              message carries the same clear-all action as the filter bar. */}
+          <div class="empty-state" data-empty hidden>
             <strong>{t(lang, 'common.noResults')}</strong>
-            <br />
-            {t(lang, 'common.noResultsHelp')}
-          </p>
+            <p class="empty-state-help">{t(lang, 'common.noResultsHelp')}</p>
+            <button class="btn btn-outline" type="button" data-clear-all-empty>
+              {t(lang, 'jobs.clearAll')}
+            </button>
+          </div>
           <div class="pagination">
             <button class="btn btn-outline" type="button" data-load-more hidden>
               {t(lang, 'common.loadMore')}
@@ -132,6 +136,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const activeBox = document.querySelector<HTMLElement>('[data-active-filters]');
     const activeList = document.querySelector<HTMLElement>('[data-active-filters-list]');
     const clearAllBtn = document.querySelector<HTMLButtonElement>('[data-clear-all]');
+    const clearAllEmptyBtn = document.querySelector<HTMLButtonElement>('[data-clear-all-empty]');
 
     const labelResults = countEl?.textContent?.split(':')[0] ?? 'Results';
     const clearLabel = activeBox?.dataset.clearLabel ?? '';
@@ -186,7 +191,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       if (s.country) add('country', `${fieldLabel('f-country')}: ${selectedLabel('f-country')}`);
       if (s.sector) add('sector', `${fieldLabel('f-sector')}: ${selectedLabel('f-sector')}`);
       if (s.type) add('type', `${fieldLabel('f-type')}: ${selectedLabel('f-type')}`);
-      if (s.verify) add('verify', `${fieldLabel('f-verify')}: ${s.verify}`);
+      if (s.verify) add('verify', `${fieldLabel('f-verify')}: ${selectedLabel('f-verify')}`);
       if (s.qualification) {
         add('qualification', `${fieldLabel('f-qualification')}: ${selectedLabel('f-qualification')}`);
       }
@@ -368,6 +373,15 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       form?.reset();
       syncSalaryState();
       apply();
+    });
+
+    /* The same reset from the empty state, so a reader who filtered themselves
+       into no results does not have to hunt for the filter bar. */
+    clearAllEmptyBtn?.addEventListener('click', () => {
+      form?.reset();
+      syncSalaryState();
+      apply();
+      document.getElementById('f-q')?.focus();
     });
 
     sortSel?.addEventListener('change', () => apply());

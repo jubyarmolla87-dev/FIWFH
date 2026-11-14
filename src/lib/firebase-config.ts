@@ -1,0 +1,57 @@
+/**
+ * Firebase web configuration, resolved once at build time.
+ *
+ * Astro builds a static site, so every `PUBLIC_` variable is baked into the HTML
+ * when the site is built. That is exactly what the Firebase web SDK expects: a
+ * public project configuration (api key, auth domain, project id, app id) that
+ * identifies the project and is safe to ship to the browser. None of these
+ * values authorises anything on its own — Google's OAuth flow and Firebase
+ * Security Rules do that.
+ *
+ * The *service account* key and the Admin SDK credentials are different things
+ * entirely and must never appear here. This site has no server, so it never
+ * needs them.
+ *
+ * When the variables are missing the site does not pretend: `FIREBASE_CONFIG`
+ * is `null`, the profile page renders an honest "not configured" notice and the
+ * Firebase SDK is never downloaded. See `docs/AUTH_SETUP.md`.
+ */
+
+export interface FirebaseWebConfig {
+  apiKey: string;
+  authDomain: string;
+  projectId: string;
+  appId: string;
+  messagingSenderId?: string;
+  storageBucket?: string;
+}
+
+/* `import.meta.env` only contains `PUBLIC_`-prefixed keys on the client, and
+   Astro replaces it with a literal object at build time. Reading through a
+   Record keeps the lookup explicit and avoids a hard dependency on the generated
+   `ImportMetaEnv` declaration for keys that may not exist. The `?? {}` is what
+   lets the module be imported by the unit tests, where there is no Vite env. */
+const env = (import.meta.env as unknown as Record<string, string | undefined> | undefined) ?? {};
+
+const read = (name: string): string => (env[name] ?? '').trim();
+
+const config: FirebaseWebConfig = {
+  apiKey: read('PUBLIC_FIREBASE_API_KEY'),
+  authDomain: read('PUBLIC_FIREBASE_AUTH_DOMAIN'),
+  projectId: read('PUBLIC_FIREBASE_PROJECT_ID'),
+  appId: read('PUBLIC_FIREBASE_APP_ID'),
+  messagingSenderId: read('PUBLIC_FIREBASE_MESSAGING_SENDER_ID') || undefined,
+  storageBucket: read('PUBLIC_FIREBASE_STORAGE_BUCKET') || undefined,
+};
+
+/** The four values Google sign-in cannot work without. */
+const REQUIRED = ['apiKey', 'authDomain', 'projectId', 'appId'] as const;
+
+/** Names (not values) of the variables still missing, for the honest notice. */
+export const MISSING_FIREBASE_KEYS: string[] = REQUIRED.filter((key) => !config[key]).map(
+  (key) => `PUBLIC_FIREBASE_${key.replace(/[A-Z]/g, (c) => `_${c}`).toUpperCase()}`,
+);
+
+export const FIREBASE_CONFIGURED = MISSING_FIREBASE_KEYS.length === 0;
+
+export const FIREBASE_CONFIG: FirebaseWebConfig | null = FIREBASE_CONFIGURED ? config : null;

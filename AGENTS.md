@@ -54,7 +54,7 @@ Nothing else is hard-coded per page.
 
 ## Design system — do not drift from this
 
-- **Header order is fixed (v1.9.0):** two rows. The white row carries the brand
+- **Header order is fixed (v2.0.0):** two rows. The white row carries the brand
   and tagline, the global search field, the theme button, the language button and
   **My Profile**; the navy row carries Home, Jobs, Countries, Guides,
   Visa & Migration, Resources, Community, About FIWFH. Each navy item has an
@@ -62,31 +62,53 @@ Nothing else is hard-coded per page.
   where more than one real page sits behind it, a `<details>` disclosure that
   works from the keyboard. Below 1024 px the navy row becomes the mobile panel.
   Do not add a fake destination to a panel; every entry is a route that exists.
+  Design 2 draws the navy row as a **rounded bar inset from the page edges**
+  (`.header-nav-inner`, `width: calc(100% - 2 * var(--gutter))`), so the page
+  background shows around it; the active item is a solid blue pill, not an
+  underline.
+- **The language button must always show the word "Language".** The trigger
+  renders globe + `Language` + `: English` + caret. On phones only
+  `.lang-menu-current`, `.lang-menu-sep` and `.lang-menu-chevron` fold away —
+  never `.lang-menu-label` or `.lang-menu-word`. `tests/auth.test.mjs` pins this,
+  and the widths to re-check by hand are 390, 375 and 360 px.
 - **The homepage styles are scoped.** `src/views/Home.astro` owns the `hp-`
   prefixed rules for the hero, search card, feature cards, stats, countries and
   steps. `global.css` keeps only shared components. Add new homepage styling
   there, not to the global file.
-- **The hero is a teal-to-navy gradient** (`#073a63 → #087f91 → #12a7a7` with
-  two glows) with a curved SVG transition into `--bg`, and the travel photograph
-  sits in the right column. The overlapping search card is white and needs the
-  dark ground behind it; do not move it onto the page background.
+- **The hero is a light white-to-sky wash** (Design 2, v2.0.0): radial blue glows
+  over `#ffffff → #f1f8fe → #e7f2fc`, navy headline with a blue accent, and the
+  travel photograph in a rounded white-ringed frame on the right. The overlapping
+  search card is white with a soft shadow. A `[data-theme="dark"]` variant keeps
+  the same arrangement on a deep navy wash. Do not move the search card onto the
+  page background or reorder the hero columns.
+- **Colour tokens are the `--d2-*` set** in `:root` (`global.css`): background
+  `#F4F8FC`, surface `#FFFFFF`, navy `#082B50`/`#103B65`, blue `#0878D1`, sky
+  `#39A9F5`, teal `#087F91`, orange `#FF6B0A`, yellow `#FFD52A`, text `#10243A`,
+  muted `#526477`, border `#DCE6F0`. The semantic tokens (`--navy`, `--teal`,
+  `--brand-blue*`, `--blue-*`, `--link`, `--focus`) are aliases of those, so
+  retint by editing the `--d2-*` values rather than by adding overrides. The dark
+  theme overrides `--d2-blue-50/100/700` too, because those are used directly as
+  hover surfaces and ink.
 - **Community and My Profile are permanent.** `/community/` is indexable and
-  `/profile/` is `noindex, nofollow` (excluded from the sitemap). Neither has a
-  login, an account, a stored form or an invented social link; the WhatsApp and
-  Telegram cards say "Coming Soon". Channel URLs come only from
-  `src/data/community.ts`, and `tests/community.test.mjs` restricts them to
-  `wa.me`, `chat.whatsapp.com` and `t.me`.
+  `/profile/` is `noindex, nofollow` (excluded from the sitemap). The community
+  page has no invented social link: the WhatsApp and Telegram cards say "Coming
+  Soon", and channel URLs come only from `src/data/community.ts`
+  (`tests/community.test.mjs` restricts them to `wa.me`, `chat.whatsapp.com` and
+  `t.me`). `/profile/` is the only account surface: **Firebase Authentication
+  with the Google provider only** — no email/password, phone, Facebook or Apple,
+  no Supabase, and nothing simulated. The SDK is a dynamic `import()` on that page
+  alone. See `docs/AUTH_SETUP.md` and keep `tests/auth.test.mjs` green.
 - **The hero was a deep navy panel in both themes before v1.9.0**
   (`linear-gradient(158deg, #0b2237 → #1b4062)`). That panel still backs the
-  closing CTA and the Community/Profile bands; the homepage hero is now the
-  teal/navy gradient described above. Whichever ground is used, the white search
-  card, the translucent badge, the outline button and the chips are styled for a
-  dark surface.
+  closing CTA and the Community/Profile bands. Whichever ground is used, the
+  white search card, the translucent badge, the outline button and the chips are
+  styled for a dark surface.
 - **One photograph per promoted destination.** `countryPhoto(id)` returns
   `undefined` rather than a fallback, and the homepage renders a card only for
   countries that have their own photo. Never let two country cards share an image.
-  `regionPhoto(id)` behaves the same way: the four regions added in 1.8.0 without
-  their own photo render a navy globe panel, never another region's picture.
+  `regionPhoto(id)` behaves the same way, and since 2.0.0 **all seven regions**
+  have their own CC0 photograph; a future region added without an asset renders
+  the navy globe panel, never another region's picture.
 - **Every page type opens with the same panel:** `.page-head` (with `.with-media`
   when there is a photo) for country/region/sector/static pages, `.article-head`
   for guides, `.nf-card` for 404. A new page type should reuse one of them.
@@ -130,15 +152,15 @@ When UI is involved also run `npm run qa:visual` and `npm run qa:interaction`; a
 a deploy run `npm run qa:live`. Never claim a deployment happened unless it
 actually did.
 
-## Verified state (2026-11-14, `main` at `a75c893`, v1.9.0)
+## Verified state (2026-11-14, `release/v2.0.0` from `main` at `9a76c5e`, v2.0.0)
 
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
-- `npm run check`: 76 files, 0 errors, 0 warnings, 0 hints.
-- `npm test`: 68 / 68 passing.
+- `npm run check`: 79 files, 0 errors, 0 warnings, 0 hints.
+- `npm test`: 78 / 78 passing (9 new in `tests/auth.test.mjs`).
 - `npm run build`: 255 pages.
-- `npm run check:links`: 255 HTML files, 57,100 internal links, 0 problems.
+- `npm run check:links`: 255 HTML files, 57,118 internal links, 0 problems.
 - `npm run qa:visual`: 158 Chromium renders at 360/375/390/414/768/1024/1280/1440
   px, across 16 page types, in both languages, light and dark; 0 problems,
   body-text contrast >= 4.5:1. Report: `docs/screenshots/QA_REPORT.md`.
@@ -153,12 +175,16 @@ instead of trusting them.
   Real devices and screen readers remain untested.
 - Content: 3 real Canada jobs (published, with `JobPosting`) + 12 demo jobs (two
   further records exist only to prove the Level C and draft gates), 11 Bengali
-  guides (all 11 also have an English body), 29 CC0 photos (20 shared + 9 country
-  photographs), 63 flag files (38 PNG from flagcdn + 25 drawn SVG, including
-  Bangladesh for the Bengali row), 10 original SVGs. 61 countries in 7 regions,
-  46 language codes.
+  guides (all 11 also have an English body), 33 CC0 photos (20 shared + 9 country
+  + 4 region photographs), 63 flag files (38 PNG from flagcdn + 25 drawn SVG,
+  including Bangladesh for the Bengali row), 10 original SVGs. 61 countries in 7
+  regions, 46 language codes.
+- Google sign-in: implemented; both build states verified locally (unconfigured
+  shows a disabled button and never requests the SDK chunk; configured with
+  placeholder variables emits the config and enables the button). **Real OAuth is
+  untested** — no Firebase project exists. See `docs/AUTH_SETUP.md`.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
-  `npm run qa:live` audits the real URL: **32 / 32** pass for 1.9.0, including
+  `npm run qa:live` audits the real URL: **32 / 32** passed for 1.9.0, including
   the `/en/*` 308 redirects, `/` declaring `lang="en"`, `/profile/` staying
   `noindex`, `/community/` being indexable and the 228-URL sitemap excluding
   `/profile/`. It must stay green after every deploy.
@@ -174,6 +200,12 @@ instead of trusting them.
   on Cloudflare Pages. Keep both, edit the one for the host in use.
 - The CSP still contains `'unsafe-inline'`. Never describe the site as
   security-certified.
+- Google sign-in needs four `PUBLIC_FIREBASE_*` variables (`API_KEY`,
+  `AUTH_DOMAIN`, `PROJECT_ID`, `APP_ID`). Astro inlines `PUBLIC_*` at build time,
+  so adding them in Vercel requires a **redeploy**. They are public identifiers,
+  not secrets; a service-account key must never be added. Missing variables are
+  not fatal: the build warns once and `/profile/` renders a disabled button.
+  Checklist: `docs/AUTH_SETUP.md`.
 
 ## Features that are easy to break
 
@@ -183,8 +215,8 @@ instead of trusting them.
   by an inline script in `src/layouts/MainLayout.astro` — keep it inline or the
   page will flash on load.
 - **One header language menu, two sections.** `LanguageMenu.astro` is the trigger
-  button (`ভাষা` / `Language`) next to the theme switch; `LanguageMenuDrawer.astro`
-  is the panel it opens, with:
+  button (`Language: English`, or `ভাষা: বাংলা`) next to the theme switch;
+  `LanguageMenuDrawer.astro` is the panel it opens, with:
   - *Site language* — the two interface languages (`/`, `/bn/`) as a segmented
     control. They are navigation links, so choosing one reloads.
   - *Job language* — all 46 codes from `src/data/languages.ts`, each with the
@@ -222,6 +254,10 @@ instead of trusting them.
 ## Where the detail lives
 
 - `docs/AI_CONTEXT.md` — verified current-state context for a new session.
+- `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,
+  Vercel variables, and the exact steps to verify a real sign-in.
+- `docs/TECHNICAL_LIMITATIONS.md` — the standing gaps (hero image, country
+  imagery, CSP, device testing).
 - `docs/THEME_AND_LANGUAGES_BN.md` — how dark mode and language requirements work.
 - `docs/VERCEL_DEPLOYMENT_BN.md` — live hosting, env vars, headers, redeploy.
 - `PROJECT_STATUS.md` — status table and known limitations (its link count may

@@ -390,6 +390,14 @@ const D = {
     'Apply only at the official destination. Never pay an individual in cash.',
   ],
   'job.copyPrompt': ['লিংক কপি করুন', 'Copy link'],
+  /* The one thing a first-time reader must not misunderstand: FIWFH is a
+     directory, not an agency, and it cannot hire, sponsor or guarantee
+     anything. Stated on the application panel where it matters most. */
+  'job.notAgencyTitle': ['FIWFH কোনো রিক্রুটমেন্ট এজেন্সি নয়', 'FIWFH is not a recruitment agency'],
+  'job.notAgencyText': [
+    'আমরা চাকরি দিই না, ভিসার গ্যারান্টি দিই না এবং কোনো ফি নিই না। নিচের ধাপগুলো অনুসরণ করে মূল নিয়োগকর্তা বা সরকারি সোর্সে নিজে আবেদন করুন।',
+    'We do not hire, sponsor visas or charge any fee. Follow the steps below and apply directly to the employer or the official source.',
+  ],
 
   // ---------------------------------------------------------------- filters
   'filter.region': ['অঞ্চল', 'Region'],
@@ -413,6 +421,14 @@ const D = {
   'filter.active': ['শুধু চালু চাকরি', 'Active only'],
   'filter.language': ['ভাষা', 'Language'],
   'jobs.clearLanguage': ['ভাষা ফিল্টার মুছুন', 'Clear the language filter'],
+  /* "A" and "B" alone told a first-time visitor nothing, so the options spell
+     out what the level means. */
+  'filter.verifyA': ['লেভেল A — সরকারি বা নিয়োগকর্তার সোর্স', 'Level A — official source'],
+  'filter.verifyB': ['লেভেল B — একাধিক সোর্সে মিলেছে', 'Level B — cross-checked'],
+  'filter.salaryHint': [
+    'বেতন পরিসীমা কাজ করাতে আগে মুদ্রা বেছে নিন।',
+    'Choose a currency first — a salary range only compares one currency at a time.',
+  ],
 
   // -------------------------------------------------------------- languages
   'language.required': ['ভাষার শর্ত', 'Language requirement'],
@@ -596,6 +612,73 @@ const D = {
   'footer.disclaimerShort': [
     'FIWFH কোনো রিক্রুটমেন্ট এজেন্সি নয় এবং ইউজারদের কাছ থেকে কোনো টাকা নেয় না।',
     'FIWFH is not a recruitment agency and never charges job seekers.',
+  ],
+
+  // -------------------------------------------------------------- account
+  // Google is the only way in. The button label stays in English in both
+  // languages because it is the exact label the owner specified and it matches
+  // Google's own button wording; everything around it is translated.
+  'auth.kicker': ['অ্যাকাউন্ট', 'Account'],
+  'auth.title': ['আমার প্রোফাইল', 'My Profile'],
+  'auth.lede': [
+    'Google অ্যাকাউন্ট দিয়ে সাইন ইন করলে আপনার নাম, ইমেইল ও ছবি দেখা যাবে। পাসওয়ার্ড তৈরি করতে হয় না, এবং FIWFH কখনো আপনার Google পাসওয়ার্ড দেখে না।',
+    'Signing in with a Google account shows your name, email and picture here. There is no password to create, and FIWFH never sees your Google password.',
+  ],
+  'auth.signInTitle': ['Google দিয়ে সাইন ইন করুন', 'Sign in with Google'],
+  'auth.signInWhy': [
+    'কেন অ্যাকাউন্ট? ভবিষ্যতে পছন্দের চাকরি সেভ করা, আবেদনের ইতিহাস রাখা এবং শেষ তারিখের সতর্কতা — সবকিছুর জন্য একটি পরিচয় দরকার। আজকের সব চাকরি ও গাইড অ্যাকাউন্ট ছাড়াই দেখা যায়।',
+    'Why an account? Saved jobs, an application history and deadline reminders all need a way to recognise you. Every job and guide on the site stays readable without one.',
+  ],
+  'auth.cta': ['Continue with Google', 'Continue with Google'],
+  'auth.ctaNote': [
+    'শুধু Google সাইন-ইন। কোনো ইমেইল-পাসওয়ার্ড, ফোন নম্বর বা অন্য লগইন নেই।',
+    'Google sign-in only. There is no email/password, phone or other login.',
+  ],
+  'auth.signingIn': ['সাইন ইন করা হচ্ছে…', 'Signing you in…'],
+  'auth.checking': ['সাইন-ইন অবস্থা দেখা হচ্ছে…', 'Checking your sign-in status…'],
+  'auth.signedIn': ['সাইন ইন করা আছে', 'Signed in'],
+  'auth.nameLabel': ['নাম', 'Name'],
+  'auth.emailLabel': ['ইমেইল', 'Email'],
+  'auth.signOut': ['লগ আউট', 'Log out'],
+  'auth.signingOut': ['লগ আউট করা হচ্ছে…', 'Logging you out…'],
+  'auth.avatarAlt': ['আপনার Google প্রোফাইল ছবি', 'Your Google profile picture'],
+  'auth.dataNote': [
+    'আমরা শুধু আপনার নাম, ইমেইল ঠিকানা ও প্রোফাইল ছবি পাই। পাসপোর্ট, বায়োমেট্রিক বা পেমেন্ট তথ্য কখনো চাওয়া হয় না।',
+    'We receive only your name, email address and profile picture. No passport, biometric or payment details are ever requested.',
+  ],
+  'auth.errorTitle': ['সাইন ইন সম্পন্ন হয়নি', 'Sign-in did not complete'],
+  'auth.errPopupBlocked': [
+    'ব্রাউজার পপআপ আটকে দিয়েছে। আবার চেষ্টা করুন অথবা পপআপ অনুমতি দিন।',
+    'The browser blocked the popup. Try again, or allow popups for this site.',
+  ],
+  'auth.errPopupClosed': [
+    'সাইন ইন বাতিল হয়েছে। আবার চেষ্টা করতে পারেন।',
+    'Sign-in was cancelled. You can try again.',
+  ],
+  'auth.errUnauthorizedDomain': [
+    'এই ডোমেইনটি Firebase-এ অনুমোদিত নয়। সাইট মালিককে Authorized domains তালিকায় এটি যোগ করতে হবে।',
+    'This domain is not authorised in Firebase. The site owner has to add it to the Authorized domains list.',
+  ],
+  'auth.errOperationNotAllowed': [
+    'Firebase প্রজেক্টে Google সাইন-ইন চালু নেই। সাইট মালিককে Authentication → Sign-in method-এ Google চালু করতে হবে।',
+    'Google sign-in is not enabled in the Firebase project. The site owner has to enable it under Authentication → Sign-in method.',
+  ],
+  'auth.errNetwork': [
+    'নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+    'There was a network problem. Check your connection and try again.',
+  ],
+  'auth.errTooManyRequests': [
+    'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।',
+    'Too many attempts. Please wait a moment and try again.',
+  ],
+  'auth.errUnknown': [
+    'সাইন ইন করা যায়নি। আবার চেষ্টা করুন; সমস্যা থাকলে যোগাযোগ করুন।',
+    'Sign-in could not be completed. Try again, and contact us if it keeps failing.',
+  ],
+  'auth.unconfiguredTitle': ['Google সাইন-ইন এখনো চালু হয়নি', 'Google sign-in is not configured yet'],
+  'auth.unconfiguredText': [
+    'এই ডিপ্লয়মেন্টে Firebase কনফিগারেশন নেই, তাই বাটনটি নিষ্ক্রিয়। মালিক Firebase প্রজেক্ট ও Google প্রোভাইডার যোগ করলে এটি চালু হবে — কোনো ভুয়া লগইন দেখানো হয় না।',
+    'This deployment has no Firebase configuration, so the button is disabled. It starts working once the owner adds the Firebase project and the Google provider — nothing is simulated in the meantime.',
   ],
 } satisfies Record<string, [string, string]>;
 

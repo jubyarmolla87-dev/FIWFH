@@ -812,15 +812,18 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
      ========================================================================== */
 
   /* --------------------------------------------------------------- hero */
+  /* Design 2 opens on a light surface: a white-to-sky wash, navy headline and
+     a blue accent, with the photograph sitting in a rounded frame. The layout
+     (copy left, image right, overlapping search card) is unchanged. */
   .hp-hero {
     position: relative;
     overflow: hidden;
     padding: 46px 0 74px;
     background:
-      radial-gradient(760px 380px at 92% 6%, rgba(255, 213, 42, 0.16), transparent 60%),
-      radial-gradient(680px 420px at 4% 96%, rgba(18, 167, 167, 0.35), transparent 62%),
-      linear-gradient(135deg, #073a63 0%, #087f91 58%, #12a7a7 100%);
-    color: #eaf6f8;
+      radial-gradient(880px 420px at 92% 0%, rgba(57, 169, 245, 0.2), transparent 62%),
+      radial-gradient(720px 380px at 0% 100%, rgba(8, 120, 209, 0.12), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #f1f8fe 58%, #e7f2fc 100%);
+    color: var(--d2-text);
   }
 
   .hp-hero-inner {
@@ -836,13 +839,18 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     gap: 8px;
     padding: 6px 14px;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    color: #ffffff;
+    background: #ffffff;
+    border: 1px solid var(--d2-blue-100);
+    color: var(--d2-blue-700);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    box-shadow: 0 1px 2px rgba(8, 43, 80, 0.05);
+  }
+
+  .hp-eyebrow svg {
+    color: var(--d2-blue);
   }
 
   .hp-hero h1 {
@@ -850,13 +858,13 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     font-size: clamp(2rem, 3.5vw, 3.15rem);
     line-height: 1.13;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: var(--d2-navy);
     font-weight: 800;
   }
 
   .hp-hero h1 em {
     font-style: normal;
-    color: var(--hp-yellow);
+    color: var(--d2-blue);
   }
 
   /* Bengali sets wider at the same size: the Latin headline is three lines at
@@ -872,7 +880,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     margin-top: 6px;
     font-size: 0.62em;
     font-weight: 700;
-    color: #d8f2f4;
+    color: var(--muted-strong);
   }
 
   .hp-lede {
@@ -880,7 +888,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     max-width: 56ch;
     font-size: 1rem;
     line-height: 1.7;
-    color: #d9f0f2;
+    color: var(--muted-strong);
   }
 
   .hp-trust {
@@ -898,12 +906,12 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     gap: 7px;
     font-size: 0.84rem;
     font-weight: 600;
-    color: #eafcfd;
+    color: var(--d2-navy);
   }
 
   .hp-trust svg {
     flex: none;
-    color: var(--hp-yellow);
+    color: var(--d2-blue);
   }
 
   .hp-hero-media {
@@ -918,16 +926,49 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     aspect-ratio: 16 / 10;
     object-fit: cover;
     border-radius: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 30px 60px -30px rgba(3, 28, 48, 0.85);
+    border: 1px solid #ffffff;
+    box-shadow:
+      0 34px 64px -32px rgba(8, 43, 80, 0.55),
+      0 0 0 6px rgba(255, 255, 255, 0.65);
   }
 
   .hp-hero-media figcaption {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 0.7rem;
     line-height: 1.5;
-    color: rgba(233, 248, 250, 0.82);
+    color: var(--muted);
     text-align: right;
+  }
+
+  /* Dark theme keeps the same arrangement on a deep navy wash. */
+  :global([data-theme="dark"]) .hp-hero {
+    background:
+      radial-gradient(880px 420px at 92% 0%, rgba(8, 120, 209, 0.28), transparent 62%),
+      radial-gradient(720px 380px at 0% 100%, rgba(57, 169, 245, 0.14), transparent 60%),
+      linear-gradient(180deg, #0b1725 0%, #0a1522 100%);
+  }
+
+  :global([data-theme="dark"]) .hp-eyebrow {
+    background: rgba(8, 120, 209, 0.16);
+    border-color: rgba(57, 169, 245, 0.4);
+    color: #cfe8ff;
+  }
+
+  :global([data-theme="dark"]) .hp-hero h1 {
+    color: #f2f8ff;
+  }
+
+  :global([data-theme="dark"]) .hp-hero h1 em {
+    color: #6fc0ff;
+  }
+
+  :global([data-theme="dark"]) .hp-trust li {
+    color: #dbe9f7;
+  }
+
+  :global([data-theme="dark"]) .hp-hero-media img {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 34px 64px -32px rgba(0, 0, 0, 0.8);
   }
 
   .hp-hero-curve {
@@ -954,7 +995,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     border-radius: 20px;
     background: var(--surface);
     border: 1px solid var(--line);
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 26px 50px -30px rgba(8, 43, 80, 0.45);
   }
 
   .hp-search {
@@ -971,21 +1012,21 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     min-width: 0;
     height: 52px;
     padding: 0 16px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--bg);
     color: var(--muted);
   }
 
   .hp-search-field:focus-within {
-    border-color: var(--hp-teal);
+    border-color: var(--d2-blue);
     background: var(--surface);
-    box-shadow: 0 0 0 3px rgba(8, 127, 145, 0.14);
+    box-shadow: 0 0 0 3px rgba(8, 120, 209, 0.16);
   }
 
   .hp-search-field svg {
     flex: none;
-    color: var(--hp-teal);
+    color: var(--d2-blue);
   }
 
   .hp-search-field input {
@@ -1006,12 +1047,17 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     width: 100%;
     height: 52px;
     padding: 0 14px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--bg);
     color: var(--text);
     font: inherit;
     font-size: 0.9rem;
+  }
+
+  .hp-search-select select:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
   }
 
   .hp-search-btn {
@@ -1023,17 +1069,18 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     padding: 0 28px;
     border: 0;
     border-radius: 12px;
-    background: var(--hp-orange);
-    color: #1b1105;
+    background: var(--d2-blue);
+    color: #ffffff;
     font: inherit;
     font-size: 0.95rem;
     font-weight: 750;
     cursor: pointer;
+    box-shadow: 0 8px 18px -10px rgba(8, 120, 209, 0.9);
     transition: background-color 0.15s ease, transform 0.15s ease;
   }
 
   .hp-search-btn:hover {
-    background: #e85f00;
+    background: var(--d2-blue-600);
   }
 
   .hp-search-btn:active {
@@ -1072,7 +1119,8 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     text-decoration: none;
     overflow: hidden;
     isolation: isolate;
-    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 14px 28px -20px rgba(8, 43, 80, 0.55);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
 
@@ -1089,24 +1137,24 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-feature:hover {
     transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 22px 38px -22px rgba(8, 43, 80, 0.6);
     color: #ffffff;
   }
 
   .hp-feature.is-violet {
-    background: linear-gradient(150deg, #4c2fd4, #7c3aed);
+    background: linear-gradient(150deg, #8b5cf6, #6d4bd8);
   }
   .hp-feature.is-green {
-    background: linear-gradient(150deg, #047857, #10a37f);
+    background: linear-gradient(150deg, #17a673, #0d8a60);
   }
   .hp-feature.is-orange {
-    background: linear-gradient(150deg, #d94d02, #ff6b0a);
+    background: linear-gradient(150deg, #ff8a2b, #f2620a);
   }
   .hp-feature.is-pink {
-    background: linear-gradient(150deg, #be185d, #ec4899);
+    background: linear-gradient(150deg, #f0448f, #d61f6b);
   }
   .hp-feature.is-blue {
-    background: linear-gradient(150deg, #0b5aa8, #1d8fe0);
+    background: linear-gradient(150deg, #2b8fe0, #0b6fc4);
   }
 
   .hp-feature-icon {
@@ -1144,7 +1192,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   .hp-stats {
     margin-top: 48px;
     padding: 30px 0 26px;
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--surface) 0%, #f7fbff 100%);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
@@ -1224,7 +1272,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     font-weight: 750;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--hp-teal);
+    color: var(--hp-blue-ink);
   }
 
   .hp-kicker.is-light {
@@ -1250,12 +1298,13 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     white-space: nowrap;
     font-weight: 650;
     font-size: 0.88rem;
-    color: var(--hp-teal);
+    color: var(--hp-blue-ink);
     text-decoration: none;
   }
 
   .hp-more:hover {
-    color: var(--hp-orange);
+    color: var(--d2-navy);
+    text-decoration: underline;
   }
 
   /* ----------------------------------------------------------- countries */
@@ -1304,7 +1353,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     height: 100%;
     color: rgba(255, 255, 255, 0.6);
     background:
-      radial-gradient(240px 120px at 70% 20%, rgba(18, 167, 167, 0.4), transparent 70%),
+      radial-gradient(240px 120px at 70% 20%, rgba(8, 120, 209, 0.5), transparent 70%),
       var(--hp-navy);
   }
 
@@ -1351,7 +1400,9 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     gap: 12px;
     padding: 26px 18px;
     text-align: center;
-    background: linear-gradient(150deg, var(--hp-navy), var(--hp-navy-700));
+    /* Literal stops, not the ink token: this is a fill and must stay dark in
+       both themes so the white label keeps its contrast. */
+    background: linear-gradient(150deg, #082b50, #0a4e8a);
     border-color: transparent;
     color: #ffffff;
   }
@@ -1441,7 +1492,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: var(--hp-teal);
+    background: var(--d2-blue);
     color: #ffffff;
     font-size: 0.82rem;
     font-weight: 800;
@@ -1455,8 +1506,8 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     width: 52px;
     height: 52px;
     border-radius: 16px;
-    background: var(--teal-50);
-    color: var(--hp-teal);
+    background: var(--d2-blue-50);
+    color: var(--hp-blue-ink);
   }
 
   .hp-step h3 {
@@ -1478,7 +1529,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     right: -22px;
     z-index: 1;
     display: inline-flex;
-    color: var(--hp-teal);
+    color: var(--hp-blue-ink);
     transform: translateY(-50%);
   }
 
@@ -1507,7 +1558,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   }
 
   .hp-sector:hover {
-    border-color: var(--hp-teal);
+    border-color: var(--d2-blue);
     box-shadow: var(--shadow-sm);
     color: var(--ink);
   }
@@ -1551,8 +1602,8 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-panel.is-dark {
     background:
-      radial-gradient(420px 200px at 100% 0%, rgba(18, 167, 167, 0.35), transparent 65%),
-      var(--hp-navy);
+      radial-gradient(420px 200px at 100% 0%, rgba(8, 120, 209, 0.45), transparent 65%),
+      linear-gradient(150deg, var(--d2-navy) 0%, var(--d2-navy-700) 100%);
     border-color: transparent;
     color: #dbe7f3;
   }
@@ -1600,8 +1651,8 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   }
 
   .hp-link-list a:hover {
-    background: var(--teal-50);
-    color: var(--teal-900);
+    background: var(--d2-blue-50);
+    color: var(--d2-blue-700);
   }
 
   .hp-link-list strong {
@@ -1619,7 +1670,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-link-list svg {
     flex: none;
-    color: var(--hp-teal);
+    color: var(--hp-blue-ink);
   }
 
   .hp-language-list {
@@ -1770,8 +1821,9 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     padding: 46px 40px;
     border-radius: 24px;
     background:
-      radial-gradient(620px 260px at 92% 10%, rgba(255, 107, 10, 0.34), transparent 62%),
-      linear-gradient(140deg, var(--hp-navy), var(--hp-navy-700));
+      radial-gradient(620px 260px at 92% 10%, rgba(8, 120, 209, 0.5), transparent 62%),
+      radial-gradient(420px 220px at 0% 100%, rgba(57, 169, 245, 0.22), transparent 70%),
+      linear-gradient(140deg, var(--d2-navy), var(--d2-navy-700));
     color: #eaf1f8;
   }
 

@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 1.9.0 — new homepage, English by default, two-row header (3 real verified jobs plus 12 clearly labelled DEMO records)
+**Version:** 2.0.0 — Design 2 restyle, Google sign-in through Firebase, all seven regions illustrated (3 real verified jobs plus 12 clearly labelled DEMO records)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-14
 
@@ -12,32 +12,35 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (76 files) |
-| Unit tests | ✅ 68 / 68 passing |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (79 files) |
+| Unit tests | ✅ 78 / 78 passing (9 new in `tests/auth.test.mjs`) |
 | Production build | ✅ 255 pages (English at `/`, Bengali under `/bn/`) |
-| Internal link + policy check | ✅ 57,100 links, 0 problems |
+| Internal link + policy check | ✅ 57,118 links, 0 problems |
 | Visual browser testing | ✅ 158 Chromium renders (light + dark, 8 widths, 2 languages, 16 page types), 0 problems |
-| Interaction testing | ✅ 51 / 51 click-level checks (theme toggle, header language menu, filters, 11 new header/nav checks) |
-| Cross-browser testing | ✅ 1.9.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
-| Live deployment audit | ✅ 1.9.0: `npm run qa:live` — **32 / 32** checks against `https://fiwfh.vercel.app` (routes, `/en/*` 308 redirects, English/Bengali `lang`, headers, `/profile/` noindex, `/community/` indexable, 228-URL sitemap, 123 crawled links, 390/1440 renders, dark mode, language menu) |
-| Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
-| Interface languages | ✅ 1.9.0: English is the default at `/`, Bengali at `/bn/`; the bilingual "mixed" mode is retired, so no page renders two interface languages |
-| Homepage | ✅ 1.9.0: teal/navy hero with photo and curve, overlapping search card, five gradient feature cards, five derived stats, Popular Countries, three-step How It Works |
+| Interaction testing | ✅ 51 / 51 click-level checks (theme toggle, header language menu, filters, header/nav checks) |
+| Cross-browser testing | ✅ 2.0.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Live deployment audit | ✅ 1.9.0: `npm run qa:live` — **32 / 32** checks. ⏳ 2.0.0 not yet deployed at the time of writing |
+| Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
+| Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
+| Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
+| Homepage | ✅ 2.0.0: same structure as 1.9.0, restyled to Design 2 — light white-to-sky hero, rounded navy nav bar, blue primary actions |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
 | Language registry | ✅ 46 codes, every one reachable from the header language menu |
-| Image assets | ✅ 29 CC0 photos (20 shared + 9 country photographs), 63 flag files (38 PNG + 25 hand-drawn SVG), 11 original SVG guide illustrations |
+| Image assets | ✅ 33 CC0 photos (20 shared + 9 country + 4 region photographs added in 2.0.0), 63 flag files (38 PNG + 25 hand-drawn SVG), 11 original SVG guide illustrations |
+| Region imagery | ✅ 2.0.0: all 7 regions have their own CC0 photograph (Toronto, Auckland, Cape Town, São Paulo added); the navy globe panel stays as the fallback |
+| Country imagery | 🟡 9 of 61 country pages have a photograph; the other 52 use the fallback panel — no unlicensed image was invented |
 | Brand mark | ✅ 1.8.0: redrawn globe-and-arrow mark (navy tile, white globe, orange arrow) in `public/brand/fiwfh-mark.svg`; drives the header, footer, favicon, Apple touch icon and web manifest; owner PNG override still supported |
 | Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null` and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me` |
-| My Profile | ✅ 1.8.0: permanent `/profile/` page that states no account or login exists, collects no data, is `noindex` and is excluded from the sitemap |
+| My Profile | ✅ 2.0.0: permanent `/profile/` page with a real Google sign-in (Firebase, Google provider only), signed-in card, logout, and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap |
 | Guide translations | ✅ 1.8.0: all 11 guides have an English body (`src/content/guides-en/`), guarded by 4 tests |
 | Launch stage | ✅ 1.7.0: derived from Vercel's `VERCEL_ENV` — production builds are indexable with a sitemap, preview deployments stay `noindex` with the preview bar |
 | Official source URLs | ✅ 1.7.0: BMET, BOESL and RAIMS opened and confirmed; RAIMS moved to `raims.oep.gov.bd/agencies` (the old host times out) |
-| Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP and a tested CSP (see `docs/SECURITY_AUDIT_BN.md`) |
+| Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP (`same-origin-allow-popups`) and a CSP that allows the Firebase auth endpoints and the Google frame (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
-| Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 1.9.0 released from `release/v1.9.0`, branched from `main` at `9f9fc8f`, with `backup/pre-1.9.0` holding that commit |
+| Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | ✅ `https://fiwfh.vercel.app` — 1.9.0 production deployment (merge `a75c893`), live audit 32/32, including the `/en/*` 308 redirects |
+| Live site | ✅ `https://fiwfh.vercel.app` — 1.9.0 production deployment (merge `a75c893`); 2.0.0 deployment pending |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -111,6 +114,18 @@
     suite grew to 51 checks. Released from `release/v1.9.0` as **PR #5** (merge
     commit `a75c893`); the live audit passed 32/32 after the deploy. See
     `CHANGELOG.md` §1.9.0 and `docs/reports/FIWFH-v1.9.0-final-report.md`.
+21. **2.0.0 release** — the existing site was restyled to the owner's Design 2
+    reference without touching its structure: the `--d2-*` palette replaced the
+    old tokens, the navigation became a rounded navy bar inset from the page
+    edges with a blue active pill, the hero moved to a light white-to-sky wash,
+    and the header language trigger became `Language: English` (the word
+    "Language" stays visible at 390/375/360 px). Google sign-in was added on
+    `/profile/` through Firebase Authentication (Google provider only, popup with
+    a redirect fallback, dynamic import so no other page pays for the SDK, and an
+    honest disabled state when unconfigured). Four CC0 photographs completed the
+    region set. Released from `release/v2.0.0` (branched from `main` at
+    `9a76c5e`; `backup/pre-2.0.0` keeps that commit). See `CHANGELOG.md` §2.0.0,
+    `docs/reports/FIWFH-v2.0.0-final-report.md` and `docs/AUTH_SETUP.md`.
 
 ---
 
@@ -246,8 +261,8 @@ src/content/guides/ 10 published guides
     describes the planned WhatsApp and Telegram channels with "coming soon"
     cards, no Join button and no invented link; `src/data/community.ts` holds both
     URLs as `null` and a test rejects any host other than `wa.me`,
-    `chat.whatsapp.com` and `t.me`. `/profile/` likewise explains that no account
-    or login exists and collects no data.
+    `chat.whatsapp.com` and `t.me`. `/profile/` is the one place with an account:
+    Google only, through Firebase, and it stores nothing.
 16. **Three real jobs are published; a fourth is blocked by a recruiter copy.**
     The three Canada Job Bank postings in
     `docs/job-research/2026-11-14-canada-jobbank.md` state that "other candidates,
@@ -255,15 +270,37 @@ src/content/guides/ 10 published guides
     published. Postings that say "Do not apply if you are not authorized to work
     in Canada", and postings made by a licensed third-party rather than the
     employer, are still not publishable. None of the three offers sponsorship.
-17. **The 1.9.0 hero photograph shows one traveller, not two.** Image generation
-    was unavailable (no credits on the account), so the release reuses the
-    owner-supplied AI composite: world landmarks, an aeroplane and a single
+17. **The hero photograph still shows one traveller, not two.** Image generation
+    was unavailable (no credits on the account), so 1.9.0 and 2.0.0 both reuse
+    the owner-supplied AI composite: world landmarks, an aeroplane and a single
     backpacker. The reference design has two travellers; this is the one known
     visual-fidelity gap in the release.
 18. **`/en/*` is a redirect, not a route.** `vercel.json` sends `/en` and
     `/en/*` to their unprefixed URLs with a 301, but no static stub is emitted,
     so `astro preview` returns 404 for those paths locally. Production is
     correct; a local check of the redirect needs the deployed host.
+19. **Google sign-in is implemented but not production-tested.** No Firebase
+    project exists yet, so the popup round trip has never run against Google's
+    servers. Both build states are verified locally: unconfigured (disabled
+    button, amber notice, and a network trace proving the Firebase chunk is never
+    requested) and configured with placeholder variables (config JSON emitted,
+    button enabled, config absent from every other route). The owner must add the
+    four `PUBLIC_FIREBASE_*` variables, enable the Google provider and authorise
+    the domains — `docs/AUTH_SETUP.md` is the checklist. Nothing here should be
+    described as a working login until that is done.
+20. **52 of 61 country pages still use the fallback panel.** Only the nine
+    promoted destinations have licence-clear photographs. Adding images for the
+    rest needs either a CC0/public-domain source per country or an owner-supplied
+    asset; inventing URLs or borrowing another country's picture was rejected.
+21. **CSP still contains `'unsafe-inline'`.** Astro's static build emits inline
+    `<style>` blocks and inline bootstrap scripts, so a nonce/hash policy needs a
+    server to generate the nonce per request. `vercel.json` now also allows the
+    Firebase auth endpoints, the Google accounts frame and `googleusercontent.com`
+    avatars, which widens `script-src`, `connect-src`, `frame-src` and `img-src`
+    by exactly those origins. This is a documented trade-off, not a certification.
+22. **Real-device and screen-reader testing remain out of scope.** The audits are
+    Chromium, Firefox and WebKit at 360–1440 px with contrast measured
+    programmatically; no physical phone and no screen reader were used.
 
 ---
 

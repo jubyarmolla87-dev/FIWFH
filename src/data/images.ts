@@ -71,6 +71,46 @@ export const PHOTOS: Record<string, Photo> = {
       en: 'An Asian city skyline beside a river',
     },
   },
+  'region-north-america': {
+    id: 'region-north-america',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'টরন্টোর আকাশরেখা — সিএন টাওয়ারসহ, উত্তর আমেরিকার গন্তব্যস্থলের প্রতীকী ছবি',
+      en: 'Toronto skyline with the CN Tower, an illustrative view of a North American destination',
+    },
+  },
+  'region-oceania': {
+    id: 'region-oceania',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'অকল্যান্ডের বন্দর ও আকাশরেখা, স্কাই টাওয়ারসহ — ওশেনিয়ার গন্তব্যস্থলের প্রতীকী ছবি',
+      en: 'Auckland harbour and skyline with the Sky Tower, an illustrative view of an Oceania destination',
+    },
+  },
+  'region-africa': {
+    id: 'region-africa',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'টেবিল মাউন্টেনের পটভূমিতে কেপ টাউন সিটি হল — আফ্রিকার গন্তব্যস্থলের প্রতীকী ছবি',
+      en: 'Cape Town City Hall with Table Mountain behind it, an illustrative view of an African destination',
+    },
+  },
+  'region-latin-america': {
+    id: 'region-latin-america',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'সাও পাওলোর শহরকেন্দ্রের আকাশরেখা ও প্রধান সড়ক — লাতিন আমেরিকার গন্তব্যস্থলের প্রতীকী ছবি',
+      en: 'Downtown São Paulo skyline above a main avenue, an illustrative view of a Latin American destination',
+    },
+  },
   'sector-construction': {
     id: 'sector-construction',
     group: 'sectors',
@@ -348,6 +388,10 @@ const REGION_PHOTOS: Record<string, string> = {
   'middle-east': 'region-middle-east',
   europe: 'region-europe',
   asia: 'region-asia',
+  'north-america': 'region-north-america',
+  oceania: 'region-oceania',
+  africa: 'region-africa',
+  'latin-america': 'region-latin-america',
 };
 
 /**
@@ -415,10 +459,10 @@ export function sectorPhoto(sectorId: string): Photo {
 /**
  * Region photograph, or `undefined` when the region has none yet.
  *
- * The four regions added in v1.8.0 (North America, Oceania, Africa, Latin
- * America) have no licence-clear photograph. They deliberately get no image
- * rather than borrowing another region's, and the card falls back to a plain
- * navy panel with a globe mark.
+ * Every region in the registry now has its own licence-clear photograph (CC0,
+ * downloaded locally). The `undefined` path is kept because a future region
+ * added without an asset must still fall back to the plain navy panel rather
+ * than borrowing another region's picture.
  */
 export function regionPhoto(regionId: string): Photo | undefined {
   const id = REGION_PHOTOS[regionId];

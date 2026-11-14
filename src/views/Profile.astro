@@ -1,20 +1,27 @@
 ---
 /**
- * My Profile page.
+ * My Profile page — the Google sign-in entry point.
  *
- * The owner requires the destination to be visible, and it is deliberately
- * honest: there is no account system, no login, no form and no data collection.
- * The page explains what is planned and what the site will never do, then sends
- * the reader to the things that actually work today.
+ * The page keeps its original route, layout and surrounding content. What
+ * changed in v2.0.0 is the panel at the top: it now runs a real Google OAuth
+ * flow through Firebase Authentication instead of saying that accounts do not
+ * exist.
  *
- * It is `noindex, follow` because a "coming soon" page should not compete with
- * real content in search results. It is also excluded from the sitemap.
+ * Three states are rendered honestly:
+ *  - signed out  → one "Continue with Google" button and the reason for it;
+ *  - signed in   → the Google name, email and picture, plus Log out;
+ *  - unconfigured → the button is disabled and the notice says why. Nothing is
+ *    simulated, and the Firebase SDK is not even downloaded.
+ *
+ * The page stays `noindex, follow` and out of the sitemap: it is a private
+ * account surface, not a page that should compete in search results.
  */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { FIREBASE_CONFIG, FIREBASE_CONFIGURED, MISSING_FIREBASE_KEYS } from '../lib/firebase-config';
 
 interface Props {
   lang: Lang;
@@ -22,7 +29,34 @@ interface Props {
 const { lang } = Astro.props;
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 
-const title = L('আমার প্রোফাইল', 'My Profile');
+const title = t(lang, 'auth.title');
+
+/* A build-time warning is the right place for the missing variable names: the
+   owner sees it in the deploy log, and the public page stays free of
+   configuration noise. It is printed once, on the English build. */
+if (!FIREBASE_CONFIGURED && lang === 'en') {
+  console.warn(
+    `[fiwfh] Google sign-in is not configured. Missing: ${MISSING_FIREBASE_KEYS.join(', ')}. ` +
+      'See docs/AUTH_SETUP.md.',
+  );
+}
+
+/* Bilingual error copy handed to the browser script, keyed by the stable codes
+   the auth module returns. The four state labels ride along so the script never
+   has to hard-code a language. */
+const authStrings = {
+  'popup-blocked': t(lang, 'auth.errPopupBlocked'),
+  'popup-closed': t(lang, 'auth.errPopupClosed'),
+  'unauthorized-domain': t(lang, 'auth.errUnauthorizedDomain'),
+  'operation-not-allowed': t(lang, 'auth.errOperationNotAllowed'),
+  network: t(lang, 'auth.errNetwork'),
+  'too-many-requests': t(lang, 'auth.errTooManyRequests'),
+  unknown: t(lang, 'auth.errUnknown'),
+  'signing-in': t(lang, 'auth.signingIn'),
+  'signing-out': t(lang, 'auth.signingOut'),
+  'signed-in-label': t(lang, 'auth.signedIn'),
+  'signed-out-label': t(lang, 'auth.checking'),
+};
 
 const planned = [
   {
@@ -75,8 +109,8 @@ const nowLinks = [
   path="profile"
   title={title}
   description={L(
-    'FIWFH অ্যাকাউন্ট এখনো নেই। কী পরিকল্পনা আছে এবং কী তথ্য কখনো চাওয়া হবে না, তা এখানে লেখা আছে।',
-    'FIWFH accounts do not exist yet. What is planned, and what data will never be requested, is explained here.',
+    'Google অ্যাকাউন্ট দিয়ে FIWFH-এ সাইন ইন করুন। শুধু Google, কোনো পাসওয়ার্ড নেই।',
+    'Sign in to FIWFH with a Google account. Google only — there is no password.',
   )}
   noindex
 >
@@ -86,18 +120,78 @@ const nowLinks = [
     />
 
     <div class="page-head">
-      <span class="section-kicker">{L('শীঘ্রই আসছে', 'Coming soon')}</span>
+      <span class="section-kicker">{t(lang, 'auth.kicker')}</span>
       <h1>{title}</h1>
-      <p class="page-lede">
-        {L(
-          'এখন কোনো অ্যাকাউন্ট, লগইন বা পাসওয়ার্ড নেই। এই পেজটি ভবিষ্যতের প্রোফাইল কী করবে তা ব্যাখ্যা করে — কোনো ফর্ম বা তথ্য সংগ্রহের বক্স নেই।',
-          'There is no account, login or password today. This page explains what a future profile will do — there is no form and no data-collection box.',
-        )}
-      </p>
-      <p class="badge badge-demo" style="margin-top:12px">
-        {L('কোনো লগইন নেই', 'No login exists')}
-      </p>
+      <p class="page-lede">{t(lang, 'auth.lede')}</p>
     </div>
+
+    <!-- ------------------------------------------------------- sign-in -->
+    <section class="section section-tight" aria-labelledby="auth-title">
+      <div class="auth-card" data-auth data-state={FIREBASE_CONFIGURED ? 'loading' : 'unconfigured'}>
+        <div class="auth-head">
+          <span class="auth-badge" data-auth-badge>
+            {FIREBASE_CONFIGURED ? t(lang, 'auth.checking') : t(lang, 'auth.unconfiguredTitle')}
+          </span>
+          <h2 id="auth-title">{t(lang, 'auth.signInTitle')}</h2>
+          <p>{t(lang, 'auth.signInWhy')}</p>
+        </div>
+
+        <p class="auth-loading" data-auth-loading hidden={!FIREBASE_CONFIGURED} role="status">
+          {t(lang, 'auth.checking')}
+        </p>
+
+        <!-- Signed out: one button, exactly labelled, and the reason for it. -->
+        <div class="auth-out" data-auth-out hidden={FIREBASE_CONFIGURED}>
+          <button
+            class="auth-google"
+            type="button"
+            data-auth-signin
+            disabled={!FIREBASE_CONFIGURED}
+            aria-describedby="auth-cta-note"
+          >
+            <svg class="auth-google-mark" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+            </svg>
+            <span>{t(lang, 'auth.cta')}</span>
+          </button>
+          <p class="auth-note" id="auth-cta-note">{t(lang, 'auth.ctaNote')}</p>
+          <p class="auth-error" data-auth-error role="alert" hidden></p>
+        </div>
+
+        <!-- Signed in: only the fields Google actually returns. -->
+        <div class="auth-account" data-auth-in hidden>
+          <img
+            class="auth-avatar"
+            data-auth-avatar
+            alt={t(lang, 'auth.avatarAlt')}
+            width="64"
+            height="64"
+            referrerpolicy="no-referrer"
+            hidden
+          />
+          <div class="auth-fields">
+            <p class="auth-name" data-auth-name></p>
+            <p class="auth-email" data-auth-email></p>
+          </div>
+          <button class="btn btn-outline auth-signout" type="button" data-auth-signout>
+            {t(lang, 'auth.signOut')}
+          </button>
+        </div>
+
+        {
+          !FIREBASE_CONFIGURED && (
+            <div class="auth-notice" role="note">
+              <p>{t(lang, 'auth.unconfiguredText')}</p>
+            </div>
+          )
+        }
+
+        <p class="auth-data">{t(lang, 'auth.dataNote')}</p>
+      </div>
+    </section>
 
     <section class="section section-tight" aria-labelledby="planned-title">
       <div class="section-head">
@@ -176,4 +270,360 @@ const nowLinks = [
       </div>
     </section>
   </div>
+
+  {
+    FIREBASE_CONFIG && (
+      <script
+        type="application/json"
+        id="auth-config"
+        set:html={JSON.stringify(FIREBASE_CONFIG).replace(/</g, '\\u003c')}
+      />
+    )
+  }
+  <script
+    type="application/json"
+    id="auth-strings"
+    set:html={JSON.stringify(authStrings).replace(/</g, '\\u003c')}
+  />
 </MainLayout>
+
+<style>
+  /* The sign-in card. Scoped to this page: it is the only surface with an
+     account state, so it has no business in the shared stylesheet. */
+  .auth-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 26px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(520px 220px at 100% 0%, rgba(8, 120, 209, 0.08), transparent 65%),
+      var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .auth-head h2 {
+    margin: 8px 0 0;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+  }
+
+  .auth-head p {
+    margin: 8px 0 0;
+    max-width: 68ch;
+    color: var(--muted-strong);
+    font-size: 0.92rem;
+  }
+
+  .auth-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--d2-blue-50);
+    border: 1px solid var(--d2-blue-100);
+    color: var(--d2-blue-700);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .auth-card[data-state="unconfigured"] .auth-badge {
+    background: var(--amber-bg);
+    border-color: var(--amber-line);
+    color: var(--amber-ink);
+  }
+
+  .auth-loading {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .auth-out,
+  .auth-account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .auth-out {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* A white pill with the Google mark, which is how Google's own button looks
+     and how the reference draws its primary call to action. */
+  .auth-google {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .auth-google:hover:not(:disabled) {
+    background: var(--surface-sunken);
+    border-color: var(--d2-blue);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .auth-google:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .auth-google:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: var(--surface-sunken);
+    border-style: dashed;
+  }
+
+  .auth-google-mark {
+    flex: none;
+  }
+
+  .auth-note {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .auth-error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--red-line);
+    background: var(--red-bg);
+    color: var(--red-ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .auth-avatar {
+    width: 64px;
+    height: 64px;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    box-shadow: var(--shadow-sm);
+    object-fit: cover;
+  }
+
+  .auth-fields {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .auth-name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .auth-email {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted-strong);
+    overflow-wrap: anywhere;
+  }
+
+  .auth-signout {
+    margin-left: auto;
+  }
+
+  .auth-notice {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--amber-line);
+    background: var(--amber-bg);
+    color: var(--amber-ink);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .auth-notice p {
+    margin: 0;
+  }
+
+  .auth-data {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 560px) {
+    .auth-card {
+      padding: 20px;
+    }
+
+    .auth-google {
+      width: 100%;
+    }
+
+    .auth-signout {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Wires the card to Firebase. Everything here is progressive: without this
+   * script the page still shows the button and its explanation, and the button
+   * is simply inert because it is disabled until the SDK reports a state.
+   */
+  const root = document.querySelector<HTMLElement>('[data-auth]');
+  const configEl = document.getElementById('auth-config');
+
+  if (root && configEl) {
+    type Strings = Record<string, string>;
+
+    const readJson = (id: string): Strings => {
+      const el = document.getElementById(id);
+      if (!el?.textContent) return {};
+      try {
+        return JSON.parse(el.textContent) as Strings;
+      } catch {
+        return {};
+      }
+    };
+
+    const config = readJson('auth-config');
+    const strings = readJson('auth-strings');
+
+    const out = root.querySelector<HTMLElement>('[data-auth-out]');
+    const inn = root.querySelector<HTMLElement>('[data-auth-in]');
+    const loading = root.querySelector<HTMLElement>('[data-auth-loading]');
+    const badge = root.querySelector<HTMLElement>('[data-auth-badge]');
+    const signInBtn = root.querySelector<HTMLButtonElement>('[data-auth-signin]');
+    const signOutBtn = root.querySelector<HTMLButtonElement>('[data-auth-signout]');
+    const errorEl = root.querySelector<HTMLElement>('[data-auth-error]');
+    const avatar = root.querySelector<HTMLImageElement>('[data-auth-avatar]');
+    const nameEl = root.querySelector<HTMLElement>('[data-auth-name]');
+    const emailEl = root.querySelector<HTMLElement>('[data-auth-email]');
+
+    const signInLabel = signInBtn?.querySelector('span')?.textContent ?? '';
+
+    const showError = (code: string) => {
+      if (!errorEl) return;
+      errorEl.textContent = strings[code] ?? strings.unknown ?? '';
+      errorEl.hidden = false;
+    };
+
+    const clearError = () => {
+      if (errorEl) errorEl.hidden = true;
+    };
+
+    (async () => {
+      try {
+        const { createAuthController, AuthError } = await import('../lib/auth-client');
+        const auth = createAuthController(config as unknown as import('../lib/firebase-config').FirebaseWebConfig);
+
+        const render = (user: { displayName: string; email: string; photoURL: string } | null) => {
+          const signedIn = Boolean(user);
+          root.dataset.state = signedIn ? 'signed-in' : 'signed-out';
+          if (loading) loading.hidden = true;
+          if (badge) {
+            badge.textContent = signedIn
+              ? (strings['signed-in-label'] ?? badge.textContent)
+              : (strings['signed-out-label'] ?? badge.textContent);
+          }
+          if (out) out.hidden = signedIn;
+          if (inn) inn.hidden = !signedIn;
+
+          if (signedIn && user) {
+            if (nameEl) nameEl.textContent = user.displayName || user.email;
+            if (emailEl) emailEl.textContent = user.email;
+            if (avatar) {
+              if (user.photoURL) {
+                avatar.src = user.photoURL;
+                avatar.hidden = false;
+              } else {
+                avatar.removeAttribute('src');
+                avatar.hidden = true;
+              }
+            }
+          } else {
+            if (nameEl) nameEl.textContent = '';
+            if (emailEl) emailEl.textContent = '';
+            if (avatar) {
+              avatar.removeAttribute('src');
+              avatar.hidden = true;
+            }
+          }
+        };
+
+        /* A redirect round trip resolves before the first auth state arrives,
+           so the spinner does not flash for a returning reader. */
+        try {
+          await auth.completeRedirect();
+        } catch (error) {
+          showError(error instanceof AuthError ? error.code : 'unknown');
+        }
+
+        auth.watch(render);
+
+        signInBtn?.addEventListener('click', async () => {
+          clearError();
+          signInBtn.disabled = true;
+          const span = signInBtn.querySelector('span');
+          if (span) span.textContent = strings['signing-in'] ?? signInLabel;
+          try {
+            await auth.signIn();
+          } catch (error) {
+            showError(error instanceof AuthError ? error.code : 'unknown');
+          } finally {
+            signInBtn.disabled = false;
+            if (span) span.textContent = signInLabel;
+          }
+        });
+
+        signOutBtn?.addEventListener('click', async () => {
+          clearError();
+          signOutBtn.disabled = true;
+          const label = signOutBtn.textContent;
+          signOutBtn.textContent = strings['signing-out'] ?? label;
+          try {
+            await auth.signOut();
+          } catch {
+            showError('unknown');
+          } finally {
+            signOutBtn.disabled = false;
+            if (label) signOutBtn.textContent = label;
+          }
+        });
+      } catch {
+        showError('unknown');
+        if (loading) loading.hidden = true;
+        if (out) out.hidden = false;
+        /* The SDK failed to load, so the button must not look usable. */
+        if (signInBtn) signInBtn.disabled = true;
+      }
+    })();
+  }
+</script>

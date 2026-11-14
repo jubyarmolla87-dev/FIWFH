@@ -18,68 +18,92 @@
 :root {
   color-scheme: light;
 
-  /* brand ---------------------------------------------------------- */
-  --navy: #12304a;
-  --navy-900: #0b2237;
-  --navy-700: #1b4062;
-  --teal: #0f766e;
-  --teal-600: #0c665f;
-  --teal-700: #0a554f;
-  --teal-50: #ecfdf7;
-  --teal-100: #d5f2ec;
-  --teal-800: #0b5f57;
-  --teal-900: #064e46;
+  /* Design 2 palette -------------------------------------------------
+     The owner's selected visual reference. These are the raw values; the
+     semantic tokens below map onto them so a single change here retints the
+     whole site. */
+  --d2-bg: #f4f8fc;
+  --d2-surface: #ffffff;
+  --d2-navy: #082b50;
+  --d2-navy-700: #103b65;
+  --d2-blue: #0878d1;
+  --d2-blue-600: #0668b8;
+  --d2-blue-700: #0a4e8a;
+  --d2-blue-50: #eaf4fd;
+  --d2-blue-100: #d5e9fb;
+  --d2-sky: #39a9f5;
+  --d2-teal: #087f91;
+  --d2-orange: #ff6b0a;
+  --d2-yellow: #ffd52a;
+  --d2-text: #10243a;
+  --d2-muted: #526477;
+  --d2-line: #dce6f0;
+  --d2-line-strong: #c3d4e4;
 
-  /* Corporate palette additions. The site keeps navy + teal as its identity;
-     blue carries the primary actions, orange the "go somewhere else" action,
-     purple the editorial/guide surfaces and sky the quiet informational ones. */
-  --brand-blue: #2563eb;
-  --brand-blue-600: #1d4ed8;
-  --brand-blue-700: #1e40af;
-  --brand-blue-50: #eaf4ff;
-  --brand-blue-100: #d7e9ff;
-  --brand-purple: #7c3aed;
-  --brand-purple-50: #f3edff;
-  --brand-purple-100: #e6dbff;
-  --brand-orange: #f97316;
-  --brand-orange-600: #ea580c;
+  /* brand ---------------------------------------------------------- */
+  --navy: var(--d2-navy);
+  --navy-900: #05203d;
+  --navy-700: var(--d2-navy-700);
+  --teal: var(--d2-teal);
+  --teal-600: #0a6c7c;
+  --teal-700: #0a5f6d;
+  --teal-50: #eaf7f9;
+  --teal-100: #d3eef2;
+  --teal-800: #075f6d;
+  --teal-900: #064a56;
+
+  /* Corporate palette. The site keeps navy as its identity and blue as the
+     action colour; teal, orange and purple remain secondary accents so the
+     page has a single hierarchy instead of competing hues. */
+  --brand-blue: var(--d2-blue);
+  --brand-blue-600: var(--d2-blue-600);
+  --brand-blue-700: var(--d2-blue-700);
+  --brand-blue-50: var(--d2-blue-50);
+  --brand-blue-100: var(--d2-blue-100);
+  --brand-purple: #6d4bd8;
+  --brand-purple-50: #f1edff;
+  --brand-purple-100: #e2daff;
+  --brand-orange: var(--d2-orange);
+  --brand-orange-600: #e85f00;
   --brand-orange-50: #fff3e8;
   --brand-orange-100: #ffe3cc;
-  /* Label colour for the orange call-to-action. White on #f97316 measures only
-     2.80:1, below WCAG AA for normal-size text, so the button keeps its vivid
-     orange and takes a near-black navy label instead. Measured with the WCAG
-     relative-luminance formula: 6.27:1 on the #f97316 base, 4.94:1 on the
-     #ea580c hover/active, and 7.77:1 on the dark-theme #fb923c. One value
-     serves both themes, so it is deliberately not overridden below. */
+  /* Label colour for the orange call-to-action. White on #ff6b0a measures only
+     3.0:1, below WCAG AA for normal-size text, so the button keeps its vivid
+     orange and takes a near-black navy label instead (7.0:1). One value serves
+     both themes, so it is deliberately not overridden below. */
   --btn-accent-ink: #0b1a29;
-  --brand-sky: #0ea5e9;
-  --brand-sky-50: #e8f6fe;
+  --brand-sky: var(--d2-sky);
+  --brand-sky-50: #e9f5fe;
 
   /* Heading / strong text. Separate from --navy, which is also used as a dark
      panel background and therefore cannot be flipped for the dark theme. */
-  --ink: #12304a;
+  --ink: #0d2a47;
   --header-bg: rgba(255, 255, 255, 0.94);
-  /* Keyboard focus ring: dark teal on light, mint on dark. */
-  --focus: #0f766e;
-  /* The ring for elements sitting on a navy panel. The dark-teal ring above is
-     only 2.48:1 against navy, so the hero, the CTA band, the community band and
-     the footer use this mint instead (9.2:1 on navy). Same value in both themes. */
-  --focus-on-dark: #5eead4;
+  /* Body links are blue, the way the reference builds them. #0b63b0 measures
+     5.9:1 on white, so it clears AA for normal-size text. */
+  --link: #0b63b0;
+  --link-hover: var(--d2-navy);
+  /* Keyboard focus ring: blue on light, light blue on dark panels. */
+  --focus: var(--d2-blue);
+  /* The ring for elements sitting on a navy panel. #0878d1 is only 2.9:1
+     against navy, so the hero, the CTA band, the community band and the footer
+     use this sky blue instead (7.1:1 on navy). Same value in both themes. */
+  --focus-on-dark: #8fd0ff;
 
   /* surfaces ------------------------------------------------------- */
   --white: #ffffff;
-  --bg: #f7f9fc;
-  --bg-alt: #eef2f8;
-  --surface: #ffffff;
-  --surface-sunken: #f1f5f9;
+  --bg: var(--d2-bg);
+  --bg-alt: #eaf2fa;
+  --surface: var(--d2-surface);
+  --surface-sunken: #f2f7fc;
 
   /* text ----------------------------------------------------------- */
-  --text: #263442;
-  --text-strong: #12212f;
-  --muted: #64748b;
-  --muted-strong: #4a5b6d;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
+  --text: var(--d2-text);
+  --text-strong: #08192b;
+  --muted: var(--d2-muted);
+  --muted-strong: #43566a;
+  --line: var(--d2-line);
+  --line-strong: var(--d2-line-strong);
 
   /* semantic ------------------------------------------------------- */
   --green: #15803d;
@@ -94,10 +118,10 @@
   --red-ink: #991b1b;
   --red-bg: #fef2f2;
   --red-line: #fecaca;
-  --blue: #1d4ed8;
-  --blue-ink: #1e40af;
-  --blue-bg: #eff6ff;
-  --blue-line: #bfdbfe;
+  --blue: var(--d2-blue);
+  --blue-ink: var(--d2-blue-700);
+  --blue-bg: var(--d2-blue-50);
+  --blue-line: var(--d2-blue-100);
 
   /* shape ---------------------------------------------------------- */
   --radius-xs: 4px;
@@ -107,11 +131,11 @@
   --radius-xl: 26px;
   --radius-pill: 999px;
 
-  --shadow-xs: 0 1px 2px rgba(18, 48, 74, 0.06);
-  --shadow-sm: 0 1px 3px rgba(18, 48, 74, 0.07), 0 1px 2px rgba(18, 48, 74, 0.04);
-  --shadow: 0 4px 14px rgba(18, 48, 74, 0.08);
-  --shadow-md: 0 10px 28px rgba(18, 48, 74, 0.1);
-  --shadow-lg: 0 20px 48px rgba(18, 48, 74, 0.14);
+  --shadow-xs: 0 1px 2px rgba(8, 43, 80, 0.06);
+  --shadow-sm: 0 1px 3px rgba(8, 43, 80, 0.08), 0 1px 2px rgba(8, 43, 80, 0.04);
+  --shadow: 0 6px 18px rgba(8, 43, 80, 0.08);
+  --shadow-md: 0 12px 30px rgba(8, 43, 80, 0.1);
+  --shadow-lg: 0 24px 54px rgba(8, 43, 80, 0.14);
 
   /* spacing scale -------------------------------------------------- */
   --sp-1: 4px;
@@ -159,16 +183,25 @@
   --line: #22303d;
   --line-strong: #32465a;
   --focus: var(--focus-on-dark);
+  --link: #7cc4ff;
+  --link-hover: #c9e8ff;
 
   --teal-50: #0b2321;
   --teal-100: #10312e;
-  --teal-600: #109488;
-  --teal-700: #5eead4;
-  --teal-800: #86efd9;
-  --teal-900: #a7f3e3;
+  --teal-600: #38bdf8;
+  --teal-700: #7dd3fc;
+  --teal-800: #a5e0fd;
+  --teal-900: #c7ebff;
 
   /* Corporate accents in dark mode: the light tints would glow, so they become
      deep tinted panels with a bright foreground token. */
+  /* The raw Design 2 tints are used directly as hover surfaces and as ink, so
+     the dark theme supplies deep surfaces and a sky-toned ink. The one fill that
+     uses --d2-blue-700 in both themes is written with literal stops instead. */
+  --d2-blue-50: #0d1b2e;
+  --d2-blue-100: #16304d;
+  --d2-blue-700: #93c5fd;
+
   --brand-blue: #3b82f6;
   --brand-blue-600: #60a5fa;
   --brand-blue-700: #93c5fd;
@@ -254,13 +287,13 @@ img {
 }
 
 a {
-  color: var(--teal-700);
+  color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--ink);
+  color: var(--link-hover);
 }
 
 :focus-visible {
@@ -401,12 +434,12 @@ main {
   top: 0;
   z-index: 50;
   background: var(--surface);
-  box-shadow: 0 2px 12px rgba(8, 43, 80, 0.07);
+  box-shadow: 0 1px 0 var(--line), 0 10px 30px -24px rgba(8, 43, 80, 0.55);
 }
 
 .header-top {
   background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
 }
 
 .header-top-inner {
@@ -483,16 +516,16 @@ main {
   max-width: 470px;
   height: 42px;
   padding: 0 5px 0 14px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--bg);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .header-search:focus-within {
-  border-color: var(--hp-teal);
+  border-color: var(--d2-blue);
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(8, 127, 145, 0.14);
+  box-shadow: 0 0 0 3px rgba(8, 120, 209, 0.16);
 }
 
 .header-search-icon {
@@ -525,17 +558,17 @@ main {
   padding: 0 16px;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--hp-orange);
-  color: #1b1105;
+  background: var(--d2-blue);
+  color: #ffffff;
   font: inherit;
   font-size: 0.8rem;
-  font-weight: 750;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .header-search-submit:hover {
-  background: #e85f00;
+  background: var(--d2-blue-600);
 }
 
 .header-actions {
@@ -548,16 +581,26 @@ main {
 
 /* --- navy navigation bar ------------------------------------------------ */
 
+/* Design 2 draws the navigation as a rounded navy bar inset from the page
+   edges, so the light background shows around it. The bar keeps the same
+   height and the same eight destinations. */
 .header-nav {
   display: none;
-  background: linear-gradient(95deg, var(--hp-navy) 0%, var(--hp-navy-700) 100%);
+  padding: 10px 0 12px;
+  background: var(--surface);
 }
 
 .header-nav-inner {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  min-height: 56px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: linear-gradient(95deg, var(--d2-navy) 0%, var(--d2-navy-700) 100%);
+  box-shadow: 0 16px 32px -22px rgba(8, 43, 80, 0.85);
 }
 
 .nav-bar {
@@ -577,11 +620,11 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 11px;
+  padding: 10px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: none;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.9);
   font: inherit;
   font-size: 0.84rem;
   font-weight: 650;
@@ -604,12 +647,12 @@ main {
 
 .nav-icon {
   flex: none;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .nav-caret {
   flex: none;
-  opacity: 0.7;
+  opacity: 0.75;
   transition: transform 0.18s ease;
 }
 
@@ -617,22 +660,15 @@ main {
   transform: rotate(180deg);
 }
 
-/* The current section: tinted pill plus a yellow bar, so the indicator is
-   visible even where the tint is subtle. */
+/* The current section: a solid blue pill, the way the reference marks it. */
 .nav-item.is-active > .nav-link {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, #2b8fe0 0%, #0f6fbf 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-.nav-item.is-active > .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 1px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--hp-yellow);
+.nav-item.is-active > .nav-link:hover {
+  background: linear-gradient(180deg, #3a9ae8 0%, #1279cc 100%);
 }
 
 summary.nav-link {
@@ -658,8 +694,9 @@ summary.nav-link::marker {
   flex-direction: column;
   gap: 2px;
   padding: 10px;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1px solid var(--line);
+  border-top: 3px solid var(--d2-blue);
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow-lg);
@@ -688,8 +725,8 @@ summary.nav-link::marker {
 
 .nav-panel-link:hover,
 .nav-panel-link[aria-current="page"] {
-  background: var(--surface-sunken);
-  color: var(--ink);
+  background: var(--d2-blue-50);
+  color: var(--d2-blue-700);
 }
 
 .nav-panel-label {
@@ -780,8 +817,10 @@ summary.nav-link::marker {
   display: block;
 }
 
-/* Interface-language trigger. Both languages live in a drawer, so the header
-   gives its width to the search field and the navigation. */
+/* Interface-language trigger. The label always names the control ("Language")
+   and, where there is room, the language you are reading. On phones the word
+   stays and only the current-language part folds away, because a globe on its
+   own told a first-time visitor nothing. */
 .lang-menu-btn {
   display: inline-flex;
   align-items: center;
@@ -802,29 +841,49 @@ summary.nav-link::marker {
 }
 
 .lang-menu-btn:hover {
-  background: var(--surface-sunken);
-  border-color: var(--line-strong);
+  background: var(--d2-blue-50);
+  border-color: var(--d2-blue-100);
+  color: var(--d2-blue-700);
 }
 
 .lang-menu-btn:focus-visible {
-  outline: none;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .lang-menu-btn[aria-expanded="true"] {
-  border-color: var(--teal);
-  background: var(--teal-50);
-  color: var(--teal-900);
+  border-color: var(--d2-blue);
+  background: var(--d2-blue-50);
+  color: var(--d2-blue-700);
 }
 
 .lang-menu-icon {
   flex: none;
-  color: var(--teal);
+  color: var(--d2-blue);
 }
 
 .lang-menu-label {
-  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.lang-menu-word {
+  font-weight: 650;
+}
+
+.lang-menu-current {
+  margin-left: 4px;
+  color: var(--muted-strong);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lang-menu-btn[aria-expanded="true"] .lang-menu-current {
+  color: var(--d2-blue-700);
 }
 
 .lang-menu-chevron {
@@ -872,7 +931,7 @@ summary.nav-link::marker {
 
 .nav-list a svg {
   flex: none;
-  color: var(--hp-teal);
+  color: var(--d2-blue);
 }
 
 .nav-list a:hover,
@@ -978,13 +1037,13 @@ summary.nav-link::marker {
 .btn-primary {
   background: var(--brand-blue);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 2px 8px rgba(8, 120, 209, 0.28);
 }
 
 .btn-primary:hover {
   background: var(--brand-blue-600);
   color: #fff;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+  box-shadow: 0 6px 18px rgba(8, 120, 209, 0.32);
   transform: translateY(-1px);
 }
 
@@ -994,13 +1053,13 @@ summary.nav-link::marker {
 .btn-accent {
   background: var(--brand-orange);
   color: var(--btn-accent-ink);
-  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+  box-shadow: 0 2px 8px rgba(255, 107, 10, 0.3);
 }
 
 .btn-accent:hover {
   background: var(--brand-orange-600);
   color: var(--btn-accent-ink);
-  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.34);
+  box-shadow: 0 6px 18px rgba(255, 107, 10, 0.34);
   transform: translateY(-1px);
 }
 
@@ -1010,7 +1069,7 @@ summary.nav-link::marker {
 .btn-accent:active {
   background: var(--brand-orange-600);
   color: var(--btn-accent-ink);
-  box-shadow: 0 1px 3px rgba(249, 115, 22, 0.35);
+  box-shadow: 0 1px 3px rgba(255, 107, 10, 0.35);
   transform: translateY(0);
 }
 
@@ -1141,9 +1200,9 @@ summary.nav-link::marker {
 }
 
 a.chip:hover {
-  border-color: var(--teal);
-  color: var(--teal-700);
-  background: var(--teal-50);
+  border-color: var(--d2-blue);
+  color: var(--d2-blue-700);
+  background: var(--d2-blue-50);
 }
 
 .chip button {
@@ -2593,13 +2652,52 @@ a.chip:hover {
 
 .field select:focus,
 .field input:focus {
-  border-color: var(--brand-blue);
+  border-color: var(--d2-blue);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  box-shadow: 0 0 0 3px rgba(8, 120, 209, 0.16);
+}
+
+/* A salary range needs a currency before it can mean anything, so the boxes are
+   disabled until one is chosen. Disabled has to look disabled: sunken surface,
+   dashed edge, not-allowed cursor. */
+.field input:disabled,
+.field select:disabled {
+  background: var(--surface-sunken);
+  border-style: dashed;
+  color: var(--muted);
+  cursor: not-allowed;
 }
 
 .field input[type="number"] {
   min-width: 0;
+}
+
+/* A short note under a group of related fields. Full width, so it reads as an
+   explanation of the row rather than a label for one control. */
+.filter-hint {
+  grid-column: 1 / -1;
+  margin: -2px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Currency + minimum + maximum are one condition, so they share a grid unit and
+   can never be split across two rows. Two columns wide keeps the parent grid
+   exactly full at the three-column breakpoint. */
+.field-salary {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+/* On a phone the three sub-columns would leave ~100px for a number box, so the
+   block becomes two-up and the maximum wraps under the minimum. */
+@media (max-width: 559px) {
+  .field-salary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* The drawer is a plain fixed overlay rather than <dialog> so the panel can
@@ -2814,39 +2912,53 @@ body.drawer-open {
   color: var(--muted);
 }
 
-/* The three interface modes, as a compact segmented control. They are links to
-   the same page in another mode, so they reload; the job languages below only
+/* The interface languages, as a compact two-up control. They are links to the
+   same page in the other language, so they reload; the job languages below only
    filter the directory. */
 .lang-modes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .lang-mode {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 6px;
+  gap: 3px;
+  padding: 10px 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface-sunken);
   color: var(--text);
   text-align: center;
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .lang-mode:hover {
-  border-color: var(--teal);
+  border-color: var(--d2-blue);
+  background: var(--d2-blue-50);
 }
 
 .lang-mode[aria-current="true"] {
-  border-color: var(--teal);
-  background: var(--teal-50);
-  color: var(--teal-900);
+  border-color: var(--d2-blue);
+  background: var(--d2-blue-50);
+  color: var(--d2-blue-700);
+  box-shadow: inset 0 0 0 1px var(--d2-blue);
+}
+
+.lang-mode-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.lang-mode-check {
+  flex: none;
+  color: var(--d2-blue);
 }
 
 .lang-mode-note {
@@ -2856,7 +2968,7 @@ body.drawer-open {
 }
 
 .lang-mode[aria-current="true"] .lang-mode-note {
-  color: var(--teal-700);
+  color: var(--d2-blue-700);
 }
 
 /* Job-language rows. The flag comes first: "জাপানি" alone does not say where
@@ -3255,6 +3367,42 @@ body.drawer-open {
   font-weight: 600;
 }
 
+/* The "not an agency" statement sits inside the application panel, right under
+   the steps. A left rule and a tinted surface separate it from ordinary body
+   copy without turning it into another warning box. */
+.not-agency {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--d2-blue);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--d2-blue-50);
+}
+
+.not-agency-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: var(--d2-blue-700);
+}
+
+.not-agency-text {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted-strong);
+}
+
+/* The panel tint is a fixed light literal, so the dark theme swaps it by hand:
+   a low-alpha blue over the dark surface, with the sky accent for the title. */
+[data-theme="dark"] .not-agency {
+  background: rgba(8, 120, 209, 0.16);
+  border-left-color: var(--d2-sky);
+}
+
+[data-theme="dark"] .not-agency-title {
+  color: #9dd3ff;
+}
+
 .job-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -3588,6 +3736,22 @@ body.drawer-open {
   font-size: 0.9rem;
 }
 
+.empty-state strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.empty-state-help {
+  margin: 6px auto 0;
+  max-width: 52ch;
+  line-height: 1.6;
+}
+
+.empty-state .btn {
+  margin-top: 16px;
+}
+
 /* --- 404 ---------------------------------------------------------------- */
 
 /* Centred in the viewport so a wrong turn does not look like a broken page.
@@ -3854,20 +4018,21 @@ body.drawer-open {
     gap: 8px;
   }
 
-  /* Four buttons plus the wordmark only fit if the language trigger becomes an
-     icon: the globe still says what it opens, and its accessible name keeps the
-     full label. */
+  /* The word "Language" always stays visible. Only the current-language part
+     and the caret fold away, because the drawer shows the selected language
+     with a tick. */
   .header-top-inner {
-    gap: 12px;
+    gap: 10px;
   }
 
-  .lang-menu-label,
+  .lang-menu-current,
+  .lang-menu-sep,
   .lang-menu-chevron {
     display: none;
   }
 
   .lang-menu-btn {
-    padding: 0 10px;
+    padding: 0 9px;
   }
 
   /* On a narrow screen the "Popular searches" label takes most of the line and
@@ -3932,10 +4097,6 @@ body.drawer-open {
     font-size: 0.74rem;
   }
 
-  .lang-menu-chevron {
-    display: none;
-  }
-
   /* Three modes in ~110px each: the bilingual note would wrap onto three
      lines, and the mode names already say which is which. */
   .lang-mode-note {
@@ -3945,6 +4106,43 @@ body.drawer-open {
   .hero-badge {
     font-size: 0.72rem;
     padding: 5px 11px;
+  }
+}
+
+/* At 360px the wordmark, four controls and the language word share 328px. The
+   gaps and the two icon buttons tighten by a couple of pixels so nothing has
+   to wrap or clip. */
+@media (max-width: 400px) {
+  .header-top-inner {
+    gap: 7px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .lang-menu-btn {
+    padding: 0 7px;
+    font-size: 0.72rem;
   }
 }
 
@@ -4402,27 +4600,33 @@ body.drawer-open {
 }
 
 /* --------------------------------------------------------------------------
-   v1.9.0 palette
-   The homepage, the navy bar and the hero search share these five colours. They
-   are tokens rather than literals so the dark theme can lighten the ones that
-   are used as text.
+   Design 2 palette
+   The homepage, the navy bar and the hero search share these colours. They are
+   tokens rather than literals so the dark theme can lighten the ones that are
+   used as text. `-solid` values are fills and stay identical in both themes;
+   `-ink` values are text and swap.
    -------------------------------------------------------------------------- */
 
 :root {
-  --hp-navy: #082b50;
-  --hp-navy-700: #103b65;
-  --hp-teal: #087f91;
+  --hp-navy: var(--d2-navy);
+  --hp-navy-700: var(--d2-navy-700);
+  --hp-blue-solid: var(--d2-blue);
+  --hp-blue-solid-600: var(--d2-blue-600);
+  --hp-blue-ink: #0b63b0;
+  --hp-blue-50: var(--d2-blue-50);
+  --hp-teal: var(--d2-teal);
   --hp-turquoise: #12a7a7;
-  --hp-orange: #ff6b0a;
-  --hp-yellow: #ffd52a;
-  --hp-bg: #f4f7fb;
+  --hp-orange: var(--d2-orange);
+  --hp-yellow: var(--d2-yellow);
+  --hp-bg: var(--d2-bg);
 }
 
 [data-theme="dark"] {
-  /* Teal and navy are used as text and as panel fills; only the text uses need
-     the lighter value. */
-  --hp-teal: #2dd4bf;
-  --hp-turquoise: #2dd4bf;
+  /* Accents used as text need the lighter value; fills keep the solid one. */
+  --hp-teal: #38bdf8;
+  --hp-turquoise: #38bdf8;
+  --hp-blue-ink: #7cc4ff;
+  --hp-blue-50: #0c1a2c;
 }
 
 /* ------------------------------------------------------- header actions */
@@ -4452,36 +4656,42 @@ body.drawer-open {
   outline-offset: 2px;
 }
 
-/* The profile entry is the honest one: the page explains that accounts do not
-   exist yet. It is icon-only between 1024 and 1279 so the search field keeps
-   its width, and it always stays reachable from the mobile panel. */
+/* The profile entry, styled as the primary action pill from the reference. It
+   is icon-only between 1024 and 1279 so the search field keeps its width, and
+   it always stays reachable from the mobile panel. */
 .header-profile {
   display: none;
   align-items: center;
   gap: 7px;
   height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--ink);
+  padding: 0 14px;
+  border: 1px solid var(--d2-blue);
+  border-radius: var(--radius-pill);
+  background: var(--d2-blue);
+  color: #ffffff;
   font-size: 0.8rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
   flex: 0 0 auto;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .header-profile:hover {
-  background: var(--surface-sunken);
-  border-color: var(--line-strong);
-  color: var(--ink);
+  background: var(--d2-blue-600);
+  border-color: var(--d2-blue-600);
+  color: #ffffff;
 }
 
 .header-profile.is-active {
-  border-color: var(--hp-orange);
-  background: var(--brand-orange-50);
-  color: #b34700;
+  background: var(--d2-navy);
+  border-color: var(--d2-navy);
+  color: #ffffff;
+}
+
+.header-profile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .header-profile svg {

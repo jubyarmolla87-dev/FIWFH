@@ -83,12 +83,15 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       {LANGUAGES.map((l) => <option value={l.code}>{languageName(l.code, lang)}</option>)}
     </select>
 
+    {/* "A" and "B" on their own told a first-time visitor nothing, so each
+        option spells out what the level means. The values stay A/B: they are
+        what the cards and the URL use. */}
     <div class="field">
       <label for="f-verify">{t(lang, 'filter.verification')}</label>
       <select id="f-verify" name="verify">
         <option value="">{t(lang, 'filter.any')}</option>
-        <option value="A">A</option>
-        <option value="B">B</option>
+        <option value="A">{t(lang, 'filter.verifyA')}</option>
+        <option value="B">{t(lang, 'filter.verifyB')}</option>
       </select>
     </div>
 
@@ -111,23 +114,49 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       </select>
     </div>
 
-    <div class="field">
-      <label for="f-currency">{t(lang, 'filter.currency')}</label>
-      <select id="f-currency" name="currency">
-        <option value="">{t(lang, 'filter.any')}</option>
-        {currencies.map((c) => <option value={c}>{c}</option>)}
-      </select>
+    {/* A currency and a range are one condition, so the three controls travel
+        together in a single grid unit. Spanning two columns also makes the grid
+        land exactly full at three columns, instead of leaving the maximum on a
+        row of its own. */}
+    <div class="field-salary">
+      <div class="field">
+        <label for="f-currency">{t(lang, 'filter.currency')}</label>
+        <select id="f-currency" name="currency" aria-describedby="f-salary-hint">
+          <option value="">{t(lang, 'filter.any')}</option>
+          {currencies.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-min">{t(lang, 'filter.minSalary')}</label>
+        <input
+          id="f-min"
+          name="min"
+          type="number"
+          min="0"
+          step="50"
+          inputmode="numeric"
+          aria-describedby="f-salary-hint"
+        />
+      </div>
+
+      <div class="field">
+        <label for="f-max">{t(lang, 'filter.maxSalary')}</label>
+        <input
+          id="f-max"
+          name="max"
+          type="number"
+          min="0"
+          step="50"
+          inputmode="numeric"
+          aria-describedby="f-salary-hint"
+        />
+      </div>
     </div>
 
-    <div class="field">
-      <label for="f-min">{t(lang, 'filter.minSalary')}</label>
-      <input id="f-min" name="min" type="number" min="0" step="50" inputmode="numeric" />
-    </div>
-
-    <div class="field">
-      <label for="f-max">{t(lang, 'filter.maxSalary')}</label>
-      <input id="f-max" name="max" type="number" min="0" step="50" inputmode="numeric" />
-    </div>
+    {/* The two salary boxes stay disabled until a currency is picked, so the
+        hint explains why instead of leaving a dead control unexplained. */}
+    <p class="filter-hint" id="f-salary-hint">{t(lang, 'filter.salaryHint')}</p>
   </div>
 
   <div class="filter-actions">

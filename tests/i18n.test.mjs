@@ -88,23 +88,19 @@ test('unknown job types fall back to the raw id, never a guessed label', () => {
 
 /* ------------------------------------------------------------------ images */
 
-test('every sector has a photograph and every region is explicit about one', () => {
+test('every sector and every region has a photograph', () => {
   for (const sector of SECTORS) {
     const photo = sectorPhoto(sector.id);
     assert.ok(photo && photo.id, `sector ${sector.id} has no photo`);
     assert.ok(photo.group === 'sectors', `${sector.id} → ${photo.group}`);
   }
-  /* The four regions added in v1.8.0 have no licence-clear photograph yet and
-     render a plain panel instead. That gap is deliberate and pinned here, so a
-     future region cannot quietly borrow another region's picture. */
-  const withoutPhoto = new Set(['north-america', 'oceania', 'africa', 'latin-america']);
+  /* v2.0.0 filled the four missing regions (North America, Oceania, Africa,
+     Latin America) with CC0 photographs, so the rule is now "every region has
+     its own picture". The fallback panel stays in the component for any region
+     added later without an asset. */
   for (const region of REGIONS) {
     const photo = regionPhoto(region.id);
-    if (withoutPhoto.has(region.id)) {
-      assert.equal(photo, undefined, `${region.id} should not have a photo yet`);
-      continue;
-    }
-    assert.ok(photo && photo.group === 'regions', region.id);
+    assert.ok(photo && photo.group === 'regions', `${region.id} has no region photo`);
   }
 });
 
