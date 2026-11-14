@@ -2,9 +2,10 @@
 
 **তারিখ:** 2026-11-14
 **ব্র্যাঞ্চ:** `release/v2.0.0` → `main`
-**রিলিজ কমিট:** `f4d2ddb`
+**PR:** #6 · **merge commit:** `a262bb1`
+**রিলিজ কমিট:** `f4d2ddb` (+ রিপোর্ট কমিট `6a184da`)
 **বেস কমিট:** `9a76c5e` (`main`, v1.9.0) · **ব্যাকআপ ব্র্যাঞ্চ:** `backup/pre-2.0.0`
-**লাইভ সাইট:** https://fiwfh.vercel.app
+**লাইভ সাইট:** https://fiwfh.vercel.app (2.0.0 ডিপ্লয় হয়েছে)
 
 > এই রিপোর্টের প্রতিটি সংখ্যা এই রিলিজে সত্যিই চালানো কমান্ডের আউটপুট থেকে
 > নেওয়া। যা পরীক্ষা করা যায়নি, তা "পরীক্ষা করা হয়নি" বলেই লেখা আছে — অনুমান
@@ -33,7 +34,7 @@
 | Visual QA | **158 render** — 0 problem | ✅ Completed |
 | Interaction QA | **51 / 51** | ✅ Completed |
 | Cross-browser QA | **54 render** (Chromium + Firefox + WebKit) — 0 problem | ✅ Completed |
-| লাইভ অডিট | ডিপ্লয়ের আগে লেখা — §২৪.১ | ⏳ Pending deploy |
+| লাইভ অডিট | **32 / 32** — PR #6, merge `a262bb1` (§২৪) | ✅ Completed |
 
 ---
 
@@ -41,7 +42,8 @@
 
 - **ব্র্যাঞ্চ:** `release/v2.0.0`, `main`-এর `9a76c5e` থেকে কাটা।
 - **ব্যাকআপ:** `backup/pre-2.0.0` (একই কমিটি) — কিছুই রিসেট করা হয়নি।
-- **রিলিজ কমিট:** `f4d2ddb`। এই রিপোর্টটি আলাদা ডকুমেন্ট কমিটে যায়।
+- **রিলিজ কমিট:** `f4d2ddb`; রিপোর্ট কমিট `6a184da`; **PR #6** হিসেবে `main`-এ
+  merge হয়েছে — merge commit `a262bb1`।
 - **পরিবর্তিত / নতুন ফাইল (২০৮টি staged, `.cache/` বাদ):**
 
 **নতুন**
@@ -466,28 +468,75 @@ broken ধরে না (এমন ছবি কিছুই request করে �
 
 | ধাপ | স্ট্যাটাস |
 |---|---|
-| ব্র্যাঞ্চ ও কমিট | ✅ `release/v2.0.0` @ `f4d2ddb` |
-| Push / PR | ⏳ এই লেখার সময় হয়নি — §২৪.১ দেখুন |
-| Vercel production build | ⏳ অপেক্ষমাণ |
-| `npm run qa:live` | ⏳ অপেক্ষমাণ |
+| ব্র্যাঞ্চ ও কমিট | ✅ `release/v2.0.0` @ `f4d2ddb` (+ রিপোর্ট কমিট `6a184da`) |
+| Push / PR | ✅ **PR #6** — https://github.com/jubyarmolla87-dev/FIWFH/pull/6 |
+| Vercel preview build | ✅ সফল (`F7WD2R3LqGTLKBcQFt7oJdroPR4B`) |
+| Merge to `main` | ✅ merge commit **`a262bb1`** |
+| Vercel production build | ✅ সফল (`F47DDQvs1eivr6v4NTjjFPtFKE1f`) |
+| `npm run qa:live` | ✅ **32 / 32** |
+| প্রোডাকশন যাচাই | ✅ 2.0.0 সত্যিই সার্ভ হচ্ছে (§২৪.২) |
 
-### ২৪.১ এই লেখার সময়ের প্রকৃত অবস্থা
+লাইভ অডিটে যা যাচাই হয়েছে: রুট, `/en/*` 308 redirect, `lang`, canonical/hreflang/OG/RSS
+হোস্ট, নিরাপত্তা হেডার, noindex সমন্বয়, `/profile/` noindex, `/community/`
+indexable, ২২৮-URL sitemap, ১২৩টি crawled link, 390/1440 render, dark mode,
+ভাষা মেনু ও চাকরির ভাষা ফিল্টার।
 
-এই রিপোর্ট লেখা হয় **ডিপ্লয়ের আগে**। তাই উপরের দুটি সারি অনুমান দিয়ে
-"সফল" লেখা হয়নি। যা সত্যিই হয়েছে:
+### ২৪.১ `qa:live` — ৩২টি চেকের ফলাফল
 
-- `release/v2.0.0` লোকালি কমিট হয়েছে (`f4d2ddb`), `main` এখনো `9a76c5e`-এ।
-- প্রোডাকশন সাইট এখনো **1.9.0** চালাচ্ছে।
-- `qa:live` 2.0.0-এর বিরুদ্ধে চালানো হয়নি।
+```
+PASS  every required route answers 200
+PASS  unknown URLs return 404  — 404
+PASS  /en/ permanently redirects to /  — 308 → /
+PASS  /en/jobs/ permanently redirects to /jobs/  — 308 → /jobs/
+PASS  /en/guides/11-canada-jobbank/ permanently redirects to /guides/11-canada-jobbank/  — 308
+PASS  canonical/OG/hreflang point at fiwfh.vercel.app (/)
+PASS  canonical/OG/hreflang point at fiwfh.vercel.app (/bn/)
+PASS  the root page is English  — en
+PASS  the /bn/ page is Bengali  — bn
+PASS  RSS item links point at the live host  — fiwfh.vercel.app
+PASS  security headers are served  — missing: none
+PASS  indexing state is coherent (noindex ⇔ no sitemap)  — noindex=false sitemap=200
+PASS  demo labelling is visible while demo records are published
+PASS  the profile page is served but stays noindex  — robots=noindex, nofollow
+PASS  the community page is a real indexable page  — 200, 74,146 bytes
+PASS  the sitemap lists URLs  — 228 URLs
+PASS  the sitemap excludes /profile/
+PASS  the sitemap includes the permanent community page
+PASS  the sitemap includes the published Canada job and a new region
+PASS  123 crawled links resolve
+PASS  no horizontal overflow at 390px
+PASS  no broken or alt-less images at 390px  — broken=0 noAlt=0
+PASS  single h1 at 390px  — 1
+PASS  no console or network errors at 390px
+PASS  no horizontal overflow at 1440px
+PASS  no broken or alt-less images at 1440px  — broken=0 noAlt=0
+PASS  single h1 at 1440px  — 1
+PASS  no console or network errors at 1440px
+PASS  dark-mode toggle is deployed and works  — dark
+PASS  the theme choice persists on reload  — dark
+PASS  job-language filter is deployed and pre-applied from the URL  — ja, 1 card, chip "Japanese"
+PASS  the language menu opens with both languages, 46 job languages and flags  — 46/46, 63 flags
 
-লাইভ অডিট 2.0.0-এ যা যাচাই করবে: রুট, `/en/*` 308 redirect, `lang`,
-canonical/hreflang/OG/RSS হোস্ট, নিরাপত্তা হেডার, noindex সমন্বয়,
-`/profile/` noindex, `/community/` indexable, sitemap, 390/1440 render, dark mode,
-ভাষা মেনু।
+32/32 live checks passed.
+```
 
-> **নোট:** push → PR → merge → Vercel deploy → `qa:live` শেষ হলে এই অংশটি
-> প্রকৃত ফলাফল দিয়ে প্রতিস্থাপন করা হবে। কোনো চেক fail করলে fail হিসেবেই লেখা
-> থাকবে — লুকানো হবে না।
+### ২৪.২ প্রোডাকশন সত্যিই 2.0.0 — আলাদা যাচাই
+
+লাইভ HTML ও CSS বান্ডল সরাসরি খুলে দেখা হয়েছে (`https://fiwfh.vercel.app`):
+
+| যাচাই | ফলাফল |
+|---|---|
+| CSS বান্ডলে Design 2 টোকেন | ✅ ২০টি `--d2-*`; `--d2-bg:#f4f8fc`, `--d2-blue:#0878d1`, `--d2-navy:#082b50`, `--d2-sky:#39a9f5`, `--d2-teal:#087f91`, `--d2-orange:#ff6b0a`, `--d2-yellow:#ffd52a`, `--d2-text:#10243a`, `--d2-muted:#526477`, `--d2-line:#dce6f0` — সব মিলে গেছে |
+| হেডারে দৃশ্যমান "Language" | ✅ `lang-menu-word` উপস্থিত, লেবেল `Language: English` |
+| `/profile/` অবস্থা | ✅ `disabled` বাটন + "Google sign-in is not configured" নোট, `auth-config` নেই (Vercel-এ env এখনো যোগ হয়নি — প্রত্যাশিত) |
+| `/profile/` robots | ✅ `<meta name="robots" content="noindex, nofollow">` |
+| `/regions/` নতুন ছবি | ✅ north-america, oceania, africa, latin-america — চারটিই 480px WebP রেফারেন্স করে |
+| ছবির ফাইল | ✅ `region-oceania-480.webp` → 200, `image/webp` |
+| hreflang | ✅ `/bn/`-এ `hreflang="bn` উপস্থিত |
+
+> **সৎ নোট:** প্রোডাকশনে Google লগইন এখনো **নিষ্ক্রিয়** — কারণ চারটি
+> `PUBLIC_FIREBASE_*` ভেরিয়েবল Vercel-এ যোগ করা হয়নি (§১৩)। এটি ব্যর্থতা নয়,
+> ডিজাইন অনুযায়ী সৎ অবস্থা: বাটন disabled, কিছুই সিমুলেট হয় না।
 
 ---
 

@@ -5,10 +5,13 @@ All notable changes to FIWFH are recorded here.
 ## [2.0.0] - 2026-11-14 - Design 2 restyle, Google sign-in, region imagery
 
 Released from `release/v2.0.0` (branched from `main` at `9a76c5e`;
-`backup/pre-2.0.0` keeps that commit). The layout, the information architecture
-and every route are unchanged: this release restyles the existing site to the
-owner's "Design 2" reference and adds one new capability (Google sign-in). Full
-detail is in `docs/reports/FIWFH-v2.0.0-final-report.md`.
+`backup/pre-2.0.0` keeps that commit), merged into `main` as **PR #6** (merge
+commit `a262bb1`) and deployed to production at `https://fiwfh.vercel.app`. The
+live audit passed **32 / 32** checks after the deploy. The layout, the
+information architecture and every route are unchanged: this release restyles
+the existing site to the owner's "Design 2" reference and adds one new
+capability (Google sign-in). Full detail is in
+`docs/reports/FIWFH-v2.0.0-final-report.md`.
 
 ### Added
 - **Google sign-in through Firebase Authentication** on the existing
@@ -74,6 +77,12 @@ detail is in `docs/reports/FIWFH-v2.0.0-final-report.md`.
 - `npm run qa:visual`: **158 renders**, 0 problems, screenshots inspected.
 - `npm run qa:interaction`: **51 / 51** checks.
 - `npm run qa:cross`: 54 renders across Chromium, Firefox and WebKit, 0 problems.
+- `npm run qa:live`: **32 / 32** checks against the deployed site after the merge,
+  including the `/en/*` 308 redirects, `/` declaring `lang="en"`, `/profile/`
+  staying `noindex`, `/community/` being indexable and the 228-URL sitemap
+  excluding `/profile/`. A separate production check confirmed the Design 2
+  tokens in the live CSS bundle, the visible "Language" word, the four new
+  region images and the disabled Google button (no Firebase variables yet).
 - Both auth states were built and inspected: unconfigured (disabled button,
   notice, and a network trace proving the Firebase chunk is never requested) and
   configured with placeholder variables (config JSON emitted, button enabled,

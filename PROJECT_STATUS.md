@@ -19,7 +19,7 @@
 | Visual browser testing | ✅ 158 Chromium renders (light + dark, 8 widths, 2 languages, 16 page types), 0 problems |
 | Interaction testing | ✅ 51 / 51 click-level checks (theme toggle, header language menu, filters, header/nav checks) |
 | Cross-browser testing | ✅ 2.0.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
-| Live deployment audit | ✅ 1.9.0: `npm run qa:live` — **32 / 32** checks. ⏳ 2.0.0 not yet deployed at the time of writing |
+| Live deployment audit | ✅ 2.0.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 228-URL sitemap, 123 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
@@ -40,7 +40,7 @@
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | ✅ `https://fiwfh.vercel.app` — 1.9.0 production deployment (merge `a75c893`); 2.0.0 deployment pending |
+| Live site | ✅ `https://fiwfh.vercel.app` — 2.0.0 production deployment (**PR #6**, merge `a262bb1`), live audit 32/32 |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -124,8 +124,10 @@
     a redirect fallback, dynamic import so no other page pays for the SDK, and an
     honest disabled state when unconfigured). Four CC0 photographs completed the
     region set. Released from `release/v2.0.0` (branched from `main` at
-    `9a76c5e`; `backup/pre-2.0.0` keeps that commit). See `CHANGELOG.md` §2.0.0,
-    `docs/reports/FIWFH-v2.0.0-final-report.md` and `docs/AUTH_SETUP.md`.
+    `9a76c5e`; `backup/pre-2.0.0` keeps that commit), merged as **PR #6**
+    (`a262bb1`) and deployed; `npm run qa:live` passed 32/32. See
+    `CHANGELOG.md` §2.0.0, `docs/reports/FIWFH-v2.0.0-final-report.md` and
+    `docs/AUTH_SETUP.md`.
 
 ---
 

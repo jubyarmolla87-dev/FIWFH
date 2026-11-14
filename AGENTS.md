@@ -152,7 +152,7 @@ When UI is involved also run `npm run qa:visual` and `npm run qa:interaction`; a
 a deploy run `npm run qa:live`. Never claim a deployment happened unless it
 actually did.
 
-## Verified state (2026-11-14, `release/v2.0.0` from `main` at `9a76c5e`, v2.0.0)
+## Verified state (2026-11-14, v2.0.0 — `release/v2.0.0` from `main` at `9a76c5e`, merged as PR #6 `a262bb1`)
 
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
@@ -184,10 +184,11 @@ instead of trusting them.
   placeholder variables emits the config and enables the button). **Real OAuth is
   untested** — no Firebase project exists. See `docs/AUTH_SETUP.md`.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
-  `npm run qa:live` audits the real URL: **32 / 32** passed for 1.9.0, including
-  the `/en/*` 308 redirects, `/` declaring `lang="en"`, `/profile/` staying
-  `noindex`, `/community/` being indexable and the 228-URL sitemap excluding
-  `/profile/`. It must stay green after every deploy.
+  `npm run qa:live` audits the real URL: **32 / 32** passed for 2.0.0 after the
+  merge (PR #6, `a262bb1`), including the `/en/*` 308 redirects, `/` declaring
+  `lang="en"`, `/profile/` staying `noindex`, `/community/` being indexable and
+  the 228-URL sitemap excluding `/profile/`. It must stay green after every
+  deploy.
 - `/en` and `/en/*` are permanent redirects in `vercel.json` (Vercel answers
   308); no static stub is built, so those paths 404 under `astro preview`.
 - Deployments are blocked by Vercel when the head-commit author email is not

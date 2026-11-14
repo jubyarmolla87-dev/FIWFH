@@ -5,7 +5,7 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 14 November 2026, against `release/v2.0.0` branched from `main` at `9a76c5e` (v2.0.0; production still runs 1.9.0 until the merge deploys)
+> **Last verified:** 14 November 2026, against `main` at `a262bb1` (v2.0.0 merged as PR #6 and deployed)
 
 ---
 
@@ -84,7 +84,7 @@ npm run preview      # serve dist/
 | `npm run qa:visual` | **158 renders** (light + dark, 2 languages), 0 problems |
 | `npm run qa:interaction` | **51 / 51 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, header nav: 8 destinations) |
 | `npm run qa:cross` | **54 renders** in Chromium, Firefox and WebKit, 0 problems |
-| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` (1.9.0 deployed at the time) |
+| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 2.0.0 deploy (PR #6, `a262bb1`) |
 | Google sign-in | Both build states verified locally; **real OAuth untested** (no Firebase project yet) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
@@ -385,7 +385,8 @@ Recorded history:
 - `ced6488` — v1.8.0 final report and live production screenshots
 - `1b20b71` — 1.9.0 homepage, two-row header, English by default
 - `a75c893` — **PR #5** merges `release/v1.9.0` into `main` (v1.9.0 shipped)
-- (2.0.0) — Design 2 restyle, Firebase Google sign-in, four region photographs
+- `f4d2ddb` — 2.0.0 Design 2 restyle, Firebase Google sign-in, region photographs
+- `a262bb1` — **PR #6** merges `release/v2.0.0` into `main` (v2.0.0 shipped)
 
 `main` is the default branch and auto-deploys to Vercel. `release/v2.0.0` was
 branched from `main` at `9a76c5e`; `backup/pre-2.0.0` keeps that commit.
@@ -409,13 +410,14 @@ browser and stores nothing.
 
 Still unverified or unfinished:
 
-- **Live deployment is verified for 1.9.0.** `npm run qa:live` passed 32/32
-  checks (routes, the `/en/*` 308 redirects, English/Bengali `lang`, canonical/
-  OG/hreflang/RSS host, security headers, noindex coherence, `/profile/`
-  noindex, `/community/` indexable, 228-URL sitemap excluding `/profile/`,
-  123 crawled links, renders at 390 and 1440 px, dark toggle, job-language
-  filter and the two-language header menu). 2.0.0 had not been deployed when this
-  was written.
+- **Live deployment is verified for 2.0.0.** `npm run qa:live` passed 32/32
+  checks after the merge (PR #6, `a262bb1`): routes, the `/en/*` 308 redirects,
+  English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers,
+  noindex coherence, `/profile/` noindex, `/community/` indexable, 228-URL
+  sitemap excluding `/profile/`, 123 crawled links, renders at 390 and 1440 px,
+  dark toggle, job-language filter and the two-language header menu. A separate
+  production read confirmed the `--d2-*` tokens in the live CSS, the visible
+  "Language" word, the four new region images and the disabled Google button.
 - **Google sign-in is implemented but not production-tested.** No Firebase
   project exists, so the popup round trip has never run against Google. Both
   build states are verified locally (disabled button + no SDK request when
