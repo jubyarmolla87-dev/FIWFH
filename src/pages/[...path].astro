@@ -5,6 +5,7 @@ import { loadSite } from '../utils/content';
 import { LANGS } from '../i18n/routing';
 import { REGIONS } from '../data/regions';
 import { COUNTRIES } from '../data/countries';
+import { routesForCountry } from '../data/work-routes';
 import { SECTORS } from '../data/sectors';
 import { STATIC_PAGES } from '../data/pages';
 
@@ -15,6 +16,7 @@ import RegionIndex from '../views/RegionIndex.astro';
 import RegionDetail from '../views/RegionDetail.astro';
 import CountryIndex from '../views/CountryIndex.astro';
 import CountryDetail from '../views/CountryDetail.astro';
+import RouteDetail from '../views/RouteDetail.astro';
 import SectorIndex from '../views/SectorIndex.astro';
 import SectorDetail from '../views/SectorDetail.astro';
 import GuidesIndex from '../views/GuidesIndex.astro';
@@ -83,6 +85,30 @@ export const getStaticPaths = (async () => {
         jobs: countryJobs,
         guides: countryGuides,
       });
+
+      /* Work routes sit between the country and its jobs. A route page exists
+         for every verified route; a category page exists only when at least one
+         verified vacancy is actually mapped to that category, so the site never
+         publishes an empty "jobs" page. */
+      for (const route of routesForCountry(country.id)) {
+        const routeJobs = countryJobs.filter((j) => j.data.workRoute === route.id);
+        add(lang, `countries/${country.slug}/routes/${route.slug}`, {
+          page: 'route',
+          route,
+          country,
+          jobs: routeJobs,
+        });
+        for (const category of route.categories) {
+          if (!routeJobs.some((j) => j.data.workCategory === category.id)) continue;
+          add(lang, `countries/${country.slug}/routes/${route.slug}/${category.id}`, {
+            page: 'route',
+            route,
+            country,
+            category,
+            jobs: routeJobs,
+          });
+        }
+      }
     }
 
     add(lang, 'sectors', { page: 'sectors' });
@@ -149,6 +175,7 @@ const VIEWS: Record<string, any> = {
   region: RegionDetail,
   countries: CountryIndex,
   country: CountryDetail,
+  route: RouteDetail,
   sectors: SectorIndex,
   sector: SectorDetail,
   guides: GuidesIndex,

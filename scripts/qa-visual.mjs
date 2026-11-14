@@ -25,7 +25,7 @@ const DIST = path.join(ROOT, 'dist');
 const SHOTS = path.join(ROOT, 'docs', 'screenshots');
 const PORT = 4399;
 
-const WIDTHS = [360, 375, 390, 414, 768, 1024, 1280, 1440];
+const WIDTHS = [360, 375, 390, 414, 768, 1024, 1280, 1440, 1536, 1920];
 
 /** Page types required by the brief, one representative route each. */
 const PAGES = [
@@ -35,6 +35,9 @@ const PAGES = [
   { key: 'job-real', path: 'jobs/canada-construction-labourer-jmk', label: 'Real (non-demo) job details' },
   { key: 'country', path: 'countries/saudi-arabia', label: 'Country page' },
   { key: 'country-new', path: 'countries/canada', label: 'Country page (new region)' },
+  { key: 'country-research', path: 'countries/italy', label: 'Country page (work routes not verified)' },
+  { key: 'route', path: 'countries/canada/routes/tfwp', label: 'Work route page' },
+  { key: 'route-category', path: 'countries/canada/routes/tfwp/food-service', label: 'Work route category page' },
   { key: 'region', path: 'regions/middle-east', label: 'Region page (Middle East)' },
   { key: 'region-new', path: 'regions/north-america', label: 'Region page (no photo yet)' },
   { key: 'sector', path: 'sectors/construction', label: 'Sector page' },
@@ -58,7 +61,7 @@ const THEMES = [
   { id: 'light', scheme: 'light' },
   { id: 'dark', scheme: 'dark' },
 ];
-const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'job-real', 'guide-detail', 'community', 'profile']);
+const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'job-real', 'guide-detail', 'community', 'profile', 'route']);
 
 /* ------------------------------------------------------------ tiny server */
 
@@ -116,13 +119,31 @@ async function inspect(page) {
     const vw = window.innerWidth;
 
     // Anything visibly poking out to the right of the viewport.
+    /* A deliberate horizontal strip (the homepage destinations on narrow
+       screens) is scroll content, not a layout break: its cards are supposed to
+       sit past the viewport edge and are reachable by scrolling. Elements inside
+       such a container are skipped here, while the page-level overflow check
+       below still fails if the document itself grows wider than the viewport. */
+    const scrollAncestor = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const ox = getComputedStyle(p).overflowX;
+        if (ox === 'auto' || ox === 'scroll') return true;
+      }
+      return false;
+    };
+
     const overflowing = [];
+    let scrollerChildren = 0;
     for (const el of document.querySelectorAll('body *')) {
       const style = getComputedStyle(el);
       if (style.position === 'fixed' || style.visibility === 'hidden' || style.display === 'none') continue;
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       if (r.right > vw + 1.5) {
+        if (scrollAncestor(el)) {
+          scrollerChildren += 1;
+          continue;
+        }
         overflowing.push({
           tag: el.tagName.toLowerCase(),
           cls: typeof el.className === 'string' ? el.className.slice(0, 60) : '',
@@ -171,6 +192,7 @@ async function inspect(page) {
       horizontalOverflow: doc.scrollWidth > doc.clientWidth + 1,
       overflowing: overflowing.slice(0, 6),
       overflowingCount: overflowing.length,
+      scrollerChildren,
       brokenImages,
       imagesWithoutAlt,
       imageCount: document.images.length,
@@ -322,6 +344,11 @@ of the built site — no result here is estimated.
 - Themes: light (all pages) and dark (home, jobs, job detail, guide article)
 - Body-text contrast is measured against the page background; anything below
   4.5:1 is reported as a problem.
+- Elements inside a deliberate horizontal scroll strip are not counted as
+  overflow (the homepage destination cards below 1180px); the document itself
+  is still measured for horizontal overflow on every render. ${
+    results.reduce((n, r) => n + (r.scrollerChildren ?? 0), 0)
+  } element(s) inside such a strip were reachable by scrolling it.
 - Renders checked: **${results.length}**
 - Renders with a problem: **${problems.length}**
 

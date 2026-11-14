@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 2.0.0 — Design 2 restyle, Google sign-in through Firebase, all seven regions illustrated (3 real verified jobs plus 12 clearly labelled DEMO records)
+**Version:** 3.1.0 — reference hero, eight-destination row, production release (3 real verified jobs plus 12 clearly labelled DEMO records)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-14
 
@@ -12,24 +12,25 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (79 files) |
-| Unit tests | ✅ 78 / 78 passing (9 new in `tests/auth.test.mjs`) |
-| Production build | ✅ 255 pages (English at `/`, Bengali under `/bn/`) |
-| Internal link + policy check | ✅ 57,118 links, 0 problems |
-| Visual browser testing | ✅ 158 Chromium renders (light + dark, 8 widths, 2 languages, 16 page types), 0 problems |
-| Interaction testing | ✅ 51 / 51 click-level checks (theme toggle, header language menu, filters, header/nav checks) |
-| Cross-browser testing | ✅ 2.0.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (82 files) |
+| Unit tests | ✅ 90 / 90 passing (12 new in `tests/work-routes.test.mjs`) |
+| Production build | ✅ 279 pages (English at `/`, Bengali under `/bn/`) |
+| Internal link + policy check | ✅ 63,025 links, 0 problems |
+| Visual browser testing | ✅ 3.1.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
+| Interaction testing | ✅ 3.1.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
+| Cross-browser testing | ✅ 3.1.0: 66 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Live deployment audit | ✅ 2.0.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 228-URL sitemap, 123 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
-| Homepage | ✅ 2.0.0: same structure as 1.9.0, restyled to Design 2 — light white-to-sky hero, rounded navy nav bar, blue primary actions |
+| Homepage | ✅ 3.1.0: full-bleed hero photograph on a concave right band (no rounded card), reference headline/lede, briefcase + book CTAs, three coloured trust icons, five centred colour cards, and the reference's **eight** destinations in one desktop row with flags and real counts only (horizontal snap strip below 1180px); demo records still never inflate a counter |
+| Work routes | ✅ 3.0.0: 9 verified routes in 5 countries (Japan SSW/TITP, Germany Ausbildung/Skilled Worker/FSJ/BFD, Korea EPS, Canada TFWP, UK Skilled Worker); route + category pages generated from `src/data/work-routes.ts`; 56 countries show a "research required" panel instead of a guessed visa |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
 | Language registry | ✅ 46 codes, every one reachable from the header language menu |
-| Image assets | ✅ 33 CC0 photos (20 shared + 9 country + 4 region photographs added in 2.0.0), 63 flag files (38 PNG + 25 hand-drawn SVG), 11 original SVG guide illustrations |
+| Image assets | ✅ 35 CC0 photos (20 shared + 11 country + 4 region photographs), 63 flag files (38 PNG + 25 hand-drawn SVG), 11 original SVG guide illustrations |
 | Region imagery | ✅ 2.0.0: all 7 regions have their own CC0 photograph (Toronto, Auckland, Cape Town, São Paulo added); the navy globe panel stays as the fallback |
-| Country imagery | 🟡 9 of 61 country pages have a photograph; the other 52 use the fallback panel — no unlicensed image was invented |
+| Country imagery | 🟡 11 of 61 country pages have a photograph (Ottawa and Oxford added in 3.0.0); the other 50 use the fallback panel — no unlicensed image was invented |
 | Brand mark | ✅ 1.8.0: redrawn globe-and-arrow mark (navy tile, white globe, orange arrow) in `public/brand/fiwfh-mark.svg`; drives the header, footer, favicon, Apple touch icon and web manifest; owner PNG override still supported |
 | Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null` and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me` |
 | My Profile | ✅ 2.0.0: permanent `/profile/` page with a real Google sign-in (Firebase, Google provider only), signed-in card, logout, and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap |
@@ -39,8 +40,9 @@
 | Security headers | ✅ `vercel.json` + `public/_headers`: HSTS, nosniff, frame options, referrer policy, permissions policy, COOP (`same-origin-allow-popups`) and a CSP that allows the Firebase auth endpoints and the Google frame (see `docs/SECURITY_AUDIT_BN.md`) |
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
+| Release branch (3.0.0 → 3.1.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); 3.0.0 work plus the 3.1.0 homepage/QA release; PR #7 |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | ✅ `https://fiwfh.vercel.app` — 2.0.0 production deployment (**PR #6**, merge `a262bb1`), live audit 32/32 |
+| Live site | ✅ `https://fiwfh.vercel.app` — 2.0.0 production deployment (**PR #6**, merge `a262bb1`), live audit 32/32; 3.0.0 is on `release/v3.0.0` pending preview review and owner approval |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -128,6 +130,24 @@
     (`a262bb1`) and deployed; `npm run qa:live` passed 32/32. See
     `CHANGELOG.md` §2.0.0, `docs/reports/FIWFH-v2.0.0-final-report.md` and
     `docs/AUTH_SETUP.md`.
+22. **3.0.0 release** — the country page gained the layer it was missing: a
+    verified **work route** (visa or programme) between the country and its jobs.
+    `src/data/work-routes.ts` holds nine routes in five countries (Japan SSW and
+    TITP; Germany Ausbildung, Skilled Worker, FSJ and BFD; South Korea EPS; Canada
+    TFWP; United Kingdom Skilled Worker), each with eligibility, education,
+    language, an age rule only where the official source states one, pay and
+    permit notes, ordered steps, job categories, official sources, warnings and a
+    checked date. Route pages and category pages are generated from that registry
+    (a category page only when a verified vacancy is mapped to it), jobs gained an
+    optional validated `workRoute` / `workCategory` mapping, and the other 56
+    countries render an honest "research required" panel instead of a guessed
+    visa. The homepage moved closer to the owner's reference: hero CTAs, the
+    trust trio, the five reference cards in reference order and colour, and nine
+    destination cards; demo records no longer inflate the country or sector
+    counters. Two CC0 photographs (Ottawa, Oxford) were added. Released from
+    `release/v3.0.0` (branched from `main` at `b16adf4`; `backup/pre-3.0.0` keeps
+    that commit). See `CHANGELOG.md` §3.0.0 and
+    `docs/reports/FIWFH-v3.0.0-final-report.md`.
 
 ---
 
@@ -141,15 +161,16 @@ public/            favicon.svg, favicon-32.png, apple-touch-icon.png,
                    site.webmanifest, og-default.png, _headers
 public/brand/      fiwfh-mark.svg (canonical), fiwfh-mark-compact.svg,
                    fiwfh-mark-192.png, fiwfh-mark-512.png
-public/images/     29 CC0 photos (20 shared + 9 country photographs; 89 WebP
-                   variants), 63 flag files (38 PNG + 25 hand-drawn SVG),
+public/images/     35 CC0 photos (20 shared + 11 country + 4 region photographs;
+                   WebP variants), 63 flag files (38 PNG + 25 hand-drawn SVG),
                    11 guide SVGs
 scripts/           generate-og.mjs, check-links.mjs, fetch-images.mjs,
                    make-flags.mjs, make-guide-art.mjs, make-brand-assets.mjs,
                    verify-job-sources.mjs, qa-visual.mjs, qa-interaction.mjs,
-                   qa-live.mjs (+ `.vercelignore`)
+                   qa-cross-browser.mjs, qa-live.mjs (+ `.vercelignore`)
 tests/             dates.test.mjs, jobs.test.mjs, utils.test.mjs, i18n.test.mjs,
-                   languages.test.mjs, countries.test.mjs
+                   languages.test.mjs, countries.test.mjs, guides.test.mjs,
+                   community.test.mjs, auth.test.mjs, work-routes.test.mjs
 .github/workflows/ daily-rebuild.yml
 docs/              architecture, content, verification, deployment (Vercel +
                    Cloudflare), privacy, redesign report, theme & languages,
@@ -160,16 +181,17 @@ docs/job-research/ 2026-11-13-verified-candidates.md (research record, not
 docs/review/       p1-visual-review/, final-website/ (10 labelled PNGs)
 docs/screenshots/  169 QA screenshots + QA_REPORT.md
 src/data/          site, regions, countries, sectors, sources, pages, images,
-                   languages
+                   languages, work-routes
 src/i18n/          ui.ts, routing.ts
 src/utils/         dates, jobs, salary, search, urls, policy, content, languages
 src/components/    Header, Footer, JobCard, JobFilters, LanguageMenu,
                    LanguageMenuDrawer, LanguageSwitcher, Logo,
                    VerificationBadge…
 src/layouts/       MainLayout, ArticleLayout
-src/views/         Home, JobsIndex, JobDetail, Region*, Country*, Sector*, Guide*, StaticPage, NotFound
+src/views/         Home, JobsIndex, JobDetail, Region*, Country*, RouteDetail,
+                   Sector*, Guide*, StaticPage, NotFound
 src/pages/         index.astro, [...path].astro, 404.astro, robots.txt.ts, rss.xml.ts
-src/content/jobs/  12 demo records + 2 excluded test records
+src/content/jobs/  3 real Canada records + 12 demo records + 2 excluded test records
 src/content/guides/ 10 published guides
 ```
 
@@ -180,8 +202,8 @@ src/content/guides/ 10 published guides
 - Draft records never appear in output (`dist/jobs/_draft-example/` absent).
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
-- All 255 pages carry title, meta description, canonical and `html lang`.
-- Every internal link resolves (57,100 checked).
+- All 279 pages carry title, meta description, canonical and `html lang`.
+- Every internal link resolves (63,031 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
 - English counts use correct singular/plural ("1 job", "12 jobs").
@@ -189,8 +211,14 @@ src/content/guides/ 10 published guides
   the three published Canada records; DEMO records never emit it).
 - No sitemap is generated while indexing is disabled, and `/profile/` is excluded
   from the sitemap even in a launch build.
-- 158 Chromium renders show no horizontal overflow, broken image, console error
-  or failed request (light + dark, 16 page types).
+- 182 Chromium renders show no horizontal overflow, broken image, console error
+  or failed request (light + dark, 19 page types), and 66 cross-engine renders
+  pass in Chromium, Firefox and WebKit.
+- Every work route references a real country and real sector ids; every mapped
+  job points at a route in its own country; a demo record cannot be mapped to a
+  verified route (schema + test).
+- Every route and category URL that is generated has at least one verified job
+  behind a category page, so no empty jobs page is published.
 - No interface string is empty in either language, and no raw i18n key reaches
   the built HTML.
 - The two brand marks on a page (header + footer) carry unique gradient ids, so
@@ -215,8 +243,8 @@ src/content/guides/ 10 published guides
 4. **Deployment is now automated.** `main` is the production branch on Vercel;
    a merge triggers the production build. `docs/GITHUB_SETUP_BN.md` and
    `docs/CLOUDFLARE_DEPLOYMENT_BN.md` remain as reference.
-5. **Visual QA covered Chromium, Firefox and WebKit.** 158 Chromium renders at
-   360–1440px plus 54 cross-engine renders pass; real devices and screen readers
+5. **Visual QA covered Chromium, Firefox and WebKit.** 182 Chromium renders at
+   360–1440px plus 66 cross-engine renders pass; real devices and screen readers
    have still not been tested. See `docs/BETA_TESTING_BN.md` §6.
 6. ~~Guide articles are Bengali only.~~ **Resolved in 1.7.0:** every guide has an
    English body in `src/content/guides-en/`, rendered on the unprefixed
@@ -236,8 +264,8 @@ src/content/guides/ 10 published guides
    a generated favicon, Apple touch icon, 192/512 px PNGs and a web manifest.
    `public/images/fiwfh-logo.png` is still read first if the owner ever supplies a
    custom wordmark — see `docs/BRAND_LOGO_BN.md`.
-10. **Only 9 of 61 countries have a photograph.** The homepage destination grid
-    shows those nine; the other 52 country pages keep the plain header, and the
+10. **Only 11 of 61 countries have a photograph.** The homepage destination grid
+    shows nine of them; the other 50 country pages keep the plain header, and the
     four regions added in 1.8.0 render a navy globe panel instead of borrowing
     another region's picture. Adding a photo means adding it to
     `scripts/fetch-images.mjs` **and** `src/data/images.ts` (`countryPhoto()` has
@@ -273,10 +301,11 @@ src/content/guides/ 10 published guides
     in Canada", and postings made by a licensed third-party rather than the
     employer, are still not publishable. None of the three offers sponsorship.
 17. **The hero photograph still shows one traveller, not two.** Image generation
-    was unavailable (no credits on the account), so 1.9.0 and 2.0.0 both reuse
-    the owner-supplied AI composite: world landmarks, an aeroplane and a single
-    backpacker. The reference design has two travellers; this is the one known
-    visual-fidelity gap in the release.
+    was unavailable (no credits on the account), so 1.9.0, 2.0.0 and 3.0.0 all
+    reuse the owner-supplied AI composite: world landmarks, an aeroplane and a
+    single backpacker. The reference design has two travellers; this is the one
+    known visual-fidelity gap in the release. No image was generated or obtained
+    for 3.0.0.
 18. **`/en/*` is a redirect, not a route.** `vercel.json` sends `/en` and
     `/en/*` to their unprefixed URLs with a 301, but no static stub is emitted,
     so `astro preview` returns 404 for those paths locally. Production is
@@ -290,7 +319,7 @@ src/content/guides/ 10 published guides
     four `PUBLIC_FIREBASE_*` variables, enable the Google provider and authorise
     the domains — `docs/AUTH_SETUP.md` is the checklist. Nothing here should be
     described as a working login until that is done.
-20. **52 of 61 country pages still use the fallback panel.** Only the nine
+20. **50 of 61 country pages still use the fallback panel.** Only the eleven
     promoted destinations have licence-clear photographs. Adding images for the
     rest needs either a CC0/public-domain source per country or an owner-supplied
     asset; inventing URLs or borrowing another country's picture was rejected.
@@ -303,6 +332,30 @@ src/content/guides/ 10 published guides
 22. **Real-device and screen-reader testing remain out of scope.** The audits are
     Chromium, Firefox and WebKit at 360–1440 px with contrast measured
     programmatically; no physical phone and no screen reader were used.
+23. **Five countries have verified work routes; 56 do not.** Japan (SSW, TITP),
+    Germany (Ausbildung, Skilled Worker, FSJ, BFD), South Korea (EPS), Canada
+    (TFWP) and the United Kingdom (Skilled Worker) were written from official
+    portals opened on 2026-11-14. Every other country page says "work routes not
+    verified yet" and names no visa, rather than copying a category from a
+    neighbouring country. Saudi Arabia, the UAE, Qatar and the other Gulf
+    destinations — the largest share of the audience — are in that group, so their
+    route layer is the highest-value next research task.
+24. **Route copy avoids volatile numbers on purpose.** Salary thresholds, fees
+    and processing times change without notice, so a route states the *kind* of
+    requirement and links to the official portal for the current figure. Age rules
+    appear only where the official source states one (for example SSW and EPS);
+    elsewhere the age field is omitted rather than guessed. Each route carries a
+    `lastCheckedAt` date and needs re-checking before it is presented as current.
+25. **Only three vacancies are mapped to a route.** They are the three real Canada
+    Job Bank postings, on `canada-tfwp` (`food-service`, `construction`,
+    `hospitality`). The Japan, Germany, Korea and UK route pages therefore show
+    their eligibility, permit, steps and sources but an honest "no verified
+    vacancy is open" panel. The nine demo fixtures remain unmapped by design and
+    the schema rejects a demo record on a route.
+26. **Work-route research was desk research, not a legal opinion.** Eligibility,
+    permit and pay statements were written from the official pages cited on each
+    route page; no immigration lawyer or embassy reviewed them. Users are told to
+    confirm on the official source before applying.
 
 ---
 

@@ -11,6 +11,8 @@ occupation:
 sector: construction
 region: north-america
 country: canada
+workRoute: canada-tfwp
+workCategory: construction
 city:
   bn: "এডমন্টন, আলবার্টা"
   en: "Edmonton, Alberta"

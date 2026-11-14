@@ -105,10 +105,9 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
 /* ------------------------------------------------------------------- hero */
 
 const heroTrust = [
-  { key: 'home.heroTrustSources' as const, icon: 'shield' },
-  { key: 'home.heroTrustGuides' as const, icon: 'steps' },
-  { key: 'home.heroTrustGlobal' as const, icon: 'globe' },
-  { key: 'home.heroTrustFree' as const, icon: 'tag' },
+  { key: 'home.heroTrustSources' as const, icon: 'shield', tone: 'green' },
+  { key: 'home.heroTrustGuides' as const, icon: 'community', tone: 'teal' },
+  { key: 'home.heroTrustFree' as const, icon: 'bolt', tone: 'orange' },
 ];
 
 const ICONS: Record<string, string> = {
@@ -134,6 +133,11 @@ const ICONS: Record<string, string> = {
   compass:
     '<circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 8.6l-2 5.2-5.2 2 2-5.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
   apply: '<path d="M4 12.5V19a2 2 0 002 2h12a2 2 0 002-2v-6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3.5v11M7.8 10.3L12 14.5l4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  heart:
+    '<path d="M12 20.3l-1.4-1.3C5.6 14.5 2.5 11.7 2.5 8.2A4.7 4.7 0 017.2 3.5c1.7 0 3.3.8 4.8 2.5 1.5-1.7 3.1-2.5 4.8-2.5a4.7 4.7 0 014.7 4.7c0 3.5-3.1 6.3-8.1 10.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  bolt: '<path d="M13.2 2.5L4.8 13.4h5.7L10.4 21.5l8.8-11.3h-5.9z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  plane:
+    '<path d="M3.2 13.4l17.4-7.1c.7-.3 1.3.4 1 1.1l-4.4 8.4a1.4 1.4 0 01-1.5.7l-4.6-1.1-2.6 3.3c-.5.6-1.5.2-1.4-.6l.4-3.6-4.1-1.4c-.8-.3-.9-1.3-.2-1.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
 };
 
 /* --------------------------------------------------------- search + chips */
@@ -154,20 +158,18 @@ const chips = [
 
 /* ---------------------------------------------------------- feature cards */
 
+/**
+ * Five cards, in the order the reference layout uses. Four are links; the fifth
+ * ("Support FIWFH") is deliberately not a link, because there is no donation
+ * page and no payment system — a button here would imply money is accepted.
+ */
 const features = [
   {
     title: t(lang, 'home.featureJobs'),
     text: t(lang, 'home.featureJobsText'),
     href: link('jobs'),
-    tone: 'violet',
-    icon: 'briefcase',
-  },
-  {
-    title: t(lang, 'home.featureGuides'),
-    text: t(lang, 'home.featureGuidesText'),
-    href: link('guides'),
     tone: 'green',
-    icon: 'book',
+    icon: 'briefcase',
   },
   {
     title: t(lang, 'home.featureVisa'),
@@ -177,18 +179,25 @@ const features = [
     icon: 'passport',
   },
   {
-    title: t(lang, 'home.featureCountries'),
-    text: t(lang, 'home.featureCountriesText'),
-    href: link('countries'),
-    tone: 'pink',
-    icon: 'globe',
+    title: t(lang, 'home.featureGuides'),
+    text: t(lang, 'home.featureGuidesText'),
+    href: link('guides'),
+    tone: 'blue',
+    icon: 'book',
   },
   {
     title: t(lang, 'home.featureCommunity'),
     text: t(lang, 'home.featureCommunityText'),
     href: link('community'),
-    tone: 'blue',
+    tone: 'purple',
     icon: 'community',
+  },
+  {
+    title: t(lang, 'home.featureSupport'),
+    text: t(lang, 'home.featureSupportText'),
+    href: null,
+    tone: 'pink',
+    icon: 'heart',
   },
 ];
 
@@ -204,17 +213,48 @@ const stats = [
 
 /* ---------------------------------------------------- popular countries */
 
-const popularCountryIds = ['saudi-arabia', 'uae', 'qatar', 'germany', 'japan'] as const;
+/* The eight destinations in the reference layout, in its order. All eight have
+   their own licensed photograph, so the row is a real 8-up on desktop. */
+const popularCountryIds = [
+  'uae',
+  'saudi-arabia',
+  'qatar',
+  'malaysia',
+  'singapore',
+  'germany',
+  'canada',
+  'united-kingdom',
+] as const;
+
+/* Common short names, used only on these compact cards. The country registry
+   keeps the full official name, which would not fit in a 150px card and is
+   still shown on the country page itself. */
+const shortNames: Record<string, { bn: string; en: string }> = {
+  uae: { bn: 'ইউএই', en: 'UAE' },
+  'saudi-arabia': { bn: 'সৌদি আরব', en: 'Saudi Arabia' },
+  qatar: { bn: 'কাতার', en: 'Qatar' },
+  malaysia: { bn: 'মালয়েশিয়া', en: 'Malaysia' },
+  singapore: { bn: 'সিঙ্গাপুর', en: 'Singapore' },
+  germany: { bn: 'জার্মানি', en: 'Germany' },
+  canada: { bn: 'কানাডা', en: 'Canada' },
+  'united-kingdom': { bn: 'যুক্তরাজ্য', en: 'UK' },
+};
+
 const popularCountries = popularCountryIds.flatMap((id) => {
   const country = COUNTRIES.find((c) => c.id === id);
   if (!country) return [];
   const region = REGIONS.find((r) => r.id === country.region);
+  const short = shortNames[id];
   return [
     {
       ...country,
       photo: countryPhoto(country.id),
-      jobs: jobs.filter((j) => j.data.country === country.id).length,
+      /* Demo fixtures are excluded: "1 job" next to a country must never be a
+         demo record dressed up as a real vacancy. With none left, the card
+         shows the region name instead of a number. */
+      jobs: jobs.filter((j) => !j.data.demo && j.data.country === country.id).length,
       regionName: region ? name(region) : '',
+      shortName: short ? (lang === 'en' ? short.en : short.bn) : name(country),
     },
   ];
 });
@@ -236,7 +276,7 @@ const steps = [
 
 const countedSectors = SECTORS.map((s) => ({
   ...s,
-  count: jobs.filter((j) => j.data.sector === s.id).length,
+  count: jobs.filter((j) => !j.data.demo && j.data.sector === s.id).length,
   photo: sectorPhoto(s.id),
 }));
 const populatedSectors = countedSectors
@@ -315,7 +355,21 @@ const trustItems = [
   },
 ];
 
-const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map((l) => l.code)));
+/**
+ * Language panel.
+ *
+ * Ordering still follows the published listings, but no job count is printed:
+ * in demo mode those counts come from clearly-labelled demo records, and a
+ * number next to a language reads as a promise of real vacancies. With no
+ * listing carrying a structured language code (the current Canada jobs publish
+ * a sentence, not codes), the panel falls back to the six most common
+ * destination languages so the block is never empty.
+ */
+const languageCodes = jobs.flatMap((j) => j.data.languages.map((l) => l.code));
+const languageCards =
+  languageCodes.length > 0
+    ? popularLanguages(languageCodes, 6)
+    : popularLanguages(['en', 'ar', 'de', 'ja', 'ko', 'zh'], 6);
 ---
 
 <MainLayout
@@ -327,38 +381,48 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 >
   <!-- ------------------------------------------------------------- hero -->
   <section class="hp-hero">
-    <div class="container hp-hero-inner">
-      <div class="hp-hero-copy">
-        <span class="hp-eyebrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.shield} />
-          {t(lang, 'home.heroKicker')}
-        </span>
+    <div class="hp-hero-inner">
+      <div class="container hp-hero-container">
+        <div class="hp-hero-copy">
+          <h1>
+            {t(lang, 'home.heroTitleLead')}{' '}
+            <em>{t(lang, 'home.heroTitleAccent')}</em>
+          </h1>
 
-        <h1>
-          {t(lang, 'home.heroTitleLead')}<br />
-          <em>{t(lang, 'home.heroTitleAccent')}</em>
-          <span class="hp-title-tail">{t(lang, 'home.heroTitleTail')}</span>
-        </h1>
+          <p class="hp-lede">{t(lang, 'home.heroLede')}</p>
 
-        <p class="hp-lede">{t(lang, 'home.heroLede')}</p>
+          <div class="hp-hero-actions">
+            <a class="btn btn-accent btn-lg" href={link('jobs')}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.briefcase} />
+              {t(lang, 'home.heroCtaJobs')}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.arrow} />
+            </a>
+            <a class="btn btn-outline btn-lg" href={link('guides')}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.book} />
+              {t(lang, 'home.heroCtaGuide')}
+            </a>
+          </div>
 
-        <ul class="hp-trust">
-          {
-            heroTrust.map((item) => (
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
-                {t(lang, item.key)}
-              </li>
-            ))
-          }
-        </ul>
+          <ul class="hp-trust">
+            {
+              heroTrust.map((item) => (
+                <li class:list={['hp-trust-item', `is-${item.tone}`]}>
+                  <span class="hp-trust-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" set:html={ICONS[item.icon]} />
+                  </span>
+                  {t(lang, item.key)}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
 
       <figure class="hp-hero-media">
         <img
           src="/images/hero/hero-960.webp"
           srcset="/images/hero/hero-640.webp 640w, /images/hero/hero-960.webp 960w, /images/hero/hero-1280.webp 1280w, /images/hero/hero-1671.webp 1671w"
-          sizes="(min-width: 1024px) 560px, 92vw"
+          sizes="(min-width: 1180px) 52vw, 100vw"
           width="1671"
           height="941"
           alt={L(
@@ -370,12 +434,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
         />
         <figcaption>{t(lang, 'home.photoCaption')}</figcaption>
       </figure>
-    </div>
-
-    <div class="hp-hero-curve" aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false">
-        <path d="M0 58c210 34 420 34 630 12 232-24 470-58 810-24v44H0z" fill="var(--bg)"></path>
-      </svg>
     </div>
   </section>
 
@@ -421,18 +479,26 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
       <h2 id="features-title" class="visually-hidden">{t(lang, 'home.quickTitle')}</h2>
       <div class="hp-feature-grid">
         {
-          features.map((feature) => (
-            <a class:list={['hp-feature', `is-${feature.tone}`]} href={feature.href}>
-              <span class="hp-feature-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" set:html={ICONS[feature.icon]} />
-              </span>
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
-              <span class="hp-feature-more" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" set:html={ICONS.arrow} />
-              </span>
-            </a>
-          ))
+          features.map((feature) =>
+            feature.href ? (
+              <a class:list={['hp-feature', `is-${feature.tone}`]} href={feature.href}>
+                <span class="hp-feature-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" set:html={ICONS[feature.icon]} />
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </a>
+            ) : (
+              <div class:list={['hp-feature', 'is-static', `is-${feature.tone}`]}>
+                <span class="hp-feature-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" set:html={ICONS[feature.icon]} />
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+                <span class="hp-feature-tag">{t(lang, 'home.supportTag')}</span>
+              </div>
+            ),
+          )
         }
       </div>
     </section>
@@ -464,14 +530,21 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   <div class="container">
     <!-- ------------------------------------------------- popular countries -->
-    <section class="hp-section" aria-labelledby="countries-title">
+    <section class="hp-section hp-dest" aria-labelledby="countries-title">
       <div class="hp-section-head">
-        <div>
-          <span class="hp-kicker">{L('গন্তব্য', 'Destinations')}</span>
-          <h2 id="countries-title">{t(lang, 'home.destTitle')}</h2>
-          <p>{t(lang, 'home.destSub')}</p>
+        <div class="hp-dest-head">
+          <span class="hp-dest-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" set:html={ICONS.plane} />
+          </span>
+          <div>
+            <h2 id="countries-title">{t(lang, 'home.destTitle')}</h2>
+            <p>{t(lang, 'home.destSub')}</p>
+          </div>
         </div>
-        <a class="hp-more" href={link('countries')}>{t(lang, 'home.destAll')} →</a>
+        <a class="hp-more" href={link('countries')}>
+          {t(lang, 'home.destAll')}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.arrow} />
+        </a>
       </div>
 
       <div class="hp-country-grid">
@@ -483,7 +556,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
                   <img
                     src={photoSrc(country.photo)}
                     srcset={photoSrcset(country.photo)}
-                    sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw"
+                    sizes="(min-width: 1180px) 13vw, 150px"
                     width="640"
                     height="400"
                     alt={photoAlt(country.photo, lang)}
@@ -495,32 +568,27 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
                     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" set:html={ICONS.globe} />
                   </span>
                 )}
-                <span class="hp-country-flag">
-                  <img src={flagSrc(country.code)} alt="" width="24" height="17" loading="lazy" decoding="async" />
-                </span>
               </span>
               <span class="hp-country-body">
-                <strong>{name(country)}</strong>
-                <span>
-                  {country.jobs > 0
-                    ? countLabel(lang, country.jobs, 'job')
-                    : country.regionName || t(lang, 'home.destOpen')}
+                <span class="hp-country-name">
+                  <img
+                    class="hp-country-flag"
+                    src={flagSrc(country.code)}
+                    alt=""
+                    width="18"
+                    height="13"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <strong>{country.shortName}</strong>
+                </span>
+                <span class:list={['hp-country-meta', country.jobs > 0 && 'is-count']}>
+                  {country.jobs > 0 ? countLabel(lang, country.jobs, 'job') : country.regionName}
                 </span>
               </span>
             </a>
           ))
         }
-
-        <a class="hp-country hp-country-all" href={link('countries')}>
-          <span class="hp-country-all-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" set:html={ICONS.globe} />
-          </span>
-          <span class="hp-country-all-body">
-            <strong>{t(lang, 'home.destAll')}</strong>
-            <span>{countLabel(lang, COUNTRIES.length, 'country')}</span>
-          </span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.arrow} />
-        </a>
       </div>
 
       <div class="hp-region-row">
@@ -703,7 +771,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
           <p>{t(lang, 'home.languagesLede')}</p>
           <ul class="hp-language-list">
             {
-              languageCards.slice(0, 6).map(({ language, count }) => (
+              languageCards.map(({ language }) => (
                 <li>
                   <a
                     class="hp-language"
@@ -712,7 +780,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
                   >
                     <span class="hp-language-native" data-native-name>{language.native}</span>
                     <span>{lang === 'en' ? language.nameEn : language.nameBn}</span>
-                    <span class="hp-language-count">{countLabel(lang, count, 'job')}</span>
                   </a>
                 </li>
               ))
@@ -812,54 +879,47 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
      ========================================================================== */
 
   /* --------------------------------------------------------------- hero */
-  /* Design 2 opens on a light surface: a white-to-sky wash, navy headline and
-     a blue accent, with the photograph sitting in a rounded frame. The layout
-     (copy left, image right, overlapping search card) is unchanged. */
+  /* The reference composition: copy on the left, and one large photograph
+     filling the whole right side of the band, joined to the background by a
+     big concave left edge instead of sitting in a rounded card. */
   .hp-hero {
     position: relative;
     overflow: hidden;
-    padding: 46px 0 74px;
     background:
-      radial-gradient(880px 420px at 92% 0%, rgba(57, 169, 245, 0.2), transparent 62%),
-      radial-gradient(720px 380px at 0% 100%, rgba(8, 120, 209, 0.12), transparent 60%),
-      linear-gradient(180deg, #ffffff 0%, #f1f8fe 58%, #e7f2fc 100%);
+      radial-gradient(760px 420px at 16% 10%, rgba(255, 255, 255, 0.95), transparent 62%),
+      radial-gradient(900px 520px at 80% 0%, rgba(57, 169, 245, 0.22), transparent 64%),
+      linear-gradient(180deg, #ffffff 0%, #f0f8ff 52%, #e4f1fc 100%);
     color: var(--d2-text);
   }
 
   .hp-hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-    gap: 44px;
+    position: relative;
+    display: flex;
     align-items: center;
+    min-height: 548px;
+    padding: 44px 0 56px;
   }
 
-  .hp-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    background: #ffffff;
-    border: 1px solid var(--d2-blue-100);
-    color: var(--d2-blue-700);
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    box-shadow: 0 1px 2px rgba(8, 43, 80, 0.05);
+  .hp-hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
   }
 
-  .hp-eyebrow svg {
-    color: var(--d2-blue);
+  /* Narrower than the old copy column: the photograph now owns the right half,
+     so the headline has to stay clear of its curved edge at every width. */
+  .hp-hero-copy {
+    max-width: 520px;
   }
 
   .hp-hero h1 {
-    margin: 18px 0 0;
-    font-size: clamp(2rem, 3.5vw, 3.15rem);
-    line-height: 1.13;
+    margin: 0;
+    font-size: clamp(1.95rem, 3vw, 2.9rem);
+    line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--d2-navy);
     font-weight: 800;
+    text-wrap: balance;
   }
 
   .hp-hero h1 em {
@@ -867,91 +927,124 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     color: var(--d2-blue);
   }
 
-  /* Bengali sets wider at the same size: the Latin headline is three lines at
-     1440px, the Bengali one five. One step down keeps the hero balanced and
-     keeps the search bar above the fold on a laptop. */
+  /* Bengali sets wider at the same size, so it gets its own step down and a
+     looser line height. */
   :global(html[lang="bn"]) .hp-hero h1 {
-    font-size: clamp(1.7rem, 2.8vw, 2.55rem);
-    line-height: 1.24;
-  }
-
-  .hp-title-tail {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.62em;
-    font-weight: 700;
-    color: var(--muted-strong);
+    font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+    line-height: 1.28;
   }
 
   .hp-lede {
-    margin: 18px 0 0;
-    max-width: 56ch;
-    font-size: 1rem;
+    margin: 16px 0 0;
+    max-width: 48ch;
+    font-size: 0.98rem;
     line-height: 1.7;
     color: var(--muted-strong);
+  }
+
+  .hp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hp-hero-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
   }
 
   .hp-trust {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 20px;
-    margin: 22px 0 0;
+    gap: 8px 16px;
+    margin: 24px 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .hp-trust li {
+  .hp-trust-item {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 0.84rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--d2-navy);
   }
 
-  .hp-trust svg {
+  .hp-trust-icon {
     flex: none;
-    color: var(--d2-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  .hp-trust-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hp-trust-item.is-green .hp-trust-icon {
+    background: #e4f7ee;
+    color: #0f9d63;
+  }
+
+  .hp-trust-item.is-teal .hp-trust-icon {
+    background: #e2f5f8;
+    color: #0b7f8f;
+  }
+
+  .hp-trust-item.is-orange .hp-trust-icon {
+    background: #fff0e0;
+    color: #d95c05;
   }
 
   .hp-hero-media {
-    position: relative;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 52%;
     margin: 0;
+    z-index: 1;
   }
 
   .hp-hero-media img {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     object-fit: cover;
-    border-radius: 26px;
-    border: 1px solid #ffffff;
-    box-shadow:
-      0 34px 64px -32px rgba(8, 43, 80, 0.55),
-      0 0 0 6px rgba(255, 255, 255, 0.65);
+    object-position: 60% 40%;
+    border-top-left-radius: 220px 50%;
+    border-bottom-left-radius: 220px 50%;
   }
 
   .hp-hero-media figcaption {
-    margin-top: 12px;
-    font-size: 0.7rem;
-    line-height: 1.5;
-    color: var(--muted);
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    margin: 0;
+    max-width: 68%;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 43, 80, 0.55);
+    color: #eaf4ff;
+    font-size: 0.64rem;
+    line-height: 1.4;
     text-align: right;
+    backdrop-filter: blur(3px);
   }
 
   /* Dark theme keeps the same arrangement on a deep navy wash. */
   :global([data-theme="dark"]) .hp-hero {
     background:
-      radial-gradient(880px 420px at 92% 0%, rgba(8, 120, 209, 0.28), transparent 62%),
-      radial-gradient(720px 380px at 0% 100%, rgba(57, 169, 245, 0.14), transparent 60%),
+      radial-gradient(760px 420px at 16% 10%, rgba(8, 120, 209, 0.16), transparent 62%),
+      radial-gradient(900px 520px at 80% 0%, rgba(8, 120, 209, 0.3), transparent 64%),
       linear-gradient(180deg, #0b1725 0%, #0a1522 100%);
-  }
-
-  :global([data-theme="dark"]) .hp-eyebrow {
-    background: rgba(8, 120, 209, 0.16);
-    border-color: rgba(57, 169, 245, 0.4);
-    color: #cfe8ff;
   }
 
   :global([data-theme="dark"]) .hp-hero h1 {
@@ -962,35 +1055,30 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     color: #6fc0ff;
   }
 
-  :global([data-theme="dark"]) .hp-trust li {
+  :global([data-theme="dark"]) .hp-trust-item {
     color: #dbe9f7;
   }
 
-  :global([data-theme="dark"]) .hp-hero-media img {
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 34px 64px -32px rgba(0, 0, 0, 0.8);
+  :global([data-theme="dark"]) .hp-trust-item.is-green .hp-trust-icon {
+    background: rgba(15, 157, 99, 0.2);
+    color: #6ee7b7;
   }
 
-  .hp-hero-curve {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    line-height: 0;
-    pointer-events: none;
+  :global([data-theme="dark"]) .hp-trust-item.is-teal .hp-trust-icon {
+    background: rgba(11, 127, 143, 0.26);
+    color: #7fe3ef;
   }
 
-  .hp-hero-curve svg {
-    display: block;
-    width: 100%;
-    height: 70px;
+  :global([data-theme="dark"]) .hp-trust-item.is-orange .hp-trust-icon {
+    background: rgba(217, 92, 5, 0.26);
+    color: #fdba74;
   }
 
   /* -------------------------------------------------------------- search */
   .hp-search-card {
     position: relative;
     z-index: 2;
-    margin-top: -46px;
+    margin-top: 24px;
     padding: 18px;
     border-radius: 20px;
     background: var(--surface);
@@ -1112,9 +1200,11 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 22px 20px 20px;
-    border-radius: 18px;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 20px 16px 18px;
+    border-radius: 16px;
     color: #ffffff;
     text-decoration: none;
     overflow: hidden;
@@ -1141,7 +1231,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     color: #ffffff;
   }
 
-  .hp-feature.is-violet {
+  .hp-feature.is-purple {
     background: linear-gradient(150deg, #8b5cf6, #6d4bd8);
   }
   .hp-feature.is-green {
@@ -1157,19 +1247,44 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     background: linear-gradient(150deg, #2b8fe0, #0b6fc4);
   }
 
+  /* The Support card is not a link: there is no donation page to open. It keeps
+     the card shape but drops the link affordances. */
+  .hp-feature.is-static {
+    cursor: default;
+  }
+
+  .hp-feature.is-static:hover {
+    transform: none;
+    box-shadow: 0 14px 28px -20px rgba(8, 43, 80, 0.55);
+  }
+
+  .hp-feature-tag {
+    align-self: center;
+    margin-top: 4px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.66rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .hp-feature-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.18);
+    width: 46px;
+    height: 46px;
+    margin-bottom: 2px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
   }
 
   .hp-feature h3 {
-    margin: 4px 0 0;
+    margin: 0;
     font-size: 1rem;
     line-height: 1.3;
     color: #ffffff;
@@ -1177,15 +1292,10 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-feature p {
     margin: 0;
-    font-size: 0.8rem;
+    max-width: 30ch;
+    font-size: 0.79rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  .hp-feature-more {
-    margin-top: auto;
-    padding-top: 8px;
-    color: rgba(255, 255, 255, 0.95);
+    color: rgba(255, 255, 255, 0.92);
   }
 
   /* --------------------------------------------------------------- stats */
@@ -1295,41 +1405,95 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-more {
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--d2-blue-100);
+    background: var(--surface);
     white-space: nowrap;
     font-weight: 650;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     color: var(--hp-blue-ink);
     text-decoration: none;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .hp-more svg {
+    transition: transform 0.18s ease;
   }
 
   .hp-more:hover {
+    background: #eaf4ff;
+    border-color: var(--d2-blue);
     color: var(--d2-navy);
-    text-decoration: underline;
+    text-decoration: none;
+  }
+
+  .hp-more:hover svg {
+    transform: translateX(2px);
+  }
+
+  :global([data-theme="dark"]) .hp-more {
+    background: rgba(8, 120, 209, 0.16);
+    border-color: rgba(57, 169, 245, 0.4);
+    color: #cfe8ff;
+  }
+
+  :global([data-theme="dark"]) .hp-more:hover {
+    background: rgba(8, 120, 209, 0.3);
+    border-color: rgba(57, 169, 245, 0.7);
+    color: #ffffff;
   }
 
   /* ----------------------------------------------------------- countries */
+  /* Eight destinations across one desktop row, as in the reference. The cards
+     are compact: photograph, flag + short name, and only a real job count. */
+  .hp-dest-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hp-dest-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #0878d1, #39a9f5);
+    color: #ffffff;
+    box-shadow: 0 10px 20px -12px rgba(8, 120, 209, 0.8);
+  }
+
   .hp-country-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .hp-country {
     position: relative;
     display: flex;
     flex-direction: column;
-    border-radius: 18px;
+    gap: 9px;
+    padding: 7px 7px 11px;
+    border-radius: 14px;
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-sm);
     color: var(--ink);
     text-decoration: none;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
 
   .hp-country:hover {
     transform: translateY(-3px);
+    border-color: var(--d2-blue-100);
     box-shadow: var(--shadow-md);
     color: var(--ink);
   }
@@ -1337,7 +1501,9 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   .hp-country-media {
     position: relative;
     display: block;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
     background: var(--hp-navy);
   }
 
@@ -1345,6 +1511,11 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .hp-country:hover .hp-country-media img {
+    transform: scale(1.06);
   }
 
   .hp-country-fallback {
@@ -1357,85 +1528,57 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
       var(--hp-navy);
   }
 
-  .hp-country-flag {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    display: inline-flex;
-    padding: 4px 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: var(--shadow-xs);
-  }
-
-  .hp-country-flag img {
-    display: block;
-    width: 24px;
-    height: auto;
-    border-radius: 2px;
-  }
-
   .hp-country-body {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 13px 16px;
-  }
-
-  .hp-country-body strong {
-    font-size: 0.95rem;
-    color: var(--ink);
-  }
-
-  .hp-country-body span {
-    font-size: 0.78rem;
-    color: var(--muted);
-    text-align: right;
-  }
-
-  .hp-country-all {
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 26px 18px;
-    text-align: center;
-    /* Literal stops, not the ink token: this is a fill and must stay dark in
-       both themes so the white label keeps its contrast. */
-    background: linear-gradient(150deg, #082b50, #0a4e8a);
-    border-color: transparent;
-    color: #ffffff;
-  }
-
-  .hp-country-all:hover {
-    color: #ffffff;
-  }
-
-  .hp-country-all-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.16);
-    color: var(--hp-yellow);
-  }
-
-  .hp-country-all-body {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    padding: 0 3px;
+    min-width: 0;
   }
 
-  .hp-country-all-body strong {
-    font-size: 1.02rem;
-    color: #ffffff;
+  .hp-country-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
   }
 
-  .hp-country-all-body span {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.8);
+  .hp-country-flag {
+    flex: none;
+    width: 18px;
+    height: 13px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(8, 43, 80, 0.1);
+  }
+
+  .hp-country-name strong {
+    min-width: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hp-country-meta {
+    font-size: 0.71rem;
+    line-height: 1.3;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hp-country-meta.is-count {
+    font-weight: 650;
+    color: #0f7a4f;
+  }
+
+  :global([data-theme="dark"]) .hp-country-meta.is-count {
+    color: #6ee7b7;
   }
 
   .hp-region-row {
@@ -1684,7 +1827,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-language {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     align-items: center;
     gap: 8px;
     padding: 9px 11px;
@@ -1702,12 +1845,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   .hp-language-native {
     font-weight: 700;
-  }
-
-  .hp-language-count {
-    font-size: 0.72rem;
-    color: rgba(232, 246, 248, 0.72);
-    white-space: nowrap;
   }
 
   .hp-panel.is-dark .btn {
@@ -1847,6 +1984,61 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   }
 
   /* ---------------------------------------------------------- responsive */
+  @media (max-width: 1180px) {
+    /* Below this width the copy column and the photograph would collide, so the
+       band stacks: text first, then the photograph as a wide banner. */
+    .hp-hero-inner {
+      display: block;
+      min-height: 0;
+      padding: 38px 0 52px;
+    }
+
+    .hp-hero-copy {
+      max-width: 640px;
+    }
+
+    .hp-hero-media {
+      position: relative;
+      width: auto;
+      margin: 30px var(--gutter) 0;
+    }
+
+    .hp-hero-media img {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      max-height: 380px;
+      border-radius: 22px;
+      object-position: 55% 40%;
+    }
+
+    .hp-hero-media figcaption {
+      position: static;
+      margin-top: 10px;
+      max-width: none;
+      padding: 0;
+      background: none;
+      color: var(--muted);
+      text-align: left;
+      backdrop-filter: none;
+    }
+
+    /* Eight cards cannot share a narrower row without shrinking names into
+       ellipses, so they become a swipeable strip with snap points. */
+    .hp-country-grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 148px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+    }
+
+    .hp-country {
+      scroll-snap-align: start;
+    }
+  }
+
   @media (max-width: 1100px) {
     .hp-feature-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1858,30 +2050,6 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
   }
 
   @media (max-width: 980px) {
-    .hp-hero {
-      padding-top: 34px;
-    }
-
-    .hp-hero-inner {
-      grid-template-columns: 1fr;
-      gap: 26px;
-    }
-
-    .hp-hero-media {
-      order: -1;
-    }
-
-    /* Stacked, a 16:10 photo would eat most of a tablet screen before the
-       headline appears. The shorter crop keeps the subject centred. */
-    .hp-hero-media img {
-      aspect-ratio: 16 / 9;
-      max-height: 340px;
-    }
-
-    .hp-hero-media figcaption {
-      text-align: left;
-    }
-
     .hp-search {
       grid-template-columns: minmax(0, 1fr) auto;
     }
@@ -1901,7 +2069,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     }
 
     .hp-country-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-columns: 142px;
     }
 
     .hp-steps {
@@ -1919,7 +2087,11 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   @media (max-width: 760px) {
     .hp-hero h1 {
-      font-size: clamp(1.7rem, 7vw, 2.2rem);
+      font-size: clamp(1.75rem, 7vw, 2.2rem);
+    }
+
+    :global(html[lang="bn"]) .hp-hero h1 {
+      font-size: clamp(1.55rem, 6.2vw, 1.95rem);
     }
 
     .hp-feature-grid {
@@ -1946,7 +2118,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
 
   @media (max-width: 560px) {
     .hp-search-card {
-      margin-top: -30px;
+      margin-top: 18px;
       padding: 14px;
     }
 
@@ -1977,7 +2149,7 @@ const languageCards = popularLanguages(jobs.flatMap((j) => j.data.languages.map(
     }
 
     .hp-country-grid {
-      grid-template-columns: 1fr;
+      grid-auto-columns: 132px;
     }
 
     .hp-cta {

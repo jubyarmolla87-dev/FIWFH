@@ -5,6 +5,7 @@ import { t, jobTypeLabel, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { getCountry } from '../data/countries';
 import { getSector } from '../data/sectors';
+import { getRouteCategory, getWorkRoute } from '../data/work-routes';
 import { REGIONS } from '../data/regions';
 import { formatDate, daysLeft } from '../utils/dates';
 import { formatSalary, formatBdtEstimate } from '../utils/salary';
@@ -39,6 +40,28 @@ const summary = lang === 'en' ? d.summary.en : d.summary.bn;
 const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
 const langs = sortedLanguages(d.languages);
+
+/* The route mapping is optional: a vacancy whose visa path has not been checked
+   stays unmapped. When it is mapped, the page links back to the route and its
+   category instead of restating the visa rules in a second place. */
+const workRoute = d.workRoute ? getWorkRoute(d.workRoute) : undefined;
+const workCategory =
+  workRoute && d.workCategory ? getRouteCategory(workRoute, d.workCategory) : undefined;
+const workRouteName = workRoute ? (lang === 'en' ? workRoute.name.en : workRoute.name.bn) : '';
+const workRouteShort = workRoute
+  ? lang === 'en'
+    ? workRoute.shortName.en
+    : workRoute.shortName.bn
+  : '';
+const workCategoryName = workCategory
+  ? lang === 'en'
+    ? workCategory.name.en
+    : workCategory.name.bn
+  : '';
+const routeHref =
+  workRoute && country
+    ? localePath(lang, `countries/${country.slug}/routes/${workRoute.slug}`)
+    : null;
 
 /* Eligibility and qualification are shown only as the source states them. The
    badges are deliberately plain: "open" is a fact about the advertisement, not
@@ -208,6 +231,14 @@ const jsonLd = structuredDataEligible
           </span>
           <span class="chip">{sectorName}</span>
           <span class="chip">{regionName}</span>
+          {workRoute && routeHref && (
+            <a class="chip" href={routeHref}>
+              {t(lang, 'job.workRoute')}: {workRouteShort}
+            </a>
+          )}
+          {workCategory && routeHref && !expired && (
+            <a class="chip" href={`${routeHref}/${workCategory.id}`}>{workCategoryName}</a>
+          )}
         </div>
       </div>
 
@@ -271,6 +302,15 @@ const jsonLd = structuredDataEligible
             {d.city && <div><dt>{t(lang, 'job.city')}</dt><dd>{city}</dd></div>}
             <div><dt>{t(lang, 'job.region')}</dt><dd>{regionName}</dd></div>
             <div><dt>{t(lang, 'job.sector')}</dt><dd>{sectorName}</dd></div>
+            {workRoute && routeHref && (
+              <div>
+                <dt>{t(lang, 'job.workRoute')}</dt>
+                <dd>
+                  <a href={routeHref}>{workRouteName}</a>
+                  {workCategoryName ? ` · ${workCategoryName}` : ''}
+                </dd>
+              </div>
+            )}
             <div><dt>{t(lang, 'job.jobType')}</dt><dd>{jobTypeLabel(lang, d.jobType)}</dd></div>
             <div><dt>{t(lang, 'job.vacancies')}</dt><dd>{d.vacancies ?? notSpecified}</dd></div>
             <div>

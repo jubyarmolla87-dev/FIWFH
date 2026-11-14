@@ -2,6 +2,165 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.1.0] - 2026-11-14 — reference hero, eight-destination row, production release
+
+Released from `release/v3.0.0` on top of the 3.0.0 work (PR #7), merged to
+`main` and deployed to production at <https://fiwfh.vercel.app>. This release
+finishes the homepage redesign against the owner's reference image, hardens the
+QA suite, and changes no job, employer, salary, visa rule or country registry
+entry. Full detail is in `docs/reports/FIWFH-final-production-report.md`.
+
+### Changed
+- **Hero composition.** The photograph is no longer a rounded card next to the
+  copy: it fills the whole right side of the band (52% wide, absolutely placed)
+  and joins the background through a large concave left edge, as in the
+  reference. The copy column is capped at 520px so it can never reach the curve;
+  below 1180px the band stacks (copy, then a 16:9 banner) instead of squeezing
+  both columns. The eyebrow badge, the decorative bottom curve and the separate
+  caption line are gone; the credit is now a translucent pill on the image and a
+  plain line under it on narrow screens.
+- **Hero copy.** Headline "Find Verified Foreign Jobs & Build Your Global
+  Career" (Bengali: "যাচাই করা বিদেশি চাকরি খুঁজুন, গড়ুন আপনার বৈশ্বিক
+  ক্যারিয়ার"), the reference lede, briefcase/arrow and book icons on the two
+  CTAs, and the three trust items with coloured circular icons (shield green,
+  community teal, bolt orange).
+- **Five feature cards** are centred (icon, title, text), use a 46px circular
+  icon and no longer carry a decorative arrow; the colour set and the
+  non-link "Support FIWFH" card are unchanged.
+- **Popular Job Destinations** is now the reference's eight-country row in its
+  order — UAE, Saudi Arabia, Qatar, Malaysia, Singapore, Germany, Canada, United
+  Kingdom — with the flag inside the card body, a short display name (UAE, UK)
+  and only a **real** job count (Canada 3); countries without a live vacancy show
+  their region instead. Desktop is an 8-up grid; below 1180px the row becomes a
+  snap-scrolling strip of 132–148px cards, which the brief allows.
+- **Section head** for destinations: a plane tile, the heading, and "View All
+  Countries" as a bordered pill button instead of a text link.
+- **Search card** no longer overlaps the hero (`margin-top: 24px`, 18px on
+  mobile), because the hero photograph now runs to the band's bottom edge.
+- **Hero image `sizes`** now matches the real layout (`52vw` above 1180px,
+  `100vw` below), so browsers pick the right WebP variant.
+
+### Added
+- **`qa:visual` covers 1536px and 1920px** as the brief requires (190 renders)
+  and ignores elements inside a deliberate horizontal scroll strip when it looks
+  for overflow, while still failing any render whose document is wider than the
+  viewport. The report states how many elements were reached by scrolling.
+- **Thirteen job-filter checks in `qa:interaction`**: country, sector,
+  verified-only, salary range → empty state, "clear all", the empty-state reset,
+  the reset button and a filtered Bengali count, on top of the existing theme,
+  language-menu, header and navigation checks (64 checks in total).
+
+### Fixed
+- **`home.heroTitleTail` / `home.heroKicker` removed** after the redesign left
+  them unused; the i18n test that forbids empty strings caught the leftover
+  empty value.
+- **Duplicate `.hp-feature.is-violet` rule** removed (the purple card uses
+  `.is-purple`).
+
+### QA (this release)
+- `npm test` 90/90 · `astro check` 0 errors · build 279 pages ·
+  `check:links` 63,025 links, 0 problems · `qa:visual` 190 renders, 0 problems ·
+  `qa:interaction` 64/64 · `qa:cross` 66 renders across Chromium/Firefox/WebKit,
+  0 problems · `qa:live` after the production deploy (see the final report).
+
+## [3.0.0] - 2026-11-14 - country → work route → job, homepage reference pass
+
+Released from `release/v3.0.0` (branched from `main` at `b16adf4`;
+`backup/pre-3.0.0` keeps that commit), opened as **PR #7** and pending owner
+approval before merge. The release adds the missing middle layer
+between a country and its vacancies — a verified **work route** (visa or
+programme) with its own page and job categories — and moves the homepage closer
+to the owner's reference image. No job data, country registry, route URL or
+Firebase state was changed. Full detail is in
+`docs/reports/FIWFH-v3.0.0-final-report.md`.
+
+### Added
+- **Work-route registry** (`src/data/work-routes.ts`): nine routes across five
+  countries, each written from official portals that were opened on 2026-11-14.
+  Japan: SSW, TITP. Germany: Ausbildung, Skilled Worker, FSJ, BFD. South Korea:
+  EPS. Canada: TFWP. United Kingdom: Skilled Worker. Every route carries a kind
+  (`work-visa`, `employer-sponsored`, `training-programme`, `volunteer-service`,
+  `points-based`), eligibility, education, language, an age rule **only where the
+  official source states one**, pay and permit notes, ordered application steps,
+  job categories, official sources, warnings and a `lastCheckedAt` date.
+- **Route pages** at `/{lang}/countries/{country}/routes/{route}/` and
+  **category pages** at `.../routes/{route}/{category}/`. A category page is
+  generated only when at least one verified vacancy is mapped to it (three in
+  Canada today), so no empty "jobs" page is published. One view
+  (`src/views/RouteDetail.astro`) serves both.
+- **Country page routes panel.** Countries with verified routes list them as
+  cards with a real open-vacancy count; the other 56 countries render an honest
+  "work routes not verified yet / research required" panel that names no visa.
+- **Job → route mapping.** `workRoute` / `workCategory` are optional job fields,
+  validated in `src/content.config.ts` against the registry *and* the job's own
+  country. A demo record is rejected outright, so a fixture can never appear on a
+  verified route. The three real Canada jobs are mapped to `canada-tfwp`
+  (`food-service`, `construction`, `hospitality`); every demo record stays
+  unmapped.
+- **`tests/work-routes.test.mjs`** (12 tests): id/slug shape and uniqueness,
+  country and sector references, bilingual copy, https sources, kind wording
+  (volunteer services and training programmes must not describe themselves as
+  ordinary work visas), the lookup helpers, and the job-file mapping rules.
+- **Two country photographs**: Ottawa from Parliament Hill (Salwa Farwaneh
+  Dameh) and the Bridge of Sighs, Oxford (Michael D Beckwith), both Wikimedia
+  Commons **CC0**, stored locally as WebP at 320/640 px, 16:10, with bilingual
+  alt text. The licence register is regenerated by
+  `node scripts/fetch-images.mjs --only=countries`.
+- **Homepage reference elements**: "Find Jobs Now" + "Application Guide" CTAs
+  under the hero, the trust trio Verified Sources / Bangladeshi-Friendly Guides /
+  Free & Open for All, the five reference cards in reference order and colour
+  (Browse Jobs green, Visa & Immigration orange, Guides & Resources blue, Join
+  Community purple, Support FIWFH pink), and nine destination cards with
+  photographs, flags and counts.
+
+### Changed
+- **Homepage headline** flows without a forced line break and the hero CTA pair
+  replaces the single-button gap; the hero photograph, copy and caption are
+  unchanged.
+- **"Support FIWFH" is an informational card, not a link.** There is no donation
+  page and no payment system, so the card says the site takes no donations and
+  that reporting or sharing a verified listing is the way to help.
+- **Demo listings no longer inflate homepage counters.** Destination and sector
+  cards count only non-demo vacancies and fall back to the region name / "No live
+  listing yet" when there are none. The language panel prints no job count at all
+  (those numbers came from demo records); it still links to the language filter
+  and falls back to six common destination languages when no listing carries a
+  structured language code.
+- `qa:visual` now sweeps the route page, a route category page and a
+  research-required country page (182 renders); `qa:cross` adds two route pages
+  (66 renders). `qa:interaction` no longer expects a job count on the homepage
+  language card.
+
+### Verification
+- `npm test`: **90 / 90** (12 new).
+- `npm run check`: 0 errors, 0 warnings, 0 hints across 82 files.
+- `npm run build`: **279 pages** (255 + 24 route/category pages).
+- `npm run check:links`: 279 files, 63,031 internal links, 0 problems.
+- `npm run qa:visual`: **182 renders** (light + dark, 8 widths, 2 languages),
+  0 problems; screenshots inspected.
+- `npm run qa:interaction`: **51 / 51** checks.
+- `npm run qa:cross`: 66 renders across Chromium, Firefox and WebKit, 0 problems.
+
+### Known limitations
+- **Five countries have verified routes; 56 do not.** Their country pages say so
+  instead of listing a guessed visa category.
+- **Route copy avoids volatile numbers** (salary thresholds, fees, processing
+  times) on purpose and points at the official portal for the current figure. Age
+  rules appear only where the official source states one.
+- **Only three vacancies are mapped to a route.** The other nine published
+  records are demo fixtures and are deliberately unmapped; no real vacancy exists
+  yet on the Japan, Germany, Korea or UK routes.
+- **The hero photograph still shows one traveller.** The owner's approved
+  composite is kept; no image was generated or obtained for this release.
+- **56 of 61 country pages still use the fallback header panel** (11 now have a
+  photograph).
+- CSP still contains `'unsafe-inline'`; the Astro build emits inline styles and
+  scripts. No security certification is claimed.
+- Real Google OAuth is still untested — no Firebase project exists, and this
+  release does not touch `Profile.astro`, `auth-client.ts` or `firebase-config.ts`.
+- The community groups still do not exist; the page keeps its honest "coming
+  soon" state.
+
 ## [2.0.0] - 2026-11-14 - Design 2 restyle, Google sign-in, region imagery
 
 Released from `release/v2.0.0` (branched from `main` at `9a76c5e`;

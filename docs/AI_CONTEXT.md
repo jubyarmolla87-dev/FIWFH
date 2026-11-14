@@ -5,7 +5,7 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 14 November 2026, against `main` at `a262bb1` (v2.0.0 merged as PR #6 and deployed)
+> **Last verified:** 14 November 2026, against `release/v3.0.0` (branched from `main` at `b16adf4`); production still serves 2.0.0 (`a262bb1`) until 3.0.0 is merged
 
 ---
 
@@ -73,18 +73,18 @@ npm run verify:sources  # re-open every published job's source URL
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`release/v2.0.0`, 14 November 2026)
+### Last verified run (`release/v3.0.0`, 14 November 2026)
 
 | Check | Result |
 |---|---|
-| `npm run check` | 0 errors / 0 warnings / 0 hints — **79 files** |
-| `npm test` | **78 / 78 passing** (9 new auth/guard tests) |
-| `npm run build` | **255 pages** |
-| `npm run check:links` | **57,118 links** across 255 files, 0 problems |
-| `npm run qa:visual` | **158 renders** (light + dark, 2 languages), 0 problems |
+| `npm run check` | 0 errors / 0 warnings / 0 hints — **82 files** |
+| `npm test` | **90 / 90 passing** (12 new work-route tests) |
+| `npm run build` | **279 pages** |
+| `npm run check:links` | **63,031 links** across 279 files, 0 problems |
+| `npm run qa:visual` | **182 renders** (light + dark, 2 languages, 19 page types), 0 problems |
 | `npm run qa:interaction` | **51 / 51 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, header nav: 8 destinations) |
-| `npm run qa:cross` | **54 renders** in Chromium, Firefox and WebKit, 0 problems |
-| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 2.0.0 deploy (PR #6, `a262bb1`) |
+| `npm run qa:cross` | **66 renders** in Chromium, Firefox and WebKit, 0 problems |
+| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 2.0.0 deploy (PR #6, `a262bb1`); must be re-run after the 3.0.0 merge |
 | Google sign-in | Both build states verified locally; **real OAuth untested** (no Firebase project yet) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
@@ -176,8 +176,18 @@ America, Oceania, Africa, Latin America) · Countries (61) · Sectors · Guides 
 Guide details · Resources · Community · My Profile · About · Disclaimer ·
 Privacy · Terms · Help · Contact · Report · Verified · custom 404.
 
-255 static pages in total. Confirm the current route list from `src/pages/` and
-`dist/` before changing routing.
+**279** static pages in total (255 before 3.0.0 added the route pages). Confirm
+the current route list from `src/pages/` and `dist/` before changing routing.
+
+**3.0.0 adds the work-route layer.** Every country page now links to
+`/{lang}/countries/{country}/routes/{route}/` for each route in
+`src/data/work-routes.ts`, and to `.../routes/{route}/{category}/` only when a
+verified vacancy is mapped to that category. 279 pages are built: 9 routes × 2
+languages + 3 category pages × 2 languages added to the 255 above. Nine routes
+exist in five countries — Japan SSW and TITP, Germany Ausbildung, Skilled Worker,
+FSJ and BFD, South Korea EPS, Canada TFWP, United Kingdom Skilled Worker. The
+other 56 countries render a "work routes not verified yet" panel that names no
+visa.
 
 **Community and My Profile are permanent pages** (added in 1.8.0). `/community/`
 is indexable; `/profile/` is `noindex, nofollow` and excluded from the sitemap.
@@ -226,6 +236,12 @@ does not make a listing publishable.
   `restricted`. `qualificationLevel` likewise needs `qualificationEvidence`.
 - A posting republished by a licensed third-party agency is rejected even when
   the employer is named — see `docs/job-research/2026-11-14-canada-jobbank.md`.
+- **A job may optionally declare `workRoute` / `workCategory`.** The schema
+  rejects an unknown route, a route belonging to another country, an unknown
+  category, `workCategory` without `workRoute`, and any demo record on a route.
+  Only the three real Canada jobs are mapped today (`canada-tfwp` →
+  `food-service`, `construction`, `hospitality`). An unmapped real job is valid;
+  attaching it to a route that has not been checked is not.
 
 Detailed policy: `docs/VERIFICATION_POLICY_BN.md`.
 
@@ -236,7 +252,7 @@ src/
   content/jobs/       one Markdown file per job
   content/guides/     Bengali guide articles
   content/guides-en/  English guide articles (optional, mirrors a Bengali slug)
-  data/               site, regions, countries, sectors, sources, pages, images, languages, community
+  data/               site, regions, countries, sectors, sources, pages, images, languages, community, work-routes
   i18n/               ui.ts (dictionary), routing.ts
   utils/              dates, jobs, salary, search, urls, policy, content, languages
   components/         Header, Footer, JobCard, JobFilters, VerificationBadge…
@@ -276,6 +292,14 @@ This is a guide, not a full inventory.
   navy wash. The overlapping white search card is a real `GET` form posting to
   `/jobs/`. The closing CTA and the Community/Profile bands keep the older
   deep-navy panel (`#0b2237 → #1b4062`).
+- **3.0.0 moved the homepage closer to the owner's reference** without a
+  rewrite: "Find Jobs Now" + "Application Guide" CTAs under the hero, the trust
+  trio (Verified Sources / Bangladeshi-Friendly Guides / Free & Open for All),
+  five cards in reference order and colour (Browse Jobs green, Visa & Immigration
+  orange, Guides & Resources blue, Join Community purple, Support FIWFH pink —
+  the last one deliberately not a link, because no donation page exists), and nine
+  destination cards. Demo records no longer inflate the country or sector
+  counters, and the language panel prints no job count.
 - **Header (v2.0.0) is two rows:** a white utility row (brand + tagline, global
   search, theme, language, **My Profile**) and a **rounded navy bar inset from the
   page edges** with Home, Jobs, Countries, Guides, Visa & Migration, Resources,
@@ -290,15 +314,15 @@ This is a guide, not a full inventory.
 - **Every page type opens with the same panel:** `.page-head` (`.with-media` when
   a photo exists) for country/region/sector/static pages, `.article-head` for
   guides, `.nf-card` for 404.
-- 33 CC0 photographs — 20 shared (hero, sectors), **4 region photographs added in
-  2.0.0** (Toronto, Auckland, Cape Town, São Paulo) and **9 country photographs,
-  one per promoted destination** — plus **63 flag files** (38 public-domain PNGs
-  from flagcdn `w160`, 25 hand-drawn SVGs) and 10 original SVG guide
+- 35 CC0 photographs — 20 shared (hero, sectors), **4 region photographs added in
+  2.0.0** (Toronto, Auckland, Cape Town, São Paulo) and **11 country photographs**
+  (Ottawa and Oxford added in 3.0.0) — plus **63 flag files** (38 public-domain
+  PNGs from flagcdn `w160`, 25 hand-drawn SVGs) and 10 original SVG guide
   illustrations, all stored locally. Nothing is hotlinked;
   `docs/IMAGE_ASSET_SOURCES.md` records every source and licence. The hero is the
   owner-supplied AI composite already in `assets/source/` (landmarks, aeroplane,
   one traveller); image generation was unavailable, so the two-traveller
-  reference shot was not produced.
+  reference shot was not produced in 1.9.0, 2.0.0 or 3.0.0.
   `countryPhoto(id)` returns `undefined` instead of a fallback; `regionPhoto(id)`
   does the same, so a region added without an asset renders a navy globe panel
   instead of borrowing another region's image. All seven current regions have
@@ -333,8 +357,8 @@ Rules when changing UI:
 - Do not introduce a second design system.
 
 Key documents: `PROJECT_STATUS.md`, `CHANGELOG.md`,
-`docs/reports/FIWFH-v2.0.0-final-report.md`, `docs/AUTH_SETUP.md`,
-`docs/REDESIGN_REPORT_BN.md`, `docs/BETA_TESTING_BN.md`,
+`docs/reports/FIWFH-v3.0.0-final-report.md`, `docs/reports/FIWFH-v2.0.0-final-report.md`,
+`docs/AUTH_SETUP.md`, `docs/REDESIGN_REPORT_BN.md`, `docs/BETA_TESTING_BN.md`,
 `docs/FUTURE_UPDATES_BN.md`, `docs/THEME_AND_LANGUAGES_BN.md`,
 `docs/IMAGE_ASSET_SOURCES.md`, `docs/VERIFICATION_POLICY_BN.md`,
 `docs/job-research/2026-11-14-canada-jobbank.md`, `docs/screenshots/QA_REPORT.md`,
@@ -387,12 +411,14 @@ Recorded history:
 - `a75c893` — **PR #5** merges `release/v1.9.0` into `main` (v1.9.0 shipped)
 - `f4d2ddb` — 2.0.0 Design 2 restyle, Firebase Google sign-in, region photographs
 - `a262bb1` — **PR #6** merges `release/v2.0.0` into `main` (v2.0.0 shipped)
+- `b16adf4` — 2.0.0 deploy record and the 32/32 live audit
 
 `main` is the default branch and auto-deploys to Vercel. `release/v2.0.0` was
 branched from `main` at `9a76c5e`; `backup/pre-2.0.0` keeps that commit.
-`redesign/corporate-ui` still exists and is intentionally left unmerged. Git
-Credential Manager holds the token in Windows Credential Manager, so `git push`
-needs no token in the URL. `.git/config` contains no secret.
+`release/v3.0.0` was branched from `main` at `b16adf4`; `backup/pre-3.0.0` keeps
+that one. `redesign/corporate-ui` still exists and is intentionally left
+unmerged. Git Credential Manager holds the token in Windows Credential Manager,
+so `git push` needs no token in the URL. `.git/config` contains no secret.
 
 Before any deployment change: `git status`, `git branch --show-current`,
 `git log -5 --oneline`, `git remote -v`.
@@ -418,6 +444,20 @@ Still unverified or unfinished:
   dark toggle, job-language filter and the two-language header menu. A separate
   production read confirmed the `--d2-*` tokens in the live CSS, the visible
   "Language" word, the four new region images and the disabled Google button.
+  **3.0.0 is not deployed yet** — it sits on `release/v3.0.0` awaiting preview
+  review and owner approval, and `qa:live` must be re-run after the merge.
+- **Five countries have verified work routes; 56 do not.** Japan, Germany, South
+  Korea, Canada and the United Kingdom were written from official portals opened
+  on 2026-11-14. The other country pages say "work routes not verified yet" and
+  name no visa. The Gulf destinations (Saudi Arabia, UAE, Qatar, Oman, Kuwait,
+  Bahrain) are in that group and are the highest-value next research task.
+- **Route copy deliberately omits volatile numbers.** No salary thresholds, fees
+  or processing times; each route links the official portal for the current
+  figure and carries a `lastCheckedAt` date. Age rules appear only where the
+  official source states one.
+- **Only three vacancies are mapped to a route** (the real Canada jobs, on
+  `canada-tfwp`). The Japan, Germany, Korea and UK route pages show eligibility,
+  permit, steps and sources but an honest "no verified vacancy is open" panel.
 - **Google sign-in is implemented but not production-tested.** No Firebase
   project exists, so the popup round trip has never run against Google. Both
   build states are verified locally (disabled button + no SDK request when
@@ -437,8 +477,9 @@ Still unverified or unfinished:
 - 3 real Canada jobs and 12 demo records are public. Demo records carry a visible
   demo label and never emit `JobPosting`.
 - **All 7 regions now have a photograph** (2.0.0 added North America, Oceania,
-  Africa and Latin America). **9 of 61 country pages** have one; the other 52
-  render the fallback panel, because no licence-clear image was found for them.
+  Africa and Latin America). **11 of 61 country pages** have one (Ottawa and
+  Oxford joined in 3.0.0); the other 50 render the fallback panel, because no
+  licence-clear image was found for them.
 - Community has no WhatsApp/Telegram link yet; the cards say "Coming Soon".
 - The CSP still contains `'unsafe-inline'`; do not describe the site as
   security-certified.
