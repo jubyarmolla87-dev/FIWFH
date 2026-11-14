@@ -280,9 +280,9 @@ image 0, console error 0। এদের **১৫টি production capture** (�
 | Merge | PR #7 → `main`, merge commit `5554816fcf1c6c1cea15566cc32456fde84dcf7c` |
 | Vercel Preview | build **success** (`https://fiwfh-git-release-v300-jubayer15.vercel.app`) — Vercel Deployment Protection (SSO) চালু, তাই preview-র ভিতরের content যাচাই করা যায়নি; কোনো bypass করা হয়নি |
 | Production deploy | merge-এর পর স্বয়ংক্রিয় build; ১৬:১৩ UTC-এ লাইভ সাইট নতুন বিল্ড দেখাতে শুরু করে |
-| Docs deploy | `3f00eb4` (final report + docs) → production deployment **success**; site code অপরিবর্তিত, লাইভ সাইটে 3.1.0-ই আছে |
+| Docs deploy | `3f00eb4` (final report + docs) ও `da1a399` (QA tooling + report polish) → production deployment **success**; site code অপরিবর্তিত, লাইভ সাইটে 3.1.0-ই আছে |
 | Production URL | <https://fiwfh.vercel.app> |
-| Live QA | **32 / 32** pass — দুইবার চালানো হয়েছে (`3f00eb4` deploy-এর পরেও) |
+| Live QA | **32 / 32** pass — তিনবার চালানো হয়েছে (`3f00eb4` ও `da1a399` deploy-এর পরেও) |
 | Production spot-check | 14 page type × 2 width = **28 render**, 0 problem |
 | Production screenshot | `docs/screenshots/production/` (১৫টি capture + full-page) |
 
