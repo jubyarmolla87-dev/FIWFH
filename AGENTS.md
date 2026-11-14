@@ -130,7 +130,7 @@ When UI is involved also run `npm run qa:visual` and `npm run qa:interaction`; a
 a deploy run `npm run qa:live`. Never claim a deployment happened unless it
 actually did.
 
-## Verified state (2026-11-14, `release/v1.9.0`, v1.9.0)
+## Verified state (2026-11-14, `main` at `a75c893`, v1.9.0)
 
 These numbers were measured, not estimated. Re-measure after a content change
 instead of trusting them.
@@ -158,11 +158,12 @@ instead of trusting them.
   Bangladesh for the Bengali row), 10 original SVGs. 61 countries in 7 regions,
   46 language codes.
 - Live site: `https://fiwfh.vercel.app` (Vercel, Git integration from `main`).
-  `node scripts/qa-live.mjs` audits the real URL. It must stay green after every
-  deploy; the 1.9.0 result is recorded in
-  `docs/reports/FIWFH-v1.9.0-final-report.md`.
-- `/en` and `/en/*` are 301 redirects in `vercel.json`; no static stub is built,
-  so those paths 404 under `astro preview` while production redirects them.
+  `npm run qa:live` audits the real URL: **32 / 32** pass for 1.9.0, including
+  the `/en/*` 308 redirects, `/` declaring `lang="en"`, `/profile/` staying
+  `noindex`, `/community/` being indexable and the 228-URL sitemap excluding
+  `/profile/`. It must stay green after every deploy.
+- `/en` and `/en/*` are permanent redirects in `vercel.json` (Vercel answers
+  308); no static stub is built, so those paths 404 under `astro preview`.
 - Deployments are blocked by Vercel when the head-commit author email is not
   linked to the Vercel/GitHub account. `git config user.email` here is
   `jubyarmolla87@gmail.com`; changing it re-introduces "Blocked" deploys.

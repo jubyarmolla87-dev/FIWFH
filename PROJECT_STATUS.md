@@ -19,7 +19,7 @@
 | Visual browser testing | ✅ 158 Chromium renders (light + dark, 8 widths, 2 languages, 16 page types), 0 problems |
 | Interaction testing | ✅ 51 / 51 click-level checks (theme toggle, header language menu, filters, 11 new header/nav checks) |
 | Cross-browser testing | ✅ 1.9.0: 54 renders in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
-| Live deployment audit | ✅ 1.8.0 baseline: `npm run qa:live` — 28 / 28 checks against `https://fiwfh.vercel.app`; re-run for 1.9.0 after deploy |
+| Live deployment audit | ✅ 1.9.0: `npm run qa:live` — **32 / 32** checks against `https://fiwfh.vercel.app` (routes, `/en/*` 308 redirects, English/Bengali `lang`, headers, `/profile/` noindex, `/community/` indexable, 228-URL sitemap, 123 crawled links, 390/1440 renders, dark mode, language menu) |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured |
 | Interface languages | ✅ 1.9.0: English is the default at `/`, Bengali at `/bn/`; the bilingual "mixed" mode is retired, so no page renders two interface languages |
 | Homepage | ✅ 1.9.0: teal/navy hero with photo and curve, overlapping search card, five gradient feature cards, five derived stats, Popular Countries, three-step How It Works |
@@ -37,7 +37,7 @@
 | Git repository | ✅ Initialised locally, initial commit created (`main`) |
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 1.9.0 released from `release/v1.9.0`, branched from `main` at `9f9fc8f`, with `backup/pre-1.9.0` holding that commit |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | ✅ `https://fiwfh.vercel.app` — 1.8.0 production deployment verified live; 1.9.0 deploy status recorded in `docs/reports/FIWFH-v1.9.0-final-report.md` |
+| Live site | ✅ `https://fiwfh.vercel.app` — 1.9.0 production deployment (merge `a75c893`), live audit 32/32, including the `/en/*` 308 redirects |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -108,8 +108,9 @@
     at `/` with `/bn/` for Bengali, the bilingual "mixed" mode was retired, the
     interface dictionary moved to `[bn, en]`, `/en/*` became permanent redirects,
     `global.css` was reorganised rather than appended to, and the interaction
-    suite grew to 51 checks. See `CHANGELOG.md` §1.9.0 and
-    `docs/reports/FIWFH-v1.9.0-final-report.md`.
+    suite grew to 51 checks. Released from `release/v1.9.0` as **PR #5** (merge
+    commit `a75c893`); the live audit passed 32/32 after the deploy. See
+    `CHANGELOG.md` §1.9.0 and `docs/reports/FIWFH-v1.9.0-final-report.md`.
 
 ---
 

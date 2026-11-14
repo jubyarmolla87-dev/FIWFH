@@ -5,8 +5,10 @@ All notable changes to FIWFH are recorded here.
 ## [1.9.0] - 2026-11-14 - new homepage, English by default, two-row header
 
 Released from `release/v1.9.0` (branched from `main` at `9f9fc8f`;
-`backup/pre-1.9.0` keeps that commit). Full detail and the QA numbers are in
-`docs/reports/FIWFH-v1.9.0-final-report.md`.
+`backup/pre-1.9.0` keeps that commit), merged into `main` as **PR #5** (merge
+commit `a75c893`) and deployed to production at `https://fiwfh.vercel.app`. The
+live audit passed **32 / 32** checks after the deploy. Full detail and the QA
+numbers are in `docs/reports/FIWFH-v1.9.0-final-report.md`.
 
 ### Added
 - **A rebuilt homepage.** Teal-to-navy hero with a curved transition and a
@@ -57,6 +59,9 @@ Released from `release/v1.9.0` (branched from `main` at `9f9fc8f`;
 - `npm run qa:visual`: **158 renders**, 0 problems.
 - `npm run qa:interaction`: **51 / 51** checks.
 - `npm run qa:cross`: 54 renders across Chromium, Firefox and WebKit, 0 problems.
+- `npm run qa:live`: **32 / 32** checks against the deployed site, including the
+  `/en/*` → unprefixed 308 redirects, `/` declaring `lang="en"`, `/profile/`
+  staying `noindex`, and `/community/` being indexable.
 
 ### Known limitations
 - **The hero photograph shows one traveller, not two.** Image generation was

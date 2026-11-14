@@ -2,6 +2,7 @@
 
 **তারিখ:** 2026-11-14
 **ব্র্যাঞ্চ:** `release/v1.9.0` → `main`
+**PR:** #5 · **merge commit:** `a75c893`
 **বেস কমিট:** `9f9fc8f` · **ব্যাকআপ:** `backup/pre-1.9.0`
 **লাইভ সাইট:** https://fiwfh.vercel.app
 
@@ -182,8 +183,8 @@ horizontal overflow নেই, কিছু কাটা পড়ে না। 
    **একজন** ব্যাকপ্যাকার)। এটি লেআউট বাগ নয়, ভিজ্যুয়াল-মিলের একটি জ্ঞাত ঘাটতি।
    ছবির Alt ও ক্যাপশন সততাই একজন ভ্রমণকারী বলে।
 2. **`/en/*` শুধু redirect।** কোনো static stub তৈরি হয় না, তাই `astro preview`-তে
-   `/en/...` 404; production-এ Vercel 301 করে। লোকাল টেস্টে redirect যাচাই করতে
-   ডিপ্লয় করা হোস্ট লাগে।
+   `/en/...` 404; production-এ Vercel **308** করে (লাইভ অডিটে যাচাই করা)। লোকাল
+   প্রিভিউতে redirect টেস্ট করতে ডিপ্লয় করা হোস্ট লাগে।
 3. **CSP-তে এখনো `'unsafe-inline'`।** এই রিলিজকে "security certified" বলা যাবে না।
 4. **Community channel এখনো নেই।** পেজ আছে, লিংক নেই — পেজ নিজেই সেটা বলে।
 5. **Account/login নেই।** `/profile/` static, `noindex`, কিছু সংগ্রহ করে না।
@@ -218,11 +219,35 @@ horizontal overflow নেই, কিছু কাটা পড়ে না। 
 
 ---
 
-## ৭. ডিপ্লয়ের অবস্থা
+## ৭. ডিপ্লয়ের অবস্থা — ✅ সম্পন্ন ও যাচাই করা
 
-- ব্র্যাঞ্চ `release/v1.9.0` লোকালি সম্পূর্ণ ও সব QA পাস করা।
-- কমিট, PR, merge ও production ডিপ্লয়ের ফলাফল নিচে যোগ করা হবে — **যাচাই করার
-  আগে "ডিপ্লয় হয়েছে" লেখা হবে না**।
+- `release/v1.9.0` কমিট `1b20b71`, push করা হয়েছে।
+- **PR #5** খোলা হয়েছে এবং merge করা হয়েছে — merge commit **`a75c893`**।
+- GitHub commit status: **Vercel = success** (production ডিপ্লয় সফল)।
+- merge-এর পর `npm run qa:live` চালানো হয়েছে: **32 / 32 pass**।
+
+### লাইভ অডিটের ফলাফল (https://fiwfh.vercel.app)
+
+| চেক | ফলাফল |
+|---|---|
+| সব প্রয়োজনীয় রুট 200 | ✅ (পুরোনো `/en/…` সহ, redirect হয়ে) |
+| `/en/`, `/en/jobs/`, `/en/guides/11-canada-jobbank/` | ✅ **308** → `/`, `/jobs/`, `/guides/11-canada-jobbank/` |
+| অজানা URL | ✅ 404 |
+| canonical / OG / hreflang হোস্ট | ✅ `fiwfh.vercel.app` |
+| `/` = `lang="en"`, `/bn/` = `lang="bn"` | ✅ |
+| RSS লিংক | ✅ লাইভ হোস্ট |
+| Security header | ✅ সব আছে |
+| Indexing coherence | ✅ `noindex=false`, sitemap 200 |
+| `/profile/` | ✅ 200, `noindex, nofollow` |
+| `/community/` | ✅ 200, indexable (70,056 bytes) |
+| Sitemap | ✅ 228 URL, `/profile/` নেই, `/community/` ও Canada job আছে |
+| Crawled link | ✅ 123/123 |
+| 390px ও 1440px render | ✅ overflow নেই, broken/alt-less ছবি নেই, এক `h1`, console error নেই |
+| Dark mode | ✅ চালু ও reload-এ টিকে আছে |
+| `?language=ja` ফিল্টার | ✅ pre-applied, 1 card, chip "Japanese" |
+| ভাষা মেনু | ✅ ২টি সাইট ভাষা (`en=/`, `bn=/bn/`), 46 job ভাষা, 63 flag |
+
+প্রোডাকশন স্ক্রিনশট: `docs/review/v1.9.0/production-*.png`।
 
 ---
 

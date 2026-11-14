@@ -5,7 +5,7 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 14 November 2026, against `release/v1.9.0` (v1.9.0 prepared)
+> **Last verified:** 14 November 2026, against `main` at `a75c893` (v1.9.0 deployed)
 
 ---
 
@@ -81,7 +81,7 @@ npm run preview      # serve dist/
 | `npm run qa:visual` | **158 renders** (light + dark, 2 languages), 0 problems |
 | `npm run qa:interaction` | **51 / 51 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, header nav: 8 destinations) |
 | `npm run qa:cross` | **54 renders** in Chromium, Firefox and WebKit, 0 problems |
-| `npm run qa:live` | 28 / 28 checks recorded for 1.8.0; re-run after the 1.9.0 deploy |
+| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` (1.9.0 deployed) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -366,6 +366,8 @@ Recorded history:
 - `a70fd90` — stop tracking the owner's local chat dump
 - `3e11f3b` — **PR #4** merges `release/v1.8.0` into `main` (v1.8.0 shipped)
 - `ced6488` — v1.8.0 final report and live production screenshots
+- `1b20b71` — 1.9.0 homepage, two-row header, English by default
+- `a75c893` — **PR #5** merges `release/v1.9.0` into `main` (v1.9.0 shipped)
 
 `main` is the default branch and auto-deploys to Vercel. `release/v1.9.0` was
 branched from `main` at `9f9fc8f`; `backup/pre-1.9.0` keeps that commit.
@@ -387,12 +389,12 @@ database connection.
 
 Still unverified or unfinished:
 
-- **Live deployment is verified for 1.8.0.** `node scripts/qa-live.mjs
-  https://fiwfh.vercel.app` passed 28/28 checks (routes, 404,
-  canonical/OG/hreflang/RSS host, security headers, noindex coherence,
-  `/profile/` noindex, `/community/` indexable, sitemap excluding `/profile/`,
-  crawled links, renders at 390 and 1440 px, dark toggle and the header language
-  menu). The 1.9.0 result is in `docs/reports/FIWFH-v1.9.0-final-report.md`.
+- **Live deployment is verified for 1.9.0.** `npm run qa:live` passed 32/32
+  checks (routes, the `/en/*` 308 redirects, English/Bengali `lang`, canonical/
+  OG/hreflang/RSS host, security headers, noindex coherence, `/profile/`
+  noindex, `/community/` indexable, 228-URL sitemap excluding `/profile/`,
+  123 crawled links, renders at 390 and 1440 px, dark toggle, job-language
+  filter and the two-language header menu).
 - **The 1.9.0 hero shows one traveller, not two.** Image generation was
   unavailable (no credits), so the owner-supplied AI composite is reused. This is
   the one known visual-fidelity gap against the reference design.

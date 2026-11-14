@@ -10,7 +10,7 @@
  * Output: console report; exit code 1 if any check fails.
  */
 
-import { chromium } from 'playwright';
+import { chromium, request } from 'playwright';
 import { LANGUAGES } from '../src/data/languages.ts';
 
 const BASE = (process.argv[2] ?? 'https://fiwfh.vercel.app').replace(/\/$/, '');
@@ -31,28 +31,29 @@ async function surfaceChecks() {
   const routes = [
     '/',
     '/bn/',
-    '/en/',
     '/jobs/',
     '/bn/jobs/',
-    '/en/jobs/',
     '/verified/',
     '/help/',
     '/contact/',
     '/privacy/',
     '/guides/',
-    '/en/guides/01-official-cost-check/',
-    '/en/jobs/demo-nurse-japan/',
+    '/guides/01-official-cost-check/',
+    '/jobs/demo-nurse-japan/',
     /* Added in 1.8.0: the permanent pages, a new region, a new country, a real
        published job and the new guide. */
     '/community/',
     '/bn/community/',
-    '/en/community/',
     '/profile/',
-    '/en/profile/',
     '/regions/north-america/',
     '/countries/canada/',
     '/jobs/canada-baker-bliss-gourmet/',
-    '/en/guides/11-canada-jobbank/',
+    '/guides/11-canada-jobbank/',
+    /* Retired in 1.9.0 but kept as permanent redirects, so an old bookmark
+       still lands on a real page. */
+    '/en/',
+    '/en/jobs/',
+    '/en/profile/',
     '/rss.xml',
     '/robots.txt',
   ];
@@ -68,10 +69,36 @@ async function surfaceChecks() {
   check('unknown URLs return 404', missing.status === 404, String(missing.status));
 }
 
+/* --------------------------------------------------------------- redirects */
+
+async function redirectChecks() {
+  /* English moved from /en/... to the root in 1.9.0. A permanent redirect is
+     the only thing standing between an old bookmark and a 404, so it is checked
+     without following it. Node's global fetch ignores `redirect: 'manual'`
+     (undici follows anyway and reports 200), so this uses Playwright's request
+     context, which honours `maxRedirects: 0`. */
+  const expected = [
+    ['/en/', '/'],
+    ['/en/jobs/', '/jobs/'],
+    ['/en/guides/11-canada-jobbank/', '/guides/11-canada-jobbank/'],
+  ];
+  const api = await request.newContext({ maxRedirects: 0 });
+  try {
+    for (const [from, to] of expected) {
+      const res = await api.get(`${BASE}${from}`);
+      const location = res.headers()['location'] ?? '';
+      const ok = [301, 308].includes(res.status()) && location.endsWith(to);
+      check(`${from} permanently redirects to ${to}`, ok, `${res.status()} → ${location}`);
+    }
+  } finally {
+    await api.dispose();
+  }
+}
+
 /* ------------------------------------------------- canonical / OG / hreflang */
 
 async function metadataChecks() {
-  for (const path of ['/', '/bn/', '/en/']) {
+  for (const path of ['/', '/bn/']) {
     const { body } = await get(path);
     const canonical = body.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? '';
     const ogUrl = body.match(/property="og:url" content="([^"]+)"/)?.[1] ?? '';
@@ -89,6 +116,16 @@ async function metadataChecks() {
       wrong.join('; '),
     );
   }
+
+  /* English is the default: the root must declare `lang="en"` and the Bengali
+     page must declare `lang="bn"`, or a reader with no URL hint gets the wrong
+     language. */
+  const en = await get('/');
+  const bn = await get('/bn/');
+  const enLang = en.body.match(/<html[^>]*lang="([^"]+)"/)?.[1] ?? '';
+  const bnLang = bn.body.match(/<html[^>]*lang="([^"]+)"/)?.[1] ?? '';
+  check('the root page is English', enLang === 'en', enLang);
+  check('the /bn/ page is Bengali', bnLang === 'bn', bnLang);
 
   const rss = await get('/rss.xml');
   const rssHosts = [...new Set([...rss.body.matchAll(/https?:\/\/[^<\s"]+/g)].map((m) => {
@@ -108,7 +145,7 @@ async function metadataChecks() {
 /* ------------------------------------------------------------------ headers */
 
 async function headerChecks() {
-  const { headers } = await get('/en/');
+  const { headers } = await get('/');
   const required = [
     'x-content-type-options',
     'x-frame-options',
@@ -122,7 +159,7 @@ async function headerChecks() {
 /* -------------------------------------------------------------- index state */
 
 async function indexingChecks() {
-  const { body } = await get('/en/');
+  const { body } = await get('/');
   const robots = (body.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? '').toLowerCase();
   const noindex = robots.includes('noindex');
   const sitemap = await get('/sitemap-index.xml');
@@ -189,9 +226,9 @@ async function indexingChecks() {
 /* -------------------------------------------------------------------- links */
 
 async function linkChecks() {
-  const seen = new Set(['/', '/bn/', '/en/']);
+  const seen = new Set(['/', '/bn/']);
   const bad = [];
-  for (const start of ['/', '/bn/', '/en/']) {
+  for (const start of ['/', '/bn/']) {
     const { body } = await get(start);
     for (const [, raw] of body.matchAll(/href="([^"#?]+)/g)) {
       if (raw.startsWith('//') || raw.startsWith('/_')) continue;
@@ -233,7 +270,7 @@ async function browserChecks(browser) {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
 
-    await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+    await page.goto(`${BASE}/`, { waitUntil: 'load' });
     const state = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
@@ -251,7 +288,7 @@ async function browserChecks(browser) {
   /* --- dark mode and language filter on the live site ------------------- */
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
-  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
   const toggle = page.locator('[data-theme-toggle]');
   if ((await toggle.count()) === 0) {
@@ -263,12 +300,12 @@ async function browserChecks(browser) {
       .catch(() => {});
     const applied = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
     check('dark-mode toggle is deployed and works', applied === 'dark', String(applied));
-    await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+    await page.goto(`${BASE}/`, { waitUntil: 'load' });
     const persisted = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
     check('the theme choice persists on reload', persisted === 'dark', String(persisted));
   }
 
-  await page.goto(`${BASE}/en/jobs/?language=ja`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/jobs/?language=ja`, { waitUntil: 'load' });
   const filter = await page.evaluate(() => ({
     hasSelect: Boolean(document.getElementById('f-language')),
     value: document.getElementById('f-language')?.value ?? null,
@@ -283,7 +320,7 @@ async function browserChecks(browser) {
 
   // The language button next to the theme switch is the only language control
   // now, so it has to open on the live site with every language and its flags.
-  await page.goto(`${BASE}/en/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
   await page.click('[data-lang-menu-open]');
   const menu = await page
     .waitForSelector('[data-lang-menu]:not([hidden])', { timeout: 5000 })
@@ -298,10 +335,10 @@ async function browserChecks(browser) {
     (els) => els.length,
   );
   check(
-    `the language menu opens with all three modes, ${LANGUAGES.length} job languages and flags`,
+    `the language menu opens with both languages, ${LANGUAGES.length} job languages and flags`,
     menu &&
-      modes.length === 3 &&
-      modes.join(' ') === 'mixed=/ bn=/bn/ en=/en/' &&
+      modes.length === 2 &&
+      modes.join(' ') === 'en=/ bn=/bn/' &&
       jobLanguages === LANGUAGES.length &&
       flagMarks >= LANGUAGES.length,
     `open=${menu} modes=${modes.join(' ')} languages=${jobLanguages}/${LANGUAGES.length} flags=${flagMarks}`,
@@ -316,6 +353,7 @@ async function browserChecks(browser) {
 const browser = await chromium.launch();
 try {
   await surfaceChecks();
+  await redirectChecks();
   await metadataChecks();
   await headerChecks();
   await indexingChecks();
