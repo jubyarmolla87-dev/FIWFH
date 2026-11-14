@@ -61,7 +61,9 @@ entry. Full detail is in `docs/reports/FIWFH-final-production-report.md`.
 - `npm test` 90/90 · `astro check` 0 errors · build 279 pages ·
   `check:links` 63,025 links, 0 problems · `qa:visual` 190 renders, 0 problems ·
   `qa:interaction` 64/64 · `qa:cross` 66 renders across Chromium/Firefox/WebKit,
-  0 problems · `qa:live` after the production deploy (see the final report).
+  0 problems · `qa:live` **32/32** on the production deployment, plus 15
+  production page captures with 0 problems. Full detail:
+  `docs/reports/FIWFH-final-production-report.md`.
 
 ## [3.0.0] - 2026-11-14 - country → work route → job, homepage reference pass
 

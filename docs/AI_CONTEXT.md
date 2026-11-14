@@ -5,7 +5,7 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 14 November 2026, against `release/v3.0.0` (branched from `main` at `b16adf4`); production still serves 2.0.0 (`a262bb1`) until 3.0.0 is merged
+> **Last verified:** 14 November 2026, against `main` after PR #7 (merge `5554816`); production serves **3.1.0** at <https://fiwfh.vercel.app>
 
 ---
 
@@ -73,18 +73,19 @@ npm run verify:sources  # re-open every published job's source URL
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`release/v3.0.0`, 14 November 2026)
+### Last verified run (`main` after PR #7, 14 November 2026)
 
 | Check | Result |
 |---|---|
 | `npm run check` | 0 errors / 0 warnings / 0 hints — **82 files** |
 | `npm test` | **90 / 90 passing** (12 new work-route tests) |
 | `npm run build` | **279 pages** |
-| `npm run check:links` | **63,031 links** across 279 files, 0 problems |
-| `npm run qa:visual` | **182 renders** (light + dark, 2 languages, 19 page types), 0 problems |
-| `npm run qa:interaction` | **51 / 51 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, header nav: 8 destinations) |
+| `npm run check:links` | **63,025 links** across 279 files, 0 problems |
+| `npm run qa:visual` | **190 renders** (light + dark, 2 languages, 19 page types, 10 widths 360–1920), 0 problems |
+| `npm run qa:interaction` | **64 / 64 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, country/sector/verified/salary filters, clear-all, header nav: 8 destinations) |
 | `npm run qa:cross` | **66 renders** in Chromium, Firefox and WebKit, 0 problems |
-| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 2.0.0 deploy (PR #6, `a262bb1`); must be re-run after the 3.0.0 merge |
+| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 3.1.0 deploy (PR #7, `5554816`) |
+| Production spot-check | 15 captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community), 0 problems |
 | Google sign-in | Both build states verified locally; **real OAuth untested** (no Firebase project yet) |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
@@ -300,6 +301,21 @@ This is a guide, not a full inventory.
   the last one deliberately not a link, because no donation page exists), and nine
   destination cards. Demo records no longer inflate the country or sector
   counters, and the language panel prints no job count.
+- **3.1.0 replaced the rounded hero card with the reference composition.** The
+  photograph is absolutely placed in the right **52%** of the hero band with a
+  large concave left edge (`border-top-left-radius: 220px 50%`), the copy column
+  is capped at **520px**, the caption is a translucent pill on the image, and
+  below **1180px** the band stacks (copy, then a 16:9 banner) instead of squeezing
+  two columns. The eyebrow badge, the decorative bottom curve and the separate
+  caption line were removed; the search card no longer overlaps the hero. The
+  destination row is now the reference's **eight** countries (UAE, Saudi Arabia,
+  Qatar, Malaysia, Singapore, Germany, Canada, United Kingdom) in one desktop row
+  with a flag inside the card body, a short display name and **only real** job
+  counts — Canada 3, every other card shows its region. Below 1180px the row is a
+  snap-scrolling strip (132–148px cards), which is why `qa-visual` exempts
+  elements inside a deliberate scroll container from its overflow check while
+  still failing a document wider than the viewport. The five feature cards are
+  centred with 46px circular icons.
 - **Header (v2.0.0) is two rows:** a white utility row (brand + tagline, global
   search, theme, language, **My Profile**) and a **rounded navy bar inset from the
   page edges** with Home, Jobs, Countries, Guides, Visa & Migration, Resources,
@@ -321,8 +337,9 @@ This is a guide, not a full inventory.
   illustrations, all stored locally. Nothing is hotlinked;
   `docs/IMAGE_ASSET_SOURCES.md` records every source and licence. The hero is the
   owner-supplied AI composite already in `assets/source/` (landmarks, aeroplane,
-  one traveller); image generation was unavailable, so the two-traveller
-  reference shot was not produced in 1.9.0, 2.0.0 or 3.0.0.
+  one traveller); image generation was unavailable again in 3.1.0 (`Insufficient
+  credits`), so the two-traveller reference shot was not produced in 1.9.0, 2.0.0,
+  3.0.0 or 3.1.0. The caption and alt text always say it is an illustration.
   `countryPhoto(id)` returns `undefined` instead of a fallback; `regionPhoto(id)`
   does the same, so a region added without an asset renders a navy globe panel
   instead of borrowing another region's image. All seven current regions have
@@ -412,13 +429,18 @@ Recorded history:
 - `f4d2ddb` — 2.0.0 Design 2 restyle, Firebase Google sign-in, region photographs
 - `a262bb1` — **PR #6** merges `release/v2.0.0` into `main` (v2.0.0 shipped)
 - `b16adf4` — 2.0.0 deploy record and the 32/32 live audit
+- `5f9e850` — 3.0.0 country → work route → job layer
+- `f4fc7b4` — 3.0.0 final report and PR #7 record
+- `b80a832` — 3.1.0 reference hero, eight-destination row, stronger QA suite
+- `5554816` — **PR #7** merges `release/v3.0.0` into `main` (3.1.0 shipped)
 
 `main` is the default branch and auto-deploys to Vercel. `release/v2.0.0` was
 branched from `main` at `9a76c5e`; `backup/pre-2.0.0` keeps that commit.
 `release/v3.0.0` was branched from `main` at `b16adf4`; `backup/pre-3.0.0` keeps
-that one. `redesign/corporate-ui` still exists and is intentionally left
-unmerged. Git Credential Manager holds the token in Windows Credential Manager,
-so `git push` needs no token in the URL. `.git/config` contains no secret.
+that one, and the 3.1.0 work was added on top of it. `redesign/corporate-ui` still
+exists and is intentionally left unmerged. Git Credential Manager holds the token
+in Windows Credential Manager, so `git push` needs no token in the URL.
+`.git/config` contains no secret.
 
 Before any deployment change: `git status`, `git branch --show-current`,
 `git log -5 --oneline`, `git remote -v`.
@@ -436,16 +458,15 @@ browser and stores nothing.
 
 Still unverified or unfinished:
 
-- **Live deployment is verified for 2.0.0.** `npm run qa:live` passed 32/32
-  checks after the merge (PR #6, `a262bb1`): routes, the `/en/*` 308 redirects,
+- **Live deployment is verified for 3.1.0.** `npm run qa:live` passed 32/32
+  checks after the merge (PR #7, `5554816`): routes, the `/en/*` 308 redirects,
   English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers,
-  noindex coherence, `/profile/` noindex, `/community/` indexable, 228-URL
-  sitemap excluding `/profile/`, 123 crawled links, renders at 390 and 1440 px,
-  dark toggle, job-language filter and the two-language header menu. A separate
-  production read confirmed the `--d2-*` tokens in the live CSS, the visible
-  "Language" word, the four new region images and the disabled Google button.
-  **3.0.0 is not deployed yet** — it sits on `release/v3.0.0` awaiting preview
-  review and owner approval, and `qa:live` must be re-run after the merge.
+  noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL
+  sitemap excluding `/profile/`, 115 crawled links, renders at 390 and 1440 px,
+  dark toggle, job-language filter and the two-language header menu. Fifteen
+  production captures (home 1920/1440/390/375/360, Bengali, dark, country, route,
+  category, real job, jobs, guides, community) showed no overflow, no broken
+  image, no missing alt and no console error.
 - **Five countries have verified work routes; 56 do not.** Japan, Germany, South
   Korea, Canada and the United Kingdom were written from official portals opened
   on 2026-11-14. The other country pages say "work routes not verified yet" and

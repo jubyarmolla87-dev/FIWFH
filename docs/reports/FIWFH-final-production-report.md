@@ -1,0 +1,343 @@
+# FIWFH — চূড়ান্ত Development ও Production Release রিপোর্ট
+
+**প্রজেক্ট:** FIWFH — Free International Work Finding Helper
+**রিলিজ:** v3.1.0 (v3.0.0 কাজের উপর নির্মিত)
+**তারিখ:** ১৪ নভেম্বর ২০২৬
+**Production:** <https://fiwfh.vercel.app>
+**রিপোজিটরি:** <https://github.com/jubyarmolla87-dev/FIWFH>
+**Branch:** `release/v3.0.0` → `main`
+**PR:** #7
+
+> এই রিপোর্টের প্রতিটি সংখ্যা বাস্তবে চালানো কমান্ড ও ডিপ্লয় করা সাইট থেকে
+> নেওয়া। কোনো টেস্ট না চালিয়ে "pass" লেখা হয়নি, কোনো তথ্য, ছবি, চাকরি বা
+> সাফল্য বানিয়ে লেখা হয়নি।
+
+---
+
+## এক নজরে
+
+| বিষয় | ফলাফল |
+|---|---|
+| Unit tests | **90 / 90 pass** |
+| Astro check | **0 error, 0 warning, 0 hint** (82 ফাইল) |
+| Build | **279 page** |
+| Internal link check | **63,025 link, 0 problem** |
+| Visual QA (Chromium) | **190 render, 0 problem** (360–1920px, 10 width, 2 ভাষা, light+dark) |
+| Interaction QA | **64 / 64 check pass** |
+| Cross-browser QA | **66 render, 0 problem** (Chromium, Firefox, WebKit) |
+| Live QA | **32 / 32 check pass** |
+| Production page spot-check | **14 page + dark mode, 0 problem** |
+| Merge commit | `5554816fcf1c6c1cea15566cc32456fde84dcf7c` |
+| Production স্ট্যাটাস | **সফল, লাইভ** |
+
+---
+
+## A. Completed
+
+### A.1 Bug fixing (এই রিলিজে ধরা পড়া ও ঠিক করা)
+
+| # | সমস্যা | গুরুত্ব | সমাধান |
+|---|---|---|---|
+| 1 | Hero-র নতুন headline-এর পরে `home.heroTitleTail` খালি স্ট্রিং রয়ে যায়; `tests/i18n.test.mjs` খালি অনুবাদ ধরে ফেলে (১টি টেস্ট fail) | High | অব্যবহৃত `home.heroTitleTail` ও `home.heroKicker` key সম্পূর্ণ সরানো হয়েছে; টেস্ট আবার 90/90 |
+| 2 | `.hp-feature.is-violet` ও `.hp-feature.is-purple` — একই রঙের দুটি duplicate rule | Low | duplicate rule সরানো হয়েছে |
+| 3 | Hero ছবি পুরো প্রস্থ নিলেও `sizes` ছিল `58vw`, তাই ভুল WebP variant ডাউনলোড হচ্ছিল | Medium | `sizes="(min-width:1180px) 52vw, 100vw"` |
+| 4 | Search card hero-র উপরে `-46px` overlap করত; নতুন full-bleed ছবির নিচে সেটি ভুল দেখাত | Medium | `margin-top: 24px` (মোবাইলে 18px) |
+| 5 | `qa:visual` ইচ্ছাকৃত horizontal scroll strip-এর card-গুলোকে "viewport-এর বাইরে" ভুল রিপোর্ট করত (24 false problem) | Medium | scroll container-এর ভিতরের element exempt; তবে document নিজে viewport-এর চেয়ে চওড়া হলে আগের মতোই fail — ফল **190 render, 0 problem** |
+| 6 | 1536px ও 1920px width QA-তে ছিল না (brief-এ বাধ্যতামূলক) | Medium | `WIDTHS`-এ যোগ; নতুন 8টি screenshot |
+| 7 | Job filter-এর country/sector/verified/salary/clear-all/reset কোনো automated check ছিল না | Medium | `qa:interaction`-এ ১৩টি নতুন check |
+
+**যাচাই করা কিন্তু কোনো সমস্যা পাওয়া যায়নি:** header-এর ৮টি nav item, সব dropdown ও
+submenu destination, keyboard খোলা/বন্ধ, mobile panel, header search, language
+drawer (46 ভাষা), theme toggle ও persistence, country/sector/verified/salary
+filter, empty state, country → route → category → job লিংক চেইন, breadcrumb,
+official source link, DEMO badge (12), expired job লেবেল, apply শর্ত, `JobPosting`
+structured data (শুধু real job), canonical/hreflang/RSS, sitemap, console error,
+broken image, missing alt, horizontal overflow।
+
+### A.2 Homepage redesign ও Reference Image তুলনা
+
+Reference image-এর সঙ্গে মিল (বাস্তব, দাবি নয়):
+
+| Reference-এর অংশ | FIWFH-এ কী হয়েছে |
+|---|---|
+| দুই সারির header (উপরে logo/tagline/search/language/profile, নিচে rounded navy nav) | আগে থেকেই ছিল; ৮টি item, dropdown ও hierarchy অপরিবর্তিত, সব width-এ যাচাই করা |
+| Hero-র ডান দিক জুড়ে বড় ছবি, background-এর সঙ্গে মিশে যাওয়া | **নতুন:** ছবি এখন hero band-এর ডান **52%** জুড়ে absolute, বাঁ দিকে বড় concave curve — rounded card আর নেই |
+| বাঁ দিকে headline + description + ২টি CTA + trust | "Find Verified Foreign Jobs & Build **Your Global Career**"; brief-এর description; কমলা **Find Jobs Now** (briefcase + arrow) ও সাদা outline **Application Guide** (book) |
+| ৩টি trust item | Verified Sources (সবুজ shield), Bangladeshi-Friendly Guides (teal community), Free & Open for All (কমলা bolt) — রঙিন গোল icon |
+| ৫টি রঙিন কার্ড | Browse Jobs (সবুজ), Visa & Immigration (কমলা), Guides & Resources (নীল), Join Community (বেগুনি), Support FIWFH (গোলাপি) — centered, 46px গোল icon |
+| এক সারিতে ৮টি দেশের কার্ড | UAE, Saudi Arabia, Qatar, Malaysia, Singapore, Germany, Canada, UK — পতাকা, সংক্ষিপ্ত নাম, **শুধু বাস্তব** job count |
+| "View All Countries" | বর্ডারযুক্ত pill button, দেশের সূচি পেজে যায় |
+| নিচের feature strip, "Tools" menu, bell icon, ভুয়া "2,350+ Jobs" | **ইচ্ছাকৃতভাবে কপি করা হয়নি** |
+
+Hero-র ছবি: hero band-এর নিচ পর্যন্ত বিস্তৃত, caption এখন ছবির উপর translucent
+pill ("Illustration: AI-generated — not a specific person or employer."),
+1180px-এর নিচে ছবিটি 16:9 banner হিসেবে নিচে নামে এবং caption সাধারণ লাইনে যায়।
+
+### A.3 Header ও Navigation
+
+- ৮টি item অপরিবর্তিত: Home, Jobs, Countries, Guides, Visa & Migration, Resources, Community, About FIWFH।
+- সব dropdown/submenu-র নাম, ক্রম, destination ও hierarchy আগের মতোই; কোনো item যোগ, বাদ বা পুনর্বিন্যাস হয়নি।
+- `qa:interaction`: nav bar-এ ৮টি item, active section, keyboard-এ disclosure খোলা, Escape-এ বন্ধ, mobile panel-এ সব link + profile, header search → `/jobs/?q=…` — সব pass।
+- Reference-এর bell icon বা "Tools" যোগ করা হয়নি (owner-এর নির্দেশ)।
+
+### A.4 Hero
+
+- নতুন composition: full-bleed ডান ছবি, বাঁ দিকে বাঁকা edge, কোনো আলাদা card বা shadow নেই।
+- Copy column সর্বোচ্চ **520px**, তাই কোনো width-এ লেখা ছবির বাঁকা edge-এ ঢোকে না (QA-তে geometry যাচাই করা)।
+- 1180px-এ stack breakpoint; 1024/768-এ ছবি নিচে banner, মোবাইলে copy আগে।
+- Bengali headline-এর জন্য আলাদা font-size ও line-height।
+- ছবির alt দুই ভাষায়, caption দুই ভাষায়, `fetchpriority="high"`, `decoding="async"`, responsive `srcset` (640/960/1280/1671)।
+
+### A.5 পাঁচটি Feature Card
+
+- সব কার্ড centered: icon → title → short description; কোনো arrow নেই।
+- Hover/focus state, dark mode, reduced-motion respect করে।
+- **Support FIWFH** তথ্যমূলক কার্ড — কোনো donation button বা link নেই, বরং "NO DONATIONS" ট্যাগ ও লেখায় স্পষ্ট।
+- **Join Community** কার্ড `/community/` পেজে যায়, যেখানে WhatsApp/Telegram "Coming Soon"।
+
+### A.6 Country Destination Cards
+
+- Desktop-এ ৮টি কার্ড এক সারিতে (grid 8 column)।
+- প্রতিটি কার্ডে: নিজের দেশের ছবি, পতাকা, সংক্ষিপ্ত নাম, এবং **শুধুমাত্র বাস্তব** job count।
+- Canada-এ **3 jobs** (৩টি verified Canada Job Bank posting); বাকি ৭টিতে বাস্তব vacancy নেই বলে job সংখ্যার বদলে region নাম দেখানো হয় — **কোনো ভুয়া সংখ্যা নেই**।
+- 1180px-এর নিচে snap-scroll horizontal strip (132–148px কার্ড), partial card দেখিয়ে scroll বোঝানো হয়।
+- নিচে "Or start from a region" chip সারি (৭টি region, বাস্তব country সংখ্যা)।
+
+### A.7 Country → Work Route → Category → Job
+
+- ৯টি route registry অপরিবর্তিত: Japan (SSW, TITP), Germany (Ausbildung, Skilled Worker, FSJ, BFD), South Korea (EPS), Canada (TFWP), United Kingdom (Skilled Worker)।
+- **FSJ ও BFD** স্পষ্টভাবে "Volunteer service" — কাজ বা সাধারণ work visa নয়; পেজে ও warning-এ লেখা।
+- Country page: overview, work routes, route description, eligibility, related guides, official sources, এবং যেখানে route নেই সেখানে "Research required"।
+- Route page: route name, description, route type, eligibility, education, language, age (শুধু official source-এ থাকলে), visa/permit, application steps, job categories, specific jobs, official sources, warnings, last checked date।
+- Category page শুধু সেখানে তৈরি যেখানে বাস্তব job আছে (Canada TFWP-এর ৩টি) — খালি category page নেই।
+- বাকি **৫৬টি দেশে** "Work routes for this country are not verified yet" প্যানেল; অন্য দেশের visa system কপি করা হয়নি (Italy পেজে যাচাই করা)।
+- নতুন real job যোগ করা হয়নি; ৩টি real + ১২টি DEMO অপরিবর্তিত।
+
+### A.8 Country ও Region Image
+
+- **সব ৭টি region**-এর নিজস্ব CC0 ছবি আছে (Middle East, Europe, Asia, North America, Oceania, Africa, Latin America) — লোকাল WebP, alt ও attribution সহ।
+- **৬১টির মধ্যে ১১টি দেশের** নিজস্ব ছবি আছে; এক দেশের ছবি অন্য দেশে ব্যবহার করা হয়নি।
+- এই phase-এ নতুন দেশের ছবি যোগ করার চেষ্টা করা হয়েছে (Wikimedia Commons CC0 probe); উপযুক্ত ও নিশ্চিত-লাইসেন্স ছবি পাওয়া যায়নি, তাই **কোনো অনিশ্চিত ছবি যোগ করা হয়নি** — বিস্তারিত F.3-এ।
+
+### A.9 সব Page-এর Design Consistency
+
+- Homepage-এর visual language (navy + sky gradient, rounded card, navy heading, কমলা primary button) বাকি সব page-এ আগে থেকেই ছিল; নতুন hero শুধু homepage-এর জন্য, অন্য page-এ জোর করে বসানো হয়নি।
+- যাচাই করা page type: Homepage, Jobs, Job detail (demo + real), Country (route সহ ও research-required), Region, Work route, Route category, Sector, Guides index, Guide detail, Community, Profile, Verification, Contact, 404।
+- 190টি render-এ কোনো page-এ horizontal overflow, broken image, missing alt বা console error নেই।
+
+### A.10 UX ও Content Clarity
+
+- প্রথমবার আসা ব্যবহারকারী বোঝে: FIWFH কী, এজেন্সি নয়, কোন দেশ/route/চাকরি বেছে নেবে, কী কী লাগবে, কোথায় আবেদন করবে, এবং scam থেকে কীভাবে বাঁচবে।
+- Site-এ স্পষ্ট: FIWFH চাকরি দেয় না, visa guarantee করে না, কোনো application fee নেয় না; আবেদন original employer/official source-এ।
+- নতুন popup, modal, animation বা অপ্রয়োজনীয় filter যোগ করা হয়নি।
+- Empty state (job filter-এ শূন্য ফল), loading/disabled state (salary box currency না নিলে disabled + hint), error/404 page, এবং "no verified vacancy" state — সবই বাস্তব render-এ যাচাই করা।
+
+### A.11 Responsive
+
+- 1920, 1536, 1440, 1280, 1024, 768, 414, 390, 375, 360px — সব width-এ render (মোট 190)।
+- কোনো গুরুত্বপূর্ণ লেখা, icon বা button কাটা যায়নি; document কোথাও viewport-এর চেয়ে চওড়া নয়।
+- 1024/768-এ hero stack, 760-এ section head stack, 560-এ feature/sector এক কলাম, mobile-এ destination strip।
+
+### A.12 Language
+
+- English ডিফল্ট `/`, Bengali `/bn/`; browser language দেখে জোর করে Bengali করা হয় না।
+- কোনো mixed page নেই — `/bn/` পেজে nav, hero, button, footer সব বাংলা (production screenshot-এ যাচাই)।
+- Language control সবসময় লেবেলযুক্ত: English-এ "Language: English", Bengali-তে "ভাষা: বাংলা" (icon-only নয়; mixed-language এড়াতে বাংলা পেজে বাংলা শব্দ)।
+- 390/375/360px-এ header, language drawer, nav — সব যাচাই।
+- canonical, hreflang, sitemap, RSS অপরিবর্তিত ও লাইভে যাচাই করা।
+
+### A.13 SEO
+
+- Production-এ `robots: index, follow, max-image-preview:large`, preview bar নেই।
+- Sitemap **252 URL**, `/profile/` বাদ, `/community/` ও নতুন route/category পেজ অন্তর্ভুক্ত।
+- canonical/OG/hreflang সব `fiwfh.vercel.app` হোস্টে; `/en/*` → 308 permanent redirect।
+- `JobPosting` structured data শুধু সম্পূর্ণ, real, eligible job-এ; demo নয়।
+
+### A.14 Documentation
+
+- `CHANGELOG.md` — 3.1.0 এন্ট্রি।
+- `PROJECT_STATUS.md` — নতুন সংখ্যা ও অবস্থা।
+- `docs/TECHNICAL_LIMITATIONS.md` — v3.1.0 limitation সেকশন।
+- `docs/screenshots/QA_REPORT.md` — 190 render-এর টেবিল।
+- এই রিপোর্ট: `docs/reports/FIWFH-final-production-report.md`।
+
+---
+
+## B. Testing Results
+
+### B.1 Automated
+
+| কমান্ড | ফলাফল |
+|---|---|
+| `npm.cmd test` | **90 / 90 pass**, 0 fail |
+| `npm.cmd run check` | **0 error, 0 warning, 0 hint** (82 ফাইল) |
+| `npm.cmd run build` | **279 page** built, "Complete!" |
+| `npm.cmd run check:links` | 279 HTML, **63,025 internal link**, সব integrity check pass |
+| `npm.cmd run qa:visual` | **190 render, 0 problem** |
+| `npm.cmd run qa:interaction` | **64 / 64 check pass** |
+| `npm.cmd run qa:cross` | **66 render** (Chromium/Firefox/WebKit), 0 problem |
+| `npm.cmd run qa:live` | **32 / 32 check pass** (production) |
+
+> নোট: PowerShell-এ `npm run build`-এর exit code 1 দেখায়, কারণ Firebase
+> সম্পর্কিত একটি warning stderr-এ যায়; build নিজে "279 page(s) built" ও
+> "Complete!" বলে এবং `dist/` সম্পূর্ণ।
+
+### B.2 Visual QA (Chromium, 190 render)
+
+- Width: 360, 375, 390, 414, 768, 1024, 1280, 1440, **1536**, **1920**
+- ভাষা: English ও Bengali; theme: light (সব page) + dark (home, jobs, job detail, guide)
+- Page type: 19 (home, jobs, job detail demo/real, country, country-new, research-required country, route, route category, region, region-new, sector, guides, guide detail, guide-new, community, profile, verification, contact)
+- ফল: **horizontal overflow 0, broken image 0, missing alt 0, console error 0, failed request 0, contrast সব ≥ 4.5:1**
+
+### B.3 Interaction QA (64 check)
+
+Theme toggle (apply, persist, system preference, দুই ভাষায়), header language
+drawer (2 site language + 46 job language + flag + search + Escape + Bengali
+switch), language filter ও chip, homepage language card, country filter, sector
+filter, verified-only filter (demo লুকায়), salary range → empty state, empty-state
+reset, clear-all, reset button, Bengali filtered count, header search, ৮-item nav,
+keyboard disclosure, Escape, mobile panel — সব pass।
+
+### B.4 Cross-browser QA
+
+11টি route × 2 width (390, 1440) × 3 engine = **66 render**; Chromium, Firefox,
+WebKit — horizontal overflow, unloaded image, console error, failed request,
+missing h1 কোনোটি নেই।
+
+### B.5 Responsive ফল
+
+| Width | ফল |
+|---|---|
+| 1920 | hero full-bleed, copy 520px, ৮টি destination এক সারি, overflow নেই |
+| 1536 | একই, কোনো element কাটা নেই |
+| 1440 | reference composition, ৮টি কার্ড, trust এক লাইনে |
+| 1280 | একই, nav ও search ঠিক |
+| 1024 | hero stack, destination snap strip, search ২-সারি |
+| 768 | section head stack, ৩-কলাম feature grid, strip |
+| 390 / 375 / 360 | header, hero, search, feature, destination strip, job card, footer — কোনো overflow বা কাটা লেখা নেই |
+
+### B.6 Console, Image, Link
+
+- Console/JS error: **0** (190 local render + 15 production capture)
+- Broken image: **0**; alt ছাড়া image: **0**
+- Broken internal link: **0** (63,025 link); live crawl: **115 link resolve**
+- Production-এ preview bar নেই, `noindex` নেই, sitemap 200
+
+### B.7 Production Page যাচাই (লাইভ)
+
+`/`, `/bn/`, `/jobs/`, `/guides/`, `/community/`, `/countries/canada/`,
+`/countries/canada/routes/tfwp/`, `/countries/canada/routes/tfwp/food-service/`,
+`/jobs/canada-baker-bliss-gourmet/` — সব **200**, single h1, canonical ঠিক,
+broken image 0, overflow 0, console error 0। `/jobs/`-এ ১৫টি কার্ড, তার মধ্যে
+১২টি DEMO badge সহ।
+
+### B.8 Screenshot
+
+- Local sweep: `docs/screenshots/` (190টি render, `QA_REPORT.md` টেবিল সহ)
+- Production: `docs/screenshots/production/` — home 1920/1440/390/375/360,
+  home bn 1440/390, dark 1440, country, route, category, real job, jobs, guides,
+  community (প্রতিটির full-page সহ)
+
+---
+
+## C. Deployment Results
+
+| ধাপ | ফল |
+|---|---|
+| Branch | `release/v3.0.0` (v3.0.0 base + 3.1.0 commit) |
+| Release commit | `b80a832` — "feat: reference hero, eight-destination row and a stronger QA suite (3.1.0)" |
+| Push | `f4fc7b4..b80a832` → `origin/release/v3.0.0` |
+| PR | **#7** — 3 commit, +4,017 / −467, Vercel check **success** |
+| Merge | PR #7 → `main`, merge commit `5554816fcf1c6c1cea15566cc32456fde84dcf7c` |
+| Vercel Preview | build **success** (`https://fiwfh-git-release-v300-jubayer15.vercel.app`) — Vercel Deployment Protection (SSO) চালু, তাই preview-র ভিতরের content যাচাই করা যায়নি; কোনো bypass করা হয়নি |
+| Production deploy | merge-এর পর স্বয়ংক্রিয় build; ১৬:১৩ UTC-এ লাইভ সাইট নতুন বিল্ড দেখাতে শুরু করে |
+| Production URL | <https://fiwfh.vercel.app> |
+| Live QA | **32 / 32** pass |
+| Production spot-check | 14 page + dark mode, **0 problem** |
+| Production screenshot | `docs/screenshots/production/` |
+
+**Deployment blocker:** কোনোটি নেই। Preview-এর SSO protection একটি সীমাবদ্ধতা
+(নিচে F.4), ডিপ্লয়ের বাধা নয়।
+
+---
+
+## D. Deferred for Later (ইচ্ছাকৃতভাবে বাদ)
+
+এই তিনটি কাজ এই phase-এর scope-এর বাইরে ছিল এবং ইচ্ছাকৃতভাবে বাদ দেওয়া হয়েছে —
+কোনো bug বা ভুলে বাদ পড়েনি।
+
+1. **Firebase / Google Login** — Firebase project নেই, provider enable করা হয়নি,
+   credential চাওয়া হয়নি, কোনো fake login বানানো হয়নি। `Profile.astro`,
+   `auth-client.ts`, `firebase-config.ts` অপরিবর্তিত; সাইটে login সৎভাবে
+   "unconfigured/disabled" অবস্থায় আছে। Production-এ login কাজ করছে বলে দাবি করা
+   হয় না।
+2. **WhatsApp / Telegram / Community integration** — কোনো group, channel, invite
+   link বা fake Join button তৈরি করা হয়নি। `/community/` পেজ ও homepage কার্ড
+   "Coming Soon" অবস্থায় আছে।
+3. **Real Job Collection & Publication** — নতুন employer, salary, sponsorship
+   claim, apply link বা job publish করা হয়নি। ৩টি real + ১২টি DEMO job অপরিবর্তিত;
+   `ownerApproved`, verification level, DEMO/expired rule ও job schema অটুট।
+
+---
+
+## E. Pending Owner Information
+
+| বিষয় | Owner-এর কী দরকার |
+|---|---|
+| Firebase | একটি Firebase project, Google provider enable, web app config (apiKey, authDomain, projectId) — `.env.local`-এ রাখতে হবে, commit নয় |
+| Community | আসল WhatsApp/Telegram group বা channel-এর invite link; তারপর `src/data/community.ts`-এ URL যোগ করে "Coming Soon" সরানো যাবে |
+| Real jobs | যাচাই করা employer/source ও publication approval; প্রতিটি job-এর official apply link, deadline ও evidence |
+| Hero image | দুই traveller সহ licensed ছবি, অথবা image-generation credit — তাহলে reference-এর সঙ্গে শেষ visual gap-টাও বন্ধ হবে |
+| Country photos | বাকি ৫০টি দেশের জন্য licensed ছবি (অথবা অনুমোদিত source), নাহলে fallback panel-ই থাকবে |
+
+---
+
+## F. Limitations (সৎ সীমাবদ্ধতা)
+
+1. **Hero-তে একজন traveller, দুইজন নয়।** Reference-এ দুইজন প্রাপ্তবয়স্ক যাত্রী
+   আছে। এই phase-এ আবার image generation চেষ্টা করা হয়েছে, কিন্তু account-এ credit
+   না থাকায় (`Insufficient credits`) ব্যর্থ হয়েছে; licensed দুই-যাত্রীর ছবিও পাওয়া
+   যায়নি। তাই owner-এর দেওয়া এক-যাত্রীর AI composite রাখা হয়েছে। ছবিটি
+   illustration হিসেবে caption ও alt-এ স্পষ্টভাবে লেখা; এটি reference-এর হুবহু
+   copy নয়।
+2. **Hero ছবি AI-নির্মিত, বাস্তব মানুষের ছবি নয়।** Caption দুই ভাষায় বলে
+   "Illustration: AI-generated — not a specific person or employer." ছবি বদলালে
+   caption-ও বদলাতে হবে।
+3. **৬১টির মধ্যে ৫০টি দেশে নিজস্ব ছবি নেই।** ৭টি region ও ১১টি দেশের নিজস্ব CC0
+   ছবি আছে; বাকি দেশ fallback globe প্যানেল দেখায়। এই phase-এ Wikimedia Commons-এ
+   CC0 ছবি খোঁজা হয়েছে, কিন্তু ব্যবহারযোগ্য ও নিশ্চিত-লাইসেন্স ছবি মেলেনি;
+   সুন্দর বিকল্পগুলো CC BY-SA ছিল, যার জন্য কার্ডে on-page credit দরকার — তাই
+   কিছু যোগ করা হয়নি। এক দেশের ছবি অন্য দেশে বসানো হয়নি, কোনো URL বানানো হয়নি।
+4. **Vercel Preview SSO-protected।** Preview deployment সফল, কিন্তু এর ভিতরের
+   পেজ শুধু sign-in করা owner দেখতে পারেন; তাই preview-র content "verified" বলা
+   হয়নি। Production-এ একই commit যাচাই করা হয়েছে।
+5. **Google sign-in production-tested নয়।** Firebase project না থাকায় OAuth round
+   trip চালানো সম্ভব নয়; শুধু unconfigured state ও source-level guard যাচাই করা।
+6. **ভিসা/route তথ্য static snapshot।** প্রতিটি route-এ `lastCheckedAt` তারিখ আছে;
+   immigration authority থেকে কোনো live feed নেই, তাই কয়েক মাস পরে তথ্য পুরোনো হতে
+   পারে। পেজে official source link ও "check the latest figure" নোট আছে।
+7. **Real job মাত্র ৩টি।** বাকি ১২টি DEMO, স্পষ্ট badge সহ; production-এও DEMO_MODE
+   চালু, তাই এগুলো দেখা যায় — brief অনুযায়ীই রাখা হয়েছে।
+8. **Header পুনর্গঠন করা হয়নি।** দুই-সারির header reference-এর 구조-এর সঙ্গে আগেই
+   মিলত এবং ৮টি nav item/hierarchy test-এ locked; তাই এই রিলিজে শুধু hero, feature
+   card ও destination row redesign করা হয়েছে। Reference-এর bell icon ও "Tools"
+   menu ইচ্ছাকৃতভাবে যোগ করা হয়নি।
+9. **Lighthouse/performance score মাপা হয়নি।** ভুয়া performance সংখ্যা এড়াতে কোনো
+   score দাবি করা হচ্ছে না।
+10. **Real device ও screen reader test হয়নি।** QA সবই Playwright (Chromium,
+    Firefox, WebKit) — বাস্তব ফোন বা NVDA/VoiceOver দিয়ে যাচাই বাকি।
+11. **Bengali label:** "Language" শব্দটি English পেজে হুবহু আছে; Bengali পেজে
+    mixed-language এড়াতে "ভাষা" ব্যবহৃত — control সবসময় লেবেলযুক্ত, icon-only নয়।
+
+---
+
+## শেষ কথা
+
+এই রিলিজে FIWFH-এর homepage owner-এর reference-এর অনেক কাছাকাছি এসেছে, Country →
+Work Route → Category → Job সিস্টেম সম্পূর্ণ ও যাচাই করা, সব page-এ design ও
+responsive consistency বজায় আছে, এবং সাইটটি **সফলভাবে production-এ deploy হয়ে
+লাইভ যাচাই করা হয়েছে** — <https://fiwfh.vercel.app>।
+
+উপরের F সেকশনের সীমাবদ্ধতাগুলো (বিশেষত দুই-যাত্রীর hero ছবি, ৫০টি দেশের ছবি,
+Firebase login, community link ও নতুন real job) পরের phase-এ owner-এর input নিয়ে
+সম্পন্ন করার কাজ।
