@@ -1,11 +1,11 @@
 # FIWFH — চূড়ান্ত Development ও Production Release রিপোর্ট
 
 **প্রজেক্ট:** FIWFH — Free International Work Finding Helper
-**রিলিজ:** v3.2.1 (v3.2.0 রিলিজ + homepage quick-tools bar)
+**রিলিজ:** v3.3.0 (নতুন logo, পরিষ্কার hero ছবি, Apply Now, শান্ত surface)
 **তারিখ:** ১৫ নভেম্বর ২০২৬
 **Production:** <https://fiwfh.vercel.app>
 **রিপোজিটরি:** <https://github.com/jubyarmolla87-dev/FIWFH>
-**Branch:** `main` (কমিট `9156fdc`; কোড `e114b89`, screenshot `9156fdc`)
+**Branch:** `main` (কোড কমিট `6fe569c`)
 **PR:** — (সরাসরি `main`-এ push)
 
 > এই রিপোর্টের প্রতিটি সংখ্যা বাস্তবে চালানো কমান্ড ও ডিপ্লয় করা সাইট থেকে
@@ -18,16 +18,17 @@
 
 | বিষয় | ফলাফল |
 |---|---|
-| Unit tests | **90 / 90 pass** |
+| Unit tests | **93 / 93 pass** |
 | Astro check | **0 error, 0 warning, 0 hint** (82 ফাইল) |
 | Build | **279 page** |
-| Internal link check | **63,583 link, 0 problem** |
+| Internal link check | **63,593 link, 0 problem** |
 | Visual QA (Chromium) | **190 render, 0 problem** (360–1920px, 10 width, 2 ভাষা, light+dark) |
 | Interaction QA | **64 / 64 check pass** |
 | Cross-browser QA | **66 render + 33 homepage check, 0 problem** (Chromium, Firefox, WebKit) |
+| Apply Now QA | **54 / 54 check pass** (৩ real job + ১২ demo) |
 | Live QA | **32 / 32 check pass** |
 | Production capture | home 1440 + 390 (full-page সহ), `docs/screenshots/production/` |
-| সর্বশেষ কমিট | `9156fdc` |
+| সর্বশেষ কমিট | `6fe569c` |
 | Production স্ট্যাটাস | **সফল, লাইভ** |
 
 ---
@@ -84,6 +85,56 @@ commit `e114b89`):
 - Production screenshot আপডেট: `home-1440-full.png` ও `home-390-full.png` —
   bar-টি দেখা যাচ্ছে (desktop-এ এক সারি, mobile-এ এক কলাম)।
 - Deploy: `e114b89` (Vercel success) ও `9156fdc` (screenshot, Vercel success)।
+
+---
+
+## 0c. v3.3.0 — নতুন logo, পরিষ্কার hero ছবি, Apply Now
+
+Owner নতুন logo আর নতুন hero ছবি দিয়েছিলেন (`docs/new images/`)। দুটোই
+inspect করা হয়েছে এবং যেটা asset-এ নেই সেটা বানানো হয়নি — spec-এ লেখা
+"W-তে orange accent" ও "wordmark-এর উপরে বিমান" আসল logo-তে নেই, তাই
+artwork-কেই অনুসরণ করা হয়েছে।
+
+**Logo (`scripts/make-new-brand.mjs`):**
+- ২১৭২×৭২৪ PNG → border flood-fill দিয়ে সাদা background সরানো (globe-এর
+  ভিতরের সাদা grid line অটুট থাকে), তারপর trim।
+- header lockup = mark + divider + FIWFH + sub-line; gradient ribbon কাটা,
+  কারণ header ওই লাইনটাই আসল translated text হিসেবে দেখায়।
+- dark theme-এর জন্য wordmark পুরো light ink-এ re-ink করা (নীল halo নেই)।
+- full banner (`fiwfh-logo-full.png`) OG/footer-এর জন্য রাখা।
+- favicon/manifest/compact phone lockup এখন hand-authored vector mark
+  (`public/brand/fiwfh-mark.svg`) থেকে — নকল trace নয়, সরলীকরণ।
+
+**Header:** desktop-এ নতুন lockup; ≤559px-এ compact mark + "FIWFH" লেখা —
+আগের clipping (wordmark কেটে যাওয়া) আর নেই।
+
+**Hero ছবি:** দেওয়া ছবির বাঁ দিকে ~৪৭% জুড়ে AI gibberish headline,
+paragraph, fake logo আর দুটো fake button ছিল। Image edit/regenerate করা যায়নি
+(`Insufficient credits`), তাই crop করা হয়েছে — শুধু পরিষ্কার ডান অংশ
+(যাত্রী, টার্মিনাল, Departures সাইন, টাওয়ার) 480/640/886px WebP হিসেবে।
+পেজে কোনো লেখা ছবির ভিতর থেকে আসে না — সব HTML/CSS।
+
+**Hero layout:** search card feature card-এর নিচ থেকে hero-তে সরানো হয়েছে
+(একই কাজ করা GET form, একই `#hero-q`)। desktop-এ ছবি ৫০%, tablet-এ centered
+640px card, phone-এ 4:5 portrait crop — সব width-এ মানুষটি দেখা যায়।
+
+**Feature card:** পাঁচটা রঙিন কার্ড → সাদা surface + এক-একটা রঙিন icon।
+পেজে এখন একটাই visual hierarchy।
+
+**Apply Now (Phase 7):** ডেটা মডেলে `applicationUrl` আগেই ছিল এবং schema
+published real job-এর জন্য বাধ্যতামূলক। এই রিলিজে যোগ হয়েছে:
+- application panel-এর শেষে দ্বিতীয় Apply Now (instructions পড়ার জায়গাতেই)।
+- দুটোই `target="_blank" rel="noopener noreferrer nofollow"`, দুটোই গন্তব্যের
+  host দেখায় ("Opens: jobbank.gc.ca")।
+- demo/closed record-এ disabled control + সৎ ব্যাখ্যা।
+- নতুন `npm run qa:apply` — **৫৪/৫৪** check (৩ real job, ১২ demo)।
+
+**QA:** astro check 0/0/0 · unit test **93/93** · build 279 page ·
+link check **63,593** clean · qa:visual 190 clean · qa:interaction **64/64**
+(দুইবার) · qa:cross 66+33 clean · qa:apply **54/54** · live QA **32/32**।
+
+**Deploy:** `6fe569c` → Vercel success; production screenshot নতুন করে তোলা
+(`home-1440-full.png`, `home-390-full.png`)।
 
 ---
 
@@ -379,12 +430,12 @@ image 0, console error 0। এদের **১৫টি production capture** (�
 
 ## F. Limitations (সৎ সীমাবদ্ধতা)
 
-1. **Hero-তে একজন traveller, দুইজন নয়।** Reference-এ দুইজন প্রাপ্তবয়স্ক যাত্রী
-   আছে। এই phase-এ আবার image generation চেষ্টা করা হয়েছে, কিন্তু account-এ credit
-   না থাকায় (`Insufficient credits`) ব্যর্থ হয়েছে; licensed দুই-যাত্রীর ছবিও পাওয়া
-   যায়নি। তাই owner-এর দেওয়া এক-যাত্রীর AI composite রাখা হয়েছে। ছবিটি
-   illustration হিসেবে caption ও alt-এ স্পষ্টভাবে লেখা; এটি reference-এর হুবহু
-   copy নয়।
+1. **Hero ছবি crop করা, retouch নয়।** Owner-এর দেওয়া নতুন ছবির বাঁ দিকে ~৪৭%
+   জুড়ে AI gibberish headline, paragraph, fake logo ও দুটো fake button ছিল।
+   Image edit/regeneration এই account-এ সম্ভব নয় (`Insufficient credits`), তাই
+   বাঁ ৭৮০px কেটে শুধু পরিষ্কার ডান অংশ রাখা হয়েছে। ফলে **উড়ন্ত বিমানটি** আর
+   ফ্রেমে নেই (সেটি কাটা অংশে ছিল), আর "Departures" সাইনটি ছবির ভিতরের AI-লেখা
+   (পঠনযোগ্য ও সঠিক, কিন্তু site UI নয়)। কোনো পেজ-লেখা ছবি থেকে আসে না।
 2. **Hero ছবি AI-নির্মিত, বাস্তব মানুষের ছবি নয়।** Caption দুই ভাষায় বলে
    "Illustration: AI-generated — not a specific person or employer." ছবি বদলালে
    caption-ও বদলাতে হবে।

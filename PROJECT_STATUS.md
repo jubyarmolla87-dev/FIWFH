@@ -20,7 +20,7 @@
 | Interaction testing | ✅ 3.3.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
 | Cross-browser testing | ✅ 3.3.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Apply Now audit | ✅ 3.3.0: **54 / 54** checks (`npm run qa:apply`) — 3 real jobs with working, safe outbound links, 12 demo records with no link and an honest explanation |
-| Live deployment audit | ✅ 3.2.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
+| Live deployment audit | ✅ 3.3.0: `npm run qa:live` — **32 / 32** checks after the `6fe569c` deploy (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
@@ -44,7 +44,7 @@
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
 | Release branch (3.0.0 → 3.1.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); 3.0.0 work plus the 3.1.0 homepage/QA release; PR #7 |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | ✅ `https://fiwfh.vercel.app` — **3.2.0** production deployment (**PR #7**, merge `5554816`), live audit **32/32**, plus 15 production captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community) with 0 problems |
+| Live site | ✅ `https://fiwfh.vercel.app` — **3.3.0** production deployment (commit `6fe569c`), live audit **32/32**, plus production captures (home 1440/390 with full-page, country, route, category, real job, jobs, guides, community) with 0 problems |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
