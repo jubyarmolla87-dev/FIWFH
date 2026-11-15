@@ -1,11 +1,11 @@
 # FIWFH — চূড়ান্ত Development ও Production Release রিপোর্ট
 
 **প্রজেক্ট:** FIWFH — Free International Work Finding Helper
-**রিলিজ:** v3.2.0 (v3.1.0 কাজের উপর নির্মিত)
+**রিলিজ:** v3.2.1 (v3.2.0 রিলিজ + homepage quick-tools bar)
 **তারিখ:** ১৫ নভেম্বর ২০২৬
 **Production:** <https://fiwfh.vercel.app>
 **রিপোজিটরি:** <https://github.com/jubyarmolla87-dev/FIWFH>
-**Branch:** `main` (কমিট `e820986`)
+**Branch:** `main` (কমিট `9156fdc`; কোড `e114b89`, screenshot `9156fdc`)
 **PR:** — (সরাসরি `main`-এ push)
 
 > এই রিপোর্টের প্রতিটি সংখ্যা বাস্তবে চালানো কমান্ড ও ডিপ্লয় করা সাইট থেকে
@@ -27,7 +27,7 @@
 | Cross-browser QA | **66 render + 33 homepage check, 0 problem** (Chromium, Firefox, WebKit) |
 | Live QA | **32 / 32 check pass** |
 | Production capture | home 1440 + 390 (full-page সহ), `docs/screenshots/production/` |
-| সর্বশেষ কমিট | `e820986` |
+| সর্বশেষ কমিট | `9156fdc` |
 | Production স্ট্যাটাস | **সফল, লাইভ** |
 
 ---
@@ -55,6 +55,35 @@ Owner যে reference ছবি দিয়েছিলেন তার approv
   বাংলা আগের মতোই Hind Siliguri/Noto fallback।
 - **Mobile fix:** bell + search icon 560px-এর নিচে লুকানো — না হলে 390px-এ
   search icon logo-র উপর বসে যেত (মাপা: সারিতে ~417px দরকার ছিল)।
+
+---
+
+## 0b. v3.2.1 — homepage quick-tools bar
+
+Owner একটি WhatsApp স্ক্রিনশট দিয়ে জানান যে destination row-এর নিচের ৫টি
+quick-tools tile (Job Alert / Save Jobs / Cost Calculator / Verify & Avoid
+Scams / Job Insights) এখনো যোগ করা হয়নি। যোগ করা হয়েছে (`nav.hp-tools`,
+commit `e114b89`):
+
+| Tile | Link destination | Description-এ যা লেখা |
+|---|---|---|
+| Job Alert | `/community/` | "Join the update channels" — কোনো alert service নেই, তাই সত্যি বলা হয়েছে |
+| Save Jobs | `/profile/` | "Your FIWFH account" — saved-jobs storage নেই, তাই account-এ নেওয়া হয়েছে |
+| Cost Calculator | `/guides/01-official-cost-check/` | "Check the official costs" |
+| Verify & Avoid Scams | `/verified/` | "Learn how to stay safe" |
+| Job Insights | `/sectors/` | "Demand and salary by sector" |
+
+- নতুন i18n key: `home.toolAlert…toolInsights` (bn/en), নতুন SVG icon:
+  target/bookmark/calculator/chart (shield reuse)।
+- Icon tone: blue/pink/teal/green/purple, dark-theme variant সহ; hover-এ
+  tile সাদা।
+- Responsive: ≤1100px সারিতে ২টি tile (divider বন্ধ), ≤760px এক কলাম।
+- যাচাই: astro check 0/0/0, unit test 90/90, build 279 পেজ, link check
+  63,593 clean, qa:visual 190 render clean, qa:interaction 64/64,
+  cross-browser 33 homepage check 0 problem, live QA 32/32।
+- Production screenshot আপডেট: `home-1440-full.png` ও `home-390-full.png` —
+  bar-টি দেখা যাচ্ছে (desktop-এ এক সারি, mobile-এ এক কলাম)।
+- Deploy: `e114b89` (Vercel success) ও `9156fdc` (screenshot, Vercel success)।
 
 ---
 
@@ -374,10 +403,10 @@ image 0, console error 0। এদের **১৫টি production capture** (�
    পারে। পেজে official source link ও "check the latest figure" নোট আছে।
 7. **Real job মাত্র ৩টি।** বাকি ১২টি DEMO, স্পষ্ট badge সহ; production-এও DEMO_MODE
    চালু, তাই এগুলো দেখা যায় — brief অনুযায়ীই রাখা হয়েছে।
-8. **Header পুনর্গঠন করা হয়নি।** দুই-সারির header reference-এর 구조-এর সঙ্গে আগেই
-   মিলত এবং ৮টি nav item/hierarchy test-এ locked; তাই এই রিলিজে শুধু hero, feature
-   card ও destination row redesign করা হয়েছে। Reference-এর bell icon ও "Tools"
-   menu ইচ্ছাকৃতভাবে যোগ করা হয়নি।
+8. **Header redesign নয়, reference-অনুযায়ী rebuild (v3.2.0)।** v3.1.0-এ header
+   অপরিবর্তিত ছিল; v3.2.0-এ owner-এর reference অনুযায়ী PNG logo lockup, Tools
+   dropdown (8→7 destination) ও decorative bell যোগ করা হয়েছে — bell-টি
+   non-interactive `span`, কারণ বাস্তব alert system নেই।
 9. **Lighthouse/performance score মাপা হয়নি।** ভুয়া performance সংখ্যা এড়াতে কোনো
    score দাবি করা হচ্ছে না।
 10. **Real device ও screen reader test হয়নি।** QA সবই Playwright (Chromium,
@@ -396,4 +425,7 @@ responsive consistency বজায় আছে, এবং সাইটটি *
 
 উপরের F সেকশনের সীমাবদ্ধতাগুলো (বিশেষত দুই-যাত্রীর hero ছবি, ৫০টি দেশের ছবি,
 Firebase login, community link ও নতুন real job) পরের phase-এ owner-এর input নিয়ে
-সম্পন্ন করার কাজ।
+সম্পন্ন করার কাজ। v3.2.1-এ reference layout-এর শেষ missing অংশ — destination
+row-র নিচের ৫-tile quick-tools bar — যোগ হয়েছে; এখন homepage-এর দৃশ্যমান
+কাঠামো reference-এর সঙ্গে সম্পূর্ণ মিলে গেছে (শুধু ছবি-সংক্রান্ত সীমাবদ্ধতা
+F.1–F.3 বাকি)।
