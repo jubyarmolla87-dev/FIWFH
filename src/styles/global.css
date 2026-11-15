@@ -4181,6 +4181,15 @@ body.drawer-open {
     display: none;
   }
 
+  /* On a phone the row cannot carry logo + search + theme + language + menu
+     (measured: 390px needs ~417px). The search icon folds away; real search
+     forms remain on the jobs page and the homepage card. The two-class
+     selector is needed because the base `.header-icon-btn` rule comes later
+     in the file. */
+  .header-actions .header-search-btn {
+    display: none;
+  }
+
   .lang-switch {
     font-size: 0.7rem;
   }
