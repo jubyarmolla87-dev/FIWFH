@@ -1,12 +1,12 @@
 # FIWFH — চূড়ান্ত Development ও Production Release রিপোর্ট
 
 **প্রজেক্ট:** FIWFH — Free International Work Finding Helper
-**রিলিজ:** v3.1.0 (v3.0.0 কাজের উপর নির্মিত)
-**তারিখ:** ১৪ নভেম্বর ২০২৬
+**রিলিজ:** v3.2.0 (v3.1.0 কাজের উপর নির্মিত)
+**তারিখ:** ১৫ নভেম্বর ২০২৬
 **Production:** <https://fiwfh.vercel.app>
 **রিপোজিটরি:** <https://github.com/jubyarmolla87-dev/FIWFH>
-**Branch:** `release/v3.0.0` → `main`
-**PR:** #7
+**Branch:** `main` (কমিট `e820986`)
+**PR:** — (সরাসরি `main`-এ push)
 
 > এই রিপোর্টের প্রতিটি সংখ্যা বাস্তবে চালানো কমান্ড ও ডিপ্লয় করা সাইট থেকে
 > নেওয়া। কোনো টেস্ট না চালিয়ে "pass" লেখা হয়নি, কোনো তথ্য, ছবি, চাকরি বা
@@ -21,14 +21,40 @@
 | Unit tests | **90 / 90 pass** |
 | Astro check | **0 error, 0 warning, 0 hint** (82 ফাইল) |
 | Build | **279 page** |
-| Internal link check | **63,025 link, 0 problem** |
+| Internal link check | **63,583 link, 0 problem** |
 | Visual QA (Chromium) | **190 render, 0 problem** (360–1920px, 10 width, 2 ভাষা, light+dark) |
 | Interaction QA | **64 / 64 check pass** |
 | Cross-browser QA | **66 render + 33 homepage check, 0 problem** (Chromium, Firefox, WebKit) |
 | Live QA | **32 / 32 check pass** |
-| Production page spot-check | **14 page type × 2 width = 28 render**, 0 problem; 15 production capture |
-| Merge commit | `5554816fcf1c6c1cea15566cc32456fde84dcf7c` |
+| Production capture | home 1440 + 390 (full-page সহ), `docs/screenshots/production/` |
+| সর্বশেষ কমিট | `e820986` |
 | Production স্ট্যাটাস | **সফল, লাইভ** |
+
+---
+
+## 0. v3.2.0 — owner-এর reference layout v7 অনুযায়ী rebuild
+
+Owner যে reference ছবি দিয়েছিলেন তার approved v7 mockup অনুযায়ী পুরো homepage
+ও header নতুন করে সাজানো হয়েছে। কোনো চাকরি, সংখ্যা বা registry বদলায়নি —
+
+- **Header:** owner-এর PNG logo lockup (`public/brand/fiwfh-logo.png`,
+  background remove করে divider-এর আগে crop) + dark variant; divider ও
+  "Global Jobs for Bangladeshi Professionals" লাইনটি আসল translated text;
+  search এখন icon button যা আগের `#site-search` dialog খোলে (খালি
+  country/sector select আর URL-এ যায় না); decorative bell একটি
+  non-interactive `span`; nav 8 → **7 destination** (Visa & Migration +
+  Resources → "Tools" dropdown)।
+- **Homepage:** container 1400px; hero headline ~52px; purple gradient CTA;
+  trust labels বড়; owner-এর 886×408 ছবি 56% width + পাতলা arc line;
+  feature card-এর icon 34px (circle নেই); destination card বড় এবং সব সময়
+  derived count ("0 jobs" সহ); পুরনো stats band-এর জায়গায় destinations-এর
+  নিচে **five-figure strip** (3 verified jobs / 61 destinations / 11 guides /
+  16 job sectors / 5 language filters); তারপর region chips, তারপর search
+  card; 1180px-এর নিচে destination row-র জন্য functional scroll arrow।
+- **Font:** Poppins 400–800 latin self-hosted (`public/fonts/`, OFL সহ);
+  বাংলা আগের মতোই Hind Siliguri/Noto fallback।
+- **Mobile fix:** bell + search icon 560px-এর নিচে লুকানো — না হলে 390px-এ
+  search icon logo-র উপর বসে যেত (মাপা: সারিতে ~417px দরকার ছিল)।
 
 ---
 

@@ -2,6 +2,71 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.2.0] - 2026-11-15 — owner's reference layout v7: brand lockup, Tools nav, strip
+
+Released straight to `main` (commit `e820986`) and deployed to production.
+No job, employer, salary, visa rule or country registry entry changed — this
+release is presentation and navigation only, and every number shown is still
+derived from the registries.
+
+### Changed
+- **Header brand.** The owner-supplied PNG lockup (globe + FIWFH +
+  "Foreign International WorkFinder Hub", background removed, cropped before
+  the divider at x=719 of the 1224×154 original) is now the brand of record in
+  `public/brand/fiwfh-logo.png`, with a light-informed dark-theme twin
+  (`fiwfh-logo-dark.png`; the wordmark is re-inked light, the globe keeps its
+  colours). The divider and the one-line description ("Global Jobs for
+  Bangladeshi Professionals" / Bengali equivalent) are real translated text
+  beside the image, hidden below 1180px.
+- **Typography.** Poppins 400–800 (latin subset) is self-hosted in
+  `public/fonts/` with its OFL file; Bengali still renders in the
+  Hind Siliguri/Noto stack. `--font-en` is Poppins-first.
+- **Header search.** The always-visible `.header-search` form row is gone; the
+  search is an icon button that opens the same `#site-search` dialog phones
+  use. Empty "Any country/sector" selects in the dialog no longer reach the URL
+  as `country=&sector=`. Below 560px the icon folds away (the measured row
+  cannot fit logo + search + theme + language + menu at 390px); real search
+  forms remain on the jobs page and the homepage card.
+- **Navigation: 8 → 7 destinations.** Visa & Migration and Resources merge into
+  a "Tools" dropdown (`nav.tools`, icon: grid) placed between Guides and
+  Community, carrying the visa guides, the resources directory and the
+  safety pages — every child is a real page. The mobile panel, footer and
+  every QA script were updated in lockstep.
+- **Decorative bell.** The reference layout's alert bell is a non-interactive
+  `span` with a red dot (`aria-hidden`): no alert system exists, so it must not
+  look clickable. Hidden below 560px.
+- **Homepage (1400px container on `html[data-page="home"]`).**
+  - Hero: headline to `clamp(…, 3.25rem)` (~52px), the primary CTA is a purple
+    gradient pill (`.hp-hero-cta`, distinct from the site's blue `.btn-accent`),
+    trust labels enlarged, and the owner's 886×408 illustration renders at 56%
+    width with a thin arc echo outside the curved edge
+    (`hero-320/640/886.webp`; the 960/1280/1671 generations were deleted).
+  - Feature cards: icons drawn bare at 34px (no circle), cards ~132px tall.
+  - Destinations: larger cards with always-derived counts — a country with no
+    live listing now reads "0 jobs" instead of its region name.
+  - **Strip.** The old stats band is replaced by a five-figure strip under the
+    destinations: 3 verified jobs, 61 destinations, 11 guides, 16 job sectors,
+    5 quick language filters — bold number, label, one-line description.
+  - The search card moved below the strip (off the reference first screen);
+    region chips follow the strip.
+  - A functional scroll arrow appears next to the destination row below 1180px
+    only (at full width the row fits, so an arrow there would be dead).
+- **QA scripts** updated in lockstep: `qa-interaction.mjs` expects the seven
+  destinations and drives the dialog search (`[data-search-open]` →
+  `#site-search-q`); the i18n image test follows the new hero widths.
+
+### Fixed
+- Mobile header overlap: with the bell added, 390px could not fit the row and
+  the search icon sat on top of the logo (brand measured shrunk to 122px while
+  the image overflowed to 148px). The bell and the search icon now fold away
+  below 560px and the logo renders full-width.
+
+### Verified
+- `npm test` 90/90 · `astro check` 0/0/0 · build 279 pages · `check:links`
+  63,583 links clean · `qa:visual` 190 renders clean · `qa:interaction`
+  64/64 · `qa:cross` 66 renders + 33 homepage checks across Chromium/Firefox/
+  WebKit · `qa:live` 32/32 on production after deploy.
+
 ## [3.1.0] - 2026-11-14 — reference hero, eight-destination row, production release
 
 Released from `release/v3.0.0` on top of the 3.0.0 work (PR #7), merged to

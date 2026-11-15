@@ -82,7 +82,7 @@ npm run preview      # serve dist/
 | `npm run build` | **279 pages** |
 | `npm run check:links` | **63,025 links** across 279 files, 0 problems |
 | `npm run qa:visual` | **190 renders** (light + dark, 2 languages, 19 page types, 10 widths 360–1920), 0 problems |
-| `npm run qa:interaction` | **64 / 64 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, country/sector/verified/salary filters, clear-all, header nav: 8 destinations) |
+| `npm run qa:interaction` | **64 / 64 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, country/sector/verified/salary filters, clear-all, header nav: 7 destinations + dialog search via `[data-search-open]` → `#site-search-q`) |
 | `npm run qa:cross` | **66 renders + 33 homepage checks** in Chromium, Firefox and WebKit, 0 problems |
 | `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 3.1.0 deploy (PR #7, `5554816`) |
 | Production spot-check | 15 captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community), 0 problems |
@@ -283,9 +283,14 @@ This is a guide, not a full inventory.
   `--d2-*` values. The homepage's own rules stay in a scoped `<style>` block in
   `src/views/Home.astro` (`hp-` prefix, mapped onto the `--d2-*` tokens);
   `global.css` keeps only shared components.
-- **The logo is one SVG** (`public/brand/fiwfh-mark.svg`): deep-navy tile, white
-  globe, orange arrow. Favicon, Apple touch icon, manifest icons and the social
-  card are all generated from it. Do not reintroduce the 1.7.0 gradient badge.
+- **The logo is the owner's PNG lockup (3.2.0)** — `public/brand/fiwfh-logo.png`
+  (globe + FIWFH + "Foreign International WorkFinder Hub", background removed,
+  cropped before the divider) with a dark-theme twin (`fiwfh-logo-dark.png`,
+  wordmark re-inked light, globe untouched). The divider and the one-line
+  description beside it are real translated text (`brand.desc`), hidden below
+  1180px. The redrawn SVG mark (`fiwfh-mark.svg`, 1.8.0) still drives the footer
+  badge, favicon, Apple touch icon and web manifest. Do not reintroduce the
+  1.7.0 gradient badge.
 - **The homepage hero (v2.0.0) is a light white-to-sky wash** (`#ffffff →
   #f1f8fe → #e7f2fc` with two blue radial glows), a navy headline with a blue
   accent, and the travel photograph in a rounded white-ringed frame in the right
@@ -316,13 +321,33 @@ This is a guide, not a full inventory.
   elements inside a deliberate scroll container from its overflow check while
   still failing a document wider than the viewport. The five feature cards are
   centred with 46px circular icons.
-- **Header (v2.0.0) is two rows:** a white utility row (brand + tagline, global
-  search, theme, language, **My Profile**) and a **rounded navy bar inset from the
-  page edges** with Home, Jobs, Countries, Guides, Visa & Migration, Resources,
-  Community, About FIWFH. Each navy item has an icon, one active indicator (a
-  solid blue pill) and, where several real pages sit behind it, a
-  keyboard-accessible `<details>` panel with a blue top edge. Below 1024 px the
-  bar becomes the mobile panel.
+- **3.2.0 follows the approved v7 mockup end to end.** Poppins is self-hosted
+  (`public/fonts/`, OFL included). The homepage container widens to **1400px**
+  via `html[data-page="home"] { --container: 1400px }`. The hero headline tops
+  out near 52px, the primary CTA is a **purple gradient pill** (`.hp-hero-cta`,
+  deliberately not `.btn-accent`, which other pages still use), trust labels are
+  enlarged, and the owner's **886×408** illustration renders at **56%** width
+  with a thin arc echo outside the curved edge; sources are `hero-320/640/886`
+  (the 960/1280/1671 generations were deleted). Feature icons are drawn bare at
+  34px. Destination cards are larger and always print a derived count — a
+  country with no live listing reads "0 jobs". The old stats band is replaced by
+  a **five-figure strip** under the destinations (3 verified jobs / 61
+  destinations / 11 guides / 16 job sectors / 5 quick language filters, from
+  `home.strip*` keys with `{n}` replaced at the call site), region chips follow,
+  and the search card sits after the strip. A functional scroll arrow exists
+  next to the destination row **below 1180px only** — at full width the row
+  fits, so an arrow there would be a dead control. `qa-interaction` expects the
+  **seven** destinations and drives the dialog search.
+- **Header (3.2.0) is two rows:** a white utility row (owner PNG lockup +
+  divider + translated one-line description, search **icon** that opens the
+  `#site-search` dialog, theme, language, decorative bell `span`, **My
+  Profile**) and a **rounded navy bar inset from the page edges** with Home,
+  Jobs, Countries, Guides, Tools, Community, About FIWFH — Visa & Migration and
+  Resources merged into the Tools dropdown, every child a real page. Each navy
+  item has an icon, one active indicator (a solid blue pill) and, where several
+  real pages sit behind it, a keyboard-accessible `<details>` panel with a blue
+  top edge. Below 1024 px the bar becomes the mobile panel; below 560 px the
+  bell and the search icon fold away (the 390px row cannot fit them — measured).
 - **The language trigger always shows the word "Language"** (`Language: English`
   / `ভাষা: বাংলা`). On phones only `.lang-menu-current`, `.lang-menu-sep` and
   `.lang-menu-chevron` are hidden; the label and the word stay. Verified at 390,

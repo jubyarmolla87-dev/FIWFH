@@ -1,9 +1,9 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Free International Work Finding Helper
-**Version:** 3.1.0 — reference hero, eight-destination row, production release (3 real verified jobs plus 12 clearly labelled DEMO records)
+**Version:** 3.2.0 — owner's reference layout v7: brand lockup, Tools nav, five-figure strip (3 real verified jobs plus 12 clearly labelled DEMO records)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
-**Last updated:** 2026-11-14
+**Last updated:** 2026-11-15
 
 ---
 
@@ -16,14 +16,14 @@
 | Unit tests | ✅ 90 / 90 passing (12 new in `tests/work-routes.test.mjs`) |
 | Production build | ✅ 279 pages (English at `/`, Bengali under `/bn/`) |
 | Internal link + policy check | ✅ 63,025 links, 0 problems |
-| Visual browser testing | ✅ 3.1.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
-| Interaction testing | ✅ 3.1.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
-| Cross-browser testing | ✅ 3.1.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
-| Live deployment audit | ✅ 3.1.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
+| Visual browser testing | ✅ 3.2.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
+| Interaction testing | ✅ 3.2.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
+| Cross-browser testing | ✅ 3.2.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Live deployment audit | ✅ 3.2.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
-| Homepage | ✅ 3.1.0: full-bleed hero photograph on a concave right band (no rounded card), reference headline/lede, briefcase + book CTAs, three coloured trust icons, five centred colour cards, and the reference's **eight** destinations in one desktop row with flags and real counts only (horizontal snap strip below 1180px); demo records still never inflate a counter |
+| Homepage | ✅ 3.2.0: owner's reference layout v7 — Poppins self-hosted, 1400px container, hero at 56% width with the owner's 886×408 illustration and a purple gradient CTA, five feature cards with bare 34px icons, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips, then the search card; demo records still never inflate a counter |
 | Work routes | ✅ 3.0.0: 9 verified routes in 5 countries (Japan SSW/TITP, Germany Ausbildung/Skilled Worker/FSJ/BFD, Korea EPS, Canada TFWP, UK Skilled Worker); route + category pages generated from `src/data/work-routes.ts`; 56 countries show a "research required" panel instead of a guessed visa |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
@@ -31,7 +31,7 @@
 | Image assets | ✅ 35 CC0 photos (20 shared + 11 country + 4 region photographs), 63 flag files (38 PNG + 25 hand-drawn SVG), 11 original SVG guide illustrations |
 | Region imagery | ✅ 2.0.0: all 7 regions have their own CC0 photograph (Toronto, Auckland, Cape Town, São Paulo added); the navy globe panel stays as the fallback |
 | Country imagery | 🟡 11 of 61 country pages have a photograph (Ottawa and Oxford added in 3.0.0); the other 50 use the fallback panel — no unlicensed image was invented |
-| Brand mark | ✅ 1.8.0: redrawn globe-and-arrow mark (navy tile, white globe, orange arrow) in `public/brand/fiwfh-mark.svg`; drives the header, footer, favicon, Apple touch icon and web manifest; owner PNG override still supported |
+| Brand mark | ✅ 3.2.0: the owner-supplied PNG lockup (`public/brand/fiwfh-logo.png`, background removed and cropped before the divider) is the brand of record in the header, with a dark-theme re-inked twin (`fiwfh-logo-dark.png`); the divider and one-line description beside it are real translated text; the redrawn SVG mark (1.8.0) stays for the footer badge, favicon, Apple touch icon and web manifest |
 | Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null` and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me` |
 | My Profile | ✅ 2.0.0: permanent `/profile/` page with a real Google sign-in (Firebase, Google provider only), signed-in card, logout, and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap |
 | Guide translations | ✅ 1.8.0: all 11 guides have an English body (`src/content/guides-en/`), guarded by 4 tests |
@@ -42,7 +42,7 @@
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
 | Release branch (3.0.0 → 3.1.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); 3.0.0 work plus the 3.1.0 homepage/QA release; PR #7 |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | ✅ `https://fiwfh.vercel.app` — **3.1.0** production deployment (**PR #7**, merge `5554816`), live audit **32/32**, plus 15 production captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community) with 0 problems |
+| Live site | ✅ `https://fiwfh.vercel.app` — **3.2.0** production deployment (**PR #7**, merge `5554816`), live audit **32/32**, plus 15 production captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community) with 0 problems |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |

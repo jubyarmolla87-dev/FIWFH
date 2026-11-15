@@ -75,6 +75,24 @@ before returning that data — hiding a control in the browser is not security.
   build inspections. The owner must run the eight-step check in
   `docs/AUTH_SETUP.md` §7 before the feature is called working.
 
+## v3.2.0-specific limitations
+
+- **The header search icon does not exist below 560px.** The phone row was
+  measured (390px viewport needs ~417px for logo + search + theme + language +
+  menu), so the icon folds away and real search forms remain on the jobs page
+  and the homepage card. The `#site-search` dialog itself still exists at every
+  width; only its trigger is absent on phones.
+- **The bell is decorative by decision.** No alert or notification system
+  exists, so the bell is a non-interactive `span` with `aria-hidden` — never
+  convert it to a button without building the system behind it first.
+- **The hero is still the owner's 886×408 illustration, used as-is.** The
+  reference's exact two-traveller composition was never produced (image
+  generation had no credits); the illustration is displayed without edits at
+  natural width, and the caption still says it is an AI illustration.
+- **Destination counts print "0 jobs" honestly.** Cards derive counts from the
+  published records; a country with no live listing shows zero rather than a
+  region name. Adding demo records will not change these numbers.
+
 ## v3.1.0-specific limitations
 
 - **The hero still shows one traveller, not two.** The reference asks for two
@@ -97,10 +115,11 @@ before returning that data — hiding a control in the browser is not security.
   the responsive pattern the brief allows; the QA overflow check therefore
   exempts elements inside a deliberate scroll container while still failing any
   document that grows wider than the viewport.
-- **The header was audited, not restructured.** The two-row header (utility row
-  + navy navigation) already matched the reference's structure, and the eight
-  destinations, dropdowns, order and hierarchy are locked by tests. Only the
-  hero, feature cards and destination row were redesigned in this release.
+- **The header was restructured to the reference's seven destinations.** The
+  two-row header keeps its shape (utility row + navy navigation), but Visa &
+  Migration and Resources merged into a "Tools" dropdown (8 → 7 items) and the
+  always-visible search form became an icon + dialog. The seven items, their
+  order and the dropdown children are locked by `qa-interaction`.
 - **Firebase, community links and job data are untouched.** See the deferred
   list in `docs/reports/FIWFH-final-production-report.md` §D.
 
