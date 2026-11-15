@@ -15,6 +15,44 @@
 
 /* ------------------------------------------------------------- 1. tokens */
 
+/* Poppins, self-hosted from public/fonts/ (SIL OFL, see Poppins-OFL.txt).
+   Latin subset only: Bengali text falls through to the --font-bn stack. */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/poppins-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/poppins-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/poppins-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/poppins-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/poppins-800-latin.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
 
@@ -156,9 +194,16 @@
   /* type ----------------------------------------------------------- */
   --font-bn: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "SolaimanLipi",
     "Kalpurush", sans-serif;
-  --font-en: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    sans-serif;
+  --font-en: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   --font: var(--font-en), var(--font-bn);
+}
+
+/* The homepage follows the reference layout, which is wider than the rest of
+   the site: one token swap widens the header rows and every homepage block
+   together, while the other pages keep the editorial 1180px measure. */
+html[data-page="home"] {
+  --container: 1400px;
 }
 
 /* --------------------------------------------------------- 1b. dark theme */
@@ -496,13 +541,70 @@ main {
 }
 
 /* A dropped-in PNG logo must keep its own aspect ratio: height is fixed and
-   width follows, so it can never be stretched. */
+   width follows, so it can never be stretched. The owner-supplied lockup ships
+   in a light and a dark inked variant; the theme swaps the file, the artwork
+   itself never changes. */
 .brand-logo-img {
   width: auto;
-  height: 42px;
-  max-width: 200px;
+  height: 44px;
+  max-width: 250px;
   object-fit: contain;
   flex: 0 0 auto;
+}
+
+.brand-logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .brand-logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand-logo-dark {
+  display: block;
+}
+
+/* The reference layout separates the wordmark from its one-line description
+   with a thin rule; both are real, translated text next to the logo image. */
+.brand-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 40px;
+  background: var(--line-strong);
+}
+
+.brand-tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* Decorative job-alert bell from the reference layout. It is intentionally not
+   a button: there is no alert system behind it yet, so it must not look or
+   behave clickable. */
+.header-bell {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--blue-ink);
+}
+
+.header-bell .header-bell-dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid var(--surface);
 }
 
 /* --- global search in the white row ------------------------------------- */
@@ -4068,7 +4170,8 @@ body.drawer-open {
     font-size: 1.04rem;
   }
 
-  .brand-sub {
+  .brand-divider,
+  .brand-tagline {
     display: none;
   }
 
@@ -4420,16 +4523,8 @@ body.drawer-open {
     display: block;
   }
 
-  .header-search {
-    display: flex;
-  }
-
-  /* The dialog trigger is redundant once the field itself is on screen; the
-     two-class selector beats the later `.header-icon-btn` rule. */
-  .header-actions .header-search-btn {
-    display: none;
-  }
-
+  /* The reference header shows only a search icon; the field opens as a dialog
+     (the same dialog phones use), so the always-visible form row is gone. */
   .menu-toggle {
     display: none;
   }
@@ -4478,11 +4573,8 @@ body.drawer-open {
     font-size: 0.8rem;
   }
 
-  .header-search {
-    max-width: 340px;
-  }
-
-  .brand-sub {
+  .brand-divider,
+  .brand-tagline {
     display: none;
   }
 }

@@ -1,16 +1,18 @@
 ---
 /**
- * Homepage, v1.9.0.
+ * Homepage, v3.2.0.
  *
- * The page is built as a landing page, in this order: what this is, what you
- * can do here, the numbers, where to go first, how the process works, then the
- * editorial sections (latest jobs, sectors, guides, visa resources,
+ * The page follows the owner's approved reference layout, in this order: hero
+ * (copy + owner illustration), five quick-link cards, the destination row, the
+ * five-figure strip, region chips, the search card, then the editorial
+ * sections (how it works, latest jobs, sectors, guides, visa resources,
  * verification, community).
  *
  * Every number is derived from the registries or the published content
  * collection — no marketing figures, no visitor counts, no testimonials. The
- * job count excludes demo fixtures, so the band never inflates vacancies.
- * Demo records stay labelled as demo wherever they appear.
+ * job count excludes demo fixtures, so cards and the strip never inflate
+ * vacancies; a country with no listing reads "0 jobs". Demo records stay
+ * labelled as demo wherever they appear.
  *
  * Styles live in this file, scoped to the homepage, so the global stylesheet
  * keeps only the shared components. The class prefix is `hp-`.
@@ -201,16 +203,6 @@ const features = [
   },
 ];
 
-/* ------------------------------------------------------------------ stats */
-
-const stats = [
-  { value: String(officialJobs.length), label: t(lang, 'home.statsJobs') },
-  { value: String(COUNTRIES.length), label: t(lang, 'home.statsCountries') },
-  { value: String(guideCount), label: t(lang, 'home.statsGuides') },
-  { value: String(SECTORS.length), label: t(lang, 'home.statsSectors') },
-  { value: null, label: t(lang, 'home.statsNoFee') },
-];
-
 /* ---------------------------------------------------- popular countries */
 
 /* The eight destinations in the reference layout, in its order. All eight have
@@ -392,7 +384,7 @@ const languageCards =
           <p class="hp-lede">{t(lang, 'home.heroLede')}</p>
 
           <div class="hp-hero-actions">
-            <a class="btn btn-accent btn-lg" href={link('jobs')}>
+            <a class="hp-hero-cta" href={link('jobs')}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.briefcase} />
               {t(lang, 'home.heroCtaJobs')}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.arrow} />
@@ -420,11 +412,11 @@ const languageCards =
 
       <figure class="hp-hero-media">
         <img
-          src="/images/hero/hero-960.webp"
-          srcset="/images/hero/hero-640.webp 640w, /images/hero/hero-960.webp 960w, /images/hero/hero-1280.webp 1280w, /images/hero/hero-1671.webp 1671w"
-          sizes="(min-width: 1180px) 52vw, 100vw"
-          width="1671"
-          height="941"
+          src="/images/hero/hero-640.webp"
+          srcset="/images/hero/hero-640.webp 640w, /images/hero/hero-886.webp 886w"
+          sizes="(min-width: 1180px) 56vw, 100vw"
+          width="886"
+          height="408"
           alt={L(
             'ব্যাগ কাঁধে এক তরুণ যাত্রী, পেছনে বিশ্বের কয়েকটি পরিচিত শহরের স্কাইলাইন ও উড়ন্ত বিমান।',
             'A young traveller with a backpack, with world city skylines and an aeroplane behind him.',
@@ -437,43 +429,7 @@ const languageCards =
     </div>
   </section>
 
-  <!-- ----------------------------------------------------------- search -->
   <div class="container">
-    <section class="hp-search-card" aria-labelledby="home-search-title">
-      <h2 id="home-search-title" class="visually-hidden">{t(lang, 'home.searchTitle')}</h2>
-      <form class="hp-search" action={searchAction} method="get" role="search">
-        <div class="hp-search-field">
-          <label class="visually-hidden" for="hero-q">{t(lang, 'home.searchLabel')}</label>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
-          <input
-            id="hero-q"
-            type="search"
-            name="q"
-            placeholder={t(lang, 'home.heroSearchPlaceholder')}
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hp-search-select">
-          <label class="visually-hidden" for="hero-sector">{t(lang, 'home.heroCategory')}</label>
-          <select id="hero-sector" name="sector">
-            <option value="">{t(lang, 'home.heroAllCategories')}</option>
-            {SECTORS.map((s) => <option value={s.id}>{name(s)}</option>)}
-          </select>
-        </div>
-
-        <button class="hp-search-btn" type="submit">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
-          {t(lang, 'common.search')}
-        </button>
-      </form>
-
-      <div class="hp-chips">
-        <span>{t(lang, 'home.heroChips')}:</span>
-        {chips.map((chip) => <a class="chip" href={chip.href}>{chip.label}</a>)}
-      </div>
-    </section>
-
     <!-- ------------------------------------------------------- features -->
     <section class="hp-features" aria-labelledby="features-title">
       <h2 id="features-title" class="visually-hidden">{t(lang, 'home.quickTitle')}</h2>
@@ -502,33 +458,7 @@ const languageCards =
         }
       </div>
     </section>
-  </div>
 
-  <!-- ---------------------------------------------------------- stats -->
-  <section class="hp-stats" aria-labelledby="stats-title">
-    <div class="container">
-      <h2 id="stats-title" class="visually-hidden">{t(lang, 'home.statsLabel')}</h2>
-      <div class="hp-stats-grid" role="list">
-        {
-          stats.map((stat) => (
-            <div class="hp-stat" role="listitem">
-              {stat.value ? (
-                <strong>{stat.value}</strong>
-              ) : (
-                <strong class="hp-stat-check" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" set:html={ICONS.check} />
-                </strong>
-              )}
-              <span>{stat.label}</span>
-            </div>
-          ))
-        }
-      </div>
-      <p class="hp-stats-note">{t(lang, 'home.statsNote')}</p>
-    </div>
-  </section>
-
-  <div class="container">
     <!-- ------------------------------------------------- popular countries -->
     <section class="hp-section hp-dest" aria-labelledby="countries-title">
       <div class="hp-section-head">
@@ -582,8 +512,10 @@ const languageCards =
                   />
                   <strong>{country.shortName}</strong>
                 </span>
+                {/* The count is always derived from the published records, so a
+                    country with no listing reads "0 jobs" rather than pretending. */}
                 <span class:list={['hp-country-meta', country.jobs > 0 && 'is-count']}>
-                  {country.jobs > 0 ? countLabel(lang, country.jobs, 'job') : country.regionName}
+                  {countLabel(lang, country.jobs, 'job')}
                 </span>
               </span>
             </a>
@@ -591,18 +523,114 @@ const languageCards =
         }
       </div>
 
-      <div class="hp-region-row">
-        <span>{t(lang, 'home.regionsLede')}:</span>
-        {
-          regionCards.map((region) => (
-            <a class="chip" href={link(`regions/${region.id}`)}>
-              {name(region)}
-              <span class="hp-region-count">{countLabel(lang, region.countries, 'country')}</span>
-            </a>
-          ))
-        }
+      {/* Below 1180px the eight cards become a swipeable strip; this button does
+          the same job for keyboard and pointer users. At full width the grid
+          fits without scrolling, so the button does not exist there. */}
+      <button
+        class="hp-dest-scroll"
+        type="button"
+        data-dest-scroll
+        aria-label={L('গন্তব্যের তালিকা স্ক্রল করুন', 'Scroll the destination list')}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.arrow} />
+      </button>
+    </section>
+
+    <!-- ---------------------------------------------------------- strip -->
+    <section class="hp-strip" aria-labelledby="strip-title">
+      <h2 id="strip-title" class="visually-hidden">{t(lang, 'home.statsLabel')}</h2>
+      <div class="hp-strip-grid" role="list">
+        <div class="hp-strip-item" role="listitem">
+          <strong>{officialJobs.length}</strong>
+          <span class="hp-strip-copy">
+            <span class="hp-strip-label">{t(lang, 'home.stripJobs')}</span>
+            <span class="hp-strip-text">{t(lang, 'home.stripJobsText')}</span>
+          </span>
+        </div>
+        <div class="hp-strip-item" role="listitem">
+          <strong>{COUNTRIES.length}</strong>
+          <span class="hp-strip-copy">
+            <span class="hp-strip-label">{t(lang, 'home.stripDest')}</span>
+            <span class="hp-strip-text">
+              {t(lang, 'home.stripDestText').replace('{n}', String(COUNTRIES.length))}
+            </span>
+          </span>
+        </div>
+        <div class="hp-strip-item" role="listitem">
+          <strong>{guideCount}</strong>
+          <span class="hp-strip-copy">
+            <span class="hp-strip-label">{t(lang, 'home.stripGuides')}</span>
+            <span class="hp-strip-text">{t(lang, 'home.stripGuidesText')}</span>
+          </span>
+        </div>
+        <div class="hp-strip-item" role="listitem">
+          <strong>{SECTORS.length}</strong>
+          <span class="hp-strip-copy">
+            <span class="hp-strip-label">{t(lang, 'home.stripSectors')}</span>
+            <span class="hp-strip-text">{t(lang, 'home.stripSectorsText')}</span>
+          </span>
+        </div>
+        <div class="hp-strip-item" role="listitem">
+          <strong>{languageCards.length}</strong>
+          <span class="hp-strip-copy">
+            <span class="hp-strip-label">{t(lang, 'home.stripLanguages')}</span>
+            <span class="hp-strip-text">{t(lang, 'home.stripLanguagesText')}</span>
+          </span>
+        </div>
       </div>
     </section>
+
+    <!-- ------------------------------------------------------- region chips -->
+    <div class="hp-region-row">
+      <span>{t(lang, 'home.regionsLede')}:</span>
+      {
+        regionCards.map((region) => (
+          <a class="chip" href={link(`regions/${region.id}`)}>
+            {name(region)}
+            <span class="hp-region-count">{countLabel(lang, region.countries, 'country')}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- ------------------------------------------------------------- search -->
+    <section class="hp-search-card" aria-labelledby="home-search-title">
+      <h2 id="home-search-title" class="visually-hidden">{t(lang, 'home.searchTitle')}</h2>
+      <form class="hp-search" action={searchAction} method="get" role="search">
+        <div class="hp-search-field">
+          <label class="visually-hidden" for="hero-q">{t(lang, 'home.searchLabel')}</label>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
+          <input
+            id="hero-q"
+            type="search"
+            name="q"
+            placeholder={t(lang, 'home.heroSearchPlaceholder')}
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="hp-search-select">
+          <label class="visually-hidden" for="hero-sector">{t(lang, 'home.heroCategory')}</label>
+          <select id="hero-sector" name="sector">
+            <option value="">{t(lang, 'home.heroAllCategories')}</option>
+            {SECTORS.map((s) => <option value={s.id}>{name(s)}</option>)}
+          </select>
+        </div>
+
+        <button class="hp-search-btn" type="submit">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
+          {t(lang, 'common.search')}
+        </button>
+      </form>
+
+      <div class="hp-chips">
+        <span>{t(lang, 'home.heroChips')}:</span>
+        {chips.map((chip) => <a class="chip" href={chip.href}>{chip.label}</a>)}
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
 
     <!-- ---------------------------------------------------- how it works -->
     <section class="hp-section" aria-labelledby="how-title">
@@ -906,16 +934,16 @@ const languageCards =
     width: 100%;
   }
 
-  /* Narrower than the old copy column: the photograph now owns the right half,
-     so the headline has to stay clear of its curved edge at every width. */
+  /* Narrower than the old copy column: the photograph now owns the right side
+     (56%), so the headline has to stay clear of its curved edge at every width. */
   .hp-hero-copy {
-    max-width: 520px;
+    max-width: 500px;
   }
 
   .hp-hero h1 {
     margin: 0;
-    font-size: clamp(1.95rem, 3vw, 2.9rem);
-    line-height: 1.1;
+    font-size: clamp(2.15rem, 3.4vw, 3.25rem);
+    line-height: 1.12;
     letter-spacing: -0.02em;
     color: var(--d2-navy);
     font-weight: 800;
@@ -930,14 +958,14 @@ const languageCards =
   /* Bengali sets wider at the same size, so it gets its own step down and a
      looser line height. */
   :global(html[lang="bn"]) .hp-hero h1 {
-    font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+    font-size: clamp(1.8rem, 2.9vw, 2.7rem);
     line-height: 1.28;
   }
 
   .hp-lede {
-    margin: 16px 0 0;
+    margin: 18px 0 0;
     max-width: 48ch;
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.7;
     color: var(--muted-strong);
   }
@@ -945,8 +973,8 @@ const languageCards =
   .hp-hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
+    gap: 12px;
+    margin-top: 28px;
   }
 
   .hp-hero-actions .btn {
@@ -955,11 +983,41 @@ const languageCards =
     gap: 9px;
   }
 
+  /* The primary hero action in the reference is a purple gradient pill, distinct
+     from the site's blue accent button (which other pages still use). */
+  .hp-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 26px;
+    height: 52px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 14px 28px -14px rgba(109, 40, 217, 0.75);
+    transition: filter 0.18s ease, transform 0.18s ease;
+  }
+
+  .hp-hero-cta:hover {
+    filter: brightness(1.08);
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .hp-hero-cta:active {
+    transform: translateY(1px);
+  }
+
   .hp-trust {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
-    margin: 24px 0 0;
+    gap: 10px 18px;
+    margin: 28px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -967,9 +1025,9 @@ const languageCards =
   .hp-trust-item {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 0.78rem;
-    font-weight: 600;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
     color: var(--d2-navy);
   }
 
@@ -978,14 +1036,14 @@ const languageCards =
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 27px;
+    height: 27px;
     border-radius: 50%;
   }
 
   .hp-trust-icon svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 
   .hp-trust-item.is-green .hp-trust-icon {
@@ -1008,9 +1066,25 @@ const languageCards =
     top: 0;
     right: 0;
     bottom: 0;
-    width: 52%;
+    width: 56%;
     margin: 0;
     z-index: 1;
+  }
+
+  /* A thin arc echo just outside the photograph's curved edge — the reference
+     layout draws this line to separate the media from the copy side. */
+  .hp-hero-media::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 14px;
+    right: 0;
+    border: 1px solid rgba(8, 43, 80, 0.18);
+    border-right: 0;
+    border-top-left-radius: 240px 50%;
+    border-bottom-left-radius: 240px 50%;
+    pointer-events: none;
   }
 
   .hp-hero-media img {
@@ -1072,6 +1146,10 @@ const languageCards =
   :global([data-theme="dark"]) .hp-trust-item.is-orange .hp-trust-icon {
     background: rgba(217, 92, 5, 0.26);
     color: #fdba74;
+  }
+
+  :global([data-theme="dark"]) .hp-hero-media::before {
+    border-color: rgba(111, 192, 255, 0.3);
   }
 
   /* -------------------------------------------------------------- search */
@@ -1201,9 +1279,11 @@ const languageCards =
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
     gap: 6px;
-    padding: 20px 16px 18px;
+    min-height: 132px;
+    padding: 16px 14px;
     border-radius: 16px;
     color: #ffffff;
     text-decoration: none;
@@ -1271,16 +1351,17 @@ const languageCards =
     text-transform: uppercase;
   }
 
+  /* The reference draws the feature icon bare — no enclosing circle — at about
+     34px, letting the coloured card carry the tone. */
   .hp-feature-icon {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    margin-bottom: 2px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .hp-feature-icon svg {
+    width: 34px;
+    height: 34px;
   }
 
   .hp-feature h3 {
@@ -1298,60 +1379,78 @@ const languageCards =
     color: rgba(255, 255, 255, 0.92);
   }
 
-  /* --------------------------------------------------------------- stats */
-  .hp-stats {
-    margin-top: 48px;
-    padding: 30px 0 26px;
+  /* --------------------------------------------------------------- strip */
+  /* The reference's five-figure strip: a bold number, the figure's name and a
+     one-line description. Every number comes from the registries or the
+     published collection — no marketing counts. */
+  .hp-strip {
+    margin-top: 34px;
+    padding: 26px 0 24px;
     background: linear-gradient(180deg, var(--surface) 0%, #f7fbff 100%);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
 
-  .hp-stats-grid {
+  .hp-strip-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
-    text-align: center;
+    gap: 16px;
   }
 
-  .hp-stat {
+  .hp-strip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .hp-strip-item strong {
+    flex: none;
+    min-width: 2ch;
+    font-size: 1.75rem;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--hp-navy);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hp-strip-copy {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 6px 8px;
+    min-width: 0;
   }
 
-  .hp-stat + .hp-stat {
-    border-left: 1px solid var(--line);
+  .hp-strip-label {
+    font-size: 0.92rem;
+    font-weight: 750;
+    line-height: 1.25;
+    color: var(--ink);
   }
 
-  .hp-stat strong {
-    display: block;
-    font-size: 1.9rem;
-    line-height: 1.1;
-    color: var(--hp-navy);
-    letter-spacing: -0.02em;
-  }
-
-  .hp-stat-check {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 34px;
-    color: var(--green);
-  }
-
-  .hp-stat span {
-    font-size: 0.8rem;
-    line-height: 1.4;
+  .hp-strip-text {
+    font-size: 0.73rem;
+    line-height: 1.45;
     color: var(--muted-strong);
   }
 
-  .hp-stats-note {
-    margin: 18px 0 0;
-    text-align: center;
-    font-size: 0.74rem;
-    color: var(--muted);
+  :global([data-theme="dark"]) .hp-strip {
+    background: linear-gradient(180deg, rgba(8, 120, 209, 0.08) 0%, rgba(8, 120, 209, 0.03) 100%);
+  }
+
+  :global([data-theme="dark"]) .hp-strip-item strong {
+    color: #cfe8ff;
+  }
+
+  :global([data-theme="dark"]) .hp-strip-label {
+    color: var(--text);
+  }
+
+  /* The strip's horizontal-scroll helper. Only rendered visible below 1180px,
+     where the destination row actually scrolls; at full width the whole row
+     fits, so the arrow would be a dead control. */
+  .hp-dest-scroll {
+    display: none;
   }
 
   /* ------------------------------------------------------------ sections */
@@ -1472,16 +1571,16 @@ const languageCards =
   .hp-country-grid {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
 
   .hp-country {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    padding: 7px 7px 11px;
-    border-radius: 14px;
+    gap: 10px;
+    padding: 9px 9px 13px;
+    border-radius: 16px;
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -1502,7 +1601,7 @@ const languageCards =
     position: relative;
     display: block;
     aspect-ratio: 4 / 3;
-    border-radius: 10px;
+    border-radius: 11px;
     overflow: hidden;
     background: var(--hp-navy);
   }
@@ -1531,22 +1630,22 @@ const languageCards =
   .hp-country-body {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 0 3px;
+    gap: 3px;
+    padding: 0 4px;
     min-width: 0;
   }
 
   .hp-country-name {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     min-width: 0;
   }
 
   .hp-country-flag {
     flex: none;
-    width: 18px;
-    height: 13px;
+    width: 20px;
+    height: 14px;
     object-fit: cover;
     border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(8, 43, 80, 0.1);
@@ -1554,7 +1653,7 @@ const languageCards =
 
   .hp-country-name strong {
     min-width: 0;
-    font-size: 0.85rem;
+    font-size: 0.93rem;
     font-weight: 700;
     line-height: 1.25;
     color: var(--ink);
@@ -1564,7 +1663,7 @@ const languageCards =
   }
 
   .hp-country-meta {
-    font-size: 0.71rem;
+    font-size: 0.77rem;
     line-height: 1.3;
     color: var(--muted);
     white-space: nowrap;
@@ -1586,7 +1685,7 @@ const languageCards =
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 24px;
     font-size: 0.8rem;
     color: var(--muted);
   }
@@ -2023,11 +2122,12 @@ const languageCards =
     }
 
     /* Eight cards cannot share a narrower row without shrinking names into
-       ellipses, so they become a swipeable strip with snap points. */
+       ellipses, so they become a swipeable strip with snap points — and the
+       scroll arrow becomes visible and functional. */
     .hp-country-grid {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: 148px;
+      grid-auto-columns: 152px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
@@ -2036,6 +2136,31 @@ const languageCards =
 
     .hp-country {
       scroll-snap-align: start;
+    }
+
+    .hp-dest-scroll {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin: 10px 0 0 auto;
+      border: 1px solid var(--d2-blue-100);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--hp-blue-ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hp-dest-scroll:hover {
+      background: #eaf4ff;
+    }
+
+    /* The strip flows to three columns, then two. */
+    .hp-strip-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 18px;
     }
   }
 
@@ -2059,17 +2184,13 @@ const languageCards =
       grid-row: 2;
     }
 
-    .hp-stats-grid {
+    .hp-strip-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       row-gap: 18px;
     }
 
-    .hp-stat:nth-child(4) {
-      border-left: 0;
-    }
-
     .hp-country-grid {
-      grid-auto-columns: 142px;
+      grid-auto-columns: 146px;
     }
 
     .hp-steps {
@@ -2140,16 +2261,12 @@ const languageCards =
       grid-template-columns: 1fr;
     }
 
-    .hp-stats-grid {
+    .hp-strip-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .hp-stat {
-      border-left: 0 !important;
-    }
-
     .hp-country-grid {
-      grid-auto-columns: 132px;
+      grid-auto-columns: 138px;
     }
 
     .hp-cta {
@@ -2177,3 +2294,18 @@ const languageCards =
     }
   }
 </style>
+
+<script>
+  // The destination strip scrolls horizontally below 1180px. This button gives
+  // pointer and keyboard users a visible, functional way to do the same thing
+  // a swipe does; at full width the button is not rendered visible at all.
+  const grid = document.querySelector<HTMLElement>('.hp-country-grid');
+  const btn = document.querySelector<HTMLButtonElement>('[data-dest-scroll]');
+  if (grid && btn) {
+    btn.addEventListener('click', () => {
+      const card = grid.querySelector<HTMLElement>('.hp-country');
+      const step = card ? card.offsetWidth + 12 : 200;
+      grid.scrollBy({ left: step, behavior: 'smooth' });
+    });
+  }
+</script>

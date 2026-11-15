@@ -556,10 +556,11 @@ async function jobFilterChecks(browser) {
 /* ---------------------------------------------------------- header and nav */
 
 /**
- * The v1.9.0 header is two rows: a white utility row with the global search and
- * a navy navigation bar with eight destinations. These checks prove the bar is
- * really there, that a disclosure opens from the keyboard, and that the mobile
- * panel still lists everything.
+ * The v3.2.0 header is two rows: a white utility row with the brand lockup and
+ * a search icon (which opens the `#site-search` dialog), and a navy navigation
+ * bar with seven destinations. These checks prove the bar is really there, that
+ * a disclosure opens from the keyboard, that the search dialog still lands on
+ * the real filter, and that the mobile panel still lists everything.
  */
 async function navChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -574,13 +575,13 @@ async function navChecks(browser) {
     })),
   );
   check(
-    'the navy bar carries the eight primary destinations',
-    items.length === 8,
+    'the navy bar carries the seven primary destinations',
+    items.length === 7,
     items.map((i) => i.label).join(' | '),
   );
   check(
-    'the bar lists Home, Jobs, Countries, Guides, Visa & Migration, Resources, Community and About FIWFH',
-    ['Home', 'Jobs', 'Countries', 'Guides', 'Visa & Migration', 'Resources', 'Community', 'About FIWFH'].every(
+    'the bar lists Home, Jobs, Countries, Guides, Tools, Community and About FIWFH',
+    ['Home', 'Jobs', 'Countries', 'Guides', 'Tools', 'Community', 'About FIWFH'].every(
       (label) => items.some((i) => i.label === label),
     ),
     items.map((i) => i.label).join(' | '),
@@ -619,12 +620,15 @@ async function navChecks(browser) {
   const closed = await page.evaluate(() => document.querySelector('.nav-bar details')?.open);
   check('Escape closes the open disclosure', closed === false, String(closed));
 
-  // The global search is a GET form pointing at the real jobs filter.
-  await page.fill('#header-q', 'welder');
-  await page.press('#header-q', 'Enter');
+  // The header search icon opens the shared dialog, whose form is the real
+  // GET form pointing at the jobs filter.
+  await page.click('[data-search-open]');
+  await page.waitForSelector('#site-search[open]');
+  await page.fill('#site-search-q', 'welder');
+  await page.press('#site-search-q', 'Enter');
   await page.waitForLoadState('load');
   const searched = await page.evaluate(() => location.pathname + location.search);
-  check('the header search lands on the filtered jobs page', searched === '/jobs/?q=welder', searched);
+  check('the header search dialog lands on the filtered jobs page', searched === '/jobs/?q=welder', searched);
 
   await context.close();
 

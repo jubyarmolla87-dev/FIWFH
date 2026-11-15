@@ -34,8 +34,8 @@ export const PHOTOS: Record<string, Photo> = {
   hero: {
     id: 'hero',
     group: 'hero',
-    widths: [640, 960, 1280, 1671],
-    ratio: 1671 / 941,
+    widths: [320, 640, 886],
+    ratio: 886 / 408,
     alt: {
       bn: 'ব্যাকপ্যাক কাঁধে এক তরুণ বিমান ও ড্যাশ-লাইন করা ফ্লাইট পাথের দিকে তাকিয়ে আছেন; পেছনে আন্তর্জাতিক নগরের পরিচিত স্থাপনা — বিগ বেন, পেট্রোনাস টাওয়ার, আইফেল টাওয়ার, সিএন টাওয়ার ও সিডনি অপেরা হাউস',
       en: 'A young man with a backpack looking up at an airplane and a dashed flight path above a skyline of international landmarks, including Big Ben, the Petronas Towers, the Eiffel Tower, the CN Tower and the Sydney Opera House',

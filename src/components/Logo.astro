@@ -1,21 +1,20 @@
 ---
 /**
- * FIWFH brand mark.
+ * FIWFH brand lockup.
  *
- * v1.8.0 concept: a deep-navy tile carrying a white globe and an orange arrow
- * rising out of it. It is authored once in `public/brand/fiwfh-mark.svg` (and
- * `fiwfh-mark-compact.svg`, the globe-only variant) and inlined here so the
- * header and footer need no extra request and the mark stays sharp at every
- * size. The FIWFH wordmark itself is real text next to the mark, styled navy in
- * the light theme and near-white in the dark theme so it stays legible.
+ * The owner supplied the final wordmark as a PNG (globe, plane, FIWFH and the
+ * "Foreign International WorkFinder Hub" sub-line in one image), so that file
+ * is the brand of record. It ships in two inkings generated from the same
+ * source: `fiwfh-logo.png` for the light theme and `fiwfh-logo-dark.png` (the
+ * navy wordmark re-inked light, globe untouched) for the dark theme. The theme
+ * toggle swaps the file; the artwork itself never changes.
  *
- * `gradientId` is kept for backwards compatibility: the v1.8.0 mark has no
- * gradient, but the replace is harmless and older cached SVGs still work.
+ * The one-line description that the reference layout puts next to the rule is
+ * real translated text rendered by the header, not part of the image, so the
+ * Bengali pages read Bengali there.
  *
- * An owner-supplied `public/images/fiwfh-logo.png`, when present, still wins:
- * it is rendered at its natural aspect ratio (height fixed, width auto) so a
- * future wordmark lockup is never stretched. That override is optional — the
- * SVG below is a complete, real mark, not a placeholder.
+ * `compact` and `gradientId` are kept for backwards compatibility: the compact
+ * inline SVG (globe only) is still used where the full lockup would not fit.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -27,8 +26,9 @@ interface Props {
 }
 const { compact = false, class: className = '', gradientId = 'fiwfh-mark-gradient' } = Astro.props;
 
-const LOGO_FILE = '/images/fiwfh-logo.png';
-const hasLogoFile = existsSync(path.join(process.cwd(), 'public', 'images', 'fiwfh-logo.png'));
+const LOGO_FILE = '/brand/fiwfh-logo.png';
+const LOGO_DARK_FILE = '/brand/fiwfh-logo-dark.png';
+const hasLogoFile = existsSync(path.join(process.cwd(), 'public', 'brand', 'fiwfh-logo.png'));
 
 const file = compact ? 'fiwfh-mark-compact.svg' : 'fiwfh-mark.svg';
 const svg = readFileSync(path.join(process.cwd(), 'public', 'brand', file), 'utf8')
@@ -43,14 +43,26 @@ const svg = readFileSync(path.join(process.cwd(), 'public', 'brand', file), 'utf
 ---
 
 {
-  hasLogoFile ? (
-    <img
-      class:list={[className, 'brand-logo-img']}
-      src={LOGO_FILE}
-      alt="FIWFH"
-      height="40"
-      decoding="async"
-    />
+  hasLogoFile && !compact ? (
+    <Fragment>
+      <img
+        class:list={[className, 'brand-logo-img', 'brand-logo-light']}
+        src={LOGO_FILE}
+        alt="FIWFH — Foreign International WorkFinder Hub"
+        height="44"
+        decoding="async"
+      />
+      <img
+        class:list={[className, 'brand-logo-img', 'brand-logo-dark']}
+        src={LOGO_DARK_FILE}
+        alt=""
+        aria-hidden="true"
+        height="44"
+        decoding="async"
+      />
+    </Fragment>
+  ) : hasLogoFile && compact ? (
+    <Fragment set:html={svg} />
   ) : (
     <Fragment set:html={svg} />
   )

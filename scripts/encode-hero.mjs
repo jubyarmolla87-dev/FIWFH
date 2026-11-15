@@ -2,12 +2,12 @@
  * Encode the homepage hero image.
  *
  * The hero is the one photograph on the site that is not fetched from a public
- * source: it is a custom AI-generated composite supplied by the project owner.
+ * source: it is a custom illustration supplied by the project owner.
  * `scripts/fetch-images.mjs` therefore deliberately does not manage it, and this
  * script is the only thing that writes `public/images/hero/*.webp`.
  *
- * Source of truth: assets/source/hero-ai-original.jpg (1671 x 941, JPEG).
- * Never upscale: 1671px is the widest output, because the source is 1671px and
+ * Source of truth: assets/source/hero-owner-original.jpg (886 x 408, JPEG).
+ * Never upscale: 886px is the widest output, because the source is 886px and
  * a larger file would only add weight, not detail.
  *
  * Usage: node scripts/encode-hero.mjs
@@ -18,18 +18,18 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE = path.join(ROOT, "assets", "source", "hero-ai-original.jpg");
+const SOURCE = path.join(ROOT, "assets", "source", "hero-owner-original.jpg");
 const OUT_DIR = path.join(ROOT, "public", "images", "hero");
 
-/** Widest first is not needed; sharp is fast either way. 1671 is the cap. */
-const WIDTHS = [640, 960, 1280, 1671];
+/** Widest first is not needed; sharp is fast either way. 886 is the cap. */
+const WIDTHS = [320, 640, 886];
 const QUALITY = 80;
 
 const source = await stat(SOURCE);
 const meta = await sharp(SOURCE).metadata();
 if (!meta.width || !meta.height) throw new Error("Could not read hero source dimensions");
 
-const maxWidth = Math.min(meta.width, 1671);
+const maxWidth = Math.min(meta.width, 886);
 const widths = WIDTHS.filter((w) => w <= maxWidth);
 
 await mkdir(OUT_DIR, { recursive: true });

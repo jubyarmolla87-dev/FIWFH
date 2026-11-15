@@ -34,6 +34,16 @@ const D = {
   'nav.profile': ['আমার প্রোফাইল', 'My profile'],
   'nav.search': ['খুঁজুন', 'Search'],
   'nav.openSearch': ['চাকরি খুঁজুন', 'Search jobs'],
+  /* The reference layout's sixth destination. No standalone tools page exists,
+     so the dropdown lists the real working pages behind the label. */
+  'nav.tools': ['টুলস', 'Tools'],
+
+  /* The one-line description the reference layout prints beside the brand
+     divider. `\n` renders as a line break (white-space: pre-line). */
+  'brand.desc': [
+    'বাংলাদেশি পেশাজীবীদের জন্য\nবিশ্বজুড়ে চাকরির সুযোগ',
+    'Global Jobs for\nBangladeshi Professionals',
+  ],
 
   // --------------------------------------------------------------- common
   'common.search': ['খুঁজুন', 'Search'],
@@ -265,6 +275,20 @@ const D = {
     'প্রতিটি সংখ্যা এই সাইটের নিজের রেকর্ড থেকে গোনা — কোনো প্রচারমূলক দাবি নয়।',
     'Every number is counted from this site’s own records — no promotional claims.',
   ],
+
+  /* The bold-number strip under the destinations row (reference layout). Each
+     `{n}` is replaced at the call site from the registries, so the figures can
+     never drift from the data. */
+  'home.stripJobs': ['যাচাই করা চাকরি', 'Verified jobs'],
+  'home.stripJobsText': ['অফিসিয়াল সোর্সের বিজ্ঞপ্তি', 'Listings from official sources'],
+  'home.stripDest': ['গন্তব্য দেশ', 'Destinations'],
+  'home.stripDestText': ['{n}টি দেশের কাজের তথ্য', 'Work info for {n} countries'],
+  'home.stripGuides': ['গাইড', 'Guides'],
+  'home.stripGuidesText': ['ধাপে ধাপে ক্যারিয়ার গাইড', 'Step-by-step career guides'],
+  'home.stripSectors': ['কাজের ধরন', 'Job sectors'],
+  'home.stripSectorsText': ['পেশা অনুযায়ী খুঁজুন', 'Browse by occupation'],
+  'home.stripLanguages': ['ভাষা', 'Languages'],
+  'home.stripLanguagesText': ['চাকরির ভাষার দ্রুত ফিল্টার', 'Quick language filters'],
 
   // ----------------------------------------------------------- jobs filters
   'jobs.activeFilters': ['চালু ফিল্টার', 'Active filters'],
