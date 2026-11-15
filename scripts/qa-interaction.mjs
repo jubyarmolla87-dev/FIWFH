@@ -530,6 +530,19 @@ async function jobFilterChecks(browser) {
   /* --- reset button ----------------------------------------------------- */
   await page.selectOption('#f-country', 'germany');
   await page.click('[data-reset-filters]');
+  /* The list re-renders on the next frame, so read the count only once it has
+     settled; reading it synchronously made this check flaky. */
+  await page
+    .waitForFunction(
+      (expected) => {
+        const text = document.querySelector('[data-result-count]')?.textContent ?? '';
+        const m = text.match(/(\d+)\s*$/);
+        return Boolean(m) && Number(m[1]) === expected;
+      },
+      total,
+      { timeout: 4000 },
+    )
+    .catch(() => {});
   check(
     'the reset button clears the filters',
     (await resultCount(page)) === total &&

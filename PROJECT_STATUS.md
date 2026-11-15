@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
-**Project:** FIWFH — Free International Work Finding Helper
-**Version:** 3.2.0 — owner's reference layout v7: brand lockup, Tools nav, five-figure strip (3 real verified jobs plus 12 clearly labelled DEMO records)
+**Project:** FIWFH — Foreign International WorkFinder Hub
+**Version:** 3.3.0 — new logo, clean hero photograph, Apply Now, calmer surfaces (3 real verified jobs plus 12 clearly labelled DEMO records)
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-15
 
@@ -13,17 +13,18 @@
 |---|---|
 | Local implementation | ✅ Complete |
 | TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (82 files) |
-| Unit tests | ✅ 90 / 90 passing (12 new in `tests/work-routes.test.mjs`) |
+| Unit tests | ✅ 93 / 93 passing (3 URL-safety tests added for outbound application links) |
 | Production build | ✅ 279 pages (English at `/`, Bengali under `/bn/`) |
-| Internal link + policy check | ✅ 63,025 links, 0 problems |
-| Visual browser testing | ✅ 3.2.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
-| Interaction testing | ✅ 3.2.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
-| Cross-browser testing | ✅ 3.2.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Internal link + policy check | ✅ 63,593 links, 0 problems |
+| Visual browser testing | ✅ 3.3.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
+| Interaction testing | ✅ 3.3.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
+| Cross-browser testing | ✅ 3.3.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Apply Now audit | ✅ 3.3.0: **54 / 54** checks (`npm run qa:apply`) — 3 real jobs with working, safe outbound links, 12 demo records with no link and an honest explanation |
 | Live deployment audit | ✅ 3.2.0: `npm run qa:live` — **32 / 32** checks after the merge (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
-| Homepage | ✅ 3.2.0: owner's reference layout v7 — Poppins self-hosted, 1400px container, hero at 56% width with the owner's 886×408 illustration and a purple gradient CTA, five feature cards with bare 34px icons, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips, then the search card; demo records still never inflate a counter |
+| Homepage | ✅ 3.3.0: hero photograph (clean right half of the supplied image: traveller, terminal, Departures sign, tower) at 50% of the band on desktop with the working search card inside the hero, white feature cards with one coloured icon each, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), the five-tile quick-tools bar, a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips; demo records still never inflate a counter |
 | Work routes | ✅ 3.0.0: 9 verified routes in 5 countries (Japan SSW/TITP, Germany Ausbildung/Skilled Worker/FSJ/BFD, Korea EPS, Canada TFWP, UK Skilled Worker); route + category pages generated from `src/data/work-routes.ts`; 56 countries show a "research required" panel instead of a guessed visa |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
@@ -31,7 +32,8 @@
 | Image assets | ✅ 35 CC0 photos (20 shared + 11 country + 4 region photographs), 63 flag files (38 PNG + 25 hand-drawn SVG), 11 original SVG guide illustrations |
 | Region imagery | ✅ 2.0.0: all 7 regions have their own CC0 photograph (Toronto, Auckland, Cape Town, São Paulo added); the navy globe panel stays as the fallback |
 | Country imagery | 🟡 11 of 61 country pages have a photograph (Ottawa and Oxford added in 3.0.0); the other 50 use the fallback panel — no unlicensed image was invented |
-| Brand mark | ✅ 3.2.0: the owner-supplied PNG lockup (`public/brand/fiwfh-logo.png`, background removed and cropped before the divider) is the brand of record in the header, with a dark-theme re-inked twin (`fiwfh-logo-dark.png`); the divider and one-line description beside it are real translated text; the redrawn SVG mark (1.8.0) stays for the footer badge, favicon, Apple touch icon and web manifest |
+| Brand mark | ✅ 3.3.0: the owner's new artwork is the brand of record. `scripts/make-new-brand.mjs` derives transparent, trimmed assets from the supplied 2172×724 PNG (header lockup, dark-theme re-inked twin, full banner, mark/wordmark crops); the gradient ribbon is cut because the header renders that line as real translated text. A hand-authored vector mark (`public/brand/fiwfh-mark.svg`) feeds the favicon, manifest icons and the compact phone lockup (mark + FIWFH word), so nothing clips below 560px |
+| Apply Now | ✅ 3.3.0: two prominent actions per real job (hero + end of the application panel), both opening the verified destination in a new tab with `noopener noreferrer nofollow` and naming the host; `applicationUrl` stays distinct from the verification `sources`; demo/closed records get a disabled control with an honest explanation |
 | Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null` and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me` |
 | My Profile | ✅ 2.0.0: permanent `/profile/` page with a real Google sign-in (Firebase, Google provider only), signed-in card, logout, and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap |
 | Guide translations | ✅ 1.8.0: all 11 guides have an English body (`src/content/guides-en/`), guarded by 4 tests |

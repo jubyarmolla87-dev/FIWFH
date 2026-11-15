@@ -463,19 +463,57 @@ const languageCards =
               ))
             }
           </ul>
+
+          {/* The job search belongs in the hero: it is the first thing a
+              visitor came to do. Same working form (GET -> /jobs/) as before,
+              just moved up. */}
+          <div class="hp-search-card">
+            <h2 class="visually-hidden">{t(lang, 'home.searchTitle')}</h2>
+            <form class="hp-search" action={searchAction} method="get" role="search">
+              <div class="hp-search-field">
+                <label class="visually-hidden" for="hero-q">{t(lang, 'home.searchLabel')}</label>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
+                <input
+                  id="hero-q"
+                  type="search"
+                  name="q"
+                  placeholder={t(lang, 'home.heroSearchPlaceholder')}
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="hp-search-select">
+                <label class="visually-hidden" for="hero-sector">{t(lang, 'home.heroCategory')}</label>
+                <select id="hero-sector" name="sector">
+                  <option value="">{t(lang, 'home.heroAllCategories')}</option>
+                  {SECTORS.map((s) => <option value={s.id}>{name(s)}</option>)}
+                </select>
+              </div>
+
+              <button class="hp-search-btn" type="submit">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
+                {t(lang, 'common.search')}
+              </button>
+            </form>
+
+            <div class="hp-chips">
+              <span>{t(lang, 'home.heroChips')}:</span>
+              {chips.map((chip) => <a class="chip" href={chip.href}>{chip.label}</a>)}
+            </div>
+          </div>
         </div>
       </div>
 
       <figure class="hp-hero-media">
         <img
           src="/images/hero/hero-640.webp"
-          srcset="/images/hero/hero-640.webp 640w, /images/hero/hero-886.webp 886w"
-          sizes="(min-width: 1180px) 56vw, 100vw"
+          srcset="/images/hero/hero-480.webp 480w, /images/hero/hero-640.webp 640w, /images/hero/hero-886.webp 886w"
+          sizes="(min-width: 1180px) 50vw, 100vw"
           width="886"
-          height="408"
+          height="934"
           alt={L(
-            'ব্যাগ কাঁধে এক তরুণ যাত্রী, পেছনে বিশ্বের কয়েকটি পরিচিত শহরের স্কাইলাইন ও উড়ন্ত বিমান।',
-            'A young traveller with a backpack, with world city skylines and an aeroplane behind him.',
+            'বিমানবন্দরের টার্মিনালে ব্যাগ কাঁধে এক তরুণ যাত্রী, উপরে ডিপার্চার সাইন।',
+            'A young traveller with a backpack in an airport terminal, a Departures sign overhead.',
           )}
           fetchpriority="high"
           decoding="async"
@@ -665,42 +703,6 @@ const languageCards =
         ))
       }
     </div>
-
-    <!-- ------------------------------------------------------------- search -->
-    <section class="hp-search-card" aria-labelledby="home-search-title">
-      <h2 id="home-search-title" class="visually-hidden">{t(lang, 'home.searchTitle')}</h2>
-      <form class="hp-search" action={searchAction} method="get" role="search">
-        <div class="hp-search-field">
-          <label class="visually-hidden" for="hero-q">{t(lang, 'home.searchLabel')}</label>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
-          <input
-            id="hero-q"
-            type="search"
-            name="q"
-            placeholder={t(lang, 'home.heroSearchPlaceholder')}
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="hp-search-select">
-          <label class="visually-hidden" for="hero-sector">{t(lang, 'home.heroCategory')}</label>
-          <select id="hero-sector" name="sector">
-            <option value="">{t(lang, 'home.heroAllCategories')}</option>
-            {SECTORS.map((s) => <option value={s.id}>{name(s)}</option>)}
-          </select>
-        </div>
-
-        <button class="hp-search-btn" type="submit">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
-          {t(lang, 'common.search')}
-        </button>
-      </form>
-
-      <div class="hp-chips">
-        <span>{t(lang, 'home.heroChips')}:</span>
-        {chips.map((chip) => <a class="chip" href={chip.href}>{chip.label}</a>)}
-      </div>
-    </section>
   </div>
 
   <div class="container">
@@ -1007,10 +1009,10 @@ const languageCards =
     width: 100%;
   }
 
-  /* Narrower than the old copy column: the photograph now owns the right side
-     (56%), so the headline has to stay clear of its curved edge at every width. */
+  /* The photograph owns the right half; the copy column plus the search card
+     must stay clear of its curved edge at every width. */
   .hp-hero-copy {
-    max-width: 500px;
+    max-width: clamp(460px, 44vw, 620px);
   }
 
   .hp-hero h1 {
@@ -1139,7 +1141,7 @@ const languageCards =
     top: 0;
     right: 0;
     bottom: 0;
-    width: 56%;
+    width: 50%;
     margin: 0;
     z-index: 1;
   }
@@ -1165,7 +1167,9 @@ const languageCards =
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 60% 40%;
+    /* The new photograph is portrait: keep the traveller's face in frame and
+       let the terminal fall away at the bottom. */
+    object-position: 58% 24%;
     border-top-left-radius: 220px 50%;
     border-bottom-left-radius: 220px 50%;
   }
@@ -1242,6 +1246,12 @@ const languageCards =
     grid-template-columns: minmax(0, 1fr) minmax(0, 220px) auto;
     gap: 10px;
     align-items: stretch;
+  }
+
+  /* In the hero the card is narrower, so the select gives up width to keep the
+     placeholder readable. */
+  .hp-hero-copy .hp-search {
+    grid-template-columns: minmax(0, 1fr) 168px auto;
   }
 
   .hp-search-field {
@@ -1347,6 +1357,10 @@ const languageCards =
     gap: 14px;
   }
 
+  /* Feature cards: white surfaces with one coloured icon each. Five saturated
+     card backgrounds made the page read as a colour wheel and pulled the eye
+     away from the one real action (search / Find jobs), so the colour now
+     lives in the icon only. */
   .hp-feature {
     position: relative;
     display: flex;
@@ -1356,48 +1370,44 @@ const languageCards =
     text-align: center;
     gap: 6px;
     min-height: 132px;
-    padding: 16px 14px;
+    padding: 18px 14px;
     border-radius: 16px;
-    color: #ffffff;
+    color: var(--ink);
     text-decoration: none;
-    overflow: hidden;
-    isolation: isolate;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 14px 28px -20px rgba(8, 43, 80, 0.55);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-
-  .hp-feature::after {
-    content: "";
-    position: absolute;
-    inset: auto -30% -55% auto;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.14);
-    z-index: -1;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 10px 24px -22px rgba(8, 43, 80, 0.5);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    --tone: var(--d2-blue);
+    --tone-bg: var(--d2-blue-50);
   }
 
   .hp-feature:hover {
     transform: translateY(-3px);
-    box-shadow: 0 22px 38px -22px rgba(8, 43, 80, 0.6);
-    color: #ffffff;
+    border-color: var(--tone);
+    box-shadow: 0 18px 32px -22px rgba(8, 43, 80, 0.45);
+    color: var(--ink);
   }
 
   .hp-feature.is-purple {
-    background: linear-gradient(150deg, #8b5cf6, #6d4bd8);
+    --tone: #6d4bd8;
+    --tone-bg: #f1eafe;
   }
   .hp-feature.is-green {
-    background: linear-gradient(150deg, #17a673, #0d8a60);
+    --tone: #0d8a60;
+    --tone-bg: #e4f7ee;
   }
   .hp-feature.is-orange {
-    background: linear-gradient(150deg, #ff8a2b, #f2620a);
+    --tone: #d95c05;
+    --tone-bg: #fff0e0;
   }
   .hp-feature.is-pink {
-    background: linear-gradient(150deg, #f0448f, #d61f6b);
+    --tone: #d61f6b;
+    --tone-bg: #fdeaf3;
   }
   .hp-feature.is-blue {
-    background: linear-gradient(150deg, #2b8fe0, #0b6fc4);
+    --tone: #0b6fc4;
+    --tone-bg: #e6f2fd;
   }
 
   /* The Support card is not a link: there is no donation page to open. It keeps
@@ -1408,48 +1418,81 @@ const languageCards =
 
   .hp-feature.is-static:hover {
     transform: none;
-    box-shadow: 0 14px 28px -20px rgba(8, 43, 80, 0.55);
+    border-color: var(--line);
+    box-shadow: 0 10px 24px -22px rgba(8, 43, 80, 0.5);
   }
 
   .hp-feature-tag {
     align-self: center;
     margin-top: 4px;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-    font-size: 0.66rem;
+    background: var(--tone-bg);
+    color: var(--tone);
+    font-size: 0.62rem;
     font-weight: 750;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  /* The reference draws the feature icon bare — no enclosing circle — at about
-     34px, letting the coloured card carry the tone. */
+  /* The icon keeps the tone inside a soft circle; the card itself stays white. */
   .hp-feature-icon {
     display: inline-flex;
-    color: #ffffff;
-    margin-bottom: 2px;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: var(--tone-bg);
+    color: var(--tone);
   }
 
   .hp-feature-icon svg {
-    width: 34px;
-    height: 34px;
+    width: 24px;
+    height: 24px;
   }
 
   .hp-feature h3 {
     margin: 0;
-    font-size: 1rem;
+    font-size: 0.98rem;
     line-height: 1.3;
-    color: #ffffff;
+    color: var(--ink);
   }
 
   .hp-feature p {
     margin: 0;
     max-width: 30ch;
-    font-size: 0.79rem;
+    font-size: 0.78rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--muted);
+  }
+
+  :global([data-theme="dark"]) .hp-feature {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  :global([data-theme="dark"]) .hp-feature h3 {
+    color: #eaf3ff;
+  }
+
+  :global([data-theme="dark"]) .hp-feature p {
+    color: rgba(226, 238, 250, 0.72);
+  }
+
+  :global([data-theme="dark"]) .hp-feature-icon {
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  :global([data-theme="dark"]) .hp-feature.is-purple { --tone: #c4b0fa; }
+  :global([data-theme="dark"]) .hp-feature.is-green { --tone: #6ee7b7; }
+  :global([data-theme="dark"]) .hp-feature.is-orange { --tone: #ffb46b; }
+  :global([data-theme="dark"]) .hp-feature.is-pink { --tone: #f79ac4; }
+  :global([data-theme="dark"]) .hp-feature.is-blue { --tone: #7fc4f5; }
+
+  :global([data-theme="dark"]) .hp-feature-tag {
+    background: rgba(255, 255, 255, 0.09);
   }
 
   /* --------------------------------------------------------------- strip */
@@ -2293,7 +2336,7 @@ const languageCards =
   /* ---------------------------------------------------------- responsive */
   @media (max-width: 1180px) {
     /* Below this width the copy column and the photograph would collide, so the
-       band stacks: text first, then the photograph as a wide banner. */
+       band stacks: text (with the search) first, then the photograph. */
     .hp-hero-inner {
       display: block;
       min-height: 0;
@@ -2307,15 +2350,18 @@ const languageCards =
     .hp-hero-media {
       position: relative;
       width: auto;
-      margin: 30px var(--gutter) 0;
+      /* A full-bleed wide box would crop a portrait photograph down to a strip
+         of forehead, so the stacked photograph is capped and centred. */
+      max-width: 640px;
+      margin: 30px auto 0;
     }
 
     .hp-hero-media img {
       height: auto;
-      aspect-ratio: 16 / 9;
-      max-height: 380px;
+      aspect-ratio: 5 / 4;
+      max-height: 520px;
       border-radius: 22px;
-      object-position: 55% 40%;
+      object-position: 58% 20%;
     }
 
     .hp-hero-media figcaption {
@@ -2434,6 +2480,19 @@ const languageCards =
       font-size: clamp(1.75rem, 7vw, 2.2rem);
     }
 
+    /* Phones get the portrait crop: the traveller stays visible and the band
+       does not turn into a 16:9 letterbox that shows only his forehead. */
+    .hp-hero-media {
+      max-width: none;
+      margin: 26px var(--gutter) 0;
+    }
+
+    .hp-hero-media img {
+      aspect-ratio: 4 / 5;
+      max-height: 520px;
+      object-position: 58% 16%;
+    }
+
     :global(html[lang="bn"]) .hp-hero h1 {
       font-size: clamp(1.55rem, 6.2vw, 1.95rem);
     }
@@ -2483,7 +2542,13 @@ const languageCards =
       width: 100%;
     }
 
-    .hp-feature-grid,
+    /* Two feature columns survive on phones: the cards are white and compact
+       now, so a single column would just add scrolling. */
+    .hp-feature-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
     .hp-sector-grid {
       grid-template-columns: 1fr;
     }

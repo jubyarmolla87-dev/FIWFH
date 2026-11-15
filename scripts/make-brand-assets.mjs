@@ -47,10 +47,10 @@ await renderAt(192).toFile(path.join(brandDir, 'fiwfh-mark-192.png'));
 await renderAt(512).toFile(path.join(brandDir, 'fiwfh-mark-512.png'));
 
 const manifest = {
-  name: 'FIWFH — Free International Work Finding Helper',
+  name: 'FIWFH — Foreign International WorkFinder Hub',
   short_name: 'FIWFH',
   description:
-    'Overseas job information with sources, verification and no application fee.',
+    'Overseas job information for Bangladeshi professionals, with sources, verification and no application fee.',
   start_url: '/',
   scope: '/',
   display: 'standalone',

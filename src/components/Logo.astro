@@ -2,19 +2,21 @@
 /**
  * FIWFH brand lockup.
  *
- * The owner supplied the final wordmark as a PNG (globe, plane, FIWFH and the
- * "Foreign International WorkFinder Hub" sub-line in one image), so that file
- * is the brand of record. It ships in two inkings generated from the same
- * source: `fiwfh-logo.png` for the light theme and `fiwfh-logo-dark.png` (the
- * navy wordmark re-inked light, globe untouched) for the dark theme. The theme
- * toggle swaps the file; the artwork itself never changes.
+ * The owner's artwork is the brand of record: `fiwfh-logo.png` (globe + rule +
+ * FIWFH + sub-line, transparent, ribbon removed) and `fiwfh-logo-dark.png`
+ * (same geometry, wordmark re-inked light). Both are derived from the supplied
+ * 2172x724 PNG by `scripts/make-new-brand.mjs`; the custom lettering is never
+ * re-typeset, so it cannot drift or distort.
+ *
+ * On phones the full lockup cannot fit next to the theme/language/menu
+ * controls, and squashing it used to clip the wordmark. Phones therefore show
+ * the compact vector mark (hand-authored simplification of the same artwork,
+ * `fiwfh-mark.svg`) beside a plain FIWFH word, and the raster lockup is hidden
+ * by CSS below 560px.
  *
  * The one-line description that the reference layout puts next to the rule is
  * real translated text rendered by the header, not part of the image, so the
  * Bengali pages read Bengali there.
- *
- * `compact` and `gradientId` are kept for backwards compatibility: the compact
- * inline SVG (globe only) is still used where the full lockup would not fit.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -30,8 +32,7 @@ const LOGO_FILE = '/brand/fiwfh-logo.png';
 const LOGO_DARK_FILE = '/brand/fiwfh-logo-dark.png';
 const hasLogoFile = existsSync(path.join(process.cwd(), 'public', 'brand', 'fiwfh-logo.png'));
 
-const file = compact ? 'fiwfh-mark-compact.svg' : 'fiwfh-mark.svg';
-const svg = readFileSync(path.join(process.cwd(), 'public', 'brand', file), 'utf8')
+const svg = readFileSync(path.join(process.cwd(), 'public', 'brand', 'fiwfh-mark.svg'), 'utf8')
   .replace(/<!--[\s\S]*?-->/g, '')
   /* Both the gradient definition and the `url(#…)` reference must change, or the
      badge loses its fill and only the white globe remains. */
@@ -43,7 +44,9 @@ const svg = readFileSync(path.join(process.cwd(), 'public', 'brand', file), 'utf
 ---
 
 {
-  hasLogoFile && !compact ? (
+  compact || !hasLogoFile ? (
+    <Fragment set:html={svg} />
+  ) : (
     <Fragment>
       <img
         class:list={[className, 'brand-logo-img', 'brand-logo-light']}
@@ -60,10 +63,12 @@ const svg = readFileSync(path.join(process.cwd(), 'public', 'brand', file), 'utf
         height="44"
         decoding="async"
       />
+      {/* Phone-only lockup: compact mark + word. The brand link already carries
+          the full accessible name, so this is decorative. */}
+      <span class="brand-compact" aria-hidden="true">
+        <Fragment set:html={svg} />
+        <span class="brand-compact-name">FIWFH</span>
+      </span>
     </Fragment>
-  ) : hasLogoFile && compact ? (
-    <Fragment set:html={svg} />
-  ) : (
-    <Fragment set:html={svg} />
   )
 }

@@ -21,8 +21,8 @@ export const SITE = {
   brand: 'FIWFH',
   /** Bengali reading of the brand, used next to the wordmark. */
   brandBn: 'ফিউফ',
-  fullName: 'Free International Work Finding Helper',
-  fullNameBn: 'ফ্রি ইন্টারন্যাশনাল ওয়ার্ক ফাইন্ডিং হেল্পার',
+  fullName: 'Foreign International WorkFinder Hub',
+  fullNameBn: 'ফরেন ইন্টারন্যাশনাল ওয়ার্কফাইন্ডার হাব',
 
   taglineBn: 'বিদেশে চাকরি খোঁজা এখন সহজ, ফ্রি ও নিরাপদ।',
   taglineEn: 'Finding overseas work is now simple, free and safe.',

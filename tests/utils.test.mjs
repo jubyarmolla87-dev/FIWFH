@@ -4,6 +4,30 @@ import assert from 'node:assert/strict';
 import { formatSalary, formatAmount, currencySymbol } from '../src/utils/salary.ts';
 import { normalize, matchesAll } from '../src/utils/search.ts';
 import { localePath, alternates, logicalPath } from '../src/i18n/routing.ts';
+import { isSafeExternalUrl, externalHost, withUtm } from '../src/utils/urls.ts';
+
+test('only http(s) destinations are ever treated as application links', () => {
+  assert.equal(isSafeExternalUrl('https://www.jobbank.gc.ca/jobsearch/jobposting/50717092'), true);
+  assert.equal(isSafeExternalUrl('http://example.org/apply'), true);
+  assert.equal(isSafeExternalUrl('javascript:alert(1)'), false);
+  assert.equal(isSafeExternalUrl('data:text/html,<script>alert(1)</script>'), false);
+  assert.equal(isSafeExternalUrl('not a url'), false);
+  assert.equal(isSafeExternalUrl(''), false);
+  assert.equal(isSafeExternalUrl(undefined), false);
+});
+
+test('the destination host is shown without www', () => {
+  assert.equal(externalHost('https://www.jobbank.gc.ca/jobsearch/jobposting/1'), 'jobbank.gc.ca');
+  assert.equal(externalHost('javascript:alert(1)'), '');
+});
+
+test('UTM tags are added without changing the destination', () => {
+  const out = withUtm('https://example.org/apply?x=1', 'job-1');
+  assert.equal(new URL(out).host, 'example.org');
+  assert.equal(new URL(out).searchParams.get('utm_source'), 'fiwfh');
+  assert.equal(new URL(out).searchParams.get('utm_campaign'), 'job-1');
+  assert.equal(withUtm('javascript:alert(1)'), 'javascript:alert(1)');
+});
 
 test('salary is formatted with currency and period', () => {
   const out = formatSalary(

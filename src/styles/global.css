@@ -547,9 +547,36 @@ main {
 .brand-logo-img {
   width: auto;
   height: 44px;
-  max-width: 250px;
+  max-width: 240px;
   object-fit: contain;
   flex: 0 0 auto;
+}
+
+/* Phone-only lockup: the compact vector mark plus a plain word. Hidden above
+   560px, where the full raster lockup is shown instead. */
+.brand-compact {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-compact svg {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
+.brand-compact-name {
+  font-family: var(--font-en);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--navy);
+}
+
+[data-theme="dark"] .brand-compact-name {
+  color: #d6e6f7;
 }
 
 .brand-logo-dark {
@@ -3469,6 +3496,28 @@ body.drawer-open {
   font-weight: 600;
 }
 
+/* The in-context Apply Now at the end of the application panel. It repeats the
+   hero action for readers who scroll straight to the instructions; the caption
+   names the destination host so the outbound jump is never a surprise. */
+.job-apply-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.job-apply-block .btn {
+  min-width: 210px;
+  justify-content: center;
+}
+
+.job-apply-block p {
+  margin: 0;
+}
+
 /* The "not an agency" statement sits inside the application panel, right under
    the steps. A left rule and a tinted surface separate it from ordinary body
    copy without turning it into another warning box. */
@@ -4157,13 +4206,15 @@ body.drawer-open {
     height: 32px;
   }
 
-  /* A supplied PNG logo keeps its own aspect ratio on phones. This has to come
-     after .brand-mark above, which would otherwise squash a wide wordmark into a
-     32px square. No effect while the PNG is absent (the SVG fallback is square
-     by design). */
+  /* Phones cannot carry the full lockup next to theme/language/menu: the
+     raster used to overflow and clip the wordmark. Swap to the compact mark +
+     word, which always fits, and keep the lockup for wider screens. */
   .brand-logo-img {
-    width: auto;
-    height: 32px;
+    display: none;
+  }
+
+  .brand-compact {
+    display: inline-flex;
   }
 
   .brand-name {

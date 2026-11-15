@@ -2,6 +2,69 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.3.0] - 2026-11-15 — new logo, clean hero photograph, Apply Now, calmer surfaces
+
+Released straight to `main` and deployed to production. Presentation, branding
+and application-flow work only: no job, employer, salary, visa rule or country
+registry entry changed, and no new real job was invented.
+
+### Added
+- **New FIWFH logo, from the owner's artwork.** `scripts/make-new-brand.mjs`
+  turns the supplied 2172×724 PNG into transparent, trimmed assets: the header
+  lockup (`fiwfh-logo.png`), a dark-theme re-inked twin
+  (`fiwfh-logo-dark.png`), the full banner with its gradient ribbon
+  (`fiwfh-logo-full.png`), and mark/wordmark crops. The white background is
+  removed by a border flood fill, so the white grid lines inside the globe
+  survive; the ribbon is cut away because the header already renders that line
+  as real translated text. A hand-authored vector mark
+  (`public/brand/fiwfh-mark.svg`) is the source for the favicon, the manifest
+  icons and the compact phone lockup — a faithful simplification, not a trace.
+- **Phone lockup.** Below 560px the full raster no longer fights the theme,
+  language and menu controls: the compact mark plus a plain FIWFH word is shown
+  instead, so nothing clips or overlaps. The accessible name stays on the brand
+  link.
+- **Apply Now.** Every real job now carries two prominent application actions —
+  the existing hero button and a new one at the end of the application panel,
+  next to the instructions. Both open the verified destination in a new tab
+  with `rel="noopener noreferrer nofollow"`, both name the destination host
+  ("Opens: jobbank.gc.ca"), and both are disabled with an honest explanation
+  when no verified link exists (demo or closed records).
+- **`qa:apply`** — 54 checks over the built site: every published real job has
+  a working, safe outbound link; the destination host is printed; the in-body
+  action matches the hero action; no `javascript:`/`data:` URLs anywhere; demo
+  records show the badge, carry no link and explain why.
+
+### Changed
+- **Hero photograph.** The supplied hero image carried AI-gibberish headline,
+  paragraph, fake logo and fake buttons across its left half. Image credits are
+  unavailable (`Insufficient credits`), so the photograph is cropped instead of
+  inpainted: only the clean right side (the traveller, the terminal, the
+  Departures sign, the control tower) ships, at 480/640/886px WebP. Nothing
+  generated is displayed as text; every word on the page is real HTML/CSS.
+- **Hero layout.** The search card moved from below the feature cards into the
+  hero, where a job seeker looks first (the same working GET form to `/jobs/`,
+  same `#hero-q` label). The photograph takes 50% of the band on desktop, a
+  centred 640px card at tablet widths and a 4:5 portrait crop on phones, so the
+  traveller stays visible at every size.
+- **Feature cards.** Five saturated card backgrounds became white surfaces with
+  one coloured icon each (tone in the icon circle, border on hover, dark-theme
+  variants). The page now has a single visual hierarchy instead of a colour
+  wheel.
+- **Brand text.** `SITE.fullName` and the web manifest now read "Foreign
+  International WorkFinder Hub", matching the owner's logo, instead of "Free
+  International Work Finding Helper".
+- **Account label.** The header/footer link to the account page says "Sign in"
+  ("সাইন ইন") rather than "My profile": Firebase is still unconfigured, so a
+  logged-out visitor must not be shown a profile that cannot exist.
+- **Search placeholder** shortened so it no longer clips inside the hero card.
+
+### Fixed
+- Mobile header no longer clips the wordmark behind the theme toggle.
+- The hero photograph is no longer stretched into a 16:9 letterbox that showed
+  a forehead at tablet widths.
+- `qa:interaction` reset check is no longer flaky: it waits for the list to
+  re-render before reading the count.
+
 ## [3.2.1] - 2026-11-15 — homepage quick-tools bar
 
 Released straight to `main` and deployed to production. Presentation and

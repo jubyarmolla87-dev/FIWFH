@@ -1,7 +1,7 @@
 {
-  "name": "FIWFH — Free International Work Finding Helper",
+  "name": "FIWFH — Foreign International WorkFinder Hub",
   "short_name": "FIWFH",
-  "description": "Overseas job information with sources, verification and no application fee.",
+  "description": "Overseas job information for Bangladeshi professionals, with sources, verification and no application fee.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

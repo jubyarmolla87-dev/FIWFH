@@ -257,11 +257,11 @@ const jsonLd = structuredDataEligible
         </div>
         {canApply ? (
           <a class="btn btn-accent btn-lg btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-            {t(lang, 'common.apply')}
+            {t(lang, 'job.applyNow')}
           </a>
         ) : (
           <span class="btn btn-lg btn-block btn-disabled" aria-disabled="true">
-            {expired ? t(lang, 'job.closed') : t(lang, 'common.apply')}
+            {expired ? t(lang, 'job.closed') : t(lang, 'job.applyNow')}
           </span>
         )}
         <p class="job-hero-domain">
@@ -438,6 +438,30 @@ const jsonLd = structuredDataEligible
             <p class="small muted">{lang === 'en' ? d.applicationNote.en : d.applicationNote.bn}</p>
           )}
           <p class="small muted mb-0">{t(lang, 'job.sourceNote')}</p>
+
+          {/* A second, in-context application action: readers who arrive at the
+              instructions should not have to scroll back to the top. The link
+              opens the official destination in a new tab; when no verified link
+              exists (demo, closed, unverified) it is a disabled control with an
+              honest explanation, never a dead button. */}
+          <div class="job-apply-block">
+            {canApply ? (
+              <a class="btn btn-accent btn-lg" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+                {t(lang, 'job.applyNow')}
+              </a>
+            ) : (
+              <span class="btn btn-lg btn-disabled" aria-disabled="true">
+                {expired ? t(lang, 'job.closed') : t(lang, 'job.applyNow')}
+              </span>
+            )}
+            <p class="small muted">
+              {applyUrl
+                ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
+                : d.demo
+                  ? t(lang, 'job.demoNoLink')
+                  : t(lang, 'job.noLink')}
+            </p>
+          </div>
         </section>
 
         <!-- verification -->
