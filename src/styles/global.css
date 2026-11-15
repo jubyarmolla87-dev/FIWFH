@@ -4175,6 +4175,12 @@ body.drawer-open {
     display: none;
   }
 
+  /* The bell is decorative and the row is at its tightest here: without this,
+     the search icon would overlap the logo on 360-414px screens. */
+  .header-bell {
+    display: none;
+  }
+
   .lang-switch {
     font-size: 0.7rem;
   }
