@@ -290,6 +290,21 @@ const D = {
   'home.stripLanguages': ['ভাষা', 'Languages'],
   'home.stripLanguagesText': ['চাকরির ভাষার দ্রুত ফিল্টার', 'Quick language filters'],
 
+  /* The quick-tools bar under the destination row (reference layout). Every
+     tile links to a page that really exists — no alert service or saved-jobs
+     storage exists yet, so those tiles point at the community and account
+     pages instead of pretending. */
+  'home.toolAlert': ['জব অ্যালার্ট', 'Job Alert'],
+  'home.toolAlertText': ['আপডেট চ্যানেলে যুক্ত হোন', 'Join the update channels'],
+  'home.toolSave': ['সেভড জবস', 'Save Jobs'],
+  'home.toolSaveText': ['আপনার FIWFH অ্যাকাউন্ট', 'Your FIWFH account'],
+  'home.toolCost': ['খরচ ক্যালকুলেটর', 'Cost Calculator'],
+  'home.toolCostText': ['অফিসিয়াল খরচ যাচাই করুন', 'Check the official costs'],
+  'home.toolVerify': ['যাচাই ও প্রতারণা এড়ান', 'Verify & Avoid Scams'],
+  'home.toolVerifyText': ['নিরাপদ থাকার উপায় জানুন', 'Learn how to stay safe'],
+  'home.toolInsights': ['জব ইনসাইট', 'Job Insights'],
+  'home.toolInsightsText': ['পেশা অনুযায়ী চাহিদা ও বেতন', 'Demand and salary by sector'],
+
   // ----------------------------------------------------------- jobs filters
   'jobs.activeFilters': ['চালু ফিল্টার', 'Active filters'],
   'jobs.clearAll': ['সব ফিল্টার মুছুন', 'Clear all filters'],

@@ -2,6 +2,23 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.2.1] - 2026-11-15 — homepage quick-tools bar
+
+Released straight to `main` and deployed to production. Presentation and
+navigation only; no data or feature changed.
+
+### Added
+- **Quick-tools bar (`nav.hp-tools`).** The reference layout's five-tile pill
+  bar under the destination row: Job Alert, Save Jobs, Cost Calculator,
+  Verify & Avoid Scams, Job Insights. Every tile is a real link to a page that
+  exists — community (where the update channels live), the account page, the
+  official-cost guide, the verification pages and the sectors index. No alert
+  service or saved-jobs storage exists, so those two tiles point at the
+  community and account pages and their descriptions say so, instead of
+  promising features that are not built. New `home.tool*` i18n keys
+  (bn/en); icon tones blue/pink/teal/green/purple with dark-theme variants.
+  Two tiles per row below 1100px, one below 760px.
+
 ## [3.2.0] - 2026-11-15 — owner's reference layout v7: brand lockup, Tools nav, strip
 
 Released straight to `main` (commit `e820986`) and deployed to production.
