@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.3.2 - responsive header fix (560-767px) and a compact 4:3 phone hero; commits `2a94e46`, `aa3908c` plus this release, built and tested, not yet deployed
+**Version:** 3.3.2 - responsive header fix (560-767px) and a compact 4:3 phone hero; commits `2a94e46`, `aa3908c` plus this release, deployed to production 2026-11-17 00:08 BST, live QA 33/33
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-16
 
@@ -20,7 +20,7 @@
 | Interaction testing | ✅ 3.3.1: 70 / 70 click-level checks (theme toggle, ENG/BN switch + BN→ENG round trip, footer language drawer, phone hero search, country/sector/verified/salary filters, clear-all, header/nav checks) |
 | Cross-browser testing | ✅ 3.3.1: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Apply Now audit | ✅ 3.3.0: **54 / 54** checks (`npm run qa:apply`) — 3 real jobs with working, safe outbound links, 12 demo records with no link and an honest explanation |
-| Live deployment audit | ✅ 3.3.0: `npm run qa:live` — **32 / 32** checks after the `6fe569c` deploy (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
+| Live deployment audit | ✅ 3.3.2: `npm run qa:live` — **33 / 33** checks after the `bfcb1e7` deploy (2026-11-17 00:08 BST, deployment `dpl_DvizV8cREtSKkZbhtE29LsPid7U8`, https://fiwfh.vercel.app). Previous 3.3.0 audit: 32 / 32 after `6fe569c` (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ 3.3.1: English is the default at `/`, Bengali at `/bn/`; the header carries a two-link `ENG` / `BN` switch (active language filled blue, `aria-current`), each link pointing at the same page in its language. No stored preference, no redirect. The 46 job languages and the two site languages remain reachable from the footer's "All languages" drawer |
@@ -375,6 +375,14 @@ src/content/guides/ 10 published guides
     phone hero photograph is a 4:3 card instead of 4:5, so "Find Jobs Now" and
     "Application Guide" sit inside the first screen (390px: 702-754 and 766-820)
     while the whole head, the backpack and the Departures sign stay in frame.
+
+28. **3.3.2 was deployed manually.** Vercel's Git integration is connected to
+    `jubyarmolla87-dev/FIWFH` on `main`, but
+    `gitProviderOptions.createDeployments` is `disabled`, so pushes after
+    `e47f0d4` created no deployments. The release was published with
+    `npx vercel deploy --prod` from the clean local checkout at `bfcb1e7`; the
+    Git setting was deliberately left unchanged. Live QA 33/33, and all 29
+    production screenshots were refreshed.
 
 ---
 

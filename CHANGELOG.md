@@ -43,8 +43,16 @@ entry, RSS item, JSON-LD block and Apply Now destination is unchanged.
   console errors, and the tagline hidden exactly below 768px.
 - Screenshots regenerated: 24 homepage phone captures (360/375/390/414, both
   languages, both themes, plus the two 390 full-page captures).
-- Not deployed in this session. `npm run qa:live` must be re-run after the
-  deploy.
+- **Deployed to production on 2026-11-17 00:08 BST (2026-11-16 18:08 UTC).**
+  Deployment `dpl_DvizV8cREtSKkZbhtE29LsPid7U8` at
+  `https://fiwfh-uu6vlngqg-jubayer15.vercel.app`, target `production`, state
+  READY, source commit `bfcb1e71ddee043a185cd2aca94ddbf9dabec55a`, aliases
+  including `https://fiwfh.vercel.app`. Published with
+  `npx vercel deploy --prod` because Git-triggered deployments are disabled on
+  this Vercel project (`gitProviderOptions.createDeployments = disabled`); that
+  setting was deliberately left unchanged. `npm run qa:live`: **33 / 33** checks
+  passed. All 29 `docs/screenshots/production/` captures were refreshed from the
+  deployed site.
 
 ## [3.3.1] - 2026-11-16 — homepage corrections: hero crop, phone hero, hero search, ENG/BN
 

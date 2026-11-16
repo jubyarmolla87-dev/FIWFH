@@ -180,3 +180,26 @@ git push --force-with-lease origin main
 npx vercel ls
 npx vercel inspect <deployment-url>
 ```
+
+---
+
+## ১০. v3.3.2 প্রোডাকশন ডিপ্লয় (১৭ নভেম্বর ২০২৬)
+
+| আইটেম | মান |
+|---|---|
+| ভার্সন | v3.3.2 |
+| কমিট | `bfcb1e71ddee043a185cd2aca94ddbf9dabec55a` |
+| ডিপ্লয়মেন্ট ID | `dpl_DvizV8cREtSKkZbhtE29LsPid7U8` |
+| ডিপ্লয় URL | `https://fiwfh-uu6vlngqg-jubayer15.vercel.app` |
+| প্রোডাকশন URL | `https://fiwfh.vercel.app` |
+| সময় | ২০২৬-১১-১৭ ০০:০৮ BST (২০২৬-১১-১৬ ১৮:০৮ UTC) |
+| অবস্থা | READY, target `production` |
+| Live QA | `npm run qa:live` — **33 / 33** |
+| স্ক্রিনশট | ২৯টি production capture refresh করা হয়েছে |
+
+Git-auto deploy কাজ না করার কারণ: Vercel-এ `gitProviderOptions.createDeployments = disabled`
+এবং `disableRepositoryDispatchEvents = true` — অর্থাৎ repository সংযুক্ত ও Production Branch
+`main` সঠিক হলেও push থেকে deployment তৈরি হচ্ছিল না (`e47f0d4`-এর পরে কোনো deployment নেই)।
+এই সেটিং **পরিবর্তন করা হয়নি**; clean local checkout থেকে
+`npx.cmd --yes vercel deploy --prod` চালিয়ে বিদ্যমান v3.3.2 কোড publish করা হয়েছে।
+ভবিষ্যতে Git auto-deploy চাইলে dashboard-এ Git setting ঠিক করতে হবে — সেটি আলাদা অনুমোদনের অপেক্ষায়।
