@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.3.1 — homepage corrections (hero crop, phone hero, hero search, ENG/BN); built and tested, not yet deployed
+**Version:** 3.3.1 — homepage corrections (hero crop, phone hero, hero search, ENG/BN); commit `2a94e46`, built and tested, not yet deployed
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-16
 
@@ -44,7 +44,7 @@
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
 | Release branch (3.0.0 → 3.1.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); 3.0.0 work plus the 3.1.0 homepage/QA release; PR #7 |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | 🟡 `https://fiwfh.vercel.app` still serves **3.3.0** (commit `6fe569c`, live audit 32/32). **3.3.1 is built, tested and committed locally but deliberately not deployed**; run `npm run qa:live` after the deploy |
+| Live site | 🟡 `https://fiwfh.vercel.app` still serves **3.3.0** (commit `6fe569c`, live audit 32/32). **3.3.1 (`2a94e46`) is built, tested and committed locally but deliberately not deployed**; run `npm run qa:live` after the deploy |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -156,8 +156,8 @@
     layout now wins the cascade on phones (the keyword field was 4px wide); the
     header language dropdown became a two-link ENG / BN switch with the full
     language drawer moved to the footer; and the dark-mode phone header no longer
-    brings back the full raster logo over the controls. See `CHANGELOG.md`
-    §3.3.1.
+    brings back the full raster logo over the controls. Commit `2a94e46`. See
+    `CHANGELOG.md` §3.3.1.
 
 ---
 

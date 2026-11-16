@@ -5,7 +5,7 @@
 **তারিখ:** ১৬ নভেম্বর ২০২৬
 **Production:** <https://fiwfh.vercel.app> (এখনও v3.3.0)
 **রিপোজিটরি:** <https://github.com/jubyarmolla87-dev/FIWFH>
-**Branch:** `main` (v3.3.0 = `6fe569c`; v3.3.1 লোকাল কমিট, **deploy করা হয়নি**)
+**Branch:** `main` (v3.3.0 = `6fe569c`; v3.3.1 = `2a94e46`, **deploy করা হয়নি**)
 **PR:** — (সরাসরি `main`)
 
 > এই রিপোর্টের প্রতিটি সংখ্যা বাস্তবে চালানো কমান্ড ও ডিপ্লয় করা সাইট থেকে
@@ -28,7 +28,7 @@
 | Apply Now QA | **54 / 54 check pass** (৩ real job + ১২ demo) |
 | Live QA | 3.3.0-এ **32 / 32**; 3.3.1 deploy না হওয়ায় **চালানো হয়নি** |
 | Production capture | v3.3.0-এর capture অপরিবর্তিত; v3.3.1-এর QA render `docs/screenshots/`-এ |
-| সর্বশেষ কমিট | v3.3.0 = `6fe569c`; v3.3.1 = লোকাল কমিট |
+| সর্বশেষ কমিট | v3.3.0 = `6fe569c`; v3.3.1 = `2a94e46` (লোকাল) |
 | Production স্ট্যাটাস | **v3.3.0 লাইভ; v3.3.1 লোকালি built ও tested, deploy বাকি** |
 
 ---
@@ -178,8 +178,8 @@ link check **64,151** clean · qa:visual **190** clean · qa:interaction **70/70
 (৩টি নতুন check: header switch, deep route-এ BN→ENG round trip, phone hero
 search) · qa:cross **66+33** clean · qa:apply **54/54**।
 
-**Deploy:** করা হয়নি। `npm run qa:live` deploy-এর পরে চালাতে হবে; শেষ live
-audit (32/32) এখনও v3.3.0 (`6fe569c`)।
+**Deploy:** করা হয়নি। Commit `2a94e46`। `npm run qa:live` deploy-এর পরে
+চালাতে হবে; শেষ live audit (32/32) এখনও v3.3.0 (`6fe569c`)।
 
 ---
 

@@ -55,7 +55,8 @@ sitemap entry, RSS item, JSON-LD block and Apply Now destination is unchanged.
   round trip on a deep route, and the phone hero search); `qa:cross` 66 renders +
   33 homepage checks across Chromium, Firefox and WebKit, 0 problems; `qa:apply`
   54/54.
-- Not deployed in this session. `npm run qa:live` must be re-run after the deploy.
+- Not deployed in this session. Commit `2a94e46`. `npm run qa:live` must be re-run
+  after the deploy.
 
 ## [3.3.0] - 2026-11-15 — new logo, clean hero photograph, Apply Now, calmer surfaces
 
