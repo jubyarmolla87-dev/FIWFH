@@ -357,6 +357,14 @@ This is a guide, not a full inventory.
   desktop rule. The arc echo is hidden once the photo becomes a rounded card
   (below 1180px), and the dark-mode phone header keeps the compact logo because
   the ≤559px rule names both raster variants.
+- **3.3.2 made the phone photograph 4:3 and fixed the 560–767px header.** At 4:5
+  the photo alone was taller than a 390×844 screen, so both hero buttons sat
+  below the fold; the card is now 4:3 with `object-position: 58% 14%`, which
+  keeps the head, the backpack and the Departures sign while putting the buttons
+  at y≈702–820. Between 560 and 767px the header could not fit the lockup, the
+  description and the five controls, so `.brand-divider`/`.brand-tagline` are
+  hidden below 768px and return at 768px. Re-check 560/600/640/700/767/768px
+  after touching the header.
 - **Header (3.2.0) is two rows:** a white utility row (owner PNG lockup +
   divider + translated one-line description, search **icon** that opens the
   `#site-search` dialog, theme, language, decorative bell `span`, **My

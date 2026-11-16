@@ -139,4 +139,4 @@ git log --oneline -3
 - উপরে **Private** লেখা আছে;
 - `main` ব্রাঞ্চে ফাইলগুলো দেখা যাচ্ছে;
 - **Actions** ট্যাবে "Daily rebuild" ওয়ার্কফ্লো আছে;
-- `docs/screenshots/`-এ ১১২টি স্ক্রিনশট আছে।
+- `docs/screenshots/`-এ ১৯৮টি স্ক্রিনশট আছে।

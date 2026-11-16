@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.3.1 — homepage corrections (hero crop, phone hero, hero search, ENG/BN); commit `2a94e46`, built and tested, not yet deployed
+**Version:** 3.3.2 - responsive header fix (560-767px) and a compact 4:3 phone hero; commits `2a94e46`, `aa3908c` plus this release, built and tested, not yet deployed
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-16
 
@@ -24,7 +24,7 @@
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ 3.3.1: English is the default at `/`, Bengali at `/bn/`; the header carries a two-link `ENG` / `BN` switch (active language filled blue, `aria-current`), each link pointing at the same page in its language. No stored preference, no redirect. The 46 job languages and the two site languages remain reachable from the footer's "All languages" drawer |
-| Homepage | ✅ 3.3.1: hero photograph (clean right half of the supplied image: traveller, terminal, Departures sign, tower) at 50% of the band on desktop, top-anchored so the whole head is visible; below 760px the photograph moves directly under the headline (y≈393 on a 390×844 screen) instead of sitting below the whole copy column; the working search card (keyword + category) is stacked and full-width on phones; white feature cards with one coloured icon each, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), the five-tile quick-tools bar, a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips; demo records still never inflate a counter |
+| Homepage | ✅ 3.3.2: hero photograph (clean right half of the supplied image: traveller, terminal, Departures sign, tower) at 50% of the band on desktop, top-anchored so the whole head is visible; below 760px the photograph moves directly under the headline as a 4:3 card (381-650px tall at 390px, so both hero buttons sit inside the first screen) instead of sitting below the whole copy column; the working search card (keyword + category) is stacked and full-width on phones; white feature cards with one coloured icon each, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), the five-tile quick-tools bar, a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips; demo records still never inflate a counter |
 | Work routes | ✅ 3.0.0: 9 verified routes in 5 countries (Japan SSW/TITP, Germany Ausbildung/Skilled Worker/FSJ/BFD, Korea EPS, Canada TFWP, UK Skilled Worker); route + category pages generated from `src/data/work-routes.ts`; 56 countries show a "research required" panel instead of a guessed visa |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
@@ -189,7 +189,7 @@ docs/              architecture, content, verification, deployment (Vercel +
 docs/job-research/ 2026-11-13-verified-candidates.md (research record, not
                    published data)
 docs/review/       p1-visual-review/, final-website/ (10 labelled PNGs)
-docs/screenshots/  169 QA screenshots + QA_REPORT.md
+docs/screenshots/  198 QA screenshots + QA_REPORT.md
 src/data/          site, regions, countries, sectors, sources, pages, images,
                    languages, work-routes
 src/i18n/          ui.ts, routing.ts
@@ -221,7 +221,7 @@ src/content/guides/ 10 published guides
   the three published Canada records; DEMO records never emit it).
 - No sitemap is generated while indexing is disabled, and `/profile/` is excluded
   from the sitemap even in a launch build.
-- 182 Chromium renders show no horizontal overflow, broken image, console error
+- 190 Chromium renders show no horizontal overflow, broken image, console error
   or failed request (light + dark, 19 page types), and 66 cross-engine renders
   pass in Chromium, Firefox and WebKit.
 - Every work route references a real country and real sector ids; every mapped
@@ -253,7 +253,7 @@ src/content/guides/ 10 published guides
 4. **Deployment is now automated.** `main` is the production branch on Vercel;
    a merge triggers the production build. `docs/GITHUB_SETUP_BN.md` and
    `docs/CLOUDFLARE_DEPLOYMENT_BN.md` remain as reference.
-5. **Visual QA covered Chromium, Firefox and WebKit.** 182 Chromium renders at
+5. **Visual QA covered Chromium, Firefox and WebKit.** 190 Chromium renders at
    360–1440px plus 66 cross-engine renders pass; real devices and screen readers
    have still not been tested. See `docs/BETA_TESTING_BN.md` §6.
 6. ~~Guide articles are Bengali only.~~ **Resolved in 1.7.0:** every guide has an
@@ -366,6 +366,15 @@ src/content/guides/ 10 published guides
     permit and pay statements were written from the official pages cited on each
     route page; no immigration lawyer or embassy reviewed them. Users are told to
     confirm on the official source before applying.
+
+27. **3.3.2 responsive header and phone hero** - between 560px and 767px the
+    header could not fit the raster lockup, its one-line description and the five
+    controls: the description wrapped to four lines and spilled out from under the
+    search button (that is how 3.3.0 shipped). Below 768px the header now shows
+    the lockup and the controls only, and the description returns at 768px. The
+    phone hero photograph is a 4:3 card instead of 4:5, so "Find Jobs Now" and
+    "Application Guide" sit inside the first screen (390px: 702-754 and 766-820)
+    while the whole head, the backpack and the Departures sign stay in frame.
 
 ---
 

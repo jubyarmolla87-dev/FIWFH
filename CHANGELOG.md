@@ -2,6 +2,50 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.3.2] - 2026-11-16 — responsive header fix and a compact phone hero
+
+Polish on top of 3.3.1. No job, employer, salary, visa rule, country, sector or
+work-route record changed. Every route, canonical URL, hreflang pair, sitemap
+entry, RSS item, JSON-LD block and Apply Now destination is unchanged.
+
+### Fixed
+- **560–767px header.** Between the phone layout (≤559px) and the desktop header
+  (≥768px) the raster lockup, its one-line description and the five controls
+  (search, notification, theme, ENG/BN, menu) could not share the row. The
+  description shrank to its longest word, wrapped onto four lines and spilled
+  out from under the search button — visible at 560–640px, and present in
+  production v3.3.0 as well. `.brand-tagline` and `.brand-divider` are now
+  hidden below 768px, so the header carries the lockup, the FIWFH wordmark
+  inside it and every control, with 41px to spare at 560px and no overlap. The
+  row returns to its 64px height (the four-line description had stretched it to
+  72px) and the description comes back at 768px, where it fits on two lines.
+
+### Changed
+- **The phone hero photograph is 4:3, not 4:5.** At 4:5 the photograph alone was
+  taller than a 390×844 screen, so "Find Jobs Now" and "Application Guide" both
+  sat below the fold (y≈893 at 390px). The card is now 4:3 with
+  `object-position: 58% 14%`: the whole head, the backpack and the Departures
+  sign stay in frame, the crop only trims the lower body, and there is no extra
+  zoom because `cover` is width-driven. Both buttons are now inside the first
+  screen — 680–732 and 744–798 at 360px, 702–754 and 766–820 at 390px — and the
+  hero band drops from 1439 to 1248px at 390px. The order is unchanged
+  (headline → lede → photograph → CTAs → trust row → search card) and the
+  search card keeps its position directly below the trust row.
+
+### Verified
+- `astro check` 0 errors / 0 warnings / 0 hints (84 files); unit tests 94/94;
+  build 279 pages; link/policy check 279 files and 64,151 links clean;
+  `qa:visual` 190 renders, 0 problems; `qa:interaction` 70/70; `qa:cross`
+  66 renders + 33 homepage checks in Chromium, Firefox and WebKit, 0 problems;
+  `qa:apply` 54/54.
+- Header measured at 360, 390, 560, 600, 640, 700, 767 and 768px, in English and
+  Bengali, light and dark: 0 horizontal overflow, 0 overlapping controls, 0
+  console errors, and the tagline hidden exactly below 768px.
+- Screenshots regenerated: 24 homepage phone captures (360/375/390/414, both
+  languages, both themes, plus the two 390 full-page captures).
+- Not deployed in this session. `npm run qa:live` must be re-run after the
+  deploy.
+
 ## [3.3.1] - 2026-11-16 — homepage corrections: hero crop, phone hero, hero search, ENG/BN
 
 Corrections to the 3.3.0 homepage. No job, employer, salary, visa rule, country,

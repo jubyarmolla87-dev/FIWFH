@@ -2503,7 +2503,7 @@ const languageCards =
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       align-items: stretch;
-      padding: 30px var(--gutter) 46px;
+      padding: 26px var(--gutter) 46px;
     }
 
     .hp-hero-container,
@@ -2519,18 +2519,22 @@ const languageCards =
       order: 2;
     }
 
-    /* The photograph stays visible at 4:5 and the band does not turn into a
-       16:9 letterbox that shows only his forehead. */
+    /* Phones get a 4:3 card rather than the tall 4:5 portrait: at 4:5 the
+       photograph alone was taller than a 390x844 screen, which pushed both
+       hero buttons below the fold. 4:3 keeps his whole head, the backpack and
+       the Departures sign in frame (the crop only trims the lower body) while
+       bringing "Find Jobs Now" into the first screen. It is still a card, not a
+       16:9 letterbox that would show only his forehead. */
     .hp-hero-media {
       order: 3;
       max-width: none;
-      margin: 26px 0 0;
+      margin: 18px 0 0;
     }
 
     .hp-hero-media img {
-      aspect-ratio: 4 / 5;
-      max-height: 520px;
-      object-position: 58% 16%;
+      aspect-ratio: 4 / 3;
+      max-height: 460px;
+      object-position: 58% 14%;
     }
 
     .hp-hero-actions {

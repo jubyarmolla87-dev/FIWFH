@@ -4171,6 +4171,19 @@ body.drawer-open {
 
 /* Phones: the header carries a wordmark, the language button, the theme button
    and a menu button, so everything is tightened rather than allowed to wrap. */
+/* 560–767px: the raster lockup, the one-line description and the five header
+   controls cannot share this width. The description used to shrink to its
+   longest word, wrap onto four lines and spill out from under the search
+   button (measured at 600px). Below 768px the header keeps the logo, the
+   wordmark inside it and every control; the description comes back at 768px,
+   where there is room for it. */
+@media (max-width: 767px) {
+  .brand-divider,
+  .brand-tagline {
+    display: none;
+  }
+}
+
 @media (max-width: 559px) {
   .brand {
     gap: 8px;

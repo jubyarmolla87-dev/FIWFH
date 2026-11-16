@@ -109,9 +109,17 @@ required" panel and names no visa.
   trust row. A `[data-theme="dark"]` variant keeps the same arrangement on a deep
   navy wash. Below 1180px the band stacks (copy, then a rounded 5:4 card); below
   760px the wrappers are flattened with `display: contents` and the photograph
-  moves between the lede and the CTAs. Do not move the search card back onto the
-  page background, and do not undo the phone order — it is what keeps the photo
-  in the first screen.
+  becomes a compact **4:3** card between the lede and the CTAs (4:5 made the
+  photo taller than a phone screen and pushed both buttons below the fold). Do
+  not move the search card back onto the page background, and do not undo the
+  phone order — it is what keeps the photo in the first screen.
+- **Below 768px the header drops the one-line description (v3.3.2).** Between
+  560 and 767px the raster lockup, the description and the five controls cannot
+  share the row: the description used to wrap to four lines and spill under the
+  search button. `.brand-divider` and `.brand-tagline` are hidden below 768px and
+  return at 768px, where they fit on two lines. The ≤559px phone rules still swap
+  the raster lockup for the compact mark + word; do not collapse these two
+  breakpoints into one.
 - **Colour tokens are the `--d2-*` set** in `:root` (`global.css`): background
   `#F4F8FC`, surface `#FFFFFF`, navy `#082B50`/`#103B65`, blue `#0878D1`, sky
   `#39A9F5`, teal `#087F91`, orange `#FF6B0A`, yellow `#FFD52A`, text `#10243A`,
@@ -169,8 +177,8 @@ npm run preview    # serve the built site
 npm run check      # Astro + TypeScript diagnostics (must be 0 errors)
 npm test           # unit tests (must all pass)
 npm run check:links # post-build integrity + policy checks
-npm run qa:visual  # 182 real Chromium renders + screenshots in docs/screenshots
-npm run qa:interaction # 51 click-level checks: theme, language menu, filters, header nav
+npm run qa:visual  # 190 real Chromium renders + screenshots in docs/screenshots
+npm run qa:interaction # 70 click-level checks: theme, ENG/BN switch, language drawer, filters, header nav, phone hero search
 npm run qa:cross   # 66 renders in Chromium, Firefox and WebKit (needs `npm run preview`)
 npm run qa:live    # audit the deployed URL (needs network)
 npm run verify:sources # re-open every published job's source URL
@@ -186,7 +194,8 @@ actually did.
 
 ## Verified state (2026-11-14, v3.0.0 — `release/v3.0.0` from `main` at `b16adf4`)
 
-These numbers were measured, not estimated. Re-measure after a content change
+These numbers are a historical snapshot of v3.0.0. For the current measured
+state see `PROJECT_STATUS.md`. They were measured, not estimated. Re-measure after a content change
 instead of trusting them.
 
 - `npm run check`: 82 files, 0 errors, 0 warnings, 0 hints.
