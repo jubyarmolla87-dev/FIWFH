@@ -1,53 +1,52 @@
 ---
 /**
- * The header's language button, sitting next to the theme switch.
+ * The header's interface-language control: two always-visible links, `ENG` and
+ * `BN`, instead of a dropdown. The current language is marked with
+ * `aria-current`, so a reader can see which one is active without opening
+ * anything.
  *
- * It opens `LanguageMenuDrawer`, which holds the two site languages and all
- * job languages with their country flags. The visible label always names the
- * control — a globe, the word "Language" and the language being read — so a
- * first-time visitor never has to guess what the icon does.
+ * Each link points at the same page in the other language (`alternates(path)`),
+ * so switching keeps the route the reader is on. English is the default and
+ * lives at the unprefixed URL; Bengali lives under `/bn/`.
  *
- * The drawer is rendered by the layout, not here: `.site-header` uses
- * `backdrop-filter`, which makes it the containing block for `position: fixed`
- * children, so a drawer nested inside the header would be clipped to the header
- * height. Without JavaScript both site languages are still reachable from the
- * footer switcher, so this button is an enhancement, not the only path.
+ * The full job-language list still exists in `LanguageMenuDrawer`; it is opened
+ * from the footer's "All languages" button, because this header control now
+ * only switches the interface language.
  */
 import type { Lang } from '../data/site';
-import { t, navLabel, type UIKey } from '../i18n/ui';
+import { t, type UIKey } from '../i18n/ui';
+import { alternates, LANGS } from '../i18n/routing';
 
 interface Props {
   lang: Lang;
+  path: string;
 }
-const { lang } = Astro.props;
+const { lang, path } = Astro.props;
 
+// The 404 page has no per-language variants, so point at each language's home.
+const alts = alternates(path === '404' ? '' : path);
+
+const SHORT: Record<Lang, string> = { en: 'ENG', bn: 'BN' };
 const NAME_KEY: Record<Lang, UIKey> = {
   bn: 'langMenu.bnName',
   en: 'langMenu.enName',
 };
-
-const current = t(lang, NAME_KEY[lang]);
 ---
 
-<button
-  class="lang-menu-btn"
-  type="button"
-  data-lang-menu-open
-  aria-haspopup="dialog"
-  aria-expanded="false"
-  aria-controls="language-menu"
-  aria-label={`${t(lang, 'langMenu.open')} — ${current}`}
->
-  <svg class="lang-menu-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
-    <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.4" />
-    <path d="M3.4 9h17.2M3.4 15h17.2" stroke="currentColor" stroke-width="1.4" />
-  </svg>
-  <span class="lang-menu-label">
-    <span class="lang-menu-word">{navLabel(lang, 'langMenu.button')}</span><span class="lang-menu-sep" aria-hidden="true">:</span>
-    <span class="lang-menu-current">{current}</span>
-  </span>
-  <svg class="lang-menu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-  </svg>
-</button>
+<div class="lang-toggle" role="group" aria-label={t(lang, 'common.language')}>
+  {
+    LANGS.map((code) => (
+      <a
+        href={alts[code]}
+        hreflang={code === 'bn' ? 'bn-BD' : 'en'}
+        aria-current={code === lang ? 'true' : undefined}
+        aria-label={`${SHORT[code]} — ${t(lang, NAME_KEY[code])}`}
+        title={t(lang, NAME_KEY[code])}
+        data-lang-switch={code}
+        data-native-name={code === 'en' ? undefined : ''}
+      >
+        {SHORT[code]}
+      </a>
+    ))
+  }
+</div>

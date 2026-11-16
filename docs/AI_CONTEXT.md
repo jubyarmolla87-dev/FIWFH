@@ -77,14 +77,14 @@ npm run preview      # serve dist/
 
 | Check | Result |
 |---|---|
-| `npm run check` | 0 errors / 0 warnings / 0 hints — **82 files** |
-| `npm test` | **90 / 90 passing** (12 new work-route tests) |
+| `npm run check` | 0 errors / 0 warnings / 0 hints — **84 files** |
+| `npm test` | **94 / 94 passing** (work-route, Apply Now URL-safety and header-language guards) |
 | `npm run build` | **279 pages** |
-| `npm run check:links` | **63,025 links** across 279 files, 0 problems |
+| `npm run check:links` | **64,151 links** across 279 files, 0 problems |
 | `npm run qa:visual` | **190 renders** (light + dark, 2 languages, 19 page types, 10 widths 360–1920), 0 problems |
-| `npm run qa:interaction` | **64 / 64 checks** (theme toggle, header language menu: 2 site languages + 46 job languages with flags, country/sector/verified/salary filters, clear-all, header nav: 7 destinations + dialog search via `[data-search-open]` → `#site-search-q`) |
+| `npm run qa:interaction` | **70 / 70 checks** (theme toggle, header ENG/BN switch + BN→ENG round trip, footer language drawer: 2 site languages + 46 job languages with flags, phone hero search, country/sector/verified/salary filters, clear-all, header nav: 7 destinations + dialog search via `[data-search-open]` → `#site-search-q`) |
 | `npm run qa:cross` | **66 renders + 33 homepage checks** in Chromium, Firefox and WebKit, 0 problems |
-| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 3.1.0 deploy (PR #7, `5554816`) |
+| `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 3.3.0 deploy (`6fe569c`); **not re-run for 3.3.1 because that build is not deployed** |
 | Production spot-check | 15 captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community), 0 problems |
 | Google sign-in | Both build states verified locally; **real OAuth untested** (no Firebase project yet) |
 
@@ -154,12 +154,15 @@ canonical URLs and `hreflang` alternates. `/en` and `/en/*` are permanent
 redirects to the unprefixed URL (declared in `vercel.json`); no static stub is
 built for them.
 
-The language is switched from the header button next to the theme toggle
-(`LanguageMenu.astro` opens `LanguageMenuDrawer.astro`). That one drawer has two
-sections: **site language** (the two languages, current one marked, English
+The interface language is switched from the header's two-link **ENG / BN**
+control (`LanguageMenu.astro`): each link points at the same page in its
+language, the current one is marked with `aria-current`, and no preference is
+stored. The full language drawer (`LanguageMenuDrawer.astro`) still holds two
+sections — **site language** (the two languages, current one marked, English
 default) and **job language** (all 46 registry languages, each with the flags of
-the countries that use it and a link to `/jobs/?language=xx`). The footer keeps
-the inline two-link switcher (`LanguageSwitcher.astro`) as the no-JS path.
+the countries that use it and a link to `/jobs/?language=xx`) — and opens from
+the footer's "All languages" button. The footer also keeps the inline ENG / BN
+switcher (`LanguageSwitcher.astro`) as the no-JS path.
 
 Never hard-code a Bengali string into an English-only page or the reverse. Use
 `src/i18n/ui.ts` (`t`, `navLabel`, `countLabel`, `daysLeftLabel`,
@@ -338,6 +341,22 @@ This is a guide, not a full inventory.
   next to the destination row **below 1180px only** — at full width the row
   fits, so an arrow there would be a dead control. `qa-interaction` expects the
   **seven** destinations and drives the dialog search.
+- **3.3.0 gave the hero the owner's new photograph and moved the search into it.**
+  `scripts/make-new-brand.mjs` crops the clean right side of
+  `docs/new images/new hero image.png` to 480/640/886px WebP (the left half held
+  AI-gibberish text); the photograph takes 50% of the band on desktop. The
+  search card moved from below the feature cards into the hero (same GET form to
+  `/jobs/`, same `#hero-q`).
+- **3.3.1 corrected the hero on both ends.** Desktop anchors the crop at
+  `object-position: 50% 0%` so the traveller's whole head is visible (it used to
+  trim 19px off the top). Below 760px `.hp-hero-inner` becomes a single grid and
+  `.hp-hero-container`/`.hp-hero-copy` use `display: contents`, so the photo sits
+  between the lede and the CTAs (y≈393 on a 390×844 screen) instead of below the
+  whole copy column. The phone search card stacks correctly because the media
+  queries now use `.hp-hero-copy .hp-search`, matching the specificity of the
+  desktop rule. The arc echo is hidden once the photo becomes a rounded card
+  (below 1180px), and the dark-mode phone header keeps the compact logo because
+  the ≤559px rule names both raster variants.
 - **Header (3.2.0) is two rows:** a white utility row (owner PNG lockup +
   divider + translated one-line description, search **icon** that opens the
   `#site-search` dialog, theme, language, decorative bell `span`, **My
@@ -348,10 +367,14 @@ This is a guide, not a full inventory.
   real pages sit behind it, a keyboard-accessible `<details>` panel with a blue
   top edge. Below 1024 px the bar becomes the mobile panel; below 560 px the
   bell and the search icon fold away (the 390px row cannot fit them — measured).
-- **The language trigger always shows the word "Language"** (`Language: English`
-  / `ভাষা: বাংলা`). On phones only `.lang-menu-current`, `.lang-menu-sep` and
-  `.lang-menu-chevron` are hidden; the label and the word stay. Verified at 390,
-  375 and 360 px in both themes, and pinned by `tests/auth.test.mjs`.
+- **The header language control is a two-link ENG / BN switch (3.3.1)**
+  (`.lang-toggle`, `src/components/LanguageMenu.astro`). The current language is a
+  filled blue pill with `aria-current="true"`; each link points at the same page in
+  its language (`alternates(path)`), so switching keeps the route. English is the
+  default at `/`, Bengali at `/bn/`; there is no stored preference. Both links
+  stay visible at 390, 375 and 360 px in both themes, pinned by
+  `tests/auth.test.mjs`. The full language drawer (2 site languages + 46 job
+  languages with flags) now opens from the footer's "All languages" button.
 - **Every page type opens with the same panel:** `.page-head` (`.with-media` when
   a photo exists) for country/region/sector/static pages, `.article-head` for
   guides, `.nf-card` for 404.

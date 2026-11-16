@@ -75,6 +75,30 @@ before returning that data — hiding a control in the browser is not security.
   build inspections. The owner must run the eight-step check in
   `docs/AUTH_SETUP.md` §7 before the feature is called working.
 
+## v3.3.1-specific limitations
+
+- **The phone hero is tall by design.** Headline + lede + the 4:5 photograph put
+  the CTAs and the search card below the first screen on a 390×844 phone (the
+  photo itself ends at y≈841). The alternative — the old order — put the photo at
+  y≈890, where it read as missing. The photo wins because it is the element the
+  owner asked to restore; the search card is one short scroll away and is fully
+  functional.
+- **The ENG / BN switch is URL-based only.** It stores no preference and does not
+  negotiate `Accept-Language`; English stays the default at `/` and Bengali at
+  `/bn/`. That matches the existing hreflang/canonical model, but a returning
+  Bengali reader still starts in English unless they follow a `/bn/` link.
+- **The job-language list now opens from the footer.** The jobs page's
+  `#f-language` select is deliberately hidden, so the 46-language list with flags
+  lives in the footer drawer. It is reachable from every page, but it costs a
+  scroll; a reader who does not know it exists may only find the five "Popular
+  languages" cards on the homepage.
+- **The phone hero reorder uses `display: contents`.** Modern Chromium, Firefox
+  and WebKit flatten the two wrappers as intended (verified by `qa:cross`). A
+  browser without `display: contents` support falls back to the old stacked
+  order, with the photo after the search card — degraded, not broken.
+- **`qa:live` was not re-run for this version** because 3.3.1 is not deployed.
+  The last live audit (32/32) belongs to 3.3.0 at `6fe569c`.
+
 ## v3.3.0-specific limitations
 
 - **The hero photograph is cropped, not retouched.** The supplied image carried

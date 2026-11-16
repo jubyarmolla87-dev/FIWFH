@@ -1,12 +1,12 @@
 # FIWFH — চূড়ান্ত Development ও Production Release রিপোর্ট
 
 **প্রজেক্ট:** FIWFH — Free International Work Finding Helper
-**রিলিজ:** v3.3.0 (নতুন logo, পরিষ্কার hero ছবি, Apply Now, শান্ত surface)
-**তারিখ:** ১৫ নভেম্বর ২০২৬
-**Production:** <https://fiwfh.vercel.app>
+**রিলিজ:** v3.3.1 (homepage correction — hero crop, phone hero, hero search, ENG/BN)
+**তারিখ:** ১৬ নভেম্বর ২০২৬
+**Production:** <https://fiwfh.vercel.app> (এখনও v3.3.0)
 **রিপোজিটরি:** <https://github.com/jubyarmolla87-dev/FIWFH>
-**Branch:** `main` (কোড কমিট `6fe569c`)
-**PR:** — (সরাসরি `main`-এ push)
+**Branch:** `main` (v3.3.0 = `6fe569c`; v3.3.1 লোকাল কমিট, **deploy করা হয়নি**)
+**PR:** — (সরাসরি `main`)
 
 > এই রিপোর্টের প্রতিটি সংখ্যা বাস্তবে চালানো কমান্ড ও ডিপ্লয় করা সাইট থেকে
 > নেওয়া। কোনো টেস্ট না চালিয়ে "pass" লেখা হয়নি, কোনো তথ্য, ছবি, চাকরি বা
@@ -18,18 +18,18 @@
 
 | বিষয় | ফলাফল |
 |---|---|
-| Unit tests | **93 / 93 pass** |
-| Astro check | **0 error, 0 warning, 0 hint** (82 ফাইল) |
+| Unit tests | **94 / 94 pass** |
+| Astro check | **0 error, 0 warning, 0 hint** (84 ফাইল) |
 | Build | **279 page** |
-| Internal link check | **63,593 link, 0 problem** |
+| Internal link check | **64,151 link, 0 problem** |
 | Visual QA (Chromium) | **190 render, 0 problem** (360–1920px, 10 width, 2 ভাষা, light+dark) |
-| Interaction QA | **64 / 64 check pass** |
+| Interaction QA | **70 / 70 check pass** |
 | Cross-browser QA | **66 render + 33 homepage check, 0 problem** (Chromium, Firefox, WebKit) |
 | Apply Now QA | **54 / 54 check pass** (৩ real job + ১২ demo) |
-| Live QA | **32 / 32 check pass** |
-| Production capture | home 1440 + 390 (full-page সহ), `docs/screenshots/production/` |
-| সর্বশেষ কমিট | `6fe569c` |
-| Production স্ট্যাটাস | **সফল, লাইভ** |
+| Live QA | 3.3.0-এ **32 / 32**; 3.3.1 deploy না হওয়ায় **চালানো হয়নি** |
+| Production capture | v3.3.0-এর capture অপরিবর্তিত; v3.3.1-এর QA render `docs/screenshots/`-এ |
+| সর্বশেষ কমিট | v3.3.0 = `6fe569c`; v3.3.1 = লোকাল কমিট |
+| Production স্ট্যাটাস | **v3.3.0 লাইভ; v3.3.1 লোকালি built ও tested, deploy বাকি** |
 
 ---
 
@@ -135,6 +135,51 @@ link check **63,593** clean · qa:visual 190 clean · qa:interaction **64/64**
 
 **Deploy:** `6fe569c` → Vercel success; production screenshot নতুন করে তোলা
 (`home-1440-full.png`, `home-390-full.png`)।
+
+---
+
+## 0d. v3.3.1 — homepage correction: hero crop, phone hero, hero search, ENG/BN
+
+Owner-এর অনুমোদিত design অনুযায়ী শুধু homepage ও header-এর ভাষা নিয়ন্ত্রণ
+ঠিক করা হয়েছে। কোনো চাকরি, নিয়োগকর্তা, বেতন, ভিসা নিয়ম, country/sector/route
+record, canonical URL, hreflang, sitemap বা Apply Now গন্তব্য বদলায়নি।
+
+**যা ঠিক করা হয়েছে:**
+
+1. **Desktop hero crop.** ছবিটি `object-position: 58% 24%`-এ ছিল, ফলে 720×678
+   band-এ উপরে ১৯px কাটা পড়ে চুলের মাথা কেটে যাচ্ছিল। এখন `50% 0%` — 1280, 1440
+   ও 1920px-এ পুরো মাথা দেখা যায়; বাড়তি crop নিচের দিক থেকে (ব্যাগ) হয়।
+2. **Phone hero ছবি.** 390px-এ ছবিটি copy, CTA, trust row ও search card-এর পরে
+   y≈890-এ বসত — প্রথম screen-এ দেখা যেত না। 760px-এর নিচে wrapper দুটো
+   `display: contents` দিয়ে flatten করে hero-কে এক grid করা হয়েছে: headline →
+   lede → ছবি → CTA → trust → search। ছবি এখন y≈393-এ শুরু হয়ে 390×844
+   screen-এ y≈841-এ শেষ হয়। HTML-এর একটি node-ও সরানো হয়নি।
+3. **Phone hero search.** `.hp-hero-copy .hp-search` (দুই class) 980px ও 560px
+   media query-র সাধারণ `.hp-search`-কে হারিয়ে দিচ্ছিল, তাই desktop-এর তিন
+   column phone-এ টিকে থাকত — keyword field ৩৪px, input ৪px। এখন stacked rule-ও
+   একই specificity ব্যবহার করে; 390px-এ field ৩২৮px এবং form `q` + `sector`
+   নিয়ে `/jobs/`-এ যায়।
+4. **Dark-mode phone header.** `[data-theme="dark"] .brand-logo-dark`
+   (0,2,0) ≤559px-এর `.brand-logo-img { display:none }` (0,1,0)-কে হারিয়ে
+   dark mode-এ পুরো raster logo ফিরিয়ে আনত এবং theme/language control-এর উপর
+   overlap করত। phone rule এখন দুই variant-এর নাম নেয়।
+5. **ভাষা নির্বাচক ENG / BN.** header-এর `Language: English` dropdown-এর বদলে
+   সবসময় দৃশ্যমান দুটি link — `ENG` ও `BN`; চলমান ভাষা নীল pill
+   (`aria-current="true"`)। প্রতিটি link একই পৃষ্ঠার নিজের ভাষার URL-এ যায়
+   (`alternates(path)`), তাই route বদলায় না। English ডিফল্ট `/`-এ, বাংলা
+   `/bn/`-এ; কোনো preference 저장 বা redirect নেই।
+6. **পূর্ণ ভাষা drawer footer-এ.** ৪৬টি job language (flag + live count) ও দুটি
+   site language আগের মতোই সব পৃষ্ঠা থেকে পাওয়া যায় — footer-এর
+   "All languages" button একই drawer খোলে। footer-এর inline switcher-ও এখন
+   `ENG / BN`।
+
+**QA:** astro check 0/0/0 (84 ফাইল) · unit test **94/94** · build 279 page ·
+link check **64,151** clean · qa:visual **190** clean · qa:interaction **70/70**
+(৩টি নতুন check: header switch, deep route-এ BN→ENG round trip, phone hero
+search) · qa:cross **66+33** clean · qa:apply **54/54**।
+
+**Deploy:** করা হয়নি। `npm run qa:live` deploy-এর পরে চালাতে হবে; শেষ live
+audit (32/32) এখনও v3.3.0 (`6fe569c`)।
 
 ---
 

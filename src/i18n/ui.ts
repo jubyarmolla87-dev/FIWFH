@@ -670,6 +670,7 @@ const D = {
   'langMenu.enOnly': ['শুধু ইংরেজি', 'English only (default)'],
   'langMenu.bnName': ['বাংলা', 'Bengali'],
   'langMenu.enName': ['ইংরেজি', 'English'],
+  'langMenu.allLanguages': ['সব ভাষা', 'All languages'],
 
   // ------------------------------------------------------------------ theme
   'theme.toggle': ['থিম বদলান', 'Toggle theme'],

@@ -2,6 +2,61 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.3.1] - 2026-11-16 — homepage corrections: hero crop, phone hero, hero search, ENG/BN
+
+Corrections to the 3.3.0 homepage. No job, employer, salary, visa rule, country,
+sector or work-route record changed. Every route, canonical URL, hreflang pair,
+sitemap entry, RSS item, JSON-LD block and Apply Now destination is unchanged.
+
+### Fixed
+- **Desktop hero crop.** The portrait photograph was positioned at `58% 24%`,
+  which trimmed 19px from the top of the 720×678 desktop band and cut the top of
+  the traveller's hair. It is now anchored at `50% 0%`, so the whole head is in
+  frame at 1280, 1440 and 1920px; the extra trim comes from the bottom of the
+  backpack, where nothing is lost. The stacked 5:4 card below 1180px uses
+  `58% 0%` for the same reason.
+- **Phone hero photograph.** At 390px the photograph sat after the copy, the
+  CTAs, the trust row and the search card — at y≈890, below the first screen —
+  so the phone hero looked image-less. Below 760px the two wrappers are flattened
+  with `display: contents` and the hero becomes one grid: headline, lede,
+  photograph, actions, trust row, search card. The photograph now starts at
+  y≈393 and ends at y≈841 on a 390×844 screen, without moving a node in the HTML
+  or changing the tablet/desktop composition.
+- **Hero search on phones.** `.hp-hero-copy .hp-search` (two classes) outranked
+  the plain `.hp-search` rules in the 980px and 560px media queries, so the
+  three-column desktop grid survived on a phone: the keyword field collapsed to
+  34px and its input to 4px. The stacked rules now match that specificity. At
+  390px the field is 328px wide and the form submits `q` + `sector` to `/jobs/`.
+- **Dark-mode phone header.** `[data-theme="dark"] .brand-logo-dark`
+  (specificity 0,2,0) beat the ≤559px `.brand-logo-img { display: none }`
+  (0,1,0), so the full raster lockup came back on a phone in dark mode and
+  overlapped the theme and language controls. The phone rule now names both
+  variants.
+
+### Changed
+- **Language selector is ENG / BN.** The header's `Language: English` dropdown
+  trigger is replaced by two always-visible links, `ENG` and `BN`, with the
+  active language as a filled blue pill (`aria-current="true"`). Each link points
+  at the same page in its language (`alternates(path)`), so switching keeps the
+  route. English remains the default at `/`; Bengali stays at `/bn/`; there is no
+  stored preference and no redirect.
+- **The full language drawer moved to the footer.** The header trigger is gone,
+  but the 46 job languages (with flags and live counts) and the two interface
+  languages are still reachable from every page through the footer's
+  "All languages" button, which opens the same drawer. The footer inline
+  switcher now also reads `ENG / BN`.
+- The hero's thin arc echo is hidden below 1180px, where the photograph is a
+  rounded card and the line used to draw across the picture.
+
+### Verified
+- `astro check` 0 errors / 0 warnings / 0 hints (84 files); unit tests 94/94;
+  build 279 pages; link/policy check 64,151 links clean; `qa:visual` 190 renders
+  clean; `qa:interaction` 70/70 (three new checks: the header switch, the BN→ENG
+  round trip on a deep route, and the phone hero search); `qa:cross` 66 renders +
+  33 homepage checks across Chromium, Firefox and WebKit, 0 problems; `qa:apply`
+  54/54.
+- Not deployed in this session. `npm run qa:live` must be re-run after the deploy.
+
 ## [3.3.0] - 2026-11-15 — new logo, clean hero photograph, Apply Now, calmer surfaces
 
 Released straight to `main` and deployed to production. Presentation, branding

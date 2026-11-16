@@ -90,21 +90,28 @@ required" panel and names no visa.
   (`.header-nav-inner`, `width: calc(100% - 2 * var(--gutter))`), so the page
   background shows around it; the active item is a solid blue pill, not an
   underline.
-- **The language button must always show the word "Language".** The trigger
-  renders globe + `Language` + `: English` + caret. On phones only
-  `.lang-menu-current`, `.lang-menu-sep` and `.lang-menu-chevron` fold away —
-  never `.lang-menu-label` or `.lang-menu-word`. `tests/auth.test.mjs` pins this,
-  and the widths to re-check by hand are 390, 375 and 360 px.
+- **The header language control is a two-link ENG / BN switch (v3.3.1).** It
+  renders `ENG` and `BN` side by side, marks the current one with
+  `aria-current="true"` (filled blue pill) and links each to the same page in its
+  language via `alternates(path)`. English is the default at `/`; Bengali is
+  `/bn/`. Do not reintroduce a dropdown trigger or hide either link on phones.
+  `tests/auth.test.mjs` pins this, and the widths to re-check by hand are 390,
+  375 and 360 px. The 46 job languages stay reachable from the footer's
+  "All languages" button, which opens `LanguageMenuDrawer`.
 - **The homepage styles are scoped.** `src/views/Home.astro` owns the `hp-`
   prefixed rules for the hero, search card, feature cards, stats, countries and
   steps. `global.css` keeps only shared components. Add new homepage styling
   there, not to the global file.
-- **The hero is a light white-to-sky wash** (Design 2, v2.0.0): radial blue glows
-  over `#ffffff → #f1f8fe → #e7f2fc`, navy headline with a blue accent, and the
-  travel photograph in a rounded white-ringed frame on the right. The overlapping
-  search card is white with a soft shadow. A `[data-theme="dark"]` variant keeps
-  the same arrangement on a deep navy wash. Do not move the search card onto the
-  page background or reorder the hero columns.
+- **The hero is a light white-to-sky wash** (Design 2): radial blue glows over
+  `#ffffff → #f1f8fe → #e7f2fc`, navy headline with a blue accent, and the travel
+  photograph filling the right **50%** of the band with a concave left edge. The
+  search card is white with a soft shadow and sits **inside** the hero under the
+  trust row. A `[data-theme="dark"]` variant keeps the same arrangement on a deep
+  navy wash. Below 1180px the band stacks (copy, then a rounded 5:4 card); below
+  760px the wrappers are flattened with `display: contents` and the photograph
+  moves between the lede and the CTAs. Do not move the search card back onto the
+  page background, and do not undo the phone order — it is what keeps the photo
+  in the first screen.
 - **Colour tokens are the `--d2-*` set** in `:root` (`global.css`): background
   `#F4F8FC`, surface `#FFFFFF`, navy `#082B50`/`#103B65`, blue `#0878D1`, sky
   `#39A9F5`, teal `#087F91`, orange `#FF6B0A`, yellow `#FFD52A`, text `#10243A`,

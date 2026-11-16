@@ -318,9 +318,19 @@ async function browserChecks(browser) {
     JSON.stringify(filter),
   );
 
-  // The language button next to the theme switch is the only language control
-  // now, so it has to open on the live site with every language and its flags.
+  // The header carries the ENG / BN switch; the full language drawer (site
+  // languages plus every job language and its flags) opens from the footer.
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  const headerSwitch = await page.$$eval('[data-lang-switch]', (els) =>
+    els.map((el) => `${el.dataset.langSwitch}=${(el.textContent ?? '').trim()}`),
+  );
+  check(
+    'the header language switch reads ENG / BN with English current',
+    headerSwitch.join(' ') === 'en=ENG bn=BN' &&
+      (await page.getAttribute('[data-lang-switch="en"]', 'aria-current')) === 'true',
+    headerSwitch.join(' '),
+  );
+
   await page.click('[data-lang-menu-open]');
   const menu = await page
     .waitForSelector('[data-lang-menu]:not([hidden])', { timeout: 5000 })

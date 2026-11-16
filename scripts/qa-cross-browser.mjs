@@ -77,7 +77,9 @@ async function homepageChecks(engineName, browser) {
         oneRow: new Set(tops).size === 1,
         stripScroll: strip ? strip.scrollWidth - strip.clientWidth : -1,
         form: form ? `${form.tagName}|${form.getAttribute('method')}|${form.getAttribute('action')}` : '',
-        langLabel: (document.querySelector('[data-lang-menu-open]')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        langSwitch: Array.from(document.querySelectorAll('[data-lang-switch]'))
+          .map((el) => (el.textContent ?? '').trim())
+          .join('/'),
       };
     });
     add('hero image loads', desktop.heroLoaded);
@@ -99,7 +101,7 @@ async function homepageChecks(engineName, browser) {
       /^FORM\|get\|.*\/jobs\/$/.test(desktop.form),
       desktop.form,
     );
-    add('the language control is labelled', /language/i.test(desktop.langLabel), desktop.langLabel);
+    add('the header language switch reads ENG / BN', desktop.langSwitch === 'ENG/BN', desktop.langSwitch);
 
     await page.click('[data-theme-toggle]');
     await page.waitForTimeout(350);

@@ -316,25 +316,46 @@ async function filterChecks(browser) {
 /* ------------------------------------------------------- header menu */
 
 /**
- * One button next to the theme switch opens a drawer with two sections: the two
- * site languages and all job languages (each with country flags).
- * The checks cover both halves: the button, the languages, the flags, the
- * search, Escape, and that picking a job language really opens the filtered
- * directory.
+ * The header carries a two-link ENG / BN switch. The full language drawer — the
+ * two interface languages plus all job languages with country flags — is opened
+ * from the footer's "All languages" button.
+ * The checks cover both: the switch links and the current-language marker, then
+ * the drawer's languages, flags, search, Escape and job-language navigation.
  */
 async function menuChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
 
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
-  const trigger = page.locator('[data-lang-menu-open]');
-  check('the header carries the language button', (await trigger.count()) === 1);
-  check(
-    'the button names the control and the language being read',
-    (await page.getAttribute('[data-lang-menu-open]', 'aria-expanded')) === 'false' &&
-      /^Language\s*:?\s*English$/.test((await trigger.innerText()).replace(/\s+/g, ' ').trim()),
-    (await trigger.innerText()).replace(/\s+/g, ' ').trim(),
+
+  const switches = await page.$$eval('[data-lang-switch]', (els) =>
+    els.map((el) => ({
+      code: el.dataset.langSwitch,
+      text: (el.textContent ?? '').trim(),
+      href: el.getAttribute('href'),
+      current: el.getAttribute('aria-current'),
+    })),
   );
+  check(
+    'the header carries a two-link ENG / BN language switch',
+    switches.length === 2 && switches.map((s) => s.text).join(',') === 'ENG,BN',
+    switches.map((s) => `${s.code}:${s.text}`).join(' '),
+  );
+  check(
+    'English is the default and is marked as the current language',
+    switches.find((s) => s.code === 'en')?.current === 'true' &&
+      switches.find((s) => s.code === 'bn')?.current === null,
+    switches.map((s) => `${s.code}=${s.current ?? '-'}`).join(' '),
+  );
+  check(
+    'each switch link points at the same page in its language',
+    switches.find((s) => s.code === 'en')?.href === '/' &&
+      switches.find((s) => s.code === 'bn')?.href === '/bn/',
+    switches.map((s) => `${s.code}:${s.href}`).join(' '),
+  );
+
+  const trigger = page.locator('[data-lang-menu-open]');
+  check('the footer carries the full-language-list trigger', (await trigger.count()) === 1);
 
   await trigger.click();
   await page.waitForSelector('[data-lang-menu]:not([hidden])');
@@ -395,25 +416,21 @@ async function menuChecks(browser) {
     (await page.locator('[data-lang-menu][hidden]').count()) === 1,
   );
 
-  // Picking Bengali must load the same page in the Bengali mode.
+  // The header switch must keep the current route when it changes language.
   await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
-  await page.click('[data-lang-menu-open]');
-  await page.waitForSelector('[data-lang-menu]:not([hidden])');
-  await page.click('[data-lang-option="bn"]');
+  await page.click('[data-lang-switch="bn"]');
   await page.waitForLoadState('load');
   const landed = await page.evaluate(() => location.pathname);
+  check('choosing BN loads the same page in Bengali', landed === '/bn/jobs/', landed);
   check(
-    'choosing Bengali loads the same page in Bengali',
-    landed === '/bn/jobs/',
-    landed,
+    'the Bengali page marks BN as the current language',
+    (await page.getAttribute('[data-lang-switch="bn"]', 'aria-current')) === 'true' &&
+      (await page.getAttribute('[data-lang-switch="en"]', 'aria-current')) === null,
   );
-  check(
-    'the Bengali page labels the button in Bengali',
-    /^ভাষা\s*:?\s*বাংলা$/.test(
-      (await page.innerText('[data-lang-menu-open]')).replace(/\s+/g, ' ').trim(),
-    ),
-    (await page.innerText('[data-lang-menu-open]')).replace(/\s+/g, ' ').trim(),
-  );
+  await page.click('[data-lang-switch="en"]');
+  await page.waitForLoadState('load');
+  const back = await page.evaluate(() => location.pathname);
+  check('choosing ENG switches back to the English page', back === '/jobs/', back);
 
   // Picking a job language opens the directory filtered to it.
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
@@ -671,6 +688,45 @@ async function navChecks(browser) {
   await phone.close();
 }
 
+/* --------------------------------------------------------- hero search */
+
+/**
+ * The hero search moved into the hero in 3.3.0 but its keyword field collapsed
+ * to a few pixels on phones (a more specific desktop rule won the cascade), so
+ * the form looked like a category dropdown with a Search button. These checks
+ * drive it at 390px the way a reader would.
+ */
+async function heroSearchChecks(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+
+  const field = await page.locator('#hero-q').boundingBox();
+  check(
+    'the hero keyword field is usable on a phone',
+    (field?.width ?? 0) >= 180 && (field?.height ?? 0) >= 28,
+    `${Math.round(field?.width ?? 0)}x${Math.round(field?.height ?? 0)}`,
+  );
+
+  await page.fill('#hero-q', 'welder');
+  await page.selectOption('#hero-sector', 'welding');
+  await Promise.all([
+    page.waitForURL(/\/jobs\/\?/, { timeout: 10000 }),
+    page.click('.hp-search-btn'),
+  ]);
+  await page.waitForLoadState('load');
+  const landed = await page.evaluate(() => location.pathname + location.search);
+  const count = (await page.textContent('[data-result-count]'))?.trim() ?? '';
+  check(
+    'the hero search submits its keyword and category to the jobs page',
+    landed.includes('q=welder') && landed.includes('sector=welding'),
+    landed,
+  );
+  check('the hero search returns the matching listing', /\b1\b/.test(count), count);
+
+  await context.close();
+}
+
 /* ------------------------------------------------------------------- main */
 
 const server = await startServer();
@@ -680,6 +736,7 @@ try {
   await filterChecks(browser);
   await jobFilterChecks(browser);
   await menuChecks(browser);
+  await heroSearchChecks(browser);
   await navChecks(browser);
 } finally {
   await browser.close();

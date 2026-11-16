@@ -1,9 +1,9 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.3.0 — new logo, clean hero photograph, Apply Now, calmer surfaces (3 real verified jobs plus 12 clearly labelled DEMO records)
+**Version:** 3.3.1 — homepage corrections (hero crop, phone hero, hero search, ENG/BN); built and tested, not yet deployed
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
-**Last updated:** 2026-11-15
+**Last updated:** 2026-11-16
 
 ---
 
@@ -12,19 +12,19 @@
 | Item | Status |
 |---|---|
 | Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (82 files) |
-| Unit tests | ✅ 93 / 93 passing (3 URL-safety tests added for outbound application links) |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (84 files) |
+| Unit tests | ✅ 94 / 94 passing (2 header-language guard tests rewritten, 1 dark-mode logo guard added) |
 | Production build | ✅ 279 pages (English at `/`, Bengali under `/bn/`) |
-| Internal link + policy check | ✅ 63,593 links, 0 problems |
-| Visual browser testing | ✅ 3.3.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
-| Interaction testing | ✅ 3.3.0: 64 / 64 click-level checks (theme toggle, header language menu, country/sector/verified/salary filters, clear-all, header/nav checks) |
-| Cross-browser testing | ✅ 3.3.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Internal link + policy check | ✅ 64,151 links, 0 problems |
+| Visual browser testing | ✅ 3.3.1: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
+| Interaction testing | ✅ 3.3.1: 70 / 70 click-level checks (theme toggle, ENG/BN switch + BN→ENG round trip, footer language drawer, phone hero search, country/sector/verified/salary filters, clear-all, header/nav checks) |
+| Cross-browser testing | ✅ 3.3.1: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
 | Apply Now audit | ✅ 3.3.0: **54 / 54** checks (`npm run qa:apply`) — 3 real jobs with working, safe outbound links, 12 demo records with no link and an honest explanation |
 | Live deployment audit | ✅ 3.3.0: `npm run qa:live` — **32 / 32** checks after the `6fe569c` deploy (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
-| Interface languages | ✅ English is the default at `/`, Bengali at `/bn/`; the header trigger reads `Language: English` on desktop and keeps the word "Language" at 390/375/360 px |
-| Homepage | ✅ 3.3.0: hero photograph (clean right half of the supplied image: traveller, terminal, Departures sign, tower) at 50% of the band on desktop with the working search card inside the hero, white feature cards with one coloured icon each, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), the five-tile quick-tools bar, a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips; demo records still never inflate a counter |
+| Interface languages | ✅ 3.3.1: English is the default at `/`, Bengali at `/bn/`; the header carries a two-link `ENG` / `BN` switch (active language filled blue, `aria-current`), each link pointing at the same page in its language. No stored preference, no redirect. The 46 job languages and the two site languages remain reachable from the footer's "All languages" drawer |
+| Homepage | ✅ 3.3.1: hero photograph (clean right half of the supplied image: traveller, terminal, Departures sign, tower) at 50% of the band on desktop, top-anchored so the whole head is visible; below 760px the photograph moves directly under the headline (y≈393 on a 390×844 screen) instead of sitting below the whole copy column; the working search card (keyword + category) is stacked and full-width on phones; white feature cards with one coloured icon each, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), the five-tile quick-tools bar, a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips; demo records still never inflate a counter |
 | Work routes | ✅ 3.0.0: 9 verified routes in 5 countries (Japan SSW/TITP, Germany Ausbildung/Skilled Worker/FSJ/BFD, Korea EPS, Canada TFWP, UK Skilled Worker); route + category pages generated from `src/data/work-routes.ts`; 56 countries show a "research required" panel instead of a guessed visa |
 | Language requirements | ✅ Per-job chips, header language menu with country flags, homepage section |
 | Destination countries | ✅ 61 in 7 regions (Middle East 6, Europe 31, Asia 15, North America 2, Oceania 2, Africa 3, Latin America 2) with per-country working languages |
@@ -44,7 +44,7 @@
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
 | Release branch (3.0.0 → 3.1.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); 3.0.0 work plus the 3.1.0 homepage/QA release; PR #7 |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | ✅ `https://fiwfh.vercel.app` — **3.3.0** production deployment (commit `6fe569c`), live audit **32/32**, plus production captures (home 1440/390 with full-page, country, route, category, real job, jobs, guides, community) with 0 problems |
+| Live site | 🟡 `https://fiwfh.vercel.app` still serves **3.3.0** (commit `6fe569c`, live audit 32/32). **3.3.1 is built, tested and committed locally but deliberately not deployed**; run `npm run qa:live` after the deploy |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -150,6 +150,14 @@
     `release/v3.0.0` (branched from `main` at `b16adf4`; `backup/pre-3.0.0` keeps
     that commit). See `CHANGELOG.md` §3.0.0 and
     `docs/reports/FIWFH-v3.0.0-final-report.md`.
+23. **3.3.1 homepage corrections** — the desktop hero crop is top-anchored so the
+    traveller's whole head is visible; below 760px the photograph moves under the
+    headline instead of after the whole copy column; the hero search's stacked
+    layout now wins the cascade on phones (the keyword field was 4px wide); the
+    header language dropdown became a two-link ENG / BN switch with the full
+    language drawer moved to the footer; and the dark-mode phone header no longer
+    brings back the full raster logo over the controls. See `CHANGELOG.md`
+    §3.3.1.
 
 ---
 

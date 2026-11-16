@@ -10,7 +10,7 @@
  *  - the Content-Security-Policy and the COOP header stay compatible with the
  *    popup OAuth flow;
  *  - `.env.example` documents the Firebase variables with placeholders only;
- *  - the header language trigger keeps the visible word "Language" on phones;
+ *  - the header language control stays a visible ENG / BN switch on phones;
  *  - every region in the registry has its own photograph.
  */
 import { test } from 'node:test';
@@ -145,37 +145,35 @@ test('COOP is relaxed exactly enough for signInWithPopup', () => {
 
 // ------------------------------------------------------------------ language
 
-test('the header language button renders the word "Language" as visible text', () => {
+test('the header language control renders ENG and BN as visible links', () => {
   const menu = read('src/components/LanguageMenu.astro');
-  assert.match(menu, /class="lang-menu-word"/);
-  assert.match(menu, /navLabel\(lang, 'langMenu\.button'\)/);
-
-  const ui = read('src/i18n/ui.ts');
-  const line = ui.split(/\r?\n/).find((l) => l.includes("'langMenu.button'"));
-  assert.ok(line, 'langMenu.button is missing');
-  assert.match(line, /Language/);
-  assert.match(line, /ভাষা/);
+  assert.match(menu, /en: 'ENG', bn: 'BN'/);
+  assert.match(menu, /data-lang-switch=\{code\}/);
+  // Each link has to point at the same page in its own language.
+  assert.match(menu, /alternates\(/);
+  assert.match(menu, /aria-current=\{code === lang \? 'true' : undefined\}/);
 });
 
-test('the phone breakpoint hides only the current language and the caret', () => {
+test('the phone breakpoint hides both raster logo variants in either theme', () => {
   const css = read('src/styles/global.css');
-  // The rule that folds the label away on phones.
+  // The dark-theme swap outranks a plain `.brand-logo-img`, so the phone rule
+  // must name both variants or the full lockup returns on a dark phone.
   const block = css.match(
-    /@media \(max-width: 559px\) \{[\s\S]*?\.lang-menu-current,[\s\S]*?\}/,
+    /@media \(max-width: 559px\) \{[\s\S]*?\.brand-logo-img\.brand-logo-light[\s\S]*?\}/,
   );
+  assert.ok(block, 'the <=559px raster-logo rule is missing');
+  assert.match(block[0], /\.brand-logo-img\.brand-logo-dark/);
+});
+
+test('the phone breakpoint keeps both language links visible', () => {
+  const css = read('src/styles/global.css');
+  const block = css.match(/@media \(max-width: 559px\) \{[\s\S]*?\.lang-toggle a[\s\S]*?\}/);
   assert.ok(block, 'the <=559px language rule is missing');
-  assert.match(block[0], /\.lang-menu-current/);
-  assert.match(block[0], /\.lang-menu-sep/);
-  assert.match(block[0], /\.lang-menu-chevron/);
+  assert.match(block[0], /\.lang-toggle a/);
   assert.equal(
-    /\.lang-menu-label\s*[,{]/.test(block[0]),
+    /\.lang-toggle[^{]*\{[^}]*display:\s*none/.test(block[0]),
     false,
-    'the label wrapper must stay visible on phones',
-  );
-  assert.equal(
-    /\.lang-menu-word\s*[,{]/.test(block[0]),
-    false,
-    'the word itself must stay visible on phones',
+    'the switch must not be hidden on phones',
   );
 });
 
