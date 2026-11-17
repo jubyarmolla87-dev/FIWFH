@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.4.0 - real international jobs (68 verified records across 37 countries, 65 new in this release); production deploy of `a6829aa` + hero fix `e2850e5` on 2026-11-17, live QA 33/33, 29 production captures refreshed
+**Version:** 3.5.0 - homepage redesigned to match the reference (search band below hero, 4 trust items, 8 popular chips, 6 destinations, compact mobile hero); commit `f72e4e6`, production deployment `dpl_2D5UV3w3Dg4PgqHcAixFuXs98hh8`, live QA 33/33
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-17
 
@@ -403,6 +403,16 @@ src/content/guides/ 10 published guides
     An expired job can therefore stay visible on `https://fiwfh.vercel.app`
     until someone runs `npx.cmd --yes vercel deploy --prod`. Do not describe the
     daily workflow as a Vercel rebuild or claim automatic production expiry.
+
+31. **3.5.0 homepage redesign was pushed and deployed.** Commit `f72e4e6`
+    moved the working search below the hero, added a country field, four trust
+    items with honest descriptions, eight functional popular-search chips and
+    six reference destinations; the mobile hero pairs the heading with the
+    airport/traveller portrait. Production deployment
+    `dpl_2D5UV3w3Dg4PgqHcAixFuXs98hh8` is READY at
+    `https://fiwfh.vercel.app`; live QA 33/33, and `/`, `/bn/`, `/jobs/` all
+    return 200. Screenshots: `docs/screenshots/` (190 renders) and the
+    1366/1440/390/430 review captures listed in the deployment report.
 
 ---
 

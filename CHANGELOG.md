@@ -2,6 +2,40 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.5.0] - 2026-11-17 — homepage redesigned to match the reference
+
+### Changed
+- The working job search moved from inside the hero to a full-width band
+  directly below it, with keyword, **Select Country**, Job Category and a
+  **Find Jobs** button. Same GET form, query parameters and `/jobs/` destination
+  as before — no duplicate or decorative search component.
+- Trust indicators are now four balanced items with short, honest descriptions:
+  Verified Sources, Bangladeshi-Friendly Guides, Free & Open for All and
+  Application Support ("Guidance for every application step", not a job or visa
+  guarantee).
+- Popular searches are eight real links: Bäcker (Bakery), Ausbildung, Nursing,
+  Caregiver, Electrician, Hotel & Hospitality, Malaysia and Germany.
+- Popular Destinations now shows the six reference countries (Germany, UAE,
+  Saudi Arabia, Qatar, Malaysia, Singapore) with existing licensed photos,
+  flags, derived job counts and a working View All Countries link. No fake job
+  counts are implied.
+- Mobile hero is compact: the heading sits beside the traveller portrait,
+  followed by the description, both CTAs and the trust items. The single
+  airport/traveller asset is used at every width; no landmark collage and no
+  AI-disclaimer removal (the supplied source is AI-generated).
+
+### Verified
+- `astro check` 0/0/0; 97/97 tests; build 409 pages; 96,271 links clean;
+  `qa:visual` 190 renders / 0 problems; `qa:interaction` 70/70; `qa:cross`
+  66 renders + 33 checks / 0 problems; `qa:apply` 379/379; **live QA 33/33**.
+- Commit `f72e4e6` pushed to `main`. Production deployment
+  `dpl_2D5UV3w3Dg4PgqHcAixFuXs98hh8` /
+  `fiwfh-f84pocqbe-jubayer15.vercel.app` READY at
+  https://fiwfh.vercel.app (also auto-created from the git push as
+  `dpl_3gsjcejBfGiHvF3XK4Z7DcCSvTKt`). Live pages `/`, `/bn/`, `/jobs/` all
+  HTTP 200 with four trust items, six destinations and the new search band;
+  no horizontal overflow at 1366/1440/390/430 px.
+
 ## [3.4.0] - 2026-11-17 — real international job integration (68 verified jobs)
 
 Phase 1 and 2 of the real-job programme, based on the country-by-country audit
