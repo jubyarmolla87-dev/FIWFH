@@ -280,11 +280,11 @@ const heroBase = sharp(path.join(root, 'docs', 'new images', 'new hero image.png
   width: heroWidth,
   height: heroHeight,
 });
-await heroBase.clone().resize(886).webp({ quality: 82 }).toFile(path.join(heroDir, 'hero-886.webp'));
-await heroBase.clone().resize(640).webp({ quality: 82 }).toFile(path.join(heroDir, 'hero-640.webp'));
-await heroBase.clone().resize(480).webp({ quality: 80 }).toFile(path.join(heroDir, 'hero-480.webp'));
-const heroFull = await sharp(path.join(heroDir, 'hero-886.webp')).metadata();
-console.log(`hero crop ${heroWidth}x${heroHeight} -> webp 480/640/886 (886 file is ${heroFull.width}x${heroFull.height})`);
+await heroBase.clone().resize(886).webp({ quality: 82 }).toFile(path.join(heroDir, 'hero-v2-886.webp'));
+await heroBase.clone().resize(640).webp({ quality: 82 }).toFile(path.join(heroDir, 'hero-v2-640.webp'));
+await heroBase.clone().resize(480).webp({ quality: 80 }).toFile(path.join(heroDir, 'hero-v2-480.webp'));
+const heroFull = await sharp(path.join(heroDir, 'hero-v2-886.webp')).metadata();
+console.log(`hero crop ${heroWidth}x${heroHeight} -> webp v2 480/640/886 (886 file is ${heroFull.width}x${heroFull.height})`);
 
 /* ------------------------------------------------------------ previews */
 
@@ -303,7 +303,7 @@ await preview(path.join(brandDir, 'fiwfh-logo-dark.png'), 'preview-brand-header-
 await preview(path.join(brandDir, 'fiwfh-logo-full.png'), 'preview-brand-full-light.png', '#ffffff');
 await preview(path.join(brandDir, 'fiwfh-logo-full-dark.png'), 'preview-brand-full-dark.png', '#0b2145');
 await preview(path.join(brandDir, 'fiwfh-mark.png'), 'preview-brand-mark.png', '#eaf2fa', 320);
-await preview(path.join(heroDir, 'hero-886.webp'), 'preview-hero-crop.png', '#eaf2fa', 620);
+await preview(path.join(heroDir, 'hero-v2-886.webp'), 'preview-hero-crop.png', '#eaf2fa', 620);
 
 await writeFile(
   path.join(cacheDir, 'brand-report.txt'),

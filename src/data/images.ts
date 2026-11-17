@@ -25,20 +25,21 @@ export interface Photo {
 
 export const PHOTOS: Record<string, Photo> = {
   /**
-   * Custom AI-generated composite supplied by the project owner: a young job
-   * seeker with a backpack looking up at an airplane and a dashed flight path
-   * above international landmarks. Not a stock photograph and not CC0 — see
-   * `docs/IMAGE_ASSET_SOURCES.md`. The alt text describes the scene only; it
-   * must never suggest the person is a FIWFH worker, client or success story.
+   * Approved AI-generated hero photograph from `docs/new images/new hero image.png`:
+   * a young traveller with a backpack in an airport terminal under a Departures
+   * sign. The old landmark collage is no longer part of the site. Not a stock
+   * photograph and not CC0 — see `docs/IMAGE_ASSET_SOURCES.md`. The alt text
+   * describes the scene only; it must never suggest the person is a FIWFH worker,
+   * client or success story.
    */
   hero: {
     id: 'hero',
     group: 'hero',
-    widths: [320, 640, 886],
-    ratio: 886 / 408,
+    widths: [320, 480, 640, 886],
+    ratio: 886 / 934,
     alt: {
-      bn: 'ব্যাকপ্যাক কাঁধে এক তরুণ বিমান ও ড্যাশ-লাইন করা ফ্লাইট পাথের দিকে তাকিয়ে আছেন; পেছনে আন্তর্জাতিক নগরের পরিচিত স্থাপনা — বিগ বেন, পেট্রোনাস টাওয়ার, আইফেল টাওয়ার, সিএন টাওয়ার ও সিডনি অপেরা হাউস',
-      en: 'A young man with a backpack looking up at an airplane and a dashed flight path above a skyline of international landmarks, including Big Ben, the Petronas Towers, the Eiffel Tower, the CN Tower and the Sydney Opera House',
+      bn: 'বিমানবন্দরের টার্মিনালে ব্যাগ কাঁধে এক তরুণ যাত্রী উপরে ডিপার্চার সাইনের দিকে তাকিয়ে আছেন; পেছনে টাওয়ার ও টার্মিনাল',
+      en: 'A young traveller with a backpack in an airport terminal, looking up towards a Departures sign, with the airport tower and terminal behind',
     },
   },
   'region-middle-east': {

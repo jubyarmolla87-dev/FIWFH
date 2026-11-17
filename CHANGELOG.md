@@ -2,6 +2,37 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.5.2] - 2026-11-17 — mobile hero image source and layout correction
+
+### Fixed
+- **Root cause of the "old collage on mobile" reports:** the hero used
+  non-versioned filenames (`hero-480/640/886.webp`, fallback `hero.webp`).
+  Those files were originally generated from
+  `assets/source/hero-owner-original.jpg` (the Big Ben / Colosseum collage) by
+  the old `encode-hero.mjs`, while `make-new-brand.mjs` generated the clean
+  airport crop from `docs/new images/new hero image.png`. Two scripts wrote the
+  same filenames from two different sources, so a stale CDN/browser copy or a
+  future run could reintroduce the old collage.
+- Every responsive candidate now comes from **one approved source** (the clean
+  airport/traveller crop of `docs/new images/new hero image.png`) and uses
+  versioned names: `hero-v2-480.webp`, `hero-v2-640.webp`, `hero-v2-886.webp`
+  plus fallback `hero-v2.webp`. Both generator scripts were updated, so a
+  rebuild cannot overwrite them with the old image. The legacy non-versioned
+  files remain on disk but are no longer referenced.
+- `src/data/images.ts` no longer describes Big Ben / the Colosseum as the hero.
+- Mobile hero is stacked again instead of the cramped side-by-side layout:
+  full-width headline, description directly beneath it, compact 4:3 traveller
+  card, a one-line AI disclosure, then both CTAs. The 2×2 trust grid, the
+  desktop integrated hero and the arc removal are preserved.
+
+### Verified
+- Mobile DPR1 selects `hero-v2-480.webp`, mobile DPR2 and desktop select
+  `hero-v2-886.webp`; all return HTTP 200 and derive from the approved source.
+  No Big Ben/Colosseum asset is referenced anywhere in `src/`.
+- `astro check` 0/0/0; 97/97 tests; 409 pages; 96,271 links clean;
+  `qa:visual` 190 renders / 0; `qa:interaction` 70/70; `qa:cross` 66+33 / 0;
+  `qa:apply` 379/379. Screenshots at 360/390/430/768/1366/1440 inspected.
+
 ## [3.5.0] - 2026-11-17 — homepage redesigned to match the reference
 
 ### Changed

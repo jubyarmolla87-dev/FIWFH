@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.5.0 - homepage redesigned to match the reference (search band below hero, 4 trust items, 8 popular chips, 6 destinations, compact mobile hero); commit `f72e4e6`, production deployment `dpl_2D5UV3w3Dg4PgqHcAixFuXs98hh8`, live QA 33/33
+**Version:** 3.5.2 - versioned single-source hero assets (no landmark collage) and stacked compact mobile hero; HEAD to be committed, then pushed and deployed on 2026-11-17
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-17
 

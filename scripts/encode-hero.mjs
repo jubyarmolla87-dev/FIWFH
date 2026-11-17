@@ -27,6 +27,8 @@ const OUT_DIR = path.join(ROOT, "public", "images", "hero");
 const HERO_CROP_LEFT = 780;
 const WIDTHS = [320, 480, 640, 886];
 const QUALITY = 80;
+/** Versioned names defeat stale CDN/browser copies of the old landmark asset. */
+const PREFIX = 'hero-v2';
 
 const meta = await sharp(SOURCE).metadata();
 if (!meta.width || !meta.height) throw new Error("Could not read hero source dimensions");
@@ -40,16 +42,16 @@ console.log(`source: ${path.relative(ROOT, SOURCE)} (${meta.width}x${meta.height
 console.log(`clean crop: x=${left}, ${crop.width}x${crop.height}`);
 
 for (const width of WIDTHS) {
-  const file = path.join(OUT_DIR, `hero-${width}.webp`);
+  const file = path.join(OUT_DIR, `${PREFIX}-${width}.webp`);
   const info = await base()
     .resize({ width, withoutEnlargement: true })
     .webp({ quality: QUALITY, effort: 5 })
     .toFile(file);
-  console.log(`  hero-${width}.webp  ${info.width}x${info.height}  ${info.size} bytes`);
+  console.log(`  ${PREFIX}-${width}.webp  ${info.width}x${info.height}  ${info.size} bytes`);
 }
 
 /* Fallback file used when no srcset is supported. */
-const fallback = path.join(OUT_DIR, "hero.webp");
+const fallback = path.join(OUT_DIR, `${PREFIX}.webp`);
 const info = await base()
   .resize({ width: 886, withoutEnlargement: true })
   .webp({ quality: QUALITY, effort: 5 })
