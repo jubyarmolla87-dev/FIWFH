@@ -214,6 +214,8 @@ architecture was implemented in `3.4.0`:
   renders with 0 problems, 70/70 interaction, 66 renders + 33 cross-engine
   checks with 0 problems, 379/379 Apply Now checks.
 
-Production still serves the v3.3.2 commit `bfcb1e7`; nothing in this section was
-pushed or deployed. Remaining limitation: 24 countries have no verified job and
-are deliberately left with an honest empty state; no fake listing was added.
+Production received this work on 2026-11-17 in two CLI deployments:
+`dpl_Aiw8pNUkevtcHi7aB7dtARdJkYp4` (jobs, commit `a6829aa`) and
+`dpl_CgZqmLmsHKXTQd4pNVWXx9x3MJkM` (hero asset fix, `e2850e5`). Both are READY
+at `https://fiwfh.vercel.app`, live QA 33/33. No Git push was made; Vercel Git
+auto-deploy is still disabled.

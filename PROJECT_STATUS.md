@@ -1,7 +1,7 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.4.0 - real international jobs (68 verified records across 37 countries, 65 new in this release); deployed production commit remains `bfcb1e7` (v3.3.2), this version is local only
+**Version:** 3.4.0 - real international jobs (68 verified records across 37 countries, 65 new in this release); production deploy of `a6829aa` + hero fix `e2850e5` on 2026-11-17, live QA 33/33, 29 production captures refreshed
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
 **Last updated:** 2026-11-17
 
@@ -391,8 +391,11 @@ src/content/guides/ 10 published guides
     level) only appear when real data carries that value. No source explicitly
     names Bangladesh, so no job claims Bangladesh eligibility; 7 restricted
     postings are labelled, not advertised as international opportunities.
-    Build 409 pages, tests 97/97, `qa:apply` 379/379. Not deployed: production
-    still runs the v3.3.2 commit `bfcb1e7`.
+    Build 409 pages, tests 97/97, `qa:apply` 379/379. Deployed to production
+    2026-11-17 as `dpl_Aiw8pNUkevtcHi7aB7dtARdJkYp4` (jobs) followed by
+    `dpl_CgZqmLmsHKXTQd4pNVWXx9x3MJkM` (hero asset consistency fix); live QA
+    33/33 and 29 production captures refreshed. Git push was not used — Vercel
+    Git auto-deploy remains disabled, both releases went out via `vercel --prod`.
 
 ---
 

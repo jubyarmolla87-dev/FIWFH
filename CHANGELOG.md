@@ -39,7 +39,15 @@ unchanged.
   409 files and 96,281 links clean; `qa:visual` 190 renders, 0 problems;
   `qa:interaction` 70/70; `qa:cross` 66 renders + 33 checks across Chromium,
   Firefox and WebKit, 0 problems; `qa:apply` 379/379 (68 real jobs, 12 demos).
-- Not pushed or deployed. Git integration remains unchanged.
+- **Deployed to production in two steps on 2026-11-17.** `a6829aa` (the job
+  integration) as `dpl_Aiw8pNUkevtcHi7aB7dtARdJkYp4` /
+  `fiwfh-i1gd7fic3-jubayer15.vercel.app`, then the hero-asset consistency fix
+  `e2850e5` as `dpl_CgZqmLmsHKXTQd4pNVWXx9x3MJkM` /
+  `fiwfh-r954o5k0k-jubayer15.vercel.app`. Both READY and aliased to
+  `https://fiwfh.vercel.app`; `npm run qa:live` **33 / 33** after each deploy.
+  Git integration remains unchanged (`createDeployments = disabled`), so the
+  CLI was used and `origin/main` is still behind local `main`.
+- 29 `docs/screenshots/production/` captures refreshed from the deployed site.
 
 ## [3.3.2] - 2026-11-16 — responsive header fix and a compact phone hero
 
