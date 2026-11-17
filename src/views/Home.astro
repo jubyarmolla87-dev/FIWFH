@@ -107,9 +107,10 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
 /* ------------------------------------------------------------------- hero */
 
 const heroTrust = [
-  { key: 'home.heroTrustSources' as const, icon: 'shield', tone: 'green' },
-  { key: 'home.heroTrustGuides' as const, icon: 'community', tone: 'teal' },
-  { key: 'home.heroTrustFree' as const, icon: 'bolt', tone: 'orange' },
+  { key: 'home.heroTrustSources' as const, detail: 'home.heroTrustSourcesDetail' as const, icon: 'shield', tone: 'green' },
+  { key: 'home.heroTrustGuides' as const, detail: 'home.heroTrustGuidesDetail' as const, icon: 'community', tone: 'teal' },
+  { key: 'home.heroTrustFree' as const, detail: 'home.heroTrustFreeDetail' as const, icon: 'bolt', tone: 'orange' },
+  { key: 'home.heroTrustSupport' as const, detail: 'home.heroTrustSupportDetail' as const, icon: 'apply', tone: 'purple' },
 ];
 
 const ICONS: Record<string, string> = {
@@ -152,17 +153,18 @@ const ICONS: Record<string, string> = {
 
 /* --------------------------------------------------------- search + chips */
 
-const chipCountries = ['saudi-arabia', 'uae', 'qatar', 'germany', 'canada'] as const;
-const chipSectors = ['construction', 'healthcare'] as const;
-
+/* Popular searches are real links into the existing jobs filters and country
+   pages — no decorative chip ever leads nowhere. */
 const chips = [
-  ...chipCountries.flatMap((id) => {
+  { label: L('বেকার (Bakery)', 'Bäcker (Bakery)'), href: `${link('jobs')}?q=baker` },
+  { label: L('অ্যুসবিল্ডুং', 'Ausbildung'), href: `${link('jobs')}?q=ausbildung` },
+  { label: L('নার্সিং', 'Nursing'), href: `${link('jobs')}?q=nursing` },
+  { label: L('কেয়ারগিভার', 'Caregiver'), href: `${link('jobs')}?q=caregiver` },
+  { label: L('ইলেকট্রিশিয়ান', 'Electrician'), href: `${link('jobs')}?q=electrician` },
+  { label: L('হোটেল ও হসপিটালিটি', 'Hotel & Hospitality'), href: `${link('jobs')}?sector=hotel-restaurant` },
+  ...['malaysia', 'germany'].flatMap((id) => {
     const country = COUNTRIES.find((c) => c.id === id);
     return country ? [{ label: name(country), href: link(`countries/${country.slug}`) }] : [];
-  }),
-  ...chipSectors.flatMap((id) => {
-    const sector = SECTORS.find((s) => s.id === id);
-    return sector ? [{ label: name(sector), href: link(`sectors/${sector.slug}`) }] : [];
   }),
 ];
 
@@ -261,17 +263,15 @@ const quickTools = [
 
 /* ---------------------------------------------------- popular countries */
 
-/* The eight destinations in the reference layout, in its order. All eight have
-   their own licensed photograph, so the row is a real 8-up on desktop. */
+/* The six destinations in the reference layout, in its order. All six have
+   their own licensed photograph, so the row is a real 6-up on desktop. */
 const popularCountryIds = [
+  'germany',
   'uae',
   'saudi-arabia',
   'qatar',
   'malaysia',
   'singapore',
-  'germany',
-  'canada',
-  'united-kingdom',
 ] as const;
 
 /* Common short names, used only on these compact cards. The country registry
@@ -458,49 +458,14 @@ const languageCards =
                   <span class="hp-trust-icon" aria-hidden="true">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" set:html={ICONS[item.icon]} />
                   </span>
-                  {t(lang, item.key)}
+                  <span class="hp-trust-copy">
+                    <strong>{t(lang, item.key)}</strong>
+                    <span>{t(lang, item.detail)}</span>
+                  </span>
                 </li>
               ))
             }
           </ul>
-
-          {/* The job search belongs in the hero: it is the first thing a
-              visitor came to do. Same working form (GET -> /jobs/) as before,
-              just moved up. */}
-          <div class="hp-search-card">
-            <h2 class="visually-hidden">{t(lang, 'home.searchTitle')}</h2>
-            <form class="hp-search" action={searchAction} method="get" role="search">
-              <div class="hp-search-field">
-                <label class="visually-hidden" for="hero-q">{t(lang, 'home.searchLabel')}</label>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
-                <input
-                  id="hero-q"
-                  type="search"
-                  name="q"
-                  placeholder={t(lang, 'home.heroSearchPlaceholder')}
-                  autocomplete="off"
-                />
-              </div>
-
-              <div class="hp-search-select">
-                <label class="visually-hidden" for="hero-sector">{t(lang, 'home.heroCategory')}</label>
-                <select id="hero-sector" name="sector">
-                  <option value="">{t(lang, 'home.heroAllCategories')}</option>
-                  {SECTORS.map((s) => <option value={s.id}>{name(s)}</option>)}
-                </select>
-              </div>
-
-              <button class="hp-search-btn" type="submit">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
-                {t(lang, 'common.search')}
-              </button>
-            </form>
-
-            <div class="hp-chips">
-              <span>{t(lang, 'home.heroChips')}:</span>
-              {chips.map((chip) => <a class="chip" href={chip.href}>{chip.label}</a>)}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -520,6 +485,55 @@ const languageCards =
         />
         <figcaption>{t(lang, 'home.photoCaption')}</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- The reference places the working search directly below the hero band.
+       Same GET form and query parameters as before — only its position moved. -->
+  <section class="hp-search-band" aria-labelledby="home-search-title">
+    <div class="container">
+      <div class="hp-search-card">
+        <h2 class="visually-hidden" id="home-search-title">{t(lang, 'home.searchTitle')}</h2>
+        <form class="hp-search" action={searchAction} method="get" role="search">
+          <div class="hp-search-field">
+            <label class="visually-hidden" for="hero-q">{t(lang, 'home.searchLabel')}</label>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
+            <input
+              id="hero-q"
+              type="search"
+              name="q"
+              placeholder={t(lang, 'home.heroSearchPlaceholder')}
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="hp-search-select">
+            <label class="visually-hidden" for="hero-country">{t(lang, 'home.heroCountry')}</label>
+            <select id="hero-country" name="country">
+              <option value="">{t(lang, 'home.heroAllCountries')}</option>
+              {COUNTRIES.map((c) => <option value={c.id}>{name(c)}</option>)}
+            </select>
+          </div>
+
+          <div class="hp-search-select">
+            <label class="visually-hidden" for="hero-sector">{t(lang, 'home.heroCategory')}</label>
+            <select id="hero-sector" name="sector">
+              <option value="">{t(lang, 'home.heroAllCategories')}</option>
+              {SECTORS.map((s) => <option value={s.id}>{name(s)}</option>)}
+            </select>
+          </div>
+
+          <button class="hp-search-btn" type="submit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
+            {t(lang, 'home.searchButton')}
+          </button>
+        </form>
+
+        <div class="hp-chips">
+          <span>{t(lang, 'home.heroChips')}:</span>
+          {chips.map((chip) => <a class="chip" href={chip.href}>{chip.label}</a>)}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1089,21 +1103,36 @@ const languageCards =
   }
 
   .hp-trust {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 16px;
     margin: 28px 0 0;
     padding: 0;
     list-style: none;
   }
 
   .hp-trust-item {
-    display: inline-flex;
-    align-items: center;
+    display: flex;
+    align-items: flex-start;
     gap: 8px;
+    min-width: 0;
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--d2-navy);
+  }
+
+  .hp-trust-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .hp-trust-copy > span {
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--muted-strong);
   }
 
   .hp-trust-icon {
@@ -1134,6 +1163,11 @@ const languageCards =
   .hp-trust-item.is-orange .hp-trust-icon {
     background: #fff0e0;
     color: #d95c05;
+  }
+
+  .hp-trust-item.is-purple .hp-trust-icon {
+    background: #f1eafe;
+    color: #6d28d9;
   }
 
   .hp-hero-media {
@@ -1227,15 +1261,24 @@ const languageCards =
     color: #fdba74;
   }
 
+  :global([data-theme="dark"]) .hp-trust-item.is-purple .hp-trust-icon {
+    background: rgba(139, 92, 246, 0.24);
+    color: #c4b5fd;
+  }
+
   :global([data-theme="dark"]) .hp-hero-media::before {
     border-color: rgba(111, 192, 255, 0.3);
   }
 
   /* -------------------------------------------------------------- search */
+  .hp-search-band {
+    padding: 26px 0 10px;
+  }
+
   .hp-search-card {
     position: relative;
     z-index: 2;
-    margin-top: 24px;
+    margin-top: 0;
     padding: 18px;
     border-radius: 20px;
     background: var(--surface);
@@ -1245,15 +1288,9 @@ const languageCards =
 
   .hp-search {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 220px) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 190px) minmax(0, 190px) auto;
     gap: 10px;
     align-items: stretch;
-  }
-
-  /* In the hero the card is narrower, so the select gives up width to keep the
-     placeholder readable. */
-  .hp-hero-copy .hp-search {
-    grid-template-columns: minmax(0, 1fr) 168px auto;
   }
 
   .hp-search-field {
@@ -1688,7 +1725,7 @@ const languageCards =
 
   .hp-country-grid {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 14px;
   }
 
@@ -2453,16 +2490,20 @@ const languageCards =
   }
 
   @media (max-width: 980px) {
-    /* `.hp-hero-copy .hp-search` outranks the plain `.hp-search` selector, so
-       the stacked layouts have to match that specificity or the hero card keeps
-       its three desktop columns and the keyword field collapses to a few px. */
-    .hp-hero-copy .hp-search {
-      grid-template-columns: minmax(0, 1fr) auto;
+    /* The moved search card now owns the plain selector: keep the keyword full
+       width and let the two selects share the next row. */
+    .hp-search {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hp-search-field,
+    .hp-search-btn {
+      grid-column: 1 / -1;
     }
 
     .hp-search-select {
-      grid-column: 1 / -1;
-      grid-row: 2;
+      grid-column: auto;
+      grid-row: auto;
     }
 
     .hp-strip-grid {
@@ -2543,6 +2584,7 @@ const languageCards =
 
     .hp-trust {
       order: 5;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .hp-search-card {
@@ -2579,13 +2621,68 @@ const languageCards =
     }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 559px) {
+    /* The reference pairs the heading with a compact portrait of the traveller,
+       then runs the description and actions full width below it. */
+    .hp-hero-inner {
+      grid-template-columns: minmax(0, 1fr) 42%;
+      column-gap: 12px;
+      padding-top: 22px;
+    }
+
+    .hp-hero h1 {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+      font-size: clamp(1.45rem, 6vw, 1.72rem);
+      line-height: 1.18;
+    }
+
+    .hp-hero-media {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      margin: 0;
+    }
+
+    .hp-hero-media img {
+      aspect-ratio: 3 / 4;
+      max-height: none;
+      border-radius: 14px;
+    }
+
+    .hp-lede {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 14px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .hp-hero-actions {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      margin-top: 18px;
+    }
+
+    .hp-trust {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    :global(html[lang="bn"]) .hp-hero h1 {
+      font-size: clamp(1.3rem, 5.4vw, 1.55rem);
+    }
+
     .hp-search-card {
       margin-top: 18px;
       padding: 14px;
     }
 
-    .hp-hero-copy .hp-search {
+    .hp-search {
       grid-template-columns: 1fr;
     }
 

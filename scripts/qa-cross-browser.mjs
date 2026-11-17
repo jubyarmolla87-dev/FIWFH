@@ -105,8 +105,8 @@ async function homepageChecks(engineName, browser) {
     add('five feature cards render', desktop.features === 5, String(desktop.features));
     add('the Support card is not a link', !desktop.supportIsLink);
     add(
-      'eight destinations share one row at 1440',
-      desktop.countryCount === 8 && desktop.oneRow,
+      'six destinations share one row at 1440',
+      desktop.countryCount === 6 && desktop.oneRow,
       `${desktop.countryCount} cards, one row=${desktop.oneRow}`,
     );
     add('the destination row does not scroll at 1440', desktop.stripScroll === 0, String(desktop.stripScroll));
@@ -152,7 +152,7 @@ async function homepageChecks(engineName, browser) {
     });
     add(
       'the destination strip scrolls on a phone',
-      strip.present && strip.overflow && strip.scrolled && strip.cards === 8,
+      strip.present && strip.overflow && strip.scrolled && strip.cards === 6,
       JSON.stringify(strip),
     );
   } catch (error) {

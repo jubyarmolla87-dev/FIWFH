@@ -11,7 +11,7 @@ of the built site — no result here is estimated.
   4.5:1 is reported as a problem.
 - Elements inside a deliberate horizontal scroll strip are not counted as
   overflow (the homepage destination cards below 1180px); the document itself
-  is still measured for horizontal overflow on every render. 934 element(s) inside such a strip were reachable by scrolling it.
+  is still measured for horizontal overflow on every render. 556 element(s) inside such a strip were reachable by scrolling it.
 - Renders checked: **190**
 - Renders with a problem: **0**
 
@@ -19,16 +19,16 @@ of the built site — no result here is estimated.
 
 | Page | Theme | Lang | Width | HTTP | Horizontal overflow | Text contrast | Images | Console errors | Failed requests | Screenshot |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Homepage | light | en | 360px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-360.png` |
-| Homepage | light | en | 375px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-375.png` |
-| Homepage | light | en | 390px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-390.png` |
-| Homepage | light | en | 414px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-414.png` |
-| Homepage | light | en | 768px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-768.png` |
-| Homepage | light | en | 1024px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-1024.png` |
-| Homepage | light | en | 1280px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-1280.png` |
-| Homepage | light | en | 1440px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-1440.png` |
-| Homepage | light | en | 1536px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-1536.png` |
-| Homepage | light | en | 1920px | 200 | no | 14.74 | 93 | 0 | 0 | `home-en-1920.png` |
+| Homepage | light | en | 360px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-360.png` |
+| Homepage | light | en | 375px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-375.png` |
+| Homepage | light | en | 390px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-390.png` |
+| Homepage | light | en | 414px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-414.png` |
+| Homepage | light | en | 768px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-768.png` |
+| Homepage | light | en | 1024px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-1024.png` |
+| Homepage | light | en | 1280px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-1280.png` |
+| Homepage | light | en | 1440px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-1440.png` |
+| Homepage | light | en | 1536px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-1536.png` |
+| Homepage | light | en | 1920px | 200 | no | 14.74 | 89 | 0 | 0 | `home-en-1920.png` |
 | Jobs directory | light | en | 360px | 200 | no | 14.74 | 139 | 0 | 0 | `jobs-en-360.png` |
 | Jobs directory | light | en | 768px | 200 | no | 14.74 | 139 | 0 | 0 | `jobs-en-768.png` |
 | Jobs directory | light | en | 1440px | 200 | no | 14.74 | 139 | 0 | 0 | `jobs-en-1440.png` |
@@ -83,16 +83,16 @@ of the built site — no result here is estimated.
 | Contact page | light | en | 360px | 200 | no | 14.74 | 59 | 0 | 0 | `contact-en-360.png` |
 | Contact page | light | en | 768px | 200 | no | 14.74 | 59 | 0 | 0 | `contact-en-768.png` |
 | Contact page | light | en | 1440px | 200 | no | 14.74 | 59 | 0 | 0 | `contact-en-1440.png` |
-| Homepage | light | bn | 360px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-360.png` |
-| Homepage | light | bn | 375px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-375.png` |
-| Homepage | light | bn | 390px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-390.png` |
-| Homepage | light | bn | 414px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-414.png` |
-| Homepage | light | bn | 768px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-768.png` |
-| Homepage | light | bn | 1024px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-1024.png` |
-| Homepage | light | bn | 1280px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-1280.png` |
-| Homepage | light | bn | 1440px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-1440.png` |
-| Homepage | light | bn | 1536px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-1536.png` |
-| Homepage | light | bn | 1920px | 200 | no | 14.74 | 93 | 0 | 0 | `home-bn-1920.png` |
+| Homepage | light | bn | 360px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-360.png` |
+| Homepage | light | bn | 375px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-375.png` |
+| Homepage | light | bn | 390px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-390.png` |
+| Homepage | light | bn | 414px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-414.png` |
+| Homepage | light | bn | 768px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-768.png` |
+| Homepage | light | bn | 1024px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-1024.png` |
+| Homepage | light | bn | 1280px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-1280.png` |
+| Homepage | light | bn | 1440px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-1440.png` |
+| Homepage | light | bn | 1536px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-1536.png` |
+| Homepage | light | bn | 1920px | 200 | no | 14.74 | 89 | 0 | 0 | `home-bn-1920.png` |
 | Jobs directory | light | bn | 360px | 200 | no | 14.74 | 139 | 0 | 0 | `jobs-bn-360.png` |
 | Jobs directory | light | bn | 768px | 200 | no | 14.74 | 139 | 0 | 0 | `jobs-bn-768.png` |
 | Jobs directory | light | bn | 1440px | 200 | no | 14.74 | 139 | 0 | 0 | `jobs-bn-1440.png` |
@@ -147,16 +147,16 @@ of the built site — no result here is estimated.
 | Contact page | light | bn | 360px | 200 | no | 14.74 | 59 | 0 | 0 | `contact-bn-360.png` |
 | Contact page | light | bn | 768px | 200 | no | 14.74 | 59 | 0 | 0 | `contact-bn-768.png` |
 | Contact page | light | bn | 1440px | 200 | no | 14.74 | 59 | 0 | 0 | `contact-bn-1440.png` |
-| Homepage | dark | en | 360px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-360-dark.png` |
-| Homepage | dark | en | 375px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-375-dark.png` |
-| Homepage | dark | en | 390px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-390-dark.png` |
-| Homepage | dark | en | 414px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-414-dark.png` |
-| Homepage | dark | en | 768px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-768-dark.png` |
-| Homepage | dark | en | 1024px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-1024-dark.png` |
-| Homepage | dark | en | 1280px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-1280-dark.png` |
-| Homepage | dark | en | 1440px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-1440-dark.png` |
-| Homepage | dark | en | 1536px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-1536-dark.png` |
-| Homepage | dark | en | 1920px | 200 | no | 12.4 | 93 | 0 | 0 | `home-en-1920-dark.png` |
+| Homepage | dark | en | 360px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-360-dark.png` |
+| Homepage | dark | en | 375px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-375-dark.png` |
+| Homepage | dark | en | 390px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-390-dark.png` |
+| Homepage | dark | en | 414px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-414-dark.png` |
+| Homepage | dark | en | 768px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-768-dark.png` |
+| Homepage | dark | en | 1024px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-1024-dark.png` |
+| Homepage | dark | en | 1280px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-1280-dark.png` |
+| Homepage | dark | en | 1440px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-1440-dark.png` |
+| Homepage | dark | en | 1536px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-1536-dark.png` |
+| Homepage | dark | en | 1920px | 200 | no | 12.4 | 89 | 0 | 0 | `home-en-1920-dark.png` |
 | Jobs directory | dark | en | 360px | 200 | no | 12.4 | 139 | 0 | 0 | `jobs-en-360-dark.png` |
 | Jobs directory | dark | en | 768px | 200 | no | 12.4 | 139 | 0 | 0 | `jobs-en-768-dark.png` |
 | Jobs directory | dark | en | 1440px | 200 | no | 12.4 | 139 | 0 | 0 | `jobs-en-1440-dark.png` |
@@ -178,16 +178,16 @@ of the built site — no result here is estimated.
 | My Profile page | dark | en | 360px | 200 | no | 12.4 | 60 | 0 | 0 | `profile-en-360-dark.png` |
 | My Profile page | dark | en | 768px | 200 | no | 12.4 | 60 | 0 | 0 | `profile-en-768-dark.png` |
 | My Profile page | dark | en | 1440px | 200 | no | 12.4 | 60 | 0 | 0 | `profile-en-1440-dark.png` |
-| Homepage | dark | bn | 360px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-360-dark.png` |
-| Homepage | dark | bn | 375px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-375-dark.png` |
-| Homepage | dark | bn | 390px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-390-dark.png` |
-| Homepage | dark | bn | 414px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-414-dark.png` |
-| Homepage | dark | bn | 768px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-768-dark.png` |
-| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-1024-dark.png` |
-| Homepage | dark | bn | 1280px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-1280-dark.png` |
-| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-1440-dark.png` |
-| Homepage | dark | bn | 1536px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-1536-dark.png` |
-| Homepage | dark | bn | 1920px | 200 | no | 12.4 | 93 | 0 | 0 | `home-bn-1920-dark.png` |
+| Homepage | dark | bn | 360px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-360-dark.png` |
+| Homepage | dark | bn | 375px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-375-dark.png` |
+| Homepage | dark | bn | 390px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-390-dark.png` |
+| Homepage | dark | bn | 414px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-414-dark.png` |
+| Homepage | dark | bn | 768px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-768-dark.png` |
+| Homepage | dark | bn | 1024px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-1024-dark.png` |
+| Homepage | dark | bn | 1280px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-1280-dark.png` |
+| Homepage | dark | bn | 1440px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-1440-dark.png` |
+| Homepage | dark | bn | 1536px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-1536-dark.png` |
+| Homepage | dark | bn | 1920px | 200 | no | 12.4 | 89 | 0 | 0 | `home-bn-1920-dark.png` |
 | Jobs directory | dark | bn | 360px | 200 | no | 12.4 | 139 | 0 | 0 | `jobs-bn-360-dark.png` |
 | Jobs directory | dark | bn | 768px | 200 | no | 12.4 | 139 | 0 | 0 | `jobs-bn-768-dark.png` |
 | Jobs directory | dark | bn | 1440px | 200 | no | 12.4 | 139 | 0 | 0 | `jobs-bn-1440-dark.png` |

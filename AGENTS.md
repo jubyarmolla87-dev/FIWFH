@@ -105,8 +105,10 @@ required" panel and names no visa.
 - **The hero is a light white-to-sky wash** (Design 2): radial blue glows over
   `#ffffff → #f1f8fe → #e7f2fc`, navy headline with a blue accent, and the travel
   photograph filling the right **50%** of the band with a concave left edge. The
-  search card is white with a soft shadow and sits **inside** the hero under the
-  trust row. A `[data-theme="dark"]` variant keeps the same arrangement on a deep
+  search card is white with a soft shadow and sits **directly below the hero
+  band** on all screens (v3.5.0), with keyword, country, category and a Find
+  Jobs button. Four trust indicators with one-line descriptions sit in the hero
+  copy. A `[data-theme="dark"]` variant keeps the same arrangement on a deep
   navy wash. Below 1180px the band stacks (copy, then a rounded 5:4 card); below
   760px the wrappers are flattened with `display: contents` and the photograph
   becomes a compact **4:3** card between the lede and the CTAs (4:5 made the
@@ -212,7 +214,7 @@ instead of trusting them.
   applies, persists and follows the OS preference; the header language menu opens,
   lists both site languages and all 46 job languages with country flags, narrows
   on search, closes on Escape, marks the active `?language=`; the navy bar carries
-  the eight destinations with one active item, a keyboard disclosure, Escape, a
+  the six destinations with one active item, a keyboard disclosure, Escape, a
   header search that lands on `/jobs/?q=…`, and a phone panel listing every
   destination. All pass.
 - `npm run qa:cross`: 66 renders in Chromium, Firefox and WebKit; 0 problems.
