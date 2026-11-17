@@ -34,8 +34,8 @@
 | Country imagery | 🟡 11 of 61 country pages have a photograph (Ottawa and Oxford added in 3.0.0); the other 50 use the fallback panel — no unlicensed image was invented |
 | Brand mark | ✅ 3.3.0: the owner's new artwork is the brand of record. `scripts/make-new-brand.mjs` derives transparent, trimmed assets from the supplied 2172×724 PNG (header lockup, dark-theme re-inked twin, full banner, mark/wordmark crops); the gradient ribbon is cut because the header renders that line as real translated text. A hand-authored vector mark (`public/brand/fiwfh-mark.svg`) feeds the favicon, manifest icons and the compact phone lockup (mark + FIWFH word), so nothing clips below 560px |
 | Apply Now | ✅ 3.3.0: two prominent actions per real job (hero + end of the application panel), both opening the verified destination in a new tab with `noopener noreferrer nofollow` and naming the host; `applicationUrl` stays distinct from the verification `sources`; demo/closed records get a disabled control with an honest explanation |
-| Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null` and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me` |
-| My Profile | ✅ 2.0.0: permanent `/profile/` page with a real Google sign-in (Firebase, Google provider only), signed-in card, logout, and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap |
+| Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null`, no real invitation links are configured, and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me`. Integration remains incomplete |
+| My Profile | ✅ 2.0.0: permanent `/profile/` page with client-side Firebase Auth code (Google provider only), signed-in card, logout, and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap. No real Firebase project is configured, so real Google OAuth is untested |
 | Guide translations | ✅ 1.8.0: all 11 guides have an English body (`src/content/guides-en/`), guarded by 4 tests |
 | Launch stage | ✅ 1.7.0: derived from Vercel's `VERCEL_ENV` — production builds are indexable with a sitemap, preview deployments stay `noindex` with the preview bar |
 | Official source URLs | ✅ 1.7.0: BMET, BOESL and RAIMS opened and confirmed; RAIMS moved to `raims.oep.gov.bd/agencies` (the old host times out) |
@@ -396,6 +396,13 @@ src/content/guides/ 10 published guides
     `dpl_CgZqmLmsHKXTQd4pNVWXx9x3MJkM` (hero asset consistency fix); live QA
     33/33 and 29 production captures refreshed. Git push was not used — Vercel
     Git auto-deploy remains disabled, both releases went out via `vercel --prod`.
+
+30. **Vercel production has no automatic daily refresh.** The scheduled
+    `.github/workflows/daily-rebuild.yml` calls a **Cloudflare Pages** deploy
+    hook; production is hosted on Vercel, where Git auto-deploy is disabled.
+    An expired job can therefore stay visible on `https://fiwfh.vercel.app`
+    until someone runs `npx.cmd --yes vercel deploy --prod`. Do not describe the
+    daily workflow as a Vercel rebuild or claim automatic production expiry.
 
 ---
 

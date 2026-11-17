@@ -133,10 +133,13 @@ required" panel and names no visa.
   page has no invented social link: the WhatsApp and Telegram cards say "Coming
   Soon", and channel URLs come only from `src/data/community.ts`
   (`tests/community.test.mjs` restricts them to `wa.me`, `chat.whatsapp.com` and
-  `t.me`). `/profile/` is the only account surface: **Firebase Authentication
-  with the Google provider only** — no email/password, phone, Facebook or Apple,
-  no Supabase, and nothing simulated. The SDK is a dynamic `import()` on that page
-  alone. See `docs/AUTH_SETUP.md` and keep `tests/auth.test.mjs` green.
+  `t.me`). Community integration is incomplete: no real Telegram or WhatsApp
+  invitation links are configured. `/profile/` is the only account surface: **client-side Firebase
+  Authentication with the Google provider only** — no email/password, phone,
+  Facebook or Apple, no Supabase, and nothing simulated. The SDK is a dynamic
+  `import()` on that page alone, with an unconfigured-safe disabled state.
+  **No real Firebase project is configured and real Google OAuth is untested.**
+  See `docs/AUTH_SETUP.md` and keep `tests/auth.test.mjs` green.
 - **The hero was a deep navy panel in both themes before v1.9.0**
   (`linear-gradient(158deg, #0b2237 → #1b4062)`). That panel still backs the
   closing CTA and the Community/Profile bands. Whichever ground is used, the

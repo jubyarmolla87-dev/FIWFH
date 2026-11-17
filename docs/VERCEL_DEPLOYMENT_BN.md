@@ -3,8 +3,10 @@
 > **বর্তমান অবস্থা (১৪ নভেম্বর ২০২৬, v1.8.0):** সাইট লাইভ — `https://fiwfh.vercel.app`।
 > লাইভ অডিট `node scripts/qa-live.mjs` → **২৮/২৮ পাস** (canonical, হেডার,
 > noindex, ডার্ক মোড, হেডারের ভাষা মেনু — ৩টি UI মোড + ৪৬টি চাকরির ভাষা সহ,
-> `/profile/` noindex, `/community/` indexable, ৩৪২-URL sitemap)। Deploy হয় Git ইন্টিগ্রেশন দিয়ে
-> (`main` push → স্বয়ংক্রিয় বিল্ড)।
+> `/profile/` noindex, `/community/` indexable, ৩৪২-URL sitemap)। বর্তমানে Vercel
+> Git auto-deploy **বন্ধ** (`createDeployments = disabled`) — `main`-এ push করলে
+> নতুন deployment তৈরি হয় না; প্রকাশের জন্য `npx.cmd --yes vercel deploy --prod`
+> চালাতে হয় (২০২৬-১১-১৭ থেকে এই পদ্ধতি)।
 >
 > আগের পরিকল্পনা ছিল Cloudflare Pages; সেটি এখনো বিকল্প হিসেবে আছে
 > (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`)।
@@ -66,8 +68,11 @@ Vercel → **Settings → Environment Variables**। Production ও Preview — 
 
 ### Git কানেক্ট করা থাকলে
 
-`main`-এ নতুন কমিট push করলেই স্বয়ংক্রিয় বিল্ড হবে। কানেক্ট করা আছে কি না দেখার
-উপায়: GitHub → রিপো → **Settings → Webhooks**-এ `vercel.com` থাকলে কানেক্টেড।
+Repo সংযুক্ত আছে, কিন্তু বর্তমানে **auto-deploy বন্ধ** — `main`-এ push করলেই
+স্বয়ংক্রিয় বিল্ড হবে না। নতুন কোড/ডেটা প্রকাশ করতে হবে
+`npx.cmd --yes vercel deploy --prod` দিয়ে (অথবা dashboard থেকে Redeploy)।
+Git integration সাধারণ অবস্থায় ফেরত আনতে Settings → Git-এ setting ঠিক করুন —
+সেটি আলাদা অনুমোদনসাপেক্ষ।
 
 ### CLI দিয়ে (ঐচ্ছিক)
 

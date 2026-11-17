@@ -123,4 +123,8 @@ record leaks into the output.
 
 Cloudflare Pages builds from the private GitHub repository:
 `npm run build` → `dist`. A GitHub Actions workflow triggers a daily deploy hook
-so expiry dates are recalculated without any editorial automation.
+so expiry dates are recalculated without any editorial automation. **Current
+production is Vercel, not Cloudflare Pages:** Vercel Git auto-deploy is disabled,
+so publishing to `https://fiwfh.vercel.app` requires an authenticated
+`npx.cmd --yes vercel deploy --prod`; the Cloudflare daily hook does not refresh
+Vercel production.

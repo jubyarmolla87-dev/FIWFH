@@ -195,14 +195,17 @@ visa.
 
 **Community and My Profile are permanent pages** (added in 1.8.0). `/community/`
 is indexable; `/profile/` is `noindex, nofollow` and excluded from the sitemap.
-Community still has no social link — the WhatsApp/Telegram cards say "Coming
-Soon" on purpose. `src/data/community.ts` is the single source for those channel
-URLs, and they are `null` until the owner supplies real ones;
+Community integration is incomplete: the WhatsApp/Telegram cards say "Coming
+Soon" on purpose, and no real invitation links are configured. `src/data/community.ts`
+is the single source for those channel URLs, and they are `null` until the owner
+supplies real ones;
 `tests/community.test.mjs` only allows `wa.me`, `chat.whatsapp.com` and `t.me`.
 `/profile/` is the one account surface: **Firebase Authentication, Google
 provider only** (v2.0.0), popup with a redirect fallback, `browserLocalPersistence`,
 and a logout. It stores nothing server-side and shows only the Google name,
-email and picture. `docs/AUTH_SETUP.md` is the setup checklist.
+email and picture. This is client-side code only: no real Firebase project is
+configured, the unconfigured state is safe (disabled button), and real Google
+OAuth remains untested. `docs/AUTH_SETUP.md` is the setup checklist.
 
 ## 7. Job publication and visibility rules
 

@@ -25,10 +25,16 @@ before returning that data — hiding a control in the browser is not security.
 
 ## Constraints that matter in practice
 
-1. **Every job needs a rebuild.** Adding content means `git push` (or the daily
-   deploy hook). A new job is not live until the build finishes.
+1. **Every job needs a rebuild.** On the current production host (Vercel),
+   changed content is published with an authenticated
+   `npx.cmd --yes vercel deploy --prod`. Git push does **not** deploy: Vercel's
+   Git auto-deploy is disabled (`createDeployments = disabled`). The scheduled
+   `.github/workflows/daily-rebuild.yml` triggers a **Cloudflare Pages** deploy
+   hook and has no effect on Vercel production.
 2. **Expiry is build-time.** A deadline that passes between two builds is still
-   listed until the next rebuild. The daily rebuild bounds this to ~24 hours.
+   listed until the next build. There is no automatic Vercel refresh, so expired
+   jobs may remain visible on production until the manual deploy above runs.
+   Do not claim a daily Vercel rebuild or automatic expiry.
 3. **Level B evidence is weaker than level A.** 29 of the 68 real postings come
    from recognised job platforms or mirrors of official vacancy data rather than
    the employer's own careers site. They are read, dated and named, but the
