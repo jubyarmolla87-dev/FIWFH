@@ -74,6 +74,10 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
   data-demo={d.demo ? '1' : '0'}
   data-deadline={d.deadline ?? ''}
   data-published={d.publishedAt}
+  data-international={d.internationalApplicants}
+  data-bangladesh={d.bangladeshEligible}
+  data-visa={d.visaSupport}
+  data-experience={d.experienceLevel ?? ''}
 >
   <div class="job-card-head">
     <h3><a href={jobUrl}>{title}</a></h3>
@@ -81,6 +85,11 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
       <span class="badge badge-demo">DEMO</span>
     ) : (
       <VerificationBadge level={d.verification} lang={lang} />
+    )}
+    {d.internationalApplicants === 'restricted' && (
+      <span class="badge badge-restricted">
+        {lang === 'en' ? 'Restricted' : 'সীমিত'}
+      </span>
     )}
   </div>
 

@@ -29,22 +29,31 @@ before returning that data — hiding a control in the browser is not security.
    deploy hook). A new job is not live until the build finishes.
 2. **Expiry is build-time.** A deadline that passes between two builds is still
    listed until the next rebuild. The daily rebuild bounds this to ~24 hours.
-3. **Search is client-side.** Fine up to a few thousand listings. Beyond that,
+3. **Level B evidence is weaker than level A.** 29 of the 68 real postings come
+   from recognised job platforms or mirrors of official vacancy data rather than
+   the employer's own careers site. They are read, dated and named, but the
+   original employer page could not always be opened; the verification badge
+   says so and the source is linked on every job page.
+4. **Bangladesh eligibility is never inferred.** No source in the 2026-11-17
+   research named Bangladesh. Nine postings are open to non-local applicants in
+   general, but none is claimed as Bangladesh-specific; the filter's "No
+   evidence" is the honest default. Visa support appears only where quoted.
+5. **Search is client-side.** Fine up to a few thousand listings. Beyond that,
    the HTML payload becomes the bottleneck and a build-time search index would be
    needed.
-4. **No server-side form handling.** Contact and report go through a third-party
+6. **No server-side form handling.** Contact and report go through a third-party
    form or email. There is no spam filtering beyond the provider's.
-5. **Preview is not private.** `noindex` stops search engines, not people. Anyone
+7. **Preview is not private.** `noindex` stops search engines, not people. Anyone
    with the URL can open the preview site.
-6. **Google Jobs eligibility is not guaranteed.** `JobPosting` structured data is
+8. **Google Jobs eligibility is not guaranteed.** `JobPosting` structured data is
    emitted only for complete, real, eligible jobs — but indexing and rich results
    are always Google's decision.
-7. **Bengali font rendering depends on the device.** The site uses a system font
+9. **Bengali font rendering depends on the device.** The site uses a system font
    stack (Nirmala UI on Windows, Noto Sans Bengali on Android). No font is
    downloaded, which keeps the site fast but means glyph quality varies slightly
    by OS.
-8. **No offline mode.** No service worker is installed.
-9. **Visa and work-route rules are a static snapshot.** A route page records what
+10. **No offline mode.** No service worker is installed.
+11. **Visa and work-route rules are a static snapshot.** A route page records what
    the official portal said on its `lastCheckedAt` date. There is no feed from any
    immigration authority and no automatic change detection, so a rule can go stale
    between two reviews. The page always links the official source and says so.
@@ -53,7 +62,7 @@ before returning that data — hiding a control in the browser is not security.
 
 - **Visual testing is Chromium-first.** `npm run qa:visual` renders 190 page
   combinations (19 page types at 10 widths from 360 to 1920 px × 2 languages,
-  light and dark), and `npm run qa:interaction` runs 64 click-level checks
+  light and dark), and `npm run qa:interaction` runs 70 click-level checks
   (theme toggle, header language menu, country/sector/verified/salary filters,
   clear-all, header and navigation). `npm run qa:cross` repeats 66 of those
   renders in Firefox and WebKit and adds 33 homepage checks (hero image,

@@ -137,6 +137,27 @@ const jobSchema = z
     /* application ---------------------------------------------------- */
     visaType: localizedText.optional(),
 
+    /**
+     * Structured, evidence-backed answers to the three questions readers ask
+     * most. Every value defaults to the honest "unknown" so a record can never
+     * silently claim more than its source says.
+     */
+    internationalApplicants: z.enum(['open', 'restricted', 'unknown']).default('unknown'),
+    internationalEvidence: z.string().optional(),
+    bangladeshEligible: z.enum(['yes', 'no', 'unknown']).default('unknown'),
+    bangladeshEvidence: z.string().optional(),
+    visaSupport: z
+      .enum(['employer-assisted', 'not-stated', 'not-available'])
+      .default('not-stated'),
+    visaEvidence: z.string().optional(),
+    experienceLevel: z.enum(['entry', 'mid', 'senior']).optional(),
+    /** Shown when the source excludes overseas applicants. */
+    restrictionNote: localizedText.optional(),
+    /** Why this record received its verification level. */
+    sourceKind: z
+      .enum(['employer', 'government', 'recognized-platform', 'aggregator'])
+      .default('employer'),
+
     /* work route ----------------------------------------------------- */
     /**
      * Which verified route in `src/data/work-routes.ts` this vacancy sits on.
@@ -153,6 +174,8 @@ const jobSchema = z
     applicationUrl: z.string().url().optional(),
     applicationNote: localizedText.optional(),
     deadline: isoDate.optional(),
+    /** Set when the employer has closed the vacancy; never shown as active. */
+    closedAt: isoDate.optional(),
     deadlineTimezone: z.string().default('Asia/Dhaka'),
     deadlineNote: localizedText.optional(),
     bmetNote: localizedText.optional(),
@@ -178,6 +201,41 @@ const jobSchema = z
     demo: z.boolean().default(false),
   })
   .superRefine((job, ctx) => {
+    // Eligibility and visa claims are statements about the source, so each
+    // affirmative/restrictive value must quote the evidence it came from.
+    if (
+      (job.internationalApplicants === 'open' ||
+        job.internationalApplicants === 'restricted') &&
+      !job.internationalEvidence
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['internationalEvidence'],
+        message: 'internationalApplicants requires an internationalEvidence quotation',
+      });
+    }
+    if (job.bangladeshEligible === 'yes' && !job.bangladeshEvidence) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['bangladeshEvidence'],
+        message: 'bangladeshEligible: yes requires bangladeshEvidence quoting the source',
+      });
+    }
+    if (job.visaSupport === 'employer-assisted' && !job.visaEvidence) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['visaEvidence'],
+        message: 'visaSupport: employer-assisted requires a visaEvidence quotation',
+      });
+    }
+    // A restricted posting must say why, in the reader's language.
+    if (job.internationalApplicants === 'restricted' && !job.restrictionNote) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['restrictionNote'],
+        message: 'internationalApplicants: restricted requires a restrictionNote',
+      });
+    }
     // Salary ranges must be coherent when both ends are present.
     if (
       job.salaryMin !== undefined &&

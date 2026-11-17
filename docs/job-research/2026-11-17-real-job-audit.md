@@ -196,5 +196,24 @@ state sponsorship or Bangladesh eligibility.
 8. **Documentation**: this evidence file, a final per-country coverage report,
    and a data-freshness/verification policy are committed with the work.
 
-No implementation has started. Awaiting approval on the architecture and on
-which verification levels may be published.
+## 7. Implementation outcome (2026-11-17, local only)
+
+Owner decision: publish **both A and B levels**, keep restricted postings with
+an explicit label, and commit this evidence file (`30349a4`). The proposed
+architecture was implemented in `3.4.0`:
+
+- 65 new job records added; directory now has **68 published real jobs across
+  37 countries** (39 level A, 29 level B) plus 12 named demo fixtures.
+- Evidence-backed fields added to the schema; 9 postings are open to
+  international applicants, 7 restricted and labelled, 4 state employer
+  visa/work-permit assistance. **No source named Bangladesh**, so none of the
+  68 records claims Bangladesh eligibility.
+- Four new filters plus a restriction badge on cards and a restriction/visa
+  notice on job detail pages. Empty filters are hidden until data exists.
+- QA: astro check 0/0/0, 97/97 tests, 409 pages, 96,281 links clean, 190 visual
+  renders with 0 problems, 70/70 interaction, 66 renders + 33 cross-engine
+  checks with 0 problems, 379/379 Apply Now checks.
+
+Production still serves the v3.3.2 commit `bfcb1e7`; nothing in this section was
+pushed or deployed. Remaining limitation: 24 countries have no verified job and
+are deliberately left with an honest empty state; no fake listing was added.

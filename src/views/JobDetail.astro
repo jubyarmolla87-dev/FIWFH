@@ -272,6 +272,18 @@ const jsonLd = structuredDataEligible
               : t(lang, 'job.noLink')}
         </p>
         <p class="job-hero-nofee">{t(lang, 'job.noFee')}</p>
+        {d.restrictionNote && (
+          <p class="job-hero-restricted">
+            <strong>{lang === 'en' ? 'Restricted:' : 'সীমিত:'}</strong>{' '}
+            {lang === 'en' ? d.restrictionNote.en : d.restrictionNote.bn}
+          </p>
+        )}
+        {d.visaSupport === 'employer-assisted' && d.visaEvidence && (
+          <p class="job-hero-visa">
+            {lang === 'en' ? 'Visa support stated in the source:' : 'মূল সোর্সে ভিসা সহায়তার উল্লেখ:'}{' '}
+            {d.visaEvidence}
+          </p>
+        )}
         {d.deadline && (
           <span class="job-hero-deadline">
             {t(lang, 'job.deadline')}: {formatDate(d.deadline, lang)}

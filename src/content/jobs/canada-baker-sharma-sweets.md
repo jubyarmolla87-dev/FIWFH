@@ -1,0 +1,44 @@
+---
+status: published
+verification: A
+title:
+  bn: "বেকার"
+  en: "Baker"
+originalTitle: "Baker"
+occupation:
+  bn: "বেকার"
+  en: "Baker"
+sector: other
+region: north-america
+country: canada
+city:
+  bn: "ক্যালগারি, অ্যালবার্টা"
+  en: "Calgary, Alberta"
+jobType: full-time
+employerName: "SHARMA SWEETS & RESTAURANT"
+salaryMin: 37.5
+currency: CAD
+salaryPeriod: hour
+deadline: 2026-11-20
+applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50513158"
+internationalApplicants: open
+internationalEvidence: "\"The employer accepts applications from: Canadian citizens and permanent or temporary residents of Canada; other candidates, with or without a valid Canadian work permit\""
+bangladeshEligible: unknown
+visaSupport: not-stated
+experienceLevel: mid
+sourceKind: government
+summary:
+  en: "Baker at SHARMA SWEETS & RESTAURANT in Calgary, Alberta. The source states who may apply, including non-local candidates. The source does not state visa support. Advertised until 2026-11-20. Verified against the original source on 2026-11-17. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
+  bn: "Baker — SHARMA SWEETS & RESTAURANT, ক্যালগারি, অ্যালবার্টা। সোর্সে আবেদনযোগ্যতা উল্লেখ আছে। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। শেষ তারিখ 2026-11-20। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+sources:
+  - title: "Canada Job Bank — baker (50513158)"
+    url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50513158"
+    type: government
+    accessedAt: 2026-11-17
+    claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
+lastVerifiedAt: 2026-11-17
+reviewDueAt: 2026-11-24
+ownerApproved: true
+publishedAt: 2026-11-17
+demo: false
+---

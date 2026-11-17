@@ -2,6 +2,45 @@
 
 All notable changes to FIWFH are recorded here.
 
+## [3.4.0] - 2026-11-17 — real international job integration (68 verified jobs)
+
+Phase 1 and 2 of the real-job programme, based on the country-by-country audit
+in `docs/job-research/2026-11-17-real-job-audit.md`. Country registry, routes,
+SEO, ENG/BN switch, dark mode, Apply Now and the 12 named demo fixtures are
+unchanged.
+
+### Added
+- 65 real published job records from webfetch-verified live vacancies, bringing
+  the directory to **68 real jobs across 37 countries** (the 3 earlier Canada
+  postings were re-verified on the original source). 39 records are level A
+  (official employer/government source) and 29 are level B (recognised platform
+  or data mirror with a named employer). No source was invented and no salary,
+  sponsorship or eligibility claim was added without evidence.
+- Structured, evidence-backed fields: `internationalApplicants` (+ quoted
+  evidence), `bangladeshEligible`, `visaSupport` (+ evidence),
+  `experienceLevel`, `sourceKind`, `restrictionNote` and `closedAt`. All default
+  to the honest "unknown" / "not stated" values. 9 postings are open to
+  international applicants, 7 are explicitly restricted (citizenship, existing
+  work rights, local-only), 4 state employer visa/work-permit assistance.
+  **No source explicitly names Bangladesh**, so no job claims Bangladesh
+  eligibility.
+- Four new job filters — international applicants, Bangladesh eligibility, visa
+  support and experience level — each shown only when a published job carries
+  that value. Restricted postings are labelled on the card and explained on the
+  detail page; they are never presented as international opportunities.
+- Derived `jobStatus()` (active / expired / closed / verification-required) and
+  three new unit tests: derived status, duplicate-vacancy detection and
+  evidence requirements for restricted / visa-assisted records.
+- QA scripts now derive their expected counts from the content collection
+  instead of hard-coded 15/3/1 numbers.
+
+### Verified
+- `astro check` 0/0/0; unit tests 97/97; build 409 pages; link/policy check
+  409 files and 96,281 links clean; `qa:visual` 190 renders, 0 problems;
+  `qa:interaction` 70/70; `qa:cross` 66 renders + 33 checks across Chromium,
+  Firefox and WebKit, 0 problems; `qa:apply` 379/379 (68 real jobs, 12 demos).
+- Not pushed or deployed. Git integration remains unchanged.
+
 ## [3.3.2] - 2026-11-16 — responsive header fix and a compact phone hero
 
 Polish on top of 3.3.1. No job, employer, salary, visa rule, country, sector or

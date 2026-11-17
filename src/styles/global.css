@@ -1280,6 +1280,14 @@ summary.nav-link::marker {
   border-color: var(--amber-line);
 }
 
+/* A verified posting may still exclude overseas applicants. It stays in the
+   directory with this honest label, never as an "international opportunity". */
+.badge-restricted {
+  background: var(--surface-sunken);
+  color: var(--muted-strong);
+  border-color: var(--line-strong);
+}
+
 .badge-type {
   background: var(--surface-sunken);
   color: var(--muted-strong);
@@ -2222,6 +2230,9 @@ a.chip:hover {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* Grid items default to min-width:auto: a long employer name or an extra
+     restriction badge would otherwise push the card past its column at 768px. */
+  min-width: 0;
   padding: 18px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -2244,6 +2255,7 @@ a.chip:hover {
 
 .job-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
@@ -2251,6 +2263,8 @@ a.chip:hover {
 
 .job-card h3 {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.02rem;
   line-height: 1.42;
 }
@@ -2269,12 +2283,15 @@ a.chip:hover {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   font-size: 0.85rem;
   color: var(--muted-strong);
   margin: 0;
 }
 
 .job-employer strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-weight: 650;
   color: var(--text);
 }
@@ -3468,6 +3485,23 @@ body.drawer-open {
   color: var(--teal-700);
   text-align: center;
   font-weight: 600;
+}
+
+.job-hero-restricted,
+.job-hero-visa {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+
+.job-hero-visa {
+  background: var(--green-bg);
+  color: var(--green-ink);
 }
 
 /* The in-context Apply Now at the end of the application panel. It repeats the

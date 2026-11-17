@@ -200,7 +200,7 @@ instead of trusting them.
 
 - `npm run check`: 82 files, 0 errors, 0 warnings, 0 hints.
 - `npm test`: 90 / 90 passing (12 new in `tests/work-routes.test.mjs`).
-- `npm run build`: 279 pages.
+- `npm run build`: 409 pages.
 - `npm run check:links`: 279 HTML files, 63,031 internal links, 0 problems.
 - `npm run qa:visual`: 182 Chromium renders at 360/375/390/414/768/1024/1280/1440
   px, across 19 page types, in both languages, light and dark; 0 problems,
@@ -214,13 +214,21 @@ instead of trusting them.
   destination. All pass.
 - `npm run qa:cross`: 66 renders in Chromium, Firefox and WebKit; 0 problems.
   Real devices and screen readers remain untested.
-- Content: 3 real Canada jobs (published, with `JobPosting`, all mapped to
-  `canada-tfwp`) + 12 demo jobs (unmapped; two further records exist only to prove
-  the Level C and draft gates), 11 Bengali guides (all 11 also have an English
-  body), 35 CC0 photos (20 shared + 11 country + 4 region photographs), 63 flag
-  files (38 PNG from flagcdn + 25 drawn SVG, including Bangladesh for the Bengali
-  row), 10 original SVGs. 61 countries in 7 regions, 46 language codes, 9 work
+- Content: 68 real published jobs across 37 countries (39 level A official-source,
+  29 level B recognised-platform; 9 open to international applicants, 7 explicitly
+  restricted and labelled, 4 with employer visa assistance, none explicitly
+  Bangladesh-eligible) + 12 demo jobs (unmapped; two further records exist only to
+  prove the Level C and draft gates). Evidence and source URLs:
+  `docs/job-research/2026-11-17-real-job-audit.md`. Job records are Markdown in
+  `src/content/jobs/`; eligibility/visa/experience fields are evidence-backed and
+  default to "unknown"/"not stated". 11 Bengali guides, 35 CC0 photos, 63 flag
+  files, 10 original SVGs. 61 countries in 7 regions, 46 language codes, 9 work
   routes in 5 countries.
+- **Never invent a vacancy.** Every real job needs an original source opened on
+  `lastVerifiedAt`, a working application URL, and quoted evidence for any
+  international-applicant or visa-support claim; unknown fields stay unknown.
+  Restricted postings must keep their `restrictionNote`. QA scripts derive
+  expected counts from the content collection — do not hardcode listing counts.
 - Google sign-in: implemented; both build states verified locally (unconfigured
   shows a disabled button and never requests the SDK chunk; configured with
   placeholder variables emits the config and enables the button). **Real OAuth is

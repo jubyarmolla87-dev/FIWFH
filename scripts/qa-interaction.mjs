@@ -16,7 +16,7 @@
  */
 
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -26,6 +26,24 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const PORT = 4398;
 const BASE = `http://127.0.0.1:${PORT}`;
+
+/* Counts come from the content collection, never from a number copied into the
+   test: adding real jobs must not turn a correct site into a red QA run. */
+async function publishedCounts() {
+  const dir = path.join(ROOT, 'src', 'content', 'jobs');
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
+  const stats = { published: 0, real: 0, byCountry: {} };
+  for (const file of files) {
+    const fm = (await readFile(path.join(dir, file), 'utf8')).split('---')[1] ?? '';
+    if (!/^status:\s*published\s*$/m.test(fm)) continue;
+    stats.published += 1;
+    const isDemo = /^demo:\s*true\s*$/m.test(fm);
+    if (!isDemo) stats.real += 1;
+    const country = (fm.match(/^country:\s*(\S+)/m) ?? [])[1];
+    if (country) stats.byCountry[country] = (stats.byCountry[country] ?? 0) + 1;
+  }
+  return stats;
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -454,6 +472,7 @@ async function menuChecks(browser) {
  * counter, the URL and the rendered cards back.
  */
 async function jobFilterChecks(browser) {
+  const stats = await publishedCounts();
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
   await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
@@ -461,7 +480,7 @@ async function jobFilterChecks(browser) {
   const total = await page.evaluate(
     () => document.querySelectorAll('[data-job-card]').length,
   );
-  check('the directory holds every published listing', total === 15, String(total));
+  check('the directory holds every published listing', total === stats.published, `${total} vs ${stats.published}`);
   check('the unfiltered counter matches the listings', (await resultCount(page)) === total);
 
   /* --- country ---------------------------------------------------------- */
@@ -472,7 +491,9 @@ async function jobFilterChecks(browser) {
   );
   check(
     'the country filter narrows the list to that country',
-    canadaCount === 3 && canadaCards.length === 3 && canadaCards.every((c) => c === 'canada'),
+    canadaCount === (stats.byCountry.canada ?? 0) &&
+      canadaCards.length === canadaCount &&
+      canadaCards.every((c) => c === 'canada'),
     `count=${canadaCount} cards=${canadaCards.join(',')}`,
   );
   check(
@@ -518,7 +539,7 @@ async function jobFilterChecks(browser) {
   );
   check(
     'the verified-only filter hides every demo record',
-    (await resultCount(page)) === 3 && verifiedDemo === 0,
+    (await resultCount(page)) === stats.real && verifiedDemo === 0,
     `count=${await resultCount(page)} demos=${verifiedDemo}`,
   );
 
@@ -576,7 +597,7 @@ async function jobFilterChecks(browser) {
   );
   check(
     'a filtered Bengali page counts in Bengali',
-    bnCount === 3 && bnLabel.trim().startsWith('ফলাফল'),
+    bnCount === (stats.byCountry.canada ?? 0) && bnLabel.trim().startsWith('ফলাফল'),
     bnLabel,
   );
 
@@ -722,7 +743,8 @@ async function heroSearchChecks(browser) {
     landed.includes('q=welder') && landed.includes('sector=welding'),
     landed,
   );
-  check('the hero search returns the matching listing', /\b1\b/.test(count), count);
+  const matches = Number((count.match(/\d+/) ?? [])[0] ?? 0);
+  check('the hero search returns the matching listing', matches >= 1, count);
 
   await context.close();
 }

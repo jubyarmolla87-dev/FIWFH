@@ -49,6 +49,31 @@ export function isPubliclyEligible(data: JobData, opts: EligibilityOptions): boo
   return true;
 }
 
+export type JobStatus = 'active' | 'expired' | 'closed' | 'verification-required';
+
+/**
+ * Human-readable status derived from the same facts that gate public display.
+ * No job stores its own status: it cannot drift from `isPubliclyEligible()`.
+ */
+export function jobStatus(data: JobData, opts: EligibilityOptions): JobStatus {
+  if (data.closedAt) return 'closed';
+  if (
+    data.status !== 'published' ||
+    !data.ownerApproved ||
+    data.verification === 'C' ||
+    (data.demo && !opts.demoMode) ||
+    (!data.applicationUrl && !data.demo)
+  ) {
+    return 'verification-required';
+  }
+  if (data.deadline && isExpired(data, opts.today)) return 'expired';
+  // Without a deadline, `isExpired` really means "review window passed".
+  if (isExpired(data, opts.today) || needsReview(data, opts.today)) {
+    return 'verification-required';
+  }
+  return 'active';
+}
+
 /** Filter a raw collection down to publicly eligible records. */
 export function publicJobs(records: JobRecord[], opts: EligibilityOptions): JobRecord[] {
   return records.filter((r) => isPubliclyEligible(r.data, opts));

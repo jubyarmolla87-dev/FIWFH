@@ -11,8 +11,13 @@ interface Props {
   lang: Lang;
   /** Currencies actually present in the current job set. */
   currencies: string[];
+  /** Only offer filter values that a published job really carries. */
+  internationalValues: string[];
+  bangladeshValues: string[];
+  visaValues: string[];
+  experienceValues: string[];
 }
-const { lang, currencies } = Astro.props;
+const { lang, currencies, internationalValues, bangladeshValues, visaValues, experienceValues } = Astro.props;
 
 const regionName = (id: string) => {
   const r = REGIONS.find((x) => x.id === id);
@@ -113,6 +118,54 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
         <option value="1">{t(lang, 'filter.verifiedOnlyYes')}</option>
       </select>
     </div>
+
+    {internationalValues.length > 0 && (
+      <div class="field">
+        <label for="f-international">{t(lang, 'filter.international')}</label>
+        <select id="f-international" name="international">
+          <option value="">{t(lang, 'filter.any')}</option>
+          {internationalValues.includes('open') && <option value="open">{t(lang, 'filter.internationalOpen')}</option>}
+          {internationalValues.includes('restricted') && <option value="restricted">{t(lang, 'filter.internationalRestricted')}</option>}
+          {internationalValues.includes('unknown') && <option value="unknown">{t(lang, 'filter.internationalUnknown')}</option>}
+        </select>
+      </div>
+    )}
+
+    {bangladeshValues.length > 0 && (
+      <div class="field">
+        <label for="f-bangladesh">{t(lang, 'filter.bangladesh')}</label>
+        <select id="f-bangladesh" name="bangladesh">
+          <option value="">{t(lang, 'filter.any')}</option>
+          {bangladeshValues.includes('yes') && <option value="yes">{t(lang, 'filter.bangladeshYes')}</option>}
+          {bangladeshValues.includes('no') && <option value="no">{t(lang, 'filter.bangladeshNo')}</option>}
+          {bangladeshValues.includes('unknown') && <option value="unknown">{t(lang, 'filter.bangladeshUnknown')}</option>}
+        </select>
+      </div>
+    )}
+
+    {visaValues.length > 0 && (
+      <div class="field">
+        <label for="f-visa">{t(lang, 'filter.visa')}</label>
+        <select id="f-visa" name="visa">
+          <option value="">{t(lang, 'filter.any')}</option>
+          {visaValues.includes('employer-assisted') && <option value="employer-assisted">{t(lang, 'filter.visaEmployer')}</option>}
+          {visaValues.includes('not-stated') && <option value="not-stated">{t(lang, 'filter.visaNotStated')}</option>}
+          {visaValues.includes('not-available') && <option value="not-available">{t(lang, 'filter.visaNotAvailable')}</option>}
+        </select>
+      </div>
+    )}
+
+    {experienceValues.length > 0 && (
+      <div class="field">
+        <label for="f-experience">{t(lang, 'filter.experience')}</label>
+        <select id="f-experience" name="experience">
+          <option value="">{t(lang, 'filter.any')}</option>
+          {experienceValues.includes('entry') && <option value="entry">{t(lang, 'filter.entry')}</option>}
+          {experienceValues.includes('mid') && <option value="mid">{t(lang, 'filter.mid')}</option>}
+          {experienceValues.includes('senior') && <option value="senior">{t(lang, 'filter.senior')}</option>}
+        </select>
+      </div>
+    )}
 
     {/* A currency and a range are one condition, so the three controls travel
         together in a single grid unit. Spanning two columns also makes the grid

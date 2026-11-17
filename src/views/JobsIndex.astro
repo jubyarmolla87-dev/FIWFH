@@ -16,6 +16,14 @@ const { lang } = Astro.props;
 
 const { jobs } = await loadSite();
 const currencies = [...new Set(jobs.map((j) => j.data.currency).filter(Boolean))] as string[];
+/* A filter only offers values that at least one published job actually has,
+   so the UI never implies data we do not hold. */
+const present = (values: (string | undefined)[]) =>
+  [...new Set(values.filter(Boolean))] as string[];
+const internationalValues = present(jobs.map((j) => j.data.internationalApplicants));
+const bangladeshValues = present(jobs.map((j) => j.data.bangladeshEligible));
+const visaValues = present(jobs.map((j) => j.data.visaSupport));
+const experienceValues = present(jobs.map((j) => j.data.experienceLevel));
 const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 ---
 
@@ -53,7 +61,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       </div>
     </div>
 
-    <JobFilters lang={lang} currencies={currencies} />
+    <JobFilters lang={lang} currencies={currencies} internationalValues={internationalValues} bangladeshValues={bangladeshValues} visaValues={visaValues} experienceValues={experienceValues} />
 
     {/* Built by the filter script from the current form state, so it always
         matches the selects and never drifts from them. */}
@@ -196,6 +204,16 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         add('qualification', `${fieldLabel('f-qualification')}: ${selectedLabel('f-qualification')}`);
       }
       if (s.verified) add('verified', selectedLabel('f-verified'));
+      if (s.international) {
+        add('international', `${fieldLabel('f-international')}: ${selectedLabel('f-international')}`);
+      }
+      if (s.bangladesh) {
+        add('bangladesh', `${fieldLabel('f-bangladesh')}: ${selectedLabel('f-bangladesh')}`);
+      }
+      if (s.visa) add('visa', `${fieldLabel('f-visa')}: ${selectedLabel('f-visa')}`);
+      if (s.experience) {
+        add('experience', `${fieldLabel('f-experience')}: ${selectedLabel('f-experience')}`);
+      }
 
       // The salary range is one condition, so it gets one chip.
       if (s.currency || s.min || s.max) {
@@ -251,6 +269,10 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         verify: String(fd.get('verify') ?? ''),
         qualification: String(fd.get('qualification') ?? ''),
         verified: String(fd.get('verified') ?? ''),
+        international: String(fd.get('international') ?? ''),
+        bangladesh: String(fd.get('bangladesh') ?? ''),
+        visa: String(fd.get('visa') ?? ''),
+        experience: String(fd.get('experience') ?? ''),
         currency: String(fd.get('currency') ?? ''),
         min: String(fd.get('min') ?? ''),
         max: String(fd.get('max') ?? ''),
@@ -278,6 +300,10 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         /* "Verified only" means real, published listings: demo fixtures are
            sample data and must never appear in a verified-only view. */
         if (s.verified === '1' && d.demo === '1') return false;
+        if (s.international && d.international !== s.international) return false;
+        if (s.bangladesh && d.bangladesh !== s.bangladesh) return false;
+        if (s.visa && d.visa !== s.visa) return false;
+        if (s.experience && d.experience !== s.experience) return false;
         if (s.currency) {
           if (d.currency !== s.currency) return false;
           if (min !== null && Number(d.salaryMax || 0) < min) return false;

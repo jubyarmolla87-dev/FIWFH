@@ -5,6 +5,7 @@ import {
   isPubliclyEligible,
   isExpired,
   needsReview,
+  jobStatus,
   reviewDueDate,
   sortByDeadline,
   sortByNewest,
@@ -71,6 +72,53 @@ test('a job without a deadline stays public inside the review window', () => {
   const fresh = base({ deadline: undefined, lastVerifiedAt: '2026-11-08' }).data;
   assert.equal(isExpired(fresh, '2026-11-11'), false);
   assert.equal(isPubliclyEligible(fresh, opts), true);
+});
+
+test('job status is derived from the same gate as public eligibility', () => {
+  assert.equal(jobStatus(base().data, opts), 'active');
+  assert.equal(jobStatus(base({ closedAt: '2026-11-10' }).data, opts), 'closed');
+  assert.equal(jobStatus(base({ deadline: '2026-11-10' }).data, opts), 'expired');
+  assert.equal(jobStatus(base({ status: 'draft' }).data, opts), 'verification-required');
+  assert.equal(
+    jobStatus(base({ deadline: undefined, lastVerifiedAt: '2026-10-01' }).data, opts),
+    'verification-required',
+  );
+});
+
+test('no two published jobs duplicate employer, title, country and city', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const dir = new URL('../src/content/jobs/', import.meta.url);
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
+  const seen = new Map();
+  for (const file of files) {
+    const text = await readFile(new URL(file, dir), 'utf8');
+    const fm = text.split('---')[1] ?? '';
+    if (/^status:\s*draft/m.test(fm)) continue;
+    const field = (key) => (fm.match(new RegExp('^' + key + ':\\s*(.+)$', 'm')) ?? [])[1] ?? '';
+    const enTitle = (fm.match(/  en:\s*"([^"]+)"/) ?? [])[1] ?? '';
+    const key = [field('employerName'), enTitle, field('country'), field('city')].join('|');
+    assert.ok(!seen.has(key), `duplicate vacancy: ${file} and ${seen.get(key)}`);
+    seen.set(key, file);
+  }
+});
+
+test('restricted and visa-assisted records carry their evidence', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const dir = new URL('../src/content/jobs/', import.meta.url);
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
+  for (const file of files) {
+    const fm = (await readFile(new URL(file, dir), 'utf8')).split('---')[1] ?? '';
+    if (/^status:\s*draft/m.test(fm)) continue;
+    if (/^internationalApplicants:\s*(open|restricted)$/m.test(fm)) {
+      assert.match(fm, /^internationalEvidence:\s*"/m, `${file} needs internationalEvidence`);
+    }
+    if (/^internationalApplicants:\s*restricted$/m.test(fm)) {
+      assert.match(fm, /^restrictionNote:/m, `${file} needs restrictionNote`);
+    }
+    if (/^visaSupport:\s*employer-assisted$/m.test(fm)) {
+      assert.match(fm, /^visaEvidence:\s*"/m, `${file} needs visaEvidence`);
+    }
+  }
 });
 
 test('sorting is stable and deadline-aware', () => {

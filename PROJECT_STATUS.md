@@ -1,9 +1,9 @@
 # PROJECT_STATUS
 
 **Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.3.2 - responsive header fix (560-767px) and a compact 4:3 phone hero; commits `2a94e46`, `aa3908c` plus this release, deployed to production 2026-11-17 00:08 BST, live QA 33/33
+**Version:** 3.4.0 - real international jobs (68 verified records across 37 countries, 65 new in this release); deployed production commit remains `bfcb1e7` (v3.3.2), this version is local only
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
-**Last updated:** 2026-11-16
+**Last updated:** 2026-11-17
 
 ---
 
@@ -13,13 +13,13 @@
 |---|---|
 | Local implementation | ✅ Complete |
 | TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (84 files) |
-| Unit tests | ✅ 94 / 94 passing (2 header-language guard tests rewritten, 1 dark-mode logo guard added) |
-| Production build | ✅ 279 pages (English at `/`, Bengali under `/bn/`) |
-| Internal link + policy check | ✅ 64,151 links, 0 problems |
-| Visual browser testing | ✅ 3.3.1: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
-| Interaction testing | ✅ 3.3.1: 70 / 70 click-level checks (theme toggle, ENG/BN switch + BN→ENG round trip, footer language drawer, phone hero search, country/sector/verified/salary filters, clear-all, header/nav checks) |
-| Cross-browser testing | ✅ 3.3.1: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
-| Apply Now audit | ✅ 3.3.0: **54 / 54** checks (`npm run qa:apply`) — 3 real jobs with working, safe outbound links, 12 demo records with no link and an honest explanation |
+| Unit tests | ✅ 97 / 97 passing (3 new: derived job status, duplicate detection, evidence requirements) |
+| Production build | ✅ 409 pages (English at `/`, Bengali under `/bn/`) |
+| Internal link + policy check | ✅ 96,281 links, 0 problems |
+| Visual browser testing | ✅ 3.4.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
+| Interaction testing | ✅ 3.4.0: 70 / 70 click-level checks (theme toggle, ENG/BN switch + BN→ENG round trip, footer language drawer, phone hero search, country/sector/verified/salary/eligibility filters, clear-all, header/nav checks) |
+| Cross-browser testing | ✅ 3.4.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
+| Apply Now audit | ✅ 3.4.0: **379 / 379** checks (`npm run qa:apply`) — 68 real jobs with working, safe outbound links, 12 demo records with no link and an honest explanation |
 | Live deployment audit | ✅ 3.3.2: `npm run qa:live` — **33 / 33** checks after the `bfcb1e7` deploy (2026-11-17 00:08 BST, deployment `dpl_DvizV8cREtSKkZbhtE29LsPid7U8`, https://fiwfh.vercel.app). Previous 3.3.0 audit: 32 / 32 after `6fe569c` (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
 | Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
@@ -48,7 +48,7 @@
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
-| Real verified job listings | ✅ 3 published from live Job Bank postings (Canada, 2026-11-14), each with the source's "who can apply" sentence quoted; 12 DEMO records remain clearly labelled and are excluded from verified counts, JobPosting markup and the sitemap. Record: `docs/job-research/2026-11-14-canada-jobbank.md` |
+| Real verified job listings | ✅ 3.4.0: **68 published real jobs across 37 countries** (39 level A official-source, 29 level B recognised-platform), each with a source opened on 2026-11-17 and a direct application URL; 9 explicitly open to international applicants, 7 explicitly restricted and labelled, 4 with employer visa/work-permit assistance. No source explicitly names Bangladesh, so no job claims Bangladesh eligibility. 12 DEMO records remain clearly labelled and excluded from verified counts, JobPosting markup and the sitemap. Evidence: `docs/job-research/2026-11-17-real-job-audit.md` |
 | Google Forms (contact/report) | ⏳ Not configured — email fallback active |
 
 ---
@@ -201,7 +201,7 @@ src/layouts/       MainLayout, ArticleLayout
 src/views/         Home, JobsIndex, JobDetail, Region*, Country*, RouteDetail,
                    Sector*, Guide*, StaticPage, NotFound
 src/pages/         index.astro, [...path].astro, 404.astro, robots.txt.ts, rss.xml.ts
-src/content/jobs/  3 real Canada records + 12 demo records + 2 excluded test records
+src/content/jobs/  68 real records + 12 demo records + 2 excluded test records
 src/content/guides/ 10 published guides
 ```
 
@@ -212,7 +212,7 @@ src/content/guides/ 10 published guides
 - Draft records never appear in output (`dist/jobs/_draft-example/` absent).
 - Level C records never appear (`dist/jobs/_level-c-example/` absent).
 - Expired listings are excluded from listings and sitemap.
-- All 279 pages carry title, meta description, canonical and `html lang`.
+- All 409 pages carry title, meta description, canonical and `html lang`.
 - Every internal link resolves (63,031 checked).
 - Every `<img>` carries an `alt` attribute; every referenced image file exists.
 - English pages contain no Bengali interface text (documented exemptions only).
@@ -383,6 +383,16 @@ src/content/guides/ 10 published guides
     `npx vercel deploy --prod` from the clean local checkout at `bfcb1e7`; the
     Git setting was deliberately left unchanged. Live QA 33/33, and all 29
     production screenshots were refreshed.
+
+29. **3.4.0 real job integration (local only).** 65 new webfetch-verified job
+    records were added to the existing collection; the directory now holds 68
+    real jobs across 37 countries (39 level A, 29 level B). Four new filters
+    (international applicants, Bangladesh eligibility, visa support, experience
+    level) only appear when real data carries that value. No source explicitly
+    names Bangladesh, so no job claims Bangladesh eligibility; 7 restricted
+    postings are labelled, not advertised as international opportunities.
+    Build 409 pages, tests 97/97, `qa:apply` 379/379. Not deployed: production
+    still runs the v3.3.2 commit `bfcb1e7`.
 
 ---
 

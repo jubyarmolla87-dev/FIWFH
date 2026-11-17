@@ -12,6 +12,20 @@
  * Exit:   0 = every render clean, 1 = something failed
  */
 import { chromium, firefox, webkit } from 'playwright';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+async function publishedInCountry(country) {
+  const dir = path.join(ROOT, 'src', 'content', 'jobs');
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
+  let count = 0;
+  for (const file of files) {
+    const fm = (await readFile(path.join(dir, file), 'utf8')).split('---')[1] ?? '';
+    if (/^status:\s*published\s*$/m.test(fm) && new RegExp('^country:\\s*' + country + '\\s*$', 'm').test(fm)) count++;
+  }
+  return count;
+}
 
 const argBase = process.argv.indexOf('--base');
 const BASE = argBase > -1 ? process.argv[argBase + 1] : 'http://localhost:4321';
@@ -111,7 +125,8 @@ async function homepageChecks(engineName, browser) {
     await page.goto(`${BASE}/jobs/`, { waitUntil: 'networkidle', timeout: 45000 });
     await page.selectOption('#f-country', 'canada');
     const count = (await page.evaluate(() => document.querySelector('[data-result-count]')?.textContent ?? '')).trim();
-    add('the country filter works', /\b3$/.test(count), count);
+    const expectedCanada = await publishedInCountry('canada');
+    add('the country filter works', new RegExp('\\b' + expectedCanada + '$').test(count), count);
   } catch (error) {
     add('homepage checks completed', false, error.message.split('\n')[0]);
   } finally {
