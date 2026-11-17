@@ -31,7 +31,14 @@ All notable changes to FIWFH are recorded here.
   No Big Ben/Colosseum asset is referenced anywhere in `src/`.
 - `astro check` 0/0/0; 97/97 tests; 409 pages; 96,271 links clean;
   `qa:visual` 190 renders / 0; `qa:interaction` 70/70; `qa:cross` 66+33 / 0;
-  `qa:apply` 379/379. Screenshots at 360/390/430/768/1366/1440 inspected.
+  `qa:apply` 379/379; **live QA after deploy 33/33**. Screenshots at
+  360/390/430/768/1366/1440 inspected.
+- Commit `3b3f3b5`, production deployment
+  `dpl_6R9wgtcsL3gULdvsuPmPz5Psziy8` /
+  `fiwfh-9pdgb3xzn-jubayer15.vercel.app`, READY at
+  https://fiwfh.vercel.app. Live mobile DPR1 selects `hero-v2-480.webp`,
+  DPR2 and desktop select `hero-v2-886.webp`; both 200 with the approved
+  traveller/airport image.
 
 ## [3.5.0] - 2026-11-17 — homepage redesigned to match the reference
 
