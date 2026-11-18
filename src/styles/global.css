@@ -546,8 +546,10 @@ main {
    itself never changes. */
 .brand-logo-img {
   width: auto;
-  height: 46px;
-  max-width: 240px;
+  /* +26% from the previously approved 46px. Height governs, so the lockup keeps
+     its exact aspect ratio; it still fits inside the 64px utility row. */
+  height: 58px;
+  max-width: 300px;
   object-fit: contain;
   object-position: left center;
   flex: 0 0 auto;
