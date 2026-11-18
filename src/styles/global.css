@@ -5203,3 +5203,34 @@ body.drawer-open {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
+
+/* ==========================================================================
+   24. Final visual phase — reference palette tokens
+   --------------------------------------------------------------------------
+   The exact colours from the supplied FIWFH reference brief. This block is
+   additive: the contrast-tuned tokens above are deliberately left untouched so
+   no existing page changes colour by accident. New and updated homepage
+   surfaces consume these tokens, giving the reference palette one source of
+   truth. `-solid` values are fills; dark mode swaps only the ones used as text
+   or on dark panels.
+   ========================================================================== */
+:root {
+  --spec-navy: #12304a;
+  --spec-blue: #2563eb;
+  --spec-blue-600: #1d4ed8;
+  --spec-teal: #0f766e;
+  --spec-sky: #eaf4ff;
+  --spec-page: #f7f9fc;
+  --spec-success: #16a34a;
+  --spec-warning: #f59e0b;
+  --spec-orange: #f97316;
+  --spec-purple: #7c3aed;
+}
+
+[data-theme="dark"] {
+  --spec-blue: #3b82f6;
+  --spec-blue-600: #60a5fa;
+  --spec-teal: #2dd4bf;
+  --spec-sky: #0e1b2a;
+  --spec-warning: #fbbf24;
+}
