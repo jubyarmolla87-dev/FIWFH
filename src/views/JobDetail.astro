@@ -256,7 +256,7 @@ const jsonLd = structuredDataEligible
           {rateNote && <span class="rate-note">{rateNote}</span>}
         </div>
         {canApply ? (
-          <a class="btn btn-accent btn-lg btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+          <a class="btn btn-accent btn-lg btn-block job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
             {t(lang, 'job.applyNow')}
           </a>
         ) : (
@@ -458,7 +458,7 @@ const jsonLd = structuredDataEligible
               honest explanation, never a dead button. */}
           <div class="job-apply-block">
             {canApply ? (
-              <a class="btn btn-accent btn-lg" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+              <a class="btn btn-accent btn-lg job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
                 {t(lang, 'job.applyNow')}
               </a>
             ) : (
@@ -557,6 +557,39 @@ const jsonLd = structuredDataEligible
     </div>
   </div>
 </MainLayout>
+
+<style>
+  /* The approved primary action colour is blue. Only the two Apply Now actions
+     on this page take it; the share actions stay outline so the application path
+     remains the single obvious primary action. Destinations and query strings
+     are untouched — this is a colour change only. */
+  .job-apply-btn {
+    background: var(--spec-blue);
+    border-color: var(--spec-blue);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.9);
+  }
+
+  .job-apply-btn:hover {
+    background: var(--spec-blue-600);
+    border-color: var(--spec-blue-600);
+    color: #ffffff;
+    box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 1);
+  }
+
+  .job-apply-btn:active {
+    background: var(--spec-blue-600);
+    border-color: var(--spec-blue-600);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.6);
+    transform: translateY(0);
+  }
+
+  .job-apply-btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+</style>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
