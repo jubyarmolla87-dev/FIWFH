@@ -1095,8 +1095,9 @@ const languageCards =
     gap: 9px;
   }
 
-  /* The primary hero action in the reference is a purple gradient pill, distinct
-     from the site's blue accent button (which other pages still use). */
+  /* The reference's primary action is a solid blue pill, the same blue as the
+     search button. One action colour across the hero and the search card keeps
+     the visual hierarchy unambiguous on both desktop and mobile. */
   .hp-hero-cta {
     display: inline-flex;
     align-items: center;
@@ -1105,18 +1106,19 @@ const languageCards =
     height: 52px;
     border: 0;
     border-radius: var(--radius-pill);
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    background: var(--spec-blue);
     color: #ffffff;
     font: inherit;
     font-size: 0.98rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 14px 28px -14px rgba(109, 40, 217, 0.75);
-    transition: filter 0.18s ease, transform 0.18s ease;
+    box-shadow: 0 12px 24px -12px rgba(37, 99, 235, 0.75);
+    transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
 
   .hp-hero-cta:hover {
-    filter: brightness(1.08);
+    background: var(--spec-blue-600);
+    box-shadow: 0 16px 30px -12px rgba(37, 99, 235, 0.85);
     color: #ffffff;
     text-decoration: none;
   }
@@ -1179,23 +1181,23 @@ const languageCards =
   }
 
   .hp-trust-item.is-green .hp-trust-icon {
-    background: #e4f7ee;
-    color: #0f9d63;
+    background: #e7f8ee;
+    color: var(--spec-success);
   }
 
   .hp-trust-item.is-teal .hp-trust-icon {
-    background: #e2f5f8;
-    color: #0b7f8f;
+    background: #e4f3f1;
+    color: var(--spec-teal);
   }
 
   .hp-trust-item.is-orange .hp-trust-icon {
-    background: #fff0e0;
-    color: #d95c05;
+    background: #fff4e3;
+    color: var(--spec-warning);
   }
 
   .hp-trust-item.is-purple .hp-trust-icon {
-    background: #f1eafe;
-    color: #6d28d9;
+    background: #f2edfd;
+    color: var(--spec-purple);
   }
 
   .hp-hero-media {
@@ -1374,18 +1376,18 @@ const languageCards =
     padding: 0 28px;
     border: 0;
     border-radius: 12px;
-    background: var(--d2-blue);
+    background: var(--spec-blue);
     color: #ffffff;
     font: inherit;
     font-size: 0.95rem;
     font-weight: 750;
     cursor: pointer;
-    box-shadow: 0 8px 18px -10px rgba(8, 120, 209, 0.9);
+    box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.9);
     transition: background-color 0.15s ease, transform 0.15s ease;
   }
 
   .hp-search-btn:hover {
-    background: var(--d2-blue-600);
+    background: var(--spec-blue-600);
   }
 
   .hp-search-btn:active {
@@ -1772,7 +1774,9 @@ const languageCards =
   .hp-country-media {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 3;
+    /* The reference uses a wider than tall thumbnail so the skyline reads as a
+       skyline rather than a square. 16/10 also keeps the six-up row compact. */
+    aspect-ratio: 16 / 10;
     border-radius: 11px;
     overflow: hidden;
     background: var(--hp-navy);
