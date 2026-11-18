@@ -546,9 +546,42 @@ main {
    itself never changes. */
 .brand-logo-img {
   width: auto;
-  height: 44px;
+  height: 46px;
   max-width: 240px;
   object-fit: contain;
+  object-position: left center;
+  flex: 0 0 auto;
+  /* The supplied artwork is a clean white rectangle. Giving the img itself the
+     same white surface keeps it seamless in the white header and on dark themes
+     without changing a single pixel of the logo. */
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Phone lockup: globe + wordmark only, derived from the same approved artwork. */
+.brand-logo-mobile {
+  display: none;
+  width: auto;
+  height: 34px;
+  max-width: 160px;
+  object-fit: contain;
+  object-position: left center;
+  flex: 0 0 auto;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.brand-mark-img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 0;
   flex: 0 0 auto;
 }
 
@@ -4260,10 +4293,9 @@ body.drawer-open {
     height: 32px;
   }
 
-  /* Phones cannot carry the full lockup next to theme/language/menu: the
-     raster used to overflow and clip the wordmark. Swap to the compact mark +
-     word, which always fits, and keep the lockup for wider screens.
-     The two-class selectors are needed because the dark-theme swap
+  /* Phones cannot carry the wide full lockup next to theme/language/menu, so
+     the compact crop of the same approved artwork is shown instead. Both raster
+     variants must be named here because the dark-theme swap
      (`[data-theme="dark"] .brand-logo-dark`) outranks a plain
      `.brand-logo-img` and would otherwise bring the full lockup back on a
      phone in dark mode. */
@@ -4272,8 +4304,8 @@ body.drawer-open {
     display: none;
   }
 
-  .brand-compact {
-    display: inline-flex;
+  .brand-logo-mobile {
+    display: block;
   }
 
   .brand-name {

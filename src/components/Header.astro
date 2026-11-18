@@ -22,7 +22,6 @@
  */
 import { getCollection } from 'astro:content';
 import type { Lang } from '../data/site';
-import { SITE } from '../data/site';
 import { t, navLabel, type UIKey } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { COUNTRIES } from '../data/countries';
@@ -194,10 +193,8 @@ const quickCountries = COUNTRIES.filter((c) =>
 <header class="site-header" data-site-header>
   <div class="header-top">
     <div class="container header-top-inner">
-      <a class="brand" href={localePath(lang, '')} aria-label={SITE.brand}>
-        <Logo gradientId="fiwfh-mark-header" />
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-tagline">{t(lang, 'brand.desc')}</span>
+      <a class="brand" href={localePath(lang, '')} aria-label="FIWFH - Free International Work Finding Helper">
+        <Logo />
       </a>
 
       <div class="header-actions">
