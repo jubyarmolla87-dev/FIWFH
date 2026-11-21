@@ -120,9 +120,11 @@ test('the profile page never simulates a signed-in state', () => {
   assert.match(profile, /auth\.cta/);
   assert.match(profile, /disabled=\{!FIREBASE_CONFIGURED\}/);
   assert.match(profile, /auth\.unconfiguredText/);
-  // Config is emitted by the shared bootstrap only when four values exist.
-  // This keeps the SDK off the page in the unconfigured state.
-  assert.match(profile, /AccountBootstrap/);
+  // Config is emitted once by the shared layout, so no page can duplicate the
+  // element id. It is only emitted when all four values exist.
+  const layout = read('src/layouts/MainLayout.astro');
+  assert.match(layout, /<AccountBootstrap lang=\{lang\} \/>/);
+  assert.equal((layout.match(/<AccountBootstrap/g) ?? []).length, 1);
   const bootstrap = read('src/components/AccountBootstrap.astro');
   assert.match(bootstrap, /FIREBASE_CONFIGURED && FIREBASE_CONFIG/);
 });
@@ -168,15 +170,13 @@ test('the header language control renders ENG and BN as visible links', () => {
   assert.match(menu, /aria-current=\{code === lang \? 'true' : undefined\}/);
 });
 
-test('the phone breakpoint hides both raster logo variants in either theme', () => {
+test('the phone breakpoint uses the compact logo and keeps search visible', () => {
   const css = read('src/styles/global.css');
-  // The dark-theme swap outranks a plain `.brand-logo-img`, so the phone rule
-  // must name both variants or the full lockup returns on a dark phone.
-  const block = css.match(
-    /@media \(max-width: 559px\) \{[\s\S]*?\.brand-logo-img\.brand-logo-light[\s\S]*?\}/,
-  );
-  assert.ok(block, 'the <=559px raster-logo rule is missing');
-  assert.match(block[0], /\.brand-logo-img\.brand-logo-dark/);
+  assert.match(css, /@media \(max-width: 559px\) \{[\s\S]*?\.brand-logo-img\.brand-logo-light/);
+  assert.match(css, /\.brand-logo-img\.brand-logo-light,\s*\.brand-logo-img\.brand-logo-dark/);
+  assert.match(css, /\.brand-logo-mobile \{[\s\S]*?display: block/);
+  assert.equal(/\.header-actions \.header-search-btn \{[\s\S]*?display: none/.test(css), false,
+    'search must not be hidden on phones');
 });
 
 test('the phone breakpoint keeps both language links visible', () => {

@@ -64,7 +64,7 @@ test('every configured channel is either unset or on an allowed host', () => {
   );
 });
 
-test('only the three owner-supplied URLs are configured', () => {
+test('only the four owner-supplied URLs are configured', () => {
   const byId = new Map(COMMUNITY_CHANNELS.map((c) => [c.id, c]));
   assert.equal(byId.get('telegram').url, 'https://t.me/fiwfhofficial');
   assert.equal(byId.get('telegram').nameEn, 'FIWFH Official Channel');
@@ -72,19 +72,16 @@ test('only the three owner-supplied URLs are configured', () => {
   assert.equal(byId.get('whatsapp').nameEn, 'FIWFH WhatsApp Channel');
   assert.equal(byId.get('whatsapp-community').url, 'https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3');
   assert.equal(byId.get('whatsapp-community').nameEn, 'Join FIWFH WhatsApp Community');
-  assert.equal(byId.get('telegram-group').url, null, 'no Telegram discussion group was supplied');
-  assert.equal(ACTIVE_COMMUNITY_CHANNELS.length, 3);
+  assert.equal(byId.get('telegram-group').url, 'https://t.me/+VO3bXku2SJVkYTll');
+  assert.equal(byId.get('telegram-group').nameEn, 'Telegram Discussion Group');
+  assert.equal(ACTIVE_COMMUNITY_CHANNELS.length, 4);
 });
 
-test('an unset channel has no url and the page shows no Join button', () => {
+test('every configured channel has a real URL and a check date', () => {
   for (const channel of COMMUNITY_CHANNELS) {
-    if (channel.url === null) {
-      assert.equal(isAllowedCommunityUrl(channel.url), false);
-      assert.equal(channel.lastCheckedAt, null);
-      assert.ok(channel.descriptionBn.length > 20 && channel.descriptionEn.length > 20);
-      assert.ok(channel.purposeBn.length > 0 && channel.purposeEn.length > 0);
-    } else {
-      assert.ok(channel.lastCheckedAt, 'a live URL needs a check date');
-    }
+    assert.equal(isAllowedCommunityUrl(channel.url), true, channel.id);
+    assert.ok(channel.lastCheckedAt, 'a live URL needs a check date');
+    assert.ok(channel.descriptionBn.length > 20 && channel.descriptionEn.length > 20);
+    assert.ok(channel.purposeBn.length > 0 && channel.purposeEn.length > 0);
   }
 });

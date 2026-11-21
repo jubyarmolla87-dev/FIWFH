@@ -128,17 +128,50 @@ async function journeyForLanguage(browser, prefix, lang) {
     robots: document.querySelector('meta[name="robots"]')?.content ?? '',
     signInDisabled: document.querySelector('[data-auth-signin]')?.disabled ?? null,
     configExposed: Boolean(document.getElementById('auth-config')),
-    accountLinks: document.querySelectorAll('.account-nav a').length,
-    availableNow: /Available now|এখন ব্যবহার করতে পারেন/.test(document.body.textContent ?? ''),
+    hubLinks: document.querySelectorAll('.hub-nav a').length,
+    hubCards: document.querySelectorAll('.hub-card').length,
     stillPlanned: /Still planned|এখনো পরিকল্পনা/.test(document.body.textContent ?? ''),
+    theme: document.documentElement.dataset.theme ?? null,
+    themeToggles: document.querySelectorAll('[data-theme-toggle]').length,
+    searchVisible: (() => {
+      const el = document.querySelector('[data-search-open]');
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
+    })(),
   }));
   check(`${lang}: /profile/ is noindex`, /noindex/i.test(profile.robots), profile.robots);
   check(`${lang}: /profile/ disables sign-in when unconfigured`, profile.signInDisabled === true);
   check(`${lang}: /profile/ does not expose Firebase config`, !profile.configExposed);
-  check(`${lang}: /profile/ describes what is available now`, profile.availableNow);
+  check(`${lang}: /profile/ is an Account Hub with real navigation`, profile.hubLinks >= 10 && profile.hubCards >= 10, `${profile.hubLinks} links / ${profile.hubCards} cards`);
   check(`${lang}: /profile/ marks unfinished items as still planned`, profile.stillPlanned);
+  check(`${lang}: /profile/ is light with no theme toggle`, profile.theme === 'light' && profile.themeToggles === 0);
+  check(`${lang}: mobile search icon is visible`, profile.searchVisible);
   const storageText = await page.evaluate(() => document.querySelector('[data-storage-mode]')?.textContent ?? '');
   check(`${lang}: /profile/ shows the storage mode`, /Firestore|browser only|cloud|ব্রাউজারে|ক্লাউড/i.test(storageText), storageText);
+
+  // The header must show the signed-out label and keep search reachable at
+  // every supported width, including small phones.
+  for (const width of [320, 360, 390, 430, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${BASE}/${prefix}profile/`, { waitUntil: 'load' });
+    const header = await page.evaluate(() => {
+      const search = document.querySelector('[data-search-open]');
+      const rect = search?.getBoundingClientRect();
+      const style = search ? getComputedStyle(search) : null;
+      return {
+        label: document.querySelector('[data-auth-profile-label]')?.textContent?.trim() ?? '',
+        state: document.querySelector('[data-auth-profile]')?.getAttribute('data-state') ?? '',
+        searchVisible: Boolean(rect && rect.width > 0 && rect.height > 0 && style?.display !== 'none'),
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      };
+    });
+    check(`${lang}: ${width}px signed-out header label`, /sign in|সাইন ইন/i.test(header.label) && header.state === 'signed-out', JSON.stringify(header));
+    check(`${lang}: ${width}px search icon visible`, header.searchVisible);
+    check(`${lang}: ${width}px header has no horizontal overflow`, !header.overflow);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
 
   // A signed-out Save click must show a sign-in prompt, never a success toast.
   await page.goto(`${BASE}/${prefix}jobs/`, { waitUntil: 'load' });
@@ -183,7 +216,7 @@ async function journeyForLanguage(browser, prefix, lang) {
     return {
       text: document.body.textContent ?? '',
       officialLinks: links.filter((a) =>
-        /t\.me\/fiwfhofficial|whatsapp\.com\/channel\/0029VbBfaxCKLaHuPjNQ1y1z|chat\.whatsapp\.com\/EpXnt44iyCR5sRRqJ9zhD3/.test(a.href),
+        /t\.me\/fiwfhofficial|t\.me\/\+VO3bXku2SJVkYTll|whatsapp\.com\/channel\/0029VbBfaxCKLaHuPjNQ1y1z|chat\.whatsapp\.com\/EpXnt44iyCR5sRRqJ9zhD3/.test(a.href),
       ),
       discussion: /discussion group|আলোচনা গ্রুপ/i.test(document.body.textContent ?? ''),
       placeholderHrefs: links.filter((a) => /^(#$|javascript:|https:\/\/example\.com)/i.test(a.href)).length,
@@ -191,7 +224,7 @@ async function journeyForLanguage(browser, prefix, lang) {
   });
   check(`${lang}: community shows WhatsApp, Telegram and discussion sections`,
     /WhatsApp/.test(community.text) && /Telegram/.test(community.text) && community.discussion);
-  check(`${lang}: community exposes exactly the three owner URLs`, community.officialLinks.length === 3,
+  check(`${lang}: community exposes exactly the four owner URLs`, community.officialLinks.length === 4,
     community.officialLinks.map((a) => a.href).join(' | '));
   check(`${lang}: community links open safely in a new tab`,
     community.officialLinks.every((a) => a.target === '_blank' && /noopener/.test(a.rel) && /noreferrer/.test(a.rel)));

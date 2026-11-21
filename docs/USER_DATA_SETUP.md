@@ -76,11 +76,11 @@ all 106 account-journey checks.
 
 - Community page: WhatsApp channel, Telegram channel and Telegram discussion
   group, with rules, scam guidance and moderation copy in both languages.
-- Three owner-supplied official URLs are live: `https://t.me/fiwfhofficial`,
+- Four owner-supplied official URLs are live: `https://t.me/fiwfhofficial`,
+  `https://t.me/+VO3bXku2SJVkYTll`,
   `https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z` and
   `https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3`. The host allowlist is
-  `t.me`, `wa.me`, `whatsapp.com` and `chat.whatsapp.com`. The Telegram
-  discussion group has no URL and renders no Join button.
+  `t.me`, `wa.me`, `whatsapp.com` and `chat.whatsapp.com`.
 - `validateCommunityChannels()` checks every host, label and check-date;
   `communityJoinUrl()` returns `null` unless a real invite exists. Any future
   link change is a data-only edit in `src/data/community.ts` plus `npm test`.

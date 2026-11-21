@@ -8,7 +8,6 @@ import { JOBS_PAGE_SIZE } from '../utils/policy';
 import JobCard from '../components/JobCard.astro';
 import JobFilters from '../components/JobFilters.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import AccountBootstrap from '../components/AccountBootstrap.astro';
 
 interface Props {
   lang: Lang;
@@ -124,7 +123,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       )
     }
   </div>
-  <AccountBootstrap lang={lang} />
 </MainLayout>
 
 <script>

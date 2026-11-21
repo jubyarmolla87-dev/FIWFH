@@ -74,13 +74,9 @@ const LANGS = [
   { id: 'bn', prefix: 'bn/' },
 ];
 
-/* Both themes are real renders. Dark mode is checked on the page types where a
-   theme bug would actually show up, not on all of them, to keep the run short. */
-const THEMES = [
-  { id: 'light', scheme: 'light' },
-  { id: 'dark', scheme: 'dark' },
-];
-const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'job-real', 'guide-detail', 'community', 'profile', 'route']);
+/* FIWFH is light-only. Every render asserts `data-theme="light"`, including
+   contexts that request a dark OS colour scheme. */
+const THEMES = [{ id: 'light', scheme: 'light' }];
 
 /* ------------------------------------------------------------ tiny server */
 
@@ -244,8 +240,7 @@ console.log(`Serving dist/ on http://127.0.0.1:${PORT}\n`);
 for (const theme of THEMES) {
   for (const lang of LANGS) {
     for (const target of PAGES) {
-      // Dark mode is sampled on the page types where theming bugs show up.
-      if (theme.id === 'dark' && !DARK_TARGETS.has(target.key)) continue;
+      // Light mode is the only supported theme for every page type.
 
       // Homepage is captured at every width; other pages at the three widths that
       // actually change the layout (phone, tablet, desktop).

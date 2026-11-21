@@ -44,15 +44,21 @@ renders + 33 checks / 0 problems · `qa:analytics` 40/40.
     (web stream `fiwfh.vercel.app`), then **Realtime/DebugView**. Open a few
     public pages and confirm `page_view` events arrive. Allow several minutes.
     Confirm **no** GA4 request on signed-in private account pages.
-12. **Community links** — open `/community/` and `/bn/community/`. Confirm the
-    three official links open the exact destinations below in a new tab, and
-    that the Telegram discussion group shows *Coming soon* with no button:
+12. **Community links** — open `/community/` and `/bn/community/`. Confirm all
+    four official links open the exact destinations below in a new tab:
     - `https://t.me/fiwfhofficial`
+    - `https://t.me/+VO3bXku2SJVkYTll`
     - `https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z`
     - `https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3`
-13. **Sign out** — use *Log out* on `/profile/`; confirm private pages show a
-    sign-in prompt and no private data, then sign in again and confirm data
-    reappears.
+13. **Sign out** — use *Log out* on `/profile/`; confirm the header returns to
+    *Sign in*, private pages show a sign-in prompt and no private data, then
+    sign in again without a reload and confirm the header becomes *My Profile*
+    and data reappears.
+14. **Account Hub and light theme** — confirm `/profile/` shows the summary
+    panel, sidebar navigation and destination cards; *Edit Profile* focuses the
+    name field. Confirm every page is light, with no moon/sun toggle, even after
+    a reload and with the operating system set to dark. Confirm the search icon
+    is visible at 320, 360, 390 and 430 px.
 
 ## Remaining decision for the owner
 

@@ -1,40 +1,24 @@
 ---
 /**
- * My Profile page — the Google sign-in entry point.
+ * My Profile — the FIWFH Account Hub.
  *
- * The page keeps its original route, layout and surrounding content. What
- * changed in v2.0.0 is the panel at the top: it now runs a real Google OAuth
- * flow through Firebase Authentication instead of saying that accounts do not
- * exist.
- *
- * Three states are rendered honestly:
- *  - signed out  → one "Continue with Google" button and the reason for it;
- *  - signed in   → the Google name, email and picture, plus Log out;
- *  - unconfigured → the button is disabled and the notice says why. Nothing is
- *    simulated, and the Firebase SDK is not even downloaded.
- *
- * The page stays `noindex, nofollow` and out of the sitemap: it is a private
- * account surface, not a page that should compete in search results.
+ * One coherent account surface: an auth-aware summary and action panel, a real
+ * account navigation list, and destination cards. Every card points at a page
+ * that exists in both languages. Firebase Auth is the only identity provider;
+ * no UID, token or private field is ever rendered into public HTML.
  */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import AccountBootstrap from '../components/AccountBootstrap.astro';
 import { FIREBASE_CONFIGURED, MISSING_FIREBASE_KEYS } from '../lib/firebase-config';
 
-interface Props {
-  lang: Lang;
-}
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
-
 const title = t(lang, 'auth.title');
 
-/* A build-time warning is the right place for the missing variable names: the
-   owner sees it in the deploy log, and the public page stays free of
-   configuration noise. It is printed once, on the English build. */
 if (!FIREBASE_CONFIGURED && lang === 'en') {
   console.warn(
     `[fiwfh] Google sign-in is not configured. Missing: ${MISSING_FIREBASE_KEYS.join(', ')}. ` +
@@ -42,63 +26,96 @@ if (!FIREBASE_CONFIGURED && lang === 'en') {
   );
 }
 
-const available = [
+const hub = [
   {
-    title: `${t(lang, 'user.savedJobs')} / ${t(lang, 'user.favorites')}`,
-    text: t(lang, 'account.savedNow'),
-    path: 'saved-jobs',
-    label: t(lang, 'user.savedJobs'),
+    key: 'profile',
+    title: t(lang, 'auth.title'),
+    text: t(lang, 'account.cardProfileDesc'),
+    path: 'profile',
+    icon: 'user',
   },
   {
+    key: 'dashboard',
     title: t(lang, 'user.dashboard'),
     text: t(lang, 'account.dashboardNow'),
     path: 'dashboard',
-    label: t(lang, 'user.dashboard'),
+    icon: 'grid',
   },
   {
+    key: 'saved',
+    title: t(lang, 'user.savedJobs'),
+    text: t(lang, 'account.savedNow'),
+    path: 'saved-jobs',
+    icon: 'bookmark',
+  },
+  {
+    key: 'favorites',
+    title: t(lang, 'user.favorites'),
+    text: t(lang, 'account.cardFavoritesDesc'),
+    path: 'favorites',
+    icon: 'heart',
+  },
+  {
+    key: 'preferences',
     title: t(lang, 'user.preferencesTitle'),
     text: t(lang, 'account.prefsNow'),
     path: 'preferences',
-    label: t(lang, 'user.preferencesTitle'),
+    icon: 'globe',
   },
   {
+    key: 'career-prefs',
+    title: t(lang, 'user.targetOccupations'),
+    text: t(lang, 'account.cardCareerPrefsDesc'),
+    path: 'career-readiness',
+    icon: 'target',
+  },
+  {
+    key: 'alerts',
     title: t(lang, 'user.alerts'),
     text: t(lang, 'account.alertsNow'),
     path: 'alerts',
-    label: t(lang, 'user.alerts'),
+    icon: 'bell',
   },
   {
+    key: 'career',
     title: t(lang, 'user.career'),
     text: t(lang, 'account.careerNow'),
     path: 'career-readiness',
-    label: t(lang, 'user.career'),
+    icon: 'chart',
+  },
+  {
+    key: 'community',
+    title: t(lang, 'nav.community'),
+    text: t(lang, 'account.cardCommunityDesc'),
+    path: 'community',
+    icon: 'community',
+  },
+  {
+    key: 'settings',
+    title: t(lang, 'user.settings'),
+    text: t(lang, 'account.cardSettingsDesc'),
+    path: 'profile#edit-profile',
+    icon: 'settings',
   },
 ];
 
 const planned = [
-  {
-    title: t(lang, 'account.plannedHistory'),
-    text: t(lang, 'account.plannedHistoryText'),
-  },
-  {
-    title: t(lang, 'account.plannedReminders'),
-    text: t(lang, 'account.plannedRemindersText'),
-  },
+  { title: t(lang, 'account.plannedHistory'), text: t(lang, 'account.plannedHistoryText') },
+  { title: t(lang, 'account.plannedReminders'), text: t(lang, 'account.plannedRemindersText') },
 ];
 
-const promises = [
-  L('অ্যাকাউন্ট ছাড়াই সব চাকরি ও গাইড দেখা যাবে।', 'Every job and guide stays visible without an account.'),
-  L('কোনো পাসপোর্ট, বায়োমেট্রিক বা পেমেন্ট তথ্য চাওয়া হবে না।', 'No passport, biometric or payment details will ever be requested.'),
-  L('প্রোফাইল কখনো বিক্রি বা বিজ্ঞাপনদাতার সাথে শেয়ার করা হবে না।', 'A profile will never be sold or shared with advertisers.'),
-  L('অ্যাকাউন্ট মুছে ফেলার সহজ উপায় থাকবে।', 'Deleting an account will be a single, obvious action.'),
-];
-
-const nowLinks = [
-  { href: localePath(lang, 'jobs'), label: t(lang, 'nav.jobs'), text: L('দেশ, পেশা ও ভাষা অনুযায়ী ফিল্টার করুন।', 'Filter by country, occupation and language.') },
-  { href: localePath(lang, 'guides'), label: t(lang, 'nav.guides'), text: L('খরচ, কাগজপত্র ও প্রতারণার লক্ষণ জানুন।', 'Learn the costs, documents and scam signs.') },
-  { href: localePath(lang, 'verified'), label: t(lang, 'nav.verified'), text: L('যাচাই কীভাবে হয়, দেখে নিন।', 'See how verification works.') },
-  { href: localePath(lang, 'community'), label: t(lang, 'nav.community'), text: L('কমিউনিটি চ্যানেলের অবস্থা দেখুন।', 'Check the status of the community channels.') },
-];
+const ICONS: Record<string, string> = {
+  user: '<circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.7-3.7 3.6-5.6 7.2-5.6s6.5 1.9 7.2 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/>',
+  bookmark: '<path d="M6 3.8h12v16.4l-6-4-6 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-9.5A4.5 4.5 0 0112 8a4.5 4.5 0 017.5 2.5C19.5 15.4 12 20 12 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  globe: '<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M3.5 14.5h17M12 3.5c2.2 2.3 3.3 5.2 3.3 8.5S14.2 18.2 12 20.5C9.8 18.2 8.7 15.3 8.7 12S9.8 5.8 12 3.5z" stroke="currentColor" stroke-width="1.5"/>',
+  target: '<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  bell: '<path d="M18 8.5a6 6 0 10-12 0c0 6.4-2.5 7.5-2.5 7.5h17S18 14.9 18 8.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.7 20a2 2 0 01-3.4 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  chart: '<path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 15l3.5-4 3 2.5L18 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  community: '<circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19.5c.5-3 2.8-4.8 5.5-4.8s5 1.8 5.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 14.5c2.3.2 4 1.7 4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  settings: '<circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+};
 ---
 
 <MainLayout
@@ -106,8 +123,8 @@ const nowLinks = [
   path="profile"
   title={title}
   description={L(
-    'Google অ্যাকাউন্ট দিয়ে FIWFH-এ সাইন ইন করুন। শুধু Google, কোনো পাসওয়ার্ড নেই।',
-    'Sign in to FIWFH with a Google account. Google only — there is no password.',
+    'FIWFH অ্যাকাউন্ট হাব — প্রোফাইল, ড্যাশবোর্ড, সংরক্ষিত চাকরি ও পছন্দ।',
+    'The FIWFH Account Hub — profile, dashboard, saved jobs and preferences.',
   )}
   noindex
 >
@@ -117,245 +134,208 @@ const nowLinks = [
     />
 
     <div class="page-head">
-      <span class="section-kicker">{t(lang, 'auth.kicker')}</span>
+      <span class="section-kicker">{t(lang, 'user.account')}</span>
       <h1>{title}</h1>
-      <p class="page-lede">{t(lang, 'auth.lede')}</p>
+      <p class="page-lede">{t(lang, 'account.hubIntro')}</p>
     </div>
 
-    <nav class="account-nav" aria-label={t(lang, 'user.account')}>
-      <a class="chip" href="#auth-title">{t(lang, 'auth.editName')}</a>
-      <a class="chip" href={localePath(lang, 'dashboard')}>{t(lang, 'user.dashboard')}</a>
-      <a class="chip" href={localePath(lang, 'saved-jobs')}>{t(lang, 'user.savedJobs')}</a>
-      <a class="chip" href={localePath(lang, 'favorites')}>{t(lang, 'user.favorites')}</a>
-      <a class="chip" href={localePath(lang, 'preferences')}>{t(lang, 'user.preferencesTitle')}</a>
-      <a class="chip" href={localePath(lang, 'alerts')}>{t(lang, 'user.alerts')}</a>
-      <a class="chip" href={localePath(lang, 'career-readiness')}>{t(lang, 'user.career')}</a>
-      <a class="chip" href={localePath(lang, 'profile')}>{t(lang, 'user.settings')}</a>
-      <a class="chip" href={localePath(lang, 'community')}>{t(lang, 'nav.community')}</a>
-    </nav>
-
-    <!-- ------------------------------------------------------- sign-in -->
-    <section class="section section-tight" aria-labelledby="auth-title">
-      <div class="auth-card" data-auth data-state={FIREBASE_CONFIGURED ? 'loading' : 'unconfigured'}>
-        <div class="auth-head">
-          <span class="auth-badge" data-auth-badge>
-            {FIREBASE_CONFIGURED ? t(lang, 'auth.checking') : t(lang, 'auth.unconfiguredTitle')}
-          </span>
-          <h2 id="auth-title">{t(lang, 'auth.signInTitle')}</h2>
-          <p>{t(lang, 'auth.signInWhy')}</p>
-        </div>
-
-        <p class="auth-loading" data-auth-loading hidden={!FIREBASE_CONFIGURED} role="status">
-          {t(lang, 'auth.checking')}
-        </p>
-
-        <!-- Signed out: one button, exactly labelled, and the reason for it. -->
-        <div class="auth-out" data-auth-out hidden={FIREBASE_CONFIGURED}>
-          <button
-            class="auth-google"
-            type="button"
-            data-auth-signin
-            disabled={!FIREBASE_CONFIGURED}
-            aria-describedby="auth-cta-note"
-          >
-            <svg class="auth-google-mark" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-            </svg>
-            <span>{t(lang, 'auth.cta')}</span>
-          </button>
-          <p class="auth-note" id="auth-cta-note">{t(lang, 'auth.ctaNote')}</p>
-          <p class="auth-error" data-auth-error role="alert" hidden></p>
-        </div>
-
-        <!-- Signed in: only the fields Google actually returns. -->
-        <div class="auth-account" data-auth-in hidden>
-          <img
-            class="auth-avatar"
-            data-auth-avatar
-            alt={t(lang, 'auth.avatarAlt')}
-            width="64"
-            height="64"
-            referrerpolicy="no-referrer"
-            hidden
-          />
-          <div class="auth-fields">
-            <p class="auth-name" data-auth-name></p>
-            <p class="auth-email" data-auth-email></p>
+    <div class="hub-shell">
+      <aside class="hub-side" aria-label={t(lang, 'user.profileSummary')}>
+        <div class="hub-profile" data-auth data-state={FIREBASE_CONFIGURED ? 'loading' : 'unconfigured'}>
+          <div class="hub-profile-head">
+            <span class="auth-badge" data-auth-badge>
+              {FIREBASE_CONFIGURED ? t(lang, 'auth.checking') : t(lang, 'auth.unconfiguredTitle')}
+            </span>
+            <img class="hub-avatar" data-auth-avatar alt={t(lang, 'auth.avatarAlt')} width="72" height="72" hidden />
+            <span class="hub-avatar-fallback" data-auth-fallback aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" set:html={ICONS.user} />
+            </span>
+            <p class="hub-name" data-auth-name></p>
+            <p class="hub-email" data-auth-email></p>
+            <p class="hub-storage"><span>{t(lang, 'account.storageLabel')}:</span> <span data-storage-mode aria-live="polite"></span></p>
           </div>
-          <form class="auth-edit" data-auth-edit hidden>
-            <label for="auth-name-input">{t(lang, 'auth.editName')}</label>
-            <div class="auth-edit-row">
-              <input
-                id="auth-name-input"
-                name="displayName"
-                type="text"
-                maxlength="80"
-                autocomplete="name"
-                data-auth-name-input
-              />
-              <button class="btn btn-outline btn-sm" type="submit" data-auth-name-save>
-                {t(lang, 'auth.saveName')}
-              </button>
-            </div>
-            <p class="auth-note">{t(lang, 'auth.nameHint')}</p>
-            <p class="auth-saved" data-auth-name-status role="status" hidden></p>
-          </form>
-          <button class="btn btn-outline auth-signout" type="button" data-auth-signout>
-            {t(lang, 'auth.signOut')}
-          </button>
-        </div>
 
-        {
-          !FIREBASE_CONFIGURED && (
-            <div class="auth-notice" role="note">
-              <p>{t(lang, 'auth.unconfiguredText')}</p>
-            </div>
-          )
-        }
-
-        <p class="auth-data">{t(lang, 'auth.dataNote')}</p>
-        <p class="muted small" data-storage-mode aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="account-now-title">
-      <div class="section-head">
-        <div>
-          <h2 id="account-now-title">{t(lang, 'account.availableNow')}</h2>
-          <p class="section-sub">{t(lang, 'account.availableIntro')}</p>
-        </div>
-      </div>
-
-      <div class="grid grid-2">
-        {available.map((item) => (
-          <article class="panel">
-            <h3 style="margin-top:0">{item.title}</h3>
-            <p class="muted">{item.text}</p>
-            <p style="margin-bottom:0">
-              <a class="chip" href={localePath(lang, item.path)}>{item.label}</a>
-            </p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="planned-title">
-      <div class="section-head">
-        <div>
-          <h2 id="planned-title">{t(lang, 'account.stillPlanned')}</h2>
-          <p class="section-sub">{t(lang, 'account.plannedIntro')}</p>
-        </div>
-      </div>
-
-      <div class="grid grid-2">
-        {planned.map((item) => (
-          <article class="panel">
-            <h3 style="margin-top:0">{item.title}</h3>
-            <p class="muted" style="margin-bottom:0">{item.text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="section section-tight" aria-labelledby="promise-title">
-      <div class="v18-split">
-        <div class="v18-panel">
-          <span class="v18-kicker">{L('প্রতিশ্রুতি', 'Our promise')}</span>
-          <h2 id="promise-title">{L('প্রোফাইল যেসব কাজ কখনো করবে না', 'What a profile will never do')}</h2>
-          <ul class="v18-check-list">
-            {promises.map((p) => (
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="v18-panel is-dark">
-          <span class="v18-kicker" style="color:#fdba74">{L('এখনই ব্যবহার করুন', 'Use now')}</span>
-          <h2>{L('অ্যাকাউন্ট ছাড়াই যা করা যায়', 'What works without an account')}</h2>
-          <ul class="v18-check-list">
-            {nowLinks.map((l) => (
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <a href={l.href} style="color:inherit;text-decoration:underline">
-                  {l.label}
-                </a>
-                — {l.text}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tight">
-      <div class="v18-band">
-        <div>
-          <h2>{L('প্রোফাইল নিয়ে মতামত দিন', 'Tell us what a profile should do')}</h2>
-          <p>
-            {L(
-              'কোন তথ্য সেভ করতে চান, কী কাজে লাগবে — ইমেইলে লিখুন। পরিকল্পনা বদলানোর আগে ব্যবহারকারীর মত শোনা হয়।',
-              'Write to us about what you would save and what would help. User feedback is heard before the plan changes.',
-            )}
+          <p class="auth-loading" data-auth-loading hidden={!FIREBASE_CONFIGURED} role="status">
+            {t(lang, 'auth.checking')}
           </p>
-        </div>
-        <div class="v18-band-actions">
-          <a class="btn btn-primary" href={localePath(lang, 'contact')}>{t(lang, 'nav.contact')}</a>
-        </div>
-      </div>
-    </section>
-  </div>
 
-  <AccountBootstrap lang={lang} />
+          <div class="auth-out" data-auth-out hidden={FIREBASE_CONFIGURED}>
+            <button class="btn btn-primary auth-google" type="button" data-auth-signin disabled={!FIREBASE_CONFIGURED}>
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+              </svg>
+              <span>{t(lang, 'auth.cta')}</span>
+            </button>
+            <p class="auth-note" id="auth-cta-note">{t(lang, 'auth.ctaNote')}</p>
+            <p class="auth-error" data-auth-error role="alert" hidden></p>
+          </div>
+
+          <div class="auth-account" data-auth-in hidden>
+            <form class="auth-edit" id="edit-profile" data-auth-edit hidden>
+              <label for="auth-name-input">{t(lang, 'auth.editName')}</label>
+              <div class="auth-edit-row">
+                <input id="auth-name-input" name="displayName" type="text" maxlength="80" autocomplete="name" data-auth-name-input />
+                <button class="btn btn-outline btn-sm" type="submit" data-auth-name-save>{t(lang, 'auth.saveName')}</button>
+              </div>
+              <p class="auth-note">{t(lang, 'auth.nameHint')}</p>
+              <p class="auth-saved" data-auth-name-status role="status" hidden></p>
+            </form>
+            <button class="btn btn-outline auth-signout" type="button" data-auth-signout>{t(lang, 'auth.signOut')}</button>
+          </div>
+
+          {!FIREBASE_CONFIGURED && (
+            <div class="auth-notice" role="note"><p>{t(lang, 'auth.unconfiguredText')}</p></div>
+          )}
+          <p class="auth-data">{t(lang, 'auth.dataNote')}</p>
+        </div>
+
+        <nav class="hub-nav" aria-label={t(lang, 'user.account')}>
+          {hub.map((item) => (
+            <a
+              class="hub-nav-link"
+              href={item.path.includes('#') ? `${localePath(lang, item.path.split('#')[0])}#${item.path.split('#')[1]}` : localePath(lang, item.path)}
+              data-edit-link={item.key === 'settings' || item.key === 'profile' ? 'true' : undefined}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
+              <span>{item.title}</span>
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      <div class="hub-main">
+        <section class="section section-tight" aria-labelledby="hub-cards-title">
+          <div class="section-head">
+            <div>
+              <h2 id="hub-cards-title">{L('অ্যাকাউন্ট পরিচালনা', 'Manage your account')}</h2>
+              <p class="section-sub">{t(lang, 'account.availableIntro')}</p>
+            </div>
+          </div>
+          <div class="hub-grid">
+            {hub.map((item) => (
+              <a
+                class="hub-card"
+                href={item.path.includes('#') ? `${localePath(lang, item.path.split('#')[0])}#${item.path.split('#')[1]}` : localePath(lang, item.path)}
+                data-edit-link={item.key === 'settings' || item.key === 'profile' ? 'true' : undefined}
+              >
+                <span class="hub-card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={ICONS[item.icon]} />
+                </span>
+                <span class="hub-card-title">{item.title}</span>
+                <span class="hub-card-text">{item.text}</span>
+                <span class="hub-card-action" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="section section-tight" aria-labelledby="planned-title">
+          <div class="section-head">
+            <div>
+              <h2 id="planned-title">{t(lang, 'account.stillPlanned')}</h2>
+              <p class="section-sub">{t(lang, 'account.plannedIntro')}</p>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            {planned.map((item) => (
+              <article class="panel">
+                <h3 style="margin-top:0">{item.title}</h3>
+                <p class="muted" style="margin-bottom:0">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </MainLayout>
 
 <style>
-  .account-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 20px;
+  .hub-shell {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
   }
 
-  /* The sign-in card. Scoped to this page: it is the only surface with an
-     account state, so it has no business in the shared stylesheet. */
-  .auth-card {
+  .hub-side {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding: 26px;
-    border-radius: 20px;
+    gap: 16px;
+    position: sticky;
+    top: 18px;
+  }
+
+  .hub-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: var(--surface);
     border: 1px solid var(--line);
-    background:
-      radial-gradient(520px 220px at 100% 0%, rgba(8, 120, 209, 0.08), transparent 65%),
-      var(--surface);
+    border-radius: 18px;
     box-shadow: var(--shadow-sm);
   }
 
-  .auth-head h2 {
-    margin: 8px 0 0;
-    font-size: clamp(1.2rem, 2vw, 1.5rem);
+  .hub-profile-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
   }
 
-  .auth-head p {
-    margin: 8px 0 0;
-    max-width: 68ch;
+  .hub-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hub-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--d2-blue-50);
+    color: var(--d2-blue-700);
+  }
+
+  .hub-name {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .hub-email {
+    margin: 0;
+    font-size: 0.85rem;
     color: var(--muted-strong);
-    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+
+  .hub-storage {
+    margin: 4px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .hub-storage span:first-child {
+    font-weight: 700;
   }
 
   .auth-badge {
     display: inline-flex;
-    align-items: center;
     padding: 4px 11px;
     border-radius: var(--radius-pill);
     background: var(--d2-blue-50);
@@ -367,134 +347,53 @@ const nowLinks = [
     text-transform: uppercase;
   }
 
-  .auth-card[data-state="unconfigured"] .auth-badge {
-    background: var(--amber-bg);
-    border-color: var(--amber-line);
-    color: var(--amber-ink);
-  }
-
-  .auth-loading {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .auth-out,
-  .auth-account {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-  }
-
   .auth-out {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 10px;
   }
 
-  /* A white pill with the Google mark, which is how Google's own button looks
-     and how the reference draws its primary call to action. */
   .auth-google {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 50px;
-    padding: 0 22px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: var(--shadow-xs);
-    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .auth-google:hover:not(:disabled) {
-    background: var(--surface-sunken);
-    border-color: var(--d2-blue);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .auth-google:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-
-  .auth-google:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-    background: var(--surface-sunken);
-    border-style: dashed;
-  }
-
-  .auth-google-mark {
-    flex: none;
+    width: 100%;
   }
 
   .auth-note {
     margin: 0;
-    max-width: 62ch;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--muted);
   }
 
   .auth-error {
     margin: 0;
-    padding: 10px 14px;
+    padding: 10px 12px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--red-line);
     background: var(--red-bg);
     color: var(--red-ink);
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
   }
 
-  .auth-avatar {
-    width: 64px;
-    height: 64px;
-    flex: none;
-    border-radius: 50%;
-    border: 2px solid var(--surface);
-    box-shadow: var(--shadow-sm);
-    object-fit: cover;
-  }
-
-  .auth-fields {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .auth-name {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 750;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-
-  .auth-email {
-    margin: 2px 0 0;
-    font-size: 0.88rem;
-    color: var(--muted-strong);
-    overflow-wrap: anywhere;
+  .auth-account {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .auth-edit {
-    flex: 1 1 100%;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding-top: 4px;
   }
 
   .auth-edit label {
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--ink);
   }
 
   .auth-edit-row {
@@ -504,70 +403,180 @@ const nowLinks = [
   }
 
   .auth-edit input {
-    flex: 1 1 220px;
+    flex: 1 1 140px;
     min-width: 0;
-    min-height: 44px;
-    padding: 8px 12px;
+    min-height: 42px;
+    padding: 8px 10px;
     border: 1px solid var(--line-strong);
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--surface);
     color: var(--ink);
     font: inherit;
   }
 
-  .auth-edit input:focus-visible {
+  .auth-edit input:focus-visible,
+  .auth-google:focus-visible,
+  .auth-signout:focus-visible,
+  .hub-nav-link:focus-visible,
+  .hub-card:focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: 1px;
+    outline-offset: 2px;
   }
 
   .auth-saved {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: var(--brand-blue-700);
   }
 
   .auth-signout {
-    margin-left: auto;
+    width: 100%;
   }
 
   .auth-notice {
-    padding: 12px 14px;
+    padding: 12px;
     border-radius: var(--radius-sm);
     border: 1px dashed var(--amber-line);
     background: var(--amber-bg);
     color: var(--amber-ink);
-    font-size: 0.86rem;
-    line-height: 1.6;
+    font-size: 0.82rem;
   }
 
-  .auth-notice p {
+  .auth-notice p,
+  .auth-data {
     margin: 0;
   }
 
   .auth-data {
-    margin: 0;
-    padding-top: 14px;
+    padding-top: 12px;
     border-top: 1px solid var(--line);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--muted);
+  }
+
+  .hub-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .hub-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .hub-nav-link:hover {
+    background: var(--d2-blue-50);
+    color: var(--d2-blue-700);
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  .hub-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 158px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-xs);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .hub-card:hover {
+    border-color: var(--d2-blue);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+
+  .hub-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--d2-blue-50);
+    color: var(--d2-blue-700);
+  }
+
+  .hub-card-title {
+    font-size: 1rem;
+    font-weight: 750;
+  }
+
+  .hub-card-text {
+    flex: 1 1 auto;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted-strong);
+  }
+
+  .hub-card-action {
+    color: var(--d2-blue);
   }
 
   [hidden] {
     display: none !important;
   }
 
+  @media (max-width: 1000px) {
+    .hub-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .hub-side {
+      position: static;
+    }
+
+    .hub-profile-head {
+      align-items: center;
+      text-align: center;
+    }
+
+    .auth-out,
+    .auth-account {
+      align-items: stretch;
+    }
+
+    .hub-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+  }
+
   @media (max-width: 560px) {
-    .auth-card {
-      padding: 20px;
+    .hub-grid {
+      grid-template-columns: 1fr;
     }
 
-    .auth-google {
-      width: 100%;
+    .hub-card {
+      min-height: 0;
     }
 
-    .auth-signout {
-      width: 100%;
-      margin-left: 0;
+    .hub-nav {
+      grid-template-columns: 1fr;
     }
   }
 </style>
@@ -575,11 +584,6 @@ const nowLinks = [
 <script>
   import { setCachedUid, storageMode } from '../lib/account-session.ts';
 
-  /**
-   * Wires the card to Firebase. Everything here is progressive: without this
-   * script the page still shows the button and its explanation, and the button
-   * is simply inert because it is disabled until the SDK reports a state.
-   */
   const root = document.querySelector<HTMLElement>('[data-auth]');
   const configEl = document.getElementById('auth-config');
   const storageNote = document.querySelector<HTMLElement>('[data-storage-mode]');
@@ -596,22 +600,29 @@ const nowLinks = [
       : (sharedStrings['storage-local'] ?? 'Stored in this browser only');
   }
 
+  // Every "Edit Profile" entry focuses the real form (or the sign-in button).
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-edit-link]')) {
+    link.addEventListener('click', () => {
+      window.setTimeout(() => {
+        const signedIn = root?.dataset.state === 'signed-in';
+        const target = signedIn
+          ? document.querySelector<HTMLInputElement>('[data-auth-name-input]')
+          : document.querySelector<HTMLButtonElement>('[data-auth-signin]');
+        target?.focus();
+      }, 60);
+    });
+  }
+
   if (root && configEl) {
     type Strings = Record<string, string>;
-
     const readJson = (id: string): Strings => {
       const el = document.getElementById(id);
       if (!el?.textContent) return {};
-      try {
-        return JSON.parse(el.textContent) as Strings;
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(el.textContent) as Strings; } catch { return {}; }
     };
 
     const config = readJson('auth-config');
     const strings = readJson('auth-strings');
-
     const out = root.querySelector<HTMLElement>('[data-auth-out]');
     const inn = root.querySelector<HTMLElement>('[data-auth-in]');
     const loading = root.querySelector<HTMLElement>('[data-auth-loading]');
@@ -620,13 +631,13 @@ const nowLinks = [
     const signOutBtn = root.querySelector<HTMLButtonElement>('[data-auth-signout]');
     const errorEl = root.querySelector<HTMLElement>('[data-auth-error]');
     const avatar = root.querySelector<HTMLImageElement>('[data-auth-avatar]');
+    const fallback = root.querySelector<HTMLElement>('[data-auth-fallback]');
     const nameEl = root.querySelector<HTMLElement>('[data-auth-name]');
     const emailEl = root.querySelector<HTMLElement>('[data-auth-email]');
     const editForm = root.querySelector<HTMLFormElement>('[data-auth-edit]');
     const nameInput = root.querySelector<HTMLInputElement>('[data-auth-name-input]');
     const nameSaveBtn = root.querySelector<HTMLButtonElement>('[data-auth-name-save]');
     const nameStatus = root.querySelector<HTMLElement>('[data-auth-name-status]');
-
     const signInLabel = signInBtn?.querySelector('span')?.textContent ?? '';
 
     const showError = (code: string) => {
@@ -634,10 +645,7 @@ const nowLinks = [
       errorEl.textContent = strings[code] ?? strings.unknown ?? '';
       errorEl.hidden = false;
     };
-
-    const clearError = () => {
-      if (errorEl) errorEl.hidden = true;
-    };
+    const clearError = () => { if (errorEl) errorEl.hidden = true; };
 
     (async () => {
       try {
@@ -656,40 +664,26 @@ const nowLinks = [
           }
           if (out) out.hidden = signedIn;
           if (inn) inn.hidden = !signedIn;
-
-          if (signedIn && user) {
-            if (nameEl) nameEl.textContent = user.displayName || user.email;
-            if (emailEl) emailEl.textContent = user.email;
-            if (nameInput) nameInput.value = user.displayName || '';
-            if (editForm) editForm.hidden = false;
-            if (avatar) {
-              if (user.photoURL) {
-                avatar.src = user.photoURL;
-                avatar.hidden = false;
-              } else {
-                avatar.removeAttribute('src');
-                avatar.hidden = true;
-              }
-            }
-          } else {
-            if (nameEl) nameEl.textContent = '';
-            if (emailEl) emailEl.textContent = '';
-            if (editForm) editForm.hidden = true;
-            if (nameStatus) nameStatus.hidden = true;
-            if (avatar) {
+          if (nameEl) nameEl.textContent = signedIn ? (user!.displayName || user!.email) : '';
+          if (emailEl) emailEl.textContent = signedIn ? user!.email : '';
+          if (nameInput) nameInput.value = signedIn ? (user!.displayName || '') : '';
+          if (editForm) editForm.hidden = !signedIn;
+          if (nameStatus) nameStatus.hidden = true;
+          if (avatar) {
+            if (signedIn && user!.photoURL) {
+              avatar.src = user!.photoURL;
+              avatar.hidden = false;
+              if (fallback) fallback.hidden = true;
+            } else {
               avatar.removeAttribute('src');
               avatar.hidden = true;
+              if (fallback) fallback.hidden = false;
             }
           }
         };
 
-        /* A redirect round trip resolves before the first auth state arrives,
-           so the spinner does not flash for a returning reader. */
-        try {
-          await auth.completeRedirect();
-        } catch (error) {
-          showError(error instanceof AuthError ? error.code : 'unknown');
-        }
+        try { await auth.completeRedirect(); }
+        catch (error) { showError(error instanceof AuthError ? error.code : 'unknown'); }
 
         auth.watch(render);
 
@@ -698,17 +692,14 @@ const nowLinks = [
           signInBtn.disabled = true;
           const span = signInBtn.querySelector('span');
           if (span) span.textContent = strings['signing-in'] ?? signInLabel;
-          try {
-            await auth.signIn();
-          } catch (error) {
-            showError(error instanceof AuthError ? error.code : 'unknown');
-          } finally {
+          try { await auth.signIn(); }
+          catch (error) { showError(error instanceof AuthError ? error.code : 'unknown'); }
+          finally {
             signInBtn.disabled = false;
             if (span) span.textContent = signInLabel;
           }
         });
 
-        /* The display name lives in Firebase Auth, not in an FIWFH database. */
         editForm?.addEventListener('submit', async (event) => {
           event.preventDefault();
           clearError();
@@ -716,9 +707,7 @@ const nowLinks = [
           const value = (nameInput?.value ?? '').trim();
           if (!value || value.length > 80) {
             if (nameStatus) {
-              nameStatus.textContent = value
-                ? (strings['name-too-long'] ?? '')
-                : (strings['name-required'] ?? '');
+              nameStatus.textContent = value ? (strings['name-too-long'] ?? '') : (strings['name-required'] ?? '');
               nameStatus.hidden = false;
             }
             return;
@@ -752,11 +741,9 @@ const nowLinks = [
           signOutBtn.disabled = true;
           const label = signOutBtn.textContent;
           signOutBtn.textContent = strings['signing-out'] ?? label;
-          try {
-            await auth.signOut();
-          } catch {
-            showError('unknown');
-          } finally {
+          try { await auth.signOut(); }
+          catch { showError('unknown'); }
+          finally {
             signOutBtn.disabled = false;
             if (label) signOutBtn.textContent = label;
           }
@@ -765,7 +752,6 @@ const nowLinks = [
         showError('unknown');
         if (loading) loading.hidden = true;
         if (out) out.hidden = false;
-        /* The SDK failed to load, so the button must not look usable. */
         if (signInBtn) signInBtn.disabled = true;
       }
     })();

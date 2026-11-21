@@ -147,10 +147,11 @@ async function homepageChecks(engineName, browser) {
     );
     add('the header language switch reads ENG / BN', desktop.langSwitch === 'ENG/BN', desktop.langSwitch);
 
-    await page.click('[data-theme-toggle]');
-    await page.waitForTimeout(350);
-    const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? '');
-    add('dark mode applies', theme === 'dark', theme);
+    const theme = await page.evaluate(() => ({
+      active: document.documentElement.dataset.theme ?? '',
+      toggles: document.querySelectorAll('[data-theme-toggle]').length,
+    }));
+    add('the site stays light with no theme toggle', theme.active === 'light' && theme.toggles === 0, JSON.stringify(theme));
 
     await page.goto(`${BASE}/jobs/`, { waitUntil: 'networkidle', timeout: 45000 });
     await page.selectOption('#f-country', 'canada');

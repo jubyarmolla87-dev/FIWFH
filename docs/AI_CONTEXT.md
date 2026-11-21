@@ -7,7 +7,7 @@
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
 > **Historical baseline:** 14 November 2026, against `main` after PR #7 (merge `5554816`). Older counts and deployment details below are historical and were true for that release only.
 >
-> **Current verified state (2026-11-20):** see `PROJECT_STATUS.md` and `docs/PHASES_1_5_PRE_OWNER_ACTION_COMPLETION_REPORT.md`. Demo records are not public; 68 real jobs exist (66 public after expiry filtering); the local build produces 397 pages. Google sign-in was configured and owner-tested in production, and the newer Phase 1–5 account code is local-only and not deployed. Historical 2026-11-19 figures in `FIWFH_FINAL_IMPLEMENTATION_REPORT.md` are superseded by its 2026-11-20 addendum.
+> **Current state (2026-11-21):** the account/Firestore/GA4/community release was committed as `08879c8` and deployed to `https://fiwfh.vercel.app` (Ready); the release record is `docs/RELEASE_2026_11_21_FINAL_REPORT.md`. A **new, uncommitted local pass** turns `/profile/` into an Account Hub, makes the header auth-aware, removes dark mode entirely, restores the mobile search icon and adds the fourth official community link. See `PROJECT_STATUS.md` for current counts. Do not treat the historical dark-mode notes below as current.
 
 ---
 
@@ -70,7 +70,7 @@ npm test             # unit tests
 npm run build        # static build into dist/
 npm run check:links  # links, language leaks, img alt, number grammar
 npm run qa:visual    # Playwright renders + screenshots + QA_REPORT.md
-npm run qa:interaction  # theme toggle, header language menu, filters, header nav
+npm run qa:interaction  # light mode, header auth/language, filters, header nav
 npm run qa:cross     # Chromium + Firefox + WebKit (needs a server on :4321)
 npm run qa:live      # audit the deployed URL (needs network)
 npm run verify:sources  # re-open every published job's source URL

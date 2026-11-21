@@ -287,25 +287,16 @@ async function browserChecks(browser) {
     await context.close();
   }
 
-  /* --- dark mode and language filter on the live site ------------------- */
+  /* --- light-only theme and language filter on the live site ------------- */
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
-  const toggle = page.locator('[data-theme-toggle]');
-  if ((await toggle.count()) === 0) {
-    check('dark-mode toggle is deployed', false, 'not found on the live page');
-  } else {
-    await toggle.click();
-    await page
-      .waitForFunction(() => document.documentElement.dataset.theme === 'dark', null, { timeout: 3000 })
-      .catch(() => {});
-    const applied = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
-    check('dark-mode toggle is deployed and works', applied === 'dark', String(applied));
-    await page.goto(`${BASE}/`, { waitUntil: 'load' });
-    const persisted = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
-    check('the theme choice persists on reload', persisted === 'dark', String(persisted));
-  }
+  const theme = await page.evaluate(() => ({
+    active: document.documentElement.dataset.theme ?? null,
+    toggles: document.querySelectorAll('[data-theme-toggle]').length,
+  }));
+  check('the live site is light-only with no theme toggle', theme.active === 'light' && theme.toggles === 0, JSON.stringify(theme));
 
   await page.goto(`${BASE}/jobs/?language=ja`, { waitUntil: 'load' });
   const filter = await page.evaluate(() => ({

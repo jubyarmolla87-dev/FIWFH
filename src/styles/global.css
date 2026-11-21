@@ -211,83 +211,7 @@ html[data-page="home"] {
 /* The dark palette is a token swap: no component knows which theme is active.
    Panels that are dark in both themes (footer, CTA band, hero overlay) keep
    --navy, so they are deliberately not overridden here. */
-[data-theme="dark"] {
-  color-scheme: dark;
 
-  --bg: #0a1017;
-  --bg-alt: #0e1721;
-  --surface: #131d27;
-  --surface-sunken: #1a2531;
-  --header-bg: rgba(10, 16, 23, 0.92);
-
-  --ink: #e9f1f8;
-  --text: #c4d2df;
-  --text-strong: #f2f7fb;
-  --muted: #8ea2b6;
-  --muted-strong: #a9bccd;
-  --line: #22303d;
-  --line-strong: #32465a;
-  --focus: var(--focus-on-dark);
-  --link: #7cc4ff;
-  --link-hover: #c9e8ff;
-
-  --teal-50: #0b2321;
-  --teal-100: #10312e;
-  --teal-600: #38bdf8;
-  --teal-700: #7dd3fc;
-  --teal-800: #a5e0fd;
-  --teal-900: #c7ebff;
-
-  /* Corporate accents in dark mode: the light tints would glow, so they become
-     deep tinted panels with a bright foreground token. */
-  /* The raw Design 2 tints are used directly as hover surfaces and as ink, so
-     the dark theme supplies deep surfaces and a sky-toned ink. The one fill that
-     uses --d2-blue-700 in both themes is written with literal stops instead. */
-  --d2-blue-50: #0d1b2e;
-  --d2-blue-100: #16304d;
-  --d2-blue-700: #93c5fd;
-
-  --brand-blue: #3b82f6;
-  --brand-blue-600: #60a5fa;
-  --brand-blue-700: #93c5fd;
-  --brand-blue-50: #0d1b2e;
-  --brand-blue-100: #16304d;
-  --brand-purple: #a78bfa;
-  --brand-purple-50: #1a1230;
-  --brand-purple-100: #2a1f4a;
-  --brand-orange: #fb923c;
-  --brand-orange-600: #fdba74;
-  --brand-orange-50: #2a1708;
-  --brand-orange-100: #43260d;
-  --brand-sky: #38bdf8;
-  --brand-sky-50: #0a2230;
-
-  --green: #4ade80;
-  --green-ink: #86efac;
-  --green-bg: #0c2417;
-  --green-line: #1d4d31;
-
-  --amber: #fbbf24;
-  --amber-ink: #fcd34d;
-  --amber-bg: #251c08;
-  --amber-line: #57410f;
-
-  --red: #f87171;
-  --red-ink: #fca5a5;
-  --red-bg: #281215;
-  --red-line: #5c2226;
-
-  --blue: #60a5fa;
-  --blue-ink: #93c5fd;
-  --blue-bg: #0c1a2c;
-  --blue-line: #1e3a5f;
-
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.7);
-}
 
 /* --------------------------------------------------------------- 2. base */
 
@@ -610,21 +534,15 @@ main {
   color: var(--navy);
 }
 
-[data-theme="dark"] .brand-compact-name {
-  color: #d6e6f7;
-}
+
 
 .brand-logo-dark {
   display: none;
 }
 
-[data-theme="dark"] .brand-logo-light {
-  display: none;
-}
 
-[data-theme="dark"] .brand-logo-dark {
-  display: block;
-}
+
+
 
 /* The reference layout separates the wordmark from its one-line description
    with a thin rule; both are real, translated text next to the logo image. */
@@ -945,41 +863,17 @@ summary.nav-link::marker {
 
 /* Light/dark switch. The icon shows the mode you will get, which is the
    convention readers expect from a sun/moon button. */
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
 
-.theme-toggle:hover {
-  background: var(--surface-sunken);
-  border-color: var(--line-strong);
-}
 
-.theme-icon {
-  display: block;
-}
 
-.theme-icon-sun {
-  display: none;
-}
 
-[data-theme="dark"] .theme-icon-moon {
-  display: none;
-}
 
-[data-theme="dark"] .theme-icon-sun {
-  display: block;
-}
+
+
+
+
+
+
 
 /* Interface-language switch: two always-visible links, `ENG` and `BN`. The
    active language is a filled blue pill, so the current language is readable at
@@ -1864,9 +1758,7 @@ a.chip:hover {
   --quick-bg: linear-gradient(135deg, #12304a 0%, #0b2239 100%);
 }
 
-[data-theme="dark"] .quick-card {
-  border-color: rgba(255, 255, 255, 0.22);
-}
+
 
 /* Destination cards: one photograph per country, with the flag as a badge on
    the picture so the identity is still readable at a glance. */
@@ -3603,14 +3495,9 @@ body.drawer-open {
 
 /* The panel tint is a fixed light literal, so the dark theme swaps it by hand:
    a low-alpha blue over the dark surface, with the sky accent for the title. */
-[data-theme="dark"] .not-agency {
-  background: rgba(8, 120, 209, 0.16);
-  border-left-color: var(--d2-sky);
-}
 
-[data-theme="dark"] .not-agency-title {
-  color: #9dd3ff;
-}
+
+
 
 .job-layout {
   display: grid;
@@ -4310,12 +4197,9 @@ body.drawer-open {
     height: 32px;
   }
 
-  /* Phones cannot carry the wide full lockup next to theme/language/menu, so
+  /* Phones cannot carry the wide full lockup next to search/language/menu, so
      the compact crop of the same approved artwork is shown instead. Both raster
-     variants must be named here because the dark-theme swap
-     (`[data-theme="dark"] .brand-logo-dark`) outranks a plain
-     `.brand-logo-img` and would otherwise bring the full lockup back on a
-     phone in dark mode. */
+     variants are named so the crop is stable in every build. */
   .brand-logo-img.brand-logo-light,
   .brand-logo-img.brand-logo-dark {
     display: none;
@@ -4340,15 +4224,8 @@ body.drawer-open {
     display: none;
   }
 
-  /* On a phone the row cannot carry logo + search + theme + language + menu
-     (measured: 390px needs ~417px). The search icon folds away; real search
-     forms remain on the jobs page and the homepage card. The two-class
-     selector is needed because the base `.header-icon-btn` rule comes later
-     in the file. */
-  .header-actions .header-search-btn {
-    display: none;
-  }
-
+  /* The theme control is gone, so the search icon stays visible on phones.
+     The dialog is keyboard accessible and opens the real jobs search. */
   .lang-switch {
     font-size: 0.7rem;
   }
@@ -4360,11 +4237,6 @@ body.drawer-open {
   .menu-toggle {
     width: 40px;
     height: 40px;
-  }
-
-  .theme-toggle {
-    width: 38px;
-    height: 38px;
   }
 
   .lang-toggle {
@@ -4481,11 +4353,6 @@ body.drawer-open {
     height: 36px;
   }
 
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
-  }
-
   .menu-toggle {
     width: 38px;
     height: 38px;
@@ -4503,8 +4370,8 @@ body.drawer-open {
 }
 
 /* Under 390px a two-up photo grid would leave no room for the country name, so
-   the cards go full width. The wordmark itself fits: the header carries one
-   search button, the theme button, the language button and the menu button. */
+   the cards go full width. The wordmark itself fits: the header carries the search,
+   language and menu controls. */
 @media (max-width: 389px) {
   .dest-grid {
     grid-template-columns: 1fr;
@@ -4935,14 +4802,7 @@ body.drawer-open {
   --v18-shadow-sm: 0 10px 26px -18px rgba(11, 27, 51, 0.4);
 }
 
-[data-theme="dark"] {
-  --v18-navy-50: #101d2e;
-  --v18-cream: #0e1721;
-  --v18-ink: #eef4fa;
-  --v18-line: #22303d;
-  --v18-shadow: 0 24px 55px -28px rgba(0, 0, 0, 0.8);
-  --v18-shadow-sm: 0 10px 26px -18px rgba(0, 0, 0, 0.7);
-}
+
 
 /* --------------------------------------------------------------------------
    Design 2 palette
@@ -4966,13 +4826,7 @@ body.drawer-open {
   --hp-bg: var(--d2-bg);
 }
 
-[data-theme="dark"] {
-  /* Accents used as text need the lighter value; fills keep the solid one. */
-  --hp-teal: #38bdf8;
-  --hp-turquoise: #38bdf8;
-  --hp-blue-ink: #7cc4ff;
-  --hp-blue-50: #0c1a2c;
-}
+
 
 /* ------------------------------------------------------- header actions */
 
@@ -5043,24 +4897,36 @@ body.drawer-open {
   flex: none;
 }
 
+.header-profile-avatar {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.header-profile[data-state="signed-in"] .header-profile-icon {
+  display: none;
+}
+
 @media (min-width: 1024px) {
   .header-profile {
     display: inline-flex;
     padding: 0 10px;
+    gap: 7px;
   }
 
   .header-profile span {
-    display: none;
+    display: inline;
+    font-size: 0.84rem;
+    white-space: nowrap;
   }
 }
 
 @media (min-width: 1280px) {
   .header-profile {
     padding: 0 12px;
-  }
-
-  .header-profile span {
-    display: inline;
   }
 }
 
@@ -5357,10 +5223,4 @@ body.drawer-open {
   --spec-purple: #7c3aed;
 }
 
-[data-theme="dark"] {
-  --spec-blue: #3b82f6;
-  --spec-blue-600: #60a5fa;
-  --spec-teal: #2dd4bf;
-  --spec-sky: #0e1b2a;
-  --spec-warning: #fbbf24;
-}
+

@@ -113,8 +113,6 @@ const resultCount = (page) =>
     return m ? Number(m[1]) : null;
   });
 
-const bodyBg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-
 /**
  * Opens the header language drawer and picks a job language.
  *
@@ -129,93 +127,48 @@ async function pickJobLanguage(page, code) {
   await page.waitForLoadState('load');
 }
 
-/** Relative luminance, so "dark" means actually dark rather than a token name. */
+/* ------------------------------------------------------------------ checks */
+
+/** Relative luminance: dark backgrounds must never appear in a light-only site. */
 function isDark(rgb) {
   const [r, g, b] = rgb.match(/\d+/g).map(Number);
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.4;
 }
 
-/* ------------------------------------------------------------------ checks */
-
 async function themeChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
-  const lightBg = await bodyBg(page);
-  check('light is the default with no saved choice', !isDark(lightBg), lightBg);
-
-  const toggle = page.locator('[data-theme-toggle]');
-  check('theme toggle is present in the header', (await toggle.count()) === 1);
-
-  await toggle.click();
-  const afterClick = await page.evaluate(() => ({
-    theme: document.documentElement.dataset.theme ?? null,
-    saved: localStorage.getItem('fiwfh_theme'),
-    pressed: document.querySelector('[data-theme-toggle]')?.getAttribute('aria-pressed'),
-  }));
-  // The theme swaps over a 250 ms transition, so wait for the paint to settle
-  // instead of sampling the background mid-animation.
-  await page
-    .waitForFunction(
-      () => {
-        const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);
-        return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.4;
-      },
-      null,
-      { timeout: 3000 },
-    )
-    .catch(() => {});
-  const darkBg = await bodyBg(page);
-  check('clicking the toggle switches to dark', afterClick.theme === 'dark' && isDark(darkBg), darkBg);
-  check('the choice is stored under fiwfh_theme', afterClick.saved === 'dark', String(afterClick.saved));
-  check('aria-pressed reflects dark', afterClick.pressed === 'true', String(afterClick.pressed));
-
-  await page.reload({ waitUntil: 'load' });
-  const afterReload = await page.evaluate(() => ({
-    theme: document.documentElement.dataset.theme ?? null,
-    pressed: document.querySelector('[data-theme-toggle]')?.getAttribute('aria-pressed'),
-  }));
-  check(
-    'dark survives a reload',
-    afterReload.theme === 'dark' && afterReload.pressed === 'true',
-    JSON.stringify(afterReload),
-  );
-  check('dark background is genuinely dark after reload', isDark(await bodyBg(page)));
-
-  await toggle.click();
-  const backToLight = await page.evaluate(() => ({
-    theme: document.documentElement.dataset.theme ?? null,
-    saved: localStorage.getItem('fiwfh_theme'),
-  }));
-  check(
-    'clicking again returns to light and saves it',
-    backToLight.theme === 'light' && backToLight.saved === 'light',
-    JSON.stringify(backToLight),
-  );
-
-  // The toggle must exist in every language mode.
-  for (const prefix of ['/', '/bn/']) {
+  for (const prefix of ['/', '/bn/', '/profile/', '/dashboard/']) {
     await page.goto(`${BASE}${prefix}`, { waitUntil: 'load' });
-    check(
-      `theme toggle present at ${prefix}`,
-      (await page.locator('[data-theme-toggle]').count()) === 1,
-    );
+    const state = await page.evaluate(() => ({
+      theme: document.documentElement.dataset.theme ?? null,
+      toggles: document.querySelectorAll('[data-theme-toggle]').length,
+      saved: localStorage.getItem('fiwfh_theme'),
+      bg: getComputedStyle(document.body).backgroundColor,
+    }));
+    check(`${prefix} is permanently light`, state.theme === 'light' && !isDark(state.bg), JSON.stringify(state));
+    check(`${prefix} has no theme toggle`, state.toggles === 0, String(state.toggles));
+    check(`${prefix} stores no theme choice`, state.saved === null, String(state.saved));
   }
+
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  await page.reload({ waitUntil: 'load' });
+  check('light survives a reload', await page.evaluate(() => document.documentElement.dataset.theme === 'light'));
+
   await context.close();
 
-  // System preference, with nothing saved.
-  const sys = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    colorScheme: 'dark',
-  });
+  const sys = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
   const sysPage = await sys.newPage();
   await sysPage.goto(`${BASE}/`, { waitUntil: 'load' });
-  const sysTheme = await sysPage.evaluate(() => document.documentElement.dataset.theme ?? null);
+  const sysState = await sysPage.evaluate(() => ({
+    theme: document.documentElement.dataset.theme ?? null,
+    bg: getComputedStyle(document.body).backgroundColor,
+  }));
   check(
-    'prefers-color-scheme: dark is honoured before a choice is made',
-    sysTheme === 'dark' && isDark(await bodyBg(sysPage)),
-    `${sysTheme} ${await bodyBg(sysPage)}`,
+    'prefers-color-scheme: dark never switches the site',
+    sysState.theme === 'light' && !isDark(sysState.bg),
+    JSON.stringify(sysState),
   );
   await sys.close();
 }

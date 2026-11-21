@@ -6,9 +6,9 @@
  *  - Telegram Official Channel  https://t.me/fiwfhofficial
  *  - WhatsApp Official Channel https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z
  *  - WhatsApp Community        https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3
+ *  - Telegram Discussion Group https://t.me/+VO3bXku2SJVkYTll
  *
- * No Telegram discussion group link was supplied, so that entry stays `null`
- * and renders an honest "coming soon" card with no Join button.
+ * All four are official URLs supplied by the owner. No other group is implied.
  *
  * Only https URLs on the allowlist below can become Join buttons. The allowlist
  * now includes `whatsapp.com` because WhatsApp Channels live on that host.
@@ -107,16 +107,16 @@ export const COMMUNITY_CHANNELS: CommunityChannel[] = [
   },
   {
     id: 'telegram-group',
-    url: null,
-    nameEn: 'Telegram discussion group',
+    url: 'https://t.me/+VO3bXku2SJVkYTll',
+    nameEn: 'Telegram Discussion Group',
     nameBn: 'Telegram আলোচনা গ্রুপ',
     descriptionEn:
-      'A separate discussion group was not supplied by the owner. It does not exist yet, so there is no link and no Join button.',
+      'The official Telegram discussion group for general questions and experience sharing. Keep personal details private and follow the safety rules.',
     descriptionBn:
-      'মালিক আলাদা আলোচনা গ্রুপের লিংক দেননি। এটি এখনো চালু হয়নি, তাই কোনো লিংক বা Join বাটন নেই।',
-    joinLabelEn: 'Join the group',
-    joinLabelBn: 'গ্রুপে যোগ দিন',
-    lastCheckedAt: null,
+      'সাধারণ প্রশ্ন ও অভিজ্ঞতা বিনিময়ের জন্য অফিসিয়াল Telegram আলোচনা গ্রুপ। ব্যক্তিগত তথ্য গোপন রাখুন এবং নিরাপত্তা নিয়ম মানুন।',
+    joinLabelEn: 'Join Telegram discussion',
+    joinLabelBn: 'Telegram আলোচনায় যোগ দিন',
+    lastCheckedAt: '2026-11-21',
     purposeEn: [
       'Ask questions about documents and process',
       'Share experience, never personal job offers',

@@ -79,8 +79,8 @@ required" panel and names no visa.
 ## Design system — do not drift from this
 
 - **Header order is fixed (v2.0.0):** two rows. The white row carries the brand
-  and tagline, the global search field, the theme button, the language button and
-  **My Profile**; the navy row carries Home, Jobs, Countries, Guides,
+  and tagline, the global search field, the language button and the auth-aware
+  profile entry (Sign in / My Profile); the navy row carries Home, Jobs, Countries, Guides,
   Visa & Migration, Resources, Community, About FIWFH. Each navy item has an
   icon, a single active indicator (the most specific matching route wins) and,
   where more than one real page sits behind it, a `<details>` disclosure that
@@ -304,13 +304,12 @@ instead of trusting them.
 
 ## Features that are easy to break
 
-- **Dark mode** swaps tokens only, inside `[data-theme="dark"]` in
-  `src/styles/global.css`. No component may hard-code a light-only colour.
-  The theme is read from `localStorage["fiwfh_theme"]` and `prefers-color-scheme`
-  by an inline script in `src/layouts/MainLayout.astro` — keep it inline or the
-  page will flash on load.
+- **Light mode only.** FIWFH no longer has a dark theme: no toggle, no
+  `fiwfh_theme` storage, no `prefers-color-scheme` switching and no
+  `[data-theme="dark"]` CSS. `MainLayout` fixes `data-theme="light"` on `<html>`;
+  keep every page light in both languages and at every breakpoint.
 - **One header language menu, two sections.** `LanguageMenu.astro` is the trigger
-  button (`Language: English`, or `ভাষা: বাংলা`) next to the theme switch;
+  button (`Language: English`, or `ভাষা: বাংলা`) next to the search control;
   `LanguageMenuDrawer.astro` is the panel it opens, with:
   - *Site language* — the two interface languages (`/`, `/bn/`) as a segmented
     control. They are navigation links, so choosing one reloads.
@@ -399,7 +398,15 @@ architecture, the public URLs or the Google-only sign-in policy.
   With no provider, nothing is sent and nothing is reported as delivered.
 - **Community config is data-only.** `validateCommunityChannels()` rejects bad
   hosts, duplicate ids and missing bilingual copy; `communityJoinUrl()` returns
-  `null` unless a real invite exists, so no Join button can appear by accident.
+  `null` unless a real invite exists. Four owner-supplied URLs are live:
+  Telegram channel `https://t.me/fiwfhofficial`, discussion group
+  `https://t.me/+VO3bXku2SJVkYTll`, WhatsApp channel
+  `https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z` and WhatsApp community
+  `https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3`.
+- **Profile is the Account Hub.** `src/views/Profile.astro` renders an auth-aware
+  summary, sidebar navigation and destination cards. The header label is driven
+  by Firebase Auth in `src/scripts/header-auth.ts` (not by a cached UID); the
+  public config lives once in `MainLayout` via `AccountBootstrap`.
 - **Career Readiness validates input.** At least one target occupation is
   required, fields are capped at 4000 characters, and verified/unknown states
   are visible text, not only a data attribute.

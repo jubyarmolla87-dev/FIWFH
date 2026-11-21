@@ -12,6 +12,7 @@ import LanguageMenuDrawer from '../components/LanguageMenuDrawer.astro';
 import Footer from '../components/Footer.astro';
 import PreviewNotice from '../components/PreviewNotice.astro';
 import Analytics from '../components/Analytics.astro';
+import AccountBootstrap from '../components/AccountBootstrap.astro';
 
 interface Props {
   lang: Lang;
@@ -65,7 +66,12 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
 ---
 
 <!doctype html>
-<html lang={htmlLang} data-page={path === '' ? 'home' : undefined} data-firestore={USE_FIRESTORE ? 'true' : 'false'}>
+<html
+  lang={htmlLang}
+  data-page={path === '' ? 'home' : undefined}
+  data-firestore={USE_FIRESTORE ? 'true' : 'false'}
+  data-theme="light"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -98,26 +104,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
 
     <Analytics path={path} />
 
-    <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)" />
-    {/* Theme is applied before the first paint so a dark-mode reader never sees
-        a white flash. Keep this inline: a bundled script would run too late. */}
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem('fiwfh_theme');
-          const theme =
-            saved === 'dark' || saved === 'light'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.dataset.theme = theme;
-        } catch {
-          document.documentElement.dataset.theme = 'light';
-        }
-      })();
-    </script>
+    {/* FIWFH is light-mode only. No theme toggle, no stored theme and no
+        system-preference switching: every page is permanently light. */}
+    <meta name="theme-color" content="#0B1B33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -133,6 +122,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
         set:html={JSON.stringify(allJsonLd).replace(/</g, '\\u003c')}
       />
     )}
+    {/* One shared public Firebase config for the header auth state and account
+        pages. Removing it from individual views avoids duplicate element ids. */}
+    <AccountBootstrap lang={lang} />
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'common.skipToContent')}</a>

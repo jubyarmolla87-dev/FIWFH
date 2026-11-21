@@ -125,7 +125,39 @@ test('every account navigation destination is a generated route', () => {
       `${pagePath} is missing from account navigation`,
     );
   }
-  assert.match(profile, /href="#auth-title"/, 'Edit Profile must target the real form');
+  assert.match(profile, /data-edit-link/, 'Edit Profile must target the real form');
+});
+
+test('the header auth label is driven by Firebase state, not a cached UID', () => {
+  const header = readFileSync('src/components/Header.astro', 'utf8');
+  assert.match(header, /data-auth-profile/);
+  assert.match(header, /data-auth-profile-label/);
+  assert.equal(/data-theme-toggle/.test(header), false, 'the theme toggle must be gone');
+  const script = readFileSync('src/scripts/header-auth.ts', 'utf8');
+  assert.match(script, /watchAccount\(render\)/);
+  assert.match(script, /currentUserWithTimeout\(\)/);
+  assert.match(script, /pagehide/);
+  assert.equal(/hasCachedAccount/.test(script), false);
+});
+
+test('the site is light-only with no theme controls or stored theme', () => {
+  const layout = readFileSync('src/layouts/MainLayout.astro', 'utf8');
+  assert.match(layout, /data-theme="light"/);
+  assert.equal(/fiwfh_theme|data-theme-toggle|prefers-color-scheme/.test(layout), false);
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  assert.equal(/\[data-theme="dark"\]/.test(css), false);
+  assert.equal(/\.theme-toggle/.test(css), false);
+  assert.equal(/\.header-actions \.header-search-btn \{[\s\S]*?display: none/.test(css), false);
+});
+
+test('the Profile page is a real Account Hub, not a row of pills', () => {
+  const profile = readFileSync('src/views/Profile.astro', 'utf8');
+  assert.match(profile, /hub-shell/);
+  assert.match(profile, /hub-nav/);
+  assert.match(profile, /hub-card/);
+  assert.match(profile, /data-edit-link/);
+  assert.match(profile, /data-storage-mode/);
+  assert.equal(/account\.availableNow/.test(profile), false);
 });
 
 test('preferences page persists through the shared account shell', () => {

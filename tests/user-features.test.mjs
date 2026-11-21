@@ -246,10 +246,11 @@ test('community registry validates cleanly and only owner links become buttons',
     assert.equal(communityJoinUrl(channel), channel.url);
   }
   const group = COMMUNITY_CHANNELS.find((c) => c.id === 'telegram-group');
-  assert.equal(group.url, null);
-  assert.equal(communityJoinUrl(group), null);
+  assert.equal(group.url, 'https://t.me/+VO3bXku2SJVkYTll');
+  assert.equal(communityJoinUrl(group), group.url);
   const source = readFileSync('src/data/community.ts', 'utf8');
   assert.match(source, /id: 'whatsapp-community'/);
+  assert.match(source, /https:\/\/t\.me\/\+VO3bXku2SJVkYTll/);
   assert.match(source, /https:\/\/t\.me\/fiwfhofficial/);
   assert.match(source, /https:\/\/whatsapp\.com\/channel\/0029VbBfaxCKLaHuPjNQ1y1z/);
   assert.match(source, /https:\/\/chat\.whatsapp\.com\/EpXnt44iyCR5sRRqJ9zhD3/);

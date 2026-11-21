@@ -41,18 +41,18 @@ preferences in the UI is the safe reconciliation path.
 
 ## Step 3 — Community links (completed 2026-11-21)
 
-The owner supplied three official URLs, now configured in `src/data/community.ts`:
+The owner supplied four official URLs, now configured in `src/data/community.ts`:
 
 | Entry | Exact URL |
 |---|---|
 | FIWFH Official Channel | `https://t.me/fiwfhofficial` |
 | FIWFH WhatsApp Channel | `https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z` |
+| Telegram Discussion Group | `https://t.me/+VO3bXku2SJVkYTll` |
 | Join FIWFH WhatsApp Community | `https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3` |
 
-No Telegram discussion group URL was supplied; that entry stays `null` and
-shows no Join button. The host allowlist now includes `whatsapp.com` so official
-WhatsApp Channels can be linked without accepting arbitrary hosts. `npm test`
-pins the exact URLs and rejects any other host.
+All four are owner-supplied official links. The host allowlist includes
+`whatsapp.com` so official WhatsApp Channels can be linked without accepting
+arbitrary hosts. `npm test` pins the exact URLs and rejects any other host.
 
 ## Step 4 — Release and verification
 

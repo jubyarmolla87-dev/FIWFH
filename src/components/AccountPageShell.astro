@@ -2,7 +2,6 @@
 /** Shared shell for private account pages: noindex, auth config, catalog, nav. */
 import MainLayout from '../layouts/MainLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import AccountBootstrap from '../components/AccountBootstrap.astro';
 import type { Lang } from '../data/site';
 import { t, type UIKey } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
@@ -36,14 +35,24 @@ const catalog = jobs.map((job) => {
 });
 
 const nav = [
-  { key: 'user.dashboard', path: 'dashboard' },
-  { key: 'user.savedJobs', path: 'saved-jobs' },
-  { key: 'user.favorites', path: 'favorites' },
-  { key: 'user.preferencesTitle', path: 'preferences' },
-  { key: 'user.alerts', path: 'alerts' },
-  { key: 'user.career', path: 'career-readiness' },
-  { key: 'user.settings', path: 'profile' },
+  { key: 'user.dashboard', path: 'dashboard', icon: 'grid' },
+  { key: 'user.savedJobs', path: 'saved-jobs', icon: 'bookmark' },
+  { key: 'user.favorites', path: 'favorites', icon: 'heart' },
+  { key: 'user.preferencesTitle', path: 'preferences', icon: 'globe' },
+  { key: 'user.alerts', path: 'alerts', icon: 'bell' },
+  { key: 'user.career', path: 'career-readiness', icon: 'chart' },
+  { key: 'user.settings', path: 'profile', icon: 'user' },
 ];
+
+const ICONS: Record<string, string> = {
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.7"/>',
+  bookmark: '<path d="M6 3.8h12v16.4l-6-4-6 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-9.5A4.5 4.5 0 0112 8a4.5 4.5 0 017.5 2.5C19.5 15.4 12 20 12 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  globe: '<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M3.5 14.5h17" stroke="currentColor" stroke-width="1.5"/>',
+  bell: '<path d="M18 8.5a6 6 0 10-12 0c0 6.4-2.5 7.5-2.5 7.5h17S18 14.9 18 8.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  chart: '<path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 15l3.5-4 3 2.5L18 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+  user: '<circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.7-3.7 3.6-5.6 7.2-5.6s6.5 1.9 7.2 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+};
 ---
 
 <MainLayout lang={lang} path={logicalPath} title={title} description={description} noindex>
@@ -62,7 +71,12 @@ const nav = [
     </div>
     <nav class="account-nav" aria-label={t(lang, 'user.account')}>
       {nav.map((item) => (
-        <a class="chip" href={localePath(lang, item.path)} aria-current={pageKey === (item.path === 'saved-jobs' ? 'saved' : item.path === 'favorites' ? 'favorites' : item.path === 'alerts' ? 'alerts' : item.path === 'career-readiness' ? 'career' : item.path === 'preferences' ? 'preferences' : item.path === 'profile' ? 'settings' : 'dashboard') ? 'page' : undefined}>
+        <a
+          class="account-nav-link"
+          href={localePath(lang, item.path)}
+          aria-current={pageKey === (item.path === 'saved-jobs' ? 'saved' : item.path === 'favorites' ? 'favorites' : item.path === 'alerts' ? 'alerts' : item.path === 'career-readiness' ? 'career' : item.path === 'preferences' ? 'preferences' : item.path === 'profile' ? 'settings' : 'dashboard') ? 'page' : undefined}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
           {t(lang, item.key as UIKey)}
         </a>
       ))}
@@ -75,14 +89,56 @@ const nav = [
     </div>
   </div>
   <script type="application/json" id="job-catalog" set:html={JSON.stringify(catalog).replace(/</g, '\\u003c')} />
-  <AccountBootstrap lang={lang} />
   <script>
     import '../scripts/account-pages.ts';
   </script>
 </MainLayout>
 
 <style>
-  .account-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .account-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 20px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .account-nav-link,
+  .account-nav .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .account-nav-link:hover,
+  .account-nav .chip:hover {
+    background: var(--d2-blue-50);
+    color: var(--d2-blue-700);
+  }
+
+  .account-nav-link[aria-current="page"],
+  .account-nav .chip[aria-current="page"] {
+    background: var(--d2-blue);
+    color: #fff;
+  }
+
+  .account-nav-link:focus-visible,
+  .account-nav .chip:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
   .account-body { display: flex; flex-direction: column; gap: 18px; }
   .account-status { color: var(--muted); font-size: 0.9rem; }
 </style>
