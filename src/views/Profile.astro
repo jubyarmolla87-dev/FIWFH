@@ -146,7 +146,7 @@ const ICONS: Record<string, string> = {
             <span class="auth-badge" data-auth-badge>
               {FIREBASE_CONFIGURED ? t(lang, 'auth.checking') : t(lang, 'auth.unconfiguredTitle')}
             </span>
-            <img class="hub-avatar" data-auth-avatar alt={t(lang, 'auth.avatarAlt')} width="72" height="72" hidden />
+            <span data-auth-avatar-slot></span>
             <span class="hub-avatar-fallback" data-auth-fallback aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" set:html={ICONS.user} />
             </span>
@@ -630,7 +630,7 @@ const ICONS: Record<string, string> = {
     const signInBtn = root.querySelector<HTMLButtonElement>('[data-auth-signin]');
     const signOutBtn = root.querySelector<HTMLButtonElement>('[data-auth-signout]');
     const errorEl = root.querySelector<HTMLElement>('[data-auth-error]');
-    const avatar = root.querySelector<HTMLImageElement>('[data-auth-avatar]');
+    const avatarSlot = root.querySelector<HTMLElement>('[data-auth-avatar-slot]');
     const fallback = root.querySelector<HTMLElement>('[data-auth-fallback]');
     const nameEl = root.querySelector<HTMLElement>('[data-auth-name]');
     const emailEl = root.querySelector<HTMLElement>('[data-auth-email]');
@@ -669,17 +669,22 @@ const ICONS: Record<string, string> = {
           if (nameInput) nameInput.value = signedIn ? (user!.displayName || '') : '';
           if (editForm) editForm.hidden = !signedIn;
           if (nameStatus) nameStatus.hidden = true;
-          if (avatar) {
-            if (signedIn && user!.photoURL) {
-              avatar.src = user!.photoURL;
-              avatar.hidden = false;
-              if (fallback) fallback.hidden = true;
-            } else {
-              avatar.removeAttribute('src');
-              avatar.hidden = true;
-              if (fallback) fallback.hidden = false;
-            }
+          // Only a real Google-hosted https photo creates an <img>, so a
+          // signed-out page never contains a src-less (broken) image.
+          const existingAvatar = avatarSlot?.querySelector<HTMLImageElement>('img') ?? null;
+          const photo = signedIn ? (user!.photoURL ?? '') : '';
+          if (avatarSlot && /^https:\/\/(googleusercontent\.com|ggpht\.com)/.test(photo)) {
+            const img = existingAvatar ?? document.createElement('img');
+            img.className = 'hub-avatar';
+            img.alt = strings['avatar-alt'] ?? '';
+            img.width = 72;
+            img.height = 72;
+            img.src = photo;
+            if (!existingAvatar) avatarSlot.appendChild(img);
+          } else if (existingAvatar) {
+            existingAvatar.remove();
           }
+          if (fallback) fallback.hidden = Boolean(photo && /^https:\/\/(googleusercontent\.com|ggpht\.com)/.test(photo));
         };
 
         try { await auth.completeRedirect(); }

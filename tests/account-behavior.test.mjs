@@ -159,6 +159,8 @@ test('the Profile page is a real Account Hub, not a row of pills', () => {
   assert.match(profile, /hub-card/);
   assert.match(profile, /data-edit-link/);
   assert.match(profile, /data-storage-mode/);
+  assert.match(profile, /data-auth-avatar-slot/);
+  assert.equal(/<img[^>]*data-auth-avatar/.test(profile), false, 'avatar img must be created only for a real photo');
   assert.equal(/account\.availableNow/.test(profile), false);
 });
 

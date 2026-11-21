@@ -74,9 +74,9 @@ of the built site — no result here is estimated.
 | Community page | light | en | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `community-en-360.png` |
 | Community page | light | en | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `community-en-768.png` |
 | Community page | light | en | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `community-en-1440.png` |
-| My Profile page | light | en | 360px | 200 | no | 14.74 | 62 | 0 | 0 | `profile-en-360.png` |
-| My Profile page | light | en | 768px | 200 | no | 14.74 | 62 | 0 | 0 | `profile-en-768.png` |
-| My Profile page | light | en | 1440px | 200 | no | 14.74 | 62 | 0 | 0 | `profile-en-1440.png` |
+| My Profile page | light | en | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `profile-en-360.png` |
+| My Profile page | light | en | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `profile-en-768.png` |
+| My Profile page | light | en | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `profile-en-1440.png` |
 | Verification page | light | en | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `verification-en-360.png` |
 | Verification page | light | en | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `verification-en-768.png` |
 | Verification page | light | en | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `verification-en-1440.png` |
@@ -138,9 +138,9 @@ of the built site — no result here is estimated.
 | Community page | light | bn | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `community-bn-360.png` |
 | Community page | light | bn | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `community-bn-768.png` |
 | Community page | light | bn | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `community-bn-1440.png` |
-| My Profile page | light | bn | 360px | 200 | no | 14.74 | 62 | 0 | 0 | `profile-bn-360.png` |
-| My Profile page | light | bn | 768px | 200 | no | 14.74 | 62 | 0 | 0 | `profile-bn-768.png` |
-| My Profile page | light | bn | 1440px | 200 | no | 14.74 | 62 | 0 | 0 | `profile-bn-1440.png` |
+| My Profile page | light | bn | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `profile-bn-360.png` |
+| My Profile page | light | bn | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `profile-bn-768.png` |
+| My Profile page | light | bn | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `profile-bn-1440.png` |
 | Verification page | light | bn | 360px | 200 | no | 14.74 | 61 | 0 | 0 | `verification-bn-360.png` |
 | Verification page | light | bn | 768px | 200 | no | 14.74 | 61 | 0 | 0 | `verification-bn-768.png` |
 | Verification page | light | bn | 1440px | 200 | no | 14.74 | 61 | 0 | 0 | `verification-bn-1440.png` |
