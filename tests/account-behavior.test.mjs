@@ -133,6 +133,8 @@ test('the header auth label is driven by Firebase state, not a cached UID', () =
   assert.match(header, /data-auth-profile/);
   assert.match(header, /data-auth-profile-label/);
   assert.equal(/data-theme-toggle/.test(header), false, 'the theme toggle must be gone');
+  assert.match(header, /data-auth-avatar-slot/, 'avatar image is created only when a real photo exists');
+  assert.equal(/<img[^>]*data-auth-profile-avatar/.test(header), false);
   const script = readFileSync('src/scripts/header-auth.ts', 'utf8');
   assert.match(script, /watchAccount\(render\)/);
   assert.match(script, /currentUserWithTimeout\(\)/);

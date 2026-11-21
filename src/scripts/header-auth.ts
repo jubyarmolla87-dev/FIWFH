@@ -14,7 +14,7 @@ const links = Array.from(
 );
 if (links.length) {
   const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-auth-profile-label]'));
-  const avatars = Array.from(document.querySelectorAll<HTMLImageElement>('[data-auth-profile-avatar]'));
+  const avatarSlots = Array.from(document.querySelectorAll<HTMLElement>('[data-auth-avatar-slot]'));
 
   const render = (user: AuthProfile | null) => {
     const signedIn = Boolean(user);
@@ -29,15 +29,21 @@ if (links.length) {
         ? (strings['header-signed-in'] ?? 'My Profile')
         : (strings['sign-in-link'] ?? 'Sign in');
     }
-    for (const img of avatars) {
+    for (const slot of avatarSlots) {
       const src = user?.photoURL ?? '';
-      // Only Google-hosted https avatars are ever placed in an img element.
+      const existing = slot.querySelector<HTMLImageElement>('img');
+      // Only Google-hosted https avatars are ever placed in an img element,
+      // so a signed-out visitor cannot produce a src-less/broken image.
       if (signedIn && /^https:\/\/(googleusercontent\.com|ggpht\.com)/.test(src)) {
+        const img = existing ?? document.createElement('img');
+        img.className = 'header-profile-avatar';
+        img.alt = '';
+        img.width = 22;
+        img.height = 22;
         img.src = src;
-        img.hidden = false;
-      } else {
-        img.removeAttribute('src');
-        img.hidden = true;
+        if (!existing) slot.appendChild(img);
+      } else if (existing) {
+        existing.remove();
       }
     }
   };
