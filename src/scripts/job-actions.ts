@@ -7,6 +7,7 @@ import {
   pageStrings,
   updateUserRecord,
 } from '../lib/account-session.ts';
+import { rememberReturnTarget } from '../lib/welcome.ts';
 
 const strings = pageStrings();
 const buttons = Array.from(
@@ -31,6 +32,10 @@ function toast(text: string, withSignIn = false, isError = false): void {
     const link = document.createElement('a');
     link.href = signInHref();
     link.textContent = strings['sign-in-link'] ?? 'Sign in';
+    // Keep the visitor's place: the shared welcome dialog reopens here on
+    // successful sign-in instead of dropping them at a confusing dead end.
+    link.setAttribute('data-welcome-open', '');
+    rememberReturnTarget(window.location.href);
     link.style.cssText = 'margin-left:10px;font-weight:700;color:var(--brand-blue-700)';
     box.appendChild(link);
   }

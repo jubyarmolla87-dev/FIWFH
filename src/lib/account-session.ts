@@ -129,6 +129,34 @@ export function watchAccount(callback: (user: AuthProfile | null) => void): () =
   };
 }
 
+/* One Firebase auth listener shared by every UI consumer on a page. This keeps
+   the header and the welcome modal in sync without registering duplicate
+   onAuthStateChanged observers. */
+type AuthListener = (user: AuthProfile | null) => void;
+const authListeners = new Set<AuthListener>();
+let sharedAuthUnsubscribe: (() => void) | null = null;
+let lastAuthUser: AuthProfile | null = null;
+
+export function subscribeAuth(listener: AuthListener): () => void {
+  if (authListeners.size === 0) {
+    sharedAuthUnsubscribe = watchAccount((user) => {
+      lastAuthUser = user;
+      for (const active of [...authListeners]) active(user);
+    });
+  }
+  authListeners.add(listener);
+  // Give a new subscriber the latest state immediately (including `null`
+  // while Firebase is still restoring a session).
+  listener(lastAuthUser);
+  return () => {
+    authListeners.delete(listener);
+    if (authListeners.size === 0 && sharedAuthUnsubscribe) {
+      sharedAuthUnsubscribe();
+      sharedAuthUnsubscribe = null;
+    }
+  };
+}
+
 /**
  * Kept for callers that only want to know whether to show a hint. It must never
  * gate Private data: Firebase Auth (currentUser/watchAccount) is authoritative.
@@ -157,14 +185,18 @@ export function currentUser(): Promise<AuthProfile | null> {
 export function currentUserWithTimeout(ms = 10000): Promise<AuthProfile | null> {
   return new Promise((resolve) => {
     let done = false;
+    // subscribeAuth may call back synchronously with the last known state, so
+    // the unsubscribe holder must exist before the callback can run.
+    let stop: (() => void) | null = null;
+    const timer = setTimeout(() => finish(null), ms);
     const finish = (user: AuthProfile | null) => {
       if (done) return;
       done = true;
       clearTimeout(timer);
-      stop();
+      stop?.();
       resolve(user);
     };
-    const timer = setTimeout(() => finish(null), ms);
-    const stop = watchAccount(finish);
+    stop = subscribeAuth(finish);
+    if (done) stop();
   });
 }

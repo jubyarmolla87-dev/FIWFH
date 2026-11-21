@@ -21,6 +21,7 @@
     "qa:interaction": "node scripts/qa-interaction.mjs",
     "qa:account": "node scripts/qa-account-journey.mjs",
     "qa:analytics": "node scripts/qa-analytics.mjs",
+    "qa:welcome": "node scripts/qa-welcome.mjs",
     "qa:cross": "node scripts/qa-cross-browser.mjs",
     "qa:live": "node scripts/qa-live.mjs",
     "og": "node scripts/generate-og.mjs",

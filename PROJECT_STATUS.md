@@ -24,6 +24,7 @@
 | Apply Now audit | ✅ **333 / 333** checks (`qa:apply`) — 66 public real jobs (2 past-deadline records are hidden), 0 public demo records |
 | Account journey QA | ✅ **216+ signed-out checks** (`qa:account`) — clicks every account nav link in EN/BN, checks light mode, search visibility at six widths and four community URLs; no fake user is created |
 | Account Hub | ✅ `/profile/` redesigned as a light Account Hub with summary panel, sidebar navigation and destination cards; header auth label follows Firebase state (Sign in / My Profile) |
+| First-visit welcome | ✅ Local implementation: one accessible EN/BN dialog with *Continue with Google* (shared Firebase flow) and *Explore without signing in*; one-time `fiwfh_welcome_seen` flag, no PII, no repeat prompts, never shown to signed-in users or on private pages |
 | Theme | ✅ Light mode only — no toggle, no stored theme, no `prefers-color-scheme` switching, no dark CSS; search icon visible on phones |
 | Account routes | ✅ `profile`, `dashboard`, `saved-jobs`, `favorites`, `preferences`, `alerts`, `career-readiness` generated per language; all `noindex` and out of the sitemap |
 | Firestore rules | ✅ Compiled and **published** 2026-11-21 to `fiwfh-e4486` `(default)` via Firebase CLI (`--only firestore:rules`) |

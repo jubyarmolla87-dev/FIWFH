@@ -5,7 +5,7 @@
  * the label. One shared listener per page updates the desktop and mobile entries
  * on sign-in/sign-out, and is removed on pagehide to avoid duplicate listeners.
  */
-import { currentUserWithTimeout, pageStrings, watchAccount } from '../lib/account-session.ts';
+import { currentUserWithTimeout, pageStrings, subscribeAuth } from '../lib/account-session.ts';
 import type { AuthProfile } from '../lib/auth-client.ts';
 
 const strings = pageStrings();
@@ -51,6 +51,6 @@ if (links.length) {
   render(null);
   void currentUserWithTimeout().then(render);
 
-  const stop = watchAccount(render);
+  const stop = subscribeAuth(render);
   window.addEventListener('pagehide', () => stop(), { once: true });
 }

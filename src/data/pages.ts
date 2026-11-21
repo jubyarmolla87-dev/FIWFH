@@ -189,7 +189,13 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>৭. আপনার অধিকার</h2>
 <p>আপনি যদি ইমেইলে কিছু পাঠিয়ে থাকেন এবং সেটি মুছে ফেলতে চান, আমাদের ইমেইলে জানান। আমরা যুক্তিসঙ্গত সময়ের মধ্যে সেই বার্তা মুছে ফেলার চেষ্টা করব।</p>
 
-<h2>৮. পরিবর্তন</h2>
+<h2>৮. প্রথম-দর্শনের স্বাগতম বার্তা</h2>
+<p>প্রথমবার সাইটে এলে আমরা একটি স্বাগতম ডায়ালগ দেখাই, যাতে Google দিয়ে অ্যাকাউন্ট তৈরি বা সাইন-ইন করা সহজ হয়। আপনি “লগইন ছাড়াই ওয়েবসাইট দেখুন”, বন্ধ বা Escape দিয়ে এটি বন্ধ করতে পারেন। “একবার দেখা” পছন্দটি আপনার ব্রাউজারে <code>fiwfh_welcome_seen</code> নামক একটি সাধারণ flag হিসেবে রাখা হয়। এতে কোনো UID, ইমেইল বা ব্যক্তিগত তথ্য থাকে না। কোনো ব্যক্তিগত কাজের সময় আপনি সাইন-ইন বাটনে চাপ দিলে একই ডায়ালগ আবার খোলে, কিন্তু স্বয়ংক্রিয়ভাবে নয়।</p>
+
+<h2>৯. অ্যাকাউন্ট তৈরি, সার্ভিস প্রদানকারী ও ডেটা রাখা</h2>
+<p>Google দিয়ে Continue করলে Google নতুন ব্যবহারকারীর জন্য অ্যাকাউন্ট তৈরি করে এবং পুরনো ব্যবহারকারীকে একই UID দিয়ে সাইন-ইন করে। FIWFH কখনো আপনার Google পাসওয়ার্ড পায় না। অ্যাকাউন্টের তথ্য Firebase Authentication-এ, আর আপনার সংরক্ষিত চাকরি, পছন্দ ও ক্যারিয়ার তথ্য Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে রাখা হয়। আমরা Google, Firebase (Google Cloud) এবং GA4-এর মতো তৃতীয় পক্ষের সেবা ব্যবহার করি; এছাড়া ঐচ্ছিক Cloudflare Analytics থাকতে পারে। স্বয়ংক্রিয় ডেটা মুছে ফেলার ব্যবস্থা এখনো তৈরি নেই; অ্যাকাউন্ট বা ডেটা মুছে ফেলার অনুরোধের জন্য আমাদের ইমেইল করুন। GA4-এর জন্য প্রয়োজনীয় consent/privacy সিদ্ধান্ত এখনো পর্যালোচনার অপেক্ষায় আছে; আমরা কোনো ভুয়া consent ব্যানার দেখাই না। নির্দিষ্ট এখতিয়ারে আইনি প্রয়োজনীয়তা সম্পর্কে qualified privacy/legal review প্রয়োজন।</p>
+
+<h2>১০. পরিবর্তন</h2>
 <p>এই নীতি সময় সময় আপডেট হতে পারে। উল্লেখযোগ্য পরিবর্তন হলে সাইটে জানানো হবে।</p>
 `,
     bodyEn: `
@@ -221,7 +227,13 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>7. Your rights</h2>
 <p>If you have emailed us and want your message deleted, tell us and we will make a reasonable effort to remove it.</p>
 
-<h2>8. Changes</h2>
+<h2>8. First-visit welcome</h2>
+<p>On a first visit we show a welcome dialog that makes it easy to create an account or sign in with Google. You can close it, press Escape, or choose “Explore without signing in”. The one-time dismissal is stored in your browser as a simple <code>fiwfh_welcome_seen</code> flag; it contains no UID, email or personal data. Clicking a Sign in control later opens the same dialog, but it never reappears automatically.</p>
+
+<h2>9. Account creation, service providers and retention</h2>
+<p>Google handles account creation for new users and sign-in for returning users under the same Firebase UID. FIWFH never receives your Google password. Identity data is held by Firebase Authentication; saved jobs, favourites, preferences and career information are held in Cloud Firestore only under your own UID. Third-party providers include Google, Firebase (Google Cloud) and GA4; an optional Cloudflare analytics beacon may also be present. Automatic data deletion is not implemented yet — contact us by email if you want account data removed. The consent/privacy decision needed for GA4 is still under owner review; we do not show a placeholder consent banner. Jurisdiction-specific legal questions require qualified privacy/legal review.</p>
+
+<h2>10. Changes</h2>
 <p>This policy may be updated from time to time. Significant changes will be announced on the site.</p>
 `,
   },
@@ -259,7 +271,10 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>৬. রিপোর্ট</h2>
 <p>ভুল বা সন্দেহজনক তথ্য পেলে আমাদের জানান। যাচাইয়ের পর আমরা সংশোধন, সতর্কতা যোগ বা অপসারণ করতে পারি।</p>
 
-<h2>৭. পরিবর্তন</h2>
+<h2>৮. পাবলিক ব্যবহার ও অ্যাকাউন্ট</h2>
+<p>হোমপেজ, চাকরি খোঁজা, চাকরির বিবরণ, দেশ, পেশা, গাইড ও কমিউনিটি সহ সব পাবলিক তথ্য কোনো অ্যাকাউন্ট ছাড়াই দেখা যায়। Google দিয়ে অ্যাকাউন্ট তৈরি বা সাইন-ইন করা সম্পূর্ণ ঐচ্ছিক; এটি শুধু চাকরি সংরক্ষণ, পছন্দের তালিকা, ড্যাশবোর্ড ও ব্যক্তিগত পছন্দের মতো ব্যক্তিগতকৃত সুবিধার জন্য। প্রথম দর্শনে দেখা স্বাগতম বার্তা বন্ধ করে বা “লগইন ছাড়াই ওয়েবসাইট দেখুন” বেছে পাবলিক ব্যবহার চালিয়ে নেওয়া যায়।</p>
+
+<h2>৯. পরিবর্তন</h2>
 <p>শর্তাবলি যেকোনো সময় পরিবর্তিত হতে পারে। পরিবর্তনের পর সাইট ব্যবহার চালিয়ে গেলে নতুন শর্ত প্রযোজ্য হবে।</p>
 `,
     bodyEn: `
@@ -287,7 +302,10 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>6. Reports</h2>
 <p>If you find incorrect or suspicious information, tell us. After review we may correct, annotate or remove it.</p>
 
-<h2>7. Changes</h2>
+<h2>8. Public use and accounts</h2>
+<p>All public information — the homepage, job search, job details, countries, occupations, guides and community pages — stays available without an account. Creating an account or signing in with Google is entirely optional and is only needed for personalised features such as saved jobs, favourites, the dashboard and personal preferences. You can close the first-visit welcome dialog or choose “Explore without signing in” and keep browsing freely.</p>
+
+<h2>9. Changes</h2>
 <p>These terms may change at any time. Continued use after a change means you accept the new terms.</p>
 `,
   },

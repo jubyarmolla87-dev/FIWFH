@@ -13,6 +13,7 @@ import Footer from '../components/Footer.astro';
 import PreviewNotice from '../components/PreviewNotice.astro';
 import Analytics from '../components/Analytics.astro';
 import AccountBootstrap from '../components/AccountBootstrap.astro';
+import WelcomeModal from '../components/WelcomeModal.astro';
 
 interface Props {
   lang: Lang;
@@ -137,6 +138,7 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
       <slot />
     </main>
     <Footer lang={lang} path={path} />
+    <WelcomeModal lang={lang} page={path} />
 
     {
       SITE.analyticsToken && !IS_PREVIEW && (

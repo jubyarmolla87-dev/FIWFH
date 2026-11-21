@@ -54,7 +54,14 @@ renders + 33 checks / 0 problems · `qa:analytics` 40/40.
     *Sign in*, private pages show a sign-in prompt and no private data, then
     sign in again without a reload and confirm the header becomes *My Profile*
     and data reappears.
-14. **Account Hub and light theme** — confirm `/profile/` shows the summary
+14. **Welcome modal** — in a fresh browser profile, open the homepage and
+    confirm the single Welcome dialog appears in the site language with
+    *Continue with Google* and *Explore without signing in*. Close it with the
+    X or Escape, reload and navigate: it must not reappear automatically.
+    Clicking *Sign in* in the header must open the same dialog again. Confirm
+    no dialog appears while signed in or on private account pages. Public job
+    pages must remain fully usable after choosing *Explore without signing in*.
+15. **Account Hub and light theme** — confirm `/profile/` shows the summary
     panel, sidebar navigation and destination cards; *Edit Profile* focuses the
     name field. Confirm every page is light, with no moon/sun toggle, even after
     a reload and with the operating system set to dark. Confirm the search icon

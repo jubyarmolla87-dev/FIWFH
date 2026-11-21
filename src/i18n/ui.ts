@@ -849,6 +849,31 @@ const D = {
     'এই ডিপ্লয়মেন্টে Firebase কনফিগারেশন নেই, তাই বাটনটি নিষ্ক্রিয়। মালিক Firebase প্রজেক্ট ও Google প্রোভাইডার যোগ করলে এটি চালু হবে — কোনো ভুয়া লগইন দেখানো হয় না।',
     'This deployment has no Firebase configuration, so the button is disabled. It starts working once the owner adds the Firebase project and the Google provider — nothing is simulated in the meantime.',
   ],
+  // ------------------------------------------------------- welcome / onboarding
+  'welcome.title': ['FIWFH-এ স্বাগতম', 'Welcome to FIWFH'],
+  'welcome.lede': [
+    'আন্তর্জাতিক চাকরির সুযোগ খুঁজুন এবং আপনার বৈশ্বিক ক্যারিয়ার গড়ে তুলুন।',
+    'Find international job opportunities and build your global career.',
+  ],
+  'welcome.description': [
+    'বিনামূল্যে অ্যাকাউন্ট তৈরি করে চাকরি সংরক্ষণ, পছন্দের দেশ নির্বাচন এবং ব্যক্তিগত Dashboard ব্যবহার করুন।',
+    'Create a free account to save jobs, manage your preferences and access your personal dashboard.',
+  ],
+  'welcome.google': ['Google দিয়ে Continue করুন', 'Continue with Google'],
+  'welcome.explore': ['লগইন ছাড়াই ওয়েবসাইট দেখুন', 'Explore without signing in'],
+  'welcome.privacy': [
+    'চালিয়ে যাওয়ার মাধ্যমে আপনি FIWFH-এর Terms এবং Privacy Policy সম্পর্কে অবগত হচ্ছেন।',
+    "By continuing, you agree to FIWFH's Terms and acknowledge its Privacy Policy.",
+  ],
+  'welcome.terms': ['Terms', 'Terms'],
+  'welcome.privacyLink': ['Privacy Policy', 'Privacy Policy'],
+  'welcome.close': ['বন্ধ করুন', 'Close'],
+  'welcome.open': ['সাইন ইন করুন', 'Sign in'],
+  'welcome.accountNote': [
+    'নতুন ব্যবহারকারী Google দিয়ে অ্যাকাউন্ট তৈরি করেন; আগের ব্যবহারকারীরা একই বাটন দিয়ে সাইন ইন করেন। FIWFH কখনো আপনার Google পাসওয়ার্ড পায় না।',
+    'New users create an account with Google; returning users sign in with the same button. FIWFH never receives your Google password.',
+  ],
+  'welcome.loading': ['সাইন ইন করা হচ্ছে…', 'Signing you in…'],
   // ------------------------------------------------------ user account areas
   'user.signInRequired': ['সেভ করতে সাইন ইন করুন', 'Sign in to save'],
   'user.save': ['সেভ করুন', 'Save'],

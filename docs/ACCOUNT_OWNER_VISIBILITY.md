@@ -78,6 +78,10 @@ Rules were compiled and published on 2026-11-21 (see
 - GA4 was added separately (see `docs/GA4_SETUP.md`); it never loads on the
   private account pages described here. Analytics decisions still require a
   privacy review and explicit owner approval.
+- The first-visit Welcome dialog records only a local flag
+  `fiwfh_welcome_seen` (and a short-lived `fiwfh_return_to` URL when a signed-out
+  visitor tries a private action). Neither contains a UID, email or token, and
+  neither is stored in Firebase or sent to GA4.
 
 ## 5. Manual owner verification still required
 

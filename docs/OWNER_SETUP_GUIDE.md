@@ -54,6 +54,14 @@ All four are owner-supplied official links. The host allowlist includes
 `whatsapp.com` so official WhatsApp Channels can be linked without accepting
 arbitrary hosts. `npm test` pins the exact URLs and rejects any other host.
 
+## Welcome / onboarding (no external setup needed)
+
+The first-visit Welcome dialog uses the existing Firebase Google flow. It shows
+once per browser, records only `fiwfh_welcome_seen` in localStorage, and offers
+*Explore without signing in*. Public pages never require an account. No new
+service, provider or configuration is required. Verify it after release with
+`docs/OWNER_PRODUCTION_VERIFICATION.md` §14.
+
 ## Step 4 — Release and verification
 
 1. Review the diff, then deploy through your own Vercel flow. No assistant

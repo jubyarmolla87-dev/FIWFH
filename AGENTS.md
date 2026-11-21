@@ -403,6 +403,15 @@ architecture, the public URLs or the Google-only sign-in policy.
   `https://t.me/+VO3bXku2SJVkYTll`, WhatsApp channel
   `https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z` and WhatsApp community
   `https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3`.
+- **First-visit welcome modal.** `src/components/WelcomeModal.astro` is rendered
+  once by `MainLayout` and driven by `src/scripts/welcome-modal.ts`. It offers
+  *Continue with Google* using the shared Firebase flow, plus *Explore without
+  signing in*. Dismissal is `fiwfh_welcome_seen` in localStorage — no UID,
+  email or token. It never auto-shows for a signed-in user, on private account
+  pages, or after dismissal; an explicit Sign in click always opens it. The
+  header and modal share the one Firebase listener via `subscribeAuth()` in
+  `account-session.ts`. Public pages stay free; saved jobs/favorites show a
+  contextual prompt that remembers the return target.
 - **Profile is the Account Hub.** `src/views/Profile.astro` renders an auth-aware
   summary, sidebar navigation and destination cards. The header label is driven
   by Firebase Auth in `src/scripts/header-auth.ts` (not by a cached UID); the
