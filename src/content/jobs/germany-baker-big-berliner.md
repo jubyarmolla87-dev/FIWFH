@@ -5,6 +5,8 @@ title:
   bn: "বেকার / পেস্ট্রি মেকার"
   en: "Baker / Pastry Maker (Berlin Manufaktur)"
 originalTitle: "Baker / Pastry Maker (Berlin Manufaktur)"
+occupationId: baker
+mappingEvidence: 'Arbeitsagentur posting title "Bäcker/in oder Konditor/in" at Big Berliner GmbH (opened 2026-11-19)'
 occupation:
   bn: "বেকার / পেস্ট্রি মেকার"
   en: "Baker / Pastry Maker (Berlin Manufaktur)"
@@ -20,6 +22,7 @@ salaryMin: 37000
 salaryMax: 40000
 currency: EUR
 salaryPeriod: year
+salaryEvidence: 'baseSalary EUR YEAR minValue 37000 maxValue 40000; 37.000 EUR - 40.000 EUR/Jahr (Arbeitsagentur 10000-1208664180-S, opened 2026-11-19)'
 applicationUrl: "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208664180-S"
 internationalApplicants: unknown
 bangladeshEligible: unknown

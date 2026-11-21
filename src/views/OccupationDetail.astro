@@ -1,0 +1,97 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getOccupation } from '../data/occupations.ts';
+import { getSector } from '../data/sectors.ts';
+import { getCountry } from '../data/countries.ts';
+import { publishableProfiles } from '../data/country-occupations.ts';
+import { lastCheckedAt } from '../data/evidence.ts';
+import { loadSite } from '../utils/content.ts';
+
+interface Props { lang: Lang; occupationId: string }
+const { lang, occupationId } = Astro.props;
+const occupation = getOccupation(occupationId)!;
+const today = new Date().toISOString().slice(0, 10);
+const profiles = publishableProfiles(today, { occupationId });
+const { jobs } = await loadSite();
+const relatedJobs = jobs.filter((j) => j.data.occupationId === occupationId);
+const title = lang === 'en' ? occupation.name.en : occupation.name.bn;
+const breadcrumbItems = [
+  { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+  { label: lang === 'en' ? 'Explore careers' : 'পেশা অন্বেষণ', href: localePath(lang, 'occupations') },
+  { label: title },
+];
+---
+
+<MainLayout lang={lang} path={`occupations/${occupationId}`} title={title} breadcrumbItems={breadcrumbItems}>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbItems} />
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Occupation' : 'পেশা'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">
+        {lang === 'en'
+          ? 'This page describes the occupation only. Vacancies and country-specific rules are on separate pages.'
+          : 'এই পেজে শুধু পেশার সাধারণ তথ্য আছে। নির্দিষ্ট চাকরি ও দেশভিত্তিক নিয়ম আলাদা পেজে দেখানো হয়।'}
+      </p>
+      <div class="page-facts">
+        {occupation.sectorAssociations.map((a) => (
+          <a class="chip" href={localePath(lang, `sectors/${a.sectorId}`)}>
+            {getSector(a.sectorId)?.nameEn ?? a.sectorId}{a.role === 'secondary' ? ` (${lang === 'en' ? 'secondary' : 'গৌণ'})` : ''}
+          </a>
+        ))}
+        <span class="chip">{lang === 'en' ? 'Identity checked' : 'পরিচয় যাচাইকৃত'}: {lastCheckedAt(occupation.identity) ?? '—'}</span>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>{lang === 'en' ? 'Sources for this occupation identity' : 'এই পেশার পরিচয়ের উৎস'}</h2>
+      <ul>
+        {occupation.identity.refs.map((r) => (
+          <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.quote}</a> <span class="muted">({r.accessedAt})</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>{lang === 'en' ? 'Countries with verified information' : 'যাচাইকৃত তথ্যসহ দেশ'}</h2>
+      {profiles.length ? (
+        <ul>
+          {profiles.map((p) => (
+            <li>
+              <a href={localePath(lang, `countries/${p.countryId}/occupations/${occupationId}`)}>
+                {getCountry(p.countryId)?.nameEn ?? p.countryId}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted">{lang === 'en' ? 'No country-specific profile is published yet.' : 'এখনো কোনো দেশভিত্তিক তথ্য প্রকাশিত হয়নি।'}</p>
+      )}
+    </section>
+
+    {relatedJobs.length > 0 && (
+      <section class="card">
+        <h2>{lang === 'en' ? 'Verified jobs for this occupation' : 'এই পেশার যাচাইকৃত চাকরি'}</h2>
+        <ul>
+          {relatedJobs.map((j) => (
+            <li>
+              <a href={localePath(lang, `jobs/${j.id}`)}>
+                {lang === 'en' ? j.data.title.en : j.data.title.bn}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="muted">
+      {lang === 'en'
+        ? 'Not stated fields are deliberately omitted. This is not an assessment of your eligibility.'
+        : 'যে তথ্যের প্রমাণ নেই তা দেখানো হয়নি। এটি আপনার যোগ্যতার মূল্যায়ন নয়।'}
+    </p>
+  </div>
+</MainLayout>

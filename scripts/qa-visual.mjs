@@ -16,7 +16,7 @@
 
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile, rm, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -27,12 +27,31 @@ const PORT = 4399;
 
 const WIDTHS = [360, 375, 390, 414, 768, 1024, 1280, 1440, 1536, 1920];
 
+/**
+ * Representative real job pages are derived from the built output, never from
+ * a hardcoded slug: a listing whose deadline passes must not turn every visual
+ * run red with 404s the next day. The build already excludes demo and expired
+ * records, so anything present here is a publishable real vacancy.
+ */
+function builtJobPaths(count) {
+  const dir = path.join(DIST, 'jobs');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('demo-') && !entry.name.startsWith('_'))
+    .filter((entry) => existsSync(path.join(dir, entry.name, 'index.html')))
+    .map((entry) => `jobs/${entry.name}`)
+    .sort()
+    .slice(0, count);
+}
+
+const realJobPaths = builtJobPaths(2);
+
 /** Page types required by the brief, one representative route each. */
 const PAGES = [
   { key: 'home', path: '', label: 'Homepage' },
   { key: 'jobs', path: 'jobs', label: 'Jobs directory' },
-  { key: 'job-detail', path: 'jobs/demo-construction-kuwait', label: 'Job details' },
-  { key: 'job-real', path: 'jobs/canada-construction-labourer-jmk', label: 'Real (non-demo) job details' },
+  { key: 'job-detail', path: realJobPaths[0] ?? 'jobs', label: 'Job details' },
+  { key: 'job-real', path: realJobPaths[1] ?? realJobPaths[0] ?? 'jobs', label: 'Real (non-demo) job details' },
   { key: 'country', path: 'countries/saudi-arabia', label: 'Country page' },
   { key: 'country-new', path: 'countries/canada', label: 'Country page (new region)' },
   { key: 'country-research', path: 'countries/italy', label: 'Country page (work routes not verified)' },

@@ -5,7 +5,9 @@
 > **Project:** FIWFH — Free International Work Finding Helper
 > **Repository:** `jubyarmolla87-dev/FIWFH` (private)
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
-> **Last verified:** 14 November 2026, against `main` after PR #7 (merge `5554816`); production serves **3.1.0** at <https://fiwfh.vercel.app>
+> **Historical baseline:** 14 November 2026, against `main` after PR #7 (merge `5554816`). Older counts and deployment details below are historical and were true for that release only.
+>
+> **Current verified state (2026-11-20):** see `PROJECT_STATUS.md` and `docs/PHASES_1_5_PRE_OWNER_ACTION_COMPLETION_REPORT.md`. Demo records are not public; 68 real jobs exist (66 public after expiry filtering); the local build produces 397 pages. Google sign-in was configured and owner-tested in production, and the newer Phase 1–5 account code is local-only and not deployed. Historical 2026-11-19 figures in `FIWFH_FINAL_IMPLEMENTATION_REPORT.md` are superseded by its 2026-11-20 addendum.
 
 ---
 
@@ -41,9 +43,11 @@ verify employers, agencies, costs and official requirements.
    default (`/`) and Bengali is `/bn/`. Never leak text from one language into
    the other, and never reintroduce a mixed page.
 8. **Responsive design** — usable on mobile, tablet and desktop.
-9. **Static-first architecture** — no database, backend or payments. The only
-   account surface is `/profile/`, which uses Firebase Authentication with the
-   **Google provider only** and stores nothing server-side.
+9. **Static-first architecture** — no backend or payments. `/profile/` and the
+   five private account pages (dashboard, saved jobs, favorites, alerts, career
+   readiness) are generated statically; private data is rendered client-side
+   only after Firebase Authentication with the **Google provider only**. Storage
+   is browser-local by default; Firestore is flag-gated and not activated.
 
 ## 3. Technology stack
 
@@ -129,7 +133,7 @@ the site between preview and launch.
 | Variable | Default | Effect |
 |---|---|---|
 | `PUBLIC_SITE_STAGE` | `preview` | Stage label shown on the site |
-| `PUBLIC_DEMO_MODE` | `true` | Demo records visible only while `true` |
+| `PUBLIC_DEMO_MODE` | `false` | Safe default as of 2026-11-19: demo records are never public unless explicitly enabled for local testing |
 | `PUBLIC_INDEXING_ENABLED` | `false` | `noindex` + no sitemap while `false` |
 | `PUBLIC_SITE_URL` | `https://fiwfh.vercel.app` | Canonical URLs, hreflang, Open Graph, RSS, `robots.txt` |
 | `PUBLIC_CONTACT_EMAIL` | owner address | Footer/contact fallback |
@@ -137,9 +141,10 @@ the site between preview and launch.
 | `PUBLIC_REPORT_FORM_URL` | empty | Enables the hosted report form |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | empty | Cloudflare Web Analytics, when set |
 
-Launch requires an explicit owner decision:
-`PUBLIC_SITE_STAGE=launch`, `PUBLIC_DEMO_MODE=false`,
-`PUBLIC_INDEXING_ENABLED=true`.
+Launch stage and indexing are derived from `VERCEL_ENV` (production ⇒ launch,
+indexable, sitemap on). Demo mode now defaults to `false` in code, so no
+environment variable is required to keep demo fixtures unpublished. The
+owner's separate Vercel production deployment uses these safe defaults.
 
 ## 5. Languages and URL modes
 
@@ -200,12 +205,14 @@ Soon" on purpose, and no real invitation links are configured. `src/data/communi
 is the single source for those channel URLs, and they are `null` until the owner
 supplies real ones;
 `tests/community.test.mjs` only allows `wa.me`, `chat.whatsapp.com` and `t.me`.
-`/profile/` is the one account surface: **Firebase Authentication, Google
-provider only** (v2.0.0), popup with a redirect fallback, `browserLocalPersistence`,
-and a logout. It stores nothing server-side and shows only the Google name,
-email and picture. This is client-side code only: no real Firebase project is
-configured, the unconfigured state is safe (disabled button), and real Google
-OAuth remains untested. `docs/AUTH_SETUP.md` is the setup checklist.
+`/profile/` is the one sign-in surface: **Firebase Authentication, Google
+provider only**, popup with a redirect fallback, `browserLocalPersistence`,
+display-name editing and a logout. It stores nothing server-side and shows only
+the Google name, email and picture. The unconfigured state is safe (disabled
+button, config not emitted). As of 2026-11-20 the owner configured project
+`fiwfh-e4486`, added the four Vercel variables and personally tested sign-in and
+logout; the newer account features remain local-only. `docs/AUTH_SETUP.md` and
+`docs/USER_DATA_SETUP.md` are the setup checklists.
 
 ## 7. Job publication and visibility rules
 

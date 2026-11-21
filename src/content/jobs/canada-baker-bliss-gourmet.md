@@ -23,6 +23,7 @@ employerWebsite: "https://blissgourmet.ca/"
 salaryMin: 18
 currency: CAD
 salaryPeriod: hour
+salaryEvidence: 'Salary $18.00 HOUR hourly / 30 to 40 hours per week (Canada Job Bank 50717092, opened 2026-11-19)'
 education:
   bn: "মাধ্যমিক (হাই স্কুল) গ্র্যাজুয়েশন সার্টিফিকেট"
   en: "Secondary (high) school graduation certificate"

@@ -8,6 +8,8 @@ import { COUNTRIES } from '../data/countries';
 import { routesForCountry } from '../data/work-routes';
 import { SECTORS } from '../data/sectors';
 import { STATIC_PAGES } from '../data/pages';
+import { publishableOccupations } from '../data/occupations.ts';
+import { publishableProfiles } from '../data/country-occupations.ts';
 
 import Home from '../views/Home.astro';
 import JobsIndex from '../views/JobsIndex.astro';
@@ -24,9 +26,19 @@ import GuideDetail from '../views/GuideDetail.astro';
 import StaticPageView from '../views/StaticPage.astro';
 import Community from '../views/Community.astro';
 import Profile from '../views/Profile.astro';
+import OccupationIndex from '../views/OccupationIndex.astro';
+import OccupationDetail from '../views/OccupationDetail.astro';
+import CountryOccupationDetail from '../views/CountryOccupationDetail.astro';
+import Dashboard from '../views/Dashboard.astro';
+import SavedJobs from '../views/SavedJobs.astro';
+import Favorites from '../views/Favorites.astro';
+import Alerts from '../views/Alerts.astro';
+import CareerReadiness from '../views/CareerReadiness.astro';
+import Preferences from '../views/Preferences.astro';
 
 export const getStaticPaths = (async () => {
   const { jobs } = await loadSite();
+  const today = new Date().toISOString().slice(0, 10);
   const guides = (await getCollection('guides'))
     .filter((g) => g.data.status === 'published')
     .sort((a, b) => a.data.order - b.data.order);
@@ -59,6 +71,24 @@ export const getStaticPaths = (async () => {
         )
         .slice(0, 3);
       add(lang, `jobs/${job.id}`, { page: 'job', job, related });
+    }
+
+    /* Career discovery: only verified occupation identities and publishable
+       country profiles generate pages. No unsupported occupation is emitted. */
+    const verifiedOccupations = publishableOccupations(today);
+    if (verifiedOccupations.length > 0) add(lang, 'occupations', { page: 'occupations' });
+    for (const occupation of verifiedOccupations) {
+      add(lang, `occupations/${occupation.id}`, {
+        page: 'occupation',
+        occupationId: occupation.id,
+      });
+      for (const profile of publishableProfiles(today, { occupationId: occupation.id })) {
+        add(lang, `countries/${profile.countryId}/occupations/${occupation.id}`, {
+          page: 'country-occupation',
+          countryId: profile.countryId,
+          occupationId: occupation.id,
+        });
+      }
     }
 
     add(lang, 'regions', { page: 'regions' });
@@ -124,6 +154,13 @@ export const getStaticPaths = (async () => {
        placeholder route that redirects somewhere else. */
     add(lang, 'community', { page: 'community' });
     add(lang, 'profile', { page: 'profile' });
+    /* Private account areas: noindex and excluded from the sitemap. */
+    add(lang, 'dashboard', { page: 'dashboard' });
+    add(lang, 'saved-jobs', { page: 'saved' });
+    add(lang, 'favorites', { page: 'favorites' });
+    add(lang, 'alerts', { page: 'alerts' });
+    add(lang, 'career-readiness', { page: 'career' });
+    add(lang, 'preferences', { page: 'preferences' });
 
     add(lang, 'guides', {
       page: 'guides',
@@ -183,6 +220,15 @@ const VIEWS: Record<string, any> = {
   static: StaticPageView,
   community: Community,
   profile: Profile,
+  occupations: OccupationIndex,
+  occupation: OccupationDetail,
+  'country-occupation': CountryOccupationDetail,
+  dashboard: Dashboard,
+  saved: SavedJobs,
+  favorites: Favorites,
+  alerts: Alerts,
+  career: CareerReadiness,
+  preferences: Preferences,
 };
 
 const View = VIEWS[page];

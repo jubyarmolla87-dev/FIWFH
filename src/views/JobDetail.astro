@@ -8,7 +8,8 @@ import { getSector } from '../data/sectors';
 import { getRouteCategory, getWorkRoute } from '../data/work-routes';
 import { REGIONS } from '../data/regions';
 import { formatDate, daysLeft } from '../utils/dates';
-import { formatSalary, formatBdtEstimate } from '../utils/salary';
+import { formatSalary, formatBdtEstimate, hasPublishedSalaryEvidence } from '../utils/salary';
+import { isDirectApplication } from '../utils/application-destinations.ts';
 import { isExpired, needsReview, type JobRecord } from '../utils/jobs';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import { dateInZone } from '../utils/dates';
@@ -19,6 +20,7 @@ import VerificationBadge from '../components/VerificationBadge.astro';
 import WarningBox from '../components/WarningBox.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import JobCard from '../components/JobCard.astro';
+import AccountBootstrap from '../components/AccountBootstrap.astro';
 
 interface Props {
   job: JobRecord;
@@ -36,6 +38,9 @@ const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) 
 const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
 const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : d.region;
 const title = lang === 'en' ? d.title.en : d.title.bn;
+/* Distinguish near-identical vacancies in search results without stuffing the
+   visible heading. This affects only the document title. */
+const pageTitle = `${title} — ${d.employerName}, ${countryName}`;
 const summary = lang === 'en' ? d.summary.en : d.summary.bn;
 const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
@@ -76,8 +81,8 @@ const today = dateInZone(OPERATIONAL_TIMEZONE);
 const expired = isExpired(d, today);
 const overdue = needsReview(d, today);
 
-const salary = formatSalary(d, lang);
-const bdt = formatBdtEstimate(d, lang);
+const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
+const bdt = salary ? formatBdtEstimate(d, lang) : null;
 
 // Built here, not in the template, so that no stray whitespace ends up between
 // the parts when Astro joins the expressions.
@@ -111,7 +116,9 @@ const genderLabel: Record<string, string> =
     : { any: 'যে কেউ', male: 'শুধু পুরুষ (সোর্সে উল্লেখ আছে)', female: 'শুধু মহিলা (সোর্সে উল্লেখ আছে)' };
 
 const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
-const canApply = Boolean(applyUrl) && !expired && !d.demo;
+const directApply = isDirectApplication(d.applicationUrl, d.applicationDestinationType);
+const canApply = Boolean(applyUrl) && !expired && !d.demo && directApply;
+const viewSourceOnly = Boolean(applyUrl) && !expired && !d.demo && !directApply;
 
 const pageUrl = `${Astro.site?.toString().replace(/\/$/, '') ?? ''}${localePath(lang, `jobs/${job.id}`)}`;
 
@@ -130,8 +137,8 @@ const jsonLd = structuredDataEligible
   ? {
       '@context': 'https://schema.org',
       '@type': 'JobPosting',
-      title: d.title.en,
-      description: d.summary.en,
+      title: lang === 'bn' ? d.title.bn : d.title.en,
+      description: lang === 'bn' ? d.summary.bn : d.summary.en,
       identifier: { '@type': 'PropertyValue', name: 'FIWFH', value: job.id },
       datePosted: d.publishedAt,
       ...(d.deadline ? { validThrough: `${d.deadline}T23:59:59+06:00` } : {}),
@@ -149,44 +156,53 @@ const jsonLd = structuredDataEligible
           ...(city ? { addressLocality: city } : {}),
         },
       },
-      ...(d.salaryMin || d.salaryMax
+      ...(hasPublishedSalaryEvidence(d)
         ? {
             baseSalary: {
               '@type': 'MonetaryAmount',
               currency: d.currency,
               value: {
                 '@type': 'QuantitativeValue',
-                ...(d.salaryMin ? { minValue: d.salaryMin } : {}),
-                ...(d.salaryMax ? { maxValue: d.salaryMax } : {}),
+                ...(d.salaryMin !== undefined ? { minValue: d.salaryMin } : {}),
+                ...(d.salaryMax !== undefined ? { maxValue: d.salaryMax } : {}),
                 unitText: d.salaryPeriod === 'month' ? 'MONTH' : d.salaryPeriod === 'year' ? 'YEAR' : d.salaryPeriod === 'day' ? 'DAY' : 'HOUR',
               },
             },
           }
         : {}),
-      directApply: true,
+      /* FIWFH never applies on the reader's behalf — do not claim directApply. */
+      inLanguage: lang === 'bn' ? 'bn-BD' : 'en',
       url: pageUrl,
     }
   : undefined;
+const breadcrumbItems = [
+  { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+  { label: t(lang, 'nav.jobs'), href: localePath(lang, 'jobs') },
+  { label: countryName, href: localePath(lang, `countries/${d.country}`) },
+  { label: title },
+];
 ---
 
 <MainLayout
   lang={lang}
   path={`jobs/${job.id}`}
-  title={title}
+  title={pageTitle}
   description={summary}
   noindex={expired || overdue || d.demo}
   ogType="article"
   jsonLd={jsonLd}
+  breadcrumbItems={breadcrumbItems}
 >
   <div class="container">
-    <Breadcrumbs
-      items={[
-        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
-        { label: t(lang, 'nav.jobs'), href: localePath(lang, 'jobs') },
-        { label: countryName, href: localePath(lang, `countries/${d.country}`) },
-        { label: title },
-      ]}
-    />
+    <Breadcrumbs items={breadcrumbItems} />
+
+    {d.occupationId && (
+      <p class="small">
+        <a href={localePath(lang, `occupations/${d.occupationId}`)}>
+          {t(lang, 'job.viewOccupation')}
+        </a>
+      </p>
+    )}
 
     {expired && (
       <div class="alert alert-danger" role="alert">
@@ -259,6 +275,10 @@ const jsonLd = structuredDataEligible
           <a class="btn btn-accent btn-lg btn-block job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
             {t(lang, 'job.applyNow')}
           </a>
+        ) : viewSourceOnly ? (
+          <a class="btn btn-outline btn-lg btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+            {t(lang, 'job.viewSource')}
+          </a>
         ) : (
           <span class="btn btn-lg btn-block btn-disabled" aria-disabled="true">
             {expired ? t(lang, 'job.closed') : t(lang, 'job.applyNow')}
@@ -271,6 +291,7 @@ const jsonLd = structuredDataEligible
               ? t(lang, 'job.demoNoLink')
               : t(lang, 'job.noLink')}
         </p>
+        {viewSourceOnly && <p class="small muted">{t(lang, 'job.applyUnverified')}</p>}
         <p class="job-hero-nofee">{t(lang, 'job.noFee')}</p>
         {d.restrictionNote && (
           <p class="job-hero-restricted">
@@ -461,6 +482,10 @@ const jsonLd = structuredDataEligible
               <a class="btn btn-accent btn-lg job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
                 {t(lang, 'job.applyNow')}
               </a>
+            ) : viewSourceOnly ? (
+              <a class="btn btn-outline btn-lg" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+                {t(lang, 'job.viewSource')}
+              </a>
             ) : (
               <span class="btn btn-lg btn-disabled" aria-disabled="true">
                 {expired ? t(lang, 'job.closed') : t(lang, 'job.applyNow')}
@@ -473,6 +498,7 @@ const jsonLd = structuredDataEligible
                   ? t(lang, 'job.demoNoLink')
                   : t(lang, 'job.noLink')}
             </p>
+            {viewSourceOnly && <p class="small muted">{t(lang, 'job.applyUnverified')}</p>}
           </div>
         </section>
 
@@ -510,6 +536,12 @@ const jsonLd = structuredDataEligible
 
         <!-- share -->
         <div class="share-row no-print">
+          <button class="btn btn-outline btn-sm job-user-btn" type="button" data-save-job={job.id} aria-pressed="false">
+            <span>{t(lang, 'user.save')}</span>
+          </button>
+          <button class="btn btn-outline btn-sm job-user-btn" type="button" data-favorite-job={job.id} aria-pressed="false">
+            <span>{t(lang, 'user.favorite')}</span>
+          </button>
           <a
             class="btn btn-outline btn-sm"
             href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}
@@ -556,6 +588,10 @@ const jsonLd = structuredDataEligible
       </aside>
     </div>
   </div>
+  <AccountBootstrap lang={lang} />
+  <script>
+    import '../scripts/job-actions.ts';
+  </script>
 </MainLayout>
 
 <style>

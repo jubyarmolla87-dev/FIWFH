@@ -1,0 +1,12 @@
+---
+import AccountPageShell from '../components/AccountPageShell.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const title = t(lang, 'user.savedJobs');
+const description = t(lang, 'page.savedDesc');
+---
+<AccountPageShell lang={lang} pageKey="saved" title={title} description={description} logicalPath="saved-jobs">
+  <div data-account-list><p class="muted">{t(lang, 'user.noAccess')}</p></div>
+</AccountPageShell>

@@ -12,8 +12,15 @@
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "verify:sources": "node scripts/verify-job-sources.mjs",
+    "firebase:login": "firebase login",
+    "firestore:rules:validate": "firebase deploy --only firestore:rules --dry-run --project fiwfh-e4486",
+    "firestore:rules:publish": "firebase deploy --only firestore:rules --project fiwfh-e4486",
+    "collect:jobs": "node scripts/collect-jobs.mjs",
+    "jobs:inventory": "node scripts/inventory-job-sources.mjs",
     "qa:visual": "node scripts/qa-visual.mjs",
     "qa:interaction": "node scripts/qa-interaction.mjs",
+    "qa:account": "node scripts/qa-account-journey.mjs",
+    "qa:analytics": "node scripts/qa-analytics.mjs",
     "qa:cross": "node scripts/qa-cross-browser.mjs",
     "qa:live": "node scripts/qa-live.mjs",
     "og": "node scripts/generate-og.mjs",
@@ -28,6 +35,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
+    "firebase-tools": "15.37.0",
     "playwright": "^1.65.0",
     "sharp": "^0.34.5",
     "typescript": "^5.9.3"

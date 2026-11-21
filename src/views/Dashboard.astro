@@ -1,0 +1,30 @@
+---
+import AccountPageShell from '../components/AccountPageShell.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const title = t(lang, 'user.dashboard');
+const description = t(lang, 'page.dashboardDesc');
+---
+<AccountPageShell lang={lang} pageKey="dashboard" title={title} description={description} logicalPath="dashboard">
+  <section class="panel" aria-labelledby="dash-profile">
+    <h2 id="dash-profile">{t(lang, 'user.profileSummary')}</h2>
+    <div data-dashboard-profile><p class="muted">{t(lang, 'user.noAccess')}</p></div>
+    <p><a class="btn btn-outline btn-sm" href={lang === 'en' ? '/profile/' : '/bn/profile/'}>{t(lang, 'user.settings')}</a></p>
+  </section>
+  <div class="grid grid-2">
+    <section class="panel" aria-labelledby="dash-saved">
+      <h2 id="dash-saved">{t(lang, 'user.savedJobs')}</h2>
+      <div data-dashboard-saved><p class="muted">{t(lang, 'user.noAccess')}</p></div>
+    </section>
+    <section class="panel" aria-labelledby="dash-fav">
+      <h2 id="dash-fav">{t(lang, 'user.favorites')}</h2>
+      <div data-dashboard-favorites><p class="muted">{t(lang, 'user.noAccess')}</p></div>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="dash-prefs">
+    <h2 id="dash-prefs">{t(lang, 'user.prefCountries')}</h2>
+    <div data-dashboard-prefs><p class="muted">{t(lang, 'user.noAccess')}</p></div>
+  </section>
+</AccountPageShell>

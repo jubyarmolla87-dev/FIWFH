@@ -13,7 +13,7 @@
  *  - unconfigured → the button is disabled and the notice says why. Nothing is
  *    simulated, and the Firebase SDK is not even downloaded.
  *
- * The page stays `noindex, follow` and out of the sitemap: it is a private
+ * The page stays `noindex, nofollow` and out of the sitemap: it is a private
  * account surface, not a page that should compete in search results.
  */
 import MainLayout from '../layouts/MainLayout.astro';
@@ -21,7 +21,8 @@ import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { FIREBASE_CONFIG, FIREBASE_CONFIGURED, MISSING_FIREBASE_KEYS } from '../lib/firebase-config';
+import AccountBootstrap from '../components/AccountBootstrap.astro';
+import { FIREBASE_CONFIGURED, MISSING_FIREBASE_KEYS } from '../lib/firebase-config';
 
 interface Props {
   lang: Lang;
@@ -41,51 +42,47 @@ if (!FIREBASE_CONFIGURED && lang === 'en') {
   );
 }
 
-/* Bilingual error copy handed to the browser script, keyed by the stable codes
-   the auth module returns. The four state labels ride along so the script never
-   has to hard-code a language. */
-const authStrings = {
-  'popup-blocked': t(lang, 'auth.errPopupBlocked'),
-  'popup-closed': t(lang, 'auth.errPopupClosed'),
-  'unauthorized-domain': t(lang, 'auth.errUnauthorizedDomain'),
-  'operation-not-allowed': t(lang, 'auth.errOperationNotAllowed'),
-  network: t(lang, 'auth.errNetwork'),
-  'too-many-requests': t(lang, 'auth.errTooManyRequests'),
-  unknown: t(lang, 'auth.errUnknown'),
-  'signing-in': t(lang, 'auth.signingIn'),
-  'signing-out': t(lang, 'auth.signingOut'),
-  'signed-in-label': t(lang, 'auth.signedIn'),
-  'signed-out-label': t(lang, 'auth.checking'),
-};
+const available = [
+  {
+    title: `${t(lang, 'user.savedJobs')} / ${t(lang, 'user.favorites')}`,
+    text: t(lang, 'account.savedNow'),
+    path: 'saved-jobs',
+    label: t(lang, 'user.savedJobs'),
+  },
+  {
+    title: t(lang, 'user.dashboard'),
+    text: t(lang, 'account.dashboardNow'),
+    path: 'dashboard',
+    label: t(lang, 'user.dashboard'),
+  },
+  {
+    title: t(lang, 'user.preferencesTitle'),
+    text: t(lang, 'account.prefsNow'),
+    path: 'preferences',
+    label: t(lang, 'user.preferencesTitle'),
+  },
+  {
+    title: t(lang, 'user.alerts'),
+    text: t(lang, 'account.alertsNow'),
+    path: 'alerts',
+    label: t(lang, 'user.alerts'),
+  },
+  {
+    title: t(lang, 'user.career'),
+    text: t(lang, 'account.careerNow'),
+    path: 'career-readiness',
+    label: t(lang, 'user.career'),
+  },
+];
 
 const planned = [
   {
-    title: L('সেভ করা চাকরি', 'Saved jobs'),
-    text: L(
-      'পছন্দের বিজ্ঞপ্তি সংরক্ষণ করে পরে দেখতে পারবেন।',
-      'Keep the listings you like and come back to them later.',
-    ),
+    title: t(lang, 'account.plannedHistory'),
+    text: t(lang, 'account.plannedHistoryText'),
   },
   {
-    title: L('আবেদনের ইতিহাস', 'Application history'),
-    text: L(
-      'কোথায় কবে আবেদন করেছেন, নিজের জন্য লিখে রাখতে পারবেন।',
-      'Record where and when you applied, for your own reference.',
-    ),
-  },
-  {
-    title: L('ভাষা ও দেশের পছন্দ', 'Language and country preferences'),
-    text: L(
-      'আপনার পছন্দের দেশ ও ভাষা মনে রাখবে, যাতে প্রতিবার ফিল্টার না করতে হয়।',
-      'Remember the countries and languages you follow, so you do not filter every time.',
-    ),
-  },
-  {
-    title: L('মেয়াদ শেষের সতর্কতা', 'Deadline reminders'),
-    text: L(
-      'আবেদনের শেষ তারিখের আগে মনে করিয়ে দেবে — শুধু আপনি চাইলে।',
-      'Remind you before an application deadline — only if you ask for it.',
-    ),
+    title: t(lang, 'account.plannedReminders'),
+    text: t(lang, 'account.plannedRemindersText'),
   },
 ];
 
@@ -124,6 +121,18 @@ const nowLinks = [
       <h1>{title}</h1>
       <p class="page-lede">{t(lang, 'auth.lede')}</p>
     </div>
+
+    <nav class="account-nav" aria-label={t(lang, 'user.account')}>
+      <a class="chip" href="#auth-title">{t(lang, 'auth.editName')}</a>
+      <a class="chip" href={localePath(lang, 'dashboard')}>{t(lang, 'user.dashboard')}</a>
+      <a class="chip" href={localePath(lang, 'saved-jobs')}>{t(lang, 'user.savedJobs')}</a>
+      <a class="chip" href={localePath(lang, 'favorites')}>{t(lang, 'user.favorites')}</a>
+      <a class="chip" href={localePath(lang, 'preferences')}>{t(lang, 'user.preferencesTitle')}</a>
+      <a class="chip" href={localePath(lang, 'alerts')}>{t(lang, 'user.alerts')}</a>
+      <a class="chip" href={localePath(lang, 'career-readiness')}>{t(lang, 'user.career')}</a>
+      <a class="chip" href={localePath(lang, 'profile')}>{t(lang, 'user.settings')}</a>
+      <a class="chip" href={localePath(lang, 'community')}>{t(lang, 'nav.community')}</a>
+    </nav>
 
     <!-- ------------------------------------------------------- sign-in -->
     <section class="section section-tight" aria-labelledby="auth-title">
@@ -176,6 +185,24 @@ const nowLinks = [
             <p class="auth-name" data-auth-name></p>
             <p class="auth-email" data-auth-email></p>
           </div>
+          <form class="auth-edit" data-auth-edit hidden>
+            <label for="auth-name-input">{t(lang, 'auth.editName')}</label>
+            <div class="auth-edit-row">
+              <input
+                id="auth-name-input"
+                name="displayName"
+                type="text"
+                maxlength="80"
+                autocomplete="name"
+                data-auth-name-input
+              />
+              <button class="btn btn-outline btn-sm" type="submit" data-auth-name-save>
+                {t(lang, 'auth.saveName')}
+              </button>
+            </div>
+            <p class="auth-note">{t(lang, 'auth.nameHint')}</p>
+            <p class="auth-saved" data-auth-name-status role="status" hidden></p>
+          </form>
           <button class="btn btn-outline auth-signout" type="button" data-auth-signout>
             {t(lang, 'auth.signOut')}
           </button>
@@ -190,19 +217,36 @@ const nowLinks = [
         }
 
         <p class="auth-data">{t(lang, 'auth.dataNote')}</p>
+        <p class="muted small" data-storage-mode aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="account-now-title">
+      <div class="section-head">
+        <div>
+          <h2 id="account-now-title">{t(lang, 'account.availableNow')}</h2>
+          <p class="section-sub">{t(lang, 'account.availableIntro')}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        {available.map((item) => (
+          <article class="panel">
+            <h3 style="margin-top:0">{item.title}</h3>
+            <p class="muted">{item.text}</p>
+            <p style="margin-bottom:0">
+              <a class="chip" href={localePath(lang, item.path)}>{item.label}</a>
+            </p>
+          </article>
+        ))}
       </div>
     </section>
 
     <section class="section section-tight" aria-labelledby="planned-title">
       <div class="section-head">
         <div>
-          <h2 id="planned-title">{L('কী আসছে', 'What is planned')}</h2>
-          <p class="section-sub">
-            {L(
-              'নিচের সবই পরিকল্পনা, এখনো তৈরি হয়নি। তারিখ দেওয়া হয়নি কারণ এখনই প্রতিশ্রুতি দিতে চাই না।',
-              'Everything below is planned, not built. No dates are given because we will not promise one before it works.',
-            )}
-          </p>
+          <h2 id="planned-title">{t(lang, 'account.stillPlanned')}</h2>
+          <p class="section-sub">{t(lang, 'account.plannedIntro')}</p>
         </div>
       </div>
 
@@ -271,23 +315,17 @@ const nowLinks = [
     </section>
   </div>
 
-  {
-    FIREBASE_CONFIG && (
-      <script
-        type="application/json"
-        id="auth-config"
-        set:html={JSON.stringify(FIREBASE_CONFIG).replace(/</g, '\\u003c')}
-      />
-    )
-  }
-  <script
-    type="application/json"
-    id="auth-strings"
-    set:html={JSON.stringify(authStrings).replace(/</g, '\\u003c')}
-  />
+  <AccountBootstrap lang={lang} />
 </MainLayout>
 
 <style>
+  .account-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+  }
+
   /* The sign-in card. Scoped to this page: it is the only surface with an
      account state, so it has no business in the shared stylesheet. */
   .auth-card {
@@ -445,6 +483,49 @@ const nowLinks = [
     overflow-wrap: anywhere;
   }
 
+  .auth-edit {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 4px;
+  }
+
+  .auth-edit label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .auth-edit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .auth-edit input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .auth-edit input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .auth-saved {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--brand-blue-700);
+  }
+
   .auth-signout {
     margin-left: auto;
   }
@@ -492,6 +573,8 @@ const nowLinks = [
 </style>
 
 <script>
+  import { setCachedUid, storageMode } from '../lib/account-session.ts';
+
   /**
    * Wires the card to Firebase. Everything here is progressive: without this
    * script the page still shows the button and its explanation, and the button
@@ -499,6 +582,19 @@ const nowLinks = [
    */
   const root = document.querySelector<HTMLElement>('[data-auth]');
   const configEl = document.getElementById('auth-config');
+  const storageNote = document.querySelector<HTMLElement>('[data-storage-mode]');
+
+  let sharedStrings: Record<string, string> = {};
+  try {
+    sharedStrings = JSON.parse(document.getElementById('auth-strings')?.textContent ?? '{}') as Record<string, string>;
+  } catch {
+    sharedStrings = {};
+  }
+  if (storageNote) {
+    storageNote.textContent = storageMode() === 'firestore'
+      ? (sharedStrings['storage-cloud'] ?? 'Stored in the cloud')
+      : (sharedStrings['storage-local'] ?? 'Stored in this browser only');
+  }
 
   if (root && configEl) {
     type Strings = Record<string, string>;
@@ -526,6 +622,10 @@ const nowLinks = [
     const avatar = root.querySelector<HTMLImageElement>('[data-auth-avatar]');
     const nameEl = root.querySelector<HTMLElement>('[data-auth-name]');
     const emailEl = root.querySelector<HTMLElement>('[data-auth-email]');
+    const editForm = root.querySelector<HTMLFormElement>('[data-auth-edit]');
+    const nameInput = root.querySelector<HTMLInputElement>('[data-auth-name-input]');
+    const nameSaveBtn = root.querySelector<HTMLButtonElement>('[data-auth-name-save]');
+    const nameStatus = root.querySelector<HTMLElement>('[data-auth-name-status]');
 
     const signInLabel = signInBtn?.querySelector('span')?.textContent ?? '';
 
@@ -544,8 +644,9 @@ const nowLinks = [
         const { createAuthController, AuthError } = await import('../lib/auth-client');
         const auth = createAuthController(config as unknown as import('../lib/firebase-config').FirebaseWebConfig);
 
-        const render = (user: { displayName: string; email: string; photoURL: string } | null) => {
+        const render = (user: { uid?: string; displayName: string; email: string; photoURL: string } | null) => {
           const signedIn = Boolean(user);
+          setCachedUid(user?.uid ?? null);
           root.dataset.state = signedIn ? 'signed-in' : 'signed-out';
           if (loading) loading.hidden = true;
           if (badge) {
@@ -559,6 +660,8 @@ const nowLinks = [
           if (signedIn && user) {
             if (nameEl) nameEl.textContent = user.displayName || user.email;
             if (emailEl) emailEl.textContent = user.email;
+            if (nameInput) nameInput.value = user.displayName || '';
+            if (editForm) editForm.hidden = false;
             if (avatar) {
               if (user.photoURL) {
                 avatar.src = user.photoURL;
@@ -571,6 +674,8 @@ const nowLinks = [
           } else {
             if (nameEl) nameEl.textContent = '';
             if (emailEl) emailEl.textContent = '';
+            if (editForm) editForm.hidden = true;
+            if (nameStatus) nameStatus.hidden = true;
             if (avatar) {
               avatar.removeAttribute('src');
               avatar.hidden = true;
@@ -600,6 +705,45 @@ const nowLinks = [
           } finally {
             signInBtn.disabled = false;
             if (span) span.textContent = signInLabel;
+          }
+        });
+
+        /* The display name lives in Firebase Auth, not in an FIWFH database. */
+        editForm?.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          clearError();
+          if (nameStatus) nameStatus.hidden = true;
+          const value = (nameInput?.value ?? '').trim();
+          if (!value || value.length > 80) {
+            if (nameStatus) {
+              nameStatus.textContent = value
+                ? (strings['name-too-long'] ?? '')
+                : (strings['name-required'] ?? '');
+              nameStatus.hidden = false;
+            }
+            return;
+          }
+          const label = nameSaveBtn?.textContent ?? '';
+          if (nameSaveBtn) {
+            nameSaveBtn.disabled = true;
+            nameSaveBtn.textContent = strings['saving-name'] ?? label;
+          }
+          try {
+            const updated = await auth.updateDisplayName(value);
+            if (updated) {
+              render(updated);
+              if (nameStatus) {
+                nameStatus.textContent = strings['name-saved'] ?? '';
+                nameStatus.hidden = false;
+              }
+            }
+          } catch (error) {
+            showError(error instanceof AuthError ? error.code : 'unknown');
+          } finally {
+            if (nameSaveBtn) {
+              nameSaveBtn.disabled = false;
+              nameSaveBtn.textContent = label;
+            }
           }
         });
 

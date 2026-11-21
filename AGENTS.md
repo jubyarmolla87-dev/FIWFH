@@ -193,9 +193,48 @@ npm run og         # regenerate public/og-default.png
 ## Before declaring work finished
 
 Run all four: `npm run check`, `npm test`, `npm run build`, `npm run check:links`.
-When UI is involved also run `npm run qa:visual` and `npm run qa:interaction`; after
-a deploy run `npm run qa:live`. Never claim a deployment happened unless it
+When UI is involved also run `npm run qa:visual`, `npm run qa:interaction` and
+`npm run qa:account` (the signed-out account journey, no fake user); after a
+deploy run `npm run qa:live`. Never claim a deployment happened unless it
 actually did.
+
+## Current implementation notes (2026-11-19)
+
+The static Astro architecture, all existing URLs and the fixed header order remain
+unchanged. Additive modules now live in `src/data/evidence.ts`,
+`review-policies.ts`, `occupations.ts`, `subsectors.ts`, `country-occupations.ts`
+and `src/utils/application-destinations.ts`, with gated views in
+`src/views/Occupation*.astro` and `CountryOccupationDetail.astro`.
+
+Non-negotiable rules for these modules:
+
+- `EvidenceRef` requires a URL, a verbatim quote, `accessedAt` and `covers`;
+  missing/invalid dates make a claim `unverified`, never current.
+- `EvidenceSet.refs` stores each reference once; conflicts use `refIds`, never
+  copied evidence objects. All statuses (`ClaimStatus`, `ProfileStatus`) are
+  derived, never supplied by hand.
+- Only the job-vacancy review policy has a documented 7-day interval; the other
+  five are `null` with a written basis. Do not invent intervals.
+- Occupation identity and country-specific facts are separate evidence sets.
+  Never infer salary, language, licensing, visa or qualifications from a work
+  route or a route category.
+- `Demo` records must never be public, mapped to an occupation, or carry an
+  application URL. Production defaults `PUBLIC_DEMO_MODE=false`.
+- Salaries render only with `salaryEvidence`; incompatible currencies/periods
+  are never compared. Apply Now appears only for genuine direct application
+  destinations; informational, generic-listing and article pages get an honest
+  "View original source" label.
+- Published occupation/country-profile pages are generated only from verified
+  identity and publishable field evidence; no empty or unsupported page.
+
+On 2026-11-19 the verified build was deployed to Vercel production as
+`fiwfh-115ko032o-jubayer15.vercel.app` (Ready), with `qa:live` passing 34/34.
+The two job-verification tasks deferred to the owner's future plan are: the four
+hidden salary records, and re-verification of all 68 job sources. Do not perform
+them as part of this release.
+
+For current measured numbers see `PROJECT_STATUS.md` and
+`FIWFH_FINAL_IMPLEMENTATION_REPORT.md`. The snapshot below is historical.
 
 ## Verified state (2026-11-14, v3.0.0 — `release/v3.0.0` from `main` at `b16adf4`)
 
@@ -325,6 +364,64 @@ instead of trusting them.
   categories into them (e.g. calling every Gulf state "skilled worker") would be
   fabricated data under golden rule 2.
 
+## Account / user-data features (2026-11-20)
+
+Phases 1–5 are additive and client-side. They do **not** change the static
+architecture, the public URLs or the Google-only sign-in policy.
+
+- **Auth stays Google-only.** `src/lib/auth-client.ts` is dynamically imported by
+  `/profile/` and the account pages. Public config is emitted by
+  `src/components/AccountBootstrap.astro` only when all four `PUBLIC_FIREBASE_*`
+  values exist; no service-account key or private secret belongs in `src/`.
+- **Per-user data interface.** `src/lib/user-store.ts` is the only place that
+  reads or writes user records. `LocalUserStore` is active by default
+  (`fiwfh_user_<uid>`, browser-local, no cross-device claim); `FirestoreUserStore`
+  is constructed only when `PUBLIC_FIREBASE_USE_FIRESTORE=true`. Callers must pass
+  a real Firebase UID — a cached UID only triggers verification, never grants
+  access, and stored JSON can never override the authenticated UID. `load()`
+  returns `{ record, warning }`: a corrupt payload is backed up once under
+  `fiwfh_user_<uid>_corrupt` and reported, never silently replaced; failed writes
+  throw typed `UserDataError`s and leave the previous value intact. Client-side
+  `validateUserRecordForFirestore()` mirrors `firestore.rules`.
+- **No automatic storage migration.** Browser-local data is not copied to
+  Firestore when the flag is enabled; that could overwrite newer data on another
+  device. Re-saving preferences is the safe reconciliation path.
+- **Firestore rules are not published.** `firestore.rules` is owner-review
+  material: a user may touch only `/users/{their own uid}`, collection listing
+  and every other path are denied, document IDs and allowed fields are checked.
+  Do not publish rules, create a database or enable the flag yourself. Emulator
+  rules tests are **not** included: the repo has no firebase-tools or Java, and
+  adding either is out of scope. Static validation lives in
+  `tests/user-features.test.mjs`.
+- **Alerts have a provider-neutral seam.** `src/lib/notifications.ts` defines
+  `NotificationProvider`, a payload with a UID-scoped idempotency key,
+  preference matching, bounded retries, status tracking and a no-provider skip.
+  With no provider, nothing is sent and nothing is reported as delivered.
+- **Community config is data-only.** `validateCommunityChannels()` rejects bad
+  hosts, duplicate ids and missing bilingual copy; `communityJoinUrl()` returns
+  `null` unless a real invite exists, so no Join button can appear by accident.
+- **Career Readiness validates input.** At least one target occupation is
+  required, fields are capped at 4000 characters, and verified/unknown states
+  are visible text, not only a data attribute.
+- **Saved Jobs and Favorites are separate lists** (`src/scripts/job-actions.ts`).
+  A failed save shows an error toast; a signed-out click asks for sign-in and
+  never reports success. Empty/expired states are derived from real job records.
+- **Alerts save preferences only.** No provider exists and no notification is
+  generated. `recordNotificationOnce()` is the single duplicate-safe append
+  point for a future delivery integration — never fabricate a notification to
+  make a UI look successful.
+- **Community URLs stay `null`** in `src/data/community.ts` until the owner
+  supplies genuine `wa.me` / `chat.whatsapp.com` / `t.me` invites; tests reject
+  every other host.
+- **Career Readiness compares evidence only.** `src/lib/career-readiness.ts`
+  reports verified / unknown / not-verified states with source links. No score,
+  no eligible/ineligible label, no visa or sponsorship inference. Only
+  occupations actually present in the verified registry can be analysed.
+- All five account routes are `noindex`, excluded from the sitemap, and verified
+  by `tests/user-features.test.mjs` and `npm run qa:account`. Full state and
+  owner setup: `docs/PHASES_1_5_FINAL_COMPLETION_REPORT.md` and
+  `docs/USER_DATA_SETUP.md`.
+
 ## Where the detail lives
 
 - `docs/AI_CONTEXT.md` — verified current-state context for a new session.
@@ -332,6 +429,20 @@ instead of trusting them.
   what was built, what was verified, what is still open.
 - `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,
   Vercel variables, and the exact steps to verify a real sign-in.
+- `docs/USER_DATA_SETUP.md` — storage adapters, the Firestore flag and the
+  owner's external setup steps for persistence, alerts and community links.
+- `docs/OWNER_SETUP_GUIDE.md` — the single ordered checklist for the owner's
+  future external actions (nothing to do now).
+- `docs/PHASES_1_5_FINAL_COMPLETION_REPORT.md` — the earlier 2026-11-20 audit.
+- `docs/PHASES_1_5_PRE_OWNER_ACTION_COMPLETION_REPORT.md` — the current measured
+  audit, status labels, QA results and the owner-action checklist.
+- `docs/FIRESTORE_RULES_CLI_WORKFLOW.md` — rules-only Firebase CLI workflow
+  (project `fiwfh-e4486`, `(default)` database); rules were published 2026-11-21.
+- `docs/ACCOUNT_OWNER_VISIBILITY.md` — where registered users and their
+  Firestore document (`users/{uid}`) appear in the Firebase Console.
+- `docs/GA4_SETUP.md` — GA4 property `G-MH119HFP8F`, single `gtag.js` tag in
+  `MainLayout`, private-page exclusion, privacy defaults and owner verification.
+  Analytics is off in preview builds; no consent banner was added.
 - `docs/TECHNICAL_LIMITATIONS.md` — the standing gaps (hero image, country
   imagery, CSP, device testing, unverified routes).
 - `docs/THEME_AND_LANGUAGES_BN.md` — how dark mode and language requirements work.

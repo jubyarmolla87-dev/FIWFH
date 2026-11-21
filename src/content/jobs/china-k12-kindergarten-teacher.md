@@ -20,6 +20,7 @@ salaryMin: 26000
 salaryMax: 32000
 currency: CNY
 salaryPeriod: month
+salaryEvidence: 'Salary Range : 26000 - 32000 CNY /Month (eChinacities 1355126065, opened 2026-11-19)'
 applicationUrl: "https://jobs.echinacities.com/jobchapter/1355126065"
 internationalApplicants: restricted
 internationalEvidence: "\"English native speakers with above 1 year Kindergarten Homeroom Teacher exp in China\""

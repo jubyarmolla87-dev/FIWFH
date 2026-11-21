@@ -19,9 +19,10 @@ employerName: "Club Med"
 salaryMin: 25286.52
 currency: EUR
 salaryPeriod: year
+salaryEvidence: 'RAL (14 mensilita): 25 286,52 EUR (Club Med 13876488128, opened 2026-11-19)'
 applicationUrl: "https://www.clubmedjobs.com/en/job/italy/sous-chef-di-cucina-m-f/2746/13876488128"
-internationalApplicants: open
-internationalEvidence: "\"oltre 110 nazionalità e culture diverse\" / \"Lingue: Inglese obbligatorio\" (110+ nationalities, English mandatory)"
+internationalApplicants: unknown
+internationalEvidence: 'DOWNGRADED 2026-11-19: the prior open label rested on language, diversity or equal-opportunity wording rather than an explicit applicant-eligibility statement. Original quote retained in docs/job-research/.'
 bangladeshEligible: unknown
 visaSupport: not-stated
 experienceLevel: mid

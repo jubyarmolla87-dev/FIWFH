@@ -20,6 +20,7 @@ salaryMin: 8000
 salaryMax: 12000
 currency: MVR
 salaryPeriod: month
+salaryEvidence: 'Salary: MVR 8,000-12,000 per month, depending on experience; JSON-LD baseSalary minValue 8000 maxValue 12000 unitText MONTH (career-maldives 91853, opened 2026-11-19)'
 applicationUrl: "https://career-maldives.com/job/91853/digital-marketing-content-creator/"
 internationalApplicants: unknown
 bangladeshEligible: unknown

@@ -54,4 +54,7 @@ export const MISSING_FIREBASE_KEYS: string[] = REQUIRED.filter((key) => !config[
 
 export const FIREBASE_CONFIGURED = MISSING_FIREBASE_KEYS.length === 0;
 
+/** Optional persistent store. False unless the owner enables it in Firebase. */
+export const USE_FIRESTORE = read('PUBLIC_FIREBASE_USE_FIRESTORE') === 'true';
+
 export const FIREBASE_CONFIG: FirebaseWebConfig | null = FIREBASE_CONFIGURED ? config : null;

@@ -13,18 +13,48 @@
  */
 import { chromium, firefox, webkit } from 'playwright';
 import { readdir, readFile } from 'node:fs/promises';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { addDays, dateInZone, daysBetween } from '../src/utils/dates.ts';
+import { OPERATIONAL_TIMEZONE, REVIEW_INTERVAL_DAYS } from '../src/utils/policy.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+
+/** Only jobs that are actually built today count; expired ones are hidden. */
 async function publishedInCountry(country) {
   const dir = path.join(ROOT, 'src', 'content', 'jobs');
   const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
+  const today = dateInZone(OPERATIONAL_TIMEZONE);
+  const field = (name) => (fm) => (fm.match(new RegExp('^' + name + ':\\s*"?(\\d{4}-\\d{2}-\\d{2})"?', 'm')) ?? [])[1];
+  const deadlineOf = field('deadline');
+  const verifiedOf = field('lastVerifiedAt');
   let count = 0;
   for (const file of files) {
     const fm = (await readFile(path.join(dir, file), 'utf8')).split('---')[1] ?? '';
-    if (/^status:\s*published\s*$/m.test(fm) && new RegExp('^country:\\s*' + country + '\\s*$', 'm').test(fm)) count++;
+    if (!/^status:\s*published\s*$/m.test(fm)) continue;
+    if (!new RegExp('^country:\\s*' + country + '\\s*$', 'm').test(fm)) continue;
+    const deadline = deadlineOf(fm);
+    const verified = verifiedOf(fm);
+    const review = (fm.match(/^reviewDueAt:\s*"?(\d{4}-\d{2}-\d{2})"?/m) ?? [])[1]
+      ?? (verified ? addDays(verified, REVIEW_INTERVAL_DAYS) : undefined);
+    if (deadline && daysBetween(today, deadline) < 0) continue;
+    if (review && daysBetween(today, review) < 0) continue;
+    count += 1;
   }
   return count;
+}
+
+/** A real job page that exists in this build, never a hardcoded expired slug. */
+function builtJobRoute() {
+  const dir = path.join(DIST, 'jobs');
+  if (!existsSync(dir)) return '/jobs/';
+  const slug = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('demo-') && !entry.name.startsWith('_'))
+    .filter((entry) => existsSync(path.join(dir, entry.name, 'index.html')))
+    .map((entry) => entry.name)
+    .sort()[0];
+  return slug ? `/jobs/${slug}/` : '/jobs/';
 }
 
 const argBase = process.argv.indexOf('--base');
@@ -36,7 +66,7 @@ const ROUTES = [
   ['/jobs/', 'jobs · en'],
   ['/jobs/?language=de', 'jobs · filtered'],
   ['/bn/jobs/', 'jobs · bn'],
-  ['/jobs/demo-caregiver-germany/', 'job detail'],
+  [builtJobRoute(), 'job detail'],
   ['/countries/germany/', 'country'],
   ['/countries/germany/routes/ausbildung/', 'work route'],
   ['/bn/countries/canada/routes/tfwp/', 'work route · bn'],

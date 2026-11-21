@@ -159,14 +159,15 @@ export const STATIC_PAGES: StaticPage[] = [
     titleEn: 'Privacy Policy',
     descriptionBn: 'FIWFH কী তথ্য সংগ্রহ করে, কী করে না এবং আপনার তথ্য কীভাবে ব্যবহৃত হয়।',
     descriptionEn: 'What data FIWFH collects, what it does not collect, and how your information is used.',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-11-19',
     bodyBn: `
 <h2>১. সংক্ষেপে</h2>
-<p>FIWFH-তে কোনো অ্যাকাউন্ট নেই, লগইন নেই। আমরা পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা সিভি সংগ্রহ করি না। আমরা কোনো কুকি দিয়ে আপনাকে ট্র্যাক করি না।</p>
+<p>FIWFH-তে কোনো পাসওয়ার্ড-ভিত্তিক অ্যাকাউন্ট নেই। /profile/ পেজে শুধু Google দিয়ে সাইন-ইন করা যায়; এতে চাকরি সেভ করা, পছন্দের তালিকা, ড্যাশবোর্ড, পছন্দের দেশ ও পেশা এবং ক্যারিয়ার প্রস্তুতির তথ্য নিজের জন্য রাখা যায়। Google আমাদের আপনার নাম, ইমেইল ঠিকানা ও প্রোফাইল ছবি দেয়। আপনার ব্যক্তিগত তথ্য Firebase Authentication-এ থাকে এবং Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে (/users/{UID}) সংরক্ষিত হয়—অন্য ব্যবহারকারী সেটি দেখতে বা বদলাতে পারে না। এই তথ্য বিজ্ঞাপন বা বিশ্লেষণে পাঠানো হয় না। আমরা পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা সিভি সংগ্রহ করি না।</p>
 
 <h2>২. আমরা যা সংগ্রহ করি না</h2>
 <ul>
-  <li>নাম, ঠিকানা বা ফোন নম্বর (যোগাযোগ ফর্মে আপনি নিজে না দিলে)</li>
+  <li>ঠিকানা বা ফোন নম্বর (যোগাযোগ ফর্মে আপনি নিজে না দিলে)</li>
+  <li>নাম বা ইমেইল — শুধু তখনই পাই, যদি আপনি Google দিয়ে সাইন-ইন করেন বা নিজে ইমেইল করেন</li>
   <li>পাসপোর্ট বা জাতীয় পরিচয়পত্রের তথ্য</li>
   <li>ব্যাংক বা মোবাইল ব্যাংকিং তথ্য</li>
   <li>সিভি বা ছবি</li>
@@ -177,7 +178,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>যোগাযোগ বা রিপোর্ট করতে আপনি হয় ইমেইল করতে পারেন, নয়তো ফর্ম ব্যবহার করতে পারেন। ফর্মটি তৃতীয় পক্ষের সেবা (যেমন Google Forms) দিয়ে পরিচালিত হতে পারে। সেক্ষেত্রে আপনার দেওয়া তথ্য সেই সেবা প্রদানকারীর নিজস্ব প্রাইভেসি নীতির অধীনে সংরক্ষিত হয়। ফর্মে অপ্রয়োজনীয় ব্যক্তিগত তথ্য দেবেন না।</p>
 
 <h2>৪. বিশ্লেষণ (analytics)</h2>
-<p>সাইটটি কতজন ব্যবহার করছেন তা বোঝার জন্য আমরা কুকি-মুক্ত বিশ্লেষণ ব্যবহার করতে পারি, যা ব্যক্তিগতভাবে শনাক্তযোগ্য তথ্য সংগ্রহ করে না। বর্তমানে কোনো তৃতীয় পক্ষের বিজ্ঞাপন বা ট্র্যাকিং স্ক্রিপ্ট নেই।</p>
+<p>সাইটটি কতজন ব্যবহার করছেন তা বোঝার জন্য আমরা Google Analytics 4 (G-MH119HFP8F) ব্যবহার করি। ট্যাগটি শুধু পাবলিক পেজে একবার লোড হয়; প্রোফাইল, ড্যাশবোর্ড, সংরক্ষিত চাকরি, পছন্দ, অ্যালার্ট ও ক্যারিয়ার প্রস্তুতির মতো ব্যক্তিগত পেজে এটি লোড হয় না। আমরা GA4-এ সংরক্ষণ (storage) বন্ধ রেখেছি, Google সিগন্যাল ও বিজ্ঞাপন-ব্যক্তিগতকরণ সিগন্যাল পাঠাই না, এবং কোনো ইমেইল, নাম, UID, অ্যাকাউন্ট তথ্য বা ফর্মের তথ্য পাঠাই না। কোনো কাস্টম ইভেন্ট বা কনভার্জন ট্র্যাকিং সেট করা নেই। ঐচ্ছিক কুকি-মুক্ত Cloudflare Web Analytics beacon-ও থাকতে পারে; সেটিও শুধু ট্র্যাফিক পরিমাপ করে।</p>
 
 <h2>৫. বাহ্যিক লিংক</h2>
 <p>চাকরির “আবেদন করুন” বাটনে ক্লিক করলে আপনি মূল সোর্সের ওয়েবসাইটে চলে যাবেন। সেখানে আপনার তথ্য কীভাবে ব্যবহৃত হয়, তা সেই সাইটের নীতিতে নির্ধারিত। আমরা সেই তথ্য পাই না।</p>
@@ -193,11 +194,12 @@ export const STATIC_PAGES: StaticPage[] = [
 `,
     bodyEn: `
 <h2>1. In short</h2>
-<p>FIWFH has no accounts and no login. We do not collect passports, national ID cards, bank details or CVs, and we do not use tracking cookies.</p>
+<p>FIWFH has no password account. /profile/ offers Google sign-in only. It lets you save jobs, keep a separate favourites list, use a dashboard, store preferred countries and occupations, and keep career-readiness information. Google provides your display name, email address and profile picture. Your identity is held in Firebase Authentication; the data you save is stored in Cloud Firestore only under your own UID (/users/{UID}) and cannot be read or changed by another user. None of it is sent to advertising or analytics. We do not collect passports, national ID cards, bank details or CVs.</p>
 
 <h2>2. What we do not collect</h2>
 <ul>
-  <li>Your name, address or phone number (unless you choose to send it)</li>
+  <li>Your address or phone number (unless you choose to send it)</li>
+  <li>Your name or email — only if you sign in with Google or email us yourself</li>
   <li>Passport or national ID information</li>
   <li>Bank or mobile banking details</li>
   <li>CVs or photographs</li>
@@ -208,7 +210,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>You can contact us by email or by using a form. The form may be hosted by a third-party service (for example Google Forms). In that case the information you submit is stored under that provider’s own privacy policy. Do not submit unnecessary personal information.</p>
 
 <h2>4. Analytics</h2>
-<p>We may use cookie-free analytics to understand how many people use the site. It does not collect personally identifying information. There are currently no third-party advertising or tracking scripts.</p>
+<p>We use Google Analytics 4 (G-MH119HFP8F) to understand how many people use the site. The tag loads once on public pages only; it is never loaded on private account pages (profile, dashboard, saved jobs, favourites, preferences, alerts and career readiness). Storage is disabled, Google signals and ad-personalisation signals are off, and we send no email address, name, Firebase UID, account data or form input. No custom events or conversion tracking are configured. An optional cookie-free Cloudflare Web Analytics beacon may also be present; it measures traffic only.</p>
 
 <h2>5. External links</h2>
 <p>Clicking “Apply at original source” takes you to another website. How your information is handled there is governed by that site’s policy. We do not receive it.</p>

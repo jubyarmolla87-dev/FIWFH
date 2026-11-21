@@ -20,6 +20,7 @@ salaryMin: 16
 salaryMax: 18
 currency: EUR
 salaryPeriod: hour
+salaryEvidence: 'baseSalary EUR HOUR minValue 16 maxValue 18 (Arbeitsagentur 12122-981854139-S, opened 2026-11-19)'
 applicationUrl: "https://www.arbeitsagentur.de/jobsuche/jobdetail/12122-981854139-S"
 internationalApplicants: restricted
 internationalEvidence: "\"eine gültige Arbeitserlaubnis ist erforderlich\" (a valid work permit is required)"

@@ -56,6 +56,9 @@ const jobSchema = z
     title: localizedText,
     originalTitle: z.string().optional(),
     occupation: localizedText,
+    /** Optional, evidence-backed link to the global occupation registry. */
+    occupationId: z.string().optional(),
+    mappingEvidence: z.string().optional(),
     sector: z.string(),
     /* The enum is derived from the region registry, so adding a region there
        cannot leave the job schema behind. */
@@ -172,6 +175,22 @@ const jobSchema = z
     workCategory: z.string().optional(),
     documents: z.array(localizedText).default([]),
     applicationUrl: z.string().url().optional(),
+    /** Original wording that supports the advertised salary figure. */
+    salaryEvidence: z.string().optional(),
+    /** What the application URL actually is. Never auto-promoted to a direct
+     * application link by the UI — see utils/application-destinations.ts. */
+    applicationDestinationType: z
+      .enum([
+        'direct-employer-vacancy',
+        'employer-career-page',
+        'verified-third-party',
+        'aggregator-listing',
+        'news-or-article',
+        'source-only',
+        'broken-or-expired',
+      ])
+      .default('source-only'),
+    applicationUrlCheckedAt: isoDate.optional(),
     applicationNote: localizedText.optional(),
     deadline: isoDate.optional(),
     /** Set when the employer has closed the vacancy; never shown as active. */
@@ -201,6 +220,20 @@ const jobSchema = z
     demo: z.boolean().default(false),
   })
   .superRefine((job, ctx) => {
+    if (job.occupationId && !job.mappingEvidence) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['mappingEvidence'],
+        message: 'occupationId requires a mappingEvidence quote from the job source',
+      });
+    }
+    if (job.demo && job.occupationId) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['occupationId'],
+        message: 'a demo record cannot be mapped to an occupation',
+      });
+    }
     // Eligibility and visa claims are statements about the source, so each
     // affirmative/restrictive value must quote the evidence it came from.
     if (

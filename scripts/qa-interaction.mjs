@@ -21,6 +21,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { LANGUAGES } from '../src/data/languages.ts';
+import { addDays, dateInZone, daysBetween } from '../src/utils/dates.ts';
+import { OPERATIONAL_TIMEZONE, REVIEW_INTERVAL_DAYS } from '../src/utils/policy.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -33,12 +35,27 @@ async function publishedCounts() {
   const dir = path.join(ROOT, 'src', 'content', 'jobs');
   const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
   const stats = { published: 0, real: 0, byCountry: {} };
+  const today = dateInZone(OPERATIONAL_TIMEZONE);
+  const dateField = (name) => (fm) => (fm.match(new RegExp(`^${name}:\\s*"?(\\d{4}-\\d{2}-\\d{2})"?`, 'm')) ?? [])[1];
+  const deadlineOf = dateField('deadline');
+  const reviewOf = dateField('reviewDueAt');
+  const verifiedOf = dateField('lastVerifiedAt');
   for (const file of files) {
     const fm = (await readFile(path.join(dir, file), 'utf8')).split('---')[1] ?? '';
     if (!/^status:\s*published\s*$/m.test(fm)) continue;
     stats.published += 1;
     const isDemo = /^demo:\s*true\s*$/m.test(fm);
-    if (!isDemo) stats.real += 1;
+    if (isDemo) continue;
+
+    // The site hides jobs past their deadline or review window. Expected counts
+    // must follow that policy instead of freezing a number from an earlier day.
+    const deadline = deadlineOf(fm);
+    const lastVerified = verifiedOf(fm);
+    const review = reviewOf(fm) ?? (lastVerified ? addDays(lastVerified, REVIEW_INTERVAL_DAYS) : undefined);
+    if (deadline && daysBetween(today, deadline) < 0) continue;
+    if (review && daysBetween(today, review) < 0) continue;
+
+    stats.real += 1;
     const country = (fm.match(/^country:\s*(\S+)/m) ?? [])[1];
     if (country) stats.byCountry[country] = (stats.byCountry[country] ?? 0) + 1;
   }
@@ -243,8 +260,8 @@ async function filterChecks(browser) {
   const jaCount = await resultCount(page);
   const jaCards = await visibleCards(page);
   check(
-    'filtering by Japanese leaves exactly one job',
-    jaCount === 1 && jaCards === 1,
+    'filtering by Japanese honestly shows no real job (language data was demo-only)',
+    jaCount === 0 && jaCards === 0,
     `count=${jaCount} cards=${jaCards}`,
   );
   check(
@@ -261,8 +278,8 @@ async function filterChecks(browser) {
     els.map((e) => e.dataset.languages),
   );
   check(
-    'the visible card really lists Japanese',
-    jaCardLanguages.length === 1 && jaCardLanguages[0].split(' ').includes('ja'),
+    'no card falsely claims Japanese after demo removal',
+    jaCardLanguages.length === 0,
     jaCardLanguages.join(' | '),
   );
 
@@ -285,8 +302,8 @@ async function filterChecks(browser) {
   const deLabel = (await page.textContent('[data-language-chip-text]'))?.trim();
   const deCount = await visibleCards(page);
   check(
-    'a direct ?language=de visit is pre-filtered',
-    deSelected === 'de' && deCount === 1,
+    'a direct ?language=de visit is pre-filtered with no matching real job',
+    deSelected === 'de' && deCount === 0,
     `${deSelected} ${deCount}`,
   );
   check(
@@ -299,13 +316,13 @@ async function filterChecks(browser) {
   await page.goto(`${BASE}/bn/jobs/`, { waitUntil: 'load' });
   check('12 demo jobs render before filtering (bn)', (await visibleCards(page)) === 12);
   await pickJobLanguage(page, 'ja');
-  check('Bengali filter by Japanese leaves one job', (await visibleCards(page)) === 1);
+  check('Bengali filter by Japanese shows no real job', (await visibleCards(page)) === 0);
   const bnCountLabel = await page.evaluate(
     () => document.querySelector('[data-result-count]')?.textContent ?? '',
   );
   check(
     'the Bengali result counter reads in Bengali',
-    bnCountLabel.trim().startsWith('ফলাফল') && bnCountLabel.includes('1'),
+    bnCountLabel.trim().startsWith('ফলাফল') && bnCountLabel.includes('0'),
     bnCountLabel,
   );
 
@@ -455,8 +472,8 @@ async function menuChecks(browser) {
   await pickJobLanguage(page, 'ja');
   const landedJobs = await page.evaluate(() => location.pathname + location.search);
   check(
-    'choosing Japanese opens the filtered job directory',
-    landedJobs === '/jobs/?language=ja' && (await visibleCards(page)) === 1,
+    'choosing Japanese opens the filtered job directory with an honest empty result',
+    landedJobs === '/jobs/?language=ja' && (await visibleCards(page)) === 0,
     `${landedJobs} cards=${await visibleCards(page)}`,
   );
 
@@ -480,7 +497,8 @@ async function jobFilterChecks(browser) {
   const total = await page.evaluate(
     () => document.querySelectorAll('[data-job-card]').length,
   );
-  check('the directory holds every published listing', total === stats.published, `${total} vs ${stats.published}`);
+  // Demo fixtures are no longer public, so only real published records appear.
+  check('the directory holds every published real listing', total === stats.real, `${total} vs ${stats.real}`);
   check('the unfiltered counter matches the listings', (await resultCount(page)) === total);
 
   /* --- country ---------------------------------------------------------- */

@@ -19,10 +19,11 @@ employerName: "Industri Rekruttering AS"
 salaryMin: 300
 currency: NOK
 salaryPeriod: hour
+salaryEvidence: 'Pay of NOK 300 per hour (arbeidsplassen.no, opened 2026-11-19)'
 deadline: 2026-12-07
 applicationUrl: "https://arbeidsplassen.no/stillinger/stilling/ab27ac51-3b2c-47b8-bf85-2f46b1f95c43"
-internationalApplicants: open
-internationalEvidence: "\"You can communicate in English or Norwegian\""
+internationalApplicants: unknown
+internationalEvidence: 'DOWNGRADED 2026-11-19: the prior open label rested on language, diversity or equal-opportunity wording rather than an explicit applicant-eligibility statement. Original quote retained in docs/job-research/.'
 bangladeshEligible: unknown
 visaSupport: not-stated
 experienceLevel: mid

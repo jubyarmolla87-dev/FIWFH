@@ -1,0 +1,100 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getOccupation } from '../data/occupations.ts';
+import { getCountry } from '../data/countries.ts';
+import { getWorkRoute } from '../data/work-routes.ts';
+import { getCountryOccupation } from '../data/country-occupations.ts';
+import { deriveClaimSet } from '../data/evidence.ts';
+import { REVIEW_POLICIES } from '../data/review-policies.ts';
+
+interface Props { lang: Lang; countryId: string; occupationId: string }
+const { lang, countryId, occupationId } = Astro.props;
+const profile = getCountryOccupation(countryId, occupationId)!;
+const occupation = getOccupation(occupationId)!;
+const country = getCountry(countryId);
+const route = profile.workRouteId ? getWorkRoute(profile.workRouteId) : undefined;
+const title = `${lang === 'en' ? occupation.name.en : occupation.name.bn} — ${country?.nameEn ?? countryId}`;
+const today = new Date().toISOString().slice(0, 10);
+const breadcrumbItems = [
+  { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+  { label: country?.nameEn ?? countryId, href: localePath(lang, `countries/${countryId}`) },
+  { label: lang === 'en' ? 'Occupations' : 'পেশা', href: localePath(lang, 'occupations') },
+  { label: lang === 'en' ? occupation.name.en : occupation.name.bn },
+];
+
+function display(v: unknown): string {
+  if (v === null || v === undefined) return '';
+  if (Array.isArray(v)) return v.map(display).join(', ');
+  if (typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    if (typeof o.bn === 'string' && typeof o.en === 'string') {
+      return lang === 'en' ? o.en : o.bn;
+    }
+    if (typeof o.code === 'string' && typeof o.level === 'string') {
+      return `${o.code} (${o.level})`;
+    }
+    return JSON.stringify(o);
+  }
+  return String(v);
+}
+
+const fields = [
+  { key: 'routeApplicability', label: lang === 'en' ? 'Route applicability' : 'রুট প্রযোজ্যতা', field: profile.routeApplicability },
+  { key: 'qualifications', label: lang === 'en' ? 'Qualifications' : 'যোগ্যতা', field: profile.qualifications },
+  { key: 'experience', label: lang === 'en' ? 'Experience' : 'অভিজ্ঞতা', field: profile.experience },
+  { key: 'language', label: lang === 'en' ? 'Language' : 'ভাষা', field: profile.language },
+  { key: 'licensing', label: lang === 'en' ? 'Licensing' : 'লাইসেন্সিং', field: profile.licensing },
+  { key: 'visaNote', label: lang === 'en' ? 'Visa note' : 'ভিসা নোট', field: profile.visaNote },
+  { key: 'internationalApplicants', label: lang === 'en' ? 'International applicants' : 'আন্তর্জাতিক আবেদনকারী', field: profile.internationalApplicants },
+  { key: 'sponsorship', label: lang === 'en' ? 'Sponsorship' : 'স্পনসরশিপ', field: profile.sponsorship },
+  { key: 'applicationProcess', label: lang === 'en' ? 'Application process' : 'আবেদন প্রক্রিয়া', field: profile.applicationProcess },
+].filter((f) => f.field && ['verified', 'corroborated'].includes(
+  deriveClaimSet(f.field.evidence, REVIEW_POLICIES[f.field.policyId], today),
+));
+---
+
+<MainLayout lang={lang} path={`countries/${countryId}/occupations/${occupationId}`} title={title} breadcrumbItems={breadcrumbItems}>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbItems} />
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Country-specific occupation' : 'দেশভিত্তিক পেশা'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">
+        {lang === 'en'
+          ? 'Only facts with country-specific evidence are shown. Fields without evidence are not published.'
+          : 'শুধু দেশভিত্তিক প্রমাণসহ তথ্য দেখানো হয়। প্রমাণহীন ক্ষেত্র প্রকাশ করা হয় না।'}
+      </p>
+    </div>
+
+    {fields.map((f) => (
+      <section class="card">
+        <h2>{f.label}</h2>
+        <p>{display(f.field!.value)}</p>
+        <ul>
+          {f.field!.evidence.refs.map((r) => (
+            <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.covers}</a> <span class="muted">({r.accessedAt})</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    {route && (
+      <section class="card">
+        <h2>{lang === 'en' ? 'Related work route' : 'সংশ্লিষ্ট কর্মপথ'}</h2>
+        <a href={localePath(lang, `countries/${countryId}/routes/${route.slug}`)}>
+          {lang === 'en' ? route.name.en : route.name.bn}
+        </a>
+        <p class="muted">{lang === 'en' ? 'Route facts stay on the route page and are not copied here.' : 'রুটের তথ্য রুট পেজেই থাকে, এখানে কপি করা হয় না।'}</p>
+      </section>
+    )}
+
+    <section class="card">
+      <h2>{lang === 'en' ? 'Verified jobs for this country' : 'এই দেশের যাচাইকৃত চাকরি'}</h2>
+      <a href={localePath(lang, `jobs/?country=${countryId}`)}>{lang === 'en' ? 'Browse jobs' : 'চাকরি দেখুন'}</a>
+    </section>
+  </div>
+</MainLayout>

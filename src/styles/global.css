@@ -2432,6 +2432,21 @@ a.chip:hover {
   font-weight: 700;
 }
 
+.job-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.job-user-btn[data-state="on"] {
+  background: var(--d2-blue-50);
+  border-color: var(--d2-blue);
+  color: var(--d2-blue-700);
+}
+
+.account-job { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; }
+.account-job a { font-weight: 700; }
+
 .deadline-chip {
   font-size: 0.76rem;
   color: var(--muted);

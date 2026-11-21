@@ -1,0 +1,104 @@
+---
+/**
+ * One place for the public Firebase config and bilingual account strings.
+ * The config contains public Web App identifiers only, never a secret.
+ */
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { FIREBASE_CONFIG, FIREBASE_CONFIGURED } from '../lib/firebase-config.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const strings: Record<string, string> = {
+  'signing-in': t(lang, 'auth.signingIn'),
+  'signing-out': t(lang, 'auth.signingOut'),
+  'signed-in-label': t(lang, 'auth.signedIn'),
+  'signed-out-label': t(lang, 'auth.signedOut'),
+  'popup-blocked': t(lang, 'auth.errPopupBlocked'),
+  'popup-closed': t(lang, 'auth.errPopupClosed'),
+  'unauthorized-domain': t(lang, 'auth.errUnauthorizedDomain'),
+  'operation-not-allowed': t(lang, 'auth.errOperationNotAllowed'),
+  network: t(lang, 'auth.errNetwork'),
+  'too-many-requests': t(lang, 'auth.errTooManyRequests'),
+  unknown: t(lang, 'auth.errUnknown'),
+  'sign-in-required': t(lang, 'user.signInRequired'),
+  save: t(lang, 'user.save'),
+  saved: t(lang, 'user.saved'),
+  saving: t(lang, 'user.saving'),
+  'saved-ok': t(lang, 'user.savedOk'),
+  'unsaved-ok': t(lang, 'user.unsavedOk'),
+  favorite: t(lang, 'user.favorite'),
+  favorited: t(lang, 'user.favorited'),
+  'favorite-ok': t(lang, 'user.favoriteOk'),
+  'unfavorite-ok': t(lang, 'user.unfavoriteOk'),
+  error: t(lang, 'user.error'),
+  checking: t(lang, 'user.checking'),
+  'no-access': t(lang, 'user.noAccess'),
+  'sign-in-link': t(lang, 'user.signInLink'),
+  'empty-saved': t(lang, 'user.emptySaved'),
+  'empty-favorites': t(lang, 'user.emptyFavorites'),
+  available: t(lang, 'user.available'),
+  unavailable: t(lang, 'user.unavailable'),
+  expired: t(lang, 'user.expired'),
+  dashboard: t(lang, 'user.dashboard'),
+  'saved-jobs': t(lang, 'user.savedJobs'),
+  favorites: t(lang, 'user.favorites'),
+  alerts: t(lang, 'user.alerts'),
+  career: t(lang, 'user.career'),
+  settings: t(lang, 'user.settings'),
+  'sign-out': t(lang, 'user.signOut'),
+  account: t(lang, 'user.account'),
+  'profile-summary': t(lang, 'user.profileSummary'),
+  'pref-countries': t(lang, 'user.prefCountries'),
+  'pref-occupations': t(lang, 'user.prefOccupations'),
+  'pref-categories': t(lang, 'user.prefCategories'),
+  'save-prefs': t(lang, 'user.savePrefs'),
+  'prefs-saved': t(lang, 'user.prefsSaved'),
+  'alerts-enable': t(lang, 'user.alertsEnableLabel'),
+  'alerts-help': t(lang, 'user.alertsHelp'),
+  'notif-empty': t(lang, 'user.notifEmpty'),
+  'notif-history': t(lang, 'user.notifHistory'),
+  'notif-no-delivery': t(lang, 'user.notifNoDelivery'),
+  'career-title': t(lang, 'user.careerTitle'),
+  'career-intro': t(lang, 'user.careerIntro'),
+  edu: t(lang, 'user.edu'),
+  qual: t(lang, 'user.qual'),
+  exp: t(lang, 'user.exp'),
+  skills: t(lang, 'user.skills'),
+  lang: t(lang, 'user.lang'),
+  licenses: t(lang, 'user.licenses'),
+  'target-countries': t(lang, 'user.targetCountries'),
+  'target-occupations': t(lang, 'user.targetOccupations'),
+  'save-career': t(lang, 'user.saveCareer'),
+  'career-saved': t(lang, 'user.careerSaved'),
+  'career-report': t(lang, 'user.careerReport'),
+  matched: t(lang, 'user.matched'),
+  gaps: t(lang, 'user.gaps'),
+  'user-unknown': t(lang, 'user.unknown'),
+  'not-verified': t(lang, 'user.notVerified'),
+  evidence: t(lang, 'user.evidence'),
+  'no-guarantee': t(lang, 'user.noGuarantee'),
+  'need-sign-in': t(lang, 'user.needSignIn'),
+  'no-evidence': t(lang, 'user.noEvidence'),
+  'report-empty': t(lang, 'user.reportEmpty'),
+  'user-provided': t(lang, 'user.userProvided'),
+  'official-requirement': t(lang, 'user.officialRequirement'),
+  'alerts-off': t(lang, 'user.alertsOff'),
+  'alerts-on-no-delivery': t(lang, 'user.alertsOnNoDelivery'),
+  'storage-cloud': t(lang, 'user.storageCloud'),
+  'storage-local': t(lang, 'user.storageLocal'),
+  'storage-migrated': t(lang, 'user.storageMigrated'),
+  'site-language-note': t(lang, 'user.siteLanguageNote'),
+  'saved-short': t(lang, 'user.savedOkShort'),
+  'removed-short': t(lang, 'user.savedRemovedShort'),
+  'data-corrupt': t(lang, 'user.dataCorrupt'),
+  'select-occupation': t(lang, 'user.selectOccupation'),
+  'text-too-long': t(lang, 'user.textTooLong'),
+};
+---
+
+{FIREBASE_CONFIGURED && FIREBASE_CONFIG && (
+  <script type="application/json" id="auth-config" set:html={JSON.stringify(FIREBASE_CONFIG).replace(/</g, '\\u003c')} />
+)}
+<script type="application/json" id="auth-strings" set:html={JSON.stringify(strings).replace(/</g, '\\u003c')} />

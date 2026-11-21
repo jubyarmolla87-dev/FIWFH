@@ -19,6 +19,7 @@ employerName: "Calgary Italian Bakery Ltd."
 salaryMin: 19.41
 currency: CAD
 salaryPeriod: hour
+salaryEvidence: 'Salary $19.41 HOUR hourly / 35 hours per week (Canada Job Bank 50456783, opened 2026-11-19)'
 deadline: 2026-11-25
 applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50456783"
 internationalApplicants: restricted

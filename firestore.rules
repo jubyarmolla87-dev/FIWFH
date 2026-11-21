@@ -1,0 +1,123 @@
+rules_version = '2';
+
+// Owner-review material for the optional per-user FIWFH data store.
+// STATUS: PUBLISHED 2026-11-21 to cloud.firestore for fiwfh-e4486 (default DB).
+// PUBLIC_FIREBASE_USE_FIRESTORE is still off in the deployed application.
+//
+// Scope rule: a function may only read variables that are in scope WHERE IT IS
+// DEFINED. Wildcards such as `userId` are bound in the nested `match /users/{userId}`
+// block, so every helper that needs it takes it as an explicit parameter.
+//
+// Firestore Rules cannot iterate list elements, so per-element types and
+// notification idempotency remain enforced client-side by
+// validateUserRecordForFirestore()/normalizeUserRecord() in src/lib/user-store.ts.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isUid(uid) {
+      return uid is string
+        && uid.size() >= 1
+        && uid.size() <= 128
+        && uid.matches('^[A-Za-z0-9_-]{1,128}$')
+        && !uid.matches('^__.*__$');
+    }
+
+    function signedInAs(userId) {
+      return isSignedIn() && isUid(userId) && request.auth.uid == userId;
+    }
+
+    function isIsoDate(value) {
+      return value is string
+        && value.size() >= 10
+        && value.size() <= 64
+        && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}');
+    }
+
+    function validStringList(list) {
+      return list is list && list.size() <= 500;
+    }
+
+    function validAlerts(alerts) {
+      return alerts is map
+        && alerts.keys().hasOnly(['enabled', 'countries', 'occupations', 'categories'])
+        && alerts.keys().hasAll(['enabled', 'countries', 'occupations', 'categories'])
+        && alerts.enabled is bool
+        && validStringList(alerts.countries)
+        && validStringList(alerts.occupations)
+        && validStringList(alerts.categories);
+    }
+
+    function validPreferences(preferences) {
+      return preferences is map
+        && preferences.keys().hasOnly(['countries', 'occupations', 'categories', 'alerts'])
+        && preferences.keys().hasAll(['countries', 'occupations', 'categories', 'alerts'])
+        && validStringList(preferences.countries)
+        && validStringList(preferences.occupations)
+        && validStringList(preferences.categories)
+        && validAlerts(preferences.alerts);
+    }
+
+    function validCareer(career) {
+      return career is map
+        && career.keys().hasOnly([
+             'education', 'qualifications', 'experience', 'skills',
+             'languages', 'licenses', 'targetCountries', 'targetOccupations',
+             'updatedAt'
+           ])
+        && career.keys().hasAll([
+             'education', 'qualifications', 'experience', 'skills',
+             'languages', 'licenses', 'targetCountries', 'targetOccupations'
+           ])
+        && career.education is string && career.education.size() <= 4000
+        && career.qualifications is string && career.qualifications.size() <= 4000
+        && career.experience is string && career.experience.size() <= 4000
+        && career.skills is string && career.skills.size() <= 4000
+        && career.languages is string && career.languages.size() <= 4000
+        && career.licenses is string && career.licenses.size() <= 4000
+        && validStringList(career.targetCountries)
+        && validStringList(career.targetOccupations)
+        && (!('updatedAt' in career.keys()) || isIsoDate(career.updatedAt));
+    }
+
+    function validNotifications(notifications) {
+      return notifications is list && notifications.size() <= 200;
+    }
+
+    // userId is an explicit parameter: it is NOT visible from this function's
+    // definition scope. Passing it is what makes the rules compile and what
+    // binds the document ID to the authenticated user on writes.
+    function validUser(userId) {
+      return request.resource.data.keys().hasOnly([
+               'uid', 'savedJobs', 'favoriteJobs', 'preferences',
+               'career', 'notifications', 'updatedAt'
+             ])
+        && request.resource.data.keys().hasAll([
+               'uid', 'savedJobs', 'favoriteJobs', 'preferences',
+               'career', 'notifications', 'updatedAt'
+             ])
+        && request.resource.data.uid == userId
+        && isUid(request.resource.data.uid)
+        && validStringList(request.resource.data.savedJobs)
+        && validStringList(request.resource.data.favoriteJobs)
+        && validPreferences(request.resource.data.preferences)
+        && validCareer(request.resource.data.career)
+        && validNotifications(request.resource.data.notifications)
+        && isIsoDate(request.resource.data.updatedAt);
+    }
+
+    match /users/{userId} {
+      // get, not read/list: a "list all users" query must never be possible.
+      allow get: if signedInAs(userId);
+      allow list: if false;
+      allow delete: if signedInAs(userId);
+      allow create, update: if signedInAs(userId) && validUser(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

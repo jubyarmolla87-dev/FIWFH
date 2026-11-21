@@ -38,6 +38,11 @@ const photo = countryPhoto(country.id);
    guessed visa name. */
 const routes = routesForCountry(country.id);
 const routeJobs = (routeId: string) => jobs.filter((j) => j.data.workRoute === routeId);
+const breadcrumbItems = [
+  { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+  { label: lang === 'en' ? 'Countries' : 'দেশ', href: localePath(lang, 'countries') },
+  { label: name },
+];
 ---
 
 <MainLayout
@@ -45,15 +50,10 @@ const routeJobs = (routeId: string) => jobs.filter((j) => j.data.workRoute === r
   path={`countries/${country.slug}`}
   title={name}
   description={lang === 'en' ? country.descriptionEn : country.descriptionBn}
+  breadcrumbItems={breadcrumbItems}
 >
   <div class="container">
-    <Breadcrumbs
-      items={[
-        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
-        { label: lang === 'en' ? 'Countries' : 'দেশ', href: localePath(lang, 'countries') },
-        { label: name },
-      ]}
-    />
+    <Breadcrumbs items={breadcrumbItems} />
 
     <div class:list={['page-head', photo && 'with-media']}>
       <div class="page-head-copy">

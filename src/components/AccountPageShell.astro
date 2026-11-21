@@ -1,0 +1,88 @@
+---
+/** Shared shell for private account pages: noindex, auth config, catalog, nav. */
+import MainLayout from '../layouts/MainLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AccountBootstrap from '../components/AccountBootstrap.astro';
+import type { Lang } from '../data/site';
+import { t, type UIKey } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { loadSite } from '../utils/content';
+import { getCountry } from '../data/countries';
+import { hasPublishedSalaryEvidence, formatSalary } from '../utils/salary';
+
+interface Props {
+  lang: Lang;
+  pageKey: 'dashboard' | 'saved' | 'favorites' | 'alerts' | 'career' | 'preferences';
+  title: string;
+  description: string;
+  logicalPath: string;
+}
+const { lang, pageKey, title, description, logicalPath } = Astro.props;
+const { jobs } = await loadSite();
+
+const catalog = jobs.map((job) => {
+  const country = getCountry(job.data.country);
+  return {
+    id: job.id,
+    title: lang === 'en' ? job.data.title.en : job.data.title.bn,
+    employer: job.data.employerName,
+    country: job.data.country,
+    countryName: country ? (lang === 'en' ? country.nameEn : country.nameBn) : job.data.country,
+    sector: job.data.sector,
+    deadline: job.data.deadline ?? null,
+    salary: hasPublishedSalaryEvidence(job.data) ? formatSalary(job.data, lang) : null,
+    url: localePath(lang, `jobs/${job.id}`),
+  };
+});
+
+const nav = [
+  { key: 'user.dashboard', path: 'dashboard' },
+  { key: 'user.savedJobs', path: 'saved-jobs' },
+  { key: 'user.favorites', path: 'favorites' },
+  { key: 'user.preferencesTitle', path: 'preferences' },
+  { key: 'user.alerts', path: 'alerts' },
+  { key: 'user.career', path: 'career-readiness' },
+  { key: 'user.settings', path: 'profile' },
+];
+---
+
+<MainLayout lang={lang} path={logicalPath} title={title} description={description} noindex>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+        { label: t(lang, 'nav.profile'), href: localePath(lang, 'profile') },
+        { label: title },
+      ]}
+    />
+    <div class="page-head">
+      <span class="section-kicker">{t(lang, 'user.account')}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">{description}</p>
+    </div>
+    <nav class="account-nav" aria-label={t(lang, 'user.account')}>
+      {nav.map((item) => (
+        <a class="chip" href={localePath(lang, item.path)} aria-current={pageKey === (item.path === 'saved-jobs' ? 'saved' : item.path === 'favorites' ? 'favorites' : item.path === 'alerts' ? 'alerts' : item.path === 'career-readiness' ? 'career' : item.path === 'preferences' ? 'preferences' : item.path === 'profile' ? 'settings' : 'dashboard') ? 'page' : undefined}>
+          {t(lang, item.key as UIKey)}
+        </a>
+      ))}
+      <a class="chip" href={localePath(lang, 'community')}>{t(lang, 'nav.community')}</a>
+    </nav>
+    <div data-account-page={pageKey} class="account-body">
+      <p class="account-status" data-account-status>{t(lang, 'user.checking')}</p>
+      <p class="muted small" data-storage-mode aria-live="polite"></p>
+      <slot />
+    </div>
+  </div>
+  <script type="application/json" id="job-catalog" set:html={JSON.stringify(catalog).replace(/</g, '\\u003c')} />
+  <AccountBootstrap lang={lang} />
+  <script>
+    import '../scripts/account-pages.ts';
+  </script>
+</MainLayout>
+
+<style>
+  .account-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .account-body { display: flex; flex-direction: column; gap: 18px; }
+  .account-status { color: var(--muted); font-size: 0.9rem; }
+</style>

@@ -1,0 +1,33 @@
+---
+import AccountPageShell from '../components/AccountPageShell.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const title = t(lang, 'user.preferencesTitle');
+const description = t(lang, 'user.preferencesIntro');
+---
+<AccountPageShell lang={lang} pageKey="preferences" title={title} description={description} logicalPath="preferences">
+  <section class="panel">
+    <h2>{t(lang, 'user.prefCountries')}</h2>
+    <div class="pref-options" data-pref-countries>
+      <p class="muted">{t(lang, 'user.checking')}</p>
+    </div>
+    <h2>{t(lang, 'user.prefOccupations')}</h2>
+    <div class="pref-options" data-pref-occupations>
+      <p class="muted">{t(lang, 'user.checking')}</p>
+    </div>
+    <form data-prefs-form>
+      <button class="btn btn-primary" type="submit">{t(lang, 'user.savePrefs')}</button>
+      <p class="inline-status" data-prefs-status role="status"></p>
+    </form>
+    <p class="muted small site-language">{t(lang, 'user.siteLanguageNote')}</p>
+  </section>
+</AccountPageShell>
+
+<style>
+  .pref-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; max-height: 260px; overflow: auto; margin: 12px 0; }
+  .check-row { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+  .inline-status { min-height: 1.2em; color: var(--brand-blue-700); font-weight: 700; }
+  .site-language { margin-top: 18px; }
+</style>

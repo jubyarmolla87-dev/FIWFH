@@ -66,6 +66,48 @@ export function formatBdtEstimate(
   return lang === 'en' ? `${value} (approximate)` : `${value} (আনুমানিক)`;
 }
 
+/**
+ * A salary may only be shown when the record carries reviewed evidence for the
+ * figure. Missing evidence is never replaced by a guess; the UI shows
+ * "Not stated" instead. This is a publication gate, not a formatting helper.
+ */
+export function hasPublishedSalaryEvidence(
+  data: Pick<JobData, 'salaryMin' | 'salaryMax' | 'salaryEvidence'>,
+): boolean {
+  const hasFigure = data.salaryMin !== undefined || data.salaryMax !== undefined;
+  if (!hasFigure) return false;
+  return typeof data.salaryEvidence === 'string' && data.salaryEvidence.trim().length > 0;
+}
+
+export interface SalaryFilterData {
+  currency?: string;
+  salaryPeriod?: string;
+  salaryMin?: number;
+  salaryMax?: number;
+}
+
+/**
+ * Salary filter gate. Different periods are never compared as equal values,
+ * a missing maximum is not treated as zero, and a missing bound is not a
+ * reason to silently drop a job that meets the stated criterion.
+ */
+export function salaryMatchesFilter(
+  data: SalaryFilterData,
+  currency: string,
+  period: string,
+  min: number | null,
+  max: number | null,
+): boolean {
+  if (period && data.salaryPeriod !== period) return false;
+  if (!currency) return true;
+  if (data.currency !== currency) return false;
+  const lower = data.salaryMin !== undefined ? data.salaryMin : data.salaryMax;
+  const upper = data.salaryMax !== undefined ? data.salaryMax : data.salaryMin;
+  if (min !== null && lower !== undefined && lower < min) return false;
+  if (max !== null && upper !== undefined && upper > max) return false;
+  return true;
+}
+
 /** Rough comparison value used only for the salary filter, never displayed. */
 export function salarySortValue(data: JobData): number {
   return data.salaryMax ?? data.salaryMin ?? 0;

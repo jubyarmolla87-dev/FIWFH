@@ -85,6 +85,17 @@ test('Google is the only sign-in provider', () => {
   }
 });
 
+test('profile name editing stays inside Firebase Auth', () => {
+  const client = read('src/lib/auth-client.ts');
+  assert.match(client, /updateProfile/);
+  assert.match(client, /updateDisplayName/);
+  const profile = read('src/views/Profile.astro');
+  assert.match(profile, /data-auth-edit/);
+  assert.match(profile, /auth\.nameHint/);
+  // No hand-rolled personal-data storage was introduced with this feature.
+  assert.equal(/localStorage\.(setItem|getItem)/.test(profile), false);
+});
+
 test('Supabase is not a dependency and appears nowhere in the source', () => {
   const pkg = JSON.parse(read('package.json'));
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
@@ -109,8 +120,11 @@ test('the profile page never simulates a signed-in state', () => {
   assert.match(profile, /auth\.cta/);
   assert.match(profile, /disabled=\{!FIREBASE_CONFIGURED\}/);
   assert.match(profile, /auth\.unconfiguredText/);
-  // The SDK must not be requested when there is nothing to configure.
-  assert.match(profile, /FIREBASE_CONFIG &&/);
+  // Config is emitted by the shared bootstrap only when four values exist.
+  // This keeps the SDK off the page in the unconfigured state.
+  assert.match(profile, /AccountBootstrap/);
+  const bootstrap = read('src/components/AccountBootstrap.astro');
+  assert.match(bootstrap, /FIREBASE_CONFIGURED && FIREBASE_CONFIG/);
 });
 
 // ------------------------------------------------------------------ transport

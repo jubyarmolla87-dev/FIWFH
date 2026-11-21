@@ -20,6 +20,7 @@ salaryMin: 32.15
 salaryMax: 33.15
 currency: NZD
 salaryPeriod: hour
+salaryEvidence: 'Hourly wage paid weekly from $32.15-$33.15/hour (SmartRecruiters 744000158174819, opened 2026-11-19)'
 applicationUrl: "https://jobs.smartrecruiters.com/AccorHotel/744000158174819-chef-de-partie"
 internationalApplicants: restricted
 internationalEvidence: "\"To be considered, you must have the right to work in New Zealand\""

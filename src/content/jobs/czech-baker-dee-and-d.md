@@ -5,6 +5,8 @@ title:
   bn: "বেকার"
   en: "Baker (Pekař/ka)"
 originalTitle: "Baker (Pekař/ka)"
+occupationId: baker
+mappingEvidence: 'praceaz.cz Rakovnik listing row "Pekař/ka - Dee and D s.r.o. - 27 500 Kč/měs." (opened 2026-11-19)'
 occupation:
   bn: "বেকার"
   en: "Baker (Pekař/ka)"
@@ -19,6 +21,7 @@ employerName: "Dee and D s.r.o."
 salaryMin: 27500
 currency: CZK
 salaryPeriod: month
+salaryEvidence: 'Pekař/ka - Rakovník - Dee and D s.r.o. - 27 500 Kč/měs. (praceaz.cz Rakovník listing, opened 2026-11-19)'
 applicationUrl: "https://www.praceaz.cz/volna-mista/rakovnik"
 internationalApplicants: unknown
 bangladeshEligible: unknown

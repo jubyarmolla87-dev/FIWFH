@@ -22,6 +22,7 @@ employerName: "JMK Constructions"
 salaryMin: 28
 currency: CAD
 salaryPeriod: hour
+salaryEvidence: 'Salary $28.00 HOUR hourly / 35 hours per week (Canada Job Bank 50723029, opened 2026-11-19)'
 education:
   bn: "কোনো ডিগ্রি, সার্টিফিকেট বা ডিপ্লোমা লাগে না"
   en: "No degree, certificate or diploma"

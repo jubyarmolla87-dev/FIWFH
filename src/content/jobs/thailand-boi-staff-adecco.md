@@ -20,6 +20,7 @@ salaryMin: 30000
 salaryMax: 40000
 currency: THB
 salaryPeriod: month
+salaryEvidence: '30,000 - 40,000 THB / Monthly; JSON-LD minValue 30000 maxValue 40000 unitText Monthly (Adecco JN-022026-188842, opened 2026-11-19)'
 applicationUrl: "https://www.adecco.com/en-th/jobs/boi-staff-bangkok/jn-022026-188842"
 internationalApplicants: unknown
 bangladeshEligible: unknown

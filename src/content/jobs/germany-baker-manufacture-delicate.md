@@ -19,6 +19,7 @@ employerName: "Manufacture Delicate GmbH"
 salaryMin: 18
 currency: EUR
 salaryPeriod: hour
+salaryEvidence: 'Attraktive Verguetung ab 18 EUR/Stunde je nach Qualifikationen und Berufserfahrung (Arbeitsagentur 10000-1208542853-S, opened 2026-11-19)'
 applicationUrl: "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208542853-S"
 internationalApplicants: unknown
 bangladeshEligible: unknown

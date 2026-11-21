@@ -20,6 +20,7 @@ salaryMin: 1000
 salaryMax: 3500
 currency: GEL
 salaryPeriod: month
+salaryEvidence: 'baseSalary GEL minValue 1000 maxValue 3500 unitText MONTH; Fixed 1000 GEL + 10% bonus from turnover (on average 2500-3500 GEL) (findjobs.ge, opened 2026-11-19)'
 applicationUrl: "https://findjobs.ge/en/vacancy/29KXS3DE-dispecheri"
 internationalApplicants: unknown
 bangladeshEligible: unknown

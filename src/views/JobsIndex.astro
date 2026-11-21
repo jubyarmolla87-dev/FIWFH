@@ -8,6 +8,7 @@ import { JOBS_PAGE_SIZE } from '../utils/policy';
 import JobCard from '../components/JobCard.astro';
 import JobFilters from '../components/JobFilters.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AccountBootstrap from '../components/AccountBootstrap.astro';
 
 interface Props {
   lang: Lang;
@@ -123,9 +124,13 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       )
     }
   </div>
+  <AccountBootstrap lang={lang} />
 </MainLayout>
 
 <script>
+  import '../scripts/job-actions.ts';
+  import { salaryMatchesFilter } from '../utils/salary.ts';
+
   const grid = document.getElementById('jobs-grid');
   if (grid) {
     const PAGE_SIZE = Number(grid.dataset.pageSize ?? 12);
@@ -274,6 +279,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         visa: String(fd.get('visa') ?? ''),
         experience: String(fd.get('experience') ?? ''),
         currency: String(fd.get('currency') ?? ''),
+        period: String(fd.get('period') ?? ''),
         min: String(fd.get('min') ?? ''),
         max: String(fd.get('max') ?? ''),
         sort: sortSel?.value ?? 'newest',
@@ -304,11 +310,20 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         if (s.bangladesh && d.bangladesh !== s.bangladesh) return false;
         if (s.visa && d.visa !== s.visa) return false;
         if (s.experience && d.experience !== s.experience) return false;
-        if (s.currency) {
-          if (d.currency !== s.currency) return false;
-          if (min !== null && Number(d.salaryMax || 0) < min) return false;
-          if (max !== null && Number(d.salaryMin || 0) > max) return false;
-        }
+        if (
+          !salaryMatchesFilter(
+            {
+              currency: d.currency || undefined,
+              salaryPeriod: d.salaryPeriod || undefined,
+              salaryMin: d.salaryMin !== '' ? Number(d.salaryMin) : undefined,
+              salaryMax: d.salaryMax !== '' ? Number(d.salaryMax) : undefined,
+            },
+            s.currency,
+            s.period,
+            min,
+            max,
+          )
+        ) return false;
         return true;
       });
 

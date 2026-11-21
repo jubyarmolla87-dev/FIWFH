@@ -34,3 +34,10 @@ CHAT_CONTEXT_*.txt
 
 # Vercel CLI link data (per-machine)
 .vercel
+
+# Firebase CLI local state and debug logs (per-machine, never part of the site)
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+database-debug.log*
+ui-debug.log*

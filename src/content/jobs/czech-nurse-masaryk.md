@@ -19,6 +19,7 @@ employerName: "Masarykova nemocnice Rakovník s.r.o."
 salaryMin: 35274
 currency: CZK
 salaryPeriod: month
+salaryEvidence: 'Všeobecná sestra (m/ž) - Rakovník - Masarykova nemocnice Rakovník s.r.o. - 35 274 Kč/měs. (praceaz.cz, opened 2026-11-19)'
 applicationUrl: "https://www.praceaz.cz/volna-mista/rakovnik"
 internationalApplicants: unknown
 bangladeshEligible: unknown

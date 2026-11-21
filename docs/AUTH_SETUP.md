@@ -16,7 +16,7 @@ never downloaded. That is deliberate — a dead button is better than a fake one
 | Piece | Where | Notes |
 | --- | --- | --- |
 | Public config reader | `src/lib/firebase-config.ts` | Reads `PUBLIC_FIREBASE_*` at build time, exposes `FIREBASE_CONFIG` / `FIREBASE_CONFIGURED` / `MISSING_FIREBASE_KEYS`. |
-| Browser auth module | `src/lib/auth-client.ts` | `initializeApp` + `getAuth`, `GoogleAuthProvider`, popup → redirect fallback, `browserLocalPersistence`, error codes. |
+| Browser auth module | `src/lib/auth-client.ts` | `initializeApp` + `getAuth`, `GoogleAuthProvider`, popup → redirect fallback, `browserLocalPersistence`, error codes, `updateProfile` for the display name. |
 | Profile page | `src/views/Profile.astro` | Three honest states (signed out / signed in / unconfigured), scoped styles, the client script. |
 | Transport rules | `vercel.json` | CSP allows the Firebase auth endpoints and the Google frame; COOP is `same-origin-allow-popups`. |
 | Variables template | `.env.example` | Placeholder names only, all empty. |
@@ -131,8 +131,11 @@ Do this on the deployed site, in a private window, signed out of Google first.
    it, the code retries with a full-page redirect).
 4. Choose an account. You return to `/profile/` with your name, email and
    picture.
-5. **Refresh.** The session must survive — this is `browserLocalPersistence`
-   (Firebase's IndexedDB store), not a cookie written by hand.
+5. **Refresh.** The session must survive — this is `browserLocalPersistence`.
+   In the Firebase Web SDK that is the **localStorage-backed** persistence
+   implementation; `indexedDBLocalPersistence` is a different, separately
+   exported option. The code uses the former. No cookie or application-defined
+   storage key is written by hand.
 6. Click **Log out**. The page returns to the signed-out state.
 7. Repeat on a phone at 390 px: the button is full width and the popup opens.
 8. Open `/bn/profile/` and check the Bengali copy around the same button. The

@@ -19,6 +19,7 @@ employerName: "(주)대륜엠유씨"
 salaryMin: 10320
 currency: KRW
 salaryPeriod: hour
+salaryEvidence: '[급여조건] - 시급 10320원 이상 (Work24 K180512611160039, opened 2026-11-19)'
 applicationUrl: "https://www.work24.go.kr/wk/a/b/1570/empDetailView.do?wantedAuthNo=K180512611160039"
 internationalApplicants: restricted
 internationalEvidence: "\"-F5, F6 지원가능\" (only F-5 / F-6 resident visas may apply)"
@@ -36,7 +37,7 @@ sources:
   - title: "Work24 (MoEL) — 단순 제조 생산직"
     url: "https://www.work24.go.kr/wk/a/b/1570/empDetailView.do?wantedAuthNo=K180512611160039"
     type: government
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-19
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
 lastVerifiedAt: 2026-11-17
 reviewDueAt: 2026-11-24

@@ -20,6 +20,7 @@ salaryMin: 28.61
 salaryMax: 33.38
 currency: USD
 salaryPeriod: hour
+salaryEvidence: 'Salary $28.61 - $33.38 per hour (USAJOBS job 886293900, opened 2026-11-19)'
 deadline: 2026-12-31
 applicationUrl: "https://www.usajobs.gov/Applicant/Application/ApplyStart/886293900"
 internationalApplicants: restricted

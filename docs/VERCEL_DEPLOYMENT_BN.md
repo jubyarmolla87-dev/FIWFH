@@ -45,7 +45,7 @@ Vercel → **Settings → Environment Variables**। Production ও Preview — 
 |---|---|---|
 | `PUBLIC_SITE_URL` | `https://fiwfh.vercel.app` | **সবচেয়ে গুরুত্বপূর্ণ** — canonical, hreflang, OG, RSS সব এখান থেকেই |
 | `PUBLIC_SITE_STAGE` | *(খালি)* | খালি থাকলে `VERCEL_ENV` থেকে ঠিক হয়; জোর করে `preview` রাখতে চাইলে এটি দিন |
-| `PUBLIC_DEMO_MODE` | `true` | আসল চাকরি যোগ হলে `false` |
+| `PUBLIC_DEMO_MODE` | `false` (code default) | ২০২৬-১১-১৯ থেকে নিরাপদ ডিফল্ট `false`; ডেমো রেকর্ড প্রকাশের জন্য শুধু লোকাল টেস্টে সেট করুন |
 | `PUBLIC_INDEXING_ENABLED` | *(খালি)* | খালি থাকলে launch-এ `true`, preview-তে `false`; জোর করে বন্ধ করতে `false` দিন |
 | `PUBLIC_CONTACT_EMAIL` | `tanjilamim904@gmail.com` | |
 | `PUBLIC_CONTACT_FORM_URL` | *(খালি)* | Google Form বানালে দিন |

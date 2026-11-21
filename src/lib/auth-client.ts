@@ -8,9 +8,11 @@
  *
  * What it does, and why:
  *  - `initializeApp` + `getAuth`: the official modular SDK, nothing custom.
- *  - `browserLocalPersistence`: Firebase's own IndexedDB store. The session
- *    survives a reload and is never written to a hand-rolled cookie or
- *    localStorage key, which is what "unsafe custom storage" would mean.
+ *  - `browserLocalPersistence`: Firebase's own browser-local persistence.
+ *    In the Firebase Web SDK this is the localStorage-backed implementation;
+ *    `indexedDBLocalPersistence` is a different, separately exported option.
+ *    The session survives a reload and is never written to a hand-rolled
+ *    cookie or an application-defined storage key.
  *  - `signInWithPopup` first, `signInWithRedirect` when the browser blocks the
  *    popup. The redirect path is completed by `completeRedirect()` on load.
  *  - `GoogleAuthProvider` with `prompt: 'select_account'`, so a shared device
@@ -31,6 +33,7 @@ import {
   signInWithPopup,
   signInWithRedirect,
   signOut as firebaseSignOut,
+  updateProfile,
   type Auth,
   type User,
 } from 'firebase/auth';
@@ -68,6 +71,8 @@ export interface AuthController {
   watch(callback: (user: AuthProfile | null) => void): () => void;
   signIn(): Promise<void>;
   signOut(): Promise<void>;
+  /** Update the signed-in user's Firebase Auth display name only. */
+  updateDisplayName(name: string): Promise<AuthProfile | null>;
   /** Completes a `signInWithRedirect` round trip. Safe to call on every load. */
   completeRedirect(): Promise<AuthProfile | null>;
 }
@@ -162,6 +167,19 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
 
     async signOut() {
       await firebaseSignOut(auth);
+    },
+
+    async updateDisplayName(name) {
+      const user = auth.currentUser;
+      if (!user) return null;
+      const clean = name.trim().slice(0, 80);
+      if (!clean) throw new AuthError('unknown');
+      try {
+        await updateProfile(user, { displayName: clean });
+        return toProfile(auth.currentUser ?? user);
+      } catch (error) {
+        throw new AuthError(mapError(error));
+      }
     },
 
     async completeRedirect() {

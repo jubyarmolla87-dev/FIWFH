@@ -5,7 +5,7 @@ import { getSector } from '../data/sectors';
 import { t, jobTypeLabel, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { formatDate, daysLeft } from '../utils/dates';
-import { formatSalary, formatBdtEstimate } from '../utils/salary';
+import { formatSalary, formatBdtEstimate, hasPublishedSalaryEvidence } from '../utils/salary';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import type { JobRecord } from '../utils/jobs';
 import { normalize } from '../utils/search';
@@ -30,8 +30,8 @@ const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
    translated placeholder instead of leaking Bengali into an English page. */
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
 
-const salary = formatSalary(d, lang);
-const bdt = formatBdtEstimate(d, lang);
+const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
+const bdt = salary ? formatBdtEstimate(d, lang) : null;
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 const langs = sortedLanguages(d.languages);
 
@@ -49,6 +49,10 @@ const searchBlob = normalize(
     d.city?.bn ?? '',
     d.city?.en ?? '',
     languageSearchText(d.languages),
+    ...d.skills.flatMap((s) => [s.bn, s.en]),
+    d.summary.bn,
+    d.summary.en,
+    ...d.documents.flatMap((doc) => [doc.bn, doc.en]),
     ...d.searchAliases,
   ].join(' '),
 );
@@ -68,6 +72,7 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
   data-salary-min={d.salaryMin ?? ''}
   data-salary-max={d.salaryMax ?? ''}
   data-currency={d.currency ?? ''}
+  data-salary-period={d.salaryMin !== undefined || d.salaryMax !== undefined ? d.salaryPeriod : ''}
   data-languages={langs.map((l) => l.code).join(' ')}
   data-qualification={d.qualificationLevel ?? ''}
   data-eligibility={d.eligibility}
@@ -162,6 +167,14 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
           : `${t(lang, 'job.verifiedOn')}: ${formatDate(d.lastVerifiedAt, lang)}`
       }
     </span>
+    <div class="job-user-actions">
+      <button class="btn btn-outline btn-sm job-user-btn" type="button" data-save-job={job.id} aria-pressed="false">
+        <span>{t(lang, 'user.save')}</span>
+      </button>
+      <button class="btn btn-outline btn-sm job-user-btn" type="button" data-favorite-job={job.id} aria-pressed="false">
+        <span>{t(lang, 'user.favorite')}</span>
+      </button>
+    </div>
     <a class="btn btn-outline btn-sm" href={jobUrl}>{t(lang, 'common.viewDetails')}</a>
   </div>
 </article>

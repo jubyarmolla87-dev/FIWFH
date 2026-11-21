@@ -2,13 +2,16 @@
 import '../styles/global.css';
 import type { Lang } from '../data/site';
 import { SITE, SITE_URL, IS_PREVIEW, INDEXING_ENABLED } from '../data/site';
+import { USE_FIRESTORE } from '../lib/firebase-config.ts';
 import { alternates, hreflang, localePath } from '../i18n/routing';
 import { t } from '../i18n/ui';
 import { loadSite } from '../utils/content';
+import { buildBreadcrumbList } from '../utils/breadcrumbs.ts';
 import Header from '../components/Header.astro';
 import LanguageMenuDrawer from '../components/LanguageMenuDrawer.astro';
 import Footer from '../components/Footer.astro';
 import PreviewNotice from '../components/PreviewNotice.astro';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   lang: Lang;
@@ -19,6 +22,8 @@ interface Props {
   noindex?: boolean;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Same items as the visible <Breadcrumbs> component, for BreadcrumbList JSON-LD. */
+  breadcrumbItems?: { label: string; href?: string }[];
 }
 
 const {
@@ -29,6 +34,7 @@ const {
   noindex = false,
   ogType = 'website',
   jsonLd,
+  breadcrumbItems,
 } = Astro.props;
 
 const canonical = `${SITE_URL}${localePath(lang, path)}`;
@@ -51,10 +57,15 @@ const fullTitle =
 const robots =
   INDEXING_ENABLED && !IS_PREVIEW && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
 const ogImage = `${SITE_URL}/og-default.png`;
+
+/* BreadcrumbList mirrors the visible breadcrumb only when a page supplies it.
+   The last item is the current page and uses the canonical URL. */
+const breadcrumbJsonLd = buildBreadcrumbList(breadcrumbItems, canonical, SITE_URL);
+const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
 ---
 
 <!doctype html>
-<html lang={htmlLang} data-page={path === '' ? 'home' : undefined}>
+<html lang={htmlLang} data-page={path === '' ? 'home' : undefined} data-firestore={USE_FIRESTORE ? 'true' : 'false'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -85,6 +96,8 @@ const ogImage = `${SITE_URL}/og-default.png`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <Analytics path={path} />
+
     <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)" />
     {/* Theme is applied before the first paint so a dark-mode reader never sees
@@ -114,10 +127,10 @@ const ogImage = `${SITE_URL}/og-default.png`;
 
     {/* `</script>` inside a title would end the block early, so `<` is escaped.
         \u003c is a valid JSON escape, so parsers read the same value. */}
-    {jsonLd && (
+    {allJsonLd.length > 0 && (
       <script
         type="application/ld+json"
-        set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+        set:html={JSON.stringify(allJsonLd).replace(/</g, '\\u003c')}
       />
     )}
   </head>

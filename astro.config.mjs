@@ -42,8 +42,10 @@ export default defineConfig({
             filter: (page) =>
               !page.includes('/404') &&
               !/\/jobs\/demo-[^/]*\/?$/.test(page) &&
-              /* /profile/ is an honest "coming soon" page carrying noindex. */
-              !/\/profile\/?$/.test(page),
+              /* Private account surfaces carry noindex and must never be in the sitemap. */
+              !/^\/?(?:bn\/)?(?:profile|dashboard|saved-jobs|favorites|alerts|career-readiness|preferences)\/?$/.test(
+                new URL(page).pathname,
+              ),
           }),
         ]
       : []),

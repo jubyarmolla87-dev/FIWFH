@@ -17,8 +17,8 @@ city:
 jobType: full-time
 employerName: "Achive Quality Mohamed Cleaning"
 applicationUrl: "https://arbeidsplassen.no/stillinger/stilling/a92ee688-17ef-42ee-8a1a-5b2046d3ce0d"
-internationalApplicants: open
-internationalEvidence: "\"Gode kommunikasjonsevner på norsk eller engelsk\" (good communication in Norwegian or English)"
+internationalApplicants: unknown
+internationalEvidence: 'DOWNGRADED 2026-11-19: the prior open label rested on language, diversity or equal-opportunity wording rather than an explicit applicant-eligibility statement. Original quote retained in docs/job-research/.'
 bangladeshEligible: unknown
 visaSupport: not-stated
 experienceLevel: entry

@@ -2,17 +2,17 @@
 /**
  * Community page.
  *
- * The owner requires a Community destination to exist, and this page is honest
- * about the state of it: no group or channel is open yet. The cards are real
- * descriptions of what each channel will be used for, with no Join button until
- * `src/data/community.ts` carries a valid link on an allowed host.
+ * The owner supplied three official community URLs on 2026-11-21. They are
+ * rendered as real external links on allowed hosts, with safety guidance kept
+ * visible. No Telegram discussion group URL was supplied, so that one entry
+ * stays unconfigured and renders no Join button.
  */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
-import { COMMUNITY_CHANNELS, isAllowedCommunityUrl } from '../data/community';
+import { COMMUNITY_CHANNELS, communityJoinUrl } from '../data/community';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -24,10 +24,12 @@ const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const title = L('কমিউনিটি', 'Community');
 const channels = COMMUNITY_CHANNELS.map((c) => ({
   ...c,
-  open: isAllowedCommunityUrl(c.url),
+  joinUrl: communityJoinUrl(c),
+  open: communityJoinUrl(c) !== null,
   name: lang === 'en' ? c.nameEn : c.nameBn,
   description: lang === 'en' ? c.descriptionEn : c.descriptionBn,
   purpose: lang === 'en' ? c.purposeEn : c.purposeBn,
+  joinLabel: lang === 'en' ? c.joinLabelEn : c.joinLabelBn,
 }));
 const anyOpen = channels.some((c) => c.open);
 
@@ -69,8 +71,8 @@ const rules = [
   path="community"
   title={title}
   description={L(
-    'FIWFH কমিউনিটি: WhatsApp ও Telegram চ্যানেলের বর্তমান অবস্থা এবং গ্রুপের নিয়ম।',
-    'FIWFH Community: the current status of the WhatsApp and Telegram channels, and the rules they will follow.',
+    'FIWFH অফিসিয়াল WhatsApp ও Telegram চ্যানেল, কমিউনিটি লিংক এবং নিরাপত্তা নিয়ম।',
+    'FIWFH official WhatsApp and Telegram channels, community links and safety rules.',
   )}
 >
   <div class="container">
@@ -83,8 +85,8 @@ const rules = [
       <h1>{title}</h1>
       <p class="page-lede">
         {L(
-          'নতুন যাচাইকৃত চাকরি, গাইড আপডেট ও প্রতারণার সতর্কতা এক জায়গায় পেতে একটি কমিউনিটি থাকবে। এখনো কোনো গ্রুপ চালু হয়নি — তাই কোনো লিংক বা Join বাটন নেই।',
-          'A community will carry new verified listings, guide updates and scam warnings in one place. No group is open yet, so there is no link and no Join button.',
+          'নতুন যাচাইকৃত চাকরি, গাইড আপডেট ও প্রতারণার সতর্কতার জন্য FIWFH-এর অফিসিয়াল WhatsApp ও Telegram চ্যানেল। মালিকের দেওয়া লিংকগুলোই নিচে দেওয়া হয়েছে; অন্য কোনো গ্রুপের সাথে আমাদের সম্পর্ক নেই।',
+          'Official FIWFH WhatsApp and Telegram channels for verified listings, guide updates and scam warnings. Only the links supplied by the owner are shown here; no other group is affiliated with us.',
         )}
       </p>
       {!anyOpen && (
@@ -100,8 +102,8 @@ const rules = [
           <h2 id="channels-title">{L('চ্যানেল', 'Channels')}</h2>
           <p class="section-sub">
             {L(
-              'প্রতিটি চ্যানেল কী কাজে ব্যবহার হবে, সেটা আগেই লেখা আছে।',
-              'Each channel states what it will be used for before it opens.',
+              'শুধু মালিকের দেওয়া অফিসিয়াল লিংক। কোনো অনুমান বা কুকিস লিংক নেই।',
+              'Only the official URLs supplied by the owner. No guessed or placeholder links.',
             )}
           </p>
         </div>
@@ -111,7 +113,20 @@ const rules = [
         {channels.map((c) => (
           <article class="panel" aria-labelledby={`channel-${c.id}`}>
             <div class="section-head" style="margin-bottom:10px">
-              <h2 id={`channel-${c.id}`} style="font-size:1.1rem;margin:0">{c.name}</h2>
+              <div class="channel-title">
+                <span class:list={['channel-icon', `channel-icon-${c.id}`]} aria-hidden="true">
+                  {c.id === 'telegram' || c.id === 'telegram-group' ? (
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path d="M21.6 3.4 2.9 10.6c-.8.3-.8 1.4 0 1.7l4.3 1.6 1.7 5.2c.2.7 1.1.8 1.6.2l2.8-2.9 4.2 3c.6.4 1.4 0 1.5-.7l2.2-14c.1-.7-.6-1.3-1.3-1.1ZM8.9 14.2l8.4-5.8-6.4 6.8-.3 3-1.7-4Z" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path d="M20 11.6a7.6 7.6 0 0 1-11 6.8L4 19.7l1.4-4.4a7.6 7.6 0 1 1 14.6-3.7Zm-4.6 5.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.5-.1-.2-.1-.3.1-.5.1-.2.2-.3.3-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5 0-.2-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.5 2.4 3.8 3.3 1.9.8 2.3.6 2.7.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z" />
+                    </svg>
+                  )}
+                </span>
+                <h2 id={`channel-${c.id}`} style="font-size:1.1rem;margin:0">{c.name}</h2>
+              </div>
               <span class:list={['badge', c.open ? 'badge-a' : 'badge-demo']}>
                 {c.open ? L('চালু', 'Open') : L('শীঘ্রই আসছে', 'Coming soon')}
               </span>
@@ -129,8 +144,9 @@ const rules = [
             </ul>
 
             {c.open ? (
-              <a class="btn btn-primary" href={c.url!} rel="noopener noreferrer" target="_blank">
-                {L('গ্রুপে যোগ দিন', 'Join the group')}
+              <a class="btn btn-primary" href={c.joinUrl!} rel="noopener noreferrer nofollow" target="_blank">
+                {c.joinLabel}
+                <span class="visually-hidden"> ({L('নতুন ট্যাবে খুলবে', 'opens in a new tab')})</span>
               </a>
             ) : (
               <p class="muted small" style="margin-top:16px">
@@ -148,7 +164,7 @@ const rules = [
     <section class="section section-tight" aria-labelledby="rules-title">
       <div class="section-head">
         <div>
-          <h2 id="rules-title">{L('গ্রুপের নিয়ম', 'Group rules')}</h2>
+          <h2 id="rules-title">{t(lang, 'community.rulesTitle')}</h2>
           <p class="section-sub">
             {L(
               'গ্রুপ খোলার আগেই নিয়মগুলো ঠিক করা আছে, যাতে পরে বদলাতে না হয়।',
@@ -175,6 +191,15 @@ const rules = [
       </div>
     </section>
 
+    <section class="section section-tight" aria-labelledby="moderation-title">
+      <div class="v18-band">
+        <div>
+          <h2 id="moderation-title">{t(lang, 'community.moderationTitle')}</h2>
+          <p>{t(lang, 'community.moderationText')}</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-tight" aria-labelledby="contact-title">
       <div class="v18-band">
         <div>
@@ -194,3 +219,37 @@ const rules = [
     </section>
   </div>
 </MainLayout>
+
+<style>
+  .channel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .channel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: #fff;
+    background: var(--d2-blue);
+  }
+
+  .channel-icon-whatsapp,
+  .channel-icon-whatsapp-community {
+    background: var(--d2-navy-700);
+  }
+
+  .channel-icon-telegram-group {
+    background: var(--d2-orange);
+  }
+
+  @media (max-width: 560px) {
+    .channel-title { align-items: flex-start; }
+  }
+</style>

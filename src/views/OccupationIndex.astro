@@ -1,0 +1,51 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { publishableOccupations } from '../data/occupations.ts';
+import { getCountry } from '../data/countries.ts';
+import { publishableProfiles } from '../data/country-occupations.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const occupations = publishableOccupations(today);
+const title = lang === 'en' ? 'Explore careers' : 'পেশা অন্বেষণ';
+---
+
+<MainLayout lang={lang} path="occupations" title={title}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]} />
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Career discovery' : 'ক্যারিয়ার আবিষ্কার'}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">
+        {lang === 'en'
+          ? 'Occupations with a verified global identity. Country-specific facts are published only when separately evidenced.'
+          : 'যেসব পেশার বৈশ্বিক পরিচয় যাচাই করা হয়েছে। দেশভিত্তিক তথ্য আলাদা প্রমাণ থাকলেই প্রকাশ করা হয়।'}
+      </p>
+    </div>
+
+    {occupations.length === 0 ? (
+      <p>{lang === 'en' ? 'No verified occupation profiles yet.' : 'এখনো কোনো যাচাইকৃত পেশার তথ্য নেই।'}</p>
+    ) : (
+      <div class="grid grid-3">
+        {occupations.map((o) => {
+          const countries = publishableProfiles(today, { occupationId: o.id });
+          return (
+            <a class="feature-card" href={localePath(lang, `occupations/${o.id}`)}>
+              <h2>{lang === 'en' ? o.name.en : o.name.bn}</h2>
+              <p class="muted">
+                {countries.length
+                  ? countries.map((p) => getCountry(p.countryId)?.nameEn ?? p.countryId).join(', ')
+                  : (lang === 'en' ? 'No country profile yet' : 'এখনো দেশভিত্তিক তথ্য নেই')}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</MainLayout>

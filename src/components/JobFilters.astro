@@ -181,6 +181,17 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       </div>
 
       <div class="field">
+        <label for="f-period">{t(lang, 'filter.salaryPeriod')}</label>
+        <select id="f-period" name="period" aria-describedby="f-salary-hint">
+          <option value="">{t(lang, 'filter.any')}</option>
+          <option value="hour">{lang === 'en' ? 'Per hour' : 'প্রতি ঘণ্টা'}</option>
+          <option value="day">{lang === 'en' ? 'Per day' : 'প্রতি দিন'}</option>
+          <option value="month">{lang === 'en' ? 'Per month' : 'প্রতি মাস'}</option>
+          <option value="year">{lang === 'en' ? 'Per year' : 'প্রতি বছর'}</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label for="f-min">{t(lang, 'filter.minSalary')}</label>
         <input
           id="f-min"

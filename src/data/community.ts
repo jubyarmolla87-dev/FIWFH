@@ -1,75 +1,131 @@
 /**
  * Community channel configuration.
  *
- * This is the single source of truth for the WhatsApp and Telegram links. The
- * owner has not supplied real links yet, so both are `null`: the Community page
- * renders an honest "coming soon" card with no Join button, and nothing
- * anywhere on the site links to a group that does not exist.
+ * This is the single source of truth for the official FIWFH community links.
+ * The owner supplied three real URLs on 2026-11-21:
+ *  - Telegram Official Channel  https://t.me/fiwfhofficial
+ *  - WhatsApp Official Channel https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z
+ *  - WhatsApp Community        https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3
  *
- * When a real link is supplied:
- *  1. set `url` below (it must be an invite link on an allowed host);
- *  2. run `npm test` — `tests/community.test.mjs` rejects any other host, so a
- *     typo or a shortened/redirecting link cannot ship;
- *  3. update `lastCheckedAt`.
+ * No Telegram discussion group link was supplied, so that entry stays `null`
+ * and renders an honest "coming soon" card with no Join button.
  *
- * Never invent a group link, and never point at a host outside this allowlist:
- * those are the only hosts that can actually host a WhatsApp or Telegram group.
+ * Only https URLs on the allowlist below can become Join buttons. The allowlist
+ * now includes `whatsapp.com` because WhatsApp Channels live on that host.
+ * `npm test` rejects every other host, so a typo or redirector cannot ship.
  */
 
 export interface CommunityChannel {
-  id: 'whatsapp' | 'telegram';
+  id: 'whatsapp' | 'whatsapp-community' | 'telegram' | 'telegram-group';
   /** Real invite URL, or null while the channel does not exist. */
   url: string | null;
   nameEn: string;
   nameBn: string;
   descriptionEn: string;
   descriptionBn: string;
+  /** Button label shown when a real URL is configured. */
+  joinLabelEn: string;
+  joinLabelBn: string;
+  /** Date the URL was checked by the owner. */
+  lastCheckedAt: string | null;
   /** What the channel will be used for, shown as a short honest list. */
   purposeEn: string[];
   purposeBn: string[];
 }
 
-export const ALLOWED_COMMUNITY_HOSTS = ['wa.me', 'chat.whatsapp.com', 't.me'] as const;
+export const ALLOWED_COMMUNITY_HOSTS = ['wa.me', 'chat.whatsapp.com', 'whatsapp.com', 't.me'] as const;
 
 export const COMMUNITY_CHANNELS: CommunityChannel[] = [
   {
-    id: 'whatsapp',
-    url: null,
-    nameEn: 'WhatsApp group',
-    nameBn: 'WhatsApp গ্রুপ',
-    descriptionEn:
-      'A moderated group for new verified listings and quick questions. It does not exist yet, so there is no link and no Join button.',
-    descriptionBn:
-      'নতুন যাচাইকৃত বিজ্ঞপ্তি ও দ্রুত প্রশ্নের জন্য একটি মডারেটেড গ্রুপ। এটি এখনো চালু হয়নি, তাই কোনো লিংক বা Join বাটন নেই।',
-    purposeEn: [
-      'New verified listings, posted once — not daily spam',
-      'Questions about documents and process',
-      'Scam warnings and official notices',
-    ],
-    purposeBn: [
-      'নতুন যাচাইকৃত বিজ্ঞপ্তি, একবার পোস্ট — প্রতিদিন স্প্যাম নয়',
-      'কাগজপত্র ও প্রক্রিয়া নিয়ে প্রশ্ন',
-      'প্রতারণার সতর্কতা ও সরকারি নোটিশ',
-    ],
-  },
-  {
     id: 'telegram',
-    url: null,
-    nameEn: 'Telegram channel',
-    nameBn: 'Telegram চ্যানেল',
+    url: 'https://t.me/fiwfhofficial',
+    nameEn: 'FIWFH Official Channel',
+    nameBn: 'FIWFH অফিসিয়াল চ্যানেল',
     descriptionEn:
-      'A read-only channel for announcements and guide updates. It does not exist yet, so there is no link and no Join button.',
+      'Official announcements about new verified jobs, guides and corrections. Read-only updates — no job applications or personal messages.',
     descriptionBn:
-      'ঘোষণা ও গাইড আপডেটের জন্য একটি রিড-অনলি চ্যানেল। এটি এখনো চালু হয়নি, তাই কোনো লিংক বা Join বাটন নেই।',
+      'নতুন যাচাইকৃত চাকরি, গাইড ও সংশোধনী নিয়ে অফিসিয়াল ঘোষণা। শুধু পড়ার জন্য আপডেট — চাকরির আবেদন বা ব্যক্তিগত বার্তা নয়।',
+    joinLabelEn: 'Open Telegram channel',
+    joinLabelBn: 'Telegram চ্যানেল খুলুন',
+    lastCheckedAt: '2026-11-21',
     purposeEn: [
-      'Announcements when a new country or guide is added',
-      'Corrections to a listing that changed',
+      'Official announcements from FIWFH',
+      'New guides and corrections to listings',
       'No direct messages, no job applications',
     ],
     purposeBn: [
-      'নতুন দেশ বা গাইড যোগ হলে ঘোষণা',
-      'বিজ্ঞপ্তি বদলালে সংশোধনী',
+      'FIWFH-এর অফিসিয়াল ঘোষণা',
+      'নতুন গাইড ও বিজ্ঞপ্তির সংশোধনী',
       'সরাসরি মেসেজ নেই, চাকরির আবেদন নেই',
+    ],
+  },
+  {
+    id: 'whatsapp',
+    url: 'https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z',
+    nameEn: 'FIWFH WhatsApp Channel',
+    nameBn: 'FIWFH WhatsApp চ্যানেল',
+    descriptionEn:
+      'Official WhatsApp channel for short updates, scam warnings and links to new verified listings. Broadcasting only.',
+    descriptionBn:
+      'সংক্ষিপ্ত আপডেট, প্রতারণার সতর্কতা ও নতুন যাচাইকৃত বিজ্ঞপ্তির লিংকের জন্য অফিসিয়াল WhatsApp চ্যানেল। শুধু ব্রডকাস্ট।',
+    joinLabelEn: 'Open WhatsApp channel',
+    joinLabelBn: 'WhatsApp চ্যানেল খুলুন',
+    lastCheckedAt: '2026-11-21',
+    purposeEn: [
+      'Short official updates',
+      'Scam warnings and official notices',
+      'Links back to verified pages on FIWFH',
+    ],
+    purposeBn: [
+      'সংক্ষিপ্ত অফিসিয়াল আপডেট',
+      'প্রতারণার সতর্কতা ও সরকারি নোটিশ',
+      'FIWFH-এর যাচাইকৃত পেজের লিংক',
+    ],
+  },
+  {
+    id: 'whatsapp-community',
+    url: 'https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3',
+    nameEn: 'Join FIWFH WhatsApp Community',
+    nameBn: 'FIWFH WhatsApp কমিউনিটিতে যোগ দিন',
+    descriptionEn:
+      'The official WhatsApp community for asking questions and sharing experiences. Keep personal details private and follow the safety rules below.',
+    descriptionBn:
+      'প্রশ্ন করা ও অভিজ্ঞতা শেয়ার করার জন্য অফিসিয়াল WhatsApp কমিউনিটি। ব্যক্তিগত তথ্য গোপন রাখুন এবং নিচের নিরাপত্তা নিয়ম মানুন।',
+    joinLabelEn: 'Join WhatsApp community',
+    joinLabelBn: 'WhatsApp কমিউনিটিতে যোগ দিন',
+    lastCheckedAt: '2026-11-21',
+    purposeEn: [
+      'Ask general questions about job searching',
+      'Share experiences, never personal job offers',
+      'Never post passports, money or ID documents',
+    ],
+    purposeBn: [
+      'চাকরি খোঁজা নিয়ে সাধারণ প্রশ্ন করুন',
+      'অভিজ্ঞতা শেয়ার করুন, ব্যক্তিগত চাকরির প্রস্তাব নয়',
+      'কখনো পাসপোর্ট, টাকা বা পরিচয়পত্র পোস্ট করবেন না',
+    ],
+  },
+  {
+    id: 'telegram-group',
+    url: null,
+    nameEn: 'Telegram discussion group',
+    nameBn: 'Telegram আলোচনা গ্রুপ',
+    descriptionEn:
+      'A separate discussion group was not supplied by the owner. It does not exist yet, so there is no link and no Join button.',
+    descriptionBn:
+      'মালিক আলাদা আলোচনা গ্রুপের লিংক দেননি। এটি এখনো চালু হয়নি, তাই কোনো লিংক বা Join বাটন নেই।',
+    joinLabelEn: 'Join the group',
+    joinLabelBn: 'গ্রুপে যোগ দিন',
+    lastCheckedAt: null,
+    purposeEn: [
+      'Ask questions about documents and process',
+      'Share experience, never personal job offers',
+      'Safety rules would apply when it opens',
+    ],
+    purposeBn: [
+      'কাগজপত্র ও প্রক্রিয়া নিয়ে প্রশ্ন করুন',
+      'অভিজ্ঞতা শেয়ার করুন, ব্যক্তিগত চাকরির প্রস্তাব নয়',
+      'চালু হলে নিরাপত্তা নিয়ম প্রযোজ্য হবে',
     ],
   },
 ];
@@ -88,7 +144,64 @@ export function isAllowedCommunityUrl(value: string | null): boolean {
   return (ALLOWED_COMMUNITY_HOSTS as readonly string[]).includes(host);
 }
 
-/** Channels that are actually open. Empty until the owner supplies links. */
+/** Channels that are actually open. */
 export const ACTIVE_COMMUNITY_CHANNELS = COMMUNITY_CHANNELS.filter((c) =>
   isAllowedCommunityUrl(c.url),
 );
+
+export interface CommunityConfigIssue {
+  id: string;
+  message: string;
+}
+
+/** Data-only configuration check run before the site is built. */
+export function validateCommunityChannels(
+  channels: CommunityChannel[] = COMMUNITY_CHANNELS,
+): CommunityConfigIssue[] {
+  const issues: CommunityConfigIssue[] = [];
+  const allowedIds: CommunityChannel['id'][] = [
+    'whatsapp', 'whatsapp-community', 'telegram', 'telegram-group',
+  ];
+  const seen = new Set<string>();
+  for (const channel of channels) {
+    if (!allowedIds.includes(channel.id)) {
+      issues.push({ id: channel.id, message: 'unknown channel id' });
+    }
+    if (seen.has(channel.id)) issues.push({ id: channel.id, message: 'duplicate channel id' });
+    seen.add(channel.id);
+    if (channel.url !== null && !isAllowedCommunityUrl(channel.url)) {
+      issues.push({ id: channel.id, message: 'url is not a real invite on an allowed host' });
+    }
+    if (channel.url && !channel.lastCheckedAt) {
+      issues.push({ id: channel.id, message: 'lastCheckedAt is missing' });
+    }
+    for (const [name, value] of Object.entries({
+      nameEn: channel.nameEn,
+      nameBn: channel.nameBn,
+      descriptionEn: channel.descriptionEn,
+      descriptionBn: channel.descriptionBn,
+      joinLabelEn: channel.joinLabelEn,
+      joinLabelBn: channel.joinLabelBn,
+    })) {
+      if (typeof value !== 'string' || !value.trim()) {
+        issues.push({ id: channel.id, message: `${name} is missing` });
+      }
+    }
+    for (const [name, list] of [
+      ['purposeEn', channel.purposeEn],
+      ['purposeBn', channel.purposeBn],
+    ] as [string, string[]][]) {
+      if (!Array.isArray(list) || list.length === 0 || list.some((v) => typeof v !== 'string' || !v.trim())) {
+        issues.push({ id: channel.id, message: `${name} is missing` });
+      }
+    }
+  }
+  return issues;
+}
+
+export const COMMUNITY_CONFIG_ISSUES = validateCommunityChannels();
+
+/** The only URL a Join button may use. `null` means "do not render a button". */
+export function communityJoinUrl(channel: CommunityChannel): string | null {
+  return isAllowedCommunityUrl(channel.url) ? channel.url : null;
+}

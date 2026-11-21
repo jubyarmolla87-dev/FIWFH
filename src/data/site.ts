@@ -36,6 +36,8 @@ export const SITE = {
   contactFormUrl: env.PUBLIC_CONTACT_FORM_URL ?? '',
   reportFormUrl: env.PUBLIC_REPORT_FORM_URL ?? '',
   analyticsToken: env.PUBLIC_CF_ANALYTICS_TOKEN ?? '',
+  /** Public GA4 measurement ID (not a secret). */
+  ga4MeasurementId: env.PUBLIC_GA4_MEASUREMENT_ID ?? 'G-MH119HFP8F',
 
   locale: 'bn-BD',
   timezone: 'Asia/Dhaka',
@@ -52,7 +54,9 @@ export const SITE = {
  */
 export const STAGE = env.PUBLIC_SITE_STAGE ?? (__VERCEL_ENV__ === 'production' ? 'launch' : 'preview');
 export const IS_PREVIEW = STAGE !== 'launch';
-export const DEMO_MODE = (env.PUBLIC_DEMO_MODE ?? 'true') !== 'false';
+/* Safe default: production must never expose demo fixtures. Local/preview work
+   that needs them must opt in explicitly with PUBLIC_DEMO_MODE=true. */
+export const DEMO_MODE = (env.PUBLIC_DEMO_MODE ?? 'false') !== 'false';
 export const INDEXING_ENABLED =
   (env.PUBLIC_INDEXING_ENABLED ?? (IS_PREVIEW ? 'false' : 'true')) === 'true';
 /**

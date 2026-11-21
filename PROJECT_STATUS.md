@@ -1,27 +1,45 @@
 # PROJECT_STATUS
 
-**Project:** FIWFH — Foreign International WorkFinder Hub
-**Version:** 3.5.2 - versioned single-source hero assets (no landmark collage) and stacked compact mobile hero; commit `3b3f3b5`, production deployment `dpl_6R9wgtcsL3gULdvsuPmPz5Psziy8`, live QA 33/33
+**Project:** FIWFH — Free International Work Finding Helper
+**Version:** local implementation at Git HEAD `ee75607` (no new commit); `package.json` still declares 3.1.0
 **Workspace:** `D:\OC Ai agent all file\FIWFH all files`
-**Last updated:** 2026-11-17
+**Last updated:** 2026-11-20 (re-measured after the pre-owner completion pass; see `docs/PHASES_1_5_PRE_OWNER_ACTION_COMPLETION_REPORT.md`)
 
 ---
 
-## Current state
+## Current state (measured 2026-11-20)
 
 | Item | Status |
 |---|---|
-| Local implementation | ✅ Complete |
-| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (84 files) |
-| Unit tests | ✅ 97 / 97 passing (3 new: derived job status, duplicate detection, evidence requirements) |
-| Production build | ✅ 409 pages (English at `/`, Bengali under `/bn/`) |
-| Internal link + policy check | ✅ 96,281 links, 0 problems |
-| Visual browser testing | ✅ 3.4.0: 190 Chromium renders (light + dark, 10 widths from 360 to 1920 px, 2 languages, 19 page types), 0 problems |
-| Interaction testing | ✅ 3.4.0: 70 / 70 click-level checks (theme toggle, ENG/BN switch + BN→ENG round trip, footer language drawer, phone hero search, country/sector/verified/salary/eligibility filters, clear-all, header/nav checks) |
-| Cross-browser testing | ✅ 3.4.0: 66 renders + 33 homepage checks in Chromium, Firefox and WebKit at 390/1440 px, 0 problems (`npm run qa:cross`) |
-| Apply Now audit | ✅ 3.4.0: **379 / 379** checks (`npm run qa:apply`) — 68 real jobs with working, safe outbound links, 12 demo records with no link and an honest explanation |
+| Local implementation | 🟡 Master Plan Phases 1–5 are code-complete locally; **uncommitted and not deployed** by this work |
+| TypeScript / Astro diagnostics | ✅ 0 errors, 0 warnings, 0 hints (127 files) |
+| Unit tests | ✅ 145 / 145 passing |
+| Phase 1 — Firebase & Profile | ✅ CODE COMPLETE — Google-only sign-in/logout, auth state, display-name editing, validation, bilingual errors, loading/empty states. Owner tested live sign-in and logout; the new local code is not deployed. |
+| Phase 2 — Saved Jobs & Favorites | ✅ COMPLETE locally — separate per-UID lists on cards and detail pages, Saved/Favorites/Dashboard, duplicate prevention, typed write errors, corrupt-data backup and honest signed-out states. Cross-device sync is **owner action required** (Firestore not enabled). |
+| Phase 3 — Job Alerts | ✅ Provider-neutral delivery interface, idempotency, preference matching, bounded retries and status tracking implemented and tested offline; **OWNER ACTION REQUIRED** for a real provider. No notification is generated or sent. |
+| Phase 4 — Community | ✅ COMPLETE locally — three honest channel sections, config validation, safe link helper, rules, scam and moderation copy; all invite URLs `null`. **OWNER ACTION REQUIRED** for genuine links. |
+| Phase 5 — Career Readiness | ✅ COMPLETE locally — input validation, evidence-backed comparison, source links, visible verified/unknown states, non-guarantee notice; no score or eligibility label. Limited to occupations in the verified registry. |
+| Production build | ✅ 397 pages (English at `/`, Bengali under `/bn/`), including 10 private account pages |
+| Internal link + policy check | ✅ 93,931 links, 0 problems (397 HTML files) |
+| Apply Now audit | ✅ **333 / 333** checks (`qa:apply`) — 66 public real jobs (2 past-deadline records are hidden), 0 public demo records |
+| Account journey QA | ✅ **216 / 216** signed-out checks (`qa:account`) — clicks every account nav link in EN/BN; no fake user is created |
+| Account routes | ✅ `profile`, `dashboard`, `saved-jobs`, `favorites`, `preferences`, `alerts`, `career-readiness` generated per language; all `noindex` and out of the sitemap |
+| Firestore rules | ✅ Compiled and **published** 2026-11-21 to `fiwfh-e4486` `(default)` via Firebase CLI (`--only firestore:rules`) |
+| Account code deployment | ⚠️ All account/Firestore code is still **uncommitted**. Vercel builds from GitHub `main` (HEAD `ee75607`), which only contains `/profile/`. Production cannot show the dashboard/saved/favorites/alerts/career/preferences pages until this work is committed and deployed. |
+| Storage flag QA | ✅ Built with `PUBLIC_FIREBASE_USE_FIRESTORE=true` and no credentials: `data-firestore="true"` and 106/106 account checks still pass; default build restored |
+| Sitemap gate | ✅ Verified with indexing enabled: 384 URLs, **0** private account pages |
+| Salary evidence | 🟡 22 of 26 salary-bearing real jobs have verified `salaryEvidence`; 4 remain hidden (3 Singapore JS-only, 1 Mauritius) |
+| Occupation profiles | 🟡 1 verified global occupation (`baker`) and 1 country profile (`germany/baker`); additive pages gated by evidence |
+| Structured data | ✅ JobPosting has no false `directApply`, has `inLanguage`; BreadcrumbList emitted on country/occupation/job pages |
+| Visual QA | ✅ 190 renders, 0 problems (`docs/screenshots/QA_REPORT.md`) |
+| Interaction QA | ✅ 70 / 70 |
+| Cross-browser testing | ✅ 66 renders + 33 homepage checks in Chromium, Firefox and WebKit, 0 problems |
+| Live deployment | Owner-managed: production alias `fiwfh.vercel.app` → `fiwfh-gmf22d6d3-jubayer15.vercel.app` (Ready 2026-11-20 16:10:51 BST); owner confirmed Google sign-in/logout. **This implementation batch performed no deploy, commit, push or env change.** |
+| Deferred to owner's future plan | 4 hidden salary records (no new evidence collected); re-verification of all 68 job sources (no bulk reopening or date extensions) |
+
+### Historical milestones (older figures below were true for earlier releases, not for the current build)
 | Live deployment audit | ✅ 3.3.2: `npm run qa:live` — **33 / 33** checks after the `bfcb1e7` deploy (2026-11-17 00:08 BST, deployment `dpl_DvizV8cREtSKkZbhtE29LsPid7U8`, https://fiwfh.vercel.app). Previous 3.3.0 audit: 32 / 32 after `6fe569c` (routes, `/en/*` 308 redirects, English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers, noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL sitemap, 115 crawled links, 390/1440 renders, dark mode, language menu) |
-| Google sign-in | 🟡 Implemented and both build states verified; **real OAuth untested** because no Firebase project exists yet. See `docs/AUTH_SETUP.md` |
+| Google sign-in (historical 2.0.0 note) | At 2.0.0 both build states were verified locally and live OAuth was untested. **Superseded 2026-11-20:** the owner configured project `fiwfh-e4486`, added the four Vercel variables, redeployed and personally tested sign-in and logout. See the current-state table above. |
 | Dark mode | ✅ Toggle, persistence, system preference, contrast ≥ 4.5:1 measured; Design 2 tokens have dark overrides |
 | Interface languages | ✅ 3.3.1: English is the default at `/`, Bengali at `/bn/`; the header carries a two-link `ENG` / `BN` switch (active language filled blue, `aria-current`), each link pointing at the same page in its language. No stored preference, no redirect. The 46 job languages and the two site languages remain reachable from the footer's "All languages" drawer |
 | Homepage | ✅ 3.3.2: hero photograph (clean right half of the supplied image: traveller, terminal, Departures sign, tower) at 50% of the band on desktop, top-anchored so the whole head is visible; below 760px the photograph moves directly under the headline as a 4:3 card (381-650px tall at 390px, so both hero buttons sit inside the first screen) instead of sitting below the whole copy column; the working search card (keyword + category) is stacked and full-width on phones; white feature cards with one coloured icon each, the **eight** destinations in one desktop row with always-derived counts ("0 jobs" included), the five-tile quick-tools bar, a five-figure strip (3 verified jobs / 61 destinations / 11 guides / 16 sectors / 5 language filters), region chips; demo records still never inflate a counter |
@@ -34,8 +52,8 @@
 | Country imagery | 🟡 11 of 61 country pages have a photograph (Ottawa and Oxford added in 3.0.0); the other 50 use the fallback panel — no unlicensed image was invented |
 | Brand mark | ✅ 3.3.0: the owner's new artwork is the brand of record. `scripts/make-new-brand.mjs` derives transparent, trimmed assets from the supplied 2172×724 PNG (header lockup, dark-theme re-inked twin, full banner, mark/wordmark crops); the gradient ribbon is cut because the header renders that line as real translated text. A hand-authored vector mark (`public/brand/fiwfh-mark.svg`) feeds the favicon, manifest icons and the compact phone lockup (mark + FIWFH word), so nothing clips below 560px |
 | Apply Now | ✅ 3.3.0: two prominent actions per real job (hero + end of the application panel), both opening the verified destination in a new tab with `noopener noreferrer nofollow` and naming the host; `applicationUrl` stays distinct from the verification `sources`; demo/closed records get a disabled control with an honest explanation |
-| Community features | ✅ 1.8.0: permanent `/community/` page with honest "coming soon" cards for WhatsApp and Telegram; both URLs are `null`, no real invitation links are configured, and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me`. Integration remains incomplete |
-| My Profile | ✅ 2.0.0: permanent `/profile/` page with client-side Firebase Auth code (Google provider only), signed-in card, logout, and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap. No real Firebase project is configured, so real Google OAuth is untested |
+| Community features | ✅ Current: permanent `/community/` page with honest "coming soon" cards for the WhatsApp channel, Telegram channel **and Telegram discussion group**; all three URLs are `null`, no real invitation links are configured, and `tests/community.test.mjs` allows only `wa.me`, `chat.whatsapp.com` and `t.me`. Integration remains incomplete by owner design |
+| My Profile | ✅ Current: permanent `/profile/` page with client-side Firebase Auth (Google only), signed-in card, logout, display-name editing and an honest disabled state when unconfigured; `noindex`, excluded from the sitemap. Real OAuth was owner-tested in production on 2026-11-20 |
 | Guide translations | ✅ 1.8.0: all 11 guides have an English body (`src/content/guides-en/`), guarded by 4 tests |
 | Launch stage | ✅ 1.7.0: derived from Vercel's `VERCEL_ENV` — production builds are indexable with a sitemap, preview deployments stay `noindex` with the preview bar |
 | Official source URLs | ✅ 1.7.0: BMET, BOESL and RAIMS opened and confirmed; RAIMS moved to `raims.oep.gov.bd/agencies` (the old host times out) |
@@ -44,7 +62,7 @@
 | Redesign branch | ✅ `redesign/corporate-ui` kept (not deleted); 2.0.0 released from `release/v2.0.0`, branched from `main` at `9a76c5e`, with `backup/pre-2.0.0` holding that commit |
 | Release branch (3.0.0 → 3.1.0) | ✅ `release/v3.0.0`, branched from `main` at `b16adf4` (`backup/pre-3.0.0`); 3.0.0 work plus the 3.1.0 homepage/QA release; PR #7 |
 | GitHub remote | ✅ `github.com/jubyarmolla87-dev/FIWFH` (private) |
-| Live site | 🟡 `https://fiwfh.vercel.app` still serves **3.3.0** (commit `6fe569c`, live audit 32/32). **3.3.1 (`2a94e46`) is built, tested and committed locally but deliberately not deployed**; run `npm run qa:live` after the deploy |
+| Live site (historical 3.3.x note) | That version statement was true for the 3.3.x release. Current alias and deployment facts are in the 2026-11-20 current-state table above. Run `npm run qa:live` only after an actual deploy |
 | Vercel config | ✅ `vercel.json` (security headers + cache); launch stage derives from `VERCEL_ENV`, so no dashboard variable is required for indexing |
 | Cloudflare Pages deploy | ⏳ Not used — kept as an alternative (`docs/CLOUDFLARE_DEPLOYMENT_BN.md`) |
 | Custom domain | ⏳ Not purchased (deliberate) |
@@ -298,18 +316,14 @@ src/content/guides/ 10 published guides
     the Astro `define:vars` XSS advisory is not reachable — the codebase never uses
     `define:vars`. Upgrading is a separate, testable task, not a pre-merge fix.
 15. **Community channels do not exist yet, and the page says so.** `/community/`
-    describes the planned WhatsApp and Telegram channels with "coming soon"
-    cards, no Join button and no invented link; `src/data/community.ts` holds both
-    URLs as `null` and a test rejects any host other than `wa.me`,
-    `chat.whatsapp.com` and `t.me`. `/profile/` is the one place with an account:
-    Google only, through Firebase, and it stores nothing.
-16. **Three real jobs are published; a fourth is blocked by a recruiter copy.**
-    The three Canada Job Bank postings in
-    `docs/job-research/2026-11-14-canada-jobbank.md` state that "other candidates,
-    with or without a valid Canadian work permit" may apply, so they were
-    published. Postings that say "Do not apply if you are not authorized to work
-    in Canada", and postings made by a licensed third-party rather than the
-    employer, are still not publishable. None of the three offers sponsorship.
+    describes the planned WhatsApp channel, Telegram channel and Telegram
+    discussion group with "coming soon" cards, no Join button and no invented
+    link; `src/data/community.ts` holds all three URLs as `null` and a test
+    rejects any host other than `wa.me`, `chat.whatsapp.com` and `t.me`.
+    Genuine invite links are owner-dependent.
+16. **(Historical 1.8.0 note.) Three real jobs were published then.** The
+    directory now holds 68 real records; 66 are public because two have past
+    deadlines. No job record was modified by the Phase 1–5 work.
 17. **The hero photograph still shows one traveller, not two.** Image generation
     was unavailable (no credits on the account), so 1.9.0, 2.0.0 and 3.0.0 all
     reuse the owner-supplied AI composite: world landmarks, an aeroplane and a
@@ -320,15 +334,12 @@ src/content/guides/ 10 published guides
     `/en/*` to their unprefixed URLs with a 301, but no static stub is emitted,
     so `astro preview` returns 404 for those paths locally. Production is
     correct; a local check of the redirect needs the deployed host.
-19. **Google sign-in is implemented but not production-tested.** No Firebase
-    project exists yet, so the popup round trip has never run against Google's
-    servers. Both build states are verified locally: unconfigured (disabled
-    button, amber notice, and a network trace proving the Firebase chunk is never
-    requested) and configured with placeholder variables (config JSON emitted,
-    button enabled, config absent from every other route). The owner must add the
-    four `PUBLIC_FIREBASE_*` variables, enable the Google provider and authorise
-    the domains — `docs/AUTH_SETUP.md` is the checklist. Nothing here should be
-    described as a working login until that is done.
+19. **Google sign-in is owner-verified in production, but the newer local code is
+    not deployed.** The owner configured Firebase project `fiwfh-e4486`, added the
+    four `PUBLIC_FIREBASE_*` Vercel variables, redeployed and personally tested
+    sign-in and logout on 2026-11-20. Display-name editing and the account pages
+    described in this status exist only in the local, uncommitted working tree.
+    `docs/AUTH_SETUP.md` remains the checklist for any future Firebase change.
 20. **50 of 61 country pages still use the fallback panel.** Only the eleven
     promoted destinations have licence-clear photographs. Adding images for the
     rest needs either a CC0/public-domain source per country or an owner-supplied

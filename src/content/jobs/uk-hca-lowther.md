@@ -20,6 +20,7 @@ salaryMin: 25412.17
 salaryMax: 26929.57
 currency: GBP
 salaryPeriod: year
+salaryEvidence: 'GBP 25,412.17 to 26,929.57 a year (NHS Jobs A0658-26-0008, opened 2026-11-19)'
 deadline: 2026-12-06
 applicationUrl: "https://www.jobs.nhs.uk/candidate/jobadvert/A0658-26-0008"
 internationalApplicants: unknown

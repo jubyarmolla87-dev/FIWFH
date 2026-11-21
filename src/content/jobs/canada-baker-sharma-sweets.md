@@ -5,6 +5,8 @@ title:
   bn: "বেকার"
   en: "Baker"
 originalTitle: "Baker"
+occupationId: baker
+mappingEvidence: 'Canada Job Bank posting title "baker" at SHARMA SWEETS & RESTAURANT (opened 2026-11-19)'
 occupation:
   bn: "বেকার"
   en: "Baker"
@@ -19,6 +21,7 @@ employerName: "SHARMA SWEETS & RESTAURANT"
 salaryMin: 37.5
 currency: CAD
 salaryPeriod: hour
+salaryEvidence: 'Salary$37.50HOUR hourly / 35 to 40 hours per week (Canada Job Bank 50513158, opened 2026-11-19)'
 deadline: 2026-11-20
 applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50513158"
 internationalApplicants: open

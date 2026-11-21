@@ -22,6 +22,7 @@ employerName: "Bourbon St Grill"
 salaryMin: 37
 currency: CAD
 salaryPeriod: hour
+salaryEvidence: 'Salary $37.00 HOUR hourly / 30 to 40 hours per week (Canada Job Bank 50723030, opened 2026-11-19)'
 education:
   bn: "কলেজ / CEGEP"
   en: "College/CEGEP"

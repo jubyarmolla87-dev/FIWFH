@@ -19,6 +19,7 @@ employerName: "KOŽICH Kovo s.r.o."
 salaryMin: 30000
 currency: CZK
 salaryPeriod: month
+salaryEvidence: 'Svářeč (m/ž) - Rakovník - KOŽICH Kovo s.r.o. - 30 000 Kč/měs. (praceaz.cz, opened 2026-11-19)'
 applicationUrl: "https://www.praceaz.cz/volna-mista/rakovnik"
 internationalApplicants: unknown
 bangladeshEligible: unknown

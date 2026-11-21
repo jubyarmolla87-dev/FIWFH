@@ -17,8 +17,8 @@ city:
 jobType: full-time
 employerName: "Club Med"
 applicationUrl: "https://www.clubmedjobs.com/en/job/milan/demi-chef/2785/11305664896"
-internationalApplicants: open
-internationalEvidence: "\"Location: Club Med Resorts Itália or overseas\""
+internationalApplicants: unknown
+internationalEvidence: 'DOWNGRADED 2026-11-19: the prior open label rested on language, diversity or equal-opportunity wording rather than an explicit applicant-eligibility statement. Original quote retained in docs/job-research/.'
 bangladeshEligible: unknown
 visaSupport: not-stated
 experienceLevel: entry

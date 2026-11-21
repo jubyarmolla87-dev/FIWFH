@@ -39,7 +39,7 @@ async function surfaceChecks() {
     '/privacy/',
     '/guides/',
     '/guides/01-official-cost-check/',
-    '/jobs/demo-nurse-japan/',
+    '/occupations/baker/',
     /* Added in 1.8.0: the permanent pages, a new region, a new country, a real
        published job and the new guide. */
     '/community/',
@@ -64,6 +64,8 @@ async function surfaceChecks() {
     if (status !== 200) bad.push(`${route} → ${status}`);
   }
   check('every required route answers 200', bad.length === 0, bad.join(', '));
+  const demoRoute = await get('/jobs/demo-nurse-japan/');
+  check('demo job pages are not public in production', demoRoute.status === 404, String(demoRoute.status));
 
   const missing = await get('/definitely-not-a-real-page-xyz/');
   check('unknown URLs return 404', missing.status === 404, String(missing.status));
@@ -313,8 +315,8 @@ async function browserChecks(browser) {
     chip: document.querySelector('[data-language-chip-text]')?.textContent?.trim() ?? null,
   }));
   check(
-    'job-language filter is deployed and pre-applied from the URL',
-    filter.hasSelect && filter.value === 'ja' && filter.cards >= 1 && filter.chip === 'Japanese',
+    'job-language filter is deployed and honestly empty for demo-only languages',
+    filter.hasSelect && filter.value === 'ja' && filter.cards === 0 && filter.chip === 'Japanese',
     JSON.stringify(filter),
   );
 

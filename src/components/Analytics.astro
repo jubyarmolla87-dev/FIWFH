@@ -1,0 +1,43 @@
+---
+/**
+ * Google Analytics 4 (gtag.js), loaded once in the document head.
+ *
+ * Public pages only: private account surfaces are excluded so no signed-in
+ * state, UID, profile detail or form value can reach analytics. Preview builds
+ * are excluded to keep test traffic out of the production property, matching
+ * the existing Cloudflare beacon policy.
+ *
+ * The default config sends exactly one page_view per full page load. This is a
+ * static Astro site with no client-side router, so no extra page_view is sent.
+ * No custom events, conversions, user IDs or user properties are configured.
+ */
+import { SITE, IS_PREVIEW } from '../data/site';
+
+interface Props {
+  /** Logical path without the language prefix, e.g. `jobs/...`. */
+  path: string;
+}
+const { path } = Astro.props;
+
+const PRIVATE_PATH = /^(profile|dashboard|saved-jobs|favorites|alerts|career-readiness|preferences)(?:\/|$)/;
+const enabled = Boolean(SITE.ga4MeasurementId) && !IS_PREVIEW && !PRIVATE_PATH.test(path);
+const id = SITE.ga4MeasurementId;
+---
+
+{
+  enabled && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+      <script is:inline set:html={`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', ${JSON.stringify(id)}, {
+          storage: 'none',
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        });
+      `} />
+    </>
+  )
+}

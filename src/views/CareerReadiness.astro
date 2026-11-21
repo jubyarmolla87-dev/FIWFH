@@ -1,0 +1,54 @@
+---
+import AccountPageShell from '../components/AccountPageShell.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { COUNTRIES } from '../data/countries';
+import { OCCUPATIONS } from '../data/occupations.ts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const title = t(lang, 'user.careerTitle');
+const description = t(lang, 'user.careerIntro');
+---
+<AccountPageShell lang={lang} pageKey="career" title={title} description={description} logicalPath="career-readiness">
+  <section class="panel">
+    <h2>{t(lang, 'user.userProvided')}</h2>
+    <form data-career-form aria-describedby="career-notice">
+      <div class="field-grid">
+        <label>{t(lang, 'user.edu')}<textarea name="education" rows="2" maxlength="4000"></textarea></label>
+        <label>{t(lang, 'user.qual')}<textarea name="qualifications" rows="2" maxlength="4000"></textarea></label>
+        <label>{t(lang, 'user.exp')}<textarea name="experience" rows="2" maxlength="4000"></textarea></label>
+        <label>{t(lang, 'user.skills')}<textarea name="skills" rows="2" maxlength="4000"></textarea></label>
+        <label>{t(lang, 'user.lang')}<textarea name="languages" rows="2" maxlength="4000"></textarea></label>
+        <label>{t(lang, 'user.licenses')}<textarea name="licenses" rows="2" maxlength="4000"></textarea></label>
+      </div>
+      <div class="field-grid">
+        <label>
+          {t(lang, 'user.targetCountries')}
+          <select name="targetCountries" multiple size="6">
+            {COUNTRIES.map((c) => <option value={c.id}>{lang === 'en' ? c.nameEn : c.nameBn}</option>)}
+          </select>
+        </label>
+        <label>
+          {t(lang, 'user.targetOccupations')}
+          <select name="targetOccupations" multiple size="6">
+            {OCCUPATIONS.map((o) => <option value={o.id}>{lang === 'en' ? o.name.en : o.name.bn}</option>)}
+          </select>
+        </label>
+      </div>
+      <button class="btn btn-primary" type="submit">{t(lang, 'user.saveCareer')}</button>
+      <p class="inline-status" data-career-status role="status"></p>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>{t(lang, 'user.careerReport')}</h2>
+    <p class="muted" id="career-notice">{t(lang, 'user.noGuarantee')}</p>
+    <div data-career-report><p class="muted">{t(lang, 'user.reportEmpty')}</p></div>
+  </section>
+</AccountPageShell>
+
+<style>
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+  .field-grid label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+  textarea, select { font: inherit; padding: 8px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
+  .inline-status { min-height: 1.2em; color: var(--brand-blue-700); font-weight: 700; }
+</style>
