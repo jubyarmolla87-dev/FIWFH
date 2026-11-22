@@ -50,7 +50,11 @@ test('the welcome dialog is rendered once by the shared layout', () => {
   assert.match(modal, /welcome\.intro/);
   assert.match(modal, /welcome\.secure/);
   assert.match(modal, /id="welcome-title"/);
-  assert.equal(/data-welcome-explore|welcome-brand/.test(modal), false, 'no Explore button or illustration');
+  assert.match(modal, /data-welcome-explore/, 'secondary "explore without signing in" action');
+  assert.match(modal, /welcome\.explore/);
+  assert.match(modal, /welcome\.free/, 'free public browsing reassurance');
+  assert.match(modal, /welcome-mark/, 'brand icon, not fake testimonials or statistics');
+  assert.match(modal, /welcome-accent/, 'refined top accent');
   assert.match(modal, /width: min\(420px/);
   assert.match(modal, /disabled=\{!FIREBASE_CONFIGURED\}/);
   assert.match(read('src/scripts/welcome-modal.ts'), /if \(configured && googleBtn\) googleBtn\.disabled = false/);
@@ -118,6 +122,18 @@ test('error and loading messages are readable and multi-line capable', () => {
   assert.match(block[0], /overflow-wrap: anywhere/);
 });
 
+test('the secondary explore action dismisses without touching authentication', () => {
+  const modal = read('src/components/WelcomeModal.astro');
+  const script = read('src/scripts/welcome-modal.ts');
+  assert.match(modal, /data-welcome-explore/);
+  assert.match(modal, /welcome\.free/);
+  const handler = script.match(/exploreBtn\?\.addEventListener\('click', \(\) => \{[\s\S]*?\n  \}\);/);
+  assert.ok(handler, 'explore dismiss handler is missing');
+  assert.match(handler[0], /markWelcomeSeen\(\)/);
+  assert.match(handler[0], /close\(\)/);
+  assert.doesNotMatch(handler[0], /signIn|authController|completeRedirect/);
+});
+
 test('no registration or conversion analytics events were added', () => {
   const modal = read('src/scripts/welcome-modal.ts');
   assert.equal(/sign_in_success|conversion|gtag\('event'/.test(modal), false);
@@ -125,7 +141,7 @@ test('no registration or conversion analytics events were added', () => {
 
 test('welcome strings are complete in both languages', () => {
   const ui = read('src/i18n/ui.ts');
-  for (const key of ['welcome.title', 'welcome.google', 'welcome.intro', 'welcome.secure']) {
+  for (const key of ['welcome.title', 'welcome.google', 'welcome.intro', 'welcome.secure', 'welcome.explore', 'welcome.free', 'welcome.or']) {
     assert.ok(ui.includes(`'${key}'`), `missing ${key}`);
   }
   const strings = read('src/components/AccountBootstrap.astro');

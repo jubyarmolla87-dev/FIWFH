@@ -879,6 +879,11 @@ const D = {
   ],
   'welcome.loading': ['সাইন ইন করা হচ্ছে…', 'Signing you in…'],
   'welcome.intro': ['বিশ্বজুড়ে ক্যারিয়ারের সুযোগ খুঁজুন এবং পছন্দের চাকরি প্রোফাইলে সেভ করুন।', 'Explore global career opportunities and save jobs to your profile.'],
+  'welcome.or': ['অথবা', 'or'],
+  'welcome.free': [
+    'চাকরি দেখা সবসময় বিনামূল্য — কোনো অ্যাকাউন্টের প্রয়োজন নেই।',
+    'Browsing jobs is always free and does not require an account.',
+  ],
   'welcome.secure': ['আপনার Google অ্যাকাউন্ট দিয়ে নিরাপদে সাইন ইন করুন।', 'Sign in securely with your Google account.'],
   'welcome.redirecting': ['Google-এ পাঠানো হচ্ছে…', 'Redirecting to Google…'],
   'welcome.support': ['চাকরি সেভ করতে ও প্রোফাইল পরিচালনা করতে সাইন ইন করুন।', 'Sign in to save jobs and manage your profile.'],

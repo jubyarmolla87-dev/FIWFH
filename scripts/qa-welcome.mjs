@@ -59,9 +59,16 @@ async function dialogState(page) {
     return {
       count: dialogs.length,
       open: Boolean(d?.open),
+      heading: d?.querySelector('#welcome-title')?.textContent?.trim() ?? '',
       intro: d?.querySelector('.welcome-intro')?.textContent?.trim() ?? '',
-      support: d?.querySelector('.welcome-secure')?.textContent?.trim() ?? '',
+      support: d?.querySelector('.welcome-secure span')?.textContent?.trim() ?? '',
       google: d?.querySelector('[data-welcome-google] span')?.textContent?.trim() ?? '',
+      explore: d?.querySelector('[data-welcome-explore]')?.textContent?.trim() ?? '',
+      reassurance: d?.querySelector('.welcome-reassurance span')?.textContent?.trim() ?? '',
+      divider: d?.querySelector('.welcome-divider span')?.textContent?.trim() ?? '',
+      hasMark: Boolean(d?.querySelector('.welcome-mark svg')),
+      hasAccent: Boolean(d?.querySelector('.welcome-accent')),
+      centered: d ? getComputedStyle(d.querySelector('#welcome-title')).textAlign === 'center' : false,
       disabled: d?.querySelector('[data-welcome-google]')?.disabled ?? null,
       authState: d?.querySelector('[data-welcome-google]')?.getAttribute('data-auth-state') ?? '',
       focused: document.activeElement?.hasAttribute('data-welcome-google')
@@ -83,9 +90,15 @@ try {
     await page.waitForTimeout(900);
     let s = await dialogState(page);
     check('first visit shows exactly one welcome dialog', s.count === 1 && s.open, JSON.stringify(s));
-    check('new English welcome copy', /Continue with Google/i.test(s.google) &&
+    check('new English welcome copy', s.heading === 'Welcome to FIWFH' &&
+      /Continue with Google/i.test(s.google) &&
       s.intro === 'Explore global career opportunities and save jobs to your profile.' &&
-      s.support === 'Sign in securely with your Google account.', `${s.google} / ${s.intro} / ${s.support}`);
+      s.support === 'Sign in securely with your Google account.' &&
+      s.explore === 'Explore without signing in' &&
+      s.reassurance === 'Browsing jobs is always free and does not require an account.' &&
+      s.divider === 'or', `${s.heading} / ${s.google} / ${s.intro} / ${s.support} / ${s.explore} / ${s.reassurance}`);
+    check('premium centered onboarding layout', s.hasMark && s.hasAccent && s.centered,
+      `mark=${s.hasMark} accent=${s.hasAccent} centered=${s.centered}`);
     check('Google button is enabled when configured', s.disabled === false, String(s.disabled));
     check('focus moves into the dialog', s.focused);
     check('dismissal flag stored on first visit', s.seen === '1', String(s.seen));
@@ -111,7 +124,12 @@ try {
     await page.click('[data-welcome-google]');
     const immediate = await dialogState(page);
     check('click enters the auth flow with a visible loading state', immediate.authState === 'loading' && immediate.disabled === true, JSON.stringify(immediate));
-    await page.waitForTimeout(4000);
+    // The placeholder-config request resolves at network speed; wait for the
+    // state transition instead of a fixed delay (product recovery timer is 12s).
+    await page.waitForFunction(() => {
+      const b = document.querySelector('[data-welcome-google]');
+      return b && b.getAttribute('data-auth-state') !== 'loading';
+    }, null, { timeout: 15000 });
     const after = await page.evaluate(() => ({
       state: document.querySelector('[data-welcome-google]')?.getAttribute('data-auth-state'),
       disabled: document.querySelector('[data-welcome-google]')?.disabled,
@@ -142,6 +160,22 @@ try {
     await context.close();
   }
 
+  // Secondary action dismisses without signing in and leaves public pages usable.
+  {
+    const { context, page } = await freshPage(browser);
+    await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    const before = await dialogState(page);
+    check('secondary action is present on first visit', before.open &&
+      before.explore === 'Explore without signing in', JSON.stringify(before));
+    await page.click('[data-welcome-explore]');
+    const after = await dialogState(page);
+    check('explore-without-signing-in dismisses and persists', !after.open && after.seen === '1', JSON.stringify(after));
+    check('public jobs page stays usable after the secondary action',
+      (await page.locator('[data-job-card]').count()) > 0);
+    await context.close();
+  }
+
   // Explicit Sign in open after dismissal.
   {
     const { context, page } = await freshPage(browser);
@@ -166,14 +200,18 @@ try {
     }
   }
   {
-    const { context, page } = await freshPage(browser);
+    const { context, page } = await freshPage(browser, 390);
     await page.goto(`${BASE}/bn/`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     const s = await dialogState(page);
-    check('Bangla route shows the new Bangla copy', s.open &&
+    check('Bangla route shows complete Bangla copy', s.open &&
+      s.heading === 'FIWFH-এ স্বাগতম' &&
       s.intro === 'বিশ্বজুড়ে ক্যারিয়ারের সুযোগ খুঁজুন এবং পছন্দের চাকরি প্রোফাইলে সেভ করুন।' &&
       s.support === 'আপনার Google অ্যাকাউন্ট দিয়ে নিরাপদে সাইন ইন করুন।' &&
-      s.google.includes('Google দিয়ে'), `${s.intro} / ${s.support}`);
+      s.google.includes('Google দিয়ে') &&
+      s.explore === 'লগইন ছাড়াই ওয়েবসাইট দেখুন' &&
+      s.reassurance === 'চাকরি দেখা সবসময় বিনামূল্য — কোনো অ্যাকাউন্টের প্রয়োজন নেই।' &&
+      s.divider === 'অথবা', `${s.heading} / ${s.intro} / ${s.support} / ${s.explore} / ${s.reassurance}`);
     await page.screenshot({ path: path.join(ROOT, 'docs/screenshots/welcome-bn-mobile.jpg') });
     await context.close();
   }
@@ -189,8 +227,10 @@ try {
     const sizes = await page.evaluate(() => ({
       google: document.querySelector('[data-welcome-google]')?.getBoundingClientRect().height ?? 0,
       close: document.querySelector('[data-welcome-close]')?.getBoundingClientRect().height ?? 0,
+      explore: document.querySelector('[data-welcome-explore]')?.getBoundingClientRect().height ?? 0,
     }));
-    check(`${width}px touch targets are comfortable`, sizes.google >= 44 && sizes.close >= 40, JSON.stringify(sizes));
+    check(`${width}px touch targets are comfortable`,
+      sizes.google >= 44 && sizes.close >= 40 && sizes.explore >= 44, JSON.stringify(sizes));
     if (width === 390) {
       await page.screenshot({ path: path.join(ROOT, 'docs/screenshots/welcome-en-mobile.jpg') });
     }

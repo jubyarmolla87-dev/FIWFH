@@ -27,6 +27,7 @@ if (dialog && typeof dialog.showModal === 'function') {
   const configured = Boolean(document.getElementById('auth-config'));
   const googleBtn = dialog.querySelector<HTMLButtonElement>('[data-welcome-google]');
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-welcome-close]');
+  const exploreBtn = dialog.querySelector<HTMLButtonElement>('[data-welcome-explore]');
   const errorEl = dialog.querySelector<HTMLElement>('[data-welcome-error]');
   const statusEl = dialog.querySelector<HTMLElement>('[data-welcome-status]');
 
@@ -144,6 +145,13 @@ if (dialog && typeof dialog.showModal === 'function') {
   });
 
   closeBtn?.addEventListener('click', () => {
+    markWelcomeSeen();
+    close();
+  });
+
+  // "Explore without signing in" is a dismissal, not an auth action. It keeps
+  // the visitor on the public experience and honours the same first-visit flag.
+  exploreBtn?.addEventListener('click', () => {
     markWelcomeSeen();
     close();
   });
