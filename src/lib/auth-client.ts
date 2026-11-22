@@ -69,7 +69,8 @@ export class AuthError extends Error {
 export interface AuthController {
   /** Fires with the signed-in user, or `null`, and once immediately. */
   watch(callback: (user: AuthProfile | null) => void): () => void;
-  signIn(): Promise<void>;
+  /** Resolves 'redirect' when the browser is navigated to Google (mobile). */
+  signIn(): Promise<'popup' | 'redirect'>;
   signOut(): Promise<void>;
   /** Update the signed-in user's Firebase Auth display name only. */
   updateDisplayName(name: string): Promise<AuthProfile | null>;
@@ -78,6 +79,16 @@ export interface AuthController {
 }
 
 const GOOGLE_PHOTO_HOSTS = new Set(['googleusercontent.com', 'ggpht.com']);
+const REDIRECT_FLAG = 'fiwfh_auth_redirect';
+
+/** Set before navigating away so the next load waits for getRedirectResult(). */
+function markRedirect(): void {
+  try {
+    sessionStorage.setItem(REDIRECT_FLAG, '1');
+  } catch {
+    /* private mode */
+  }
+}
 
 /**
  * Only an https URL on a Google avatar host is accepted. A profile photo URL
@@ -117,6 +128,7 @@ function mapError(error: unknown): AuthErrorCode {
     case 'auth/popup-closed-by-user':
     case 'auth/cancelled-popup-request':
     case 'auth/user-cancelled':
+    case 'auth/redirect-cancelled-by-user':
       return 'popup-closed';
     case 'auth/unauthorized-domain':
       return 'unauthorized-domain';
@@ -151,15 +163,28 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
       return onAuthStateChanged(auth, (user) => callback(user ? toProfile(user) : null));
     },
 
-    async signIn() {
+    async signIn(): Promise<'popup' | 'redirect'> {
+      /* Mobile browsers frequently block or immediately close OAuth popups.
+         Use Firebase's redirect flow there; the page navigates to Google and
+         completeRedirect() finishes the flow when it returns. */
+      const mobile =
+        typeof navigator !== 'undefined' &&
+        (/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) ||
+          (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent)));
+      if (mobile) {
+        markRedirect();
+        await signInWithRedirect(auth, provider);
+        return 'redirect';
+      }
       try {
         await signInWithPopup(auth, provider);
+        return 'popup';
       } catch (error) {
         const code = mapError(error);
         if (code === 'popup-blocked') {
-          /* Redirect never resolves: the page navigates to Google. */
+          markRedirect();
           await signInWithRedirect(auth, provider);
-          return;
+          return 'redirect';
         }
         throw new AuthError(code);
       }

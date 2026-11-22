@@ -1,10 +1,6 @@
 /**
- * First-visit welcome / shared sign-in dialog.
- *
- * Uses the one Firebase auth listener in account-session, never a second auth
- * system. The modal is rendered once by MainLayout on every page; this script
- * guards against accidental duplicate instances and never auto-shows for a
- * signed-in user.
+ * Google sign-in dialog. Uses the single shared Firebase auth controller and
+ * listener from account-session. No second app, provider or listener is created.
  */
 import {
   authController,
@@ -20,10 +16,10 @@ import {
   welcomeSeen,
 } from '../lib/welcome.ts';
 
+const REDIRECT_FLAG = 'fiwfh_auth_redirect';
 const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>('[data-welcome-modal]'));
-if (dialogs.length > 1) {
-  for (const extra of dialogs.slice(1)) extra.remove();
-}
+if (dialogs.length > 1) for (const extra of dialogs.slice(1)) extra.remove();
+
 const dialog = dialogs[0];
 if (dialog && typeof dialog.showModal === 'function') {
   const strings = pageStrings();
@@ -34,43 +30,72 @@ if (dialog && typeof dialog.showModal === 'function') {
   const errorEl = dialog.querySelector<HTMLElement>('[data-welcome-error]');
   const statusEl = dialog.querySelector<HTMLElement>('[data-welcome-status]');
 
-  // Complete a Firebase redirect round trip (mobile browsers) before deciding
-  // whether to show the dialog. The shared auth listener then updates the header.
-  if (configured) {
-    void authController()
-      .then((controller) => controller?.completeRedirect())
-      .catch(() => {});
+  // The server renders a disabled button only when Firebase is unconfigured.
+  // Keep that honest state, but never leave a configured button disabled.
+  if (configured && googleBtn) googleBtn.disabled = false;
+  googleBtn?.setAttribute('data-auth-state', 'idle');
+
+  let redirectPending = false;
+  try {
+    redirectPending = sessionStorage.getItem(REDIRECT_FLAG) === '1';
+  } catch {
+    redirectPending = false;
   }
 
+  // Complete a Firebase redirect round trip (mobile) before deciding whether to
+  // show the dialog, and before the header's shared listener settles.
+  const finishRedirect = async () => {
+    if (!configured) return;
+    try {
+      const controller = await authController();
+      await controller?.completeRedirect();
+    } catch (error) {
+      const code = (error as { code?: string })?.code ?? 'unknown';
+      // Codes only; never log a user, token or credential.
+      console.warn('[fiwfh-auth] redirect completion failed:', code);
+    } finally {
+      try {
+        sessionStorage.removeItem(REDIRECT_FLAG);
+      } catch {
+        /* private mode */
+      }
+    }
+  };
+
   let currentUser: Awaited<ReturnType<typeof currentUserWithTimeout>> = null;
-  // The UID cache is only a hint: it decides whether to WAIT for Firebase,
-  // never whether someone is actually signed in. A first-time visitor has no
-  // cache, so the welcome appears without waiting for a slow SDK round trip.
   let cachedUid: string | null = null;
   try {
     cachedUid = localStorage.getItem('fiwfh_account_uid');
   } catch {
     cachedUid = null;
   }
-  let authResolved = !cachedUid;
+  let authResolved = !cachedUid && !redirectPending;
   let decided = false;
   let lastFocused: HTMLElement | null = null;
 
   const showError = (code: string) => {
     if (!errorEl) return;
-    errorEl.textContent = strings[code] ?? strings.unknown ?? 'Something went wrong';
+    errorEl.textContent = strings[code] ?? strings.unknown ?? 'Something went wrong. Please try again.';
     errorEl.hidden = false;
+  };
+
+  const setStatus = (text: string) => {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.hidden = false;
+  };
+
+  const clearMessages = () => {
+    if (errorEl) errorEl.hidden = true;
+    if (statusEl) statusEl.hidden = true;
   };
 
   const open = () => {
     if (dialog.open) return;
-    // Either way this is the one and only automatic/explicit prompt: remember
-    // the dismissal so navigation never re-triggers it.
     markWelcomeSeen();
     decided = true;
     lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialog.showModal();
-    // The dialog stays open until the visitor closes it or sign-in completes.
     window.requestAnimationFrame(() => googleBtn?.focus());
   };
 
@@ -80,18 +105,17 @@ if (dialog && typeof dialog.showModal === 'function') {
 
   const decide = () => {
     if (!authResolved || decided) return;
-    if (shouldShowWelcome({
-      signedIn: Boolean(currentUser),
-      seen: welcomeSeen(),
-      path,
-      configured,
-    })) {
-      // A short delay avoids competing with first paint and the header's own
-      // auth restoration.
+    if (shouldShowWelcome({ signedIn: Boolean(currentUser), seen: welcomeSeen(), path, configured })) {
       window.setTimeout(() => open(), 400);
     } else {
       decided = true;
     }
+  };
+
+  const boot = async () => {
+    if (redirectPending) await finishRedirect();
+    authResolved = true;
+    decide();
   };
 
   subscribeAuth((user) => {
@@ -102,9 +126,7 @@ if (dialog && typeof dialog.showModal === 'function') {
 
   void currentUserWithTimeout().then((user) => {
     currentUser = user;
-    if (!user && cachedUid) {
-      // A previously signed-in browser whose SDK cannot be reached must not
-      // suddenly get a welcome prompt; stay quiet until a real state arrives.
+    if (!user && cachedUid && !redirectPending) {
       decided = true;
       return;
     }
@@ -112,7 +134,8 @@ if (dialog && typeof dialog.showModal === 'function') {
     decide();
   });
 
-  // Escape / backdrop / native close all restore focus and keep the dismissal.
+  void boot();
+
   dialog.addEventListener('cancel', () => markWelcomeSeen());
   dialog.addEventListener('close', () => {
     markWelcomeSeen();
@@ -125,8 +148,6 @@ if (dialog && typeof dialog.showModal === 'function') {
     close();
   });
 
-  // Clicking any Sign in control (including a dynamically created toast link)
-  // opens this same dialog. A signed-in user keeps the normal profile link.
   document.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -140,21 +161,22 @@ if (dialog && typeof dialog.showModal === 'function') {
   googleBtn?.addEventListener('click', async () => {
     if (!configured || googleBtn.disabled) return;
     googleBtn.disabled = true;
-    if (errorEl) errorEl.hidden = true;
-    if (statusEl) {
-      statusEl.textContent = strings['welcome-loading'] ?? 'Signing you in…';
-      statusEl.hidden = false;
-    }
+    googleBtn.setAttribute('data-auth-state', 'loading');
+    clearMessages();
+    setStatus(strings['welcome-loading'] ?? 'Signing you in…');
     try {
       const controller = await authController();
       if (!controller) throw new Error('auth unavailable');
-      await controller.signIn();
-      const user = await currentUserWithTimeout();
-      if (user) {
-        // Remote-first load: never overwrite a valid Firestore record with an
-        // empty local default. Failures do not block the sign-in experience.
-        await loadUserRecord(user.uid).catch(() => {});
+      const method = await controller.signIn();
+      if (method === 'redirect') {
+        // The browser is navigating to Google. Do not close the dialog or
+        // redirect locally; completeRedirect() handles the return trip.
+        googleBtn.setAttribute('data-auth-state', 'redirect');
+        setStatus(strings['welcome-redirecting'] ?? 'Redirecting to Google…');
+        return;
       }
+      const user = await currentUserWithTimeout();
+      if (user) await loadUserRecord(user.uid).catch(() => {});
       markWelcomeSeen();
       close();
       const returnTo = takeReturnTarget();
@@ -162,9 +184,11 @@ if (dialog && typeof dialog.showModal === 'function') {
       window.location.assign(returnTo || home);
     } catch (error) {
       const code = (error as { code?: string })?.code ?? 'unknown';
-      showError(code);
+      console.warn('[fiwfh-auth] sign-in failed:', code);
       googleBtn.disabled = false;
-      if (statusEl) statusEl.hidden = true;
+      googleBtn.setAttribute('data-auth-state', 'error');
+      clearMessages();
+      showError(code);
     }
   });
 }

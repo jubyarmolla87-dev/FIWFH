@@ -47,9 +47,13 @@ test('the welcome dialog is rendered once by the shared layout', () => {
   assert.match(modal, /<dialog/);
   assert.match(modal, /data-welcome-google/);
   assert.match(modal, /data-welcome-close/);
-  assert.match(modal, /welcome\.support/);
-  assert.equal(/data-welcome-explore|welcome-brand|welcome-title/.test(modal), false, 'the modal must stay compact');
-  assert.match(modal, /width: min\(380px/);
+  assert.match(modal, /welcome\.intro/);
+  assert.match(modal, /welcome\.secure/);
+  assert.match(modal, /id="welcome-title"/);
+  assert.equal(/data-welcome-explore|welcome-brand/.test(modal), false, 'no Explore button or illustration');
+  assert.match(modal, /width: min\(420px/);
+  assert.match(modal, /disabled=\{!FIREBASE_CONFIGURED\}/);
+  assert.match(read('src/scripts/welcome-modal.ts'), /if \(configured && googleBtn\) googleBtn\.disabled = false/);
 });
 
 test('the modal reuses the single shared auth listener', () => {
@@ -82,6 +86,28 @@ test('the sign-in button reuses the real Firebase flow with mobile redirect supp
   assert.equal(/setTimeout\([^)]*close\(\)/.test(script), false, 'the dialog must never auto-dismiss');
 });
 
+test('auth controller chooses popup or redirect and completes redirect results', () => {
+  const auth = read('src/lib/auth-client.ts');
+  assert.match(auth, /Promise<'popup' \| 'redirect'>/);
+  assert.match(auth, /Android\|iPhone\|iPad\|iPod\|Mobile\|Silk/);
+  assert.match(auth, /signInWithPopup\(auth, provider\)/);
+  assert.match(auth, /signInWithRedirect\(auth, provider\)/);
+  assert.match(auth, /getRedirectResult\(auth\)/);
+  assert.match(auth, /markRedirect\(\)/);
+  assert.match(auth, /code === 'popup-blocked'/);
+  assert.equal(/console\.(log|error)\(.*(uid|email|token)/i.test(auth), false, 'no sensitive logging');
+});
+
+test('error and loading messages are readable and multi-line capable', () => {
+  const modal = read('src/components/WelcomeModal.astro');
+  const block = modal.match(/\.welcome-status,\s*\.welcome-error \{[\s\S]*?\}/);
+  assert.ok(block, 'shared message style is missing');
+  assert.match(block[0], /font-size: 0\.9rem/);
+  assert.match(block[0], /line-height: 1\.55/);
+  assert.match(block[0], /white-space: normal/);
+  assert.match(block[0], /overflow-wrap: anywhere/);
+});
+
 test('no registration or conversion analytics events were added', () => {
   const modal = read('src/scripts/welcome-modal.ts');
   assert.equal(/sign_in_success|conversion|gtag\('event'/.test(modal), false);
@@ -89,7 +115,7 @@ test('no registration or conversion analytics events were added', () => {
 
 test('welcome strings are complete in both languages', () => {
   const ui = read('src/i18n/ui.ts');
-  for (const key of ['welcome.title', 'welcome.google', 'welcome.explore', 'welcome.privacy']) {
+  for (const key of ['welcome.title', 'welcome.google', 'welcome.intro', 'welcome.secure']) {
     assert.ok(ui.includes(`'${key}'`), `missing ${key}`);
   }
   const strings = read('src/components/AccountBootstrap.astro');

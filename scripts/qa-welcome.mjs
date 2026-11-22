@@ -59,8 +59,11 @@ async function dialogState(page) {
     return {
       count: dialogs.length,
       open: Boolean(d?.open),
-      support: d?.querySelector('.welcome-support')?.textContent?.trim() ?? '',
+      intro: d?.querySelector('.welcome-intro')?.textContent?.trim() ?? '',
+      support: d?.querySelector('.welcome-secure')?.textContent?.trim() ?? '',
       google: d?.querySelector('[data-welcome-google] span')?.textContent?.trim() ?? '',
+      disabled: d?.querySelector('[data-welcome-google]')?.disabled ?? null,
+      authState: d?.querySelector('[data-welcome-google]')?.getAttribute('data-auth-state') ?? '',
       focused: document.activeElement?.hasAttribute('data-welcome-google')
         || document.activeElement?.hasAttribute('data-welcome-close'),
       seen: localStorage.getItem('fiwfh_welcome_seen'),
@@ -80,7 +83,10 @@ try {
     await page.waitForTimeout(900);
     let s = await dialogState(page);
     check('first visit shows exactly one welcome dialog', s.count === 1 && s.open, JSON.stringify(s));
-    check('compact English sign-in content', /Continue with Google/i.test(s.google) && s.support === 'Sign in to save jobs and manage your profile.', `${s.google} / ${s.support}`);
+    check('new English welcome copy', /Continue with Google/i.test(s.google) &&
+      s.intro === 'Explore global career opportunities and save jobs to your profile.' &&
+      s.support === 'Sign in securely with your Google account.', `${s.google} / ${s.intro} / ${s.support}`);
+    check('Google button is enabled when configured', s.disabled === false, String(s.disabled));
     check('focus moves into the dialog', s.focused);
     check('dismissal flag stored on first visit', s.seen === '1', String(s.seen));
     await page.waitForTimeout(2500);
@@ -93,6 +99,30 @@ try {
     await page.waitForTimeout(900);
     s = await dialogState(page);
     check('returning visitor is not interrupted again', !s.open);
+    await context.close();
+  }
+
+  // Click actually reaches the shared auth flow. Placeholder config makes the
+  // Firebase request fail, so we assert visible feedback and button recovery.
+  {
+    const { context, page } = await freshPage(browser);
+    await page.goto(`${BASE}/`, { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    await page.click('[data-welcome-google]');
+    const immediate = await dialogState(page);
+    check('click enters the auth flow with a visible loading state', immediate.authState === 'loading' && immediate.disabled === true, JSON.stringify(immediate));
+    await page.waitForTimeout(4000);
+    const after = await page.evaluate(() => ({
+      state: document.querySelector('[data-welcome-google]')?.getAttribute('data-auth-state'),
+      disabled: document.querySelector('[data-welcome-google]')?.disabled,
+      errorHidden: document.querySelector('[data-welcome-error]')?.hidden,
+      errorText: document.querySelector('[data-welcome-error]')?.textContent ?? '',
+      fontSize: getComputedStyle(document.querySelector('[data-welcome-error]')).fontSize,
+      open: document.querySelector('[data-welcome-modal]')?.open,
+    }));
+    check('auth failure is visible and readable', after.errorHidden === false && after.errorText.length > 3 && parseFloat(after.fontSize) >= 14, JSON.stringify(after));
+    check('button is restored after a recoverable error', after.disabled === false && after.state === 'error', JSON.stringify(after));
+    check('no raw stack trace shown to visitors', !/at\s+\S+\s*\(/.test(after.errorText), after.errorText);
     await context.close();
   }
 
@@ -140,7 +170,10 @@ try {
     await page.goto(`${BASE}/bn/`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     const s = await dialogState(page);
-    check('Bangla route shows compact Bangla sign-in copy', s.open && s.support === 'চাকরি সেভ করতে ও প্রোফাইল পরিচালনা করতে সাইন ইন করুন।' && s.google.includes('Google দিয়ে'), s.support);
+    check('Bangla route shows the new Bangla copy', s.open &&
+      s.intro === 'বিশ্বজুড়ে ক্যারিয়ারের সুযোগ খুঁজুন এবং পছন্দের চাকরি প্রোফাইলে সেভ করুন।' &&
+      s.support === 'আপনার Google অ্যাকাউন্ট দিয়ে নিরাপদে সাইন ইন করুন।' &&
+      s.google.includes('Google দিয়ে'), `${s.intro} / ${s.support}`);
     await page.screenshot({ path: path.join(ROOT, 'docs/screenshots/welcome-bn-mobile.jpg') });
     await context.close();
   }
