@@ -98,6 +98,16 @@ test('auth controller chooses popup or redirect and completes redirect results',
   assert.equal(/console\.(log|error)\(.*(uid|email|token)/i.test(auth), false, 'no sensitive logging');
 });
 
+test('a blocked popup cannot trap the visitor in a loading state', () => {
+  const script = read('src/scripts/welcome-modal.ts');
+  assert.match(script, /setTimeout\(\(\) => \{/);
+  assert.match(script, /12000/);
+  assert.match(script, /showError\('auth-timeout'\)/);
+  assert.match(script, /clearTimeout\(stuckTimer\)/);
+  const bootstrap = read('src/components/AccountBootstrap.astro');
+  assert.match(bootstrap, /'auth-timeout': t\(lang, 'auth\.errTimeout'\)/);
+});
+
 test('error and loading messages are readable and multi-line capable', () => {
   const modal = read('src/components/WelcomeModal.astro');
   const block = modal.match(/\.welcome-status,\s*\.welcome-error \{[\s\S]*?\}/);

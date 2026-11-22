@@ -840,6 +840,10 @@ const D = {
     'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।',
     'Too many attempts. Please wait a moment and try again.',
   ],
+  'auth.errTimeout': [
+    'সাইন ইন করতে বেশি সময় লাগছে। Google উইন্ডোটি বন্ধ হয়ে গেলে আবার চেষ্টা করুন।',
+    'Sign-in is taking longer than expected. If the Google window closed, please try again.',
+  ],
   'auth.errUnknown': [
     'সাইন ইন করা যায়নি। আবার চেষ্টা করুন; সমস্যা থাকলে যোগাযোগ করুন।',
     'Sign-in could not be completed. Try again, and contact us if it keeps failing.',

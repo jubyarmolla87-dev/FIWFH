@@ -164,6 +164,18 @@ if (dialog && typeof dialog.showModal === 'function') {
     googleBtn.setAttribute('data-auth-state', 'loading');
     clearMessages();
     setStatus(strings['welcome-loading'] ?? 'Signing you in…');
+
+    // A closed/blocked popup does not always reject Firebase's promise. Never
+    // leave a visitor trapped in a permanent loading state.
+    let signingIn = true;
+    const stuckTimer = window.setTimeout(() => {
+      if (!signingIn) return;
+      googleBtn.disabled = false;
+      googleBtn.setAttribute('data-auth-state', 'error');
+      clearMessages();
+      showError('auth-timeout');
+    }, 12000);
+
     try {
       const controller = await authController();
       if (!controller) throw new Error('auth unavailable');
@@ -171,10 +183,14 @@ if (dialog && typeof dialog.showModal === 'function') {
       if (method === 'redirect') {
         // The browser is navigating to Google. Do not close the dialog or
         // redirect locally; completeRedirect() handles the return trip.
+        signingIn = false;
+        window.clearTimeout(stuckTimer);
         googleBtn.setAttribute('data-auth-state', 'redirect');
         setStatus(strings['welcome-redirecting'] ?? 'Redirecting to Google…');
         return;
       }
+      signingIn = false;
+      window.clearTimeout(stuckTimer);
       const user = await currentUserWithTimeout();
       if (user) await loadUserRecord(user.uid).catch(() => {});
       markWelcomeSeen();
@@ -184,6 +200,8 @@ if (dialog && typeof dialog.showModal === 'function') {
       window.location.assign(returnTo || home);
     } catch (error) {
       const code = (error as { code?: string })?.code ?? 'unknown';
+      signingIn = false;
+      window.clearTimeout(stuckTimer);
       console.warn('[fiwfh-auth] sign-in failed:', code);
       googleBtn.disabled = false;
       googleBtn.setAttribute('data-auth-state', 'error');
