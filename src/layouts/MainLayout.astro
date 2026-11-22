@@ -139,6 +139,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'common.skipToContent')}</a>
+    {/* Visible, non-sensitive sign-in feedback on public pages. Filled only by
+        the shared auth error state; never contains account data. */}
+    <div class="auth-banner" data-auth-banner role="alert" hidden></div>
     <PreviewNotice lang={lang} />
     <Header lang={lang} path={path} />
     {/* Outside `.site-header` on purpose: its backdrop-filter would clip a
@@ -152,6 +155,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     <script>
       import '../scripts/theme-toggle.ts';
     </script>
+    <script>
+      import '../scripts/auth-bootstrap.ts';
+    </script>
 
     {
       SITE.analyticsToken && !IS_PREVIEW && (
@@ -164,3 +170,25 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     }
   </body>
 </html>
+
+<style>
+  .auth-banner {
+    position: relative;
+    z-index: 60;
+    margin: 0 auto;
+    padding: 12px 18px;
+    max-width: 720px;
+    border: 1px solid var(--red-line);
+    border-radius: 0 0 12px 12px;
+    background: var(--red-bg);
+    color: var(--red-ink);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-weight: 650;
+    text-align: center;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>

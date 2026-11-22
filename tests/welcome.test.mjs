@@ -60,6 +60,22 @@ test('the welcome dialog is rendered once by the shared layout', () => {
   assert.match(read('src/scripts/welcome-modal.ts'), /if \(configured && googleBtn\) googleBtn\.disabled = false/);
 });
 
+test('a scheduled open cannot show the modal after auth resolves as signed-in', () => {
+  const script = read('src/scripts/welcome-modal.ts');
+  assert.match(script, /const eligible = \(\) => shouldShowWelcome\(/);
+  assert.match(script, /const open = \(explicit = false\) => \{/);
+  assert.match(script, /if \(!explicit && \(decided \|\| !eligible\(\)\)\)/);
+  assert.match(script, /openTimer = window\.setTimeout/);
+  assert.match(script, /const cancelScheduledOpen = \(\) => \{/);
+  assert.match(script, /window\.clearTimeout\(openTimer\)/);
+  // The auth listener cancels a pending open once a user is known.
+  const listener = script.match(/subscribeAuth\(\(user\) => \{[\s\S]*?\n  \}\);/);
+  assert.ok(listener, 'shared auth listener missing');
+  assert.match(listener[0], /cancelScheduledOpen\(\)/);
+  // An explicit Sign in click bypasses the first-visit rules.
+  assert.match(script, /event\.preventDefault\(\);\s*\n\s*open\(true\);/);
+});
+
 test('the modal reuses the single shared auth listener', () => {
   const script = read('src/scripts/welcome-modal.ts');
   assert.match(script, /subscribeAuth\(/);

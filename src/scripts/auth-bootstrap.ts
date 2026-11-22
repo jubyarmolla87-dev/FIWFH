@@ -1,0 +1,40 @@
+/**
+ * One authoritative redirect-result consumer for every page load.
+ *
+ * A Firebase signInWithRedirect round trip can return to any public route, and
+ * the sessionStorage marker can be lost on mobile browsers that restore the
+ * tab after visiting Google. Waiting for that marker (or for a specific page)
+ * left Android visitors signed out even though Google had authenticated them.
+ *
+ * Calling the shared single-flight owner on every configured page guarantees
+ * getRedirectResult() is consumed exactly once per page load, wherever the
+ * redirect lands. Concurrent callers (welcome modal, Profile) share the result.
+ * Failures are surfaced as a visible bilingual banner instead of silently
+ * leaving a visitor on a signed-out page.
+ */
+import {
+  completeAuthRedirect,
+  pageStrings,
+  subscribeAuthError,
+} from '../lib/account-session.ts';
+
+if (document.getElementById('auth-config')) {
+  const strings = pageStrings();
+  const banner = document.querySelector<HTMLElement>('[data-auth-banner]');
+
+  subscribeAuthError((code) => {
+    if (!banner) return;
+    if (!code) {
+      banner.hidden = true;
+      banner.textContent = '';
+      delete banner.dataset.authError;
+      return;
+    }
+    // Stable allow-listed code only — never a message, token or account value.
+    banner.dataset.authError = code;
+    banner.textContent = strings[code] ?? strings.unknown ?? 'Sign-in could not be completed.';
+    banner.hidden = false;
+  });
+
+  void completeAuthRedirect();
+}

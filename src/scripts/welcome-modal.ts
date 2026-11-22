@@ -59,6 +59,21 @@ if (dialog && typeof dialog.showModal === 'function') {
   let authResolved = !cachedUid && !redirectPending;
   let decided = false;
   let lastFocused: HTMLElement | null = null;
+  let openTimer: number | null = null;
+
+  const eligible = () => shouldShowWelcome({
+    signedIn: Boolean(currentUser),
+    seen: welcomeSeen(),
+    path,
+    configured,
+  });
+
+  const cancelScheduledOpen = () => {
+    if (openTimer !== null) {
+      window.clearTimeout(openTimer);
+      openTimer = null;
+    }
+  };
 
   const showError = (code: string) => {
     if (!errorEl) return;
@@ -77,8 +92,17 @@ if (dialog && typeof dialog.showModal === 'function') {
     if (statusEl) statusEl.hidden = true;
   };
 
-  const open = () => {
+  // `explicit` is the only way to bypass the first-visit rules (a Sign in
+  // click). A scheduled open must re-check eligibility: auth may have resolved
+  // as signed-in during the 400ms delay, and a visitor who is already signed
+  // in must never see the welcome dialog.
+  const open = (explicit = false) => {
     if (dialog.open) return;
+    if (!explicit && (decided || !eligible())) {
+      decided = true;
+      return;
+    }
+    cancelScheduledOpen();
     markWelcomeSeen();
     decided = true;
     lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -92,10 +116,14 @@ if (dialog && typeof dialog.showModal === 'function') {
 
   const decide = () => {
     if (!authResolved || decided) return;
-    if (shouldShowWelcome({ signedIn: Boolean(currentUser), seen: welcomeSeen(), path, configured })) {
-      window.setTimeout(() => open(), 400);
+    if (eligible()) {
+      openTimer = window.setTimeout(() => {
+        openTimer = null;
+        open();
+      }, 400);
     } else {
       decided = true;
+      cancelScheduledOpen();
     }
   };
 
@@ -107,7 +135,12 @@ if (dialog && typeof dialog.showModal === 'function') {
 
   subscribeAuth((user) => {
     currentUser = user;
-    if (user && dialog.open) close();
+    if (user) {
+      if (dialog.open) close();
+      // Auth resolved as signed-in: drop any open scheduled while it was null.
+      decided = true;
+      cancelScheduledOpen();
+    }
     decide();
   });
 
@@ -153,7 +186,7 @@ if (dialog && typeof dialog.showModal === 'function') {
     if (!opener || dialog.contains(opener)) return;
     if (currentUser) return;
     event.preventDefault();
-    open();
+    open(true);
   });
 
   googleBtn?.addEventListener('click', async () => {

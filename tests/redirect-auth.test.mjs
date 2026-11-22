@@ -75,6 +75,23 @@ test('only one module consumes the Firebase redirect result', () => {
   assert.match(read('src/lib/account-session.ts'), /export function completeAuthRedirect/);
 });
 
+test('a global bootstrap consumes the redirect result on every configured page', () => {
+  const layout = read('src/layouts/MainLayout.astro');
+  const bootstrap = read('src/scripts/auth-bootstrap.ts');
+  assert.match(layout, /import '\.\.\/scripts\/auth-bootstrap\.ts'/);
+  assert.match(layout, /data-auth-banner/);
+  assert.match(layout, /class="auth-banner"/);
+  assert.match(bootstrap, /completeAuthRedirect\(\)/);
+  assert.equal(/isRedirectPending/.test(bootstrap), false,
+    'the global owner must not depend on a fragile session marker');
+  assert.match(bootstrap, /document\.getElementById\('auth-config'\)/);
+  // The banner is driven only by allow-listed strings from the shared state.
+  assert.match(bootstrap, /subscribeAuthError/);
+  assert.match(bootstrap, /pageStrings\(\)/);
+  assert.match(bootstrap, /banner\.dataset\.authError = code/);
+  assert.equal(/error\.message|\.stack|JSON\.stringify\(error/.test(bootstrap), false);
+});
+
 test('the welcome modal and Profile use the shared owner, not their own', () => {
   const welcome = read('src/scripts/welcome-modal.ts');
   const profile = read('src/views/Profile.astro');
