@@ -52,10 +52,13 @@ test('both deployment header configs allow the GA4 origins', () => {
   ]) {
     assert.ok(csp.includes(origin), `Vercel CSP missing ${origin}`);
   }
+  const imgSrc = csp.match(/img-src[^;]*/)?.[0] ?? '';
+  assert.match(imgSrc, /googletagmanager\.com/, 'GA4 image requests need the tag host in img-src');
   const cf = read('public/_headers');
   for (const origin of ['https://www.googletagmanager.com', 'https://www.google-analytics.com']) {
     assert.ok(cf.includes(origin), `Cloudflare headers missing ${origin}`);
   }
+  assert.match(cf.match(/img-src[^\n]*/)?.[0] ?? '', /googletagmanager\.com/);
 });
 
 test('privacy policy discloses GA4 and no longer claims no tracking scripts', () => {

@@ -25,9 +25,18 @@ const get = async (path) => {
   return { status: res.status, headers: res.headers, body };
 };
 
+/** A live job URL must come from the deployed page, never from a hardcoded
+    slug: published listings expire and their pages are correctly removed. */
+async function firstLiveJobPath() {
+  const { body } = await get('/jobs/');
+  const match = body.match(/href="\/jobs\/([a-z0-9-]+)\/"/);
+  return match?.[1] ?? null;
+}
+
 /* ------------------------------------------------------------ HTTP surface */
 
 async function surfaceChecks() {
+  const liveJob = await firstLiveJobPath();
   const routes = [
     '/',
     '/bn/',
@@ -47,7 +56,7 @@ async function surfaceChecks() {
     '/profile/',
     '/regions/north-america/',
     '/countries/canada/',
-    '/jobs/canada-baker-bliss-gourmet/',
+    ...(liveJob ? [`/jobs/${liveJob}/`] : []),
     '/guides/11-canada-jobbank/',
     /* Retired in 1.9.0 but kept as permanent redirects, so an old bookmark
        still lands on a real page. */
@@ -217,9 +226,10 @@ async function indexingChecks() {
     urls.some((u) => /\/community\/$/.test(u)),
     '',
   );
+  const liveJobForSitemap = await firstLiveJobPath();
   check(
-    'the sitemap includes the published Canada job and a new region',
-    urls.some((u) => u.includes('/jobs/canada-baker-bliss-gourmet/')) &&
+    'the sitemap includes a live published job and a new region',
+    urls.some((u) => u.includes(`/jobs/${liveJobForSitemap}/`)) &&
       urls.some((u) => u.includes('/regions/north-america/')),
     '',
   );
