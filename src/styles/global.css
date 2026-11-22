@@ -211,6 +211,75 @@ html[data-page="home"] {
 /* The dark palette is a token swap: no component knows which theme is active.
    Panels that are dark in both themes (footer, CTA band, hero overlay) keep
    --navy, so they are deliberately not overridden here. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --d2-bg: #0b1522;
+  --d2-surface: #122338;
+  --d2-blue: #5ab0f5;
+  --d2-blue-600: #3f9ee8;
+  --d2-blue-700: #7cc4ff;
+  --d2-blue-50: #102b45;
+  --d2-blue-100: #173c5c;
+  --d2-text: #e8f1fa;
+  --d2-muted: #a9bdd0;
+  --d2-line: #26405a;
+  --d2-line-strong: #3a5b7d;
+
+  --ink: #e8f1fa;
+  --header-bg: rgba(18, 35, 56, 0.96);
+  --link: #7cc4ff;
+  --link-hover: #a9d8ff;
+  --focus: #5eead4;
+
+  --white: #122338;
+  --bg: var(--d2-bg);
+  --bg-alt: #0f2033;
+  --surface: var(--d2-surface);
+  --surface-sunken: #0e1d2e;
+
+  --text: var(--d2-text);
+  --text-strong: #ffffff;
+  --muted: var(--d2-muted);
+  --muted-strong: #c2d3e4;
+  --line: var(--d2-line);
+  --line-strong: var(--d2-line-strong);
+
+  --teal-50: #0d2d34;
+  --teal-100: #15424b;
+  --teal-700: #5eead4;
+  --teal-800: #5eead4;
+  --brand-purple-50: #241d45;
+  --brand-purple-100: #352a66;
+  --brand-orange-50: #3a2414;
+  --brand-orange-100: #52311b;
+  --brand-sky-50: #102b45;
+
+  --green-bg: #0f2a1c;
+  --green-line: #1c5c37;
+  --green-ink: #86efac;
+  --amber-bg: #33270d;
+  --amber-line: #6b531c;
+  --amber-ink: #fde68a;
+  --red-bg: #33161a;
+  --red-line: #7f2b34;
+  --red-ink: #fca5a5;
+  --blue-bg: var(--d2-blue-50);
+  --blue-ink: var(--d2-blue-700);
+  --blue-line: var(--d2-blue-100);
+
+  --v18-navy-50: #122338;
+  --v18-cream: #0e1721;
+  --v18-ink: #eef4fa;
+  --v18-line: #22303d;
+  --v18-radius: 18px;
+
+  --hp-blue-ink: #7cc4ff;
+  --hp-blue-50: #102b45;
+  --hp-teal: #38bdf8;
+  --hp-turquoise: #38bdf8;
+  --hp-bg: var(--d2-bg);
+}
 
 
 /* --------------------------------------------------------------- 2. base */
@@ -5221,6 +5290,20 @@ body.drawer-open {
   --spec-warning: #f59e0b;
   --spec-orange: #f97316;
   --spec-purple: #7c3aed;
+}
+
+/* Late token block above is defined after the main dark swap; restate the
+   homepage/legacy tokens so equal-specificity :root rules cannot win. */
+[data-theme="dark"] {
+  --v18-navy-50: #122338;
+  --v18-cream: #0e1721;
+  --v18-ink: #eef4fa;
+  --v18-line: #22303d;
+  --hp-blue-ink: #7cc4ff;
+  --hp-blue-50: #102b45;
+  --hp-teal: #38bdf8;
+  --hp-turquoise: #38bdf8;
+  --hp-bg: var(--d2-bg);
 }
 
 

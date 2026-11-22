@@ -129,12 +129,6 @@ async function pickJobLanguage(page, code) {
 
 /* ------------------------------------------------------------------ checks */
 
-/** Relative luminance: dark backgrounds must never appear in a light-only site. */
-function isDark(rgb) {
-  const [r, g, b] = rgb.match(/\d+/g).map(Number);
-  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.4;
-}
-
 async function themeChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
@@ -143,32 +137,48 @@ async function themeChecks(browser) {
     await page.goto(`${BASE}${prefix}`, { waitUntil: 'load' });
     const state = await page.evaluate(() => ({
       theme: document.documentElement.dataset.theme ?? null,
-      toggles: document.querySelectorAll('[data-theme-toggle]').length,
       saved: localStorage.getItem('fiwfh_theme'),
-      bg: getComputedStyle(document.body).backgroundColor,
     }));
-    check(`${prefix} is permanently light`, state.theme === 'light' && !isDark(state.bg), JSON.stringify(state));
-    check(`${prefix} has no theme toggle`, state.toggles === 0, String(state.toggles));
-    check(`${prefix} stores no theme choice`, state.saved === null, String(state.saved));
+    check(`${prefix} defaults to light for a new visitor`, state.theme === 'light' && state.saved === null, JSON.stringify(state));
   }
 
-  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/profile/`, { waitUntil: 'load' });
+  check('profile has a compact light/dark control', (await page.locator('[data-theme-option]').count()) === 2);
+  await page.click('[data-theme-option="dark"]');
+  let state = await page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme,
+    saved: localStorage.getItem('fiwfh_theme'),
+    pressed: document.querySelector('[data-theme-option="dark"]')?.getAttribute('aria-pressed'),
+  }));
+  check('dark applies globally from the profile control', state.theme === 'dark' && state.saved === 'dark' && state.pressed === 'true', JSON.stringify(state));
+
+  for (const prefix of ['/', '/bn/', '/jobs/', '/community/', '/profile/']) {
+    await page.goto(`${BASE}${prefix}`, { waitUntil: 'load' });
+    check(`dark persists on ${prefix}`, await page.evaluate(() => document.documentElement.dataset.theme === 'dark'));
+  }
   await page.reload({ waitUntil: 'load' });
-  check('light survives a reload', await page.evaluate(() => document.documentElement.dataset.theme === 'light'));
+  check('dark survives a browser reload', await page.evaluate(() => document.documentElement.dataset.theme === 'dark'));
+
+  const modalBg = await page.evaluate(() => getComputedStyle(document.querySelector('[data-welcome-modal]')).backgroundColor);
+  check('the sign-in modal follows the global theme', /rgb\((18, 35, 56|1[0-9], 2[0-9], 3[0-9])/.test(modalBg), modalBg);
+
+  await page.click('[data-theme-option="light"]');
+  state = await page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme,
+    saved: localStorage.getItem('fiwfh_theme'),
+  }));
+  check('light restores the global light appearance', state.theme === 'light' && state.saved === 'light', JSON.stringify(state));
+  await page.goto(`${BASE}/`, { waitUntil: 'load' });
+  check('light persists after navigation', await page.evaluate(() => document.documentElement.dataset.theme === 'light'));
 
   await context.close();
 
   const sys = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
   const sysPage = await sys.newPage();
   await sysPage.goto(`${BASE}/`, { waitUntil: 'load' });
-  const sysState = await sysPage.evaluate(() => ({
-    theme: document.documentElement.dataset.theme ?? null,
-    bg: getComputedStyle(document.body).backgroundColor,
-  }));
   check(
-    'prefers-color-scheme: dark never switches the site',
-    sysState.theme === 'light' && !isDark(sysState.bg),
-    JSON.stringify(sysState),
+    'prefers-color-scheme: dark never switches the site by itself',
+    await sysPage.evaluate(() => document.documentElement.dataset.theme === 'light'),
   );
   await sys.close();
 }

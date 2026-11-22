@@ -46,6 +46,31 @@ function builtJobPaths(count) {
 
 const realJobPaths = builtJobPaths(2);
 
+/** A category page exists only while a mapped vacancy is live; fall back to a
+    real route page so a date-driven content change cannot cause 404 noise. */
+function builtRouteCategoryPath() {
+  const root = path.join(DIST, 'countries');
+  if (!existsSync(root)) return 'countries/canada/routes/tfwp';
+  for (const country of readdirSync(root, { withFileTypes: true })) {
+    if (!country.isDirectory()) continue;
+    const routesDir = path.join(root, country.name, 'routes');
+    if (!existsSync(routesDir)) continue;
+    for (const route of readdirSync(routesDir, { withFileTypes: true })) {
+      if (!route.isDirectory()) continue;
+      const routeDir = path.join(routesDir, route.name);
+      for (const child of readdirSync(routeDir, { withFileTypes: true })) {
+        if (child.isDirectory() && existsSync(path.join(routeDir, child.name, 'index.html'))) {
+          return `countries/${country.name}/routes/${route.name}/${child.name}`;
+        }
+      }
+      if (existsSync(path.join(routeDir, 'index.html'))) {
+        return `countries/${country.name}/routes/${route.name}`;
+      }
+    }
+  }
+  return 'countries/canada/routes/tfwp';
+}
+
 /** Page types required by the brief, one representative route each. */
 const PAGES = [
   { key: 'home', path: '', label: 'Homepage' },
@@ -56,7 +81,7 @@ const PAGES = [
   { key: 'country-new', path: 'countries/canada', label: 'Country page (new region)' },
   { key: 'country-research', path: 'countries/italy', label: 'Country page (work routes not verified)' },
   { key: 'route', path: 'countries/canada/routes/tfwp', label: 'Work route page' },
-  { key: 'route-category', path: 'countries/canada/routes/tfwp/food-service', label: 'Work route category page' },
+  { key: 'route-category', path: builtRouteCategoryPath(), label: 'Work route category page' },
   { key: 'region', path: 'regions/middle-east', label: 'Region page (Middle East)' },
   { key: 'region-new', path: 'regions/north-america', label: 'Region page (no photo yet)' },
   { key: 'sector', path: 'sectors/construction', label: 'Sector page' },
@@ -74,9 +99,13 @@ const LANGS = [
   { id: 'bn', prefix: 'bn/' },
 ];
 
-/* FIWFH is light-only. Every render asserts `data-theme="light"`, including
-   contexts that request a dark OS colour scheme. */
-const THEMES = [{ id: 'light', scheme: 'light' }];
+/* Both themes are real renders. Dark is sampled on the page types where a
+   theme bug would show up, so the run stays reasonably short. */
+const THEMES = [
+  { id: 'light', scheme: 'light' },
+  { id: 'dark', scheme: 'dark' },
+];
+const DARK_TARGETS = new Set(['home', 'jobs', 'job-detail', 'job-real', 'guide-detail', 'community', 'profile', 'route']);
 
 /* ------------------------------------------------------------ tiny server */
 
@@ -240,7 +269,8 @@ console.log(`Serving dist/ on http://127.0.0.1:${PORT}\n`);
 for (const theme of THEMES) {
   for (const lang of LANGS) {
     for (const target of PAGES) {
-      // Light mode is the only supported theme for every page type.
+      // Dark mode is sampled on the page types where theming bugs show up.
+      if (theme.id === 'dark' && !DARK_TARGETS.has(target.key)) continue;
 
       // Homepage is captured at every width; other pages at the three widths that
       // actually change the layout (phone, tablet, desktop).
@@ -255,6 +285,13 @@ for (const theme of THEMES) {
           colorScheme: theme.scheme,
           locale: lang.id === 'en' ? 'en-US' : 'bn-BD',
         });
+        await context.addInitScript((themeId) => {
+          try {
+            localStorage.setItem('fiwfh_theme', themeId);
+          } catch {
+            /* private mode */
+          }
+        }, theme.id);
         const page = await context.newPage();
 
       const consoleErrors = [];

@@ -59,10 +59,9 @@ async function dialogState(page) {
     return {
       count: dialogs.length,
       open: Boolean(d?.open),
-      title: d?.querySelector('#welcome-title')?.textContent?.trim() ?? '',
+      support: d?.querySelector('.welcome-support')?.textContent?.trim() ?? '',
       google: d?.querySelector('[data-welcome-google] span')?.textContent?.trim() ?? '',
-      explore: d?.querySelector('[data-welcome-explore]')?.textContent?.trim() ?? '',
-      focused: document.activeElement?.getAttribute('data-welcome-close') !== null
+      focused: document.activeElement?.hasAttribute('data-welcome-google')
         || document.activeElement?.hasAttribute('data-welcome-close'),
       seen: localStorage.getItem('fiwfh_welcome_seen'),
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
@@ -81,9 +80,11 @@ try {
     await page.waitForTimeout(900);
     let s = await dialogState(page);
     check('first visit shows exactly one welcome dialog', s.count === 1 && s.open, JSON.stringify(s));
-    check('English welcome content', /Welcome to FIWFH/i.test(s.title) && /Continue with Google/i.test(s.google), s.title);
+    check('compact English sign-in content', /Continue with Google/i.test(s.google) && s.support === 'Sign in to save jobs and manage your profile.', `${s.google} / ${s.support}`);
     check('focus moves into the dialog', s.focused);
     check('dismissal flag stored on first visit', s.seen === '1', String(s.seen));
+    await page.waitForTimeout(2500);
+    check('modal never auto-dismisses', (await dialogState(page)).open);
     await page.screenshot({ path: path.join(ROOT, 'docs/screenshots/welcome-en-desktop.jpg') });
     await page.keyboard.press('Escape');
     s = await dialogState(page);
@@ -95,19 +96,19 @@ try {
     await context.close();
   }
 
-  // Explore without signing in.
+  // Close button; public pages remain usable behind the dismissed dialog.
   {
     const { context, page } = await freshPage(browser);
     await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
-    await page.click('[data-welcome-explore]');
+    await page.click('[data-welcome-close]');
     let s = await dialogState(page);
-    check('Explore closes the dialog', !s.open);
+    check('close button dismisses the dialog', !s.open);
     check('public jobs page remains usable', (await page.locator('[data-job-card]').count()) > 0);
     await page.goto(`${BASE}/guides/`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     s = await dialogState(page);
-    check('Explore preference survives navigation', !s.open);
+    check('dismissal survives navigation', !s.open);
     await context.close();
   }
 
@@ -139,7 +140,7 @@ try {
     await page.goto(`${BASE}/bn/`, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     const s = await dialogState(page);
-    check('Bangla route shows Bangla welcome', s.open && s.title.includes('FIWFH-এ স্বাগতম') && s.google.includes('Google দিয়ে'), s.title);
+    check('Bangla route shows compact Bangla sign-in copy', s.open && s.support === 'চাকরি সেভ করতে ও প্রোফাইল পরিচালনা করতে সাইন ইন করুন।' && s.google.includes('Google দিয়ে'), s.support);
     await page.screenshot({ path: path.join(ROOT, 'docs/screenshots/welcome-bn-mobile.jpg') });
     await context.close();
   }
@@ -154,10 +155,9 @@ try {
     check(`${width}px dialog fits the viewport`, Boolean(fits) && !s.overflow, JSON.stringify(s.rect));
     const sizes = await page.evaluate(() => ({
       google: document.querySelector('[data-welcome-google]')?.getBoundingClientRect().height ?? 0,
-      explore: document.querySelector('[data-welcome-explore]')?.getBoundingClientRect().height ?? 0,
       close: document.querySelector('[data-welcome-close]')?.getBoundingClientRect().height ?? 0,
     }));
-    check(`${width}px touch targets are comfortable`, sizes.google >= 44 && sizes.explore >= 40 && sizes.close >= 40, JSON.stringify(sizes));
+    check(`${width}px touch targets are comfortable`, sizes.google >= 44 && sizes.close >= 40, JSON.stringify(sizes));
     if (width === 390) {
       await page.screenshot({ path: path.join(ROOT, 'docs/screenshots/welcome-en-mobile.jpg') });
     }

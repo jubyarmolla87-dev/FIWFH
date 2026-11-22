@@ -142,14 +142,25 @@ test('the header auth label is driven by Firebase state, not a cached UID', () =
   assert.equal(/hasCachedAccount/.test(script), false);
 });
 
-test('the site is light-only with no theme controls or stored theme', () => {
+test('theme is one global controller with a no-flash bootstrap', () => {
   const layout = readFileSync('src/layouts/MainLayout.astro', 'utf8');
   assert.match(layout, /data-theme="light"/);
-  assert.equal(/fiwfh_theme|data-theme-toggle|prefers-color-scheme/.test(layout), false);
+  assert.match(layout, /localStorage\.getItem\('fiwfh_theme'\)/);
+  assert.equal(/prefers-color-scheme/.test(layout), false, 'the OS preference must not switch the site');
+  assert.equal((layout.match(/<script>\s*import '\.\.\/scripts\/theme-toggle\.ts'/g) ?? []).length, 1);
   const css = readFileSync('src/styles/global.css', 'utf8');
-  assert.equal(/\[data-theme="dark"\]/.test(css), false);
-  assert.equal(/\.theme-toggle/.test(css), false);
+  assert.match(css, /\[data-theme="dark"\]/);
   assert.equal(/\.header-actions \.header-search-btn \{[\s\S]*?display: none/.test(css), false);
+
+  const controller = readFileSync('src/scripts/theme-toggle.ts', 'utf8');
+  assert.match(controller, /localStorage\.setItem\(THEME_KEY, theme\)/);
+  assert.match(controller, /document\.addEventListener\('click'/);
+
+  const profile = readFileSync('src/views/Profile.astro', 'utf8');
+  assert.match(profile, /data-theme-option="light"/);
+  assert.match(profile, /data-theme-option="dark"/);
+  assert.match(profile, /'theme\.light'/);
+  assert.match(profile, /'theme\.dark'/);
 });
 
 test('the Profile page is a real Account Hub, not a row of pills', () => {

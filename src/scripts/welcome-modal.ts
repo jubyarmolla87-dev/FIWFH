@@ -30,10 +30,17 @@ if (dialog && typeof dialog.showModal === 'function') {
   const path = dialog.dataset.page ?? '';
   const configured = Boolean(document.getElementById('auth-config'));
   const googleBtn = dialog.querySelector<HTMLButtonElement>('[data-welcome-google]');
-  const exploreBtn = dialog.querySelector<HTMLButtonElement>('[data-welcome-explore]');
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-welcome-close]');
   const errorEl = dialog.querySelector<HTMLElement>('[data-welcome-error]');
   const statusEl = dialog.querySelector<HTMLElement>('[data-welcome-status]');
+
+  // Complete a Firebase redirect round trip (mobile browsers) before deciding
+  // whether to show the dialog. The shared auth listener then updates the header.
+  if (configured) {
+    void authController()
+      .then((controller) => controller?.completeRedirect())
+      .catch(() => {});
+  }
 
   let currentUser: Awaited<ReturnType<typeof currentUserWithTimeout>> = null;
   // The UID cache is only a hint: it decides whether to WAIT for Firebase,
@@ -55,7 +62,7 @@ if (dialog && typeof dialog.showModal === 'function') {
     errorEl.hidden = false;
   };
 
-  const open = (explicit: boolean) => {
+  const open = () => {
     if (dialog.open) return;
     // Either way this is the one and only automatic/explicit prompt: remember
     // the dismissal so navigation never re-triggers it.
@@ -63,8 +70,8 @@ if (dialog && typeof dialog.showModal === 'function') {
     decided = true;
     lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialog.showModal();
-    const focusTarget = explicit ? googleBtn : closeBtn;
-    window.requestAnimationFrame(() => (focusTarget ?? closeBtn)?.focus());
+    // The dialog stays open until the visitor closes it or sign-in completes.
+    window.requestAnimationFrame(() => googleBtn?.focus());
   };
 
   const close = () => {
@@ -81,7 +88,7 @@ if (dialog && typeof dialog.showModal === 'function') {
     })) {
       // A short delay avoids competing with first paint and the header's own
       // auth restoration.
-      window.setTimeout(() => open(false), 400);
+      window.setTimeout(() => open(), 400);
     } else {
       decided = true;
     }
@@ -118,11 +125,6 @@ if (dialog && typeof dialog.showModal === 'function') {
     close();
   });
 
-  exploreBtn?.addEventListener('click', () => {
-    markWelcomeSeen();
-    close();
-  });
-
   // Clicking any Sign in control (including a dynamically created toast link)
   // opens this same dialog. A signed-in user keeps the normal profile link.
   document.addEventListener('click', (event) => {
@@ -132,13 +134,12 @@ if (dialog && typeof dialog.showModal === 'function') {
     if (!opener || dialog.contains(opener)) return;
     if (currentUser) return;
     event.preventDefault();
-    open(true);
+    open();
   });
 
   googleBtn?.addEventListener('click', async () => {
     if (!configured || googleBtn.disabled) return;
     googleBtn.disabled = true;
-    if (exploreBtn) exploreBtn.disabled = true;
     if (errorEl) errorEl.hidden = true;
     if (statusEl) {
       statusEl.textContent = strings['welcome-loading'] ?? 'Signing you in…';
@@ -163,7 +164,6 @@ if (dialog && typeof dialog.showModal === 'function') {
       const code = (error as { code?: string })?.code ?? 'unknown';
       showError(code);
       googleBtn.disabled = false;
-      if (exploreBtn) exploreBtn.disabled = false;
       if (statusEl) statusEl.hidden = true;
     }
   });

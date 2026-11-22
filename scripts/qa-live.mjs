@@ -287,16 +287,18 @@ async function browserChecks(browser) {
     await context.close();
   }
 
-  /* --- light-only theme and language filter on the live site ------------- */
+  /* --- theme control and language filter on the live site --------------- */
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
   const theme = await page.evaluate(() => ({
     active: document.documentElement.dataset.theme ?? null,
-    toggles: document.querySelectorAll('[data-theme-toggle]').length,
+    stored: localStorage.getItem('fiwfh_theme'),
   }));
-  check('the live site is light-only with no theme toggle', theme.active === 'light' && theme.toggles === 0, JSON.stringify(theme));
+  check('the live site defaults to light for a new visitor', theme.active === 'light' && theme.stored === null, JSON.stringify(theme));
+  await page.goto(`${BASE}/profile/`, { waitUntil: 'load' });
+  check('live profile exposes the light/dark control', (await page.locator('[data-theme-option]').count()) === 2);
 
   await page.goto(`${BASE}/jobs/?language=ja`, { waitUntil: 'load' });
   const filter = await page.evaluate(() => ({

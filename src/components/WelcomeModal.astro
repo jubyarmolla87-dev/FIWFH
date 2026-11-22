@@ -1,15 +1,12 @@
 ---
 /**
- * First-visit welcome / sign-in experience.
- *
- * Rendered once by MainLayout on every page. The dialog is inert until the
- * small client script decides this is an eligible first visit; public browsing
- * never depends on it. Firebase Auth is reused through the shared account
- * session — there is no second auth system or duplicate listener.
+ * Compact Google sign-in dialog, rendered once by MainLayout on every page.
+ * Only four visible elements: close, Continue with Google, one supporting line,
+ * and (only on error/loading) a status message. The shared Firebase flow from
+ * account-session is reused; there is no second auth system.
  */
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
-import { localePath } from '../i18n/routing';
 
 interface Props { lang: Lang; page: string }
 const { lang, page } = Astro.props;
@@ -19,8 +16,8 @@ const { lang, page } = Astro.props;
   class="welcome-modal"
   data-welcome-modal
   data-page={page}
-  aria-labelledby="welcome-title"
-  aria-describedby="welcome-description"
+  aria-label={t(lang, 'welcome.dialogLabel')
+  }
 >
   <div class="welcome-inner">
     <button class="welcome-close" type="button" data-welcome-close aria-label={t(lang, 'welcome.close')}>
@@ -29,17 +26,8 @@ const { lang, page } = Astro.props;
       </svg>
     </button>
 
-    <div class="welcome-brand" aria-hidden="true">
-      <img src="/brand/fiwfh-mark-512.png" alt="" width="46" height="46" />
-    </div>
-
-    <h2 id="welcome-title">{t(lang, 'welcome.title')}</h2>
-    <p class="welcome-lede">{t(lang, 'welcome.lede')}</p>
-    <p class="welcome-description" id="welcome-description">{t(lang, 'welcome.description')}</p>
-    <p class="welcome-note">{t(lang, 'welcome.accountNote')}</p>
-
     <button class="btn btn-primary welcome-google" type="button" data-welcome-google disabled>
-      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
         <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
         <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
@@ -48,37 +36,27 @@ const { lang, page } = Astro.props;
       <span>{t(lang, 'welcome.google')}</span>
     </button>
 
+    <p class="welcome-support">{t(lang, 'welcome.support')}</p>
     <p class="welcome-status" data-welcome-status role="status" hidden></p>
     <p class="welcome-error" data-welcome-error role="alert" hidden></p>
-
-    <button class="welcome-explore" type="button" data-welcome-explore>
-      {t(lang, 'welcome.explore')}
-    </button>
-
-    <p class="welcome-privacy">
-      {t(lang, 'welcome.privacy')}
-      <a href={localePath(lang, 'terms')}>{t(lang, 'welcome.terms')}</a>
-      ·
-      <a href={localePath(lang, 'privacy')}>{t(lang, 'welcome.privacyLink')}</a>
-    </p>
   </div>
 </dialog>
 
 <style>
   .welcome-modal {
-    width: min(520px, calc(100vw - 28px));
+    width: min(380px, calc(100vw - 24px));
     max-height: calc(100vh - 32px);
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: 16px;
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 28px 70px -24px rgba(8, 43, 80, 0.45);
+    box-shadow: 0 24px 60px -28px rgba(8, 43, 80, 0.5);
     overflow: auto;
   }
 
   .welcome-modal::backdrop {
-    background: rgba(6, 16, 28, 0.6);
+    background: rgba(6, 16, 28, 0.58);
     backdrop-filter: blur(2px);
   }
 
@@ -87,14 +65,14 @@ const { lang, page } = Astro.props;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: 30px 26px 24px;
+    gap: 12px;
+    padding: 30px 22px 22px;
   }
 
   .welcome-close {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -113,53 +91,16 @@ const { lang, page } = Astro.props;
     color: var(--d2-blue-700);
   }
 
-  .welcome-brand {
-    display: inline-flex;
-    align-self: flex-start;
-    padding: 6px;
-    border-radius: 12px;
-    background: var(--d2-blue-50);
-  }
-
-  .welcome-modal h2 {
-    margin: 4px 0 0;
-    font-size: clamp(1.35rem, 3.6vw, 1.7rem);
-    line-height: 1.2;
-    color: var(--d2-navy);
-  }
-
-  .welcome-lede {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 650;
-    color: var(--ink);
-    line-height: 1.45;
-  }
-
-  .welcome-description,
-  .welcome-note {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: var(--muted-strong);
-  }
-
-  .welcome-note {
-    padding: 10px 12px;
-    border-left: 3px solid var(--d2-blue);
-    background: var(--d2-blue-50);
-    border-radius: 0 10px 10px 0;
-    font-size: 0.82rem;
-  }
-
   .welcome-google {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 50px;
-    margin-top: 6px;
-    font-size: 0.98rem;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 8px;
+    font-size: 1.02rem;
+    font-weight: 750;
   }
 
   .welcome-google:disabled {
@@ -167,31 +108,27 @@ const { lang, page } = Astro.props;
     opacity: 0.7;
   }
 
-  .welcome-explore {
-    min-height: 44px;
-    padding: 10px;
-    border: 0;
-    background: transparent;
-    color: var(--d2-blue-700);
-    font: inherit;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
+  .welcome-support {
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted-strong);
   }
 
   .welcome-status,
   .welcome-error {
     margin: 0;
-    padding: 9px 12px;
-    border-radius: 10px;
-    font-size: 0.84rem;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
     font-weight: 650;
+    text-align: center;
   }
 
   .welcome-status {
-    background: var(--d2-blue-50);
-    color: var(--d2-blue-700);
+    background: var(--blue-bg);
+    color: var(--blue-ink);
   }
 
   .welcome-error {
@@ -200,21 +137,8 @@ const { lang, page } = Astro.props;
     color: var(--red-ink);
   }
 
-  .welcome-privacy {
-    margin: 2px 0 0;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  .welcome-privacy a {
-    color: var(--d2-blue-700);
-  }
-
   .welcome-close:focus-visible,
-  .welcome-google:focus-visible,
-  .welcome-explore:focus-visible,
-  .welcome-privacy a:focus-visible {
+  .welcome-google:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
@@ -223,13 +147,9 @@ const { lang, page } = Astro.props;
     display: none !important;
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 360px) {
     .welcome-inner {
-      padding: 26px 18px 20px;
-    }
-
-    .welcome-google {
-      width: 100%;
+      padding: 28px 16px 18px;
     }
   }
 </style>

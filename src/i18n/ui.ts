@@ -874,6 +874,11 @@ const D = {
     'New users create an account with Google; returning users sign in with the same button. FIWFH never receives your Google password.',
   ],
   'welcome.loading': ['সাইন ইন করা হচ্ছে…', 'Signing you in…'],
+  'welcome.support': ['চাকরি সেভ করতে ও প্রোফাইল পরিচালনা করতে সাইন ইন করুন।', 'Sign in to save jobs and manage your profile.'],
+  'welcome.dialogLabel': ['FIWFH-এ সাইন ইন', 'Sign in to FIWFH'],
+  'theme.light': ['লাইট মোড', 'Light Mode'],
+  'theme.dark': ['ডার্ক মোড', 'Dark Mode'],
+  'theme.label': ['থিম', 'Theme'],
   // ------------------------------------------------------ user account areas
   'user.signInRequired': ['সেভ করতে সাইন ইন করুন', 'Sign in to save'],
   'user.save': ['সেভ করুন', 'Save'],

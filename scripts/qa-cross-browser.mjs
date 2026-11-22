@@ -149,9 +149,9 @@ async function homepageChecks(engineName, browser) {
 
     const theme = await page.evaluate(() => ({
       active: document.documentElement.dataset.theme ?? '',
-      toggles: document.querySelectorAll('[data-theme-toggle]').length,
+      stored: localStorage.getItem('fiwfh_theme'),
     }));
-    add('the site stays light with no theme toggle', theme.active === 'light' && theme.toggles === 0, JSON.stringify(theme));
+    add('the site defaults to light with no stored theme', theme.active === 'light' && theme.stored === null, JSON.stringify(theme));
 
     await page.goto(`${BASE}/jobs/`, { waitUntil: 'networkidle', timeout: 45000 });
     await page.selectOption('#f-country', 'canada');

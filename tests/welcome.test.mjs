@@ -46,8 +46,10 @@ test('the welcome dialog is rendered once by the shared layout', () => {
   assert.match(modal, /data-welcome-modal/);
   assert.match(modal, /<dialog/);
   assert.match(modal, /data-welcome-google/);
-  assert.match(modal, /data-welcome-explore/);
   assert.match(modal, /data-welcome-close/);
+  assert.match(modal, /welcome\.support/);
+  assert.equal(/data-welcome-explore|welcome-brand|welcome-title/.test(modal), false, 'the modal must stay compact');
+  assert.match(modal, /width: min\(380px/);
 });
 
 test('the modal reuses the single shared auth listener', () => {
@@ -67,6 +69,17 @@ test('contextual sign-in prompts preserve the visitor destination', () => {
   assert.match(actions, /data-welcome-open/);
   const modal = read('src/scripts/welcome-modal.ts');
   assert.match(modal, /takeReturnTarget\(\)/);
+});
+
+test('the sign-in button reuses the real Firebase flow with mobile redirect support', () => {
+  const script = read('src/scripts/welcome-modal.ts');
+  assert.match(script, /controller\.signIn\(\)/);
+  assert.match(script, /completeRedirect\(\)/);
+  assert.match(script, /googleBtn\.disabled = true/);
+  assert.match(script, /googleBtn\.disabled = false/);
+  assert.match(script, /takeReturnTarget\(\)/);
+  assert.match(script, /loadUserRecord\(user\.uid\)/);
+  assert.equal(/setTimeout\([^)]*close\(\)/.test(script), false, 'the dialog must never auto-dismiss');
 });
 
 test('no registration or conversion analytics events were added', () => {

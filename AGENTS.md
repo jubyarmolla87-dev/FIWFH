@@ -304,10 +304,12 @@ instead of trusting them.
 
 ## Features that are easy to break
 
-- **Light mode only.** FIWFH no longer has a dark theme: no toggle, no
-  `fiwfh_theme` storage, no `prefers-color-scheme` switching and no
-  `[data-theme="dark"]` CSS. `MainLayout` fixes `data-theme="light"` on `<html>`;
-  keep every page light in both languages and at every breakpoint.
+- **Global light/dark theme.** Light is the default; `MainLayout` applies the
+  saved `fiwfh_theme` (light|dark) before first paint and never reads
+  `prefers-color-scheme`. One global controller (`src/scripts/theme-toggle.ts`)
+  handles every `[data-theme-option]` control; the compact Light/Dark control
+  lives in the Account Hub. Dark mode swaps `--d2-*` tokens only in
+  `src/styles/global.css`; add no per-page theme scripts or inline hacks.
 - **One header language menu, two sections.** `LanguageMenu.astro` is the trigger
   button (`Language: English`, or `ভাষা: বাংলা`) next to the search control;
   `LanguageMenuDrawer.astro` is the panel it opens, with:
@@ -405,8 +407,9 @@ architecture, the public URLs or the Google-only sign-in policy.
   `https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3`.
 - **First-visit welcome modal.** `src/components/WelcomeModal.astro` is rendered
   once by `MainLayout` and driven by `src/scripts/welcome-modal.ts`. It offers
-  *Continue with Google* using the shared Firebase flow, plus *Explore without
-  signing in*. Dismissal is `fiwfh_welcome_seen` in localStorage — no UID,
+  *Continue with Google* using the shared Firebase flow and one supporting
+  sentence. It is compact, never auto-dismisses, and closes only via X or Escape.
+  Dismissal is `fiwfh_welcome_seen` in localStorage — no UID,
   email or token. It never auto-shows for a signed-in user, on private account
   pages, or after dismissal; an explicit Sign in click always opens it. The
   header and modal share the one Firebase listener via `subscribeAuth()` in

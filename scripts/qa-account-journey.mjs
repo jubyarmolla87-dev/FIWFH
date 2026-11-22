@@ -132,7 +132,7 @@ async function journeyForLanguage(browser, prefix, lang) {
     hubCards: document.querySelectorAll('.hub-card').length,
     stillPlanned: /Still planned|এখনো পরিকল্পনা/.test(document.body.textContent ?? ''),
     theme: document.documentElement.dataset.theme ?? null,
-    themeToggles: document.querySelectorAll('[data-theme-toggle]').length,
+    themeOptions: document.querySelectorAll('[data-theme-option]').length,
     searchVisible: (() => {
       const el = document.querySelector('[data-search-open]');
       if (!el) return false;
@@ -146,7 +146,7 @@ async function journeyForLanguage(browser, prefix, lang) {
   check(`${lang}: /profile/ does not expose Firebase config`, !profile.configExposed);
   check(`${lang}: /profile/ is an Account Hub with real navigation`, profile.hubLinks >= 10 && profile.hubCards >= 10, `${profile.hubLinks} links / ${profile.hubCards} cards`);
   check(`${lang}: /profile/ marks unfinished items as still planned`, profile.stillPlanned);
-  check(`${lang}: /profile/ is light with no theme toggle`, profile.theme === 'light' && profile.themeToggles === 0);
+  check(`${lang}: /profile/ defaults to light with a theme control`, profile.theme === 'light' && profile.themeOptions === 2);
   check(`${lang}: mobile search icon is visible`, profile.searchVisible);
   const storageText = await page.evaluate(() => document.querySelector('[data-storage-mode]')?.textContent ?? '');
   check(`${lang}: /profile/ shows the storage mode`, /Firestore|browser only|cloud|ব্রাউজারে|ক্লাউড/i.test(storageText), storageText);

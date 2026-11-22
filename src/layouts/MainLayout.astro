@@ -105,8 +105,18 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
 
     <Analytics path={path} />
 
-    {/* FIWFH is light-mode only. No theme toggle, no stored theme and no
-        system-preference switching: every page is permanently light. */}
+    {/* Apply the saved theme before first paint. Light is the default; the OS
+        preference is never used, and an explicit choice always wins. */}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('fiwfh_theme');
+          document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#0B1B33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -139,6 +149,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     </main>
     <Footer lang={lang} path={path} />
     <WelcomeModal lang={lang} page={path} />
+    <script>
+      import '../scripts/theme-toggle.ts';
+    </script>
 
     {
       SITE.analyticsToken && !IS_PREVIEW && (

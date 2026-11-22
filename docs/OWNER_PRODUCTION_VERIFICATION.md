@@ -61,7 +61,11 @@ renders + 33 checks / 0 problems · `qa:analytics` 40/40.
     Clicking *Sign in* in the header must open the same dialog again. Confirm
     no dialog appears while signed in or on private account pages. Public job
     pages must remain fully usable after choosing *Explore without signing in*.
-15. **Account Hub and light theme** — confirm `/profile/` shows the summary
+15. **Theme** — on `/profile/`, switch to Dark Mode and confirm every page
+    (home, jobs, community, guides, account pages, EN and BN) is dark. Reload and
+    navigate to confirm persistence, then switch back to Light Mode and confirm
+    the whole site returns to light. A new browser must start in Light Mode.
+16. **Account Hub and light theme** — confirm `/profile/` shows the summary
     panel, sidebar navigation and destination cards; *Edit Profile* focuses the
     name field. Confirm every page is light, with no moon/sun toggle, even after
     a reload and with the operating system set to dark. Confirm the search icon
