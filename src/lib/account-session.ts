@@ -2,6 +2,8 @@
 
 import type { FirebaseWebConfig } from './firebase-config.ts';
 import type { AuthController, AuthProfile } from './auth-client.ts';
+import { AUTH_REDIRECT_FLAG } from './auth-client.ts';
+import { singleFlight } from './single-flight.ts';
 import {
   createUserStore,
   getCachedUid,
@@ -155,6 +157,102 @@ export function subscribeAuth(listener: AuthListener): () => void {
       sharedAuthUnsubscribe = null;
     }
   };
+}
+
+/* ------------------------------------------------------------------ redirect
+ * Firebase exposes the OAuth redirect response through getRedirectResult(),
+ * which resolves only once per redirect. Every page therefore goes through
+ * the single-flight owner below; no component may call completeRedirect()
+ * directly. This replaces the previous two competing consumers (the welcome
+ * modal and Profile.astro), whose concurrent calls could silently lose the
+ * signed-in result.
+ */
+
+const AUTH_ERROR_CODES = new Set([
+  'popup-blocked',
+  'popup-closed',
+  'unauthorized-domain',
+  'operation-not-allowed',
+  'network',
+  'too-many-requests',
+  'redirect-failed',
+  'unknown',
+]);
+
+export interface RedirectOutcome {
+  user: AuthProfile | null;
+  /** Always a stable, allow-listed code suitable for a bilingual UI string. */
+  error: string | null;
+}
+
+type AuthErrorListener = (code: string | null) => void;
+const authErrorListeners = new Set<AuthErrorListener>();
+let lastAuthError: string | null = null;
+
+function safeRedirectCode(error: unknown): string {
+  const raw = (error as { code?: unknown } | null)?.code;
+  return typeof raw === 'string' && AUTH_ERROR_CODES.has(raw) && raw !== 'unknown'
+    ? raw
+    : 'redirect-failed';
+}
+
+function publishAuthError(code: string | null): void {
+  lastAuthError = code;
+  for (const listener of [...authErrorListeners]) listener(code);
+}
+
+/** Subscribe to the latest safe redirect error code (null when there is none). */
+export function subscribeAuthError(listener: AuthErrorListener): () => void {
+  authErrorListeners.add(listener);
+  listener(lastAuthError);
+  return () => authErrorListeners.delete(listener);
+}
+
+/** True when this page load follows a redirect that still needs completion. */
+export function isRedirectPending(): boolean {
+  try {
+    return sessionStorage.getItem(AUTH_REDIRECT_FLAG) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function clearRedirectFlag(): void {
+  try {
+    sessionStorage.removeItem(AUTH_REDIRECT_FLAG);
+  } catch {
+    /* private mode */
+  }
+}
+
+const consumeRedirect = singleFlight(async (): Promise<RedirectOutcome> => {
+  try {
+    const controller = await authController();
+    if (!controller) {
+      publishAuthError('redirect-failed');
+      return { user: null, error: 'redirect-failed' };
+    }
+    const user = await controller.completeRedirect();
+    if (user) publishAuthError(null);
+    return { user, error: null };
+  } catch (error) {
+    const code = safeRedirectCode(error);
+    // Codes only; never expose a token, UID, email or stack trace.
+    console.warn('[fiwfh-auth] redirect completion failed:', code);
+    publishAuthError(code);
+    return { user: null, error: code };
+  } finally {
+    clearRedirectFlag();
+  }
+});
+
+/**
+ * The one authoritative redirect-result consumer. Safe to call from any page
+ * and any number of components: concurrent callers share one result and
+ * getRedirectResult() runs exactly once for this page load.
+ */
+export function completeAuthRedirect(): Promise<RedirectOutcome> {
+  return consumeRedirect();
 }
 
 /**

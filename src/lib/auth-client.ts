@@ -79,12 +79,14 @@ export interface AuthController {
 }
 
 const GOOGLE_PHOTO_HOSTS = new Set(['googleusercontent.com', 'ggpht.com']);
-const REDIRECT_FLAG = 'fiwfh_auth_redirect';
+
+/** Shared marker so every consumer agrees which redirect is pending. */
+export const AUTH_REDIRECT_FLAG = 'fiwfh_auth_redirect';
 
 /** Set before navigating away so the next load waits for getRedirectResult(). */
 function markRedirect(): void {
   try {
-    sessionStorage.setItem(REDIRECT_FLAG, '1');
+    sessionStorage.setItem(AUTH_REDIRECT_FLAG, '1');
   } catch {
     /* private mode */
   }

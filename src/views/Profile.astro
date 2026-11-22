@@ -641,7 +641,13 @@ const ICONS: Record<string, string> = {
 </style>
 
 <script>
-  import { setCachedUid, storageMode } from '../lib/account-session.ts';
+  import {
+    authController,
+    completeAuthRedirect,
+    storageMode,
+    subscribeAuth,
+    subscribeAuthError,
+  } from '../lib/account-session.ts';
 
   const root = document.querySelector<HTMLElement>('[data-auth]');
   const configEl = document.getElementById('auth-config');
@@ -680,7 +686,6 @@ const ICONS: Record<string, string> = {
       try { return JSON.parse(el.textContent) as Strings; } catch { return {}; }
     };
 
-    const config = readJson('auth-config');
     const strings = readJson('auth-strings');
     const out = root.querySelector<HTMLElement>('[data-auth-out]');
     const inn = root.querySelector<HTMLElement>('[data-auth-in]');
@@ -708,12 +713,12 @@ const ICONS: Record<string, string> = {
 
     (async () => {
       try {
-        const { createAuthController, AuthError } = await import('../lib/auth-client');
-        const auth = createAuthController(config as unknown as import('../lib/firebase-config').FirebaseWebConfig);
+        const { AuthError } = await import('../lib/auth-client');
+        const auth = await authController();
+        if (!auth) throw new Error('auth unavailable');
 
         const render = (user: { uid?: string; displayName: string; email: string; photoURL: string } | null) => {
           const signedIn = Boolean(user);
-          setCachedUid(user?.uid ?? null);
           root.dataset.state = signedIn ? 'signed-in' : 'signed-out';
           if (loading) loading.hidden = true;
           if (badge) {
@@ -746,10 +751,23 @@ const ICONS: Record<string, string> = {
           if (fallback) fallback.hidden = Boolean(photo && /^https:\/\/(googleusercontent\.com|ggpht\.com)/.test(photo));
         };
 
-        try { await auth.completeRedirect(); }
-        catch (error) { showError(error instanceof AuthError ? error.code : 'unknown'); }
+        // The single-flight owner consumes Firebase's redirect result exactly
+        // once for this page load. Errors are published as safe codes and shown
+        // here, so a failed sign-in is never silently reported as signed out.
+        const stopErrors = subscribeAuthError((code) => {
+          if (code) showError(code);
+          else clearError();
+        });
+        const outcome = await completeAuthRedirect();
 
-        auth.watch(render);
+        // Subscribe only after completion: Firebase's initial null event must
+        // not overwrite a user the redirect just authenticated.
+        const stopAuth = subscribeAuth(render);
+        if (outcome.user) render(outcome.user);
+        window.addEventListener('pagehide', () => {
+          stopAuth();
+          stopErrors();
+        }, { once: true });
 
         signInBtn?.addEventListener('click', async () => {
           clearError();

@@ -5,8 +5,8 @@ import {
   loadUserRecord,
   pageStrings,
   storageMode,
+  subscribeAuth,
   updateUserRecord,
-  watchAccount,
 } from '../lib/account-session.ts';
 import type { UserRecord } from '../lib/user-store.ts';
 import { analyseCareer, validateCareerInput } from '../lib/career-readiness.ts';
@@ -437,7 +437,7 @@ if (root) {
 
   // Keep the page in sync with sign-in / sign-out in another tab, and stop the
   // listener when the page unloads.
-  stopWatching = watchAccount((user) => {
+  stopWatching = subscribeAuth((user) => {
     if (!user) {
       if (renderedUid !== null) showSignedOut();
       return;

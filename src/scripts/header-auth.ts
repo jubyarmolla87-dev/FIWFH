@@ -48,8 +48,12 @@ if (links.length) {
     }
   };
 
-  render(null);
-  void currentUserWithTimeout().then(render);
+  // subscribeAuth immediately delivers the last known user (null while
+  // Firebase restores a session). The bounded wait below is only a fallback:
+  // its transient null must never overwrite a successful redirect result.
+  void currentUserWithTimeout().then((user) => {
+    if (user) render(user);
+  });
 
   const stop = subscribeAuth(render);
   window.addEventListener('pagehide', () => stop(), { once: true });

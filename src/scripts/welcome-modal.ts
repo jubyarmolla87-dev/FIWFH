@@ -4,7 +4,9 @@
  */
 import {
   authController,
+  completeAuthRedirect,
   currentUserWithTimeout,
+  isRedirectPending,
   loadUserRecord,
   pageStrings,
   subscribeAuth,
@@ -16,7 +18,6 @@ import {
   welcomeSeen,
 } from '../lib/welcome.ts';
 
-const REDIRECT_FLAG = 'fiwfh_auth_redirect';
 const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>('[data-welcome-modal]'));
 if (dialogs.length > 1) for (const extra of dialogs.slice(1)) extra.remove();
 
@@ -36,31 +37,16 @@ if (dialog && typeof dialog.showModal === 'function') {
   if (configured && googleBtn) googleBtn.disabled = false;
   googleBtn?.setAttribute('data-auth-state', 'idle');
 
-  let redirectPending = false;
-  try {
-    redirectPending = sessionStorage.getItem(REDIRECT_FLAG) === '1';
-  } catch {
-    redirectPending = false;
-  }
+  const redirectPending = configured && isRedirectPending();
 
-  // Complete a Firebase redirect round trip (mobile) before deciding whether to
-  // show the dialog, and before the header's shared listener settles.
+  // One guard owns getRedirectResult() for the whole page. The shared promise
+  // may already have been started by another component; calling it again is
+  // harmless and returns the same outcome. Errors are published as safe codes
+  // by account-session and shown in the Profile interface.
   const finishRedirect = async () => {
-    if (!configured) return;
-    try {
-      const controller = await authController();
-      await controller?.completeRedirect();
-    } catch (error) {
-      const code = (error as { code?: string })?.code ?? 'unknown';
-      // Codes only; never log a user, token or credential.
-      console.warn('[fiwfh-auth] redirect completion failed:', code);
-    } finally {
-      try {
-        sessionStorage.removeItem(REDIRECT_FLAG);
-      } catch {
-        /* private mode */
-      }
-    }
+    const outcome = await completeAuthRedirect();
+    if (outcome.user) currentUser = outcome.user;
+    if (outcome.error) showError(outcome.error);
   };
 
   let currentUser: Awaited<ReturnType<typeof currentUserWithTimeout>> = null;
@@ -126,8 +112,12 @@ if (dialog && typeof dialog.showModal === 'function') {
   });
 
   void currentUserWithTimeout().then((user) => {
-    currentUser = user;
-    if (!user && cachedUid && !redirectPending) {
+    // The first event can be the pre-restoration `null`. A redirect result (or
+    // a later auth event) may already have supplied the real user — never let
+    // that transient null overwrite a successful authentication.
+    if (user) currentUser = user;
+    if (redirectPending) return; // boot() decides after the shared redirect owner settles
+    if (!user && cachedUid) {
       decided = true;
       return;
     }

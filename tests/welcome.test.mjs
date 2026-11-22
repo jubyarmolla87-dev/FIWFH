@@ -82,7 +82,8 @@ test('contextual sign-in prompts preserve the visitor destination', () => {
 test('the sign-in button reuses the real Firebase flow with mobile redirect support', () => {
   const script = read('src/scripts/welcome-modal.ts');
   assert.match(script, /controller\.signIn\(\)/);
-  assert.match(script, /completeRedirect\(\)/);
+  assert.match(script, /completeAuthRedirect\(\)/);
+  assert.equal(/\.completeRedirect\(\)/.test(script), false, 'no competing redirect consumer');
   assert.match(script, /googleBtn\.disabled = true/);
   assert.match(script, /googleBtn\.disabled = false/);
   assert.match(script, /takeReturnTarget\(\)/);
