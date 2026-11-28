@@ -3,6 +3,7 @@
 import type { FirebaseWebConfig } from './firebase-config.ts';
 import type { AuthController, AuthProfile } from './auth-client.ts';
 import { AUTH_REDIRECT_FLAG } from './auth-client.ts';
+import { safeAuthCode, type AuthDiagnostic } from './auth-diagnostics.ts';
 import { singleFlight } from './single-flight.ts';
 import {
   createUserStore,
@@ -185,9 +186,15 @@ export interface RedirectOutcome {
   error: string | null;
 }
 
-type AuthErrorListener = (code: string | null) => void;
+type AuthErrorListener = (code: string | null, diagnostic: AuthDiagnostic | null) => void;
 const authErrorListeners = new Set<AuthErrorListener>();
 let lastAuthError: string | null = null;
+let lastDiagnostic: AuthDiagnostic | null = null;
+
+/** Latest safe diagnostic (allow-listed code, stage, method, redirect state). */
+export function authDiagnostic(): AuthDiagnostic | null {
+  return lastDiagnostic;
+}
 
 function safeRedirectCode(error: unknown): string {
   const raw = (error as { code?: unknown } | null)?.code;
@@ -196,15 +203,16 @@ function safeRedirectCode(error: unknown): string {
     : 'redirect-failed';
 }
 
-function publishAuthError(code: string | null): void {
+function publishAuthError(code: string | null, diagnostic: AuthDiagnostic | null = null): void {
   lastAuthError = code;
-  for (const listener of [...authErrorListeners]) listener(code);
+  lastDiagnostic = diagnostic;
+  for (const listener of [...authErrorListeners]) listener(code, diagnostic);
 }
 
-/** Subscribe to the latest safe redirect error code (null when there is none). */
+/** Subscribe to the latest safe redirect error code and its diagnostic. */
 export function subscribeAuthError(listener: AuthErrorListener): () => void {
   authErrorListeners.add(listener);
-  listener(lastAuthError);
+  listener(lastAuthError, lastDiagnostic);
   return () => authErrorListeners.delete(listener);
 }
 
@@ -233,13 +241,30 @@ const consumeRedirect = singleFlight(async (): Promise<RedirectOutcome> => {
       return { user: null, error: 'redirect-failed' };
     }
     const user = await controller.completeRedirect();
-    if (user) publishAuthError(null);
+    if (user) {
+      publishAuthError(null, null);
+    } else {
+      // A null result is recorded for diagnostics but is not an error: it is
+      // the normal outcome on a page load without a pending redirect.
+      lastDiagnostic = {
+        code: 'auth/unknown',
+        stage: 'redirect-result',
+        method: 'redirect',
+        redirectResult: 'null',
+      };
+    }
     return { user, error: null };
   } catch (error) {
     const code = safeRedirectCode(error);
+    const diagnostic: AuthDiagnostic = (error as { diagnostic?: AuthDiagnostic })?.diagnostic ?? {
+      code: safeAuthCode(error),
+      stage: 'redirect-result',
+      method: 'redirect',
+      redirectResult: 'failed',
+    };
     // Codes only; never expose a token, UID, email or stack trace.
-    console.warn('[fiwfh-auth] redirect completion failed:', code);
-    publishAuthError(code);
+    console.warn('[fiwfh-auth] redirect completion failed:', diagnostic.code);
+    publishAuthError(code, diagnostic);
     return { user: null, error: code };
   } finally {
     clearRedirectFlag();

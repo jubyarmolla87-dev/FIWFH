@@ -38,6 +38,7 @@ import {
   type User,
 } from 'firebase/auth';
 import type { FirebaseWebConfig } from './firebase-config';
+import { safeAuthCode, type AuthDiagnostic } from './auth-diagnostics.ts';
 
 /** The only profile fields the site displays. Nothing else is requested. */
 export interface AuthProfile {
@@ -59,10 +60,18 @@ export type AuthErrorCode =
 
 export class AuthError extends Error {
   readonly code: AuthErrorCode;
-  constructor(code: AuthErrorCode) {
+  /** Safe diagnostic: allow-listed code, stage, method and redirect state. */
+  readonly diagnostic: AuthDiagnostic;
+  constructor(code: AuthErrorCode, diagnostic?: Partial<AuthDiagnostic>) {
     super(code);
     this.name = 'AuthError';
     this.code = code;
+    this.diagnostic = {
+      code: diagnostic?.code ?? 'auth/unknown',
+      stage: diagnostic?.stage ?? 'sign-in-init',
+      method: diagnostic?.method ?? 'popup',
+      redirectResult: diagnostic?.redirectResult ?? 'not-run',
+    };
   }
 }
 
@@ -175,8 +184,19 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
           (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent)));
       if (mobile) {
         markRedirect();
-        await signInWithRedirect(auth, provider);
-        return 'redirect';
+        try {
+          await signInWithRedirect(auth, provider);
+          return 'redirect';
+        } catch (error) {
+          // Preserve the original Firebase code as a safe diagnostic instead of
+          // letting an unmapped `auth/...` string reach the UI as `unknown`.
+          throw new AuthError(mapError(error), {
+            code: safeAuthCode(error),
+            stage: 'redirect-init',
+            method: 'redirect',
+            redirectResult: 'not-run',
+          });
+        }
       }
       try {
         await signInWithPopup(auth, provider);
@@ -185,10 +205,24 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
         const code = mapError(error);
         if (code === 'popup-blocked') {
           markRedirect();
-          await signInWithRedirect(auth, provider);
-          return 'redirect';
+          try {
+            await signInWithRedirect(auth, provider);
+            return 'redirect';
+          } catch (redirectError) {
+            throw new AuthError(mapError(redirectError), {
+              code: safeAuthCode(redirectError),
+              stage: 'redirect-init',
+              method: 'redirect',
+              redirectResult: 'not-run',
+            });
+          }
         }
-        throw new AuthError(code);
+        throw new AuthError(code, {
+          code: safeAuthCode(error),
+          stage: 'popup',
+          method: 'popup',
+          redirectResult: 'not-run',
+        });
       }
     },
 
@@ -205,7 +239,12 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
         await updateProfile(user, { displayName: clean });
         return toProfile(auth.currentUser ?? user);
       } catch (error) {
-        throw new AuthError(mapError(error));
+        throw new AuthError(mapError(error), {
+          code: safeAuthCode(error),
+          stage: 'sign-in-init',
+          method: 'popup',
+          redirectResult: 'not-run',
+        });
       }
     },
 
@@ -214,7 +253,12 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
         const result = await getRedirectResult(auth);
         return result?.user ? toProfile(result.user) : null;
       } catch (error) {
-        throw new AuthError(mapError(error));
+        throw new AuthError(mapError(error), {
+          code: safeAuthCode(error),
+          stage: 'redirect-result',
+          method: 'redirect',
+          redirectResult: 'failed',
+        });
       }
     },
   };

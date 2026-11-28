@@ -132,7 +132,7 @@ test('redirect completion errors are published as safe visible codes', () => {
   assert.equal(/console\.(log|error)/.test(session), false, 'only console.warn with a code is allowed');
   const profile = read('src/views/Profile.astro');
   assert.match(profile, /subscribeAuthError\(/);
-  assert.match(profile, /showError\(code\)/);
+  assert.match(profile, /showError\(code, diagnostic \?\? undefined\)/);
   assert.match(read('src/i18n/ui.ts'), /'auth\.errRedirect'/);
   assert.match(read('src/components/AccountBootstrap.astro'), /'redirect-failed': t\(lang, 'auth\.errRedirect'\)/);
 });

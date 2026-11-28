@@ -395,6 +395,16 @@ const ICONS: Record<string, string> = {
     font-weight: 600;
   }
 
+  .auth-diagnostic {
+    display: block;
+    margin-top: 6px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    opacity: 0.85;
+    overflow-wrap: anywhere;
+  }
+
   .auth-account {
     display: flex;
     flex-direction: column;
@@ -648,6 +658,12 @@ const ICONS: Record<string, string> = {
     subscribeAuth,
     subscribeAuthError,
   } from '../lib/account-session.ts';
+  import {
+    formatDiagnostic,
+    safeAuthCode,
+    shortAuthCode,
+    type AuthDiagnostic,
+  } from '../lib/auth-diagnostics.ts';
 
   const root = document.querySelector<HTMLElement>('[data-auth]');
   const configEl = document.getElementById('auth-config');
@@ -704,16 +720,28 @@ const ICONS: Record<string, string> = {
     const nameStatus = root.querySelector<HTMLElement>('[data-auth-name-status]');
     const signInLabel = signInBtn?.querySelector('span')?.textContent ?? '';
 
-    const showError = (code: string) => {
+    const showError = (code: string, diagnostic?: AuthDiagnostic) => {
       if (!errorEl) return;
       errorEl.textContent = strings[code] ?? strings.unknown ?? '';
+      if (diagnostic) {
+        const ref = document.createElement('span');
+        ref.className = 'auth-diagnostic';
+        ref.textContent = formatDiagnostic(diagnostic);
+        errorEl.appendChild(ref);
+      }
       errorEl.hidden = false;
     };
     const clearError = () => { if (errorEl) errorEl.hidden = true; };
+    const diagnosticFor = (error: unknown): AuthDiagnostic =>
+      (error as { diagnostic?: AuthDiagnostic })?.diagnostic ?? {
+        code: safeAuthCode(error),
+        stage: 'sign-in-init',
+        method: 'popup',
+        redirectResult: 'not-run',
+      };
 
     (async () => {
       try {
-        const { AuthError } = await import('../lib/auth-client');
         const auth = await authController();
         if (!auth) throw new Error('auth unavailable');
 
@@ -754,8 +782,8 @@ const ICONS: Record<string, string> = {
         // The single-flight owner consumes Firebase's redirect result exactly
         // once for this page load. Errors are published as safe codes and shown
         // here, so a failed sign-in is never silently reported as signed out.
-        const stopErrors = subscribeAuthError((code) => {
-          if (code) showError(code);
+        const stopErrors = subscribeAuthError((code, diagnostic) => {
+          if (code) showError(code, diagnostic ?? undefined);
           else clearError();
         });
         const outcome = await completeAuthRedirect();
@@ -775,7 +803,7 @@ const ICONS: Record<string, string> = {
           const span = signInBtn.querySelector('span');
           if (span) span.textContent = strings['signing-in'] ?? signInLabel;
           try { await auth.signIn(); }
-          catch (error) { showError(error instanceof AuthError ? error.code : 'unknown'); }
+          catch (error) { showError(shortAuthCode(error), diagnosticFor(error)); }
           finally {
             signInBtn.disabled = false;
             if (span) span.textContent = signInLabel;
@@ -809,7 +837,7 @@ const ICONS: Record<string, string> = {
               }
             }
           } catch (error) {
-            showError(error instanceof AuthError ? error.code : 'unknown');
+            showError(shortAuthCode(error), diagnosticFor(error));
           } finally {
             if (nameSaveBtn) {
               nameSaveBtn.disabled = false;

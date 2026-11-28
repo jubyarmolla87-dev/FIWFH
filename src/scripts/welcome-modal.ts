@@ -12,6 +12,12 @@ import {
   subscribeAuth,
 } from '../lib/account-session.ts';
 import {
+  formatDiagnostic,
+  safeAuthCode,
+  shortAuthCode,
+  type AuthDiagnostic,
+} from '../lib/auth-diagnostics.ts';
+import {
   markWelcomeSeen,
   shouldShowWelcome,
   takeReturnTarget,
@@ -75,9 +81,15 @@ if (dialog && typeof dialog.showModal === 'function') {
     }
   };
 
-  const showError = (code: string) => {
+  const showError = (code: string, diagnostic?: AuthDiagnostic) => {
     if (!errorEl) return;
     errorEl.textContent = strings[code] ?? strings.unknown ?? 'Something went wrong. Please try again.';
+    if (diagnostic) {
+      const ref = document.createElement('span');
+      ref.className = 'welcome-diagnostic';
+      ref.textContent = formatDiagnostic(diagnostic);
+      errorEl.appendChild(ref);
+    }
     errorEl.hidden = false;
   };
 
@@ -230,14 +242,23 @@ if (dialog && typeof dialog.showModal === 'function') {
       const home = document.documentElement.lang === 'bn' ? '/bn/' : '/';
       window.location.assign(returnTo || home);
     } catch (error) {
-      const code = (error as { code?: string })?.code ?? 'unknown';
+      // Preserve the allow-listed Firebase code as a visible diagnostic. The
+      // old code passed the raw `auth/...` string to showError(), which had no
+      // matching i18n key and therefore rendered the generic "unknown" text.
+      const diagnostic: AuthDiagnostic = (error as { diagnostic?: AuthDiagnostic })?.diagnostic ?? {
+        code: safeAuthCode(error),
+        stage: 'sign-in-init',
+        method: /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) ? 'redirect' : 'popup',
+        redirectResult: 'not-run',
+      };
+      const code = shortAuthCode(error);
       signingIn = false;
       window.clearTimeout(stuckTimer);
-      console.warn('[fiwfh-auth] sign-in failed:', code);
+      console.warn('[fiwfh-auth] sign-in failed:', diagnostic.code);
       googleBtn.disabled = false;
       googleBtn.setAttribute('data-auth-state', 'error');
       clearMessages();
-      showError(code);
+      showError(code, diagnostic);
     }
   });
 }
