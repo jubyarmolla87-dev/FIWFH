@@ -71,7 +71,8 @@ test('only one module consumes the Firebase redirect result', () => {
   const consumers = sources().filter((file) => /\.completeRedirect\(\)/.test(readFileSync(file, 'utf8')));
   assert.equal(consumers.length, 1, 'exactly one completeRedirect() caller is allowed');
   assert.match(path.relative(ROOT, consumers[0]).replace(/\\/g, '/'), /src\/lib\/account-session\.ts/);
-  assert.match(read('src/lib/account-session.ts'), /const consumeRedirect = singleFlight/);
+  assert.match(read('src/lib/account-session.ts'), /function guardedConsume\(\)/);
+  assert.match(read('src/lib/account-session.ts'), /redirectInflight/);
   assert.match(read('src/lib/account-session.ts'), /export function completeAuthRedirect/);
 });
 
@@ -82,8 +83,8 @@ test('a global bootstrap consumes the redirect result on every configured page',
   assert.match(layout, /data-auth-banner/);
   assert.match(layout, /class="auth-banner"/);
   assert.match(bootstrap, /completeAuthRedirect\(\)/);
-  assert.equal(/isRedirectPending/.test(bootstrap), false,
-    'the global owner must not depend on a fragile session marker');
+  assert.match(bootstrap, /isRedirectPending\(\)/,
+    'retry window is gated by the redirect marker');
   assert.match(bootstrap, /document\.getElementById\('auth-config'\)/);
   // The banner is driven only by allow-listed strings from the shared state.
   assert.match(bootstrap, /subscribeAuthError/);

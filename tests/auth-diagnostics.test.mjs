@@ -74,22 +74,33 @@ test('diagnostic text carries only code, stage, method and redirect state', () =
 
 // ---------------------------------------------------------- source wiring
 
-test('popup is tried first on every platform; redirect is only a fallback', () => {
+test('mobile uses redirect, desktop uses popup, with a popup-blocked fallback', () => {
   const client = read('src/lib/auth-client.ts');
   const signIn = client.match(/async signIn\(\): Promise<'popup' \| 'redirect'> \{[\s\S]*?\n    \},/);
   assert.ok(signIn, 'signIn implementation missing');
-  assert.equal(/if \(mobile\)/.test(signIn[0]), false, 'no proactive mobile redirect');
-  const popup = signIn[0].indexOf('signInWithPopup(auth, provider)');
-  const redirect = signIn[0].indexOf('signInWithRedirect(auth, provider)');
-  assert.ok(popup >= 0 && redirect > popup, 'popup must be attempted before redirect');
+  assert.match(signIn[0], /if \(mobile\)/);
+  assert.match(signIn[0], /signInWithRedirect\(auth, provider\)/);
+  assert.match(signIn[0], /signInWithPopup\(auth, provider\)/);
   assert.match(signIn[0], /code === 'popup-blocked'/);
+});
+
+test('redirect completion retries within a bounded window and then reports safely', () => {
+  const session = read('src/lib/account-session.ts');
+  assert.match(session, /export async function retryRedirectCompletion/);
+  assert.match(session, /attempt < 4/);
+  assert.match(session, /setTimeout\(resolve, 700\)/);
+  assert.match(session, /guardedConsume\(\)/);
+  const bootstrap = read('src/scripts/auth-bootstrap.ts');
+  assert.match(bootstrap, /isRedirectPending\(\)/);
+  assert.match(bootstrap, /retryRedirectCompletion\(\)/);
+  assert.match(bootstrap, /pageshow/);
 });
 
 test('a redirect that returns no result is visible, not a silent signed-out state', () => {
   const client = read('src/lib/auth-client.ts');
   const session = read('src/lib/account-session.ts');
-  assert.match(session, /} else if \(isRedirectPending\(\)\) \{/);
   assert.match(session, /publishAuthError\('redirect-result-null', diagnostic\)/);
+  assert.match(session, /redirect returned no result after retries/);
   assert.match(read('src/i18n/ui.ts'), /'auth\.errRedirectNull'/);
   assert.match(read('src/components/AccountBootstrap.astro'), /'redirect-result-null': t\(lang, 'auth\.errRedirectNull'\)/);
   assert.match(read('src/lib/auth-diagnostics.ts'), /'redirect-result-null': 'redirect-result-null'/);

@@ -4,7 +4,6 @@ import type { FirebaseWebConfig } from './firebase-config.ts';
 import type { AuthController, AuthProfile } from './auth-client.ts';
 import { AUTH_REDIRECT_FLAG } from './auth-client.ts';
 import { safeAuthCode, type AuthDiagnostic } from './auth-diagnostics.ts';
-import { singleFlight } from './single-flight.ts';
 import {
   createUserStore,
   getCachedUid,
@@ -233,7 +232,7 @@ function clearRedirectFlag(): void {
   }
 }
 
-const consumeRedirect = singleFlight(async (): Promise<RedirectOutcome> => {
+async function consumeRedirectOnce(): Promise<RedirectOutcome> {
   try {
     const controller = await authController();
     if (!controller) {
@@ -243,17 +242,6 @@ const consumeRedirect = singleFlight(async (): Promise<RedirectOutcome> => {
     const user = await controller.completeRedirect();
     if (user) {
       publishAuthError(null, null);
-    } else if (isRedirectPending()) {
-      // A redirect genuinely happened but returned no result: never leave the
-      // visitor silently signed out. Surface a safe, actionable message.
-      const diagnostic: AuthDiagnostic = {
-        code: 'redirect-result-null',
-        stage: 'redirect-result',
-        method: 'redirect',
-        redirectResult: 'null',
-      };
-      console.warn('[fiwfh-auth] redirect returned no result');
-      publishAuthError('redirect-result-null', diagnostic);
     }
     return { user, error: null };
   } catch (error) {
@@ -268,18 +256,52 @@ const consumeRedirect = singleFlight(async (): Promise<RedirectOutcome> => {
     console.warn('[fiwfh-auth] redirect completion failed:', diagnostic.code);
     publishAuthError(code, diagnostic);
     return { user: null, error: code };
-  } finally {
-    clearRedirectFlag();
   }
-});
+}
+
+/* Exactly one consumption runs at a time: concurrent callers share the same
+   promise. Sequential retries are allowed because getRedirectResult() is safe
+   to call again and returns null until the result is available. */
+let redirectInflight: Promise<RedirectOutcome> | null = null;
+function guardedConsume(): Promise<RedirectOutcome> {
+  if (!redirectInflight) {
+    redirectInflight = consumeRedirectOnce().finally(() => {
+      redirectInflight = null;
+    });
+  }
+  return redirectInflight;
+}
+
+/** One authoritative redirect-result consumer for the current page load. */
+export function completeAuthRedirect(): Promise<RedirectOutcome> {
+  return guardedConsume();
+}
 
 /**
- * The one authoritative redirect-result consumer. Safe to call from any page
- * and any number of components: concurrent callers share one result and
- * getRedirectResult() runs exactly once for this page load.
+ * Android Chrome can restore the returning page from bfcache or finish writing
+ * the Firebase result slightly after page load, so a single early
+ * getRedirectResult() can see null. Retry a bounded number of times, then show
+ * a safe message if the result truly never appears.
  */
-export function completeAuthRedirect(): Promise<RedirectOutcome> {
-  return consumeRedirect();
+export async function retryRedirectCompletion(): Promise<RedirectOutcome | null> {
+  let result: RedirectOutcome | null = null;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 700));
+    result = await guardedConsume();
+    if (result.user || result.error) return result;
+  }
+  // Tried and found nothing: make the failure visible instead of silently
+  // settling on a signed-out page.
+  const diagnostic: AuthDiagnostic = {
+    code: 'redirect-result-null',
+    stage: 'redirect-result',
+    method: 'redirect',
+    redirectResult: 'null',
+  };
+  console.warn('[fiwfh-auth] redirect returned no result after retries');
+  publishAuthError('redirect-result-null', diagnostic);
+  clearRedirectFlag();
+  return result;
 }
 
 /**

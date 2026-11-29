@@ -175,11 +175,27 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
     },
 
     async signIn(): Promise<'popup' | 'redirect'> {
-      /* Popup first on every platform. Firebase's popup flow completes through
-         a direct callback, so it does not depend on the redirect result
-         surviving a cross-origin round trip — which silently returned null on
-         Android browsers. Redirect is kept only as the documented fallback
-         when the popup cannot open at all. */
+      /* Mobile browsers open an OAuth popup as a Custom Tab and Firebase never
+         receives the opener callback, so use the redirect flow there. The
+         result is completed with retries by the shared session owner. */
+      const mobile =
+        typeof navigator !== 'undefined' &&
+        (/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) ||
+          (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent)));
+      if (mobile) {
+        markRedirect();
+        try {
+          await signInWithRedirect(auth, provider);
+          return 'redirect';
+        } catch (error) {
+          throw new AuthError(mapError(error), {
+            code: safeAuthCode(error),
+            stage: 'redirect-init',
+            method: 'redirect',
+            redirectResult: 'not-run',
+          });
+        }
+      }
       try {
         await signInWithPopup(auth, provider);
         return 'popup';

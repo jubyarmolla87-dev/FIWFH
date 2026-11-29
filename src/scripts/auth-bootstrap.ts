@@ -14,7 +14,9 @@
  */
 import {
   completeAuthRedirect,
+  isRedirectPending,
   pageStrings,
+  retryRedirectCompletion,
   subscribeAuthError,
 } from '../lib/account-session.ts';
 import { formatDiagnostic } from '../lib/auth-diagnostics.ts';
@@ -45,5 +47,15 @@ if (document.getElementById('auth-config')) {
     banner.hidden = false;
   });
 
-  void completeAuthRedirect();
+  const redirectWasPending = isRedirectPending();
+  void completeAuthRedirect().then(() => {
+    if (!redirectWasPending) return;
+    // The redirect result can arrive slightly after page load, or the page can
+    // be restored from bfcache. Retry within a bounded window before reporting
+    // a failure to the visitor.
+    void retryRedirectCompletion();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && isRedirectPending()) void retryRedirectCompletion();
+  });
 }
