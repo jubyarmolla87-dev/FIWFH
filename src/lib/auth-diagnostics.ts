@@ -24,6 +24,8 @@ export const ALLOWED_AUTH_CODES = [
   'auth/web-storage-unsupported',
   'auth/account-exists-with-different-credential',
   'auth/credential-already-in-use',
+  // FIWFH-generated safe code: a redirect returned without an auth result.
+  'redirect-result-null',
 ] as const;
 
 export type AuthStage = 'sign-in-init' | 'popup' | 'redirect-init' | 'redirect-result' | 'timeout';
@@ -49,6 +51,7 @@ export const SHORT_CODES: Record<string, string> = {
   'auth/user-cancelled': 'popup-closed',
   'auth/network-request-failed': 'network',
   'auth/too-many-requests': 'too-many-requests',
+  'redirect-result-null': 'redirect-result-null',
 };
 
 /**
@@ -58,14 +61,15 @@ export const SHORT_CODES: Record<string, string> = {
  */
 export function safeAuthCode(error: unknown): string {
   const raw = (error as { code?: unknown } | null)?.code;
-  return typeof raw === 'string' && /^auth\/[a-z][a-z0-9._-]{0,120}$/.test(raw)
-    ? raw
-    : 'auth/unknown';
+  if (typeof raw !== 'string') return 'auth/unknown';
+  // FIWFH-generated safe codes (no Firebase `auth/` prefix).
+  if (raw === 'redirect-result-null') return raw;
+  return /^auth\/[a-z][a-z0-9._-]{0,120}$/.test(raw) ? raw : 'auth/unknown';
 }
 
 const SHORT_CODE_KEYS = new Set([
   'popup-blocked', 'popup-closed', 'unauthorized-domain', 'operation-not-allowed',
-  'network', 'too-many-requests', 'redirect-failed', 'unknown',
+  'network', 'too-many-requests', 'redirect-failed', 'redirect-result-null', 'unknown',
 ]);
 
 /** Map either a raw Firebase code or an AuthError short code to an i18n key. */

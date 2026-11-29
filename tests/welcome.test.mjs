@@ -110,7 +110,7 @@ test('the sign-in button reuses the real Firebase flow with mobile redirect supp
 test('auth controller chooses popup or redirect and completes redirect results', () => {
   const auth = read('src/lib/auth-client.ts');
   assert.match(auth, /Promise<'popup' \| 'redirect'>/);
-  assert.match(auth, /Android\|iPhone\|iPad\|iPod\|Mobile\|Silk/);
+  assert.match(auth, /Popup first on every platform/);
   assert.match(auth, /signInWithPopup\(auth, provider\)/);
   assert.match(auth, /signInWithRedirect\(auth, provider\)/);
   assert.match(auth, /getRedirectResult\(auth\)/);

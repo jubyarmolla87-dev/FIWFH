@@ -243,15 +243,17 @@ const consumeRedirect = singleFlight(async (): Promise<RedirectOutcome> => {
     const user = await controller.completeRedirect();
     if (user) {
       publishAuthError(null, null);
-    } else {
-      // A null result is recorded for diagnostics but is not an error: it is
-      // the normal outcome on a page load without a pending redirect.
-      lastDiagnostic = {
-        code: 'auth/unknown',
+    } else if (isRedirectPending()) {
+      // A redirect genuinely happened but returned no result: never leave the
+      // visitor silently signed out. Surface a safe, actionable message.
+      const diagnostic: AuthDiagnostic = {
+        code: 'redirect-result-null',
         stage: 'redirect-result',
         method: 'redirect',
         redirectResult: 'null',
       };
+      console.warn('[fiwfh-auth] redirect returned no result');
+      publishAuthError('redirect-result-null', diagnostic);
     }
     return { user, error: null };
   } catch (error) {

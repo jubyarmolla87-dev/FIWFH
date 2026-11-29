@@ -74,15 +74,25 @@ test('diagnostic text carries only code, stage, method and redirect state', () =
 
 // ---------------------------------------------------------- source wiring
 
-test('mobile redirect errors preserve the original code in an AuthError', () => {
+test('popup is tried first on every platform; redirect is only a fallback', () => {
   const client = read('src/lib/auth-client.ts');
-  assert.match(client, /class AuthError extends Error/);
-  assert.match(client, /readonly diagnostic: AuthDiagnostic/);
-  const mobile = client.match(/if \(mobile\) \{[\s\S]*?\n      \}/);
-  assert.ok(mobile, 'mobile redirect branch missing');
-  assert.match(mobile[0], /safeAuthCode\(error\)/);
-  assert.match(mobile[0], /stage: 'redirect-init'/);
-  assert.match(mobile[0], /method: 'redirect'/);
+  const signIn = client.match(/async signIn\(\): Promise<'popup' \| 'redirect'> \{[\s\S]*?\n    \},/);
+  assert.ok(signIn, 'signIn implementation missing');
+  assert.equal(/if \(mobile\)/.test(signIn[0]), false, 'no proactive mobile redirect');
+  const popup = signIn[0].indexOf('signInWithPopup(auth, provider)');
+  const redirect = signIn[0].indexOf('signInWithRedirect(auth, provider)');
+  assert.ok(popup >= 0 && redirect > popup, 'popup must be attempted before redirect');
+  assert.match(signIn[0], /code === 'popup-blocked'/);
+});
+
+test('a redirect that returns no result is visible, not a silent signed-out state', () => {
+  const client = read('src/lib/auth-client.ts');
+  const session = read('src/lib/account-session.ts');
+  assert.match(session, /} else if \(isRedirectPending\(\)\) \{/);
+  assert.match(session, /publishAuthError\('redirect-result-null', diagnostic\)/);
+  assert.match(read('src/i18n/ui.ts'), /'auth\.errRedirectNull'/);
+  assert.match(read('src/components/AccountBootstrap.astro'), /'redirect-result-null': t\(lang, 'auth\.errRedirectNull'\)/);
+  assert.match(read('src/lib/auth-diagnostics.ts'), /'redirect-result-null': 'redirect-result-null'/);
   const redirectResult = client.match(/async completeRedirect\(\) \{[\s\S]*?\n    \}/);
   assert.ok(redirectResult, 'completeRedirect missing');
   assert.match(redirectResult[0], /stage: 'redirect-result'/);

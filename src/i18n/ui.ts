@@ -852,6 +852,10 @@ const D = {
     'Google থেকে ফেরার পর সাইন ইন সম্পন্ন করা যায়নি। দয়া করে আবার চেষ্টা করুন।',
     'Sign-in could not be completed after returning from Google. Please try again.',
   ],
+  'auth.errRedirectNull': [
+    'Google থেকে ফিরে এসেও সাইন ইন তথ্য পাওয়া যায়নি। দয়া করে আবার "Continue with Google" চাপুন।',
+    'Google returned to FIWFH but the sign-in result was not found. Please try "Continue with Google" again.',
+  ],
   'auth.unconfiguredTitle': ['Google সাইন-ইন এখনো চালু হয়নি', 'Google sign-in is not configured yet'],
   'auth.unconfiguredText': [
     'এই ডিপ্লয়মেন্টে Firebase কনফিগারেশন নেই, তাই বাটনটি নিষ্ক্রিয়। মালিক Firebase প্রজেক্ট ও Google প্রোভাইডার যোগ করলে এটি চালু হবে — কোনো ভুয়া লগইন দেখানো হয় না।',
