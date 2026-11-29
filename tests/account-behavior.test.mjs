@@ -142,6 +142,20 @@ test('the header auth label is driven by Firebase state, not a cached UID', () =
   assert.equal(/hasCachedAccount/.test(script), false);
 });
 
+test('the mobile drawer stays compact and pins a prominent sign-in action', () => {
+  const header = readFileSync('src/components/Header.astro', 'utf8');
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  assert.match(header, /id="mobile-nav"/);
+  assert.match(header, /<details class="nav-group" data-nav-group/);
+  assert.match(header, /nav-group-summary/);
+  assert.match(header, /class="nav-mobile-foot"/);
+  assert.match(header, /class="btn btn-primary nav-signin"/);
+  // The pinned action reuses the shared auth opener, not a second auth flow.
+  assert.match(header, /nav-signin[\s\S]*?data-auth-profile/);
+  assert.match(css, /\.nav-mobile-foot \{[\s\S]*?position: sticky/);
+  assert.match(css, /\.nav-mobile-foot \.nav-signin \{/);
+});
+
 test('theme is one global controller with a no-flash bootstrap', () => {
   const layout = readFileSync('src/layouts/MainLayout.astro', 'utf8');
   assert.match(layout, /data-theme="light"/);

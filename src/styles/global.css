@@ -1064,6 +1064,78 @@ summary.nav-link::marker {
   color: var(--muted-strong);
 }
 
+/* Compact mobile drawer: only the main destinations are visible by default.
+   Sub-pages live inside a disclosure and are revealed on demand, so the pinned
+   sign-in action stays on the first phone screen. */
+.nav-row {
+  margin: 0;
+}
+
+.nav-group {
+  border-radius: var(--radius-sm);
+}
+
+.nav-group-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-group-summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group-summary svg {
+  flex: none;
+  color: var(--d2-blue);
+}
+
+.nav-group-caret {
+  margin-left: auto;
+  transition: transform 0.15s ease;
+}
+
+.nav-group[open] .nav-group-caret {
+  transform: rotate(180deg);
+}
+
+.nav-group-summary:hover,
+.nav-row.is-active > .nav-group > .nav-group-summary {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.nav-row.is-active > .nav-group > .nav-group-summary {
+  background: var(--brand-blue-50);
+  color: var(--brand-blue-700);
+  box-shadow: inset 3px 0 0 var(--brand-blue);
+}
+
+.nav-mobile-foot {
+  position: sticky;
+  bottom: 0;
+  margin: 10px calc(-1 * var(--gutter)) calc(-1 * var(--gutter-pad, 18px));
+  padding: 10px var(--gutter) 14px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 -6px 18px rgba(8, 43, 80, 0.12);
+}
+
+.nav-mobile-foot .nav-signin {
+  width: 100%;
+  min-height: 52px;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+
 .lang-switch {
   display: inline-flex;
   align-items: center;
