@@ -12,20 +12,16 @@
 - Welcome modal, compact mobile drawer, Google sign-in with safe diagnostics, redirect retry, real Android authentication verification, main navigation, account UI, Firestore rules, community links, auth QA.
 
 ## Current checkpoint (2026-11-30)
-- **Batch 01 LIVE**: HEAD `5777156`, 9 verified jobs on production, `qa:live` 34/34.
-- **Batch 02 APPLIED, NOT RELEASED**: 15 records re-verified; 10 KEEP/conflict-fix (dates, 3 deadlines, 1 jobType), 4 EXPIRED + 1 NEEDS_REVIEW left hidden. Build 303 pages, 19 published jobs (12 shown per page via existing pagination). See `JOB_REVERIFICATION_BATCH_02.md`.
-- Local uncommitted: 10 job frontmatter files, `scripts/qa-interaction.mjs` (pagination-aware counts), `docs/project-execution/*` (batch 02 report/status).
-- QA green: test 209/209, check 0 errors, build 303, welcome 49/49, interaction 75/75, account 256/256.
+- **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 29 verified jobs live; rest EXPIRED/NEEDS_REVIEW hidden.
+- HEAD `4b55ff5`, origin/main sync. Production deploy Ready (`fiwfh-dr8t9z5v6`), qa:live 34/34, links 323 HTML/76,464 links OK, visual 190.
+- Local uncommitted: `docs/project-execution/MASTER_EXECUTION_STATUS.md`, `NEXT_SESSION_HANDOFF.md` (documentation only).
 
-## Pending user decisions (ask one at a time)
-1. Release batch 02 (commit/push/deploy) — owner approval required.
-2. Keep or remove the 9 untracked collector/automation files.
-3. Next re-verification batch after batch 02.
-
-## Blocked
-- Firestore remote/cross-device, account persistence, logout/re-login, GA4 realtime — need owner sessions/access.
+## Pending (no need to ask before continuing independent work)
+1. Account persistence / cross-device Firestore — needs owner authenticated sessions.
+2. 9 untracked collector files — leave untouched until explicit decision.
+3. Automation activation — DEFERRED, needs explicit approval.
 
 ## Next exact action
-1. Ask owner whether to release batch 02.
-2. If approved: stage only intended files, commit, push, deploy, verify production.
-3. Never restore stale jobs without evidence; never activate automation without explicit approval.
+1. If user says continue: begin owner-assisted account persistence verification (harmless favorite, refresh, cross-device) — requires user to keep phone unlocked and personally sign in.
+2. Never restore stale jobs without evidence; never activate automation.
+3. Keep execution docs updated each step.
