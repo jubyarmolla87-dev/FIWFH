@@ -1,0 +1,16 @@
+# FIWFH — Decision Log
+
+| Date | Decision | Source | Impact |
+|---|---|---|---|
+| 2026-11-29 | Release compact mobile drawer (`d9e2257`) | Owner: "release approve" | Deployed; real device verified |
+| 2026-11-29 | Release popup-first auth diagnostics (`86fd1a3`) | Owner: "ok koro" | Later found unsuitable for Android (Custom Tab timeout) |
+| 2026-11-29 | Replace popup-first with redirect-first + bounded retry (`c9ee934`) | Owner: "ok ok" | Deployed; real Android sign-in verified |
+| 2026-11-30 | Adapt QA scripts to honest zero-job state instead of failing on missing cards | Autonomous, within approved QA work | `qa:interaction` 60/60, `qa:account` 242/242 |
+| 2026-11-30 | Remove hardcoded `68` from automation fixture test; derive counts from content | Autonomous ("final fixture" instruction) | Test stays correct as data changes |
+| 2026-11-30 | Add `data-empty` to zero-job static panel | Autonomous, existing architecture | QA can assert honest empty state |
+| 2026-11-30 | First job re-verification batch = **oldest verified first** (3 from 2026-11-14 + 12 from 2026-11-17 = 15 records) | Owner selected "Oldest first (Recommended)" | Begin source re-verification in bounded batch; never restore stale jobs without evidence |
+
+## Pending owner decisions
+- Which first job re-verification batch (10–15 records) to prioritize.
+- Whether to keep or remove the 9 unrelated untracked collector/automation files.
+- Whether to activate any automation schedule or write behavior (currently dry-run only).

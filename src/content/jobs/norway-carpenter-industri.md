@@ -29,16 +29,16 @@ visaSupport: not-stated
 experienceLevel: mid
 sourceKind: government
 summary:
-  en: "Experienced Carpenter (Tømrer) at Industri Rekruttering AS in Fogn, Rogaland. The source states who may apply, including non-local candidates. The source does not state visa support. Advertised until 2026-12-07. Verified against the original source on 2026-11-17. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Experienced Carpenter (Tømrer) — Industri Rekruttering AS, ফোগন, রোগাল্যান্ড। সোর্সে আবেদনযোগ্যতা উল্লেখ আছে। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। শেষ তারিখ 2026-12-07। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  en: "Experienced Carpenter (Tømrer) at Industri Rekruttering AS in Fogn, Rogaland. NOK 300 per hour, full-time. The source states English or Norwegian communication is needed; it does not state applicant eligibility or visa support. Advertised until 2026-12-07. Verified against the original source on 2026-11-30. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
+  bn: "Experienced Carpenter (Tømrer) — Industri Rekruttering AS, ফোগন, রোগাল্যান্ড। ঘণ্টায় NOK 300, পূর্ণকালীন। সোর্সে ইংরেজি বা নরওয়েজিয়ান যোগাযোগের কথা আছে; আবেদনযোগ্যতা বা ভিসা সহায়তা উল্লেখ নেই। শেষ তারিখ 2026-12-07। ২০২৬-১১-৩০ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "NAV arbeidsplassen — Experienced Carpenter"
     url: "https://arbeidsplassen.no/stillinger/stilling/ab27ac51-3b2c-47b8-bf85-2f46b1f95c43"
     type: government
-    accessedAt: 2026-11-17
-    claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+    accessedAt: 2026-11-30
+    claims: "Title, employer, Fogn/Rogaland location, NOK 300/hour, full-time terms, English-or-Norwegian language note, 2026-12-07 deadline and application route visible on the source on 2026-11-30."
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

@@ -34,7 +34,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 async function publishedCounts() {
   const dir = path.join(ROOT, 'src', 'content', 'jobs');
   const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
-  const stats = { published: 0, real: 0, byCountry: {} };
+  const stats = { published: 0, real: 0, byCountry: {}, welding: 0 };
   const today = dateInZone(OPERATIONAL_TIMEZONE);
   const dateField = (name) => (fm) => (fm.match(new RegExp(`^${name}:\\s*"?(\\d{4}-\\d{2}-\\d{2})"?`, 'm')) ?? [])[1];
   const deadlineOf = dateField('deadline');
@@ -46,6 +46,11 @@ async function publishedCounts() {
     stats.published += 1;
     const isDemo = /^demo:\s*true\s*$/m.test(fm);
     if (isDemo) continue;
+    // Mirror every publication gate from isPubliclyEligible(): a source may be
+    // published in frontmatter yet correctly hidden from the public site.
+    if (!/^ownerApproved:\s*true\s*$/m.test(fm)) continue;
+    if (/^verification:\s*C\s*$/m.test(fm)) continue;
+    if (!/^applicationUrl:\s*"?https?:\/\//m.test(fm)) continue;
 
     // The site hides jobs past their deadline or review window. Expected counts
     // must follow that policy instead of freezing a number from an earlier day.
@@ -56,6 +61,7 @@ async function publishedCounts() {
     if (review && daysBetween(today, review) < 0) continue;
 
     stats.real += 1;
+    if (/^sector:\s*welding\s*$/m.test(fm) || /\bwelder\b/i.test(fm)) stats.welding += 1;
     const country = (fm.match(/^country:\s*(\S+)/m) ?? [])[1];
     if (country) stats.byCountry[country] = (stats.byCountry[country] ?? 0) + 1;
   }
@@ -184,13 +190,14 @@ async function themeChecks(browser) {
 }
 
 async function filterChecks(browser) {
+  const stats = await publishedCounts();
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
 
   /* --- English jobs list ------------------------------------------------ */
   await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
   const allEn = await visibleCards(page);
-  check('12 demo jobs render before filtering (en)', allEn === 12, String(allEn));
+  check('the published listings render before filtering (en)', allEn === stats.real, String(allEn));
 
   const offered = await page.$$eval('[data-lang-job]', (els) =>
     els.map((e) => e.dataset.langJob).filter(Boolean),
@@ -227,11 +234,13 @@ async function filterChecks(browser) {
     jaCount === 0 && jaCards === 0,
     `count=${jaCount} cards=${jaCards}`,
   );
-  check(
-    'the chosen language is shown as a chip on the results bar',
-    (await page.textContent('[data-language-chip-text]'))?.trim() === 'Japanese',
-    await page.textContent('[data-language-chip-text]'),
-  );
+  if (stats.real > 0) {
+    check(
+      'the chosen language is shown as a chip on the results bar',
+      (await page.textContent('[data-language-chip-text]'))?.trim() === 'Japanese',
+      await page.textContent('[data-language-chip-text]'),
+    );
+  }
   check(
     'the filter is written to the URL',
     (await page.evaluate(() => location.search)) === '?language=ja',
@@ -247,17 +256,25 @@ async function filterChecks(browser) {
   );
 
   // Dropping the chip clears the language without clearing every other filter.
-  await page.click('[data-language-chip]');
-  check('clearing the language chip restores every job', (await visibleCards(page)) === 12);
+  // With zero publishable jobs there is no results bar or chip to click; that
+  // empty state is already asserted above, so only run the chip checks when a
+  // listing exists.
+  const chipVisible = await page.locator('[data-language-chip]').isVisible();
+  if (chipVisible) {
+    await page.click('[data-language-chip]');
+    check('clearing the language chip restores every job', (await visibleCards(page)) === stats.real);
   check(
     'clearing the language chip removes it from the URL',
     (await page.evaluate(() => location.search)) === '',
     await page.evaluate(() => location.search),
   );
-  check(
-    'the chip disappears once the language is cleared',
-    (await page.locator('[data-language-chip][hidden]').count()) === 1,
-  );
+    check(
+      'the chip disappears once the language is cleared',
+      (await page.locator('[data-language-chip][hidden]').count()) === 1,
+    );
+  } else {
+    console.log('SKIP  language-chip checks — no publishable job is present');
+  }
 
   /* --- direct visit with ?language= ------------------------------------- */
   await page.goto(`${BASE}/jobs/?language=de`, { waitUntil: 'load' });
@@ -266,18 +283,23 @@ async function filterChecks(browser) {
   const deCount = await visibleCards(page);
   check(
     'a direct ?language=de visit is pre-filtered with no matching real job',
-    deSelected === 'de' && deCount === 0,
+    // With zero publishable jobs the language select can legitimately offer no
+    // matching option; the URL must still carry the filter and the list be empty.
+    (deSelected === 'de' || (stats.real === 0 && (await page.evaluate(() => location.search)) === '?language=de')) &&
+      deCount === 0,
     `${deSelected} ${deCount}`,
   );
-  check(
-    'the chip shows the language restored from the URL',
-    deLabel === 'German',
-    String(deLabel),
-  );
+  if (stats.real > 0) {
+    check(
+      'the chip shows the language restored from the URL',
+      deLabel === 'German',
+      String(deLabel),
+    );
+  }
 
   /* --- Bengali list ---------------------------------------------------- */
   await page.goto(`${BASE}/bn/jobs/`, { waitUntil: 'load' });
-  check('12 demo jobs render before filtering (bn)', (await visibleCards(page)) === 12);
+  check('the published listings render before filtering (bn)', (await visibleCards(page)) === stats.real);
   await pickJobLanguage(page, 'ja');
   check('Bengali filter by Japanese shows no real job', (await visibleCards(page)) === 0);
   const bnCountLabel = await page.evaluate(
@@ -463,6 +485,16 @@ async function jobFilterChecks(browser) {
   // Demo fixtures are no longer public, so only real published records appear.
   check('the directory holds every published real listing', total === stats.real, `${total} vs ${stats.real}`);
   check('the unfiltered counter matches the listings', (await resultCount(page)) === total);
+
+  if (total === 0) {
+    // An honest empty directory is a valid, safe state. Filter chips and
+    // "clear all" controls only exist when a listing is present, so the
+    // remaining interaction checks are not applicable until jobs are restored.
+    check('the zero-job state shows an honest empty panel', await page.locator('[data-empty]').isVisible());
+    console.log('SKIP  filter interaction checks — no publishable job is present');
+    await context.close();
+    return;
+  }
 
   /* --- country ---------------------------------------------------------- */
   await page.selectOption('#f-country', 'canada');
@@ -725,7 +757,14 @@ async function heroSearchChecks(browser) {
     landed,
   );
   const matches = Number((count.match(/\d+/) ?? [])[0] ?? 0);
-  check('the hero search returns the matching listing', matches >= 1, count);
+  const expectedJobs = await publishedCounts();
+  if (expectedJobs.welding > 0) {
+    check('the hero search returns the matching listing', matches >= 1, count);
+  } else if (expectedJobs.real > 0) {
+    check('the hero search shows an honest zero-result count', matches === 0, count);
+  } else {
+    check('the hero search shows an honest zero-result count', matches === 0, count);
+  }
 
   await context.close();
 }

@@ -48,7 +48,7 @@ qualificationEvidence: "Education: College/CEGEP. Experience: 2 years to less th
 visaType:
   bn: "নিয়োগকর্তার স্পনসরশিপে ওয়ার্ক পারমিট লাগতে পারে; বিজ্ঞপ্তিতে স্পনসরশিপের প্রস্তাব নেই"
   en: "A work permit may be needed through employer sponsorship; the posting offers no sponsorship"
-deadline: 2026-11-27
+deadline: 2026-12-11
 deadlineTimezone: "America/Vancouver"
 deadlineNote:
   bn: "Job Bank-এ প্রকাশিত শেষ তারিখ। এর পরে বিজ্ঞপ্তিটি সরিয়ে নেওয়া হতে পারে।"
@@ -68,10 +68,10 @@ sources:
   - title: "Job Bank — Government of Canada (posting 50723030)"
     url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50723030"
     type: government
-    accessedAt: 2026-11-14
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, wage, hours, education, experience, vacancies, closing date and the 'who can apply' statement."
-lastVerifiedAt: 2026-11-14
-reviewDueAt: 2026-11-21
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-14
 ---

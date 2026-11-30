@@ -51,7 +51,7 @@ visaType:
 overtime:
   bn: "ওভারটাইম পাওয়া যায় (বিজ্ঞপ্তি অনুযায়ী)"
   en: "Overtime available (as stated in the posting)"
-deadline: 2026-11-27
+deadline: 2026-12-11
 deadlineTimezone: "America/Edmonton"
 deadlineNote:
   bn: "Job Bank-এ প্রকাশিত শেষ তারিখ। এর পরে বিজ্ঞপ্তিটি সরিয়ে নেওয়া হতে পারে।"
@@ -71,10 +71,10 @@ sources:
   - title: "Job Bank — Government of Canada (posting 50723029)"
     url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50723029"
     type: government
-    accessedAt: 2026-11-14
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, wage, hours, education, experience, vacancies, closing date and the 'who can apply' statement."
-lastVerifiedAt: 2026-11-14
-reviewDueAt: 2026-11-21
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-14
 ---

@@ -34,10 +34,10 @@ sources:
   - title: "MyCareersFuture — Food Manufacturing Supervisor"
     url: "https://api.mycareersfuture.gov.sg/v2/jobs/b98d03682bf2af379766f074d97ffdc4"
     type: government
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

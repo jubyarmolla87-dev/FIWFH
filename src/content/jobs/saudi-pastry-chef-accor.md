@@ -29,10 +29,10 @@ sources:
   - title: "Accor careers — Executive Pastry Chef"
     url: "https://careers.accor.com/global/en/job/executive-pastry-chef-in-sofitel-jabal-omar-makkah-makkah-saudi-arabia-jid-108139"
     type: employer
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

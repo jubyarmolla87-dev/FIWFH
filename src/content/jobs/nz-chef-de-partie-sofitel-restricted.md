@@ -38,10 +38,10 @@ sources:
   - title: "Accor careers — Chef de Partie"
     url: "https://careers.accor.com/global/en/job/chef-de-partie-in-sofitel-queenstown-hotel-and-spa-queenstown-new-ze-jid-111602"
     type: employer
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
