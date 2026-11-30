@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-30
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `e6050a4` · `origin/main` sync · 0 staged (docs-only commits after this audit do not invalidate the recorded state)
+**Branch:** `main` · **Last audited HEAD:** `cb589f0` · `origin/main` sync · 0 staged (docs-only commits after this audit do not invalidate the recorded state)
 
 ## Current phase — PHASE 2 COMPLETE; PHASE 1 + GUIDES/SEARCH AUDITS COMPLETE (Batch 08)
 All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 29 verified jobs live on production; the remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`) and Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Guides keyword search + honest empty state implemented from existing metadata; job search now uses the one shared normalizer. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
