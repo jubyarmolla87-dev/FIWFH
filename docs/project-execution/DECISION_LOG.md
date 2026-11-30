@@ -9,6 +9,7 @@
 | 2026-11-30 | Remove hardcoded `68` from automation fixture test; derive counts from content | Autonomous ("final fixture" instruction) | Test stays correct as data changes |
 | 2026-11-30 | Add `data-empty` to zero-job static panel | Autonomous, existing architecture | QA can assert honest empty state |
 | 2026-11-30 | First job re-verification batch = **oldest verified first** (3 from 2026-11-14 + 12 from 2026-11-17 = 15 records) | Owner selected "Oldest first (Recommended)" | Begin source re-verification in bounded batch; never restore stale jobs without evidence |
+| 2026-11-30 | Batch 07: no registry data change — every remaining Phase 1 gap is evidence-blocked; job-to-occupation mapping proposal only | Autonomous, master prompt "complete only evidence-backed gaps" | Pilot stays minimal; no fabricated identity/subsector/profile claims |
 
 ## Pending owner decisions
 - Which first job re-verification batch (10–15 records) to prioritize.

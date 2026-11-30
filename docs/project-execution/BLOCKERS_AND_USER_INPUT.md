@@ -10,7 +10,7 @@
 | B-06 | GA4 realtime + consent review | GA4 Console access | WAITING_FOR_USER |
 | B-07 | Automation activation (schedule writes / publish) | Explicit approval; never default-on | DEFERRED |
 | B-08 | Community moderation responsibility | Owner decision on real moderation capacity | DEFERRED |
-| B-09 | Commit/push/deploy of current local QA/doc changes | Separate explicit approval | BLOCKED |
+| B-09 | Commit/push/deploy of QA/doc changes | Docs batch (`726c76c`) was explicitly approved, committed and pushed; no deploy required for docs-only | RESOLVED — see DECISION_LOG |
 
 ## Notes
 - No password, OTP, token or cookie is ever requested or stored.

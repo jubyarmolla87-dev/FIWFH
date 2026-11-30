@@ -21,7 +21,12 @@
 2. 9 untracked collector files — leave untouched until explicit decision.
 3. Automation activation — DEFERRED, needs explicit approval.
 
+## Batch 07 checkpoint (Phase 1 audit)
+- HEAD `726c76c`; status doc reconciled; B-09 resolved.
+- Phase 1 audit complete (`PHASE1_REGISTRY_AUDIT.md`): all registries intact; remaining gaps evidence-blocked; no safe completion without new evidence.
+- Job-to-occupation mapping proposal only (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes, owner approval required.
+- QA green: test 209/209, check 0, build 323, welcome 49/49, interaction 75/75, account 256/256, links OK.
+
 ## Next exact action
-1. If user says continue: begin owner-assisted account persistence verification (harmless favorite, refresh, cross-device) — requires user to keep phone unlocked and personally sign in.
-2. Never restore stale jobs without evidence; never activate automation.
-3. Keep execution docs updated each step.
+1. If user says continue: next independent approved gap (Guides/Phase 3 discovery/Phase 4 search) in a small verified batch, or owner-assisted account persistence if a real session is available.
+2. Never restore stale jobs without evidence; never activate automation; never write bulk occupation mappings without approval.
