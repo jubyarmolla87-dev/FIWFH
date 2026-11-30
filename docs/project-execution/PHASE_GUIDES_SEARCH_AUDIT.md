@@ -1,6 +1,7 @@
 # FIWFH — Batch 08: Guides + Search gap audit
 
 **Date:** 2026-11-30 · **Scope:** read-only audit, then implementation of only the gaps that could be filled from evidence/code already in the repository.
+**Release:** commit `cb589f0`, deploy `dpl_9vrkG7dqSDdy2z5Hiw1JHyKExvNW` (production Ready), `qa:live` 34/34.
 
 ## Guides (`src/content/guides`, `src/content/guides-en`)
 
@@ -37,4 +38,4 @@
 - 9 collector files untouched; automation DEFERRED; account persistence / cross-device / GA4 realtime WAITING_FOR_USER.
 
 ## Verification
-`npm test` 209/209 · `npm run check` 0 errors/0 warnings/0 hints · `npm run build` 323 pages · `check:links` 323 HTML / 76,466 links · `qa:welcome` 49/49 · `qa:interaction` 80/80 · `qa:account` 256/256 · `qa:visual` 190 renders, 0 problems.
+`npm test` 209/209 · `npm run check` 0 errors/0 warnings/0 hints · `npm run build` 323 pages · `check:links` 323 HTML / 76,466 links · `qa:welcome` 49/49 · `qa:interaction` 80/80 · `qa:account` 256/256 · `qa:visual` 190 renders, 0 problems · `qa:live` 34/34 after deploy.

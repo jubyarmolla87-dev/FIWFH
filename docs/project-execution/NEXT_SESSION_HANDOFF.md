@@ -26,6 +26,7 @@
 - `PHASE_GUIDES_SEARCH_AUDIT.md`: guides 11/11 EN/BN complete; guides keyword search + honest empty state implemented from existing metadata; job search uses shared `normalize`/`matchesAll`; filters and empty-result QA complete; skills/alias/local-title coverage remains EVIDENCE-BLOCKED.
 - i18n: `guide.searchPlaceholder`, `guide.noResults` added bilingually.
 - QA green: test 209/209, check 0, build 323, links 76,466, welcome 49/49, interaction 80/80, account 256/256, visual 190.
+- Released: commit `cb589f0`, deploy `dpl_9vrkG7dqSDdy2z5Hiw1JHyKExvNW` Ready, `qa:live` 34/34.
 - Job-to-occupation mapping still PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED; account items WAITING_FOR_USER.
 
 ## Next exact action
