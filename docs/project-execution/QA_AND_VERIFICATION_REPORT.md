@@ -1,27 +1,28 @@
 # FIWFH — QA & Verification Report
 
-**Date:** 2026-11-30 · **HEAD:** `c9ee934`
+**Updated:** 2026-11-30 · **Last audited HEAD:** `e6050a4` (docs-only commits after this audit do not change the verified state)
 
 | Check | Result | Note |
 |---|---|---|
-| `npm test` | PASS 209/209 | Includes 9 automation tests |
-| `npm run check` | PASS 145 files, 0 errors | |
-| `npm run build` | PASS 261 pages | Date-based job gating preserved |
-| `qa:interaction` | PASS 60/60 | 2 explicit SKIP lines for no-job state |
-| `qa:account` | PASS 242/242 | Signed-out Save checks skipped with 0 jobs |
-| `qa:welcome` | PASS 49/49 | With 11 restored jobs, no SKIP needed |
-| `qa:interaction` | PASS 75/75 | Hero-search expectation now derived from publishable welding records |
-| `qa:account` | PASS 256/256 | |
-| `qa:live` | 31/34 | Audits **deployed** build (still 0 jobs); 3 content checks will pass only after batch 01 is released |
-| `check:links` | PASS | 283 HTML files, 66,420 internal links |
-| `qa:visual` | PASS | 190 renders, 0 problems |
-| `npm run build` | PASS | **283 pages** (11 restored job detail routes × 2 languages) |
+| `npm test` | PASS 209/209 | Includes evidence, guides, i18n, SEO and account tests |
+| `npm run check` | PASS 145 files, 0 errors / 0 warnings / 0 hints | |
+| `npm run build` | PASS 323 pages | Date-based job and occupation gates preserved |
+| `check:links` | PASS 323 HTML files, 76,466 internal links | |
+| `qa:welcome` | PASS 49/49 | Verified with placeholder Firebase config |
+| `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, 5 new guide-search checks |
+| `qa:account` | PASS 256/256 | Signed-out account journey, no fake user |
+| `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after Batch 05 release |
+
+## Live content state
+- 29 verified jobs live; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden.
+- Sitemap 308 URLs; `/profile/` and `/dashboard/` excluded; all EN/BN public routes 200.
+- JobPosting JSON-LD present with correct canonical; `directApply` honest (application goes to the original source).
 
 ## Real Android verification (2026-11-29, G26 / Android 13 / Chrome)
-- Google sign-in: **VERIFIED** — `SIGNED IN`, identity visible, refresh persists
-- Drawer signed-in state: **VERIFIED** — "My Profile"
-- Dashboard navigation: **VERIFIED**
-- Firestore remote/cross-device: **NOT VERIFIED** (single authenticated session)
+- Google sign-in: **VERIFIED** — `SIGNED IN`, identity visible, refresh persists.
+- Drawer signed-in state: **VERIFIED** — "My Profile". Dashboard navigation: **VERIFIED**.
+- Firestore remote/cross-device: **WAITING_FOR_USER** — single authenticated session only; code-level UID isolation verified by 34/34 account tests.
 
-## Key caveat
-Zero publishable jobs is an intentional safety state, not a defect. QA scripts now report SKIP rather than crash, and never weaken the underlying publication gates.
+## Caveat
+Zero-job states are intentional safety states, not defects. QA scripts report SKIP rather than crash and never weaken the publication gates. No real owner account was touched in code-level work.

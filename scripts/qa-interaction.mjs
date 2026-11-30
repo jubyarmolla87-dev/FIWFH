@@ -772,6 +772,59 @@ async function heroSearchChecks(browser) {
   await context.close();
 }
 
+/* ------------------------------------------------------------ guide search */
+
+/**
+ * The guides index is a small, static library; a keyword field must narrow the
+ * existing cards without fetching or inventing anything, and a zero-result
+ * search must offer a way back.
+ */
+async function guideSearchChecks(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/guides/`, { waitUntil: 'load' });
+
+  const total = await page.locator('[data-guide-card]').count();
+  check('the guides index renders its cards', total > 0, String(total));
+  check('the guides index offers keyword search', (await page.locator('#guide-q').count()) === 1);
+
+  await page.fill('#guide-q', 'bmet');
+  const narrowed = await page.evaluate(
+    () => document.querySelectorAll('[data-guide-card]:not([hidden])').length,
+  );
+  check(
+    'a guide keyword narrows the existing cards',
+    narrowed >= 1 && narrowed < total,
+    `${narrowed}/${total}`,
+  );
+
+  await page.fill('#guide-q', 'zzzznomatch');
+  const emptyShown = await page.evaluate(() => {
+    const cards = document.querySelectorAll('[data-guide-card]:not([hidden])').length;
+    const panel = document.querySelector('[data-guide-empty]');
+    return cards === 0 && panel instanceof HTMLElement && !panel.hidden;
+  });
+  check('an impossible guide search shows an honest empty state', emptyShown);
+
+  await page.click('[data-guide-clear]');
+  const restored = await page.evaluate(() => {
+    const cards = document.querySelectorAll('[data-guide-card]:not([hidden])').length;
+    const panel = document.querySelector('[data-guide-empty]');
+    return {
+      cards,
+      emptyHidden: panel instanceof HTMLElement ? panel.hidden : false,
+      value: (document.getElementById('guide-q') ?? {}).value ?? '',
+    };
+  });
+  check(
+    'the guide empty state offers a working way back',
+    restored.cards === total && restored.emptyHidden && restored.value === '',
+    JSON.stringify(restored),
+  );
+
+  await context.close();
+}
+
 /* ------------------------------------------------------------------- main */
 
 const server = await startServer();
@@ -780,6 +833,7 @@ try {
   await themeChecks(browser);
   await filterChecks(browser);
   await jobFilterChecks(browser);
+  await guideSearchChecks(browser);
   await menuChecks(browser);
   await heroSearchChecks(browser);
   await navChecks(browser);

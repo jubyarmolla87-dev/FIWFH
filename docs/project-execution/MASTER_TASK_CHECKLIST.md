@@ -10,18 +10,18 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 3 | Welcome modal first-visit/dismissal | VERIFIED | Deployed earlier |
 | 4 | Firebase Google sign-in + real Android verification | VERIFIED | Real device 2026-11-29 |
 | 5 | Auth diagnostics + safe codes + single-owner redirect | VERIFIED | Deployed `fdec26f`, `c9ee934` |
-| 6 | Zero-job QA robustness (interaction/account/welcome) | TESTING | Implemented locally; final QA pending |
-| 7 | Automation fixture finalization (dynamic counts) | IMPLEMENTED | `tests/job-collection.test.mjs` |
-| 8 | Docs: current state / maintenance process | IN_PROGRESS | This directory created |
-| 9 | Job source re-verification (68 real records, batches of 10–15) | NOT_STARTED | NEEDS owner batch choice |
-| 10 | Re-audit job counts / homepage consistency after refresh | BLOCKED | Depends on #9 |
+| 6 | Zero-job QA robustness (interaction/account/welcome) | VERIFIED | 49/49 + 80/80 + 256/256 green |
+| 7 | Automation fixture finalization (dynamic counts) | IMPLEMENTED | `tests/job-collection.test.mjs` (untracked, untouched) |
+| 8 | Docs: current state / maintenance process | IN_PROGRESS | `docs/project-execution/` kept current each batch |
+| 9 | Job source re-verification (68 real records, batches of 10–15) | VERIFIED | 82 records across Batches 01–05; 29 live |
+| 10 | Re-audit job counts / homepage consistency after refresh | VERIFIED | 323 HTML / 76,466 links; live 34/34 |
 | 11 | Account remote persistence / Firestore cross-device | BLOCKED | Needs 2nd authenticated session |
 | 12 | Display-name, Saved/Favorites/Preferences persistence | BLOCKED | Needs real authenticated session |
 | 13 | Logout / re-login test on Android | BLOCKED | Owner Google verification needed |
-| 14 | Global occupation/country/sector registry completion | DEFERRED | Large evidence-backed content work |
-| 15 | Country & career discovery full coverage | DEFERRED | Depends on #14 |
-| 16 | Search/filter completion + salary-aware filtering | DEFERRED | Depends on #9/#14 |
-| 17 | Guides & tools content audit | DEFERRED | Content work |
+| 14 | Global occupation/country/sector registry completion | AUDITED | `PHASE1_REGISTRY_AUDIT.md`; remaining gaps evidence-blocked |
+| 15 | Country & career discovery full coverage | DEFERRED | Depends on #14; no new profile without evidence |
+| 16 | Search/filter completion + salary-aware filtering | VERIFIED | `PHASE_GUIDES_SEARCH_AUDIT.md`; filters complete, skills coverage evidence-blocked |
+| 17 | Guides & tools content audit | VERIFIED | 11/11 EN/BN guides; keyword search + empty state added |
 | 18 | Community link/moderation readiness | DEFERRED | Owner decision needed |
 | 19 | Final SEO/accessibility/performance/cross-browser audit | DEFERRED | After content freeze |
 | 20 | GA4 realtime/privacy verification | BLOCKED | Owner GA4 access |

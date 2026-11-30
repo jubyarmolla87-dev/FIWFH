@@ -128,6 +128,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 <script>
   import '../scripts/job-actions.ts';
   import { salaryMatchesFilter } from '../utils/salary.ts';
+  import { matchesAll, normalize } from '../utils/search.ts';
 
   const grid = document.getElementById('jobs-grid');
   if (grid) {
@@ -151,15 +152,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     const labelResults = countEl?.textContent?.split(':')[0] ?? 'Results';
     const clearLabel = activeBox?.dataset.clearLabel ?? '';
-
-    const normalize = (input: string): string =>
-      input
-        .toLowerCase()
-        .normalize('NFC')
-        .replace(/[\u09E6-\u09EF]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
-        .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
 
     let filtered: HTMLElement[] = [];
     let shown = 0;
@@ -293,7 +285,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
       filtered = cards.filter((card) => {
         const d = card.dataset;
-        if (q && !q.split(' ').every((tok) => (d.search ?? '').includes(tok))) return false;
+        if (q && !matchesAll(d.search ?? '', q)) return false;
         if (s.region && d.region !== s.region) return false;
         if (s.country && d.country !== s.country) return false;
         if (s.sector && d.sector !== s.sector) return false;

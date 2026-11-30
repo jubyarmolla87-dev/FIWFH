@@ -21,12 +21,13 @@
 2. 9 untracked collector files — leave untouched until explicit decision.
 3. Automation activation — DEFERRED, needs explicit approval.
 
-## Batch 07 checkpoint (Phase 1 audit)
-- HEAD `726c76c`; status doc reconciled; B-09 resolved.
-- Phase 1 audit complete (`PHASE1_REGISTRY_AUDIT.md`): all registries intact; remaining gaps evidence-blocked; no safe completion without new evidence.
-- Job-to-occupation mapping proposal only (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes, owner approval required.
-- QA green: test 209/209, check 0, build 323, welcome 49/49, interaction 75/75, account 256/256, links OK.
+## Batch 08 checkpoint (Guides + Search)
+- Last audited HEAD `e6050a4`; status doc no longer chases docs-only hashes.
+- `PHASE_GUIDES_SEARCH_AUDIT.md`: guides 11/11 EN/BN complete; guides keyword search + honest empty state implemented from existing metadata; job search uses shared `normalize`/`matchesAll`; filters and empty-result QA complete; skills/alias/local-title coverage remains EVIDENCE-BLOCKED.
+- i18n: `guide.searchPlaceholder`, `guide.noResults` added bilingually.
+- QA green: test 209/209, check 0, build 323, links 76,466, welcome 49/49, interaction 80/80, account 256/256, visual 190.
+- Job-to-occupation mapping still PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED; account items WAITING_FOR_USER.
 
 ## Next exact action
-1. If user says continue: next independent approved gap (Guides/Phase 3 discovery/Phase 4 search) in a small verified batch, or owner-assisted account persistence if a real session is available.
+1. If user says continue: next independent approved gap (community readiness / SEO exhaustive per-route audit / discovery) in a small verified batch, or owner-assisted account persistence if a real session is available.
 2. Never restore stale jobs without evidence; never activate automation; never write bulk occupation mappings without approval.

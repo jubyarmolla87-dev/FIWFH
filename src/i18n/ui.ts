@@ -741,6 +741,8 @@ const D = {
   'jobType.part-time': ['খণ্ডকালীন', 'Part time'],
 
   // --------------------------------------------------------------- guides
+  'guide.searchPlaceholder': ['গাইডের নাম বা বিষয় খুঁজুন…', 'Search by guide title or topic…'],
+  'guide.noResults': ['কোনো গাইড পাওয়া যায়নি।', 'No guides found.'],
   'guide.checked': ['যাচাই', 'Checked'],
   'guide.updated': ['আপডেট', 'Updated'],
   'guide.bnOnlyTitle': ['এই গাইডটি এখন শুধু বাংলায়', 'This guide is written in Bengali for now'],
