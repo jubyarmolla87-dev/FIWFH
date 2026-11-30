@@ -21,7 +21,7 @@ salaryMax: 33.38
 currency: USD
 salaryPeriod: hour
 salaryEvidence: 'Salary $28.61 - $33.38 per hour (USAJOBS job 886293900, opened 2026-11-19)'
-deadline: 2026-12-31
+deadline: 2026-12-24
 applicationUrl: "https://www.usajobs.gov/Applicant/Application/ApplyStart/886293900"
 internationalApplicants: restricted
 internationalEvidence: "\"You must be a U.S. Citizen to apply for this job\""
@@ -39,10 +39,10 @@ sources:
   - title: "USAJOBS — Cook (886293900)"
     url: "https://www.usajobs.gov/job/886293900"
     type: government
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
