@@ -29,10 +29,10 @@ sources:
   - title: "Langan careers (Greenhouse) — Senior Staff Geotechnical Engineer"
     url: "https://job-boards.greenhouse.io/langanengineeringandenvironmentalservicesllc/jobs/4505814009"
     type: employer
-    accessedAt: 2026-11-19
+    accessedAt: 2026-11-30
     claims: "Employer's own Greenhouse posting states 'Langan is seeking a Senior Staff Geotechnical Engineer ... in Panama' (opened 2026-11-19)."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

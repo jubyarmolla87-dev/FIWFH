@@ -29,10 +29,10 @@ sources:
   - title: "Marriott Careers — Commis 2 Pastry"
     url: "https://careers.marriott.com/commis-2-pastry/job/P1-7707360-0"
     type: employer
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
