@@ -18,6 +18,7 @@
     "collect:jobs": "node scripts/collect-jobs.mjs",
     "jobs:inventory": "node scripts/inventory-job-sources.mjs",
     "qa:visual": "node scripts/qa-visual.mjs",
+    "qa:a11y": "node scripts/audit-a11y-seo.mjs",
     "qa:interaction": "node scripts/qa-interaction.mjs",
     "qa:account": "node scripts/qa-account-journey.mjs",
     "qa:analytics": "node scripts/qa-analytics.mjs",
@@ -37,6 +38,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
     "firebase-tools": "15.37.0",
+    "parse5": "^8.1.1",
     "playwright": "^1.65.0",
     "sharp": "^0.34.5",
     "typescript": "^5.9.3"

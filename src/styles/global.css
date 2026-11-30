@@ -2089,6 +2089,7 @@ a.chip:hover {
   flex: 1 1 auto;
 }
 
+.region-card h2,
 .region-card h3 {
   margin: 0;
   font-size: 1.12rem;
@@ -2184,6 +2185,7 @@ a.chip:hover {
   gap: 2px;
 }
 
+.sector-card h2,
 .sector-card h3 {
   margin: 0;
   font-size: 0.92rem;
@@ -2236,6 +2238,7 @@ a.chip:hover {
   gap: 6px;
 }
 
+.guide-card h2,
 .guide-card h3 {
   margin: 0;
   font-size: 1rem;

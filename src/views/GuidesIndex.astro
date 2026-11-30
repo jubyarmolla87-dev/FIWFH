@@ -91,7 +91,7 @@ const languageChip =
                     {lang === 'en' ? 'Guide' : 'গাইড'}
                     {lang === 'en' && !g.hasEn && <span class="badge badge-demo">{t(lang, 'guide.bnOnlyBadge')}</span>}
                   </span>
-                  <h3>{g.title}</h3>
+                  <h2>{g.title}</h2>
                   <p>{g.description}</p>
                   <span class="guide-meta">
                     <span>{t(lang, 'guide.checked')}: {formatDate(g.lastCheckedAt, lang)}</span>
