@@ -14,7 +14,7 @@ country: australia
 city:
   bn: "সিডনি"
   en: "Sydney"
-jobType: full-time
+jobType: contract
 employerName: "Novotel Sydney on Darling Harbour (Accor)"
 applicationUrl: "https://jobs.smartrecruiters.com/AccorHotel/744000159538829-casual-commis-chef"
 internationalApplicants: unknown
@@ -29,10 +29,10 @@ sources:
   - title: "Accor careers — Casual Commis Chef"
     url: "https://careers.accor.com/global/en/job/casual-commis-chef-in-novotel-sydney-on-darling-harbour-sydney-australia-jid-116316"
     type: employer
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

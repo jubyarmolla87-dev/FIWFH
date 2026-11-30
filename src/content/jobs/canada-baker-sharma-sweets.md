@@ -22,7 +22,7 @@ salaryMin: 37.5
 currency: CAD
 salaryPeriod: hour
 salaryEvidence: 'Salary$37.50HOUR hourly / 35 to 40 hours per week (Canada Job Bank 50513158, opened 2026-11-19)'
-deadline: 2026-11-20
+deadline: 2026-12-04
 applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50513158"
 internationalApplicants: open
 internationalEvidence: "\"The employer accepts applications from: Canadian citizens and permanent or temporary residents of Canada; other candidates, with or without a valid Canadian work permit\""
@@ -37,10 +37,10 @@ sources:
   - title: "Canada Job Bank — baker (50513158)"
     url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50513158"
     type: government
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

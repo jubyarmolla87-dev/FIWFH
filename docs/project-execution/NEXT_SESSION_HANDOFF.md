@@ -12,20 +12,20 @@
 - Welcome modal, compact mobile drawer, Google sign-in with safe diagnostics, redirect retry, real Android authentication verification, main navigation, account UI, Firestore rules, community links, auth QA.
 
 ## Current checkpoint (2026-11-30)
-- **Batch 01 complete**: 15 oldest job records re-verified; 7 KEEP + 2 Norway claims corrected = 11 publishable again; 3 EXPIRED + 3 NEEDS_REVIEW left hidden. See `JOB_REVERIFICATION_BATCH_01.md`.
-- Local uncommitted: QA scripts (interaction/account/welcome), `JobsIndex.astro`, `tests/job-collection.test.mjs`, 9 job frontmatter files, `docs/project-execution/*`.
-- QA green: test 209/209, check 0 errors, build 283 pages, welcome 49/49, interaction 75/75, account 256/256, links OK, visual 190.
-- `qa:live` 31/34 only because production still serves the pre-batch build (0 jobs).
+- **Batch 01 LIVE**: HEAD `5777156`, 9 verified jobs on production, `qa:live` 34/34.
+- **Batch 02 APPLIED, NOT RELEASED**: 15 records re-verified; 10 KEEP/conflict-fix (dates, 3 deadlines, 1 jobType), 4 EXPIRED + 1 NEEDS_REVIEW left hidden. Build 303 pages, 19 published jobs (12 shown per page via existing pagination). See `JOB_REVERIFICATION_BATCH_02.md`.
+- Local uncommitted: 10 job frontmatter files, `scripts/qa-interaction.mjs` (pagination-aware counts), `docs/project-execution/*` (batch 02 report/status).
+- QA green: test 209/209, check 0 errors, build 303, welcome 49/49, interaction 75/75, account 256/256.
 
 ## Pending user decisions (ask one at a time)
-1. Release batch 01 (commit/push/deploy) — required before live QA can pass and jobs appear.
+1. Release batch 02 (commit/push/deploy) — owner approval required.
 2. Keep or remove the 9 untracked collector/automation files.
-3. Next re-verification batch selection after batch 01 is released.
+3. Next re-verification batch after batch 02.
 
 ## Blocked
-- Firestore remote/cross-device, display-name/Saved/Favorites/Preferences persistence, logout/re-login, GA4 realtime — need owner sessions/access.
+- Firestore remote/cross-device, account persistence, logout/re-login, GA4 realtime — need owner sessions/access.
 
 ## Next exact action
-1. Ask owner whether to release batch 01.
+1. Ask owner whether to release batch 02.
 2. If approved: stage only intended files, commit, push, deploy, verify production.
 3. Never restore stale jobs without evidence; never activate automation without explicit approval.

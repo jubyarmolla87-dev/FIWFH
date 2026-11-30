@@ -14,6 +14,7 @@ country: chile
 city:
   bn: "সান্টিয়াগো"
   en: "Santiago, Metropolitana"
+deadline: 2026-11-30
 jobType: full-time
 employerName: "Glencore"
 applicationUrl: "https://miningjobboard.com/jobs/k9701dmtf463v4t9bfncbj3kzx8hn184"
@@ -29,10 +30,10 @@ sources:
   - title: "Mining Job Board — Glencore SAP Senior MM Specialist"
     url: "https://miningjobboard.com/jobs/technology-and-data/chile"
     type: other
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

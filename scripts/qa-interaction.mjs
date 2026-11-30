@@ -191,13 +191,16 @@ async function themeChecks(browser) {
 
 async function filterChecks(browser) {
   const stats = await publishedCounts();
+  // The jobs grid is paginated (12 per page). The counter reports the full
+  // published total; only the first page of cards is visible at a time.
+  const visibleTotal = Math.min(stats.real, 12);
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
 
   /* --- English jobs list ------------------------------------------------ */
   await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
   const allEn = await visibleCards(page);
-  check('the published listings render before filtering (en)', allEn === stats.real, String(allEn));
+  check('the published listings render before filtering (en)', allEn === visibleTotal, String(allEn));
 
   const offered = await page.$$eval('[data-lang-job]', (els) =>
     els.map((e) => e.dataset.langJob).filter(Boolean),
@@ -262,7 +265,7 @@ async function filterChecks(browser) {
   const chipVisible = await page.locator('[data-language-chip]').isVisible();
   if (chipVisible) {
     await page.click('[data-language-chip]');
-    check('clearing the language chip restores every job', (await visibleCards(page)) === stats.real);
+    check('clearing the language chip restores every job', (await visibleCards(page)) === visibleTotal);
   check(
     'clearing the language chip removes it from the URL',
     (await page.evaluate(() => location.search)) === '',
@@ -299,7 +302,7 @@ async function filterChecks(browser) {
 
   /* --- Bengali list ---------------------------------------------------- */
   await page.goto(`${BASE}/bn/jobs/`, { waitUntil: 'load' });
-  check('the published listings render before filtering (bn)', (await visibleCards(page)) === stats.real);
+  check('the published listings render before filtering (bn)', (await visibleCards(page)) === visibleTotal);
   await pickJobLanguage(page, 'ja');
   check('Bengali filter by Japanese shows no real job', (await visibleCards(page)) === 0);
   const bnCountLabel = await page.evaluate(

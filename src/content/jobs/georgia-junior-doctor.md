@@ -14,6 +14,7 @@ country: georgia
 city:
   bn: "তিবিলিসি"
   en: "Tbilisi"
+deadline: 2026-12-16
 jobType: full-time
 employerName: "Not stated in source"
 employerEvidence: "The findjobs.ge listing shows 'Employer:' with no name; the source does not identify the employer."
@@ -30,10 +31,10 @@ sources:
   - title: "findjobs.ge — Junior Doctor"
     url: "https://findjobs.ge/en/vacancy/5SXFZVM3-umtsrosi-ekimi"
     type: other
-    accessedAt: 2026-11-17
+    accessedAt: 2026-11-30
     claims: "Title, location, vacancy status and application route visible on the source on 2026-11-19; the employer field is blank."
-lastVerifiedAt: 2026-11-17
-reviewDueAt: 2026-11-24
+lastVerifiedAt: 2026-11-30
+reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

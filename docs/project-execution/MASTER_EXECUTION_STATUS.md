@@ -33,7 +33,7 @@ PHASE 1 — Zero-job QA robustness + automation fixture finalization (IN PROGRES
 Owner chose oldest-first. 15 sources re-verified: 7 KEEP (dates/deadline updated), 2 Norway claims corrected, 3 EXPIRED left hidden, 3 generic-listing NEEDS_REVIEW left unchanged. Build rose 261 → 283 pages. See `JOB_REVERIFICATION_BATCH_01.md`.
 
 ## Current phase
-PHASE 2 — Batch 01 applied; QA re-run in progress.
+PHASE 2 — Batch 01 live (HEAD `5777156`); **Batch 02 applied locally**: 10 KEEP/conflict-fix records updated, 4 EXPIRED + 1 NEEDS_REVIEW left hidden. Build 283 → 303 pages (19 published jobs; 12 shown per page). QA green. Awaiting owner approval to release.
 
 ## Next exact action
 1. Re-run qa:welcome / qa:interaction / qa:account / qa:visual / check:links with the new content.
