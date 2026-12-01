@@ -69,12 +69,31 @@ test('dependency triage records every vulnerable package without applying a fix'
   assert.match(doc, /downgrade/i); // npm's suggestions are marked as rejected
 });
 
-test('the dependency versions in package.json were not changed by the triage', () => {
+test('dependency remediation never downgrades and never ships a rejected version', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.match(pkg.dependencies.astro ?? pkg.devDependencies.astro, /^\^5\./);
-  assert.match(pkg.dependencies.firebase, /^\^13\./);
-  assert.match(pkg.devDependencies.sharp, /^\^0\.34\./);
-  assert.match(pkg.devDependencies['firebase-tools'], /^15\./);
+  const atLeast = (actual, floor) => {
+    const parse = (v) => String(v).replace(/^\^|~/, '').split('.').map(Number);
+    const [aMajor, aMinor, aPatch] = parse(actual);
+    const [fMajor, fMinor, fPatch] = parse(floor);
+    assert.ok(
+      aMajor > fMajor ||
+        (aMajor === fMajor && (aMinor > fMinor || (aMinor === fMinor && aPatch >= fPatch))),
+      `${actual} is below the approved floor ${floor}`,
+    );
+  };
+
+  // Owner decision B-10 (2026-12-01): phases P0–P4 approved sequentially, with
+  // the npm-suggested downgrades explicitly rejected.
+  assert.ok(pkg.dependencies.astro, 'astro dependency is missing');
+  atLeast(pkg.dependencies.astro, '5.16.0');
+  atLeast(pkg.dependencies.firebase, '13.3.0');
+  atLeast(pkg.devDependencies.sharp, '0.35.6');
+  atLeast(pkg.devDependencies['firebase-tools'], '15.37.0');
+  atLeast(pkg.overrides?.['cross-spawn'] ?? '0.0.0', '7.1.2');
+
+  // The two downgrade "fixes" npm suggested must never be taken.
+  assert.doesNotMatch(pkg.dependencies.firebase, /9\.14\.0|^9\./);
+  assert.doesNotMatch(pkg.devDependencies['firebase-tools'], /13\.11\.2|^13\./);
 });
 
 test('the automation proposal is explicitly inactive', () => {
