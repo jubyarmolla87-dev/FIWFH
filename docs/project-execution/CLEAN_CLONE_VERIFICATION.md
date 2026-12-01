@@ -1,7 +1,7 @@
 # FIWFH — Clean-Clone Test Verification
 
 **Date:** 2026-12-01
-**Verified HEAD:** `b365003` (first run, 216) and `b561a59` (second run, 219; application code unchanged since `68cc6f1`)
+**Verified HEAD:** `b365003` (216), `b561a59` (219) and `c8b79e5` (223); application code unchanged since `68cc6f1`
 **Environment:** Windows, Node **v26.13.0**, npm **11.20.0**
 **Purpose:** answer one question without touching the 9 untracked collector files —
 *what does `npm test` report for the repository as committed?*
@@ -59,6 +59,17 @@ same method was re-run against `b561a59`:
 219 = 228 − 9, so the delta is still exactly the untracked collector suite and
 nothing else. Measured, not inferred.
 
+### 2b. Third measurement after Batch 15 (HEAD `c8b79e5`)
+
+Batch 15 added four tracked tests in the same suite (7 → 11), and the working tree
+is now 232:
+
+| Check | Working tree | Clean clone of `c8b79e5` |
+|---|---|---|
+| `npm test` | 232 passed / 0 failed | **223 passed / 0 failed** |
+
+223 = 232 − 9 again. Three measurements, three identical deltas of 9.
+
 ## 3. `npm ci` observations (honest)
 
 - The first `npm ci` attempt exited **1** while npm 11 asked for install-script
@@ -96,7 +107,7 @@ Both numbers are now recorded side by side:
 | Where | Count | Meaning |
 |---|---|---|
 | `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **228** | working tree **with** the untracked collector suite |
-| this document | **216** at `b365003`, **219** at `b561a59` | committed repository only, measured twice |
+| this document | **216** at `b365003`, **219** at `b561a59`, **223** at `c8b79e5` | committed repository only, measured three times |
 
 Do not "fix" the discrepancy by committing or deleting the collector files. That
 is B-02, an owner decision.

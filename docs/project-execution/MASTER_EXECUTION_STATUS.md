@@ -2,9 +2,9 @@
 
 **Updated:** 2026-12-01
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `c653698` · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
+**Branch:** `main` · **Last audited HEAD:** `c8b79e5` · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
 
-## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE AUDITS COMPLETE (Batch 14)
+## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE AUDITS COMPLETE (Batch 15)
 All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 28 verified jobs are live on production today; the remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.

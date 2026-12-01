@@ -1,6 +1,6 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `c653698` (docs-only commits after this audit do not change the verified state)
+**Updated:** 2026-12-01 · **Last audited HEAD:** `c8b79e5` (docs-only commits after this audit do not change the verified state)
 
 | Check | Result | Note |
 |---|---|---|

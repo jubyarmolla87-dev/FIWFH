@@ -475,6 +475,9 @@ architecture, the public URLs or the Google-only sign-in policy.
 - `docs/project-execution/FINAL_COMPLETION_STATUS_REPORT.md` — VERIFIED /
   VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER, and the
   definition of done. The project is **not** declared complete.
+- `docs/project-execution/FINAL_OWNER_DECISION_SUMMARY.md` — the one-page, ordered
+  decision list (B-02 → B-11/B-05 → B-08 → B-10 → B-03/04/06 → B-07/S-1) with
+  runbook section links and the state if nothing is decided.
 - `docs/project-execution/OWNER_ACTION_RUNBOOK.md` — one section per open blocker:
   why it matters, where to click, exact steps, what may be shared, what must stay
   secret, and how to verify. No credential is stored in it.

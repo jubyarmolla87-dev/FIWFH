@@ -1,6 +1,6 @@
 # FIWFH — Final Owner Decision Summary
 
-**Date:** 2026-12-01 · **Audited HEAD:** `c653698` · **Status:** one page, no new claims.
+**Date:** 2026-12-01 · **Audited HEAD:** `c8b79e5` · **Status:** one page, no new claims.
 Everything the repository can verify is green: 321 pages, 232 unit tests,
 75,954 internal links, 0 accessibility/SEO findings, 7/7 weight limits, live 34/34.
 What is left is **your decision**, not missing code. Full steps, URLs and
