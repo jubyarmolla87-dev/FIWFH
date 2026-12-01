@@ -1,6 +1,6 @@
 # FIWFH — Next Session Handoff
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `10a1e1e` · branch `main` · origin/main sync after the docs commit
+**Updated:** 2026-12-01 · **Last audited HEAD:** `9937ecb` (Batch 19 code) · branch `main` · origin/main sync after the docs commit
 
 > **CURRENT STATE — `MASTER_EXECUTION_STATUS.md` is the single source of truth.**
 > Only **"Current checkpoint"** below is current. Every section titled
@@ -20,18 +20,19 @@
 5. `docs/project-execution/ROLLBACK_AND_ARCHITECTURE.md` (revert + restore rules)
 6. `docs/project-execution/SECURITY_AUDIT_2026_12.md` (security state)
 7. `docs/project-execution/PERFORMANCE_BUDGET.md` (weight limits)
-8. `docs/project-execution/DEPENDENCY_TRIAGE.md` (which advisories matter, and why nothing was upgraded)
+8. `docs/project-execution/DEPENDENCY_TRIAGE.md` (which advisories mattered, what Batch 19 applied, what is upstream-only)
 9. `docs/project-execution/AUTOMATION_ARCHITECTURE_PROPOSAL.md` (proposed, not active)
 10. `docs/project-execution/FINAL_COMPLETION_STATUS_REPORT.md` (what is verified, what is not)
 
 ## Completed — do NOT redo
 - Welcome modal, compact mobile drawer, Google sign-in with safe diagnostics, redirect retry, real Android authentication verification, main navigation, account UI, Firestore rules, community links, auth QA.
 
-## Current checkpoint (2026-12-01)
+## Current checkpoint (2026-12-01, after Batch 19)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
-- HEAD `10a1e1e` (Batches 11–18 add docs, the `qa:budget` gate, guards, and one public copy sentence in `src/i18n/ui.ts`; no other `src/` change since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 233/233 (224 tracked + 9 untracked collector), budget all rows within limits.
+- **Batch 19 applied owner decision B-10** (dependency phases P0–P4, sequentially, each committed and pushed on its own after a full gate run): `59d7179` P0 cross-spawn 7.1.2 · `f5e6ae6` P1 sharp 0.35.6 · `cec7567` P2 astro 7.4.13 (+ `astro/zod` schema API, CSS target pin) · `9937ecb` P3 firebase 13.4.0 + scoped `@grpc/grpc-js` override. P4 is a no-op: `firebase-tools` 15.37.0 is already the newest release. `npm audit`: **24 → 14** vulnerable packages, **0 critical, 0 high, 14 moderate, 0 low**; every remaining one is `firebase-tools`' own Cloud SDK chain, already at the newest version its parent range allows, so it is **WAITING FOR UPSTREAM**, not for an agent. The rejected downgrades (`firebase@9.14.0`, `firebase-tools@13.11.2`) were never taken.
+- HEAD `9937ecb` (Batches 11–18 add docs, the `qa:budget` gate, guards, and one public copy sentence in `src/i18n/ui.ts`; Batch 19 changes dependency versions, `astro.config.mjs` and the Zod schema import in `src/content.config.ts`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, account 256/256, tests 235/235 (226 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
-- Open owner items: **B-10** (dependency phases) is the next decision; **B-05** (logout on the current build), account persistence (B-03/B-04) and GA4 (B-06) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 224 tests, working tree 233; B-08 is **resolved as explicitly unmoderated**.
+- Open owner items: **B-03/B-04/B-06** (account persistence + GA4) and **B-05** (current-build logout) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 226 tests, working tree 235; B-08 is **resolved as explicitly unmoderated**; B-10 is **resolved and applied**.
 
 ## Batch 11 checkpoint (security, rollback, performance budget, doc hygiene)
 - Read-only security audit: `SECURITY_AUDIT_2026_12.md`. No private key, service account or token in tracked files; `.env` never committed; `.env.local` is local-only (`VERCEL_OIDC_TOKEN`). `npm audit`: 24 advisories (2 critical / 7 high / 14 moderate / 1 low) — all fixes are major upgrades, none applied in a read-only batch.
@@ -92,7 +93,19 @@
 - **One honest-copy correction**, EN + BN in `src/i18n/ui.ts`: the old sentence "FIWFH cannot read every message in a third-party group" implied partial reading, so it now states that FIWFH **does not moderate** the Telegram/WhatsApp groups and cannot read every message. `/report/` stays the single intake route; the §5 can/cannot table is unchanged.
 - The **seven conditions** in `COMMUNITY_MODERATION_OWNER_REVIEW.md` §6 are untouched and are still the requirement for **any** future "actively moderated" wording. New §8 records the decision state.
 - Guards: `tests/community.test.mjs` pins that no public string claims active moderation or implies FIWFH reads group messages; `tests/governance-docs.test.mjs` pins B-08 RESOLVED (Option A), the seven conditions, and that no collector file is tracked.
-- Next open owner decision: **B-10** (dependency phases).
+- Next open owner decision after this batch: **B-10** (dependency phases) — answered in Batch 19.
+
+## Batch 19 checkpoint (owner decision B-10 = dependency phases P0–P4, applied sequentially)
+
+- **Rule followed**: smallest change per phase, one commit and push per green phase, stop at the first failure. npm's suggested downgrades (`firebase@9.14.0`, `firebase-tools@13.11.2`) were never taken; they are rejected by `tests/governance-docs.test.mjs`.
+- **P0** `59d7179` — `overrides.cross-spawn = 7.1.2`. Cleared the second critical advisory. Lockfile-only change (6 lines, one package entry); the 321-page `dist/` stayed byte-identical.
+- **P1** `f5e6ae6` — `sharp` `^0.35.6` as a devDependency **plus** `overrides.sharp = 0.35.6`, because Astro 5 kept its own optional `0.34.5` copy. `npm run og` regenerated `public/og-default.png` to the same sha256; `dist/` byte-identical; `qa:visual` 190/0.
+- **P2** `cec7567` — `astro` `7.4.13`. `src/content.config.ts` now imports `z` from `astro/zod` and uses `z.url()` (4 call sites). `astro.config.mjs` pins `build.cssTarget` / `css.lightningcss.targets` to `chrome103/edge103/firefox101/safari16.3` so Lightning CSS keeps `max-width` media queries instead of emitting the Level 4 `(width<=…)` form that old browsers drop. Output diff: 321 → 321 routes, 0 SEO-field differences across all 321 pages, DOM skeleton identical 321/321, sitemap/robots/rss byte-identical, 0 broken `_astro` references, compressed `dist` ~40.2 MB → ~39.4 MB.
+- **P3** `9937ecb` — `firebase` `13.4.0` plus `overrides["@firebase/firestore"]["@grpc/grpc-js"] = "1.13.6"` (no firebase release pins a fixed grpc-js; the advisory covers `<=1.13.5`) and `overrides["@firebase/app"] = "0.16.7"`. The second pin was **required**: the first attempt failed the build with `[MISSING_EXPORT] "_setTrustedScriptSrc" is not exported by @firebase/app` because npm hoisted `0.16.6` while firebase 13.4.0 needs `0.16.7`. Cleared all 4 high advisories.
+- **P4** no change — `firebase-tools@15.37.0` is already the newest published release; its 14 moderate advisories are its own Cloud SDK chain, each already at the newest version its parent range allows. Status **WAITING FOR UPSTREAM**; no override was invented for the CLI this repo uses only for `firestore:rules:publish`.
+- **Measured audit trail**: 24 (2 critical/7 high/14 moderate/1 low) → 23 → 22 → 18 → **14 (0/0/14/0)**. Recorded in `DEPENDENCY_TRIAGE.md` §8 and `SECURITY_AUDIT_2026_12.md` §2.
+- **Gates after P3** (the last code phase): check 151 files 0/0/0, tests 235/235 (226 tracked + 9 untracked), build 321 pages, links 321 HTML / 75,954, a11y 0, budget 7/7, visual 190/0, interaction 80/80, account 256/256.
+- **Not claimed**: no security certification; the CSP still contains `'unsafe-inline'`; no real old-device browser (Safari 16.3 / Chrome 103) was tested, so the CSS target pin is reasoning from emitted syntax, not a device test. `@grpc/grpc-js 1.13.6` sits outside `@firebase/firestore`'s declared `~1.9.0` range and must be reverted once upstream pins a fixed version.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.

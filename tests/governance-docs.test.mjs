@@ -46,7 +46,7 @@ function hasGitWorkTree() {
   }
 }
 
-test('dependency triage records every vulnerable package without applying a fix', () => {
+test('dependency triage records every vulnerable package and the approved remediation', () => {
   const doc = read('docs/project-execution/DEPENDENCY_TRIAGE.md');
   for (const name of [
     'astro',
@@ -64,9 +64,15 @@ test('dependency triage records every vulnerable package without applying a fix'
   ]) {
     assert.ok(doc.includes(`\`${name}\``), `missing package: ${name}`);
   }
-  assert.match(doc, /no upgrade applied/i);
-  assert.match(doc, /owner approval/i);
+  // Owner decision B-10 was approved and applied; the doc must record the
+  // applied phases, the measured result and that the docs are not a
+  // certification.
+  assert.match(doc, /B-10/);
+  assert.match(doc, /applied/i);
+  assert.match(doc, /24 → 14/);
   assert.match(doc, /downgrade/i); // npm's suggestions are marked as rejected
+  assert.match(doc, /Not claimed/);
+  assert.match(doc, /security certification/);
 });
 
 test('dependency remediation never downgrades and never ships a rejected version', () => {
@@ -107,6 +113,26 @@ test('dependency remediation never downgrades and never ships a rejected version
   // The two downgrade "fixes" npm suggested must never be taken.
   assert.doesNotMatch(pkg.dependencies.firebase, /9\.14\.0|^9\./);
   assert.doesNotMatch(pkg.devDependencies['firebase-tools'], /13\.11\.2|^13\./);
+});
+
+test('owner decision B-10 is recorded as applied with its measured audit result', () => {
+  const triage = read('docs/project-execution/DEPENDENCY_TRIAGE.md');
+  const blockers = read('docs/project-execution/BLOCKERS_AND_USER_INPUT.md');
+  const audit = read('docs/project-execution/SECURITY_AUDIT_2026_12.md');
+
+  // One record per applied phase, with the commit hash so a revert is traceable.
+  for (const phase of ['P0', 'P1', 'P2', 'P3', 'P4']) {
+    assert.ok(triage.includes(`### ${phase}`), `triage is missing the ${phase} record`);
+  }
+  for (const sha of ['59d7179', 'f5e6ae6', 'cec7567', '9937ecb']) {
+    assert.ok(triage.includes(sha), `triage is missing commit ${sha}`);
+  }
+  assert.match(triage, /24 → 14/);
+  assert.match(triage, /WAITING FOR UPSTREAM/);
+  assert.match(blockers, /B-10 \|[^\n]*RESOLVED AND APPLIED/);
+  assert.match(audit, /14 vulnerable/i);
+  // The audit doc must keep saying what it is not.
+  assert.match(audit, /not a security certification/i);
 });
 
 test('the automation proposal is explicitly inactive', () => {
@@ -327,8 +353,10 @@ test('the owner decision summary is one page, ordered and links the runbook', ()
   assert.match(doc, /no new claims/i);
   assert.match(doc, /EVIDENCE-BLOCKED/);
   assert.match(doc, /Not a completion claim/i);
-  // B-02 is applied: the summary marks it resolved and names B-10 as next.
+  // B-02, B-08 and B-10 are applied: the summary marks them resolved and names
+  // the account decisions as the next owner input.
   assert.match(doc, /B-02 resolved: kept untracked/);
   assert.match(doc, /B-08 resolved: unmoderated/);
-  assert.match(doc, /Next open decision: B-10/);
+  assert.match(doc, /B-10 resolved: applied/);
+  assert.match(doc, /Next open decision: B-03 \/ B-04 \/ B-06/);
 });

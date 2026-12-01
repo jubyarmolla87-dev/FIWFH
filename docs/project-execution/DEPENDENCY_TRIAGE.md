@@ -1,13 +1,16 @@
 # FIWFH — Dependency Triage (December 2026)
 
-**Date:** 2026-12-01
+**Date:** 2026-12-01 (triage) · 2026-12-01 (remediation applied)
 **Audited HEAD:** `0510f0e`; the guard test for this document landed in `512f78a` (application code unchanged since `68cc6f1`)
 **Scope:** the 24 dependency nodes `npm audit` reported on 2026-12-01, the installed
 tree (`package-lock.json`), and every JavaScript file in `dist/`
-**Method:** read-only. `npm audit --json`, `package-lock.json` path resolution, a
-text scan of all 12 built JS chunks, and a source-usage check per package.
-**Decision:** **no upgrade applied, no `package.json`/`package-lock.json` change.**
-Every remediation phase below needs explicit owner approval.
+**Method:** read-only for §0–§7. `npm audit --json`, `package-lock.json` path
+resolution, a text scan of all built JS chunks, and a source-usage check per package.
+**Decision:** owner decision **B-10** approved phases **P0–P4** on 2026-12-01 and
+Batch 19 applied them sequentially. **§8 records exactly what changed and the
+measured result: 24 → 14 vulnerable packages, 0 critical, 0 high.** Sections 0–7
+are left as written before the approval, because they are the evidence the
+decision was made on — they are the record of *why*, not of *what is installed now*.
 
 > This document classifies exposure. It is not a vulnerability assessment, not a
 > penetration test, and not a claim that the site is "secure" or "unaffected".
@@ -17,6 +20,12 @@ Every remediation phase below needs explicit owner approval.
 ---
 
 ## 0. Read this first: "24" counts packages, not advisories
+
+> **Status note (added after approval):** this section describes the tree *before*
+> Batch 19. The current tree has **14** vulnerable packages (all moderate, all in
+> the `firebase-tools` CLI chain). `astro`, `cross-spawn`, `sharp`, `firebase`,
+> `@firebase/firestore*`, `@grpc/grpc-js`, `zod`, `zod-to-ts` and `esbuild` are
+> clear. See §8 for the per-phase record.
 
 `npm audit` reported **24 vulnerable dependency nodes** (`metadata.vulnerabilities.total = 24`),
 not 24 individual advisories. One package can carry several advisory entries —
@@ -143,7 +152,7 @@ would change the picture:
 
 ---
 
-## 5. Proposed remediation plan (NOT applied, owner approval required)
+## 5. Proposed remediation plan (approved 2026-12-01 as owner decision B-10 — applied, see §8)
 
 Ordered by benefit-to-risk. Each phase must ship alone and pass the full gate:
 `npm test`, `npm run check`, `npm run build` (321 pages), `npm run check:links`,
@@ -183,7 +192,132 @@ bigger risk to this site than the advisories currently represent.
 
 ## 7. Not claimed
 
-No upgrade was applied. `package.json` and `package-lock.json` are unchanged.
 This document does not claim the site is free of vulnerabilities, that the
-advisories are harmless, or that dependency risk is "accepted" by the owner —
-that decision is still open (§5, §6).
+advisories are harmless, or that dependency risk is "accepted". `npm audit` still
+reports 14 moderate packages (all in the local Firebase CLI chain) and the CSP
+still contains `'unsafe-inline'` — see `SECURITY_AUDIT_2026_12.md`. Nothing here
+is a security certification.
+
+---
+
+## 8. Applied: owner decision B-10 (Batch 19, 2026-12-01)
+
+The owner approved **P0–P4 sequentially** with one standing rule: never take npm's
+suggested **downgrade** (`firebase@9.14.0`, `firebase-tools@13.11.2`), and never
+bundle a failed phase into a later one. Every phase was committed and pushed on
+its own, after its own gate run. Measured `npm audit` totals:
+
+| Point | Total | Critical | High | Moderate | Low |
+|---|---|---|---|---|---|
+| Before Batch 19 | 24 | 2 | 7 | 14 | 1 |
+| After P0 | 23 | 1 | 7 | 14 | 1 |
+| After P1 | 22 | 1 | 6 | 14 | 1 |
+| After P2 | 18 | 0 | 4 | 14 | 0 |
+| After P3 | **14** | **0** | **0** | **14** | **0** |
+
+### P0 — `cross-spawn` (cleared 1 critical) · commit `59d7179`
+
+`overrides.cross-spawn = 7.1.2`. The advisory is command injection on Windows when
+spawning batch files; 7.1.2 is the first clean release in the `7.x` line, so no
+major bump was involved. Blast radius proof: `package.json` gained 3 lines and
+`package-lock.json` changed exactly one entry (`version`/`resolved`/`integrity` for
+`node_modules/cross-spawn`). The 321-page `dist/` rebuild was **byte-identical** to
+the pre-P0 build (548 files, 0 added, 0 removed, 0 changed hashes).
+
+### P1 — `sharp` 0.34.5 → 0.35.6 (cleared 1 high, 3 CVE groups) · commit `f5e6ae6`
+
+Applied as a `devDependencies` bump **plus** `overrides.sharp = 0.35.6`, because
+`astro@5` declares `sharp` as an optional dependency with its own copy — without
+the override the vulnerable `0.34.5` stayed installed under Astro. Proof the asset
+pipeline still produces identical bytes: `npm run og` regenerated
+`public/og-default.png` to the **same sha256** (`4f9a1b60…`), and the full 321-page
+`dist/` was again byte-identical. `qa:visual` (190 renders) ran clean.
+
+### P2 — `astro` 5.18.2 → 7.4.13 (cleared 1 critical + 1 low + 2 high) · commit `cec7567`
+
+The largest phase, and the only one that touched application code:
+
+- `src/content.config.ts`: `z` now comes from `astro/zod` (Astro 7 no longer
+  re-exports it from `astro:content`) and the four deprecated `z.string().url()`
+  calls became `z.url()`. No schema semantics changed.
+- `astro.config.mjs`: Astro 7 minifies CSS with Lightning CSS, whose default
+  browser targets rewrite every breakpoint into the Media Queries Level 4 form
+  `@media (width<=560px)`. Safari only understands that from 16.4, Chrome/Edge from
+  104 and Firefox from 102 — on anything older **all 35 responsive queries would be
+  dropped** and a phone would render the desktop layout. `build.cssTarget` (and
+  `css.lightningcss.targets` for the dev transform) are therefore pinned to
+  `chrome103 / edge103 / firefox101 / safari16.3`, the last versions without the
+  range syntax. Output re-checked: 0 range-form queries, 71 `max-width` occurrences.
+
+Verification of the 321-page output, measured rather than assumed:
+
+| Check | Result |
+|---|---|
+| Routes | 321 in both builds, 0 added, 0 removed |
+| `title`, `canonical`, `hreflang`, `meta robots`, `html lang`, in-page links | **0 differences** on all 321 pages |
+| DOM skeleton (scoped-hash and asset names normalised) | **321 / 321 identical** |
+| Script tags | same set on all 321 pages; two `type="module"` tags swapped order (both independent) |
+| `sitemap-index.xml`, `robots.txt`, `rss.xml` | byte-identical |
+| CSS declarations | equivalent after normalising minifier aliases (`transparent`→`#0000`, `flex:0 0 auto`→`none`, `rgba()`→8-digit hex, default `ease`, gradient stop forms) |
+| Computed styles in Chromium, 21 routes × 2 viewports (390 / 1280 px) | identical except `background-position` serialisation and 50 `<li>` elements measuring 3.4 px narrower because Astro 7 strips the whitespace text node inside `<li> <a>…</a> </li>` |
+| Missing `_astro` asset references | 0 |
+| `npm test` / `check` / `build` / `check:links` / `qa:a11y` / `qa:budget` / `qa:visual` / `qa:interaction` / `qa:account` | 235 / 0-0-0 / 321 pages / 321+75,954 / 0 / 7-7 / 190 renders / 80 / 256 — all pass |
+
+`@astrojs/sitemap` stayed at 3.7.4 (no peer requirement on Astro, sitemap output
+byte-identical); `@astrojs/check` stayed at 0.9.12. `astro` itself is recorded as an
+exact `7.4.13` rather than a caret range, so a future 7.x minor cannot change the
+built output silently.
+
+### P3 — `firebase` 13.3.0 → 13.4.0 + scoped `@grpc/grpc-js` override (cleared 4 high) · commit `9937ecb`
+
+**No firebase release ships a fixed `@grpc/grpc-js` yet.** `firebase@13.4.0` — the
+newest published version — still depends on `@firebase/firestore@4.20.0`, which
+pins `@grpc/grpc-js: ~1.9.0`; the advisory covers `<=1.13.5`. The fix is therefore
+a scoped override, which the owner's ground rules allow:
+
+```json
+"overrides": { "@firebase/firestore": { "@grpc/grpc-js": "1.13.6" } }
+```
+
+`1.13.6` is the first release above the advisory range. Two supporting facts:
+
+- The advisory is a **Node transport** issue (`getAuthContext` certificate
+  handling). `@grpc/grpc-js` is not in any shipped chunk: 13 JS chunks, and the
+  only `grpc` substring in them is Firestore's browser setting
+  `grpcFlowControlWindow`.
+- The package itself loads and works: `require('@grpc/grpc-js')` → 1.13.6,
+  `new Client(...)` constructs, `loadPackageDefinition`/`Metadata`/`credentials`
+  are present, `client.close()` returns.
+
+**Recorded failure, not hidden:** `firebase@13.4.0` did not build on the first
+attempt. npm hoisted `@firebase/app@0.16.6` while `firebase@13.4.0` requires
+`0.16.7`, and `@firebase/auth@1.13.11` then failed with
+`[MISSING_EXPORT] "_setTrustedScriptSrc" is not exported by @firebase/app`.
+The fix was one more pin, `overrides["@firebase/app"] = "0.16.7"` (a patch-level
+upgrade of the hoisted copy, inside every consumer's declared range). With it the
+build is 321 pages and every gate passes. Both overrides are pinned by
+`tests/governance-docs.test.mjs`, so a later `npm install` cannot silently undo
+them.
+
+### P4 — `firebase-tools` (no change: already the newest release) · no commit needed
+
+`firebase-tools@15.37.0` **is** the latest published version, and npm's only
+"fix" is the rejected downgrade to `13.11.2`. The 14 remaining moderate advisories
+are its own Cloud SDK chain (`glob`, `minimatch`, `rimraf`, `uuid`, `archiver`,
+`gaxios`, `google-gax`, `exegesis`, `@google-cloud/pubsub`, `@opentelemetry/core`,
+`gcp-metadata`, `archiver-utils`, `zip-stream`). Every one of them is already the
+newest version its parent range allows, so there is nothing to bump without
+overriding internals of the CLI this repo uses for `firestore:rules:publish` —
+a worse trade than the advisories, which are all dev-machine-only. Status:
+**WAITING FOR UPSTREAM**, no override applied, no downgrade taken.
+
+### What is still open
+
+- 14 moderate advisories in the `firebase-tools` chain — upstream, dev-only.
+- `@grpc/grpc-js 1.13.6` is outside `@firebase/firestore`'s declared `~1.9.0`
+  range. It is a security override, reverted the moment upstream pins a fixed
+  version.
+- The CSP still contains `'unsafe-inline'` (`SECURITY_AUDIT_2026_12.md` §6).
+- No browser on a real old device (Safari 16.3, Chrome 103) was tested. The CSS
+  target pin was chosen to keep those browsers working, but that is reasoning
+  from the emitted syntax, not a device test.

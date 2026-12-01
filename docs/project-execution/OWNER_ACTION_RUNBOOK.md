@@ -23,7 +23,7 @@ share with an OpenCode session*, *what must stay secret*, and *how to verify*.
 | 1 | B-02 — the 9 collector files | — (resolved: kept untracked) | RESOLVED |
 | 2 | B-11 (resolved) + B-05 — logout retest on the current build | nothing for B-11; report the B-05 logout outcome | RESOLVED / WAITING_FOR_USER |
 | 3 | B-08 — community moderation | — (resolved: explicitly unmoderated) | RESOLVED |
-| 4 | B-10 — dependency phases P0–P4 | approve one phase at a time | WAITING_FOR_USER |
+| 4 | B-10 — dependency phases P0–P4 | nothing; **applied in Batch 19** | RESOLVED: `npm audit` 24 → 14, 0 critical / 0 high |
 | 5 | B-03 / B-04 — account persistence | enable Firestore + test on a second device | WAITING_FOR_USER |
 | 6 | B-06 — GA4 realtime and privacy | observe and confirm | WAITING_FOR_USER |
 | 7 | Also open — automation, API-key restriction | approve / restrict | DEFERRED / owner |
@@ -155,14 +155,23 @@ RESOLVED (Option A) and that the seven conditions are still listed.
 
 ---
 
-## 4. B-10 — dependency phases (24 vulnerable packages)
+## 4. B-10 — dependency phases (RESOLVED AND APPLIED in Batch 19)
 
-**Why it matters.** `npm audit` reports 24 vulnerable packages. `DEPENDENCY_TRIAGE.md`
-classifies them: none has a confirmed exploitable path in the shipped static site,
-but two are critical by severity and one is a build-tool command injection on
-Windows. Upgrading is **not** risk-free here — the only offered fixes are major
-bumps (Astro 5 → 7) or outright downgrades (Firebase, firebase-tools), which will
-break the build if applied blindly.
+**Status:** this section is kept as the record of the approved plan. The owner
+approved P0–P4 on 2026-12-01 and Batch 19 applied them sequentially, one commit
+and push per green phase: `59d7179` (P0), `f5e6ae6` (P1), `cec7567` (P2),
+`9937ecb` (P3), P4 a no-op because `firebase-tools@15.37.0` is already the newest
+release. `npm audit` went from **24 (2 critical / 7 high / 14 moderate / 1 low)** to
+**14 (0 / 0 / 14 / 0)**; the 14 left are the CLI's own Cloud SDK chain, each already
+at the newest version its parent range allows, so they wait for **upstream**, not
+for you. Full evidence: `DEPENDENCY_TRIAGE.md` §8. Nothing below needs a reply.
+
+**Why it mattered.** `npm audit` reported 24 vulnerable packages. `DEPENDENCY_TRIAGE.md`
+classifies them: none had a confirmed exploitable path in the shipped static site,
+but two were critical by severity and one was a build-tool command injection on
+Windows. Upgrading was **not** risk-free here — the only offered fixes were major
+bumps (Astro 5 → 7) or outright downgrades (Firebase, firebase-tools), which break
+the build if applied blindly.
 
 **Where.** Your repository. Nothing external, nothing paid.
 

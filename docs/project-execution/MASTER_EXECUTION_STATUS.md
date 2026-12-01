@@ -2,15 +2,15 @@
 
 **Updated:** 2026-12-01
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `10a1e1e` · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
+**Branch:** `main` · **Last audited HEAD:** `9937ecb` (Batch 19 code) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
 
-## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE AUDITS COMPLETE (Batch 18)
+## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19)
 All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 28 verified jobs are live on production today; the remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 
 ## Verified facts (re-checked 2026-12-01)
-- `npm test`: 235/235 (226 tracked + 9 in the untracked collector suite) · `npm run check`: 148 files, 0 errors/warnings/hints
+- `npm test`: 235/235 (226 tracked + 9 in the untracked collector suite) · `npm run check`: 151 files, 0 errors/warnings/hints
 - `npm run build`: 321 pages
 - `qa:a11y` 0 findings (321 pages) · `qa:interaction` 80/80 · `qa:visual` 190 renders · `qa:budget` all 7 limits inside budget · `check:links` 321 HTML / 75,954 links
 - `qa:welcome` 49/49 and `qa:cross` 66 renders + 33 checks were measured on the Batch 09 build; nothing in Batch 10/11 changes account, layout or engine behaviour, so they were not re-run
@@ -21,7 +21,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 - Batch 11: docs + `scripts/performance-budget.mjs` + `tests/performance-budget.test.mjs` only; no `src/`, `public/` or config change, so the served HTML is identical to the Batch 10 build
 - Batch 11 release: gate `52f6897`, docs `530fdd0`; later docs-only commits (Batch 12 `92dc613`, Batch 13 `512f78a` and this record) follow. Vercel builds `main` through its Git integration. Verified from here: the live site answered HTTP 200 and `qa:live` 34/34 after the push. **Not verified from here:** the new deployment's Ready state in the Vercel dashboard — the local `VERCEL_OIDC_TOKEN` is not accepted by the Vercel REST API (403), so the deployment record itself was not read
 - Page count moved 323 → 321 for a date reason, not a code change: `chile-sap-specialist-glencore` had `deadline: 2026-11-30` and its EN+BN detail pages are no longer generated on 2026-12-01. A clean build of the pre-Batch-10 HEAD today also produces 321, so the drop is not caused by Batch 10.
-- Security: no private key, service account or token in the tracked tree; `.env` never committed; `npm audit` reports 24 vulnerable packages (2 critical / 7 high / 14 moderate / 1 low), classified in `DEPENDENCY_TRIAGE.md`, none fixed by decision (B-10); CSP still allows `'unsafe-inline'` (structural)
+- Security: no private key, service account or token in the tracked tree; `.env` never committed; after Batch 19 `npm audit` reports **14 vulnerable packages (0 critical / 0 high / 14 moderate / 0 low)**, all in the local `firebase-tools` CLI chain with no upstream fixed release; the pre-Batch-19 count was 24 (2/7/14/1). Per-package classification and the applied phases are in `DEPENDENCY_TRIAGE.md` §8; CSP still allows `'unsafe-inline'` (structural)
 - Batch 12 (doc hygiene): `AGENTS.md` lists `qa:a11y` + `qa:budget` in its commands and pre-finish checklist, the stale `qa:interaction` count is corrected to 80, and its doc index points at this file, `ROLLBACK_AND_ARCHITECTURE.md`, `SECURITY_AUDIT_2026_12.md` and `PERFORMANCE_BUDGET.md`; `tests/performance-budget.test.mjs` fails if those lines vanish. Reference scan over 69 Markdown files: 0 missing `docs/`/`src/`/`scripts/`/`tests/` targets. Docs only.
 - **Batch 13 (read-only proposals)**: `DEPENDENCY_TRIAGE.md` classifies all 24 vulnerable packages as runtime / build-time / dev-only and confirms only the Firebase trio reaches a shipped chunk, with `@grpc/grpc-js` absent from every JS file in `dist/`; **no upgrade and no `package.json`/lockfile change**. `AUTOMATION_ARCHITECTURE_PROPOSAL.md` compares scheduled rebuild vs Firestore delivery vs separate ingestion, recommends the scheduled rebuild with the human-merge gate, and states that nothing was activated (the workflow file stays untracked and unmerged). `FINAL_COMPLETION_STATUS_REPORT.md` splits VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER and says explicitly that the project is **not** complete. Guarded by `tests/governance-docs.test.mjs` (4 tests then, 7 after Batch 14).
 - `npm test` counts include **9 tests from the untracked collector suite**, so the committed repository runs 226, not 235. Measured: 216 vs 225 at `b365003`; 219 vs 228 at `b561a59`; 223 vs 232 at `c8b79e5`; 224 vs 233 at the Batch 16 commit; unchanged in Batch 17 (no tracked test added); 226 vs 235 at the Batch 18 commit (`CLEAN_CLONE_VERIFICATION.md`). Since Batch 17 this is the **documented, owner-chosen state** (B-02 = keep untracked), not a bookkeeping risk: 235 is the working-tree number only.
@@ -31,11 +31,25 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 - **Batch 16 (owner decision A)**: B-11 is **RESOLVED** as a time-based classification. Current fact: Google sign-in works on the current auth code (2026-11-29 Android record); the 2026-11-20 sign-in/logout record predates `c9ee934` and is historical. `AGENTS.md` line 145 (the only non-historical copy) now reads *"Google sign-in is implemented and owner-tested (2026-11-29 Android record, current auth code); cross-device persistence and a current-build logout retest remain unverified."* The v3.0.0 snapshot is untouched. **B-05 stays `WAITING_FOR_USER`** — current-build logout is not verified. No `src/`, `public/` or config change, no account touched, no new verification claimed.
 - **Batch 17 (owner decision B-02 = Option A)**: the 9 collector/automation files stay on disk and **untracked by choice**. Nothing was staged, committed, merged, scheduled, executed or deleted; `.github/workflows/collect-jobs.yml` remains untracked so no daily run exists. Committed repository: **224 tests**; working tree: **233** (the difference is exactly the 9 untracked collector tests). Automation stays `DEFERRED`, and a future ingestion/automation feature needs a new owner decision — this one authorises no activation, publishing or daily run.
 - **Batch 18 (owner decision B-08 = Option A)**: the community is **explicitly UNMODERATED**. The four owner-supplied invite URLs and `src/data/community.ts` are unchanged (informational links only); `/report/` stays the single intake route; no group was joined, no admin action taken, no third-party content read or modified. One honest-copy correction was made in **both languages** in `src/i18n/ui.ts`: "FIWFH cannot read every message…" implied partial reading, so it now states plainly that FIWFH does not moderate the groups. The seven conditions in `COMMUNITY_MODERATION_OWNER_REVIEW.md` §6 are unchanged and still gate any future "actively moderated" wording. Guarded by `tests/community.test.mjs` and `tests/governance-docs.test.mjs`.
+- **Batch 19 (owner decision B-10 = dependency phases P0–P4, applied sequentially)**:
+  P0 `cross-spawn` 7.1.2 (override; 321-page build byte-identical) → P1 `sharp`
+  0.35.6 (override so Astro's optional copy also moved; `npm run og` byte-identical)
+  → P2 `astro` 7.4.13 with `src/content.config.ts` moved to `astro/zod` + `z.url()`
+  and a CSS-target pin (`chrome103/edge103/firefox101/safari16.3`) so Astro 7's
+  Lightning CSS does not rewrite breakpoints into `@media (width<=…)` → P3
+  `firebase` 13.4.0 plus scoped `@firebase/firestore → @grpc/grpc-js 1.13.6`
+  (no firebase release ships a fixed grpc-js yet) and a `@firebase/app` 0.16.7
+  dedupe pin → P4 no change: `firebase-tools` 15.37.0 is already the newest
+  release and its 14 moderate chain advisories have no upstream fix. `npm audit`:
+  24 → 14, 0 critical, 0 high. No downgrade was taken (`firebase@9.14.0` and
+  `firebase-tools@13.11.2` remain rejected). Every phase was committed, pushed and
+  gate-checked on its own (`59d7179`, `f5e6ae6`, `cec7567`, `9937ecb`).
+  Guarded by `tests/governance-docs.test.mjs`.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 
 ## Open security/performance items (not defects fixed here)
-- `SECURITY_AUDIT_2026_12.md` §6: API-key referrer restriction (owner), major dependency upgrades (needs its own regression batch), CSP nonce/hash pipeline (design change), Firestore emulator tests (no Java here).
+- `SECURITY_AUDIT_2026_12.md` §6: API-key referrer restriction (owner), CSP nonce/hash pipeline (design change), Firestore emulator tests (no Java here). Major dependency upgrades were resolved in Batch 19 (B-10); the 14 remaining moderate advisories are upstream `firebase-tools` chain items with no fixed release.
 - `PERFORMANCE_BUDGET.md` §4: forced-colors mode and real screen-reader passes are **NOT TESTED**; no Lighthouse/CrUX field data. Never claim accessibility or security certification.
 
 ## Completed earlier (do not redo)
@@ -53,10 +67,11 @@ Welcome modal, compact mobile drawer, Google sign-in + safe diagnostics, redirec
 **Nothing on the site needs building.** Phase 1 (second occupation identity, subsectors, extra country profiles, aliases), the Phase 3/4 coverage gaps (skills on live jobs, aliases/local titles) and any new guide content are **EVIDENCE-BLOCKED**, not unfinished work: `PHASE1_REGISTRY_AUDIT.md` §"Missing / evidence-blocked" records that the repo holds no verified evidence for them, and `PHASE_GUIDES_SEARCH_AUDIT.md` marks new guide content and occupation aliases `EVIDENCE-BLOCKED`. Filling them would mean inventing a fact (golden rule 2). Do **not** generate pages for those gaps.
 
 The next action is an **owner decision**, in this order:
-1. **B-10** — approve dependency phases P0–P4 one at a time (no upgrade applied).
-2. **B-03 / B-04 / B-06** — account persistence and GA4, each requiring an authenticated or console session.
-3. **B-05** — whenever you next sign out and back in, report the current-build logout outcome.
+1. **B-03 / B-04 / B-06** — account persistence and GA4, each requiring an authenticated or console session.
+2. **B-05** — whenever you next sign out and back in, report the current-build logout outcome.
 
-(B-02, B-08 and B-11 are resolved; nothing else is waiting on an agent.)
+(B-02, B-08, B-10 and B-11 are resolved; nothing else is waiting on an agent. The
+14 moderate `firebase-tools` advisories are upstream-only and are re-checked when
+that CLI publishes a release, not by an owner decision.)
 
 One-page summary: `FINAL_OWNER_DECISION_SUMMARY.md`; steps, URLs and share/secret rules: `OWNER_ACTION_RUNBOOK.md`. After any approved change, run the gates and update this file. No question unless an irreversible, paid or externally visible action is required. For any revert or job restore, follow `ROLLBACK_AND_ARCHITECTURE.md`; for weight, run `npm run qa:budget` against `PERFORMANCE_BUDGET.md`.

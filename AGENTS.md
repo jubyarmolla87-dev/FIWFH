@@ -469,9 +469,11 @@ architecture, the public URLs or the Google-only sign-in policy.
 - `docs/project-execution/PERFORMANCE_BUDGET.md` — the seven static weight limits
   enforced by `npm run qa:budget`, plus the surfaces that are **NOT TESTED**
   (forced-colors, real screen readers, Lighthouse/CrUX).
-- `docs/project-execution/DEPENDENCY_TRIAGE.md` — the 24 vulnerable packages
+- `docs/project-execution/DEPENDENCY_TRIAGE.md` — the vulnerable packages
   classified runtime / build-time / dev-only, with the rejected downgrade fixes.
-  No upgrade was applied; phases P0–P4 need owner approval.
+  Batch 19 applied owner decision B-10 (P0–P4): `npm audit` went 24 → 14, with 0
+  critical and 0 high; the 14 left are the local `firebase-tools` CLI chain and
+  wait on upstream releases, not on an owner decision.
 - `docs/project-execution/AUTOMATION_ARCHITECTURE_PROPOSAL.md` — proposed only:
   scheduled rebuild + human merge recommended, Firestore delivery rejected,
   nothing activated.

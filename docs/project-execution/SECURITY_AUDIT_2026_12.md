@@ -4,10 +4,12 @@
 **Audited HEAD:** `52f6897` (application code unchanged since `68cc6f1`; this batch adds the budget gate and docs only)
 **Scope:** tracked repository (807 files), `dist/` output, dependency tree, Firebase
 rules, Vercel headers/CSP, environment files
-**Method:** read-only static review + `npm audit --json`. No rule was weakened, no
-key added, no dependency upgraded.
-**Verdict:** no credential leak found in the repository; several **unresolved
-dependency advisories** and one **structural CSP limitation** are recorded below.
+**Method:** read-only static review + `npm audit --json`. For this batch: no rule
+was weakened, no key added, no dependency upgraded. (Batch 19, later the same day,
+applied the owner-approved P0–P4 upgrades — see §2 and `DEPENDENCY_TRIAGE.md` §8.)
+**Verdict:** no credential leak found in the repository; the dependency advisories
+that remain after Batch 19 are **14 moderate, `firebase-tools`-only**, plus one
+**structural CSP limitation**, recorded below.
 
 > This is not a security certification. FIWFH is a static site with a
 > client-side Firebase SDK and no backend. Passing this review means "these
@@ -79,10 +81,18 @@ What the advisories actually mean for this site:
 - **`cross-spawn`, `esbuild`, `glob`, `minimatch`, `uuid`.** Build/dev tooling on
   the developer machine, not shipped.
 
-Decision for this batch: **no dependency changes.** Every offered fix is a major
-version bump of Astro, Firebase or sharp, which cannot be validated in a
-read-only audit and would risk the 321-page build. They are listed as owner
-decisions in §6.
+Decision for that batch (2026-12-01, before approval): **no dependency changes.**
+Every offered fix was a major version bump of Astro, Firebase or sharp, which
+cannot be validated in a read-only audit and would risk the 321-page build.
+
+**Update, same day, after owner decision B-10:** the owner approved P0–P4 and
+Batch 19 applied them sequentially. `npm audit` now reports **14 vulnerable
+packages, all moderate, all in the local `firebase-tools` CLI chain** — 0 critical,
+0 high, 0 low. What cleared, and the per-phase evidence (byte-identical builds for
+P0/P1, a 321-page route/SEO/DOM diff for P2, the `@grpc/grpc-js` override for P3,
+and the "already latest, no fix exists" result for P4), is recorded in
+`DEPENDENCY_TRIAGE.md` §8. The 14 remaining items are upstream-only: every one is
+already the newest version its parent range allows.
 
 ## 3. Firestore rules review (read-only)
 
@@ -161,7 +171,7 @@ Also absent (acceptable but recorded): no `Cross-Origin-Resource-Policy`, no
 | # | Item | Why it is not fixed here |
 |---|---|---|
 | S-1 | Restrict the Firebase web API key to production referrers in Google Cloud | Requires owner console access; cannot be verified from the repo |
-| S-2 | Major dependency upgrades (`astro`, `sharp`, `firebase`) to clear advisories | Major bumps need a dedicated regression batch; this batch is read-only |
+| S-2 | Major dependency upgrades (`astro`, `sharp`, `firebase`) to clear advisories | **Resolved 2026-12-01 by owner decision B-10 + Batch 19**: astro 7.4.13, sharp 0.35.6, firebase 13.4.0 with a scoped `@grpc/grpc-js 1.13.6` override. 14 moderate `firebase-tools`-chain items remain, with no upstream release that fixes them |
 | S-3 | CSP nonce/hash pipeline to drop `'unsafe-inline'` | Build-system change; needs its own design and QA |
 | S-4 | Firestore emulator tests for the rules | No Java / emulator in this environment |
 | S-5 | Verify `/profile/` and private routes never ship the Firebase config to a signed-out visitor's cache in a way that matters | Config is public by design; no action expected, recorded for completeness |
@@ -171,6 +181,12 @@ Also absent (acceptable but recorded): no `Cross-Origin-Resource-Policy`, no
 Nothing in application code or configuration. The only additions are this
 document, `ROLLBACK_AND_ARCHITECTURE.md`, `PERFORMANCE_BUDGET.md`,
 `scripts/performance-budget.mjs` (+ `npm run qa:budget`) and doc updates.
+
+Batch 19 (same date, separate commits) then applied owner decision B-10: P0
+`cross-spawn` 7.1.2, P1 `sharp` 0.35.6, P2 `astro` 7.4.13 (+ the `astro/zod` and
+`z.url()` schema changes and a CSS-target pin), P3 `firebase` 13.4.0 + the
+`@grpc/grpc-js 1.13.6` override, P4 no change because `firebase-tools` 15.37.0 is
+already the newest release. Per-phase evidence: `DEPENDENCY_TRIAGE.md` §8.
 
 **Not claimed:** security certification, penetration testing, third-party audit,
 "no vulnerabilities", or CSP compliance with a nonce-based policy.
