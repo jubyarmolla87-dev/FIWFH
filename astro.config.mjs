@@ -54,6 +54,30 @@ export default defineConfig({
     define: {
       __VERCEL_ENV__: JSON.stringify(vercelEnv),
     },
+    build: {
+      /*
+       * Astro 7 minifies CSS with Lightning CSS, whose default browser targets
+       * are modern enough to rewrite `@media (max-width: 560px)` into the Media
+       * Queries Level 4 range form `@media (width<=560px)`. Safari only
+       * understands that from 16.4, Chrome/Edge from 104 and Firefox from 102;
+       * on anything older every responsive rule would be dropped, so a phone
+       * would get the desktop layout. Pinning the targets to the last versions
+       * without that syntax keeps the legacy `max-width` form (and the
+       * vendor-prefix set) that the Astro 5 / esbuild build produced.
+       */
+      cssMinify: 'lightningcss',
+      cssTarget: ['chrome103', 'edge103', 'firefox101', 'safari16.3'],
+    },
+    css: {
+      lightningcss: {
+        targets: {
+          chrome: (103 << 16),
+          edge: (103 << 16),
+          firefox: (101 << 16),
+          safari: (16 << 16) | (3 << 8),
+        },
+      },
+    },
   },
   devToolbar: {
     enabled: false,

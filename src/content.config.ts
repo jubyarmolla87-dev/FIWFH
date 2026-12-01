@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { REGION_IDS } from './data/regions';
 import { getRouteCategory, getWorkRoute } from './data/work-routes';
@@ -22,7 +23,7 @@ const isoDate = z
 const sourceSchema = z.object({
   /** Human readable name of the source, e.g. "BMET" or "Employer careers page". */
   title: z.string().min(2),
-  url: z.string().url(),
+  url: z.url(),
   type: z.enum(['employer', 'government', 'agency', 'other']),
   /** ISO date the reviewer opened the source. */
   accessedAt: isoDate,
@@ -74,7 +75,7 @@ const jobSchema = z
 
     /* employer ------------------------------------------------------- */
     employerName: z.string().min(2),
-    employerWebsite: z.string().url().optional(),
+    employerWebsite: z.url().optional(),
     employerEvidence: z.string().optional(),
 
     /* salary --------------------------------------------------------- */
@@ -174,7 +175,7 @@ const jobSchema = z
     /** Category id inside that route, e.g. `construction`. */
     workCategory: z.string().optional(),
     documents: z.array(localizedText).default([]),
-    applicationUrl: z.string().url().optional(),
+    applicationUrl: z.url().optional(),
     /** Original wording that supports the advertised salary figure. */
     salaryEvidence: z.string().optional(),
     /** What the application URL actually is. Never auto-promoted to a direct
@@ -384,7 +385,7 @@ const guideSchema = z.object({
         /* `bilingual` keeps older plain-string records valid while letting a
            source title and note read naturally in both languages. */
         title: bilingual,
-        url: z.string().url().optional(),
+        url: z.url().optional(),
         note: bilingual.optional(),
       }),
     )
