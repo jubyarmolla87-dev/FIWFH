@@ -21,7 +21,7 @@ summary, produced after Batches 01–13.
 | Pages built | **321** | `npm run build` |
 | Indexable in preview | 0 (all `noindex`) | `qa:a11y` |
 | Internal links checked | 75,954 across 321 HTML files | `npm run check:links` |
-| Unit tests | **235 / 235** (226 in tracked suites + 9 in the untracked collector suite) | `npm test` |
+| Unit tests | **236 / 236** (227 in tracked suites + 9 in the untracked collector suite) | `npm test` |
 | Astro/TS diagnostics | 148 files, 0 errors / 0 warnings / 0 hints | `npm run check` |
 | A11y + per-route SEO findings | 0 | `npm run qa:a11y` |
 | Static weight budget | 7 / 7 limits inside budget (38.33 MB total) | `npm run qa:budget` |

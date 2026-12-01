@@ -39,8 +39,8 @@ executed or deleted; automation stays `DEFERRED`.
 **What that means.** These files are a complete, tested job-collection foundation
 (dry-run only) that is deliberately **not in the repository**:
 
-- `npm test` reports **235** on this machine but **226** in a clean clone
-  (`CLEAN_CLONE_VERIFICATION.md`: five measurements, 216 → 219 → 223 → 224 → 226).
+- `npm test` reports **236** on this machine but **227** in a clean clone
+  (`CLEAN_CLONE_VERIFICATION.md`: six measurements, 216 → 219 → 223 → 224 → 226 → 227).
 - Anyone cloning the repo, or any CI run, cannot see or run them.
 - They are the evidence base for `AUTOMATION_ARCHITECTURE_PROPOSAL.md`, so that
   proposal references files that do not exist in `main`.
@@ -70,7 +70,7 @@ Neither is authorised by the current decision.
 **Keep secret:** nothing in this section is secret.
 
 **Verify.** `git status --short` should list exactly the same 9 untracked entries
-and nothing staged; `npm test` reports 235 here and 226 in a clean clone.
+and nothing staged; `npm test` reports 236 here and 227 in a clean clone.
 
 ---
 

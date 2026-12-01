@@ -5,8 +5,8 @@
 untracked), B-08 = Option A (community explicitly unmoderated) and B-10 =
 dependency phases P0–P4 applied sequentially, all on 2026-12-01.
 **Next open decision: B-03 / B-04 / B-06.** (B-05 runs whenever you next sign out.)
-Everything the repository can verify is green: 321 pages, 235 unit tests in this
-working tree (226 in the committed repository), 75,954 internal links,
+Everything the repository can verify is green: 321 pages, 236 unit tests in this
+working tree (227 in the committed repository), 75,954 internal links,
 0 accessibility/SEO findings, 7/7 weight limits, live 34/34.
 `npm audit` after Batch 19: **14 vulnerable packages — 0 critical, 0 high, 14
 moderate, 0 low** (was 24 with 2 critical and 7 high). All 14 are `firebase-tools`'
@@ -17,7 +17,7 @@ share/secret rules: `OWNER_ACTION_RUNBOOK.md`.
 
 | # | Decision | Reply with | If you do nothing | Runbook |
 |---|---|---|---|---|
-| 1 | Collector files — **B-02 resolved: kept untracked** | nothing; this row is closed | they stay local and untracked; committed repo 226 tests, this tree 235 | §1 |
+| 1 | Collector files — **B-02 resolved: kept untracked** | nothing; this row is closed | they stay local and untracked; committed repo 227 tests, this tree 236 | §1 |
 | 2 | Sign-in record (**B-11 — resolved** by decision A) and logout re-test (**B-05 — active**) | nothing for B-11; for B-05 report the logout outcome | B-11 stays resolved; current-build logout stays unverified | §2 |
 | 3 | Community moderation — **B-08 resolved: unmoderated** | nothing; this row is closed (any "actively moderated" wording needs a new decision) | invites stay informational; `/report/` stays the single route; no moderation claim | §3 |
 | 4 | Dependency phases P0–P4 — **B-10 resolved: applied** | nothing; P0–P3 are shipped, P4 is a no-op (already latest) | 14 moderate `firebase-tools`-chain advisories remain until upstream releases a fix; `npm audit` is clean of critical/high | §4 |

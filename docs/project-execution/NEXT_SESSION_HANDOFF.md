@@ -1,6 +1,6 @@
 # FIWFH — Next Session Handoff
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `9937ecb` (Batch 19 code) · branch `main` · origin/main sync after the docs commit
+**Updated:** 2026-12-01 · **Last audited HEAD:** `9937ecb` (Batch 19 code; clean clone measured at `ed9bef5`) · branch `main` · origin/main sync after the docs commit
 
 > **CURRENT STATE — `MASTER_EXECUTION_STATUS.md` is the single source of truth.**
 > Only **"Current checkpoint"** below is current. Every section titled
@@ -30,9 +30,9 @@
 ## Current checkpoint (2026-12-01, after Batch 19)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
 - **Batch 19 applied owner decision B-10** (dependency phases P0–P4, sequentially, each committed and pushed on its own after a full gate run): `59d7179` P0 cross-spawn 7.1.2 · `f5e6ae6` P1 sharp 0.35.6 · `cec7567` P2 astro 7.4.13 (+ `astro/zod` schema API, CSS target pin) · `9937ecb` P3 firebase 13.4.0 + scoped `@grpc/grpc-js` override. P4 is a no-op: `firebase-tools` 15.37.0 is already the newest release. `npm audit`: **24 → 14** vulnerable packages, **0 critical, 0 high, 14 moderate, 0 low**; every remaining one is `firebase-tools`' own Cloud SDK chain, already at the newest version its parent range allows, so it is **WAITING FOR UPSTREAM**, not for an agent. The rejected downgrades (`firebase@9.14.0`, `firebase-tools@13.11.2`) were never taken.
-- HEAD `9937ecb` (Batches 11–18 add docs, the `qa:budget` gate, guards, and one public copy sentence in `src/i18n/ui.ts`; Batch 19 changes dependency versions, `astro.config.mjs` and the Zod schema import in `src/content.config.ts`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, account 256/256, tests 235/235 (226 tracked + 9 untracked collector), budget all rows within limits.
+- HEAD `ed9bef5` (Batches 11–18 add docs, the `qa:budget` gate, guards, and one public copy sentence in `src/i18n/ui.ts`; Batch 19 changes dependency versions, `astro.config.mjs`, the Zod schema import in `src/content.config.ts`, and adds one governance test). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, account 256/256, tests 236/236 (227 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
-- Open owner items: **B-03/B-04/B-06** (account persistence + GA4) and **B-05** (current-build logout) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 226 tests, working tree 235; B-08 is **resolved as explicitly unmoderated**; B-10 is **resolved and applied**.
+- Open owner items: **B-03/B-04/B-06** (account persistence + GA4) and **B-05** (current-build logout) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 227 tests, working tree 236; B-08 is **resolved as explicitly unmoderated**; B-10 is **resolved and applied**.
 
 ## Batch 11 checkpoint (security, rollback, performance budget, doc hygiene)
 - Read-only security audit: `SECURITY_AUDIT_2026_12.md`. No private key, service account or token in tracked files; `.env` never committed; `.env.local` is local-only (`VERCEL_OIDC_TOKEN`). `npm audit`: 24 advisories (2 critical / 7 high / 14 moderate / 1 low) — all fixes are major upgrades, none applied in a read-only batch.

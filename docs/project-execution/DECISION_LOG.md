@@ -4,7 +4,7 @@
 > describe that day, not today.** Examples that are no longer current:
 > `qa:interaction` 60/60, "75 → 80", "68 jobs", the 2026-11-30 test totals.
 > Current measured state: `MASTER_EXECUTION_STATUS.md` — 28 publishable jobs of
-> 82 records, 321 pages, 235 tests (226 tracked + 9 untracked collector tests).
+> 82 records, 321 pages, 236 tests (227 tracked + 9 untracked collector tests).
 > Older entries are **not** rewritten to match the current build.
 >
 > The sign-in / logout entries below are left exactly as recorded. B-11 was

@@ -4,7 +4,7 @@
 > This file records the 2026-11-20 pre-owner completion pass (HEAD `ee75607`,
 > 397 pages, 145 tests, 68 job records). The current measured state lives in
 > `docs/project-execution/MASTER_EXECUTION_STATUS.md`: **28 publishable jobs out
-> of 82 records**, **321 pages**, **235 tests** (226 in tracked suites + 9 in the
+> of 82 records**, **321 pages**, **236 tests** (227 in tracked suites + 9 in the
 > untracked collector suite), **75,954 internal links**, 0 a11y findings. Where
 > this file and the status doc disagree, the status doc and a fresh command win.
 >

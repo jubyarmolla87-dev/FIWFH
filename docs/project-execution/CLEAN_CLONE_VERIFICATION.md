@@ -1,7 +1,7 @@
 # FIWFH — Clean-Clone Test Verification
 
 **Date:** 2026-12-01
-**Verified HEAD:** `b365003` (216), `b561a59` (219), `c8b79e5` (223), `05af136` (224) and `10a1e1e` (226); application code last changed by Batch 18 (`10a1e1e`)
+**Verified HEAD:** `b365003` (216), `b561a59` (219), `c8b79e5` (223), `05af136` (224), `10a1e1e` (226) and `ed9bef5` (227); application code last changed by Batch 19
 **Environment:** Windows, Node **v26.13.0**, npm **11.20.0**
 **Purpose:** answer one question without touching the 9 untracked collector files —
 *what does `npm test` report for the repository as committed?*
@@ -107,6 +107,24 @@ move.
 
 226 = 235 − 9. Five measurements, five identical deltas of 9.
 
+### 2f. Sixth measurement after Batch 19 (HEAD `ed9bef5`)
+
+Batch 19 applied owner decision B-10 (dependency phases P0–P4) and added one
+tracked governance test that pins the decision and the no-downgrade rule. No
+untracked file was staged, so the 9-file delta is unchanged.
+
+| Check | Working tree | Clean clone of `ed9bef5` |
+|---|---|---|
+| `npm test` | 236 passed / 0 failed | **227 passed / 0 failed** |
+
+227 = 236 − 9. Six measurements, six identical deltas of 9.
+
+**Method note (Batch 19):** measured with `git archive HEAD` → `npm ci --no-audit
+--no-fund` → `npm test` in `%TEMP%\fiwfh-clean-19`. The extracted tree contains no
+`.git`, no `src/lib/collectors/` and no collector test, so the count is
+tracked-only by construction. `npm ci` printed the same `re2` install-script
+approval warning as previous batches; it did not affect the result.
+
 ## 3. `npm ci` observations (honest)
 
 - The first `npm ci` attempt exited **1** while npm 11 asked for install-script
@@ -118,7 +136,7 @@ move.
 - Deprecation warnings for `tsconfck` and similar are upstream noise.
 
 None of these change the test result, and none is a reason to change
-`package.json` (B-10 is still owner decision).
+`package.json` (Batch 19 already applied the approved dependency phases).
 
 ## 4. What this verifies, and what it does not
 
@@ -143,8 +161,8 @@ Both numbers are now recorded side by side:
 
 | Where | Count | Meaning |
 |---|---|---|
-| `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **235** | working tree **with** the untracked collector suite |
-| this document | **216** at `b365003`, **219** at `b561a59`, **223** at `c8b79e5`, **224** at `05af136`, **226** at `10a1e1e` | committed repository only, measured five times |
+| `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **236** | working tree **with** the untracked collector suite |
+| this document | **216** at `b365003`, **219** at `b561a59`, **223** at `c8b79e5`, **224** at `05af136`, **226** at `10a1e1e`, **227** at `ed9bef5` | committed repository only, measured six times |
 
 Do not "fix" the discrepancy by committing or deleting the collector files. That
 is B-02, an owner decision.
