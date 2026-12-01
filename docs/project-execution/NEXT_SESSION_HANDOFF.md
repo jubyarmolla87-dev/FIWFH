@@ -27,7 +27,7 @@
 - Only real defect: `h1 → h3` heading skips on `/guides/`, `/regions/`, `/sectors/` (EN/BN). Fixed by promoting card titles to `<h2>` and styling both `h2`/`h3` for the shared card classes; no visual or URL change.
 - Audit is clean on preview (0 indexable / 323 noindex) and launch (308 indexable / 15 noindex = 14 private + 404) builds; 0 duplicate titles.
 - Added `qa:a11y` and declared `parse5` in devDependencies. `npm run check` now reports 146 files.
-- QA green: test 209/209, check 0/0/0, build 323, links 76,466, a11y 0, welcome 49/49, interaction 80/80, account 256/256, visual 190.
+- QA green: test 209/209, check 0/0/0, build 323, links 76,466, a11y 0, welcome 49/49, interaction 80/80, account 256/256, visual 190, cross-browser 66 renders + 33 checks (0 problems).
 - Released: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; `qa:live` 34/34 and live `/regions/` serves the `<h2>` cards.
 - Job-to-occupation mapping still PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED; account items WAITING_FOR_USER.
 

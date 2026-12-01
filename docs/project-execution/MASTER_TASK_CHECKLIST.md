@@ -23,7 +23,7 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 16 | Search/filter completion + salary-aware filtering | VERIFIED | `PHASE_GUIDES_SEARCH_AUDIT.md`; filters complete, skills coverage evidence-blocked |
 | 17 | Guides & tools content audit | VERIFIED | 11/11 EN/BN guides; keyword search + empty state added |
 | 18 | Community link/moderation readiness | DEFERRED | Owner decision needed |
-| 19 | Final SEO/accessibility/performance/cross-browser audit | DEFERRED | After content freeze |
+| 19 | Final SEO/accessibility/performance/cross-browser audit | IN_PROGRESS | Batch 09: a11y/SEO 0 findings, `qa:cross` 66 renders clean; performance budget still open |
 | 20 | GA4 realtime/privacy verification | BLOCKED | Owner GA4 access |
 | 21 | Automation activation (schedule/writes) | DEFERRED | Owner approval required — never auto-activate |
 | 22 | 9 unrelated collector files decision | NEEDS_USER_INPUT | Keep untouched until decision |

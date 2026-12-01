@@ -114,6 +114,7 @@ inspecting the markup and re-testing:
 | `npm run qa:a11y` | 0 findings (preview), 0 findings (launch) |
 | `npm run check:links` | 323 HTML files, 76,466 internal links, all pass |
 | `npm run qa:visual` | 190 renders, 0 problems |
+| `npm run qa:cross` | 66 renders + 33 homepage checks across Chromium, Firefox, WebKit, 0 problems |
 | `npm run qa:interaction` | 80/80 |
 | `npm run qa:account` | 256/256 |
 | `npm run qa:welcome` | 49/49 (placeholder Firebase build) |

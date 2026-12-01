@@ -13,6 +13,7 @@
 | `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, guide-search checks |
 | `qa:account` | PASS 256/256 | Signed-out account journey, no fake user |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
+| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit (local preview) |
 | `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after Batch 09 release |
 
 ## Live content state
