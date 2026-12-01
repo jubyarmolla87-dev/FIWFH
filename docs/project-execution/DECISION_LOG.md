@@ -14,6 +14,7 @@
 | 2026-12-01 | Batch 10: keep all four owner-supplied community links, fix stale "not open yet" copy, add invite-path validation, replace implied moderation with honest reporting wording | Autonomous ("verify, never invent"); B-08 moderation responsibility left to owner | No invite added or changed; `whatsapp.com` pinned to `/channel/<id>`; public page no longer implies FIWFH reads group messages |
 | 2026-12-01 | Batch 11: record security/dependency state, add rollback reference, enforce a static weight budget; do not upgrade dependencies or change CSP | Autonomous read-only audit; major upgrades and CSP redesign need their own regression batch | 24 advisories stay open and documented; `qa:budget` added; no `src/` change, deployed site unchanged |
 | 2026-12-01 | Batch 12: sync `AGENTS.md` with the real command set and the new audit docs; test-enforce it | The agent instructions should not describe a gate that does not exist, or omit one that does | `qa:a11y`/`qa:budget` documented, stale interaction count corrected, doc index points at the single source of truth |
+| 2026-12-01 | Batch 13: classify the 24 vulnerable packages and propose an automation architecture; change nothing | Read-only brief; dependency majors and any activation need owner approval | No upgrade, no `package.json` change, no workflow merged, no schedule; npm's downgrade suggestions recorded as rejected; final report keeps the project open |
 
 ## Pending owner decisions
 - Which first job re-verification batch (10–15 records) to prioritize.

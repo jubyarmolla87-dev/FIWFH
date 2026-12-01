@@ -1,6 +1,6 @@
 # FIWFH — Next Session Handoff
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `52f6897` · branch `main` · origin/main sync after the docs commit
+**Updated:** 2026-12-01 · **Last audited HEAD:** `512f78a` · branch `main` · origin/main sync after the docs commit
 
 > **CURRENT STATE — `MASTER_EXECUTION_STATUS.md` is the single source of truth.**
 > Only **"Current checkpoint"** below is current. Every section titled
@@ -20,13 +20,16 @@
 5. `docs/project-execution/ROLLBACK_AND_ARCHITECTURE.md` (revert + restore rules)
 6. `docs/project-execution/SECURITY_AUDIT_2026_12.md` (security state)
 7. `docs/project-execution/PERFORMANCE_BUDGET.md` (weight limits)
+8. `docs/project-execution/DEPENDENCY_TRIAGE.md` (which advisories matter, and why nothing was upgraded)
+9. `docs/project-execution/AUTOMATION_ARCHITECTURE_PROPOSAL.md` (proposed, not active)
+10. `docs/project-execution/FINAL_COMPLETION_STATUS_REPORT.md` (what is verified, what is not)
 
 ## Completed — do NOT redo
 - Welcome modal, compact mobile drawer, Google sign-in with safe diagnostics, redirect retry, real Android authentication verification, main navigation, account UI, Firestore rules, community links, auth QA.
 
 ## Current checkpoint (2026-12-01)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
-- HEAD `52f6897` (Batch 11 adds docs + the `qa:budget` gate only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 221/221, budget all rows within limits.
+- HEAD `512f78a` (Batches 11–13 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 225/225 (216 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
 - Open owner items unchanged: account persistence/GA4 `WAITING_FOR_USER`; B-08 `NEEDS_USER_INPUT`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; 9 collector files untouched.
 
@@ -44,6 +47,13 @@
 - Guarded by `tests/performance-budget.test.mjs` (now 221 tests) so the instructions cannot silently forget a gate or the no-certification rule.
 - Reference scan: 69 Markdown files, 0 missing `docs/`/`src/`/`scripts/`/`tests/` targets.
 - Docs only; no `src/` change and no new deployment behaviour.
+
+## Batch 13 checkpoint (read-only proposals: dependency triage, automation, final report)
+- `DEPENDENCY_TRIAGE.md`: all 24 vulnerable packages classified runtime / build-time / dev-only / Node-only, with the vulnerable copy version from the lockfile. Only the Firebase trio (`firebase`, `@firebase/firestore`, `@firebase/firestore-compat`) reaches a shipped chunk, and the advisory's vulnerable module (`@grpc/grpc-js`) is absent from all 12 built JS files. npm's `firebase@9.14.0` and `firebase-tools@13.11.2` suggestions are **downgrades** — recorded as rejected. Phases P0–P4 need owner approval; **no upgrade applied**.
+- `AUTOMATION_ARCHITECTURE_PROPOSAL.md`: compares scheduled static rebuild (A), Firestore delivery (B) and a separate ingestion service (C). Recommends A with the human-merge gate; rejects B (would add a runtime data plane and a service-account key); C only if ingestion must leave GitHub. Confirms the existing gates: `humanApproved`, evidence-only claims, provider-id → URL → strict-text dedupe, deadline + 7-day review window, `pending-closure` keeps a listing public. **Nothing activated**; the workflow file stays untracked and unmerged.
+- `FINAL_COMPLETION_STATUS_REPORT.md`: VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER, a definition of done, and an explicit "the project is not complete". Records a documentation conflict about real Google sign-in (`PROJECT_STATUS.md` + `DECISION_LOG.md` say verified; `AGENTS.md` says untested) without picking a winner.
+- `tests/governance-docs.test.mjs` (4 tests) pins: no upgrade applied, package majors unchanged, proposal still inactive, final report still open and still free of unnegated certification claims.
+- Test-count honesty: `npm test` = 225, of which **9 come from the untracked collector suite**; a clean clone runs 216. Close this with the B-02 decision.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.

@@ -29,6 +29,9 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 22 | 9 unrelated collector files decision | NEEDS_USER_INPUT | Keep untouched until decision |
 | 23 | Security + dependency audit, rollback reference, performance budget | VERIFIED | Batch 11: `SECURITY_AUDIT_2026_12.md`, `ROLLBACK_AND_ARCHITECTURE.md`, `PERFORMANCE_BUDGET.md`; 24 npm advisories recorded, none fixed (major upgrades need their own batch) |
 | 24 | Agent-facing docs kept in sync (`AGENTS.md` commands + doc index) | VERIFIED | Batch 12: `qa:a11y`/`qa:budget` added to commands and the pre-finish list, the four current-state docs indexed, `qa:interaction` count corrected 70 → 80; test-enforced |
+| 25 | Dependency triage (24 vulnerable packages) | VERIFIED | Batch 13 read-only: `DEPENDENCY_TRIAGE.md`; **no upgrade applied**, npm's downgrade suggestions rejected, phases P0–P4 need owner approval |
+| 26 | Automation architecture proposal | VERIFIED | Batch 13 read-only: `AUTOMATION_ARCHITECTURE_PROPOSAL.md`; Option A (scheduled rebuild + human merge) recommended, Firestore delivery rejected, nothing activated |
+| 27 | Final completion/status report | VERIFIED | Batch 13: `FINAL_COMPLETION_STATUS_REPORT.md` — VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER; states the project is **not** complete |
 
 ## Priority (owner's master prompt)
 1 automation pending fix → 2 state/regression/data integrity → 3 account persistence → 4 job re-verification → 5 global data → 6 discovery → 7 search → 8 guides → 9 community → 10 SEO/QA → 11 docs/security → 12 approved automation architecture.

@@ -466,6 +466,15 @@ architecture, the public URLs or the Google-only sign-in policy.
 - `docs/project-execution/PERFORMANCE_BUDGET.md` — the seven static weight limits
   enforced by `npm run qa:budget`, plus the surfaces that are **NOT TESTED**
   (forced-colors, real screen readers, Lighthouse/CrUX).
+- `docs/project-execution/DEPENDENCY_TRIAGE.md` — the 24 vulnerable packages
+  classified runtime / build-time / dev-only, with the rejected downgrade fixes.
+  No upgrade was applied; phases P0–P4 need owner approval.
+- `docs/project-execution/AUTOMATION_ARCHITECTURE_PROPOSAL.md` — proposed only:
+  scheduled rebuild + human merge recommended, Firestore delivery rejected,
+  nothing activated.
+- `docs/project-execution/FINAL_COMPLETION_STATUS_REPORT.md` — VERIFIED /
+  VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER, and the
+  definition of done. The project is **not** declared complete.
 - `docs/reports/FIWFH-v3.0.0-final-report.md` — the 3.0.0 release record (Bengali):
   what was built, what was verified, what is still open.
 - `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,

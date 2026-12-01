@@ -46,8 +46,11 @@ code defect (see §6).
 
 ## 2. Dependency audit (`npm audit`, run 2026-12-01)
 
-`npm audit` had registry access and returned **24 advisories** across 1,199
-dependency nodes (411 prod, 686 dev, 117 optional):
+`npm audit` had registry access and returned **24 vulnerable dependency packages**
+across 1,199 dependency nodes (411 prod, 686 dev, 117 optional). Packages, not
+advisories: one package can carry several advisory entries. Per-package
+classification (runtime / build-time / dev-only, which copies are vulnerable and
+which are in the shipped bundle) is in `DEPENDENCY_TRIAGE.md`:
 
 | Severity | Count | Notable packages |
 |---|---|---|
