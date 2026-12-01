@@ -5,13 +5,15 @@
 `src/i18n/ui.ts` community strings, `tests/community.test.mjs`,
 `/report/` and `/contact/` copy
 **Status:** AUDIT COMPLETE — links verified, copy corrected, no link added
-**Owner decision still open:** B-08 (moderation responsibility) — `NEEDS_USER_INPUT`
+**Owner decision B-08:** **RESOLVED — Option A (2026-12-01): explicitly UNMODERATED.**
+The four owner-supplied invites are informational only; no moderation capacity is
+claimed; `/report/` stays the single intake route. Nothing in §4–§6 was waived.
 **Released:** code `68cc6f1`, docs `f5f8577`; Vercel auto-deploy verified, `qa:live` 34/34, live `/community/` shows the four owner invites and the corrected moderation wording.
 
-This document records what the audit measured and what the owner must decide.
-It does **not** publish a moderation claim. The public site still says FIWFH
-cannot read every message in a third-party group, and that sentence is now
-enforced by a test.
+This document records what the audit measured and what the owner decided.
+It does **not** publish a moderation claim. The public site states, in English
+and Bengali, that FIWFH does not moderate the third-party groups, and that
+sentence is enforced by a test.
 
 ---
 
@@ -63,10 +65,12 @@ invite-shaped path per host:
 All four live URLs still pass, so no page changed. Nine rejected shapes are
 pinned in `tests/community.test.mjs`.
 
-**Moderation wording (changed).** The section heading moved from
-“Moderation and reporting” to “Reporting a problem”, and the body now states
-that FIWFH cannot read every message in a third-party group. This removes the
-implication that the groups are watched.
+**Moderation wording (changed twice, still honest).** The section heading moved
+from “Moderation and reporting” to “Reporting a problem”, and the body now states
+in English and Bengali that **FIWFH does not moderate the groups** and cannot read
+every message posted there. The earlier phrasing (“cannot read every message”)
+could be read as partial reading, so owner decision B-08 replaced it with an
+explicit unmoderated statement. No capability is claimed in either version.
 
 ## 3. Copy audit result
 
@@ -144,8 +148,18 @@ reports are accepted, and FIWFH does not claim continuous moderation.
 
 - No invite link was added, changed or guessed.
 - No moderation capability was claimed.
-- B-08 remains **NEEDS_USER_INPUT**: the owner must decide whether real
-  moderation capacity exists before any “actively moderated” wording ships.
-- Account items stay `WAITING_FOR_USER`; automation stays `DEFERRED`; bulk
-  job→occupation mapping stays `PROPOSAL ONLY`; the 9 collector files are
-  untouched.
+
+## 8. Owner decision B-08 (2026-12-01) — explicitly UNMODERATED
+
+| Item | State after the decision |
+|---|---|
+| The four invites | unchanged; **informational only** (no join, no admin action, no third-party content read or modified) |
+| Public copy | states plainly, in EN and BN, that FIWFH does not moderate the groups and cannot read every message; no "moderated" claim anywhere |
+| `/report/` | remains the single intake route; the can/cannot table in §5 is unchanged |
+| Capacity required for "actively moderated" (§6, seven conditions) | **not satisfied and not waived** — any future claim needs a new owner decision plus all seven |
+| B-08 status | **RESOLVED (Option A)** — `BLOCKERS_AND_USER_INPUT.md`, `DECISION_LOG.md` |
+| Guards | `tests/community.test.mjs` (no moderation claim, invite hosts/paths) and `tests/governance-docs.test.mjs` (B-08 RESOLVED, seven conditions still listed) |
+
+Account items stay `WAITING_FOR_USER`; automation stays `DEFERRED`; bulk
+job→occupation mapping stays `PROPOSAL ONLY`; the 9 collector files remain
+untouched and untracked by decision B-02.

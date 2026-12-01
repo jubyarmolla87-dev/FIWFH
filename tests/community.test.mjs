@@ -153,14 +153,45 @@ test('every channel field is genuinely bilingual', () => {
   }
 });
 
-test('public moderation copy never claims active moderation', () => {
+test('public moderation copy states the groups are unmoderated and claims nothing', () => {
   assert.equal(t('en', 'community.moderationTitle'), 'Reporting a problem');
   const en = t('en', 'community.moderationText');
   const bn = t('bn', 'community.moderationText');
+
+  // Owner decision B-08 = Option A (2026-12-01): explicit, not implied.
+  assert.match(en, /does not moderate/i);
+  assert.match(bn, /মডারেট করে না/);
   assert.doesNotMatch(en, /actively moderated|24\/7|we moderate|moderation team/i);
-  assert.match(en, /report/i);
+  // The old sentence implied FIWFH reads *some* messages; it must not return.
+  assert.doesNotMatch(en, /cannot read every message in a third-party group/i);
   assert.match(en, /report page|email/i);
+  assert.match(bn, /রিপোর্ট পেজ|ইমেইল/);
   assert.ok(BENGALI.test(bn), 'Bengali moderation copy must be Bengali');
+});
+
+test('no community string claims moderation, vetting or a reply inside the groups', () => {
+  const texts = [
+    t('en', 'community.moderationTitle'),
+    t('bn', 'community.moderationTitle'),
+    t('en', 'community.moderationText'),
+    t('bn', 'community.moderationText'),
+    t('en', 'community.rulesTitle'),
+    t('bn', 'community.rulesTitle'),
+  ];
+  for (const channel of COMMUNITY_CHANNELS) {
+    texts.push(
+      channel.nameEn, channel.nameBn,
+      channel.descriptionEn, channel.descriptionBn,
+      ...channel.purposeEn, ...channel.purposeBn,
+    );
+  }
+  for (const text of texts) {
+    assert.doesNotMatch(
+      text,
+      /actively moderated|24\/7|we moderate|moderation team|vetted group|moderated group|we will remove|reviewed daily/i,
+      text,
+    );
+  }
 });
 
 test('community view has no stale "before the group opens" copy', () => {

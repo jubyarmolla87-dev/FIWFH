@@ -22,7 +22,7 @@ share with an OpenCode session*, *what must stay secret*, and *how to verify*.
 |---|---|---|---|
 | 1 | B-02 — the 9 collector files | — (resolved: kept untracked) | RESOLVED |
 | 2 | B-11 (resolved) + B-05 — logout retest on the current build | nothing for B-11; report the B-05 logout outcome | RESOLVED / WAITING_FOR_USER |
-| 3 | B-08 — community moderation | name the capacity, or say "unmoderated" | NEEDS_USER_INPUT |
+| 3 | B-08 — community moderation | — (resolved: explicitly unmoderated) | RESOLVED |
 | 4 | B-10 — dependency phases P0–P4 | approve one phase at a time | WAITING_FOR_USER |
 | 5 | B-03 / B-04 — account persistence | enable Firestore + test on a second device | WAITING_FOR_USER |
 | 6 | B-06 — GA4 realtime and privacy | observe and confirm | WAITING_FOR_USER |
@@ -39,8 +39,8 @@ executed or deleted; automation stays `DEFERRED`.
 **What that means.** These files are a complete, tested job-collection foundation
 (dry-run only) that is deliberately **not in the repository**:
 
-- `npm test` reports **233** on this machine but **224** in a clean clone
-  (`CLEAN_CLONE_VERIFICATION.md`: four measurements, 216 → 219 → 223 → 224).
+- `npm test` reports **235** on this machine but **226** in a clean clone
+  (`CLEAN_CLONE_VERIFICATION.md`: five measurements, 216 → 219 → 223 → 224 → 226).
 - Anyone cloning the repo, or any CI run, cannot see or run them.
 - They are the evidence base for `AUTOMATION_ARCHITECTURE_PROPOSAL.md`, so that
   proposal references files that do not exist in `main`.
@@ -70,7 +70,7 @@ Neither is authorised by the current decision.
 **Keep secret:** nothing in this section is secret.
 
 **Verify.** `git status --short` should list exactly the same 9 untracked entries
-and nothing staged; `npm test` reports 233 here and 224 in a clean clone.
+and nothing staged; `npm test` reports 235 here and 226 in a clean clone.
 
 ---
 
@@ -109,40 +109,49 @@ keeps the wording honest (`tests/governance-docs.test.mjs` pins the corrected li
 
 ---
 
-## 3. B-08 — community moderation responsibility
+## 3. B-08 — community moderation (resolved: explicitly unmoderated)
 
-**Why it matters.** `/community/` links to four owner-supplied channels (Telegram
-channel, Telegram group, WhatsApp channel, WhatsApp community). The page currently
-says FIWFH **cannot read every message** in a third-party group. That is honest,
-but it means the page must not be described as "moderated" anywhere — and today
-nobody is named as responsible for scams posted there. Job seekers are the people
-who get hurt.
+**Status.** **Resolved by owner decision B-08 = Option A (2026-12-01): the
+community is explicitly UNMODERATED.** Nothing was joined, removed or changed in
+the groups, and no admin action was taken.
 
-**Where.** Wherever the four channels are administered:
-Telegram group/channel admin settings, WhatsApp channel/community admin settings.
-The public page is `https://fiwfh.vercel.app/community/`.
+**What that means.**
 
-**Steps — choose exactly one**
+- The four owner-supplied invites (Telegram channel, Telegram group, WhatsApp
+  channel, WhatsApp community) stay exactly as they are and are **informational
+  links only**.
+- FIWFH does **not** moderate, vet or respond inside the third-party groups, and
+  no public string may say or imply that it does. The public sentence now reads
+  plainly that FIWFH does not moderate the groups, in English and Bengali.
+- `/report/` remains the **single** intake route. What FIWFH can and cannot act on
+  (listing corrections vs. a group post vs. a crime in progress) is unchanged and
+  recorded in `COMMUNITY_MODERATION_OWNER_REVIEW.md` §5.
+- The **seven conditions** in §6 of that document remain the evidence
+  requirements for **any** future "actively moderated" wording. This decision does
+  not satisfy or waive them.
 
-- **Option U — unmoderated, stated plainly.** Say: *"B-08: unmoderated."* The
-  agent keeps the current honest wording and records the decision. Nothing else
-  changes.
-- **Option M — actively moderated.** You must supply, in writing: a **named
-  moderator** (a role or handle, not a personal phone number), a **response
-  window** (e.g. "within 48 hours"), confirmation that the moderator holds
-  **admin rights** in all four channels, where **reports go** (`/report/` is the
-  site route), and a **report log** location. Only then may the page say
-  "moderated".
-- **Option X — close the channels.** Removal is a destructive, externally visible
-  step; the agent will confirm once, then remove links and keep the page honest.
+**Where.** `https://fiwfh.vercel.app/community/` — nothing to click.
 
-**Share with OpenCode:** the option, the role names, the response window.
+**If you ever change it** (this needs a **new** decision, not a default):
+
+- **Claim active moderation.** You must supply, in writing, all seven conditions:
+  a named responsible role, a response window you can meet, admin rights for at
+  least two people on each platform, one intake path plus a report log, the
+  escalation path, the written rule set, and a review date. Only then may the
+  page say "moderated".
+- **Close a channel.** Removal is destructive and externally visible; the agent
+  would confirm once, then remove the link and keep the page honest.
+
+Neither is authorised by the current decision.
+
+**Share with OpenCode:** the option letter only.
 **Keep secret:** moderators' personal phone numbers, email addresses, passwords,
 admin recovery codes.
 
-**Verify.** `https://fiwfh.vercel.app/community/` shows no "actively moderated"
-claim unless Option M was supplied with all five facts; `npm test` includes
-`tests/community.test.mjs`, which fails on an unverified moderation claim.
+**Verify.** `tests/community.test.mjs` fails if any public string claims active
+moderation or implies FIWFH reads the groups' messages, and if an invite URL
+leaves the allowlist; `tests/governance-docs.test.mjs` pins that B-08 stays
+RESOLVED (Option A) and that the seven conditions are still listed.
 
 ---
 

@@ -1009,7 +1009,7 @@ const D = {
   'community.rulesTitle': ['কমিউনিটি নিয়ম', 'Community rules'],
   'community.safetyTitle': ['নিরাপত্তা ও প্রতারণা সতর্কতা', 'Safety and scam awareness'],
   'community.moderationTitle': ['সমস্যা জানানো', 'Reporting a problem'],
-  'community.moderationText': ['তৃতীয় পক্ষের গ্রুপের প্রতিটি বার্তা FIWFH পড়তে পারে না। নিয়ম ভাঙা পোস্ট রিপোর্ট পেজ বা ইমেইলে জানান। FIWFH কোনো ফি নেয় না এবং কোনো চাকরি বা ভিসার গ্যারান্টি দেয় না।', 'FIWFH cannot read every message in a third-party group. Report rule-breaking posts through the Report page or email. FIWFH never charges a fee and gives no job or visa guarantee.'],
+  'community.moderationText': ['তৃতীয় পক্ষের Telegram বা WhatsApp গ্রুপ FIWFH মডারেট করে না এবং সেখানে পোস্ট করা প্রতিটি বার্তা FIWFH পড়তে পারে না। নিয়ম ভাঙা পোস্ট রিপোর্ট পেজ বা ইমেইলে জানান। FIWFH কোনো ফি নেয় না এবং কোনো চাকরি বা ভিসার গ্যারান্টি দেয় না।', 'FIWFH does not moderate the third-party Telegram or WhatsApp groups and cannot read every message posted there. Report rule-breaking posts through the Report page or email. FIWFH never charges a fee and gives no job or visa guarantee.'],
 } satisfies Record<string, [string, string]>;
 
 export type UIKey = keyof typeof D;

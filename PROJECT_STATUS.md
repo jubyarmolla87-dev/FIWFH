@@ -4,13 +4,14 @@
 > This file records the 2026-11-20 pre-owner completion pass (HEAD `ee75607`,
 > 397 pages, 145 tests, 68 job records). The current measured state lives in
 > `docs/project-execution/MASTER_EXECUTION_STATUS.md`: **28 publishable jobs out
-> of 82 records**, **321 pages**, **233 tests** (224 in tracked suites + 9 in the
+> of 82 records**, **321 pages**, **235 tests** (226 in tracked suites + 9 in the
 > untracked collector suite), **75,954 internal links**, 0 a11y findings. Where
 > this file and the status doc disagree, the status doc and a fresh command win.
 >
-> The Google sign-in statement below is **intentionally unchanged**. Whether it or
-> `AGENTS.md` is current is owner decision **B-11** — see
-> `FINAL_COMPLETION_STATUS_REPORT.md` §4.
+> The Google sign-in statement below is **intentionally unchanged** as the
+> 2026-11-20 record. It is **not** a live contradiction: owner decision **B-11**
+> resolved it as a time-based difference (the 2026-11-20 sign-in/logout test
+> predates the current auth code). See `FINAL_COMPLETION_STATUS_REPORT.md` §4.
 
 **Project:** FIWFH — Free International Work Finding Helper
 **Version:** local implementation at Git HEAD `ee75607` (no new commit); `package.json` still declares 3.1.0

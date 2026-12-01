@@ -21,7 +21,7 @@ summary, produced after Batches 01–13.
 | Pages built | **321** | `npm run build` |
 | Indexable in preview | 0 (all `noindex`) | `qa:a11y` |
 | Internal links checked | 75,954 across 321 HTML files | `npm run check:links` |
-| Unit tests | **233 / 233** (224 in tracked suites + 9 in the untracked collector suite) | `npm test` |
+| Unit tests | **235 / 235** (226 in tracked suites + 9 in the untracked collector suite) | `npm test` |
 | Astro/TS diagnostics | 148 files, 0 errors / 0 warnings / 0 hints | `npm run check` |
 | A11y + per-route SEO findings | 0 | `npm run qa:a11y` |
 | Static weight budget | 7 / 7 limits inside budget (38.33 MB total) | `npm run qa:budget` |
@@ -59,7 +59,7 @@ summary, produced after Batches 01–13.
 | "Responsive" | Chromium at 360/375/390/414/768/1024/1280/1440 + Firefox/WebKit renders | no physical phone/tablet matrix; one Android device for auth only |
 | "Performant" | static weight budget + one cold-load sample | no LCP/CLS/INP, no throttling, no Lighthouse/CrUX field data |
 | "Secure" | secret scan, rules review, header review, dependency classification | not a penetration test, not a certification, CSP still allows `'unsafe-inline'` |
-| "Community ready" | 4 links open, invited-host+path validation, honest copy | moderation capacity is **not** decided (B-08) |
+| "Community ready" | 4 links open, invited-host+path validation, honest unmoderated copy (B-08 Option A, 2026-12-01) | moderation capacity is **not** claimed; "actively moderated" would need all seven conditions in `COMMUNITY_MODERATION_OWNER_REVIEW.md` §6 |
 | "Job data current" | every published job carries a `lastVerifiedAt` inside its review window | sources are re-opened manually; no automated verification exists |
 
 ## 4. NOT VERIFIED (cannot be claimed from this repository)
@@ -115,8 +115,8 @@ open for **logout on the current build** only: the recorded logout evidence is t
 | 2 | Run one authenticated session on a second device/browser | B-03, B-04 |
 | 3 | Re-test **logout** on the current build (sign-in already has a 2026-11-29 record) | B-05 |
 | 4 | Open GA4 Realtime and confirm privacy defaults | B-06 |
-| 5 | ~~Decide the 9 collector files~~ — **done**, B-02 = keep untracked (2026-12-01) | committed repo stays 224 tests; working tree 233 because of the 9 untracked tests |
-| 6 | Decide moderation capacity, or explicitly state "unmoderated" | B-08 |
+| 5 | ~~Decide the 9 collector files~~ — **done**, B-02 = keep untracked (2026-12-01) | committed repo 224 at that commit (226 after Batch 18 added two guards); working tree adds the 9 untracked tests |
+| 6 | ~~Decide moderation capacity~~ — **done**, B-08 = explicitly unmoderated (2026-12-01) | invites stay informational; no "moderated" claim; the seven §6 conditions still gate any future claim |
 | 7 | Approve or reject automation Option A (`AUTOMATION_ARCHITECTURE_PROPOSAL.md` §5) | B-07 |
 | 8 | Approve dependency phases P0–P4 one at a time | dependency risk |
 | 9 | Restrict the Firebase web API key to production referrers in Google Cloud | S-1 |

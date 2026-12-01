@@ -119,7 +119,16 @@ test('the automation proposal is explicitly inactive', () => {
 
   const status = read('docs/project-execution/MASTER_EXECUTION_STATUS.md');
   assert.match(status, /DEFERRED/);
-  assert.match(status, /committed repository runs 224, not 233/);
+  // The committed count must always be exactly 9 below the working-tree count,
+  // because the 9 untracked collector tests only run on this machine.
+  const delta = status.match(/committed repository runs (\d+), not (\d+)\./);
+  assert.ok(delta, 'the committed-vs-working-tree test count sentence is missing');
+  assert.equal(
+    Number(delta[2]) - Number(delta[1]),
+    9,
+    `${delta[1]} committed vs ${delta[2]} working tree is not a delta of 9`,
+  );
+  assert.equal(Number(delta[1]), Number(delta[2]) - 9);
 });
 
 test('the final report keeps the project open while owner items remain', () => {
@@ -224,6 +233,40 @@ test('decision A corrects only the non-historical OAuth sentence in AGENTS.md', 
   assert.doesNotMatch(bullet, /certified|fully verified/i);
 });
 
+test('B-08 is recorded as resolved (option A: unmoderated) and the seven conditions survive', () => {
+  const blockers = read('docs/project-execution/BLOCKERS_AND_USER_INPUT.md');
+  assert.match(blockers, /B-08[\s\S]{0,400}RESOLVED \(owner decision A/);
+  assert.match(blockers, /B-08[\s\S]{0,400}explicitly UNMODERATED/);
+  assert.match(blockers, /seven conditions/);
+  assert.match(blockers, /neither satisfies nor waives/);
+
+  const review = read('docs/project-execution/COMMUNITY_MODERATION_OWNER_REVIEW.md');
+  assert.match(review, /RESOLVED — Option A \(2026-12-01\)/);
+  assert.doesNotMatch(review, /NEEDS_USER_INPUT/);
+  // All seven evidence conditions must stay listed, verbatim enough to be checked.
+  for (const condition of [
+    'A named responsible person',
+    'A stated response window',
+    'Admin or moderator rights',
+    'A single intake path',
+    'A published escalation path',
+    'A written rule set',
+    'A review date',
+  ]) {
+    assert.ok(review.includes(condition), `missing moderation condition: ${condition}`);
+  }
+  // The can/cannot table and the single report route are unchanged.
+  assert.match(review, /single intake route/i);
+  assert.match(review, /read every message, remove content without admin rights/i);
+
+  const log = read('docs/project-execution/DECISION_LOG.md');
+  assert.match(log, /Batch 18[\s\S]{0,400}Option A/);
+  assert.match(log, /UNMODERATED/);
+
+  const status = read('docs/project-execution/MASTER_EXECUTION_STATUS.md');
+  assert.match(status, /B-08[\s\S]{0,300}explicitly UNMODERATED/);
+});
+
 test('the next exact action is owner decisions, not fabricated expansion of evidence-blocked pages', () => {
   const doc = read('docs/project-execution/MASTER_EXECUTION_STATUS.md');
   const start = doc.indexOf('## Next exact action');
@@ -252,7 +295,8 @@ test('the owner decision summary is one page, ordered and links the runbook', ()
   assert.match(doc, /no new claims/i);
   assert.match(doc, /EVIDENCE-BLOCKED/);
   assert.match(doc, /Not a completion claim/i);
-  // B-02 is applied: the summary marks it resolved and names B-08 as next.
+  // B-02 is applied: the summary marks it resolved and names B-10 as next.
   assert.match(doc, /B-02 resolved: kept untracked/);
-  assert.match(doc, /Next open decision: B-08/);
+  assert.match(doc, /B-08 resolved: unmoderated/);
+  assert.match(doc, /Next open decision: B-10/);
 });

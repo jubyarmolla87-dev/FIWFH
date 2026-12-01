@@ -4,7 +4,7 @@
 > describe that day, not today.** Examples that are no longer current:
 > `qa:interaction` 60/60, "75 → 80", "68 jobs", the 2026-11-30 test totals.
 > Current measured state: `MASTER_EXECUTION_STATUS.md` — 28 publishable jobs of
-> 82 records, 321 pages, 233 tests (224 tracked + 9 untracked collector tests).
+> 82 records, 321 pages, 235 tests (226 tracked + 9 untracked collector tests).
 > Older entries are **not** rewritten to match the current build.
 >
 > The sign-in / logout entries below are left exactly as recorded. B-11 was
@@ -31,6 +31,7 @@
 | 2026-12-01 | Batch 15: classify B-11 as time-based, not a factual contradiction, and narrow B-05 to a current-build logout re-test | The historical `AGENTS.md` snapshot is correctly labelled; no new verification was run | `AGENTS.md` text untouched at that point; `PROJECT_STATUS.md` line 45 (2026-11-20) read as superseding the v3.0.0 snapshot; B-11 stayed `NEEDS_USER_INPUT` because a second copy of the sentence sits outside the historical section (line 145); B-05 logout evidence is from 2026-11-20, before `c9ee934` |
 | 2026-12-01 | Batch 16: **owner decision A** applied — the current fact is that Google sign-in works on the current auth code (2026-11-29 Android record); the 2026-11-20 "sign-in and logout" record predates `c9ee934` and is historical; B-11 resolved as a time-based classification | Owner supplied OPTION A explicitly | `AGENTS.md` line 145 (the non-historical copy) now carries the current-state note; the v3.0.0 snapshot is untouched; B-05 stays `WAITING_FOR_USER` for a current-build logout retest; no new verification run and no account touched |
 | 2026-12-01 | Batch 17: **owner decision B-02 = Option A applied** — keep the 9 collector/automation files on disk but untracked; no activation, no schedule, no merge | Owner supplied OPTION A explicitly | 0 stages and 0 commits touching those files; `.github/workflows/collect-jobs.yml` stays untracked so no daily run exists; committed repository runs **224** tests, the working tree shows 233 only because the 9 untracked collector tests run here; automation remains DEFERRED and a future ingestion feature needs a new owner decision |
+| 2026-12-01 | Batch 18: **owner decision B-08 = Option A applied** — the community is **explicitly UNMODERATED**; the four owner-supplied invites stay as they are, informational only; `/report/` remains the single intake route | Owner supplied OPTION A explicitly | No invite URL, `src/data/community.ts` entry or honest page copy changed; only the moderation sentence in `src/i18n/ui.ts` was replaced (EN + BN) because "cannot read every message" implied partial reading — it now states plainly that FIWFH does not moderate the groups. The seven conditions in `COMMUNITY_MODERATION_OWNER_REVIEW.md` §6 are untouched and still required for any future "actively moderated" claim. No group joined, no admin action, no third-party content read or modified |
 
 ## Pending owner decisions
 - Which first job re-verification batch (10–15 records) to prioritize.

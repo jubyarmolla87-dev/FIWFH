@@ -31,7 +31,7 @@
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
 - HEAD `4b11e75` (Batches 11–17 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 233/233 (224 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
-- Open owner items: **B-08** (moderation) is the next decision; **B-05** (logout on the current build), account persistence (B-03/B-04) and GA4 (B-06) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 224 tests, working tree 233.
+- Open owner items: **B-10** (dependency phases) is the next decision; **B-05** (logout on the current build), account persistence (B-03/B-04) and GA4 (B-06) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 224 tests, working tree 233; B-08 is **resolved as explicitly unmoderated**.
 
 ## Batch 11 checkpoint (security, rollback, performance budget, doc hygiene)
 - Read-only security audit: `SECURITY_AUDIT_2026_12.md`. No private key, service account or token in tracked files; `.env` never committed; `.env.local` is local-only (`VERCEL_OIDC_TOKEN`). `npm audit`: 24 advisories (2 critical / 7 high / 14 moderate / 1 low) — all fixes are major upgrades, none applied in a read-only batch.
@@ -53,12 +53,12 @@
 - `AUTOMATION_ARCHITECTURE_PROPOSAL.md`: compares scheduled static rebuild (A), Firestore delivery (B) and a separate ingestion service (C). Recommends A with the human-merge gate; rejects B (would add a runtime data plane and a service-account key); C only if ingestion must leave GitHub. Confirms the existing gates: `humanApproved`, evidence-only claims, provider-id → URL → strict-text dedupe, deadline + 7-day review window, `pending-closure` keeps a listing public. **Nothing activated**; the workflow file stays untracked and unmerged.
 - `FINAL_COMPLETION_STATUS_REPORT.md`: VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER, a definition of done, and an explicit "the project is not complete". Records a documentation conflict about real Google sign-in (`PROJECT_STATUS.md` + `DECISION_LOG.md` say verified; `AGENTS.md` says untested) without picking a winner.
 - `tests/governance-docs.test.mjs` (4 tests) pins: no upgrade applied, package majors unchanged, proposal still inactive, final report still open and still free of unnegated certification claims.
-- Test-count honesty: `npm test` = 233, of which **9 come from the untracked collector suite**; the committed repository runs 224. `CLEAN_CLONE_VERIFICATION.md` measured 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5` and 224 vs 233 at the Batch 16 commit. Close this with the B-02 decision.
+- Test-count honesty: `npm test` = 235, of which **9 come from the untracked collector suite**; the committed repository runs 226. `CLEAN_CLONE_VERIFICATION.md` measured 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5` and 224 vs 233 at the Batch 16 commit. Close this with the B-02 decision.
 
 ## Batch 14 checkpoint (owner runbook, historical banners, clean-clone proof)
 - Historical banners added to `PROJECT_STATUS.md` and `DECISION_LOG.md`; both now name `MASTER_EXECUTION_STATUS.md` as current and list the stale numbers (68 jobs, 397/323 pages, 145/209 tests). **No sign-in claim was edited**; B-11 remains `NEEDS_USER_INPUT`.
 - Clean-clone proof: `git archive` of `b365003` into a temp dir, `npm ci`, `npm test` → **216/216, 0 failed**, with no `src/lib/collect/`, no `job-collection.test.mjs`, no collector scripts. Working tree was 225, so the 9-test delta is fully explained. `npm ci` needed a second attempt (install-script approval prompt) and reported `EBADENGINE` for `superstatic` on Node 26 — both recorded in `CLEAN_CLONE_VERIFICATION.md`. The temp copy was deleted; the collector files were never touched (B-02 stays open).
-- `OWNER_ACTION_RUNBOOK.md`: one section per blocker — B-02 collectors, B-11/B-05 sign-in record and logout retest, B-08 moderation (three explicit options), B-10 dependency phases P0–P4, B-03/B-04 persistence, B-06 GA4, plus B-07 automation and S-1 API-key restriction. Each has why / URL / steps / shareable / keep-secret / verify. No password, token or key appears in the file (test-enforced).
+- `OWNER_ACTION_RUNBOOK.md`: one section per blocker — B-02 collectors, B-11/B-05 sign-in record and logout retest, B-08 moderation (resolved: explicitly unmoderated), B-10 dependency phases P0–P4, B-03/B-04 persistence, B-06 GA4, plus B-07 automation and S-1 API-key restriction. Each has why / URL / steps / shareable / keep-secret / verify. No password, token or key appears in the file (test-enforced).
 - Gates after the change: check 148 files 0/0/0, tests 228/228, build 321 pages, links 75,954, a11y 0, budget 7/7.
 - Docs + tests only; `src/` unchanged, so the deployed site is unchanged by this batch.
 
@@ -81,11 +81,18 @@
 ## Batch 17 checkpoint (owner decision B-02 = Option A: keep untracked)
 - **Decision applied**: the 9 collector/automation files stay **on disk and untracked**. Nothing was staged, committed, merged, scheduled, executed or deleted. `.github/workflows/collect-jobs.yml` remains untracked, so **no daily run exists**.
 - The 9 git-status entries (10 files inside the two directories): `.github/workflows/collect-jobs.yml`, `FIWFH_MASTER_PLAN_IMPLEMENTATION_AUDIT.txt`, `docs/JOB_COLLECTION.md`, `scripts/collect-jobs.mjs`, `scripts/inventory-job-sources.mjs`, `src/data/job-sources.ts`, `src/lib/collect/` (7 files), `src/lib/collectors/` (3 files), `tests/job-collection.test.mjs`.
-- **Test counts, stated the same way everywhere:** committed repository = **224**; this working tree = **233** because the 9 untracked collector tests run here. `CLEAN_CLONE_VERIFICATION.md` remains the authority (four measurements: 216 → 219 → 223 → 224). 233 is never clean-clone truth.
+- **Test counts, stated the same way everywhere:** committed repository = **226** (after Batch 18 added two guards); this working tree = **235** because the 9 untracked collector tests run here. `CLEAN_CLONE_VERIFICATION.md` remains the authority (four measurements: 216 → 219 → 223 → 224). 233 is never clean-clone truth.
 - Keeping them untracked is a **deliberate owner choice**, not an oversight. Automation stays `DEFERRED`; a future ingestion/automation feature needs a **new** owner decision and this one authorises no activation, publishing or daily run.
-- Next open owner decision: **B-08** (community moderation), then B-10, then the account sessions (B-03/04/06); B-05 logout retest runs whenever the owner next signs out and in.
-- No `src/`, `public/` or config change. Gates: tests 233/233 (224 tracked + 9 untracked), check 0/0/0, build 321 pages, links 75,954, a11y 0, budget 7/7.
+- Next open owner decision: **B-10** (dependency phases), then the account sessions (B-03/04/06); B-05 logout retest runs whenever the owner next signs out and in.
+- No `src/`, `public/` or config change. Gates: tests 233/233 at the time (224 tracked + 9 untracked), check 0/0/0, build 321 pages, links 75,954, a11y 0, budget 7/7.
 - Method note: the new B-02 guard runs `git ls-files`, which a `git archive` extraction cannot do (no `.git`). It therefore skips that one assertion outside a work tree and keeps every wording assertion; `CLEAN_CLONE_VERIFICATION.md` §2d records it. The guard also asserts the 9 paths exist on disk, so it cannot pass vacuously.
+
+## Batch 18 checkpoint (owner decision B-08 = Option A: explicitly unmoderated)
+- **Decision applied**: the community is **explicitly UNMODERATED**. The four owner-supplied invite URLs and `src/data/community.ts` are byte-identical; no group was joined, no admin action taken, no third-party content read or modified.
+- **One honest-copy correction**, EN + BN in `src/i18n/ui.ts`: the old sentence "FIWFH cannot read every message in a third-party group" implied partial reading, so it now states that FIWFH **does not moderate** the Telegram/WhatsApp groups and cannot read every message. `/report/` stays the single intake route; the §5 can/cannot table is unchanged.
+- The **seven conditions** in `COMMUNITY_MODERATION_OWNER_REVIEW.md` §6 are untouched and are still the requirement for **any** future "actively moderated" wording. New §8 records the decision state.
+- Guards: `tests/community.test.mjs` pins that no public string claims active moderation or implies FIWFH reads group messages; `tests/governance-docs.test.mjs` pins B-08 RESOLVED (Option A), the seven conditions, and that no collector file is tracked.
+- Next open owner decision: **B-10** (dependency phases).
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.
@@ -118,4 +125,4 @@
 
 ## Next exact action
 1. If user says continue: next independent approved gap (remaining discovery work / owner-assisted account persistence) in a small verified batch.
-2. Never restore stale jobs without evidence (see `ROLLBACK_AND_ARCHITECTURE.md`); never activate automation; never write bulk occupation mappings without approval; never claim active community moderation before B-08 is resolved; never claim security or accessibility certification.
+2. Never restore stale jobs without evidence (see `ROLLBACK_AND_ARCHITECTURE.md`); never activate automation; never write bulk occupation mappings without approval; never claim active community moderation (B-08 is resolved as explicitly unmoderated; any "actively moderated" wording needs a new decision plus all seven conditions in `COMMUNITY_MODERATION_OWNER_REVIEW.md` §6); never claim security or accessibility certification.
