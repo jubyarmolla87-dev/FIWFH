@@ -15,6 +15,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 - `qa:a11y` 0 findings (323 pages, preview and launch) · `qa:welcome` 49/49 · `qa:interaction` 80/80 · `qa:account` 256/256 · `qa:visual` 190 renders · `check:links` 323 HTML / 76,466 links
 - `qa:live` against production: 34/34
 - Production `https://fiwfh.vercel.app/` HTTP 200, 29 verified jobs live
+- Batch 09 release: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; live `/regions/` serves the `<h2>` cards and `qa:live` 34/34
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 29 currently publishable after evidence review
 
