@@ -1,0 +1,35 @@
+# FIWFH — Final Owner Decision Summary
+
+**Date:** 2026-12-01 · **Audited HEAD:** `c653698` · **Status:** one page, no new claims.
+Everything the repository can verify is green: 321 pages, 232 unit tests,
+75,954 internal links, 0 accessibility/SEO findings, 7/7 weight limits, live 34/34.
+What is left is **your decision**, not missing code. Full steps, URLs and
+share/secret rules: `OWNER_ACTION_RUNBOOK.md`.
+
+| # | Decision | Reply with | If you do nothing | Runbook |
+|---|---|---|---|---|
+| 1 | The 9 untracked collector files (dry-run only) | *"B-02: keep"* / *"commit"* / *"remove"* | they stay local; `npm test` stays 232 here, 223 on a clean clone | §1 |
+| 2 | The sign-in record, and a logout re-test on the current build | one sentence: which sign-in/logout test actually happened | B-11 stays open; the historical v3.0.0 snapshot stays untouched | §2 |
+| 3 | Community moderation capacity | *"B-08: unmoderated"* or the five moderated facts (named role, response window, admin rights, report route, report log) | the page keeps honest "we cannot read every message" wording; no "moderated" claim | §3 |
+| 4 | Dependency phases P0–P4 (24 vulnerable packages) | *"B-10: approve P0"* … *"P4"* or *"hold"* | nothing is upgraded; the audit stays documented | §4 |
+| 5 | Cross-device account persistence (B-03/B-04) | approve enabling Firestore, then test on a second device | data stays browser-local; no sync is claimed | §5 |
+| 6 | GA4 realtime and privacy (B-06) | confirm what Realtime shows | analytics stays "deployed", not "verified" | §6 |
+| 7 | Automation activation (B-07) | *"approve automation Option A"* or *"keep deferred"* | no schedule, no writes, workflow unmerged | §7 |
+| 8 | Firebase web API key restriction (S-1) | *"S-1: restricted"* | the key stays unrestricted; recorded as open | §7 |
+
+**Order that unblocks the most:** 1 → 2 → 3 → 4 → 5/6.
+
+### Not waiting on you
+
+- Phase 1 (occupations, subsectors, extra country profiles), the guides/skills
+  coverage gaps and occupation aliases are **EVIDENCE-BLOCKED** — `PHASE1_REGISTRY_AUDIT.md`
+  and `PHASE_GUIDES_SEARCH_AUDIT.md` show no verified evidence exists in the repo.
+  They will not be filled with invented pages.
+- The gates are green and no `src/` change has happened since `68cc6f1`, so the
+  deployed site is unchanged by the recent documentation batches.
+
+### What this file is not
+
+Not a completion claim, not a security or accessibility certification, and not a
+request to approve anything by default. Every row above stays open until you say
+otherwise, and "hold everything" is a valid answer (`OWNER_ACTION_RUNBOOK.md` §8).

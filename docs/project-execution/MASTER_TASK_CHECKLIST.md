@@ -35,6 +35,10 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 28 | Historical banners on stale status docs | VERIFIED | Batch 14: `PROJECT_STATUS.md` and `DECISION_LOG.md` now open with a historical banner pointing at `MASTER_EXECUTION_STATUS.md`; the sign-in claim text is untouched (B-11 stays owner) |
 | 29 | Clean-clone test count | VERIFIED | Batch 14: `CLEAN_CLONE_VERIFICATION.md` — `git archive` of `b365003` + `npm ci` + `npm test` → **216/216** with no collector files; working tree was 225, delta = the 9 untracked tests |
 | 30 | Owner action runbook | VERIFIED | Batch 14: `OWNER_ACTION_RUNBOOK.md` — one section per open blocker, with why / URL / steps / shareable / secret / verify; test-checked for missing sections and credential-shaped strings |
+| 31 | B-11 classified as time-based | VERIFIED | Batch 15: historical `AGENTS.md` v3.0.0 snapshot (lines 246–250 / bullet 285–286) marked correctly historical in `BLOCKERS_AND_USER_INPUT.md` and `DECISION_LOG.md`; the non-historical duplicate at line 145 keeps B-11 `NEEDS_USER_INPUT`; no `AGENTS.md` text edited and no new verification claimed |
+| 32 | B-05 narrowed to a current-build logout retest | VERIFIED | Batch 15: recorded logout evidence is the 2026-11-20 test, before `c9ee934` (2026-11-29); sign-in has a 2026-11-29 record on the current auth code |
+| 33 | "Next exact action" corrected | VERIFIED | Batch 15: `MASTER_EXECUTION_STATUS.md` now states Phase 1/3/4 coverage is EVIDENCE-BLOCKED per `PHASE1_REGISTRY_AUDIT.md` and `PHASE_GUIDES_SEARCH_AUDIT.md`, and lists the owner decisions in order |
+| 34 | One-page owner decision summary | VERIFIED | Batch 15: `FINAL_OWNER_DECISION_SUMMARY.md` — 8 ordered decisions, runbook section links, defaults if nothing is chosen, no new product claim |
 
 ## Priority (owner's master prompt)
 1 automation pending fix → 2 state/regression/data integrity → 3 account persistence → 4 job re-verification → 5 global data → 6 discovery → 7 search → 8 guides → 9 community → 10 SEO/QA → 11 docs/security → 12 approved automation architecture.

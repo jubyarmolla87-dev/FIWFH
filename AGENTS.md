@@ -480,7 +480,7 @@ architecture, the public URLs or the Google-only sign-in policy.
   secret, and how to verify. No credential is stored in it.
 - `docs/project-execution/CLEAN_CLONE_VERIFICATION.md` — measured proof that the
   committed repository passes **216/216** without the 9 untracked collector tests
-  (working tree: 228 = 219 tracked + 9 untracked).
+  (working tree: 232 = 223 tracked + 9 untracked).
 - `docs/reports/FIWFH-v3.0.0-final-report.md` — the 3.0.0 release record (Bengali):
   what was built, what was verified, what is still open.
 - `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,

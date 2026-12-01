@@ -4,7 +4,7 @@
 
 | Check | Result | Note |
 |---|---|---|
-| `npm test` | PASS 228/228 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. 9 of the 228 live in the untracked collector suite; the committed repository runs 219 (`CLEAN_CLONE_VERIFICATION.md`: clean clone 216 vs working tree 225 at `b365003`) |
+| `npm test` | PASS 232/232 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. 9 of the 232 live in the untracked collector suite; the committed repository runs 223 (`CLEAN_CLONE_VERIFICATION.md`: 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at the Batch 15 commit) |
 | `npm run check` | PASS 148 files, 0 errors / 0 warnings / 0 hints | |
 | `npm run build` | PASS 321 pages | Date-based job and occupation gates preserved |
 | `check:links` | PASS 321 HTML files, 75,954 internal links | |

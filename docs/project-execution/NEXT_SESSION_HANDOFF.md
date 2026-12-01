@@ -29,7 +29,7 @@
 
 ## Current checkpoint (2026-12-01)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
-- HEAD `c653698` (Batches 11–14 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 228/228 (219 tracked + 9 untracked collector), budget all rows within limits.
+- HEAD `c653698` (Batches 11–14 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 232/232 (223 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
 - Open owner items unchanged: account persistence/GA4 `WAITING_FOR_USER`; B-08 `NEEDS_USER_INPUT`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; 9 collector files untouched.
 
@@ -53,14 +53,22 @@
 - `AUTOMATION_ARCHITECTURE_PROPOSAL.md`: compares scheduled static rebuild (A), Firestore delivery (B) and a separate ingestion service (C). Recommends A with the human-merge gate; rejects B (would add a runtime data plane and a service-account key); C only if ingestion must leave GitHub. Confirms the existing gates: `humanApproved`, evidence-only claims, provider-id → URL → strict-text dedupe, deadline + 7-day review window, `pending-closure` keeps a listing public. **Nothing activated**; the workflow file stays untracked and unmerged.
 - `FINAL_COMPLETION_STATUS_REPORT.md`: VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER, a definition of done, and an explicit "the project is not complete". Records a documentation conflict about real Google sign-in (`PROJECT_STATUS.md` + `DECISION_LOG.md` say verified; `AGENTS.md` says untested) without picking a winner.
 - `tests/governance-docs.test.mjs` (4 tests) pins: no upgrade applied, package majors unchanged, proposal still inactive, final report still open and still free of unnegated certification claims.
-- Test-count honesty: `npm test` = 228, of which **9 come from the untracked collector suite**; the committed repository runs 219. `CLEAN_CLONE_VERIFICATION.md` measured 216 vs 225 at `b365003`. Close this with the B-02 decision.
+- Test-count honesty: `npm test` = 232, of which **9 come from the untracked collector suite**; the committed repository runs 223. `CLEAN_CLONE_VERIFICATION.md` measured 216 vs 225 at `b365003`, 219 vs 228 at `b561a59` and 223 vs 232 at the Batch 15 commit. Close this with the B-02 decision.
 
 ## Batch 14 checkpoint (owner runbook, historical banners, clean-clone proof)
 - Historical banners added to `PROJECT_STATUS.md` and `DECISION_LOG.md`; both now name `MASTER_EXECUTION_STATUS.md` as current and list the stale numbers (68 jobs, 397/323 pages, 145/209 tests). **No sign-in claim was edited**; B-11 remains `NEEDS_USER_INPUT`.
 - Clean-clone proof: `git archive` of `b365003` into a temp dir, `npm ci`, `npm test` → **216/216, 0 failed**, with no `src/lib/collect/`, no `job-collection.test.mjs`, no collector scripts. Working tree was 225, so the 9-test delta is fully explained. `npm ci` needed a second attempt (install-script approval prompt) and reported `EBADENGINE` for `superstatic` on Node 26 — both recorded in `CLEAN_CLONE_VERIFICATION.md`. The temp copy was deleted; the collector files were never touched (B-02 stays open).
 - `OWNER_ACTION_RUNBOOK.md`: one section per blocker — B-02 collectors, B-11/B-05 sign-in record and logout retest, B-08 moderation (three explicit options), B-10 dependency phases P0–P4, B-03/B-04 persistence, B-06 GA4, plus B-07 automation and S-1 API-key restriction. Each has why / URL / steps / shareable / keep-secret / verify. No password, token or key appears in the file (test-enforced).
-- Gates after the change: check 148 files 0/0/0, tests 228/228, build 321 pages, links 75,954, a11y 0, budget 7/7.
+- Gates after the change: check 148 files 0/0/0, tests 232/232, build 321 pages, links 75,954, a11y 0, budget 7/7.
 - Docs + tests only; `src/` unchanged, so the deployed site is unchanged by this batch.
+
+## Batch 15 checkpoint (false conflict closed, next action corrected)
+- **B-11 reclassified, not resolved by an agent.** `AGENTS.md`'s two "real OAuth is untested" sentences are not the same status: the one inside §"Verified state (2026-11-14, v3.0.0)" (heading lines 246–250, bullet 285–286) is historical and correctly labelled, and `PROJECT_STATUS.md` line 45 (2026-11-20) supersedes it. The duplicate at `AGENTS.md` line 145 (Community/Profile bullet) sits outside that snapshot and is the only real staleness — so B-11 remains `NEEDS_USER_INPUT`, and **no `AGENTS.md` text was edited and no verification was re-run**.
+- **B-05 narrowed** to a logout re-test on the current build. Sign-in has a 2026-11-29 real-Android record on the current auth code (`c9ee934`); the recorded **logout** evidence is the 2026-11-20 test, which predates `c9ee934`.
+- **"Next exact action" corrected.** Phase 1 (occupations/subsectors/profiles/aliases) and the Phase 3/4 coverage gaps are EVIDENCE-BLOCKED in `PHASE1_REGISTRY_AUDIT.md` and `PHASE_GUIDES_SEARCH_AUDIT.md`; the status file no longer proposes expanding them, and lists the owner decisions (B-02 → B-11/B-05 → B-08 → B-10 → B-03/04/06) instead.
+- **`FINAL_OWNER_DECISION_SUMMARY.md`** is the one-page, ordered decision list with runbook section links and the "if you do nothing" state for each.
+- `tests/governance-docs.test.mjs` grew 7 → 11 tests: the v3.0.0 snapshot sentence must survive, B-11 must stay classified time-based, the next action must not revert to "expand Phase 3/4/5", and the summary must stay linked to the runbook and free of completion claims.
+- Gates: check 148 files 0/0/0, tests 232/232, build 321 pages, links 75,954, a11y 0, budget 7/7. Docs + tests only; deployed site unchanged.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.

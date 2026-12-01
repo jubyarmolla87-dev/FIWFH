@@ -112,3 +112,52 @@ test('PROJECT_STATUS and DECISION_LOG carry a historical banner without rewritin
   // The original owner-tested sign-in sentence must survive untouched.
   assert.match(status, /Owner tested live sign-in and logout/);
 });
+
+test('the AGENTS.md historical snapshot keeps its v3.0.0 sign-in sentence', () => {
+  const agents = read('AGENTS.md');
+  const start = agents.indexOf('## Verified state (2026-11-14');
+  assert.ok(start > 0, 'historical snapshot heading missing');
+  const snapshot = agents.slice(start, start + 6000);
+  assert.match(snapshot, /Real OAuth is\s+\*{0,2}untested/);
+  assert.match(snapshot, /historical snapshot of v3\.0\.0/);
+});
+
+test('B-11 is recorded as a time-based classification, B-05 scoped to a current-build logout test', () => {
+  const blockers = read('docs/project-execution/BLOCKERS_AND_USER_INPUT.md');
+  assert.match(blockers, /B-11[\s\S]{0,400}time-based classification, not a factual contradiction/);
+  assert.match(blockers, /lines 246.250/);
+  assert.match(blockers, /line 145/);
+  assert.match(blockers, /B-05[\s\S]{0,700}current-build re-test/);
+  assert.match(blockers, /B-05[\s\S]{0,700}2026-11-20/);
+  const log = read('docs/project-execution/DECISION_LOG.md');
+  assert.match(log, /Batch 15[\s\S]{0,200}time-based/);
+});
+
+test('the next exact action is owner decisions, not fabricated expansion of evidence-blocked pages', () => {
+  const doc = read('docs/project-execution/MASTER_EXECUTION_STATUS.md');
+  const start = doc.indexOf('## Next exact action');
+  assert.ok(start > 0, 'Next exact action section missing');
+  const next = doc.slice(start, start + 2600);
+  assert.match(next, /EVIDENCE-BLOCKED/);
+  assert.match(next, /PHASE1_REGISTRY_AUDIT\.md/);
+  assert.match(next, /PHASE_GUIDES_SEARCH_AUDIT\.md/);
+  assert.match(next, /B-02/);
+  assert.match(next, /B-08/);
+  assert.match(next, /B-10/);
+  assert.match(next, /FINAL_OWNER_DECISION_SUMMARY\.md/);
+  assert.doesNotMatch(next, /Continue the next independent/i);
+});
+
+test('the owner decision summary is one page, ordered and links the runbook', () => {
+  const doc = read('docs/project-execution/FINAL_OWNER_DECISION_SUMMARY.md');
+  assert.match(doc, /OWNER_ACTION_RUNBOOK\.md/);
+  for (const id of ['B-02', 'B-11', 'B-08', 'B-10', 'B-03']) {
+    assert.ok(doc.includes(id), `missing decision: ${id}`);
+  }
+  for (const section of ['§1', '§2', '§3', '§4', '§5']) {
+    assert.ok(doc.includes(section), `missing runbook link: ${section}`);
+  }
+  assert.match(doc, /no new claims/i);
+  assert.match(doc, /EVIDENCE-BLOCKED/);
+  assert.match(doc, /Not a completion claim/i);
+});
