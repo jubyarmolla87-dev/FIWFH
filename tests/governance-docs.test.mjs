@@ -8,7 +8,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
@@ -27,6 +27,24 @@ const COLLECTOR_PATHS = [
   'src/lib/collectors/',
   'tests/job-collection.test.mjs',
 ];
+
+/**
+ * True only inside a real git work tree. A clean clone produced with
+ * `git archive` has no `.git`, so git-backed assertions must be skipped there
+ * instead of failing the suite.
+ */
+function hasGitWorkTree() {
+  try {
+    const out = execFileSync('git', ['rev-parse', '--is-inside-work-tree'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return out === 'true';
+  } catch {
+    return false;
+  }
+}
 
 test('dependency triage records every vulnerable package without applying a fix', () => {
   const doc = read('docs/project-execution/DEPENDENCY_TRIAGE.md');
@@ -72,11 +90,21 @@ test('the automation proposal is explicitly inactive', () => {
 
   // B-02 (owner decision A, 2026-12-01): keep untracked. No collector path may
   // become tracked, and no doc may describe automation as active.
-  const tracked = execFileSync('git', ['ls-files', '--', ...COLLECTOR_PATHS], {
-    cwd: ROOT,
-    encoding: 'utf8',
-  }).trim();
-  assert.equal(tracked, '', `collector paths must not be tracked: ${tracked}`);
+  //
+  // This assertion needs git metadata, which a `git archive` extraction (the
+  // clean-clone method recorded in CLEAN_CLONE_VERIFICATION.md) does not have.
+  // Skip only the tracked-file check there; every wording assertion still runs.
+  if (hasGitWorkTree()) {
+    // Prove the check is not vacuous: these paths really exist, untracked.
+    for (const p of COLLECTOR_PATHS) {
+      assert.ok(existsSync(path.join(ROOT, p)), `B-02 path is missing on disk: ${p}`);
+    }
+    const tracked = execFileSync('git', ['ls-files', '--', ...COLLECTOR_PATHS], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    }).trim();
+    assert.equal(tracked, '', `collector paths must not be tracked: ${tracked}`);
+  }
 
   const blockers = read('docs/project-execution/BLOCKERS_AND_USER_INPUT.md');
   assert.match(blockers, /B-02[\s\S]{0,500}RESOLVED \(owner decision A/);

@@ -81,6 +81,19 @@ decision A:
 
 224 = 233 − 9. The delta has not moved across four measurements.
 
+### 2d. Method note after Batch 17 (no count change)
+
+Batch 17 applied owner decision B-02 = Option A (collector files kept untracked) and
+changed no tracked test count, so the figures above still hold: **224** committed,
+**233** in this working tree.
+
+One honest limitation of this method, found while re-measuring: `git archive` writes
+**no `.git` directory**, so the new B-02 guard in `tests/governance-docs.test.mjs`
+skips its tracked-file assertion there. That assertion only proves anything inside a
+real work tree, which is where it runs. Every other B-02 assertion (RESOLVED status,
+the 9 exact paths, "no activation") still runs in both places. The skip is deliberate
+and documented, not silent.
+
 ## 3. `npm ci` observations (honest)
 
 - The first `npm ci` attempt exited **1** while npm 11 asked for install-script

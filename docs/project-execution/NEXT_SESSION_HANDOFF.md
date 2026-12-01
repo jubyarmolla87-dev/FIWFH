@@ -85,6 +85,7 @@
 - Keeping them untracked is a **deliberate owner choice**, not an oversight. Automation stays `DEFERRED`; a future ingestion/automation feature needs a **new** owner decision and this one authorises no activation, publishing or daily run.
 - Next open owner decision: **B-08** (community moderation), then B-10, then the account sessions (B-03/04/06); B-05 logout retest runs whenever the owner next signs out and in.
 - No `src/`, `public/` or config change. Gates: tests 233/233 (224 tracked + 9 untracked), check 0/0/0, build 321 pages, links 75,954, a11y 0, budget 7/7.
+- Method note: the new B-02 guard runs `git ls-files`, which a `git archive` extraction cannot do (no `.git`). It therefore skips that one assertion outside a work tree and keeps every wording assertion; `CLEAN_CLONE_VERIFICATION.md` §2d records it. The guard also asserts the 9 paths exist on disk, so it cannot pass vacuously.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.
