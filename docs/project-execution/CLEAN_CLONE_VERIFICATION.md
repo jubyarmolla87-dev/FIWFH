@@ -1,7 +1,7 @@
 # FIWFH — Clean-Clone Test Verification
 
 **Date:** 2026-12-01
-**Verified HEAD:** `b365003` (the commit this batch started from; application code unchanged since `68cc6f1`)
+**Verified HEAD:** `b365003` (first run, 216) and `b561a59` (second run, 219; application code unchanged since `68cc6f1`)
 **Environment:** Windows, Node **v26.13.0**, npm **11.20.0**
 **Purpose:** answer one question without touching the 9 untracked collector files —
 *what does `npm test` report for the repository as committed?*
@@ -44,8 +44,20 @@ Delta: **225 − 216 = 9**, exactly the number of tests in
 difference is fully explained and nothing else is missing.
 
 **Recorded conclusion:** the committed repository is self-contained at
-**216/216**. The 225 figure in the execution docs is only true on a machine where
-the untracked collector suite is present.
+**216/216** at `b365003`. The 225 figure in the execution docs is only true on a
+machine where the untracked collector suite is present.
+
+### 2a. Second measurement after Batch 14 (HEAD `b561a59`)
+
+Batch 14 added three tracked tests (`tests/governance-docs.test.mjs` 4 → 7). The
+same method was re-run against `b561a59`:
+
+| Check | Working tree | Clean clone of `b561a59` |
+|---|---|---|
+| `npm test` | 228 passed / 0 failed | **219 passed / 0 failed** |
+
+219 = 228 − 9, so the delta is still exactly the untracked collector suite and
+nothing else. Measured, not inferred.
 
 ## 3. `npm ci` observations (honest)
 
@@ -83,13 +95,8 @@ Both numbers are now recorded side by side:
 
 | Where | Count | Meaning |
 |---|---|---|
-| `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **228** (was 225 when this run was made) | working tree **with** the untracked collector suite |
-| this document | **216** at `b365003` | committed repository only, measured |
-
-Batch 14 adds three tracked tests in `tests/governance-docs.test.mjs` (4 → 7),
-so a clean clone of the Batch 14 commit is **219** by subtraction (228 − 9). That
-figure is arithmetic, not a second `git archive` run; the method and the 9-test
-delta are what this document establishes.
+| `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **228** | working tree **with** the untracked collector suite |
+| this document | **216** at `b365003`, **219** at `b561a59` | committed repository only, measured twice |
 
 Do not "fix" the discrepancy by committing or deleting the collector files. That
 is B-02, an owner decision.
