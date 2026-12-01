@@ -1,18 +1,19 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-11-30 · **Last audited HEAD:** `e6050a4` (docs-only commits after this audit do not change the verified state)
+**Updated:** 2026-12-01 · **Last audited HEAD:** `84944a3` (docs-only commits after this audit do not change the verified state)
 
 | Check | Result | Note |
 |---|---|---|
 | `npm test` | PASS 209/209 | Includes evidence, guides, i18n, SEO and account tests |
-| `npm run check` | PASS 145 files, 0 errors / 0 warnings / 0 hints | |
+| `npm run check` | PASS 146 files, 0 errors / 0 warnings / 0 hints | |
 | `npm run build` | PASS 323 pages | Date-based job and occupation gates preserved |
 | `check:links` | PASS 323 HTML files, 76,466 internal links | |
+| `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 323 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
 | `qa:welcome` | PASS 49/49 | Verified with placeholder Firebase config |
-| `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, 5 new guide-search checks |
+| `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, guide-search checks |
 | `qa:account` | PASS 256/256 | Signed-out account journey, no fake user |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
-| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after Batch 05 release |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after Batch 09 release |
 
 ## Live content state
 - 29 verified jobs live; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden.

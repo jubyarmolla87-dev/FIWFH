@@ -1,6 +1,6 @@
 # FIWFH — Next Session Handoff
 
-**Updated:** 2026-11-30 · **HEAD:** `c9ee934` · branch `main` · origin/main sync
+**Updated:** 2026-12-01 · **Last audited HEAD:** `84944a3` · branch `main` · origin/main sync after the docs commit
 
 ## Read first
 1. `docs/project-execution/MASTER_EXECUTION_STATUS.md`
@@ -20,6 +20,15 @@
 1. Account persistence / cross-device Firestore — needs owner authenticated sessions.
 2. 9 untracked collector files — leave untouched until explicit decision.
 3. Automation activation — DEFERRED, needs explicit approval.
+
+## Batch 09 checkpoint (workspace hygiene + accessibility/SEO)
+- Last audited HEAD `84944a3`; workspace hygiene committed `976e3c0` (Batch 04 report + current screenshots tracked).
+- `PHASE5_ACCESSIBILITY_AUDIT.md`: read-only audit of all 323 pages with `npm run qa:a11y` (`scripts/audit-a11y-seo.mjs`).
+- Only real defect: `h1 → h3` heading skips on `/guides/`, `/regions/`, `/sectors/` (EN/BN). Fixed by promoting card titles to `<h2>` and styling both `h2`/`h3` for the shared card classes; no visual or URL change.
+- Audit is clean on preview (0 indexable / 323 noindex) and launch (308 indexable / 15 noindex = 14 private + 404) builds; 0 duplicate titles.
+- Added `qa:a11y` and declared `parse5` in devDependencies. `npm run check` now reports 146 files.
+- QA green: test 209/209, check 0/0/0, build 323, links 76,466, a11y 0, welcome 49/49, interaction 80/80, account 256/256, visual 190.
+- Job-to-occupation mapping still PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED; account items WAITING_FOR_USER.
 
 ## Batch 08 checkpoint (Guides + Search)
 - Last audited HEAD `e6050a4`; status doc no longer chases docs-only hashes.
