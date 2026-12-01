@@ -19,6 +19,7 @@
     "jobs:inventory": "node scripts/inventory-job-sources.mjs",
     "qa:visual": "node scripts/qa-visual.mjs",
     "qa:a11y": "node scripts/audit-a11y-seo.mjs",
+    "qa:budget": "node scripts/performance-budget.mjs",
     "qa:interaction": "node scripts/qa-interaction.mjs",
     "qa:account": "node scripts/qa-account-journey.mjs",
     "qa:analytics": "node scripts/qa-analytics.mjs",
