@@ -21,7 +21,7 @@ summary, produced after Batches 01–13.
 | Pages built | **321** | `npm run build` |
 | Indexable in preview | 0 (all `noindex`) | `qa:a11y` |
 | Internal links checked | 75,954 across 321 HTML files | `npm run check:links` |
-| Unit tests | **232 / 232** (223 in tracked suites + 9 in the untracked collector suite) | `npm test` |
+| Unit tests | **233 / 233** (224 in tracked suites + 9 in the untracked collector suite) | `npm test` |
 | Astro/TS diagnostics | 148 files, 0 errors / 0 warnings / 0 hints | `npm run check` |
 | A11y + per-route SEO findings | 0 | `npm run qa:a11y` |
 | Static weight budget | 7 / 7 limits inside budget (38.33 MB total) | `npm run qa:budget` |
@@ -75,25 +75,26 @@ summary, produced after Batches 01–13.
 9. **Occupation/country-profile coverage** — only verified identities generate pages; the rest are evidence-blocked (`PHASE1_REGISTRY_AUDIT.md`).
 10. **Dependency advisories** — open by decision, not by oversight (`DEPENDENCY_TRIAGE.md`).
 
-### B-11 — classified as time-based (Batch 15), still owner-confirmed
+### B-11 — resolved by owner decision A (2026-12-01)
 
-The two `AGENTS.md` sign-in sentences are not the same status:
+The two `AGENTS.md` sign-in sentences were never the same status:
 
 - **Historical, correctly labelled:** `AGENTS.md` §"Verified state (2026-11-14,
   v3.0.0)" (heading lines 246–250, sign-in bullet 285–286) says *"Real OAuth is
-  untested — no Firebase project exists."* That describes v3.0.0 and is marked
-  historical in the same section. It is not a contradiction of later evidence.
+  untested — no Firebase project exists."* That describes v3.0.0, is marked
+  historical in the same section, and was **left untouched** by decision A.
 - **Superseding record:** `PROJECT_STATUS.md` line 45 (2026-11-20) records the
   owner configuring `fiwfh-e4486`, testing sign-in **and logout**, and
   re-verifying on a real Android device (2026-11-29).
-- **Still stale:** the Community/Profile bullet in `AGENTS.md` (line 145) repeats
-  the untested sentence *outside* the historical section. That is what keeps B-11
-  open — no agent edits it, because the owner must state the current fact once.
+- **Corrected:** the Community/Profile bullet at `AGENTS.md` line 145 now reads
+  *"Google sign-in is implemented and owner-tested (2026-11-29 Android record,
+  current auth code); cross-device persistence and a current-build logout retest
+  remain unverified."*
 
-No new verification was performed in this batch, and the report does not claim
-one. B-05 is narrowed to a **current-build logout re-test**: the recorded logout
-evidence is the 2026-11-20 test, which predates the redirect-first auth change
-`c9ee934` (2026-11-29).
+No new verification was performed, and no real account was touched. B-05 remains
+open for **logout on the current build** only: the recorded logout evidence is the
+2026-11-20 test, which predates the redirect-first auth change `c9ee934`
+(2026-11-29).
 
 ## 5. DEFERRED (deliberate, approval-gated)
 
@@ -110,7 +111,7 @@ evidence is the 2026-11-20 test, which predates the redirect-first auth change
 
 | # | Owner action | Unblocks |
 |---|---|---|
-| 1 | State the sign-in fact once (B-11); the agent then corrects only the stale non-historical copy at `AGENTS.md` line 145 | removes the last stale line while keeping the v3.0.0 snapshot intact |
+| 1 | ~~State the sign-in fact once (B-11)~~ — **done**, decision A applied 2026-12-01 | B-11 resolved; the stale line-145 copy now reads the current state |
 | 2 | Run one authenticated session on a second device/browser | B-03, B-04 |
 | 3 | Re-test **logout** on the current build (sign-in already has a 2026-11-29 record) | B-05 |
 | 4 | Open GA4 Realtime and confirm privacy defaults | B-06 |

@@ -4,12 +4,13 @@
 > describe that day, not today.** Examples that are no longer current:
 > `qa:interaction` 60/60, "75 → 80", "68 jobs", the 2026-11-30 test totals.
 > Current measured state: `MASTER_EXECUTION_STATUS.md` — 28 publishable jobs of
-> 82 records, 321 pages, 232 tests (223 tracked + 9 untracked collector tests).
+> 82 records, 321 pages, 233 tests (224 tracked + 9 untracked collector tests).
 > Older entries are **not** rewritten to match the current build.
 >
-> The sign-in / logout entries below are left exactly as recorded. Which document
-> is current (`PROJECT_STATUS.md` + this log vs `AGENTS.md`) is owner decision
-> **B-11**; no claim is edited before the owner answers.
+> The sign-in / logout entries below are left exactly as recorded. B-11 was
+> **resolved by owner decision A (2026-12-01)**: the historical v3.0.0 snapshot is
+> untouched and the non-historical copy now carries the current-state note. Only
+> the current-build logout retest (B-05) is still open.
 
 | Date | Decision | Source | Impact |
 |---|---|---|---|
@@ -27,7 +28,8 @@
 | 2026-12-01 | Batch 12: sync `AGENTS.md` with the real command set and the new audit docs; test-enforce it | The agent instructions should not describe a gate that does not exist, or omit one that does | `qa:a11y`/`qa:budget` documented, stale interaction count corrected, doc index points at the single source of truth |
 | 2026-12-01 | Batch 13: classify the 24 vulnerable packages and propose an automation architecture; change nothing | Read-only brief; dependency majors and any activation need owner approval | No upgrade, no `package.json` change, no workflow merged, no schedule; npm's downgrade suggestions recorded as rejected; final report keeps the project open |
 | 2026-12-01 | Batch 14: historical banners on stale status docs, clean-clone test count, owner action runbook | Read-only safe batch; B-02/B-05/B-08/B-10/B-11 remain owner decisions | Old status numbers marked historical, sign-in claim untouched; clean clone measured 216/216; runbook contains no credential |
-| 2026-12-01 | Batch 15: classify B-11 as time-based, not a factual contradiction, and narrow B-05 to a current-build logout re-test | The historical `AGENTS.md` snapshot is correctly labelled; no new verification was run | `AGENTS.md` text untouched; `PROJECT_STATUS.md` line 45 (2026-11-20) read as superseding the v3.0.0 snapshot; B-11 stays `NEEDS_USER_INPUT` because a second copy of the sentence sits outside the historical section (line 145); B-05 logout evidence is from 2026-11-20, before `c9ee934` |
+| 2026-12-01 | Batch 15: classify B-11 as time-based, not a factual contradiction, and narrow B-05 to a current-build logout re-test | The historical `AGENTS.md` snapshot is correctly labelled; no new verification was run | `AGENTS.md` text untouched at that point; `PROJECT_STATUS.md` line 45 (2026-11-20) read as superseding the v3.0.0 snapshot; B-11 stayed `NEEDS_USER_INPUT` because a second copy of the sentence sits outside the historical section (line 145); B-05 logout evidence is from 2026-11-20, before `c9ee934` |
+| 2026-12-01 | Batch 16: **owner decision A** applied — the current fact is that Google sign-in works on the current auth code (2026-11-29 Android record); the 2026-11-20 "sign-in and logout" record predates `c9ee934` and is historical; B-11 resolved as a time-based classification | Owner supplied OPTION A explicitly | `AGENTS.md` line 145 (the non-historical copy) now carries the current-state note; the v3.0.0 snapshot is untouched; B-05 stays `WAITING_FOR_USER` for a current-build logout retest; no new verification run and no account touched |
 
 ## Pending owner decisions
 - Which first job re-verification batch (10–15 records) to prioritize.

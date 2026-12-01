@@ -122,15 +122,35 @@ test('the AGENTS.md historical snapshot keeps its v3.0.0 sign-in sentence', () =
   assert.match(snapshot, /historical snapshot of v3\.0\.0/);
 });
 
-test('B-11 is recorded as a time-based classification, B-05 scoped to a current-build logout test', () => {
+test('B-11 is recorded as resolved and B-05 stays open for a current-build logout test', () => {
   const blockers = read('docs/project-execution/BLOCKERS_AND_USER_INPUT.md');
+  assert.match(blockers, /B-11[\s\S]{0,400}RESOLVED \(owner decision A/);
   assert.match(blockers, /B-11[\s\S]{0,400}time-based classification, not a factual contradiction/);
-  assert.match(blockers, /lines 246.250/);
+  assert.match(blockers, /246.250/);
   assert.match(blockers, /line 145/);
-  assert.match(blockers, /B-05[\s\S]{0,700}current-build re-test/);
+  assert.match(blockers, /B-05[\s\S]{0,700}WAITING_FOR_USER/);
+  assert.match(blockers, /B-05[\s\S]{0,700}not verified/);
   assert.match(blockers, /B-05[\s\S]{0,700}2026-11-20/);
   const log = read('docs/project-execution/DECISION_LOG.md');
+  assert.match(log, /Batch 16[\s\S]{0,300}decision A/i);
   assert.match(log, /Batch 15[\s\S]{0,200}time-based/);
+});
+
+test('decision A corrects only the non-historical OAuth sentence in AGENTS.md', () => {
+  const agents = read('AGENTS.md');
+  const bulletStart = agents.indexOf('**Community and My Profile are permanent.**');
+  assert.ok(bulletStart > 0, 'Community/Profile bullet missing');
+  const bullet = agents.slice(bulletStart, bulletStart + 1200);
+  assert.match(bullet, /Google sign-in is implemented and owner-tested/);
+  assert.match(bullet, /2026-11-29 Android record/);
+  assert.match(bullet, /cross-device persistence and a current-build logout retest remain/);
+  assert.doesNotMatch(bullet, /No real Firebase project is configured/);
+  // The historical v3.0.0 snapshot must still carry its own sentence.
+  const snapshotStart = agents.indexOf('## Verified state (2026-11-14');
+  const snapshot = agents.slice(snapshotStart, snapshotStart + 6000);
+  assert.match(snapshot, /Real OAuth is\s+\*{0,2}untested/);
+  // No certification-style claim was introduced.
+  assert.doesNotMatch(bullet, /certified|fully verified/i);
 });
 
 test('the next exact action is owner decisions, not fabricated expansion of evidence-blocked pages', () => {

@@ -29,9 +29,9 @@
 
 ## Current checkpoint (2026-12-01)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
-- HEAD `c8b79e5` (Batches 11–15 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 232/232 (223 tracked + 9 untracked collector), budget all rows within limits.
+- HEAD `c8b79e5` (Batches 11–15 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 233/233 (224 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
-- Open owner items unchanged: account persistence/GA4 `WAITING_FOR_USER`; B-08 `NEEDS_USER_INPUT`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; 9 collector files untouched.
+- Open owner items: **B-05** (logout on the current build), account persistence (B-03/B-04) and GA4 (B-06) `WAITING_FOR_USER`; B-08 `NEEDS_USER_INPUT`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; 9 collector files untouched and untracked (B-02 is the next decision).
 
 ## Batch 11 checkpoint (security, rollback, performance budget, doc hygiene)
 - Read-only security audit: `SECURITY_AUDIT_2026_12.md`. No private key, service account or token in tracked files; `.env` never committed; `.env.local` is local-only (`VERCEL_OIDC_TOKEN`). `npm audit`: 24 advisories (2 critical / 7 high / 14 moderate / 1 low) — all fixes are major upgrades, none applied in a read-only batch.
@@ -53,13 +53,13 @@
 - `AUTOMATION_ARCHITECTURE_PROPOSAL.md`: compares scheduled static rebuild (A), Firestore delivery (B) and a separate ingestion service (C). Recommends A with the human-merge gate; rejects B (would add a runtime data plane and a service-account key); C only if ingestion must leave GitHub. Confirms the existing gates: `humanApproved`, evidence-only claims, provider-id → URL → strict-text dedupe, deadline + 7-day review window, `pending-closure` keeps a listing public. **Nothing activated**; the workflow file stays untracked and unmerged.
 - `FINAL_COMPLETION_STATUS_REPORT.md`: VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER, a definition of done, and an explicit "the project is not complete". Records a documentation conflict about real Google sign-in (`PROJECT_STATUS.md` + `DECISION_LOG.md` say verified; `AGENTS.md` says untested) without picking a winner.
 - `tests/governance-docs.test.mjs` (4 tests) pins: no upgrade applied, package majors unchanged, proposal still inactive, final report still open and still free of unnegated certification claims.
-- Test-count honesty: `npm test` = 232, of which **9 come from the untracked collector suite**; the committed repository runs 223. `CLEAN_CLONE_VERIFICATION.md` measured 216 vs 225 at `b365003`, 219 vs 228 at `b561a59` and 223 vs 232 at the Batch 15 commit. Close this with the B-02 decision.
+- Test-count honesty: `npm test` = 233, of which **9 come from the untracked collector suite**; the committed repository runs 224. `CLEAN_CLONE_VERIFICATION.md` measured 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5` and 224 vs 233 at the Batch 16 commit. Close this with the B-02 decision.
 
 ## Batch 14 checkpoint (owner runbook, historical banners, clean-clone proof)
 - Historical banners added to `PROJECT_STATUS.md` and `DECISION_LOG.md`; both now name `MASTER_EXECUTION_STATUS.md` as current and list the stale numbers (68 jobs, 397/323 pages, 145/209 tests). **No sign-in claim was edited**; B-11 remains `NEEDS_USER_INPUT`.
 - Clean-clone proof: `git archive` of `b365003` into a temp dir, `npm ci`, `npm test` → **216/216, 0 failed**, with no `src/lib/collect/`, no `job-collection.test.mjs`, no collector scripts. Working tree was 225, so the 9-test delta is fully explained. `npm ci` needed a second attempt (install-script approval prompt) and reported `EBADENGINE` for `superstatic` on Node 26 — both recorded in `CLEAN_CLONE_VERIFICATION.md`. The temp copy was deleted; the collector files were never touched (B-02 stays open).
 - `OWNER_ACTION_RUNBOOK.md`: one section per blocker — B-02 collectors, B-11/B-05 sign-in record and logout retest, B-08 moderation (three explicit options), B-10 dependency phases P0–P4, B-03/B-04 persistence, B-06 GA4, plus B-07 automation and S-1 API-key restriction. Each has why / URL / steps / shareable / keep-secret / verify. No password, token or key appears in the file (test-enforced).
-- Gates after the change: check 148 files 0/0/0, tests 232/232, build 321 pages, links 75,954, a11y 0, budget 7/7.
+- Gates after the change: check 148 files 0/0/0, tests 228/228, build 321 pages, links 75,954, a11y 0, budget 7/7.
 - Docs + tests only; `src/` unchanged, so the deployed site is unchanged by this batch.
 
 ## Batch 15 checkpoint (false conflict closed, next action corrected)
@@ -69,6 +69,14 @@
 - **`FINAL_OWNER_DECISION_SUMMARY.md`** is the one-page, ordered decision list with runbook section links and the "if you do nothing" state for each.
 - `tests/governance-docs.test.mjs` grew 7 → 11 tests: the v3.0.0 snapshot sentence must survive, B-11 must stay classified time-based, the next action must not revert to "expand Phase 3/4/5", and the summary must stay linked to the runbook and free of completion claims.
 - Gates: check 148 files 0/0/0, tests 232/232, build 321 pages, links 75,954, a11y 0, budget 7/7. Docs + tests only; deployed site unchanged.
+
+## Batch 16 checkpoint (owner decision A applied)
+- **Decision A applied**, docs only. Current fact: Google sign-in works on the current auth code (2026-11-29 Android record). The 2026-11-20 "sign-in and logout" record predates `c9ee934` and is historical evidence.
+- **B-11 RESOLVED** as a time-based classification. The v3.0.0 snapshot in `AGENTS.md` (heading 246–250, bullet 285–286) is untouched. The only non-historical copy at `AGENTS.md` line 145 was updated in place to: sign-in implemented and owner-tested; cross-device persistence and a current-build logout retest remain unverified. No other `AGENTS.md` section was rewritten.
+- **B-05 remains `WAITING_FOR_USER`**: logout on the current build is **not verified**. Sign-in ≠ logout, and the only logout evidence is the pre-`c9ee934` test.
+- `FINAL_OWNER_DECISION_SUMMARY.md` keeps the same one-page order with B-11 marked resolved and B-05 active; the next owner decision is **B-02** (the 9 collector files).
+- `tests/governance-docs.test.mjs` grew 11 → 12: the corrected line 145 wording is pinned, the phrase "No real Firebase project is configured" must not return outside the snapshot, B-11 must read RESOLVED and B-05 must stay `WAITING_FOR_USER`, and the v3.0.0 guard is unchanged.
+- No `src/`, `public/` or config change; no account touched; no new verification claimed. Gates: tests 232→233, check 0/0/0, docs-only.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.

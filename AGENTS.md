@@ -142,8 +142,9 @@ required" panel and names no visa.
   Authentication with the Google provider only** — no email/password, phone,
   Facebook or Apple, no Supabase, and nothing simulated. The SDK is a dynamic
   `import()` on that page alone, with an unconfigured-safe disabled state.
-  **No real Firebase project is configured and real Google OAuth is untested.**
-  See `docs/AUTH_SETUP.md` and keep `tests/auth.test.mjs` green.
+  **Google sign-in is implemented and owner-tested (2026-11-29 Android record, current
+  auth code); cross-device persistence and a current-build logout retest remain
+  unverified.** See `docs/AUTH_SETUP.md` and keep `tests/auth.test.mjs` green.
 - **The hero was a deep navy panel in both themes before v1.9.0**
   (`linear-gradient(158deg, #0b2237 → #1b4062)`). That panel still backs the
   closing CTA and the Community/Profile bands. Whichever ground is used, the
@@ -483,7 +484,7 @@ architecture, the public URLs or the Google-only sign-in policy.
   secret, and how to verify. No credential is stored in it.
 - `docs/project-execution/CLEAN_CLONE_VERIFICATION.md` — measured proof that the
   committed repository passes **216/216** without the 9 untracked collector tests
-  (working tree: 232 = 223 tracked + 9 untracked).
+  (working tree: 233 = 224 tracked + 9 untracked).
 - `docs/reports/FIWFH-v3.0.0-final-report.md` — the 3.0.0 release record (Bengali):
   what was built, what was verified, what is still open.
 - `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,

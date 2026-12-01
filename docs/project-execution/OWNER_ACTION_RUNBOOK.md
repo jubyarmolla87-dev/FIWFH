@@ -21,7 +21,7 @@ share with an OpenCode session*, *what must stay secret*, and *how to verify*.
 | # | Section | Owner decision | Status |
 |---|---|---|---|
 | 1 | B-02 — the 9 collector files | keep local / commit / remove | NEEDS_USER_INPUT |
-| 2 | B-11 + B-05 — sign-in record and logout retest | confirm which doc is current | NEEDS_USER_INPUT / WAITING_FOR_USER |
+| 2 | B-11 (resolved) + B-05 — logout retest on the current build | nothing for B-11; report the B-05 logout outcome | RESOLVED / WAITING_FOR_USER |
 | 3 | B-08 — community moderation | name the capacity, or say "unmoderated" | NEEDS_USER_INPUT |
 | 4 | B-10 — dependency phases P0–P4 | approve one phase at a time | WAITING_FOR_USER |
 | 5 | B-03 / B-04 — account persistence | enable Firestore + test on a second device | WAITING_FOR_USER |
@@ -35,7 +35,7 @@ share with an OpenCode session*, *what must stay secret*, and *how to verify*.
 **Why it matters.** These files are a complete, tested job-collection foundation
 (dry-run only) that is **not in the repository**. Consequences today:
 
-- `npm test` reports **232** on your machine but **223** on a clean clone
+- `npm test` reports **233** on your machine but **224** on a clean clone
   (`CLEAN_CLONE_VERIFICATION.md`).
 - Anyone cloning the repo, or any CI run, cannot see or run them.
 - They are the evidence base for `AUTOMATION_ARCHITECTURE_PROPOSAL.md`, so that
@@ -52,10 +52,10 @@ repo root.
 **Steps — choose exactly one**
 
 - **Option K — keep them local (status quo).** Do nothing. The docs keep both
-  counts (232 working tree / 223 clone). No file is touched.
+  counts (233 working tree / 224 clone). No file is touched.
 - **Option C — commit them.** Say: *"B-02: commit the collector files."* The
   agent will run the full gate, commit the 9 files plus the audit text file (or
-  exclude that one if you say so), and the clean-clone count becomes 232.
+  exclude that one if you say so), and the clean-clone count becomes 233.
   **Merging `collect-jobs.yml` would start a daily dry-run job** — if you want the
   files but not the schedule, say *"commit them but leave the workflow out"*.
 - **Option R — remove them.** Say: *"B-02: remove the collector files."* This is
@@ -65,47 +65,44 @@ repo root.
 **Share with OpenCode:** the option letter only.
 **Keep secret:** nothing in this section is secret.
 
-**Verify.** After the agent acts, run `npm test` (expect 232 if committed, 223 if
+**Verify.** After the agent acts, run `npm test` (expect 233 if committed, 224 if
 removed or kept-without-collector-tests) and `git status --short` (expect an empty
 list except any file you chose to leave untracked).
 
 ---
 
-## 2. B-11 + B-05 — the sign-in record (time-based), and the current-build logout retest
+## 2. B-11 (resolved) + B-05 — the current-build logout retest
 
-**Why it matters.** Two `AGENTS.md` sentences and one `PROJECT_STATUS.md` line look
-like they disagree. They mostly do not — the difference is **time**, plus one
-duplicate line:
+**Status.** **B-11 is resolved** by owner decision A (2026-12-01). **B-05 is the
+only part still open**, and it is one action: sign out and back in on the current
+build.
+
+**Why it matters.** The historical and current statements are now separated:
 
 | Location | What it is |
 |---|---|
-| `AGENTS.md` §"Verified state (2026-11-14, v3.0.0)" — heading lines 246–250, sign-in bullet 285–286 | **Historical and correctly labelled.** It says real OAuth was untested at v3.0.0. True for that release; it is not a current claim |
-| `PROJECT_STATUS.md` line 45 (2026-11-20) + `DECISION_LOG.md` (2026-11-29) | The superseding record: project `fiwfh-e4486` configured, owner tested sign-in **and logout**, re-verified on Android G26 |
-| `AGENTS.md` line 145 (Community/Profile bullet) | **The only real conflict:** the same "untested" sentence is repeated *outside* the historical section |
-| `BLOCKERS_AND_USER_INPUT.md` B-05 | Now scoped to **logout on the current build** only — the recorded logout test (2026-11-20) predates the redirect-first change `c9ee934` (2026-11-29) |
+| `AGENTS.md` §"Verified state (2026-11-14, v3.0.0)" — heading lines 246–250, sign-in bullet 285–286 | **Historical and correctly labelled**, left untouched. It says real OAuth was untested at v3.0.0 — true for that release |
+| `PROJECT_STATUS.md` line 45 (2026-11-20) + `DECISION_LOG.md` (2026-11-29) | Superseded record: project `fiwfh-e4486` configured, owner tested sign-in and logout, re-verified on Android G26 |
+| `AGENTS.md` line 145 (Community/Profile bullet) | **Updated under decision A** to: sign-in implemented and owner-tested (2026-11-29, current auth code); cross-device persistence and a current-build logout retest remain unverified |
+| `BLOCKERS_AND_USER_INPUT.md` B-05 | `WAITING_FOR_USER` — only **logout on the current build** is unverified. The 2026-11-20 logout test predates `c9ee934` |
 
-**Where.** Nothing to click for B-11 — it is a statement about your own testing.
-For B-05: the live site `https://fiwfh.vercel.app/profile/`.
+**Where.** The live site `https://fiwfh.vercel.app/profile/`.
 
 **Steps**
 
-1. State the current fact once, for example: *"Sign-in was verified on 2026-11-20
-   and again on Android G26 on 2026-11-29; the logout test was on the earlier
-   build."* Or: *"Only placeholder config was ever tested; OAuth is still
-   untested."*
-2. The agent then corrects **only the stale line 145 copy** (and B-05), never the
-   historical v3.0.0 snapshot, and adds no new claim.
-3. B-05 retest: open `/profile/` on the current live site, sign out, sign in with
-   Google, reload, confirm the header reads **My Profile**.
+1. Open `/profile/` on the current live site and sign in with Google if needed.
+2. Sign out. Confirm the header returns to **Sign in**.
+3. Sign in again, reload the page, confirm the header reads **My Profile**.
+4. Report the outcome; the agent records it without adding any other claim.
 
-**Share with OpenCode:** the sentence above, the dates, the device name, the
-outcome ("SIGNED IN", "header shows My Profile"). Error codes are fine.
+**Share with OpenCode:** the outcome ("signed out to Sign in, signed back in to My
+Profile"), the date, the device name. Error codes are fine.
 **Keep secret:** your Google password, 2FA codes, recovery codes, the browser
 session cookie, any token from the URL.
 
-**Verify.** After the agent's doc update, `git grep -n "untested" -- AGENTS.md`
-should return only the historical snapshot lines, and `npm test` should still pass
-(the governance tests pin the wording and the untouched snapshot sentence).
+**Verify.** After the retest, B-05 is marked RESOLVED with the date; `npm test`
+keeps the wording honest (`tests/governance-docs.test.mjs` pins the corrected line
+145 text, the untouched v3.0.0 bullet, and B-05 staying open until then).
 
 ---
 
