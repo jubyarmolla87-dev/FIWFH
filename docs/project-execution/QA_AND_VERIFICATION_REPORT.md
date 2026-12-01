@@ -14,7 +14,7 @@
 | `qa:account` | PASS 256/256 | Signed-out account journey, no fake user (Batch 09 build) |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
 | `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit (Batch 09 build) |
-| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after Batch 09 release |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after the Batch 10 deploy |
 
 ## Live content state
 - 28 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped by one when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline; production `/jobs/` already reports 28 and the local build agrees.

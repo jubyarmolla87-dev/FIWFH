@@ -6,6 +6,7 @@
 `/report/` and `/contact/` copy
 **Status:** AUDIT COMPLETE — links verified, copy corrected, no link added
 **Owner decision still open:** B-08 (moderation responsibility) — `NEEDS_USER_INPUT`
+**Released:** code `68cc6f1`, docs `f5f8577`; Vercel auto-deploy verified, `qa:live` 34/34, live `/community/` shows the four owner invites and the corrected moderation wording.
 
 This document records what the audit measured and what the owner must decide.
 It does **not** publish a moderation claim. The public site still says FIWFH

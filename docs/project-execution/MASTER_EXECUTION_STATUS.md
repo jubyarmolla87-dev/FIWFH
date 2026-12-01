@@ -17,7 +17,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 - `qa:live` against production: 34/34 (Batch 09 release)
 - Production `https://fiwfh.vercel.app/` HTTP 200; `/jobs/` reports 28 live jobs, matching the local build's 28 detail pages
 - Batch 09 release: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; live `/regions/` serves the `<h2>` cards
-- Batch 10 code: `68cc6f1` (community copy + link gate); docs follow this audit
+- Batch 10 code: `68cc6f1` (community copy + link gate); docs `f5f8577`, Vercel Git auto-deploy verified — live `/community/` serves all four owner invite URLs, the new moderation wording and no stale "group opens" copy; `qa:live` 34/34 after the deploy
 - Page count moved 323 → 321 for a date reason, not a code change: `chile-sap-specialist-glencore` had `deadline: 2026-11-30` and its EN+BN detail pages are no longer generated on 2026-12-01. A clean build of the pre-Batch-10 HEAD today also produces 321, so the drop is not caused by Batch 10.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review

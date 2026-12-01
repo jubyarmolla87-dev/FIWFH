@@ -24,6 +24,7 @@
 - Moderation copy no longer implies the groups are watched: heading is "Reporting a problem" and the body says FIWFH cannot read every message in a third-party group (test-enforced).
 - B-08 stays **NEEDS_USER_INPUT**. The owner-review doc lists what a report must contain, what FIWFH can/cannot act on, and the seven conditions required before any "actively moderated" claim.
 - QA green: test 214/214, check 146 files 0/0/0, build 321, links 321 HTML/75,954, a11y 0 findings, visual 190 renders, interaction 80/80.
+- Released: code `68cc6f1`, docs `f5f8577`, Vercel Git auto-deploy verified; live `/community/` serves the four owner invite URLs and the new wording, `qa:live` 34/34.
 - Account items WAITING_FOR_USER; mapping PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED.
 
 ## Batch 09 checkpoint (workspace hygiene + accessibility/SEO)
