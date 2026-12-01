@@ -32,6 +32,9 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 25 | Dependency triage (24 vulnerable packages) | VERIFIED | Batch 13 read-only: `DEPENDENCY_TRIAGE.md`; **no upgrade applied**, npm's downgrade suggestions rejected, phases P0–P4 need owner approval |
 | 26 | Automation architecture proposal | VERIFIED | Batch 13 read-only: `AUTOMATION_ARCHITECTURE_PROPOSAL.md`; Option A (scheduled rebuild + human merge) recommended, Firestore delivery rejected, nothing activated |
 | 27 | Final completion/status report | VERIFIED | Batch 13: `FINAL_COMPLETION_STATUS_REPORT.md` — VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER; states the project is **not** complete |
+| 28 | Historical banners on stale status docs | VERIFIED | Batch 14: `PROJECT_STATUS.md` and `DECISION_LOG.md` now open with a historical banner pointing at `MASTER_EXECUTION_STATUS.md`; the sign-in claim text is untouched (B-11 stays owner) |
+| 29 | Clean-clone test count | VERIFIED | Batch 14: `CLEAN_CLONE_VERIFICATION.md` — `git archive` of `b365003` + `npm ci` + `npm test` → **216/216** with no collector files; working tree was 225, delta = the 9 untracked tests |
+| 30 | Owner action runbook | VERIFIED | Batch 14: `OWNER_ACTION_RUNBOOK.md` — one section per open blocker, with why / URL / steps / shareable / secret / verify; test-checked for missing sections and credential-shaped strings |
 
 ## Priority (owner's master prompt)
 1 automation pending fix → 2 state/regression/data integrity → 3 account persistence → 4 job re-verification → 5 global data → 6 discovery → 7 search → 8 guides → 9 community → 10 SEO/QA → 11 docs/security → 12 approved automation architecture.

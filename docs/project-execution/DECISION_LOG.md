@@ -1,5 +1,16 @@
 # FIWFH — Decision Log
 
+> **HISTORICAL RECORD — entries are append-only, and the counts inside them
+> describe that day, not today.** Examples that are no longer current:
+> `qa:interaction` 60/60, "75 → 80", "68 jobs", the 2026-11-30 test totals.
+> Current measured state: `MASTER_EXECUTION_STATUS.md` — 28 publishable jobs of
+> 82 records, 321 pages, 228 tests (219 tracked + 9 untracked collector tests).
+> Older entries are **not** rewritten to match the current build.
+>
+> The sign-in / logout entries below are left exactly as recorded. Which document
+> is current (`PROJECT_STATUS.md` + this log vs `AGENTS.md`) is owner decision
+> **B-11**; no claim is edited before the owner answers.
+
 | Date | Decision | Source | Impact |
 |---|---|---|---|
 | 2026-11-29 | Release compact mobile drawer (`d9e2257`) | Owner: "release approve" | Deployed; real device verified |
@@ -15,6 +26,7 @@
 | 2026-12-01 | Batch 11: record security/dependency state, add rollback reference, enforce a static weight budget; do not upgrade dependencies or change CSP | Autonomous read-only audit; major upgrades and CSP redesign need their own regression batch | 24 advisories stay open and documented; `qa:budget` added; no `src/` change, deployed site unchanged |
 | 2026-12-01 | Batch 12: sync `AGENTS.md` with the real command set and the new audit docs; test-enforce it | The agent instructions should not describe a gate that does not exist, or omit one that does | `qa:a11y`/`qa:budget` documented, stale interaction count corrected, doc index points at the single source of truth |
 | 2026-12-01 | Batch 13: classify the 24 vulnerable packages and propose an automation architecture; change nothing | Read-only brief; dependency majors and any activation need owner approval | No upgrade, no `package.json` change, no workflow merged, no schedule; npm's downgrade suggestions recorded as rejected; final report keeps the project open |
+| 2026-12-01 | Batch 14: historical banners on stale status docs, clean-clone test count, owner action runbook | Read-only safe batch; B-02/B-05/B-08/B-10/B-11 remain owner decisions | Old status numbers marked historical, sign-in claim untouched; clean clone measured 216/216; runbook contains no credential |
 
 ## Pending owner decisions
 - Which first job re-verification batch (10–15 records) to prioritize.

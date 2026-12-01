@@ -71,3 +71,44 @@ test('the final report keeps the project open while owner items remain', () => {
     assert.match(before, /not|never|no\b/i, `unnegated claim near: ${before}`);
   }
 });
+
+test('the owner runbook covers every open blocker and contains no secret', () => {
+  const doc = read('docs/project-execution/OWNER_ACTION_RUNBOOK.md');
+  for (const section of ['B-02', 'B-11', 'B-05', 'B-08', 'B-10', 'GA4', 'persistence']) {
+    assert.ok(doc.includes(section), `missing runbook section: ${section}`);
+  }
+  assert.match(doc, /Keep secret:/);
+  assert.match(doc, /Share with OpenCode:/);
+  assert.match(doc, /Verify\./);
+  // No credential-shaped literals may appear in the runbook.
+  for (const pattern of [
+    /AIza[0-9A-Za-z_-]{30,}/,
+    /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+    /ghp_[A-Za-z0-9]{20,}/,
+    /github_pat_[A-Za-z0-9_]{20,}/,
+    /sk-[A-Za-z0-9]{20,}/,
+    /AKIA[0-9A-Z]{16}/,
+    /1\/\/[A-Za-z0-9_-]{20,}/,
+  ]) {
+    assert.doesNotMatch(doc, pattern);
+  }
+});
+
+test('the clean-clone record states both counts and the method', () => {
+  const doc = read('docs/project-execution/CLEAN_CLONE_VERIFICATION.md');
+  assert.match(doc, /git archive/);
+  assert.match(doc, /216/);
+  assert.match(doc, /225/);
+  assert.match(doc, /untracked/i);
+});
+
+test('PROJECT_STATUS and DECISION_LOG carry a historical banner without rewriting the sign-in claim', () => {
+  const status = read('PROJECT_STATUS.md');
+  const log = read('docs/project-execution/DECISION_LOG.md');
+  assert.match(status, /HISTORICAL SNAPSHOT/);
+  assert.match(status, /MASTER_EXECUTION_STATUS\.md/);
+  assert.match(log, /HISTORICAL RECORD/);
+  assert.match(log, /MASTER_EXECUTION_STATUS\.md/);
+  // The original owner-tested sign-in sentence must survive untouched.
+  assert.match(status, /Owner tested live sign-in and logout/);
+});

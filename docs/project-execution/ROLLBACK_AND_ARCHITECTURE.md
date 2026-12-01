@@ -58,7 +58,8 @@ commits are listed with `docs:` so they are obviously reversible on their own.
 | 10 | Community honesty: stale "not open yet" copy, invite-path link gate, moderation wording | `68cc6f1` | `f5f8577`, `bdbfeeb` |
 | 11 | Security/dependency audit docs, rollback reference, static page-weight budget gate | `52f6897` | `530fdd0`, `a6dc5ee` |
 | 12 | `AGENTS.md` command set + doc index sync | — | `92dc613`, `0510f0e` |
-| 13 | Dependency triage, automation architecture proposal, final completion report | `512f78a` (guard tests only) | this docs commit |
+| 13 | Dependency triage, automation architecture proposal, final completion report | `512f78a` (guard tests only) | `b365003` |
+| 14 | Historical banners, clean-clone verification, owner action runbook | this commit (docs + guard tests only) | this docs commit |
 
 Batches 01–05 changed **content only** (`src/content/jobs/*.md` `lastVerifiedAt`,
 deadlines, evidence notes) plus QA scripts. They did not change routes, schema,

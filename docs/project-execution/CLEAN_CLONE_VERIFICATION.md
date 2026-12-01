@@ -1,0 +1,95 @@
+# FIWFH — Clean-Clone Test Verification
+
+**Date:** 2026-12-01
+**Verified HEAD:** `b365003` (the commit this batch started from; application code unchanged since `68cc6f1`)
+**Environment:** Windows, Node **v26.13.0**, npm **11.20.0**
+**Purpose:** answer one question without touching the 9 untracked collector files —
+*what does `npm test` report for the repository as committed?*
+
+> This is a test-count verification, not a CI certification. It ran on this
+> machine, on this OS, with this Node version. It proves the tracked test suite
+> does not depend on untracked files; it does not prove anything about a
+> different platform.
+
+---
+
+## 1. Method (exact)
+
+```powershell
+$dir = Join-Path $env:TEMP 'fiwfh-cleanclone'
+git archive --format=tar HEAD -o "$env:TEMP\fiwfh-head.tar"
+tar -xf "$env:TEMP\fiwfh-head.tar" -C $dir
+npm ci --prefix $dir --no-audit --no-fund
+npm test --prefix $dir
+```
+
+`git archive HEAD` contains **only tracked files**: no `.git`, no
+`node_modules`, no untracked collector files. The temporary directory was deleted
+after the run.
+
+## 2. Result
+
+| Check | Working tree (this machine) | Clean clone of HEAD |
+|---|---|---|
+| Test files in `tests/` | 24 | **23** |
+| `tests/job-collection.test.mjs` | present (untracked) | **absent** |
+| `src/lib/collect/`, `src/lib/collectors/`, `src/data/job-sources.ts` | present (untracked) | **absent** |
+| `scripts/collect-jobs.mjs`, `scripts/inventory-job-sources.mjs` | present (untracked) | **absent** |
+| `.github/workflows/collect-jobs.yml` | present (untracked) | **absent** |
+| `npm test` | **225 passed / 0 failed** | **216 passed / 0 failed** |
+
+Delta: **225 − 216 = 9**, exactly the number of tests in
+`tests/job-collection.test.mjs`. No tracked test imports the collector modules
+(`src/lib/collect/*`, `src/lib/collectors/*`, `src/data/job-sources.ts`), so the
+difference is fully explained and nothing else is missing.
+
+**Recorded conclusion:** the committed repository is self-contained at
+**216/216**. The 225 figure in the execution docs is only true on a machine where
+the untracked collector suite is present.
+
+## 3. `npm ci` observations (honest)
+
+- The first `npm ci` attempt exited **1** while npm 11 asked for install-script
+  approval (`sharp`, `esbuild` postinstall). `node_modules` was still populated.
+- A second `npm ci` exited **0**.
+- Warnings recorded, not hidden: `EBADENGINE` for `superstatic@10.0.0`
+  (declares Node `20 || 22 || 24`; this machine runs Node 26). It is a
+  `firebase-tools` dependency and does not affect tests or the static build.
+- Deprecation warnings for `tsconfck` and similar are upstream noise.
+
+None of these change the test result, and none is a reason to change
+`package.json` (B-10 is still owner decision).
+
+## 4. What this verifies, and what it does not
+
+**Verified**
+
+- A fresh checkout of tracked files installs and passes its own suite with no
+  reliance on the collector work.
+- The 9-test delta is fully accounted for.
+- Nothing in the tracked suite imports an untracked module.
+
+**Not verified**
+
+- A different OS (Linux/macOS), a different Node major, or GitHub Actions.
+- `npm run build` / `qa:*` in the clone (build output is already verified in the
+  working tree at 321 pages, 0 a11y findings, budget 7/7).
+- Any behaviour of the collector files themselves — they stay untracked by
+  decision (**B-02**), and this batch did not read, edit, delete or add them.
+
+## 5. Consequence for the documentation
+
+Both numbers are now recorded side by side:
+
+| Where | Count | Meaning |
+|---|---|---|
+| `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **228** (was 225 when this run was made) | working tree **with** the untracked collector suite |
+| this document | **216** at `b365003` | committed repository only, measured |
+
+Batch 14 adds three tracked tests in `tests/governance-docs.test.mjs` (4 → 7),
+so a clean clone of the Batch 14 commit is **219** by subtraction (228 − 9). That
+figure is arithmetic, not a second `git archive` run; the method and the 9-test
+delta are what this document establishes.
+
+Do not "fix" the discrepancy by committing or deleting the collector files. That
+is B-02, an owner decision.
