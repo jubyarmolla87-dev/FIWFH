@@ -9,10 +9,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
+
+/** The 9 collector entries the owner decided to keep untracked (B-02, Option A). */
+const COLLECTOR_PATHS = [
+  '.github/workflows/collect-jobs.yml',
+  'FIWFH_MASTER_PLAN_IMPLEMENTATION_AUDIT.txt',
+  'docs/JOB_COLLECTION.md',
+  'scripts/collect-jobs.mjs',
+  'scripts/inventory-job-sources.mjs',
+  'src/data/job-sources.ts',
+  'src/lib/collect/',
+  'src/lib/collectors/',
+  'tests/job-collection.test.mjs',
+];
 
 test('dependency triage records every vulnerable package without applying a fix', () => {
   const doc = read('docs/project-execution/DEPENDENCY_TRIAGE.md');
@@ -55,6 +69,29 @@ test('the automation proposal is explicitly inactive', () => {
   assert.match(doc, /pending-closure/);
   assert.match(doc, /never\s+\*{0,2}writes to `src\/content\/jobs\/`/i);
   assert.match(doc, /no auto-merge/i);
+
+  // B-02 (owner decision A, 2026-12-01): keep untracked. No collector path may
+  // become tracked, and no doc may describe automation as active.
+  const tracked = execFileSync('git', ['ls-files', '--', ...COLLECTOR_PATHS], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  }).trim();
+  assert.equal(tracked, '', `collector paths must not be tracked: ${tracked}`);
+
+  const blockers = read('docs/project-execution/BLOCKERS_AND_USER_INPUT.md');
+  assert.match(blockers, /B-02[\s\S]{0,500}RESOLVED \(owner decision A/);
+  assert.match(blockers, /keep untracked/i);
+  for (const p of COLLECTOR_PATHS) {
+    assert.ok(blockers.includes(p), `missing B-02 path: ${p}`);
+  }
+
+  const log = read('docs/project-execution/DECISION_LOG.md');
+  assert.match(log, /Batch 17[\s\S]{0,400}Option A/);
+  assert.match(log, /no activation|no schedule/i);
+
+  const status = read('docs/project-execution/MASTER_EXECUTION_STATUS.md');
+  assert.match(status, /DEFERRED/);
+  assert.match(status, /committed repository runs 224, not 233/);
 });
 
 test('the final report keeps the project open while owner items remain', () => {
@@ -98,8 +135,14 @@ test('the clean-clone record states both counts and the method', () => {
   const doc = read('docs/project-execution/CLEAN_CLONE_VERIFICATION.md');
   assert.match(doc, /git archive/);
   assert.match(doc, /216/);
+  assert.match(doc, /219/);
+  assert.match(doc, /223/);
+  assert.match(doc, /224/);
   assert.match(doc, /225/);
   assert.match(doc, /untracked/i);
+  assert.match(doc, /four times|four measurements/i);
+  // 233 is a working-tree figure only; it must never be called the clean-clone count.
+  assert.doesNotMatch(doc, /clean clone[^\n]{0,60}233|233[^\n]{0,60}clean clone/i);
 });
 
 test('PROJECT_STATUS and DECISION_LOG carry a historical banner without rewriting the sign-in claim', () => {
@@ -161,11 +204,12 @@ test('the next exact action is owner decisions, not fabricated expansion of evid
   assert.match(next, /EVIDENCE-BLOCKED/);
   assert.match(next, /PHASE1_REGISTRY_AUDIT\.md/);
   assert.match(next, /PHASE_GUIDES_SEARCH_AUDIT\.md/);
-  assert.match(next, /B-02/);
   assert.match(next, /B-08/);
   assert.match(next, /B-10/);
   assert.match(next, /FINAL_OWNER_DECISION_SUMMARY\.md/);
   assert.doesNotMatch(next, /Continue the next independent/i);
+  // B-02 is resolved; it must not reappear as a pending next action.
+  assert.doesNotMatch(next, /B-02\s*[—-]\s*(keep|commit|remove)/i);
 });
 
 test('the owner decision summary is one page, ordered and links the runbook', () => {
@@ -180,4 +224,7 @@ test('the owner decision summary is one page, ordered and links the runbook', ()
   assert.match(doc, /no new claims/i);
   assert.match(doc, /EVIDENCE-BLOCKED/);
   assert.match(doc, /Not a completion claim/i);
+  // B-02 is applied: the summary marks it resolved and names B-08 as next.
+  assert.match(doc, /B-02 resolved: kept untracked/);
+  assert.match(doc, /Next open decision: B-08/);
 });

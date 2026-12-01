@@ -105,7 +105,7 @@ open for **logout on the current build** only: the recorded logout evidence is t
 | Dependency upgrades (24 packages) | NOT APPLIED | owner approval per phase; `DEPENDENCY_TRIAGE.md` §5 |
 | CSP nonce/hash pipeline (drop `'unsafe-inline'`) | DESIGN ONLY | needs its own build change + QA |
 | Additional country work routes | NOT STARTED | requires a verified official source per country |
-| 9 untracked collector files | UNTRACKED | owner decides keep/commit/remove (B-02) |
+| 9 collector files | UNTRACKED BY DECISION (B-02 = keep) | deliberate: automation stays DEFERRED; a future ingestion feature needs a new owner decision |
 
 ## 6. NEEDS THE OWNER (ordered by unblock value)
 
@@ -115,7 +115,7 @@ open for **logout on the current build** only: the recorded logout evidence is t
 | 2 | Run one authenticated session on a second device/browser | B-03, B-04 |
 | 3 | Re-test **logout** on the current build (sign-in already has a 2026-11-29 record) | B-05 |
 | 4 | Open GA4 Realtime and confirm privacy defaults | B-06 |
-| 5 | Decide the 9 collector files (keep local / commit / remove) | B-02, test-count honesty |
+| 5 | ~~Decide the 9 collector files~~ — **done**, B-02 = keep untracked (2026-12-01) | committed repo stays 224 tests; working tree 233 because of the 9 untracked tests |
 | 6 | Decide moderation capacity, or explicitly state "unmoderated" | B-08 |
 | 7 | Approve or reject automation Option A (`AUTOMATION_ARCHITECTURE_PROPOSAL.md` §5) | B-07 |
 | 8 | Approve dependency phases P0–P4 one at a time | dependency risk |

@@ -31,7 +31,7 @@
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
 - HEAD `05af136` (Batches 11–16 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 233/233 (224 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
-- Open owner items: **B-05** (logout on the current build), account persistence (B-03/B-04) and GA4 (B-06) `WAITING_FOR_USER`; B-08 `NEEDS_USER_INPUT`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; 9 collector files untouched and untracked (B-02 is the next decision).
+- Open owner items: **B-08** (moderation) is the next decision; **B-05** (logout on the current build), account persistence (B-03/B-04) and GA4 (B-06) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 224 tests, working tree 233.
 
 ## Batch 11 checkpoint (security, rollback, performance budget, doc hygiene)
 - Read-only security audit: `SECURITY_AUDIT_2026_12.md`. No private key, service account or token in tracked files; `.env` never committed; `.env.local` is local-only (`VERCEL_OIDC_TOKEN`). `npm audit`: 24 advisories (2 critical / 7 high / 14 moderate / 1 low) — all fixes are major upgrades, none applied in a read-only batch.
@@ -77,6 +77,14 @@
 - `FINAL_OWNER_DECISION_SUMMARY.md` keeps the same one-page order with B-11 marked resolved and B-05 active; the next owner decision is **B-02** (the 9 collector files).
 - `tests/governance-docs.test.mjs` grew 11 → 12: the corrected line 145 wording is pinned, the phrase "No real Firebase project is configured" must not return outside the snapshot, B-11 must read RESOLVED and B-05 must stay `WAITING_FOR_USER`, and the v3.0.0 guard is unchanged.
 - No `src/`, `public/` or config change; no account touched; no new verification claimed. Gates: tests 232→233, check 0/0/0, docs-only.
+
+## Batch 17 checkpoint (owner decision B-02 = Option A: keep untracked)
+- **Decision applied**: the 9 collector/automation files stay **on disk and untracked**. Nothing was staged, committed, merged, scheduled, executed or deleted. `.github/workflows/collect-jobs.yml` remains untracked, so **no daily run exists**.
+- The 9 git-status entries (10 files inside the two directories): `.github/workflows/collect-jobs.yml`, `FIWFH_MASTER_PLAN_IMPLEMENTATION_AUDIT.txt`, `docs/JOB_COLLECTION.md`, `scripts/collect-jobs.mjs`, `scripts/inventory-job-sources.mjs`, `src/data/job-sources.ts`, `src/lib/collect/` (7 files), `src/lib/collectors/` (3 files), `tests/job-collection.test.mjs`.
+- **Test counts, stated the same way everywhere:** committed repository = **224**; this working tree = **233** because the 9 untracked collector tests run here. `CLEAN_CLONE_VERIFICATION.md` remains the authority (four measurements: 216 → 219 → 223 → 224). 233 is never clean-clone truth.
+- Keeping them untracked is a **deliberate owner choice**, not an oversight. Automation stays `DEFERRED`; a future ingestion/automation feature needs a **new** owner decision and this one authorises no activation, publishing or daily run.
+- Next open owner decision: **B-08** (community moderation), then B-10, then the account sessions (B-03/04/06); B-05 logout retest runs whenever the owner next signs out and in.
+- No `src/`, `public/` or config change. Gates: tests 233/233 (224 tracked + 9 untracked), check 0/0/0, build 321 pages, links 75,954, a11y 0, budget 7/7.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.

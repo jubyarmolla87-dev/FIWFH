@@ -20,7 +20,7 @@ share with an OpenCode session*, *what must stay secret*, and *how to verify*.
 
 | # | Section | Owner decision | Status |
 |---|---|---|---|
-| 1 | B-02 — the 9 collector files | keep local / commit / remove | NEEDS_USER_INPUT |
+| 1 | B-02 — the 9 collector files | — (resolved: kept untracked) | RESOLVED |
 | 2 | B-11 (resolved) + B-05 — logout retest on the current build | nothing for B-11; report the B-05 logout outcome | RESOLVED / WAITING_FOR_USER |
 | 3 | B-08 — community moderation | name the capacity, or say "unmoderated" | NEEDS_USER_INPUT |
 | 4 | B-10 — dependency phases P0–P4 | approve one phase at a time | WAITING_FOR_USER |
@@ -30,44 +30,47 @@ share with an OpenCode session*, *what must stay secret*, and *how to verify*.
 
 ---
 
-## 1. B-02 — the 9 untracked collector files
+## 1. B-02 — the 9 collector files (resolved: kept untracked)
 
-**Why it matters.** These files are a complete, tested job-collection foundation
-(dry-run only) that is **not in the repository**. Consequences today:
+**Status.** **Resolved by owner decision B-02 = Option A (2026-12-01).** The files
+stay on disk and **untracked**. Nothing is staged, committed, merged, scheduled,
+executed or deleted; automation stays `DEFERRED`.
 
-- `npm test` reports **233** on your machine but **224** on a clean clone
-  (`CLEAN_CLONE_VERIFICATION.md`).
+**What that means.** These files are a complete, tested job-collection foundation
+(dry-run only) that is deliberately **not in the repository**:
+
+- `npm test` reports **233** on this machine but **224** in a clean clone
+  (`CLEAN_CLONE_VERIFICATION.md`: four measurements, 216 → 219 → 223 → 224).
 - Anyone cloning the repo, or any CI run, cannot see or run them.
 - They are the evidence base for `AUTOMATION_ARCHITECTURE_PROPOSAL.md`, so that
   proposal references files that do not exist in `main`.
+- `.github/workflows/collect-jobs.yml` staying untracked is what guarantees **no
+  daily run exists**.
 
-The files are: `.github/workflows/collect-jobs.yml`, `scripts/collect-jobs.mjs`,
-`scripts/inventory-job-sources.mjs`, `src/data/job-sources.ts`, `src/lib/collect/`
-(7 files), `src/lib/collectors/` (3 files), `tests/job-collection.test.mjs`,
-`docs/JOB_COLLECTION.md`, plus `FIWFH_MASTER_PLAN_IMPLEMENTATION_AUDIT.txt` at the
-repo root.
+The 9 entries (10 files inside the two directories): `.github/workflows/collect-jobs.yml`,
+`FIWFH_MASTER_PLAN_IMPLEMENTATION_AUDIT.txt`, `docs/JOB_COLLECTION.md`,
+`scripts/collect-jobs.mjs`, `scripts/inventory-job-sources.mjs`,
+`src/data/job-sources.ts`, `src/lib/collect/` (7 files), `src/lib/collectors/`
+(3 files), `tests/job-collection.test.mjs`.
 
 **Where.** Your local repository — no website or console needed.
 
-**Steps — choose exactly one**
+**If you ever want to change it** (this needs a **new** decision, not a default):
 
-- **Option K — keep them local (status quo).** Do nothing. The docs keep both
-  counts (233 working tree / 224 clone). No file is touched.
-- **Option C — commit them.** Say: *"B-02: commit the collector files."* The
-  agent will run the full gate, commit the 9 files plus the audit text file (or
-  exclude that one if you say so), and the clean-clone count becomes 233.
-  **Merging `collect-jobs.yml` would start a daily dry-run job** — if you want the
-  files but not the schedule, say *"commit them but leave the workflow out"*.
-- **Option R — remove them.** Say: *"B-02: remove the collector files."* This is
-  destructive and only happens on that explicit instruction; the agent will list
-  the exact files first and ask once before deleting.
+- **Commit them.** Say: *"B-02: commit the collector files."* The agent runs the
+  full gate and commits the files. **Merging `collect-jobs.yml` would start a daily
+  dry-run job** — say *"commit them but leave the workflow out"* if you want the
+  files without the schedule.
+- **Remove them.** Say: *"B-02: remove the collector files."* Destructive; the
+  agent lists the exact files and asks once before deleting.
+
+Neither is authorised by the current decision.
 
 **Share with OpenCode:** the option letter only.
 **Keep secret:** nothing in this section is secret.
 
-**Verify.** After the agent acts, run `npm test` (expect 233 if committed, 224 if
-removed or kept-without-collector-tests) and `git status --short` (expect an empty
-list except any file you chose to leave untracked).
+**Verify.** `git status --short` should list exactly the same 9 untracked entries
+and nothing staged; `npm test` reports 233 here and 224 in a clean clone.
 
 ---
 
