@@ -1,6 +1,6 @@
 # FIWFH — Next Session Handoff
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `4b11e75` · branch `main` · origin/main sync after the docs commit
+**Updated:** 2026-12-01 · **Last audited HEAD:** `10a1e1e` · branch `main` · origin/main sync after the docs commit
 
 > **CURRENT STATE — `MASTER_EXECUTION_STATUS.md` is the single source of truth.**
 > Only **"Current checkpoint"** below is current. Every section titled
@@ -29,7 +29,7 @@
 
 ## Current checkpoint (2026-12-01)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
-- HEAD `4b11e75` (Batches 11–17 add docs, the `qa:budget` gate and guards only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 233/233 (224 tracked + 9 untracked collector), budget all rows within limits.
+- HEAD `10a1e1e` (Batches 11–18 add docs, the `qa:budget` gate, guards, and one public copy sentence in `src/i18n/ui.ts`; no other `src/` change since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 233/233 (224 tracked + 9 untracked collector), budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
 - Open owner items: **B-10** (dependency phases) is the next decision; **B-05** (logout on the current build), account persistence (B-03/B-04) and GA4 (B-06) `WAITING_FOR_USER`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; the 9 collector files are **kept untracked by decision B-02 (Option A)** — committed repo 224 tests, working tree 233; B-08 is **resolved as explicitly unmoderated**.
 

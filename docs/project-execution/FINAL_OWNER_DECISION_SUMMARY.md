@@ -1,6 +1,6 @@
 # FIWFH — Final Owner Decision Summary
 
-**Date:** 2026-12-01 · **Audited HEAD:** `4b11e75` · **Status:** one page, no new claims.
+**Date:** 2026-12-01 · **Audited HEAD:** `10a1e1e` · **Status:** one page, no new claims.
 **Applied:** decision A (B-11 resolved), B-02 = Option A (collector files kept
 untracked) and B-08 = Option A (community explicitly unmoderated), 2026-12-01.
 **Next open decision: B-10.**

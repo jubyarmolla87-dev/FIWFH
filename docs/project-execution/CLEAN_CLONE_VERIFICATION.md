@@ -1,7 +1,7 @@
 # FIWFH — Clean-Clone Test Verification
 
 **Date:** 2026-12-01
-**Verified HEAD:** `b365003` (216), `b561a59` (219), `c8b79e5` (223) and `05af136` (224); application code unchanged since `68cc6f1`
+**Verified HEAD:** `b365003` (216), `b561a59` (219), `c8b79e5` (223), `05af136` (224) and `10a1e1e` (226); application code last changed by Batch 18 (`10a1e1e`)
 **Environment:** Windows, Node **v26.13.0**, npm **11.20.0**
 **Purpose:** answer one question without touching the 9 untracked collector files —
 *what does `npm test` report for the repository as committed?*
@@ -94,6 +94,19 @@ real work tree, which is where it runs. Every other B-02 assertion (RESOLVED sta
 the 9 exact paths, "no activation") still runs in both places. The skip is deliberate
 and documented, not silent.
 
+### 2e. Fifth measurement after Batch 18 (HEAD `10a1e1e`)
+
+Batch 18 applied owner decision B-08 (the community is explicitly unmoderated) and
+added two tracked guards (the channel-string scan and the B-08 governance test).
+The public moderation sentence changed in **both languages**; the page count did not
+move.
+
+| Check | Working tree | Clean clone of `10a1e1e` |
+|---|---|---|
+| `npm test` | 235 passed / 0 failed | **226 passed / 0 failed** |
+
+226 = 235 − 9. Five measurements, five identical deltas of 9.
+
 ## 3. `npm ci` observations (honest)
 
 - The first `npm ci` attempt exited **1** while npm 11 asked for install-script
@@ -130,8 +143,8 @@ Both numbers are now recorded side by side:
 
 | Where | Count | Meaning |
 |---|---|---|
-| `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **233** | working tree **with** the untracked collector suite |
-| this document | **216** at `b365003`, **219** at `b561a59`, **223** at `c8b79e5`, **224** at `05af136` | committed repository only, measured four times |
+| `MASTER_EXECUTION_STATUS.md`, `QA_AND_VERIFICATION_REPORT.md` | **235** | working tree **with** the untracked collector suite |
+| this document | **216** at `b365003`, **219** at `b561a59`, **223** at `c8b79e5`, **224** at `05af136`, **226** at `10a1e1e` | committed repository only, measured five times |
 
 Do not "fix" the discrepancy by committing or deleting the collector files. That
 is B-02, an owner decision.

@@ -39,6 +39,9 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 32 | B-05 narrowed to a current-build logout retest | VERIFIED | Batch 15: recorded logout evidence is the 2026-11-20 test, before `c9ee934` (2026-11-29); sign-in has a 2026-11-29 record on the current auth code |
 | 33 | "Next exact action" corrected | VERIFIED | Batch 15: `MASTER_EXECUTION_STATUS.md` now states Phase 1/3/4 coverage is EVIDENCE-BLOCKED per `PHASE1_REGISTRY_AUDIT.md` and `PHASE_GUIDES_SEARCH_AUDIT.md`, and lists the owner decisions in order |
 | 34 | One-page owner decision summary | VERIFIED | Batch 15: `FINAL_OWNER_DECISION_SUMMARY.md` — 8 ordered decisions, runbook section links, defaults if nothing is chosen, no new product claim |
+| 35 | Owner decision A: B-11 resolved, B-05 left open | VERIFIED | Batch 16: current fact recorded (Google sign-in owner-tested 2026-11-29 on the current auth code); `AGENTS.md` line 145 rewritten, the v3.0.0 snapshot untouched, and B-05 stays `WAITING_FOR_USER` for a current-build logout retest |
+| 36 | Owner decision B-02 = Option A: collector files kept untracked | VERIFIED | Batch 17: 0 stages, 0 commits, no merge or schedule; committed repo 224 tests then, working tree 233; `tests/governance-docs.test.mjs` fails if a collector path becomes tracked (git-backed, skipped only outside a work tree) |
+| 37 | Owner decision B-08 = Option A: community explicitly unmoderated | VERIFIED | Batch 18: invite URLs untouched, `/report/` the single route, EN+BN copy states FIWFH does not moderate the groups, and the seven §6 conditions remain listed for any future "actively moderated" claim |
 
 ## Priority (owner's master prompt)
 1 automation pending fix → 2 state/regression/data integrity → 3 account persistence → 4 job re-verification → 5 global data → 6 discovery → 7 search → 8 guides → 9 community → 10 SEO/QA → 11 docs/security → 12 approved automation architecture.

@@ -442,8 +442,10 @@ architecture, the public URLs or the Google-only sign-in policy.
   channel must stay `null` rather than receive a guessed link. Tests reject every
   host outside `wa.me` / `chat.whatsapp.com` / `whatsapp.com` / `t.me`, reject a
   bare or non-invite path on those hosts, and fail if any public copy claims
-  active moderation. Moderation capacity is B-08 (`NEEDS_USER_INPUT`) —
-  see `docs/project-execution/COMMUNITY_MODERATION_OWNER_REVIEW.md`.
+  active moderation. B-08 is **resolved as explicitly unmoderated** (owner
+  decision A, 2026-12-01): the invites are informational, and any "actively
+  moderated" wording needs a new decision plus all seven conditions in
+  `docs/project-execution/COMMUNITY_MODERATION_OWNER_REVIEW.md` §6.
 - **Career Readiness compares evidence only.** `src/lib/career-readiness.ts`
   reports verified / unknown / not-verified states with source links. No score,
   no eligible/ineligible label, no visa or sponsorship inference. Only

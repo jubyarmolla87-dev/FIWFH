@@ -1,6 +1,6 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `4b11e75` (docs-only commits after this audit do not change the verified state)
+**Updated:** 2026-12-01 · **Last audited HEAD:** `10a1e1e` (docs-only commits after this audit do not change the verified state)
 
 | Check | Result | Note |
 |---|---|---|
@@ -26,7 +26,7 @@
 ## Community link audit (2026-12-01)
 - 4 owner-supplied links re-opened read-only: Telegram channel, Telegram discussion group, WhatsApp channel, WhatsApp community — all HTTP 200 with FIWFH identity in the title.
 - Link validation now requires an invite-shaped path per host; `whatsapp.com` must be `/channel/<id>`.
-- Moderation wording corrected: no claim that FIWFH reads every third-party message. See `COMMUNITY_MODERATION_OWNER_REVIEW.md`; B-08 is `NEEDS_USER_INPUT`.
+- Moderation wording: no claim that FIWFH reads every third-party message. **B-08 resolved (Option A, 2026-12-01): the community is explicitly unmoderated** — the EN and BN sentence now says FIWFH does not moderate the groups, `/report/` stays the single route, and the seven §6 conditions still gate any future "actively moderated" wording. See `COMMUNITY_MODERATION_OWNER_REVIEW.md`.
 
 ## Real Android verification (2026-11-29, G26 / Android 13 / Chrome)
 - Google sign-in: **VERIFIED** — `SIGNED IN`, identity visible, refresh persists.
