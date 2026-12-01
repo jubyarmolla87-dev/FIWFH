@@ -28,6 +28,7 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 21 | Automation activation (schedule/writes) | DEFERRED | Owner approval required — never auto-activate |
 | 22 | 9 unrelated collector files decision | NEEDS_USER_INPUT | Keep untouched until decision |
 | 23 | Security + dependency audit, rollback reference, performance budget | VERIFIED | Batch 11: `SECURITY_AUDIT_2026_12.md`, `ROLLBACK_AND_ARCHITECTURE.md`, `PERFORMANCE_BUDGET.md`; 24 npm advisories recorded, none fixed (major upgrades need their own batch) |
+| 24 | Agent-facing docs kept in sync (`AGENTS.md` commands + doc index) | VERIFIED | Batch 12: `qa:a11y`/`qa:budget` added to commands and the pre-finish list, the four current-state docs indexed, `qa:interaction` count corrected 70 → 80; test-enforced |
 
 ## Priority (owner's master prompt)
 1 automation pending fix → 2 state/regression/data integrity → 3 account persistence → 4 job re-verification → 5 global data → 6 discovery → 7 search → 8 guides → 9 community → 10 SEO/QA → 11 docs/security → 12 approved automation architecture.

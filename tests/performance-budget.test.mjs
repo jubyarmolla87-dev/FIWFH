@@ -78,3 +78,12 @@ test('the handoff marks its old snapshots as historical', () => {
   assert.match(doc, /323 pages/);
   assert.match(doc, /no longer current/i);
 });
+
+test('AGENTS.md documents the budget gate and the no-certification rule', () => {
+  const doc = read('AGENTS.md');
+  assert.match(doc, /npm run qa:budget/);
+  assert.match(doc, /npm run qa:a11y/);
+  assert.match(doc, /PERFORMANCE_BUDGET\.md/);
+  assert.match(doc, /SECURITY_AUDIT_2026_12\.md/);
+  assert.match(doc, /never claim security or accessibility certification/i);
+});

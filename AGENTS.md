@@ -184,8 +184,10 @@ npm run preview    # serve the built site
 npm run check      # Astro + TypeScript diagnostics (must be 0 errors)
 npm test           # unit tests (must all pass)
 npm run check:links # post-build integrity + policy checks
+npm run qa:a11y    # per-route accessibility + SEO audit over every built page
+npm run qa:budget  # static page-weight budget (7 limits, see PERFORMANCE_BUDGET.md)
 npm run qa:visual  # 190 real Chromium renders + screenshots in docs/screenshots
-npm run qa:interaction # 70 click-level checks: theme, ENG/BN switch, language drawer, filters, header nav, phone hero search
+npm run qa:interaction # 80 click-level checks: theme, ENG/BN switch, language drawer, filters, header nav, phone hero search
 npm run qa:cross   # 66 renders in Chromium, Firefox and WebKit (needs `npm run preview`)
 npm run qa:live    # audit the deployed URL (needs network)
 npm run verify:sources # re-open every published job's source URL
@@ -195,10 +197,13 @@ npm run og         # regenerate public/og-default.png
 ## Before declaring work finished
 
 Run all four: `npm run check`, `npm test`, `npm run build`, `npm run check:links`.
-When UI is involved also run `npm run qa:visual`, `npm run qa:interaction` and
+After a build also run `npm run qa:a11y` and `npm run qa:budget` (both read
+`dist/`). When UI is involved also run `npm run qa:visual`, `npm run qa:interaction` and
 `npm run qa:account` (the signed-out account journey, no fake user); after a
 deploy run `npm run qa:live`. Never claim a deployment happened unless it
-actually did.
+actually did, and never claim security or accessibility certification — see
+`docs/project-execution/SECURITY_AUDIT_2026_12.md` and
+`docs/project-execution/PERFORMANCE_BUDGET.md` for what is *not* tested.
 
 ## Current implementation notes (2026-11-19)
 
@@ -450,6 +455,17 @@ architecture, the public URLs or the Google-only sign-in policy.
 ## Where the detail lives
 
 - `docs/AI_CONTEXT.md` — verified current-state context for a new session.
+- `docs/project-execution/MASTER_EXECUTION_STATUS.md` — the single source of truth
+  for current numbers, HEAD and open states. Every other status snapshot is
+  historical; if they disagree, this file and a fresh command win.
+- `docs/project-execution/ROLLBACK_AND_ARCHITECTURE.md` — batch-to-commit map,
+  how to revert one batch, and the evidence-first rule for restoring a hidden job.
+- `docs/project-execution/SECURITY_AUDIT_2026_12.md` — exposed-secret scan,
+  `npm audit` advisories, Firestore rules review and the CSP `'unsafe-inline'`
+  limitation. A record of checks run, never a security certification.
+- `docs/project-execution/PERFORMANCE_BUDGET.md` — the seven static weight limits
+  enforced by `npm run qa:budget`, plus the surfaces that are **NOT TESTED**
+  (forced-colors, real screen readers, Lighthouse/CrUX).
 - `docs/reports/FIWFH-v3.0.0-final-report.md` — the 3.0.0 release record (Bengali):
   what was built, what was verified, what is still open.
 - `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,

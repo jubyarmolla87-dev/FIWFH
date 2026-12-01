@@ -26,7 +26,7 @@
 
 ## Current checkpoint (2026-12-01)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
-- HEAD `52f6897` (Batch 11 adds docs + the `qa:budget` gate only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 220/220, budget all rows within limits.
+- HEAD `52f6897` (Batch 11 adds docs + the `qa:budget` gate only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 221/221, budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
 - Open owner items unchanged: account persistence/GA4 `WAITING_FOR_USER`; B-08 `NEEDS_USER_INPUT`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; 9 collector files untouched.
 
@@ -38,6 +38,12 @@
 - Performance budget: `PERFORMANCE_BUDGET.md` + `npm run qa:budget` (`scripts/performance-budget.mjs`) enforcing 7 static limits. Forced-colors and real screen readers remain **NOT TESTED**; no "accessible certified" claim.
 - `NEXT_SESSION_HANDOFF.md` historical sections are now labelled and `MASTER_EXECUTION_STATUS.md` is declared the single source of truth.
 - Released: gate `52f6897`, docs `530fdd0`, pushed to `origin/main`; live `qa:live` 34/34 afterwards. Deployment Ready state was not read from the Vercel API (403 with the local OIDC token), so only the live response was verified.
+
+## Batch 12 checkpoint (agent-doc hygiene)
+- `AGENTS.md`: `qa:a11y` and `qa:budget` added to the command block and to the "Before declaring work finished" list; the stale `qa:interaction` count corrected to 80; the "Where the detail lives" section now indexes `MASTER_EXECUTION_STATUS.md` (single source of truth), `ROLLBACK_AND_ARCHITECTURE.md`, `SECURITY_AUDIT_2026_12.md` and `PERFORMANCE_BUDGET.md`.
+- Guarded by `tests/performance-budget.test.mjs` (now 221 tests) so the instructions cannot silently forget a gate or the no-certification rule.
+- Reference scan: 69 Markdown files, 0 missing `docs/`/`src/`/`scripts/`/`tests/` targets.
+- Docs only; no `src/` change and no new deployment behaviour.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.

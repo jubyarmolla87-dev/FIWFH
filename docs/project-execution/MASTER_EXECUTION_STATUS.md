@@ -10,7 +10,7 @@ All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 
 ## Verified facts (re-checked 2026-12-01)
-- `npm test`: 220/220 · `npm run check`: 148 files, 0 errors/warnings/hints
+- `npm test`: 221/221 · `npm run check`: 148 files, 0 errors/warnings/hints
 - `npm run build`: 321 pages
 - `qa:a11y` 0 findings (321 pages) · `qa:interaction` 80/80 · `qa:visual` 190 renders · `qa:budget` all 7 limits inside budget · `check:links` 321 HTML / 75,954 links
 - `qa:welcome` 49/49 and `qa:cross` 66 renders + 33 checks were measured on the Batch 09 build; nothing in Batch 10/11 changes account, layout or engine behaviour, so they were not re-run
@@ -22,6 +22,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 - Batch 11 release: gate `52f6897`, docs `530fdd0`, pushed to `origin/main`; Vercel builds `main` through its Git integration. Verified from here: the live site answered HTTP 200 and `qa:live` 34/34 after the push. **Not verified from here:** the new deployment's Ready state in the Vercel dashboard — the local `VERCEL_OIDC_TOKEN` is not accepted by the Vercel REST API (403), so the deployment record itself was not read
 - Page count moved 323 → 321 for a date reason, not a code change: `chile-sap-specialist-glencore` had `deadline: 2026-11-30` and its EN+BN detail pages are no longer generated on 2026-12-01. A clean build of the pre-Batch-10 HEAD today also produces 321, so the drop is not caused by Batch 10.
 - Security: no private key, service account or token in the tracked tree; `.env` never committed; `npm audit` reports 24 advisories (2 critical / 7 high / 14 moderate / 1 low), none fixed in this read-only batch; CSP still allows `'unsafe-inline'` (structural)
+- Batch 12 (doc hygiene): `AGENTS.md` lists `qa:a11y` + `qa:budget` in its commands and pre-finish checklist, the stale `qa:interaction` count is corrected to 80, and its doc index points at this file, `ROLLBACK_AND_ARCHITECTURE.md`, `SECURITY_AUDIT_2026_12.md` and `PERFORMANCE_BUDGET.md`; `tests/performance-budget.test.mjs` fails if those lines vanish. Reference scan over 69 Markdown files: 0 missing `docs/`/`src/`/`scripts/`/`tests/` targets. Docs only.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 

@@ -4,7 +4,7 @@
 
 | Check | Result | Note |
 |---|---|---|
-| `npm test` | PASS 220/220 | Includes evidence, guides, i18n, SEO, community, budget-artifact and account tests |
+| `npm test` | PASS 221/221 | Includes evidence, guides, i18n, SEO, community, budget-artifact and account tests |
 | `npm run check` | PASS 148 files, 0 errors / 0 warnings / 0 hints | |
 | `npm run build` | PASS 321 pages | Date-based job and occupation gates preserved |
 | `check:links` | PASS 321 HTML files, 75,954 internal links | |
