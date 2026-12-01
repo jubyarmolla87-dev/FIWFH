@@ -37,6 +37,7 @@
 - Rollback reference: `ROLLBACK_AND_ARCHITECTURE.md` — batch-to-commit map, revert commands, evidence-first job restoration, docs commit vs deploy.
 - Performance budget: `PERFORMANCE_BUDGET.md` + `npm run qa:budget` (`scripts/performance-budget.mjs`) enforcing 7 static limits. Forced-colors and real screen readers remain **NOT TESTED**; no "accessible certified" claim.
 - `NEXT_SESSION_HANDOFF.md` historical sections are now labelled and `MASTER_EXECUTION_STATUS.md` is declared the single source of truth.
+- Released: gate `52f6897`, docs `530fdd0`, pushed to `origin/main`; live `qa:live` 34/34 afterwards. Deployment Ready state was not read from the Vercel API (403 with the local OIDC token), so only the live response was verified.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.

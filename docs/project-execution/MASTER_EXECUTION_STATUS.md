@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-01
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `52f6897` · `origin/main` sync · 0 staged (docs-only commits after this audit do not invalidate the recorded state)
+**Branch:** `main` · **Last audited HEAD:** `52f6897` · pushed through `530fdd0` · `origin/main` sync · 0 staged (docs-only commits after this audit do not invalidate the recorded state)
 
 ## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY AUDITS COMPLETE (Batch 11)
 All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 28 verified jobs are live on production today; the remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
@@ -14,11 +14,12 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 - `npm run build`: 321 pages
 - `qa:a11y` 0 findings (321 pages) · `qa:interaction` 80/80 · `qa:visual` 190 renders · `qa:budget` all 7 limits inside budget · `check:links` 321 HTML / 75,954 links
 - `qa:welcome` 49/49 and `qa:cross` 66 renders + 33 checks were measured on the Batch 09 build; nothing in Batch 10/11 changes account, layout or engine behaviour, so they were not re-run
-- `qa:live` against production: 34/34 (after the Batch 10 deploy)
+- `qa:live` against production: 34/34 (after the Batch 10 deploy, and again 34/34 after the Batch 11 push)
 - Production `https://fiwfh.vercel.app/` HTTP 200; `/jobs/` reports 28 live jobs, matching the local build's 28 detail pages
 - Batch 09 release: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; live `/regions/` serves the `<h2>` cards
 - Batch 10 code: `68cc6f1` (community copy + link gate); docs `f5f8577`, Vercel Git auto-deploy verified — live `/community/` serves all four owner invite URLs, the new moderation wording and no stale "group opens" copy; `qa:live` 34/34 after the deploy
-- Batch 11: docs + `scripts/performance-budget.mjs` + `tests/performance-budget.test.mjs` only; no `src/` change, so the deployed site is unchanged by this batch
+- Batch 11: docs + `scripts/performance-budget.mjs` + `tests/performance-budget.test.mjs` only; no `src/`, `public/` or config change, so the served HTML is identical to the Batch 10 build
+- Batch 11 release: gate `52f6897`, docs `530fdd0`, pushed to `origin/main`; Vercel builds `main` through its Git integration. Verified from here: the live site answered HTTP 200 and `qa:live` 34/34 after the push. **Not verified from here:** the new deployment's Ready state in the Vercel dashboard — the local `VERCEL_OIDC_TOKEN` is not accepted by the Vercel REST API (403), so the deployment record itself was not read
 - Page count moved 323 → 321 for a date reason, not a code change: `chile-sap-specialist-glencore` had `deadline: 2026-11-30` and its EN+BN detail pages are no longer generated on 2026-12-01. A clean build of the pre-Batch-10 HEAD today also produces 321, so the drop is not caused by Batch 10.
 - Security: no private key, service account or token in the tracked tree; `.env` never committed; `npm audit` reports 24 advisories (2 critical / 7 high / 14 moderate / 1 low), none fixed in this read-only batch; CSP still allows `'unsafe-inline'` (structural)
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
