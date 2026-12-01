@@ -1,6 +1,6 @@
 # FIWFH — Final Owner Decision Summary
 
-**Date:** 2026-12-01 · **Audited HEAD:** `05af136` · **Status:** one page, no new claims.
+**Date:** 2026-12-01 · **Audited HEAD:** `4b11e75` · **Status:** one page, no new claims.
 **Applied:** decision A (B-11 resolved) and B-02 = Option A (collector files kept untracked), 2026-12-01. **Next open decision: B-08.**
 Everything the repository can verify is green: 321 pages, 233 unit tests in this
 working tree (224 in the committed repository), 75,954 internal links,

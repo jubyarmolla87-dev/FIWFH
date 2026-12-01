@@ -61,7 +61,8 @@ commits are listed with `docs:` so they are obviously reversible on their own.
 | 13 | Dependency triage, automation architecture proposal, final completion report | `512f78a` (guard tests only) | `b365003` |
 | 14 | Historical banners, clean-clone verification, owner action runbook | `c653698` (docs + guard tests) | `b561a59`, `31352e2` |
 | 15 | B-11 time-based classification, B-05 narrowing, next-action correction, owner decision summary | `c8b79e5` (docs + guard tests) | `0974618` |
-| 16 | Owner decision A: B-11 resolved, AGENTS.md line 145 corrected, B-05 stays open | `05af136` (docs + guard tests) | this docs commit |
+| 16 | Owner decision A: B-11 resolved, AGENTS.md line 145 corrected, B-05 stays open | `05af136` (docs + guard tests) | `422c7b7` |
+| 17 | Owner decision B-02 = Option A: collector files stay untracked, automation stays DEFERRED | `4b11e75` (docs + guard tests) | this docs commit |
 
 Batches 01–05 changed **content only** (`src/content/jobs/*.md` `lastVerifiedAt`,
 deadlines, evidence notes) plus QA scripts. They did not change routes, schema,
