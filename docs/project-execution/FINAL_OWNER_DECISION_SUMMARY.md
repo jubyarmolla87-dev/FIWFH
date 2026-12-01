@@ -31,8 +31,12 @@ in.)
   coverage gaps and occupation aliases are **EVIDENCE-BLOCKED** — `PHASE1_REGISTRY_AUDIT.md`
   and `PHASE_GUIDES_SEARCH_AUDIT.md` show no verified evidence exists in the repo.
   They will not be filled with invented pages.
-- The gates are green and no `src/` change has happened since `68cc6f1`, so the
-  deployed site is unchanged by the recent documentation batches.
+- The gates are green. Batch 18 changed exactly one public sentence — the
+  community moderation line in `src/i18n/ui.ts`, in English and Bengali — and the
+  live site was re-checked afterwards: `/community/` serves "*FIWFH does not
+  moderate the third-party Telegram or WhatsApp groups…*", `/bn/community/` serves
+  the Bengali equivalent, and neither page claims active moderation. No other
+  `src/` change since `68cc6f1`.
 
 ### What this file is not
 
