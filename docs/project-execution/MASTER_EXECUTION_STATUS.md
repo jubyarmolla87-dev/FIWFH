@@ -45,6 +45,15 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   `firebase-tools@13.11.2` remain rejected). Every phase was committed, pushed and
   gate-checked on its own (`59d7179`, `f5e6ae6`, `cec7567`, `9937ecb`).
   Guarded by `tests/governance-docs.test.mjs`.
+- **Batch 19 live verification (2026-12-01)**: after the four dependency commits
+  plus the docs commit were pushed, `npm run qa:live` passed **34/34**. The served
+  build is the Astro 7 output, not a cached older one: `/` links
+  `_astro/Home.DZiq-AiW.css` and `_astro/MainLayout.B9vtQbvD.css` (the pre-Batch-19
+  names were `_path_.*.css`), both stylesheets contain **0** `width<=` range
+  queries and 46/16 `max-width` rules, `/profile/` is still `noindex`, and the
+  header language switch still reads ENG / BN with all 46 job languages in the
+  menu. The Vercel dashboard "Ready" state itself was **not** read (the local
+  OIDC token returns 403), so only the live responses were verified.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 

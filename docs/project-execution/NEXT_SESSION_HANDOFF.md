@@ -106,6 +106,7 @@
 - **Measured audit trail**: 24 (2 critical/7 high/14 moderate/1 low) → 23 → 22 → 18 → **14 (0/0/14/0)**. Recorded in `DEPENDENCY_TRIAGE.md` §8 and `SECURITY_AUDIT_2026_12.md` §2.
 - **Gates after P3** (the last code phase): check 151 files 0/0/0, tests 235/235 (226 tracked + 9 untracked), build 321 pages, links 321 HTML / 75,954, a11y 0, budget 7/7, visual 190/0, interaction 80/80, account 256/256.
 - **Not claimed**: no security certification; the CSP still contains `'unsafe-inline'`; no real old-device browser (Safari 16.3 / Chrome 103) was tested, so the CSS target pin is reasoning from emitted syntax, not a device test. `@grpc/grpc-js 1.13.6` sits outside `@firebase/firestore`'s declared `~1.9.0` range and must be reverted once upstream pins a fixed version.
+- **Live after the batch**: `npm run qa:live` **34/34**. Served `/` references `_astro/Home.DZiq-AiW.css` + `_astro/MainLayout.B9vtQbvD.css`, both with 0 `width<=` queries and 46/16 `max-width` rules — proof the deployed build is the Astro 7 output with the pinned targets, not a stale cache. `/profile/` still `noindex`. Vercel dashboard state unreadable from here (403 with the local OIDC token); only live responses were verified.
 
 ## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.
