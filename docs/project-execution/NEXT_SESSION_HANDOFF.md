@@ -1,6 +1,6 @@
 # FIWFH — Next Session Handoff
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `84944a3` · branch `main` · origin/main sync after the docs commit
+**Updated:** 2026-12-01 · **Last audited HEAD:** `68cc6f1` · branch `main` · origin/main sync after the docs commit
 
 ## Read first
 1. `docs/project-execution/MASTER_EXECUTION_STATUS.md`
@@ -11,15 +11,20 @@
 ## Completed — do NOT redo
 - Welcome modal, compact mobile drawer, Google sign-in with safe diagnostics, redirect retry, real Android authentication verification, main navigation, account UI, Firestore rules, community links, auth QA.
 
-## Current checkpoint (2026-11-30)
-- **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 29 verified jobs live; rest EXPIRED/NEEDS_REVIEW hidden.
-- HEAD `4b55ff5`, origin/main sync. Production deploy Ready (`fiwfh-dr8t9z5v6`), qa:live 34/34, links 323 HTML/76,464 links OK, visual 190.
-- Local uncommitted: `docs/project-execution/MASTER_EXECUTION_STATUS.md`, `NEXT_SESSION_HANDOFF.md` (documentation only).
+## Current checkpoint (2026-12-01)
+- **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
+- HEAD `68cc6f1`, origin/main sync after the docs commit. Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 214/214.
+- Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
 
-## Pending (no need to ask before continuing independent work)
-1. Account persistence / cross-device Firestore — needs owner authenticated sessions.
-2. 9 untracked collector files — leave untouched until explicit decision.
-3. Automation activation — DEFERRED, needs explicit approval.
+## Batch 10 checkpoint (community readiness + honest verification)
+- Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.
+- All four owner-supplied links opened read-only on 2026-12-01: Telegram channel, Telegram discussion group, WhatsApp channel, WhatsApp community — all HTTP 200 with FIWFH identity in the page title. No link was added, changed or guessed.
+- Fixed stale copy that said the groups were not open yet ("would apply when it opens", "until the group opens") in EN and BN.
+- Tightened `isAllowedCommunityUrl()` from host-only to host + invite-shaped path (`whatsapp.com` must be `/channel/<id>`); nine rejected shapes are pinned in `tests/community.test.mjs`.
+- Moderation copy no longer implies the groups are watched: heading is "Reporting a problem" and the body says FIWFH cannot read every message in a third-party group (test-enforced).
+- B-08 stays **NEEDS_USER_INPUT**. The owner-review doc lists what a report must contain, what FIWFH can/cannot act on, and the seven conditions required before any "actively moderated" claim.
+- QA green: test 214/214, check 146 files 0/0/0, build 321, links 321 HTML/75,954, a11y 0 findings, visual 190 renders, interaction 80/80.
+- Account items WAITING_FOR_USER; mapping PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED.
 
 ## Batch 09 checkpoint (workspace hygiene + accessibility/SEO)
 - Last audited HEAD `84944a3`; workspace hygiene committed `976e3c0` (Batch 04 report + current screenshots tracked).
@@ -40,5 +45,5 @@
 - Job-to-occupation mapping still PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED; account items WAITING_FOR_USER.
 
 ## Next exact action
-1. If user says continue: next independent approved gap (community readiness / SEO exhaustive per-route audit / discovery) in a small verified batch, or owner-assisted account persistence if a real session is available.
-2. Never restore stale jobs without evidence; never activate automation; never write bulk occupation mappings without approval.
+1. If user says continue: next independent approved gap (remaining performance budget / discovery / owner-assisted account persistence) in a small verified batch.
+2. Never restore stale jobs without evidence; never activate automation; never write bulk occupation mappings without approval; never claim active community moderation before B-08 is resolved.

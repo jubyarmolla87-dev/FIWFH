@@ -1,25 +1,31 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `84944a3` (docs-only commits after this audit do not change the verified state)
+**Updated:** 2026-12-01 · **Last audited HEAD:** `68cc6f1` (docs-only commits after this audit do not change the verified state)
 
 | Check | Result | Note |
 |---|---|---|
-| `npm test` | PASS 209/209 | Includes evidence, guides, i18n, SEO and account tests |
+| `npm test` | PASS 214/214 | Includes evidence, guides, i18n, SEO, community and account tests |
 | `npm run check` | PASS 146 files, 0 errors / 0 warnings / 0 hints | |
-| `npm run build` | PASS 323 pages | Date-based job and occupation gates preserved |
-| `check:links` | PASS 323 HTML files, 76,466 internal links | |
-| `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 323 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
-| `qa:welcome` | PASS 49/49 | Verified with placeholder Firebase config |
+| `npm run build` | PASS 321 pages | Date-based job and occupation gates preserved |
+| `check:links` | PASS 321 HTML files, 75,954 internal links | |
+| `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 321 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
+| `qa:welcome` | PASS 49/49 | Verified with placeholder Firebase config (Batch 09 build) |
 | `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, guide-search checks |
-| `qa:account` | PASS 256/256 | Signed-out account journey, no fake user |
+| `qa:account` | PASS 256/256 | Signed-out account journey, no fake user (Batch 09 build) |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
-| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit (local preview) |
+| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit (Batch 09 build) |
 | `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after Batch 09 release |
 
 ## Live content state
-- 29 verified jobs live; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden.
-- Sitemap 308 URLs; `/profile/` and `/dashboard/` excluded; all EN/BN public routes 200.
+- 28 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped by one when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline; production `/jobs/` already reports 28 and the local build agrees.
+- Page count fell 323 → 321 for the same reason (one job's EN + BN detail pages). A clean build of the pre-Batch-10 HEAD on 2026-12-01 also produces 321, so no code change caused it.
+- Sitemap 308 URLs at the Batch 09 launch audit; `/profile/` and `/dashboard/` excluded; all EN/BN public routes 200.
 - JobPosting JSON-LD present with correct canonical; `directApply` honest (application goes to the original source).
+
+## Community link audit (2026-12-01)
+- 4 owner-supplied links re-opened read-only: Telegram channel, Telegram discussion group, WhatsApp channel, WhatsApp community — all HTTP 200 with FIWFH identity in the title.
+- Link validation now requires an invite-shaped path per host; `whatsapp.com` must be `/channel/<id>`.
+- Moderation wording corrected: no claim that FIWFH reads every third-party message. See `COMMUNITY_MODERATION_OWNER_REVIEW.md`; B-08 is `NEEDS_USER_INPUT`.
 
 ## Real Android verification (2026-11-29, G26 / Android 13 / Chrome)
 - Google sign-in: **VERIFIED** — `SIGNED IN`, identity visible, refresh persists.

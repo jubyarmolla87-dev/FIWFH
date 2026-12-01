@@ -29,9 +29,9 @@ of the built site — no result here is estimated.
 | Homepage | light | en | 1440px | 200 | no | 14.74 | 91 | 0 | 0 | `home-en-1440.png` |
 | Homepage | light | en | 1536px | 200 | no | 14.74 | 91 | 0 | 0 | `home-en-1536.png` |
 | Homepage | light | en | 1920px | 200 | no | 14.74 | 91 | 0 | 0 | `home-en-1920.png` |
-| Jobs directory | light | en | 360px | 200 | no | 14.74 | 90 | 0 | 0 | `jobs-en-360.png` |
-| Jobs directory | light | en | 768px | 200 | no | 14.74 | 90 | 0 | 0 | `jobs-en-768.png` |
-| Jobs directory | light | en | 1440px | 200 | no | 14.74 | 90 | 0 | 0 | `jobs-en-1440.png` |
+| Jobs directory | light | en | 360px | 200 | no | 14.74 | 89 | 0 | 0 | `jobs-en-360.png` |
+| Jobs directory | light | en | 768px | 200 | no | 14.74 | 89 | 0 | 0 | `jobs-en-768.png` |
+| Jobs directory | light | en | 1440px | 200 | no | 14.74 | 89 | 0 | 0 | `jobs-en-1440.png` |
 | Job details | light | en | 360px | 200 | no | 14.74 | 65 | 0 | 0 | `job-detail-en-360.png` |
 | Job details | light | en | 768px | 200 | no | 14.74 | 65 | 0 | 0 | `job-detail-en-768.png` |
 | Job details | light | en | 1440px | 200 | no | 14.74 | 65 | 0 | 0 | `job-detail-en-1440.png` |
@@ -93,9 +93,9 @@ of the built site — no result here is estimated.
 | Homepage | light | bn | 1440px | 200 | no | 14.74 | 91 | 0 | 0 | `home-bn-1440.png` |
 | Homepage | light | bn | 1536px | 200 | no | 14.74 | 91 | 0 | 0 | `home-bn-1536.png` |
 | Homepage | light | bn | 1920px | 200 | no | 14.74 | 91 | 0 | 0 | `home-bn-1920.png` |
-| Jobs directory | light | bn | 360px | 200 | no | 14.74 | 90 | 0 | 0 | `jobs-bn-360.png` |
-| Jobs directory | light | bn | 768px | 200 | no | 14.74 | 90 | 0 | 0 | `jobs-bn-768.png` |
-| Jobs directory | light | bn | 1440px | 200 | no | 14.74 | 90 | 0 | 0 | `jobs-bn-1440.png` |
+| Jobs directory | light | bn | 360px | 200 | no | 14.74 | 89 | 0 | 0 | `jobs-bn-360.png` |
+| Jobs directory | light | bn | 768px | 200 | no | 14.74 | 89 | 0 | 0 | `jobs-bn-768.png` |
+| Jobs directory | light | bn | 1440px | 200 | no | 14.74 | 89 | 0 | 0 | `jobs-bn-1440.png` |
 | Job details | light | bn | 360px | 200 | no | 14.74 | 65 | 0 | 0 | `job-detail-bn-360.png` |
 | Job details | light | bn | 768px | 200 | no | 14.74 | 65 | 0 | 0 | `job-detail-bn-768.png` |
 | Job details | light | bn | 1440px | 200 | no | 14.74 | 65 | 0 | 0 | `job-detail-bn-1440.png` |
@@ -157,9 +157,9 @@ of the built site — no result here is estimated.
 | Homepage | dark | en | 1440px | 200 | no | 16.07 | 91 | 0 | 0 | `home-en-1440-dark.png` |
 | Homepage | dark | en | 1536px | 200 | no | 16.07 | 91 | 0 | 0 | `home-en-1536-dark.png` |
 | Homepage | dark | en | 1920px | 200 | no | 16.07 | 91 | 0 | 0 | `home-en-1920-dark.png` |
-| Jobs directory | dark | en | 360px | 200 | no | 16.07 | 90 | 0 | 0 | `jobs-en-360-dark.png` |
-| Jobs directory | dark | en | 768px | 200 | no | 16.07 | 90 | 0 | 0 | `jobs-en-768-dark.png` |
-| Jobs directory | dark | en | 1440px | 200 | no | 16.07 | 90 | 0 | 0 | `jobs-en-1440-dark.png` |
+| Jobs directory | dark | en | 360px | 200 | no | 16.07 | 89 | 0 | 0 | `jobs-en-360-dark.png` |
+| Jobs directory | dark | en | 768px | 200 | no | 16.07 | 89 | 0 | 0 | `jobs-en-768-dark.png` |
+| Jobs directory | dark | en | 1440px | 200 | no | 16.07 | 89 | 0 | 0 | `jobs-en-1440-dark.png` |
 | Job details | dark | en | 360px | 200 | no | 16.07 | 65 | 0 | 0 | `job-detail-en-360-dark.png` |
 | Job details | dark | en | 768px | 200 | no | 16.07 | 65 | 0 | 0 | `job-detail-en-768-dark.png` |
 | Job details | dark | en | 1440px | 200 | no | 16.07 | 65 | 0 | 0 | `job-detail-en-1440-dark.png` |
@@ -188,9 +188,9 @@ of the built site — no result here is estimated.
 | Homepage | dark | bn | 1440px | 200 | no | 16.07 | 91 | 0 | 0 | `home-bn-1440-dark.png` |
 | Homepage | dark | bn | 1536px | 200 | no | 16.07 | 91 | 0 | 0 | `home-bn-1536-dark.png` |
 | Homepage | dark | bn | 1920px | 200 | no | 16.07 | 91 | 0 | 0 | `home-bn-1920-dark.png` |
-| Jobs directory | dark | bn | 360px | 200 | no | 16.07 | 90 | 0 | 0 | `jobs-bn-360-dark.png` |
-| Jobs directory | dark | bn | 768px | 200 | no | 16.07 | 90 | 0 | 0 | `jobs-bn-768-dark.png` |
-| Jobs directory | dark | bn | 1440px | 200 | no | 16.07 | 90 | 0 | 0 | `jobs-bn-1440-dark.png` |
+| Jobs directory | dark | bn | 360px | 200 | no | 16.07 | 89 | 0 | 0 | `jobs-bn-360-dark.png` |
+| Jobs directory | dark | bn | 768px | 200 | no | 16.07 | 89 | 0 | 0 | `jobs-bn-768-dark.png` |
+| Jobs directory | dark | bn | 1440px | 200 | no | 16.07 | 89 | 0 | 0 | `jobs-bn-1440-dark.png` |
 | Job details | dark | bn | 360px | 200 | no | 16.07 | 65 | 0 | 0 | `job-detail-bn-360-dark.png` |
 | Job details | dark | bn | 768px | 200 | no | 16.07 | 65 | 0 | 0 | `job-detail-bn-768-dark.png` |
 | Job details | dark | bn | 1440px | 200 | no | 16.07 | 65 | 0 | 0 | `job-detail-bn-1440-dark.png` |

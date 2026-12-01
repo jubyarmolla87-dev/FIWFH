@@ -22,7 +22,7 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 15 | Country & career discovery full coverage | DEFERRED | Depends on #14; no new profile without evidence |
 | 16 | Search/filter completion + salary-aware filtering | VERIFIED | `PHASE_GUIDES_SEARCH_AUDIT.md`; filters complete, skills coverage evidence-blocked |
 | 17 | Guides & tools content audit | VERIFIED | 11/11 EN/BN guides; keyword search + empty state added |
-| 18 | Community link/moderation readiness | DEFERRED | Owner decision needed |
+| 18 | Community link/moderation readiness | AUDIT COMPLETE | Batch 10: 4 owner links verified live, stale "not open yet" copy fixed, host+path link gate, honest moderation wording; B-08 stays NEEDS_USER_INPUT |
 | 19 | Final SEO/accessibility/performance/cross-browser audit | IN_PROGRESS | Batch 09: a11y/SEO 0 findings, `qa:cross` 66 renders clean, page-weight snapshot recorded; no performance budget yet |
 | 20 | GA4 realtime/privacy verification | BLOCKED | Owner GA4 access |
 | 21 | Automation activation (schedule/writes) | DEFERRED | Owner approval required — never auto-activate |

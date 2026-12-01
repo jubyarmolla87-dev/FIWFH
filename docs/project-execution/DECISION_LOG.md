@@ -11,6 +11,7 @@
 | 2026-11-30 | First job re-verification batch = **oldest verified first** (3 from 2026-11-14 + 12 from 2026-11-17 = 15 records) | Owner selected "Oldest first (Recommended)" | Begin source re-verification in bounded batch; never restore stale jobs without evidence |
 | 2026-11-30 | Batch 07: no registry data change — every remaining Phase 1 gap is evidence-blocked; job-to-occupation mapping proposal only | Autonomous, master prompt "complete only evidence-backed gaps" | Pilot stays minimal; no fabricated identity/subsector/profile claims |
 | 2026-11-30 | Batch 08: add guides keyword search + honest empty state from existing guide metadata; remove duplicated job-search normalizer; no job/occupation writes | Autonomous, master prompt "implement only gaps backed by existing repo evidence/code" | Two bilingual i18n strings only; QA interaction extended 75 → 80; no fabricated content |
+| 2026-12-01 | Batch 10: keep all four owner-supplied community links, fix stale "not open yet" copy, add invite-path validation, replace implied moderation with honest reporting wording | Autonomous ("verify, never invent"); B-08 moderation responsibility left to owner | No invite added or changed; `whatsapp.com` pinned to `/channel/<id>`; public page no longer implies FIWFH reads group messages |
 
 ## Pending owner decisions
 - Which first job re-verification batch (10–15 records) to prioritize.

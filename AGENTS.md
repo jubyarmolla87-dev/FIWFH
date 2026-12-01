@@ -132,11 +132,13 @@ required" panel and names no visa.
   hover surfaces and ink.
 - **Community and My Profile are permanent.** `/community/` is indexable and
   `/profile/` is `noindex, nofollow` (excluded from the sitemap). The community
-  page has no invented social link: the WhatsApp and Telegram cards say "Coming
-  Soon", and channel URLs come only from `src/data/community.ts`
-  (`tests/community.test.mjs` restricts them to `wa.me`, `chat.whatsapp.com` and
-  `t.me`). Community integration is incomplete: no real Telegram or WhatsApp
-  invitation links are configured. `/profile/` is the only account surface: **client-side Firebase
+  page lists only the four owner-supplied channels in `src/data/community.ts`
+  (Telegram channel, Telegram discussion group, WhatsApp channel, WhatsApp
+  community); `tests/community.test.mjs` restricts URLs to `wa.me`,
+  `chat.whatsapp.com`, `whatsapp.com` and `t.me` **and** requires an invite-shaped
+  path per host, so no guessed link can ship. The page does not claim that FIWFH
+  moderates those third-party groups, and `/report/` is the single reporting
+  route. `/profile/` is the only account surface: **client-side Firebase
   Authentication with the Google provider only** — no email/password, phone,
   Facebook or Apple, no Supabase, and nothing simulated. The SDK is a dynamic
   `import()` on that page alone, with an unconfigured-safe disabled state.
@@ -429,9 +431,13 @@ architecture, the public URLs or the Google-only sign-in policy.
   generated. `recordNotificationOnce()` is the single duplicate-safe append
   point for a future delivery integration — never fabricate a notification to
   make a UI look successful.
-- **Community URLs stay `null`** in `src/data/community.ts` until the owner
-  supplies genuine `wa.me` / `chat.whatsapp.com` / `t.me` invites; tests reject
-  every other host.
+- **Community URLs come only from the owner.** The four configured invites in
+  `src/data/community.ts` are owner-supplied and verified live; an unconfigured
+  channel must stay `null` rather than receive a guessed link. Tests reject every
+  host outside `wa.me` / `chat.whatsapp.com` / `whatsapp.com` / `t.me`, reject a
+  bare or non-invite path on those hosts, and fail if any public copy claims
+  active moderation. Moderation capacity is B-08 (`NEEDS_USER_INPUT`) —
+  see `docs/project-execution/COMMUNITY_MODERATION_OWNER_REVIEW.md`.
 - **Career Readiness compares evidence only.** `src/lib/career-readiness.ts`
   reports verified / unknown / not-verified states with source links. No score,
   no eligible/ineligible label, no visa or sponsorship inference. Only

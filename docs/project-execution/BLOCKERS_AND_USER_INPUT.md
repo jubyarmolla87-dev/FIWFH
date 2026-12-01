@@ -9,7 +9,7 @@
 | B-05 | Logout + fresh login | Owner personally completes Google verification | WAITING_FOR_USER |
 | B-06 | GA4 realtime + consent review | GA4 Console access | WAITING_FOR_USER |
 | B-07 | Automation activation (schedule writes / publish) | Explicit approval; never default-on | DEFERRED |
-| B-08 | Community moderation responsibility | Owner decision on real moderation capacity | DEFERRED |
+| B-08 | Community moderation responsibility | Owner decision on real moderation capacity | NEEDS_USER_INPUT — Batch 10 audit complete (`COMMUNITY_MODERATION_OWNER_REVIEW.md`): 4 links verified live, moderation claim removed, no invite added; "actively moderated" needs named owner, response window, admin rights, report log |
 | B-09 | Commit/push/deploy of QA/doc changes | Docs batch (`726c76c`) was explicitly approved, committed and pushed; no deploy required for docs-only | RESOLVED — see DECISION_LOG |
 
 ## Notes
