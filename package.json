@@ -43,5 +43,8 @@
     "playwright": "^1.65.0",
     "sharp": "^0.34.5",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2"
   }
 }
