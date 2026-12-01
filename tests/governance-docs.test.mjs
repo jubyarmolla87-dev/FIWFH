@@ -85,11 +85,24 @@ test('dependency remediation never downgrades and never ships a rejected version
   // Owner decision B-10 (2026-12-01): phases P0–P4 approved sequentially, with
   // the npm-suggested downgrades explicitly rejected.
   assert.ok(pkg.dependencies.astro, 'astro dependency is missing');
-  atLeast(pkg.dependencies.astro, '5.16.0');
-  atLeast(pkg.dependencies.firebase, '13.3.0');
+  atLeast(pkg.dependencies.astro, '7.4.13');
+  atLeast(pkg.dependencies.firebase, '13.4.0');
   atLeast(pkg.devDependencies.sharp, '0.35.6');
   atLeast(pkg.devDependencies['firebase-tools'], '15.37.0');
   atLeast(pkg.overrides?.['cross-spawn'] ?? '0.0.0', '7.1.2');
+
+  // P3: the Firestore Node transport pulled a vulnerable @grpc/grpc-js ~1.9.0.
+  // No firebase release pins a fixed version yet, so the fix is a scoped
+  // override. 1.13.6 is the first release above the advisory range.
+  const grpcOverride = pkg.overrides?.['@firebase/firestore']?.['@grpc/grpc-js'];
+  assert.ok(grpcOverride, 'the @grpc/grpc-js override for @firebase/firestore is missing');
+  atLeast(grpcOverride, '1.13.6');
+  assert.doesNotMatch(String(grpcOverride), /^~?1\.9\./);
+
+  // P3 dedupe pin: firebase 13.4.0 needs @firebase/app 0.16.7, but the hoisted
+  // copy was 0.16.6 and @firebase/auth then failed to build ("_setTrustedScriptSrc
+  // is not exported"). Keep the pin until upstream ships a consistent tree.
+  atLeast(pkg.overrides?.['@firebase/app'] ?? '0.0.0', '0.16.7');
 
   // The two downgrade "fixes" npm suggested must never be taken.
   assert.doesNotMatch(pkg.dependencies.firebase, /9\.14\.0|^9\./);
