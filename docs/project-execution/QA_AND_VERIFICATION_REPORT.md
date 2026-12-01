@@ -1,14 +1,15 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `68cc6f1` (docs-only commits after this audit do not change the verified state)
+**Updated:** 2026-12-01 · **Last audited HEAD:** `52f6897` (docs-only commits after this audit do not change the verified state)
 
 | Check | Result | Note |
 |---|---|---|
-| `npm test` | PASS 214/214 | Includes evidence, guides, i18n, SEO, community and account tests |
-| `npm run check` | PASS 146 files, 0 errors / 0 warnings / 0 hints | |
+| `npm test` | PASS 220/220 | Includes evidence, guides, i18n, SEO, community, budget-artifact and account tests |
+| `npm run check` | PASS 148 files, 0 errors / 0 warnings / 0 hints | |
 | `npm run build` | PASS 321 pages | Date-based job and occupation gates preserved |
 | `check:links` | PASS 321 HTML files, 75,954 internal links | |
 | `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 321 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
+| `qa:budget` | PASS 7/7 static limits | `PERFORMANCE_BUDGET.md`; total 38.33 MB, median HTML 92.4 KB, JS 0.91 MB. Live LCP/CLS/INP not measured |
 | `qa:welcome` | PASS 49/49 | Verified with placeholder Firebase config (Batch 09 build) |
 | `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, guide-search checks |
 | `qa:account` | PASS 256/256 | Signed-out account journey, no fake user (Batch 09 build) |
@@ -34,3 +35,5 @@
 
 ## Caveat
 Zero-job states are intentional safety states, not defects. QA scripts report SKIP rather than crash and never weaken the publication gates. No real owner account was touched in code-level work.
+
+No screen-reader (NVDA/VoiceOver/TalkBack) or forced-colors pass has been run, and no Lighthouse/CrUX field data exists. `qa:budget` enforces static weight only. Do not describe the site as accessibility- or security-certified.

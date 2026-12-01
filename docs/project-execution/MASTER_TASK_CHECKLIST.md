@@ -23,10 +23,11 @@ Status values: NOT_STARTED · AUDITING · IN_PROGRESS · NEEDS_USER_INPUT · BLO
 | 16 | Search/filter completion + salary-aware filtering | VERIFIED | `PHASE_GUIDES_SEARCH_AUDIT.md`; filters complete, skills coverage evidence-blocked |
 | 17 | Guides & tools content audit | VERIFIED | 11/11 EN/BN guides; keyword search + empty state added |
 | 18 | Community link/moderation readiness | AUDIT COMPLETE | Batch 10: 4 owner links verified live, stale "not open yet" copy fixed, host+path link gate, honest moderation wording; B-08 stays NEEDS_USER_INPUT |
-| 19 | Final SEO/accessibility/performance/cross-browser audit | IN_PROGRESS | Batch 09: a11y/SEO 0 findings, `qa:cross` 66 renders clean, page-weight snapshot recorded; no performance budget yet |
+| 19 | Final SEO/accessibility/performance/cross-browser audit | VERIFIED | Batch 09 a11y/SEO 0 findings + `qa:cross` 66 renders clean; Batch 11 adds `PERFORMANCE_BUDGET.md` + `qa:budget` (7 limits). Forced-colors and real screen readers remain **NOT TESTED** |
 | 20 | GA4 realtime/privacy verification | BLOCKED | Owner GA4 access |
 | 21 | Automation activation (schedule/writes) | DEFERRED | Owner approval required — never auto-activate |
 | 22 | 9 unrelated collector files decision | NEEDS_USER_INPUT | Keep untouched until decision |
+| 23 | Security + dependency audit, rollback reference, performance budget | VERIFIED | Batch 11: `SECURITY_AUDIT_2026_12.md`, `ROLLBACK_AND_ARCHITECTURE.md`, `PERFORMANCE_BUDGET.md`; 24 npm advisories recorded, none fixed (major upgrades need their own batch) |
 
 ## Priority (owner's master prompt)
 1 automation pending fix → 2 state/regression/data integrity → 3 account persistence → 4 job re-verification → 5 global data → 6 discovery → 7 search → 8 guides → 9 community → 10 SEO/QA → 11 docs/security → 12 approved automation architecture.

@@ -1,22 +1,44 @@
 # FIWFH — Next Session Handoff
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `68cc6f1` · branch `main` · origin/main sync after the docs commit
+**Updated:** 2026-12-01 · **Last audited HEAD:** `52f6897` · branch `main` · origin/main sync after the docs commit
+
+> **CURRENT STATE — `MASTER_EXECUTION_STATUS.md` is the single source of truth.**
+> Only **"Current checkpoint"** below is current. Every section titled
+> `Batch NN checkpoint` is a **dated archive**: its page counts, test counts,
+> link counts and HEAD hashes describe *that batch at that time*, not today. If a
+> number here disagrees with `MASTER_EXECUTION_STATUS.md` or a fresh command, the
+> status doc and the command win.
+>
+> Historical examples that are **no longer current**: 323 pages, 209 tests,
+> 76,466 links, 29 live jobs, `qa:account` 256/256, HEAD `84944a3`.
 
 ## Read first
 1. `docs/project-execution/MASTER_EXECUTION_STATUS.md`
 2. `docs/project-execution/MASTER_TASK_CHECKLIST.md`
 3. `docs/project-execution/DECISION_LOG.md`
 4. `docs/project-execution/BLOCKERS_AND_USER_INPUT.md`
+5. `docs/project-execution/ROLLBACK_AND_ARCHITECTURE.md` (revert + restore rules)
+6. `docs/project-execution/SECURITY_AUDIT_2026_12.md` (security state)
+7. `docs/project-execution/PERFORMANCE_BUDGET.md` (weight limits)
 
 ## Completed — do NOT redo
 - Welcome modal, compact mobile drawer, Google sign-in with safe diagnostics, redirect retry, real Android authentication verification, main navigation, account UI, Firestore rules, community links, auth QA.
 
 ## Current checkpoint (2026-12-01)
 - **PHASE 2 COMPLETE**: all 82 job records re-verified across Batches 01–05 (docs/project-execution/JOB_REVERIFICATION_BATCH_0{1..5}.md). 28 verified jobs live today (one record crossed its `2026-11-30` deadline at the day rollover); the rest are EXPIRED/NEEDS_REVIEW and hidden.
-- HEAD `68cc6f1`, origin/main sync after the docs commit. Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 214/214.
+- HEAD `52f6897` (Batch 11 adds docs + the `qa:budget` gate only; `src/` unchanged since `68cc6f1`). Build 321 pages, links 75,954, a11y 0, visual 190, interaction 80/80, tests 220/220, budget all rows within limits.
 - Page count 323 → 321 is date-driven, not code-driven: a clean build of the pre-Batch-10 HEAD today also gives 321.
+- Open owner items unchanged: account persistence/GA4 `WAITING_FOR_USER`; B-08 `NEEDS_USER_INPUT`; automation `DEFERRED`; mapping `PROPOSAL ONLY`; 9 collector files untouched.
 
-## Batch 10 checkpoint (community readiness + honest verification)
+## Batch 11 checkpoint (security, rollback, performance budget, doc hygiene)
+- Read-only security audit: `SECURITY_AUDIT_2026_12.md`. No private key, service account or token in tracked files; `.env` never committed; `.env.local` is local-only (`VERCEL_OIDC_TOKEN`). `npm audit`: 24 advisories (2 critical / 7 high / 14 moderate / 1 low) — all fixes are major upgrades, none applied in a read-only batch.
+- Firestore rules reviewed: default deny, per-user only, `list` denied, field allowlist, uid bound to the document id. Client-side per-element validation gap unchanged.
+- CSP still allows `'unsafe-inline'` for script/style (Astro inline scripts + inline styles); documented as a structural limitation, not fixed.
+- Rollback reference: `ROLLBACK_AND_ARCHITECTURE.md` — batch-to-commit map, revert commands, evidence-first job restoration, docs commit vs deploy.
+- Performance budget: `PERFORMANCE_BUDGET.md` + `npm run qa:budget` (`scripts/performance-budget.mjs`) enforcing 7 static limits. Forced-colors and real screen readers remain **NOT TESTED**; no "accessible certified" claim.
+- `NEXT_SESSION_HANDOFF.md` historical sections are now labelled and `MASTER_EXECUTION_STATUS.md` is declared the single source of truth.
+
+## Batch 10 checkpoint — previous batch (superseded by Batch 11; 321 pages · 214 tests at the time)
 - Last audited HEAD `68cc6f1`; report `COMMUNITY_MODERATION_OWNER_REVIEW.md`.
 - All four owner-supplied links opened read-only on 2026-12-01: Telegram channel, Telegram discussion group, WhatsApp channel, WhatsApp community — all HTTP 200 with FIWFH identity in the page title. No link was added, changed or guessed.
 - Fixed stale copy that said the groups were not open yet ("would apply when it opens", "until the group opens") in EN and BN.
@@ -27,7 +49,7 @@
 - Released: code `68cc6f1`, docs `f5f8577`, Vercel Git auto-deploy verified; live `/community/` serves the four owner invite URLs and the new wording, `qa:live` 34/34.
 - Account items WAITING_FOR_USER; mapping PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED.
 
-## Batch 09 checkpoint (workspace hygiene + accessibility/SEO)
+## Batch 09 checkpoint — HISTORICAL SNAPSHOT (323 pages · 209 tests · HEAD `84944a3`)
 - Last audited HEAD `84944a3`; workspace hygiene committed `976e3c0` (Batch 04 report + current screenshots tracked).
 - `PHASE5_ACCESSIBILITY_AUDIT.md`: read-only audit of all 323 pages with `npm run qa:a11y` (`scripts/audit-a11y-seo.mjs`).
 - Only real defect: `h1 → h3` heading skips on `/guides/`, `/regions/`, `/sectors/` (EN/BN). Fixed by promoting card titles to `<h2>` and styling both `h2`/`h3` for the shared card classes; no visual or URL change.
@@ -37,7 +59,7 @@
 - Released: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; `qa:live` 34/34 and live `/regions/` serves the `<h2>` cards.
 - Job-to-occupation mapping still PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED; account items WAITING_FOR_USER.
 
-## Batch 08 checkpoint (Guides + Search)
+## Batch 08 checkpoint — HISTORICAL SNAPSHOT (323 pages · 209 tests · HEAD `e6050a4`)
 - Last audited HEAD `e6050a4`; status doc no longer chases docs-only hashes.
 - `PHASE_GUIDES_SEARCH_AUDIT.md`: guides 11/11 EN/BN complete; guides keyword search + honest empty state implemented from existing metadata; job search uses shared `normalize`/`matchesAll`; filters and empty-result QA complete; skills/alias/local-title coverage remains EVIDENCE-BLOCKED.
 - i18n: `guide.searchPlaceholder`, `guide.noResults` added bilingually.
@@ -46,5 +68,5 @@
 - Job-to-occupation mapping still PROPOSAL ONLY; 9 collector files untouched; automation DEFERRED; account items WAITING_FOR_USER.
 
 ## Next exact action
-1. If user says continue: next independent approved gap (remaining performance budget / discovery / owner-assisted account persistence) in a small verified batch.
-2. Never restore stale jobs without evidence; never activate automation; never write bulk occupation mappings without approval; never claim active community moderation before B-08 is resolved.
+1. If user says continue: next independent approved gap (remaining discovery work / owner-assisted account persistence) in a small verified batch.
+2. Never restore stale jobs without evidence (see `ROLLBACK_AND_ARCHITECTURE.md`); never activate automation; never write bulk occupation mappings without approval; never claim active community moderation before B-08 is resolved; never claim security or accessibility certification.

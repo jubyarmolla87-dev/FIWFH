@@ -142,6 +142,9 @@ is heavy mainly because the 46-language drawer is rendered into every page.
   WCAG 2.2 success criterion.
 - Forced-colors / high-contrast mode and real touch-screen gestures are still
   outside automated coverage; the welcome dialog has its own touch-target QA.
+- Weight is now budgeted separately: `PERFORMANCE_BUDGET.md` and
+  `npm run qa:budget` enforce seven static limits. Live LCP/CLS/INP are not
+  measured, and forced-colors / screen-reader passes remain **NOT TESTED**.
 
 ## Verification after the fix
 
