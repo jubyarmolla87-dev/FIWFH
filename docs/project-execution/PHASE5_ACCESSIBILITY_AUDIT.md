@@ -95,6 +95,45 @@ inspecting the markup and re-testing:
   `Results: 29`. An unknown `?q=` shows the same honest empty state.
 - Guides: an unknown search shows “No guides found…” with a clear action.
 
+## Performance snapshot (read-only, 2026-12-01)
+
+Measured, not estimated. This is a weight snapshot, not a Lighthouse score; no
+performance budget or regression gate exists yet, so item 19's performance leg
+stays open.
+
+**Static build weight**
+
+| Group | Files | Size |
+|---|---|---|
+| Total `dist/` | 550 | 38.57 MB |
+| HTML | 323 | 29.34 MB (median 93 KB, max 207 KB, home 146 KB) |
+| Images | 163 | 8.09 MB (PNG 4.85 MB, WebP 3.24 MB) |
+| JavaScript | 12 | 0.91 MB |
+| CSS | 3 | 0.12 MB |
+| Fonts | 5 | 0.04 MB |
+
+The largest single assets are brand PNGs (`brand/fiwfh-logo-full.png` 1.12 MB,
+`brand/fiwfh-logo.png` 1.10 MB) used for brand/OG output, not the homepage photo
+set. The largest JS file is the lazy Firebase chunk (677.5 KB raw), which is not
+requested by `/`, `/jobs/` or `/profile/` within a 5 s cold load in Chromium.
+
+**Live cold load, `https://fiwfh.vercel.app/` at 1280 px**
+
+| Metric | Value |
+|---|---|
+| Requests | 46 |
+| Transferred (decoded) | ~0.8–1.0 MB |
+| Images | ~657 KB |
+| Scripts (header bytes) | ~160 KB |
+| Fonts | ~39 KB |
+| DOMContentLoaded / load | ~5.6 s / ~5.8 s |
+
+Caveats: these timings depend on the audit network and CDN edge, not a lab
+profile; they are recorded as a baseline, not a pass/fail. GA4's `gtag.js`
+(~157 KB) loads on public pages and is correctly absent from `/profile/`. The
+Firebase SDK stays a lazy account-only chunk in this measurement. Per-route HTML
+is heavy mainly because the 46-language drawer is rendered into every page.
+
 ## Residual limitations
 
 - This is not a screen-reader test. No NVDA/VoiceOver/TalkBack pass was run.
