@@ -2,10 +2,11 @@
 /**
  * Community page.
  *
- * The owner supplied three official community URLs on 2026-11-21. They are
- * rendered as real external links on allowed hosts, with safety guidance kept
- * visible. No Telegram discussion group URL was supplied, so that one entry
- * stays unconfigured and renders no Join button.
+ * The owner supplied four official community URLs on 2026-11-21 (Telegram
+ * channel, Telegram discussion group, WhatsApp channel and WhatsApp community).
+ * All four are rendered as real external links on allowed hosts, with safety
+ * guidance kept visible. Batch 10 re-checked each URL read-only; no link was
+ * added, replaced or guessed.
  */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
@@ -167,8 +168,8 @@ const rules = [
           <h2 id="rules-title">{t(lang, 'community.rulesTitle')}</h2>
           <p class="section-sub">
             {L(
-              'গ্রুপ খোলার আগেই নিয়মগুলো ঠিক করা আছে, যাতে পরে বদলাতে না হয়।',
-              'The rules are fixed before the group opens, so they cannot change later.',
+              'এই নিয়মগুলো FIWFH-এর প্রতিটি চ্যানেল ও গ্রুপে প্রযোজ্য।',
+              'These rules apply in every FIWFH channel and group.',
             )}
           </p>
         </div>
@@ -206,8 +207,8 @@ const rules = [
           <h2 id="contact-title">{L('এখনই কিছু জানাতে চান?', 'Need to tell us something now?')}</h2>
           <p>
             {L(
-              'গ্রুপ খোলার আগে ইমেইলই সবচেয়ে ভালো উপায়। ভুল তথ্য, মেয়াদোত্তীর্ণ বিজ্ঞপ্তি বা সন্দেহজনক চাকরি জানাতে পারেন।',
-              'Email is the best route until the group opens. You can report wrong information, an expired listing or a suspicious job.',
+              'রিপোর্ট ও সংশোধনের জন্য ইমেইলই সবচেয়ে ভালো উপায়। ভুল তথ্য, মেয়াদোত্তীর্ণ বিজ্ঞপ্তি বা সন্দেহজনক চাকরি জানাতে পারেন।',
+              'Email is the best route for reports and corrections. You can report wrong information, an expired listing or a suspicious job.',
             )}
           </p>
         </div>

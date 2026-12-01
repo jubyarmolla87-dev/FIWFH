@@ -2,7 +2,7 @@
  * Community channel configuration.
  *
  * This is the single source of truth for the official FIWFH community links.
- * The owner supplied three real URLs on 2026-11-21:
+ * The owner supplied four real URLs on 2026-11-21:
  *  - Telegram Official Channel  https://t.me/fiwfhofficial
  *  - WhatsApp Official Channel https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z
  *  - WhatsApp Community        https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3
@@ -11,7 +11,10 @@
  * All four are official URLs supplied by the owner. No other group is implied.
  *
  * Only https URLs on the allowlist below can become Join buttons. The allowlist
- * now includes `whatsapp.com` because WhatsApp Channels live on that host.
+ * includes `wa.me` and `chat.whatsapp.com` for WhatsApp invites, `t.me` for
+ * Telegram, plus the apex `whatsapp.com` host because the official WhatsApp
+ * Channel lives at `whatsapp.com/channel/<id>`. That last host is wider than a
+ * bare invite domain, so it is flagged for owner review in the Batch 10 audit.
  * `npm test` rejects every other host, so a typo or redirector cannot ship.
  */
 
@@ -34,6 +37,20 @@ export interface CommunityChannel {
 }
 
 export const ALLOWED_COMMUNITY_HOSTS = ['wa.me', 'chat.whatsapp.com', 'whatsapp.com', 't.me'] as const;
+
+/**
+ * A hostname alone is not enough: `https://whatsapp.com/` (the marketing site)
+ * or `https://t.me/` would open the wrong destination and still pass a
+ * host-only check. Each host therefore also has to carry an invite-shaped path.
+ * `whatsapp.com` is the widest host, so it is pinned to `/channel/<id>` — that
+ * is the only form the official WhatsApp Channel uses.
+ */
+const ALLOWED_COMMUNITY_PATHS: Record<(typeof ALLOWED_COMMUNITY_HOSTS)[number], RegExp> = {
+  'wa.me': /^\/\d{6,}$/,
+  'chat.whatsapp.com': /^\/[A-Za-z0-9]{6,}$/,
+  'whatsapp.com': /^\/channel\/[A-Za-z0-9]{6,}$/,
+  't.me': /^\/[A-Za-z0-9_+\-]{3,}$/,
+};
 
 export const COMMUNITY_CHANNELS: CommunityChannel[] = [
   {
@@ -120,12 +137,12 @@ export const COMMUNITY_CHANNELS: CommunityChannel[] = [
     purposeEn: [
       'Ask questions about documents and process',
       'Share experience, never personal job offers',
-      'Safety rules would apply when it opens',
+      'Safety rules apply in the group',
     ],
     purposeBn: [
       'কাগজপত্র ও প্রক্রিয়া নিয়ে প্রশ্ন করুন',
       'অভিজ্ঞতা শেয়ার করুন, ব্যক্তিগত চাকরির প্রস্তাব নয়',
-      'চালু হলে নিরাপত্তা নিয়ম প্রযোজ্য হবে',
+      'গ্রুপে নিরাপত্তা নিয়ম প্রযোজ্য',
     ],
   },
 ];
@@ -141,7 +158,8 @@ export function isAllowedCommunityUrl(value: string | null): boolean {
   }
   if (parsed.protocol !== 'https:') return false;
   const host = parsed.hostname.toLowerCase();
-  return (ALLOWED_COMMUNITY_HOSTS as readonly string[]).includes(host);
+  if (!(ALLOWED_COMMUNITY_HOSTS as readonly string[]).includes(host)) return false;
+  return ALLOWED_COMMUNITY_PATHS[host as keyof typeof ALLOWED_COMMUNITY_PATHS].test(parsed.pathname);
 }
 
 /** Channels that are actually open. */

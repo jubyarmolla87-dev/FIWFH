@@ -1008,8 +1008,8 @@ const D = {
   'community.realLinksOnly': ['শুধু real আমন্ত্রণ লিংক যোগ করা হবে; অনুমান করা লিংক কখনো দেখানো হবে না', 'Only genuine invitation links will be added; guessed links are never shown'],
   'community.rulesTitle': ['কমিউনিটি নিয়ম', 'Community rules'],
   'community.safetyTitle': ['নিরাপত্তা ও প্রতারণা সতর্কতা', 'Safety and scam awareness'],
-  'community.moderationTitle': ['মডারেশন ও রিপোর্ট', 'Moderation and reporting'],
-  'community.moderationText': ['নিয়ম ভাঙা পোস্ট রিপোর্ট করুন। FIWFH কোনো ফি নেয় না এবং কোনো চাকরি বা ভিসার গ্যারান্টি দেয় না।', 'Report posts that break the rules. FIWFH never charges a fee and gives no job or visa guarantee.'],
+  'community.moderationTitle': ['সমস্যা জানানো', 'Reporting a problem'],
+  'community.moderationText': ['তৃতীয় পক্ষের গ্রুপের প্রতিটি বার্তা FIWFH পড়তে পারে না। নিয়ম ভাঙা পোস্ট রিপোর্ট পেজ বা ইমেইলে জানান। FIWFH কোনো ফি নেয় না এবং কোনো চাকরি বা ভিসার গ্যারান্টি দেয় না।', 'FIWFH cannot read every message in a third-party group. Report rule-breaking posts through the Report page or email. FIWFH never charges a fee and gives no job or visa guarantee.'],
 } satisfies Record<string, [string, string]>;
 
 export type UIKey = keyof typeof D;

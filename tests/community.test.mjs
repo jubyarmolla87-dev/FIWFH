@@ -8,6 +8,8 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
 import {
   ALLOWED_COMMUNITY_HOSTS,
@@ -15,6 +17,10 @@ import {
   ACTIVE_COMMUNITY_CHANNELS,
   isAllowedCommunityUrl,
 } from '../src/data/community.ts';
+import { t } from '../src/i18n/ui.ts';
+
+const BENGALI = /[\u0980-\u09FF]/;
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('only real WhatsApp and Telegram invite hosts are allowed', () => {
   for (const url of [
@@ -46,6 +52,31 @@ test('the allowlist contains only the four documented hosts', () => {
     'wa.me',
     'whatsapp.com',
   ]);
+});
+
+test('an allowed host still needs an invite-shaped path', () => {
+  for (const url of [
+    'https://whatsapp.com/',
+    'https://whatsapp.com/channel/',
+    'https://whatsapp.com/about',
+    'https://chat.whatsapp.com/',
+    'https://chat.whatsapp.com/abc',
+    'https://wa.me/',
+    'https://wa.me/not-a-number',
+    'https://t.me/',
+    'https://t.me/a',
+  ]) {
+    assert.equal(isAllowedCommunityUrl(url), false, url);
+  }
+
+  for (const url of [
+    'https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z',
+    'https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3',
+    'https://t.me/fiwfhofficial',
+    'https://t.me/+VO3bXku2SJVkYTll',
+  ]) {
+    assert.equal(isAllowedCommunityUrl(url), true, url);
+  }
 });
 
 test('every configured channel is either unset or on an allowed host', () => {
@@ -84,4 +115,55 @@ test('every configured channel has a real URL and a check date', () => {
     assert.ok(channel.descriptionBn.length > 20 && channel.descriptionEn.length > 20);
     assert.ok(channel.purposeBn.length > 0 && channel.purposeEn.length > 0);
   }
+});
+
+test('all four owner-supplied channels are open, none is "coming soon"', () => {
+  assert.equal(COMMUNITY_CHANNELS.length, 4);
+  assert.equal(ACTIVE_COMMUNITY_CHANNELS.length, 4);
+  for (const channel of COMMUNITY_CHANNELS) {
+    for (const item of [...channel.purposeEn, ...channel.purposeBn]) {
+      assert.doesNotMatch(item, /would apply when it opens|when it opens/i, `${channel.id}: ${item}`);
+    }
+  }
+});
+
+test('every channel field is genuinely bilingual', () => {
+  for (const channel of COMMUNITY_CHANNELS) {
+    for (const [field, value] of Object.entries({
+      nameEn: channel.nameEn,
+      descriptionEn: channel.descriptionEn,
+      joinLabelEn: channel.joinLabelEn,
+    })) {
+      assert.ok(value.trim(), `${channel.id}.${field} is empty`);
+      assert.ok(!BENGALI.test(value), `${channel.id}.${field} must not contain Bengali`);
+    }
+    for (const [field, value] of Object.entries({
+      nameBn: channel.nameBn,
+      descriptionBn: channel.descriptionBn,
+      joinLabelBn: channel.joinLabelBn,
+    })) {
+      assert.ok(BENGALI.test(value), `${channel.id}.${field} must contain Bengali`);
+    }
+    for (const item of channel.purposeEn) {
+      assert.ok(!BENGALI.test(item), `${channel.id} purposeEn must be English: ${item}`);
+    }
+    for (const item of channel.purposeBn) {
+      assert.ok(BENGALI.test(item), `${channel.id} purposeBn must contain Bengali: ${item}`);
+    }
+  }
+});
+
+test('public moderation copy never claims active moderation', () => {
+  assert.equal(t('en', 'community.moderationTitle'), 'Reporting a problem');
+  const en = t('en', 'community.moderationText');
+  const bn = t('bn', 'community.moderationText');
+  assert.doesNotMatch(en, /actively moderated|24\/7|we moderate|moderation team/i);
+  assert.match(en, /report/i);
+  assert.match(en, /report page|email/i);
+  assert.ok(BENGALI.test(bn), 'Bengali moderation copy must be Bengali');
+});
+
+test('community view has no stale "before the group opens" copy', () => {
+  const source = readFileSync(path.join(ROOT, 'src', 'views', 'Community.astro'), 'utf8');
+  assert.doesNotMatch(source, /until the group opens|before the group opens|would apply when it opens/i);
 });
