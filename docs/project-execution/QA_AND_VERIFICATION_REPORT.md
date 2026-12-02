@@ -1,21 +1,54 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-01 · **Last audited HEAD:** `10a1e1e` (docs-only commits after this audit do not change the verified state)
+**Updated:** 2026-12-02 · **Last audited HEAD:** `9937ecb` (Batch 19 code; Batch 20 is documentation only, so the verified build is unchanged)
 
 | Check | Result | Note |
 |---|---|---|
 | `npm test` | PASS 236/236 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. 9 of the 236 live in the untracked collector suite; the committed repository runs 227 (`CLEAN_CLONE_VERIFICATION.md`: 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5`, 224 vs 233 at the Batch 16 commit, 226 vs 235 at `10a1e1e`, 227 vs 236 at `ed9bef5`) |
-| `npm run check` | PASS 148 files, 0 errors / 0 warnings / 0 hints | |
+| `npm run check` | PASS 158 files, 0 errors / 0 warnings / 0 hints | |
 | `npm run build` | PASS 321 pages | Date-based job and occupation gates preserved |
 | `check:links` | PASS 321 HTML files, 75,954 internal links | |
 | `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 321 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
-| `qa:budget` | PASS 7/7 static limits | `PERFORMANCE_BUDGET.md`; total 38.33 MB, median HTML 92.4 KB, JS 0.91 MB. Live LCP/CLS/INP not measured |
-| `qa:welcome` | PASS 49/49 | Verified with placeholder Firebase config (Batch 09 build) |
+| `qa:budget` | PASS 7/7 static limits | `PERFORMANCE_BUDGET.md`; measured 37.60 MB total, median HTML 91.1 KB, JS 0.63 MB. Live LCP/CLS/INP not measured |
+| `qa:welcome` | PASS 49/49 | Re-run in Batch 20 on the current build with placeholder Firebase config; default build restored afterwards |
 | `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, guide-search checks |
-| `qa:account` | PASS 256/256 | Signed-out account journey, no fake user (Batch 09 build) |
+| `qa:account` | PASS 256/256 | Signed-out account journey, no fake user; re-run in Batch 20 |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
-| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit (Batch 09 build) |
-| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app` after the Batch 10 deploy and again after the Batch 11 push (`530fdd0`) |
+| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit; re-run in Batch 20 on the current build |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; Batch 19 result, re-run after the Batch 20 docs push |
+
+## Batch 20 verification (2026-12-02)
+
+Batch 20 closed the three evidence gaps Batch 19 left. No `src/`, `public/`,
+`package.json` or `package-lock.json` file changed.
+
+- **Cross-browser:** `qa:cross` — 66 renders + 33 homepage checks in Chromium,
+  Firefox and WebKit, **0 problems**. The first attempt failed with "Could not
+  connect to server" because the preview process had been stopped; restarting
+  `npm run preview` on 4321 produced a clean run. No code change.
+- **Welcome modal:** `qa:welcome` — **49/49**. It requires a build with four
+  placeholder `PUBLIC_FIREBASE_*` values, otherwise the Google button is
+  correctly disabled and the click times out. The default build was restored
+  afterwards; `dist/` contains no placeholder config. No account was created.
+- **P2 `<li>` anomaly — accepted as whitespace normalisation.** Re-measured
+  against the pre-Astro-7 build: 8 of 50 items differ, all breadcrumb `<li>`s on
+  `/jobs/` and `/guides/` at 390 and 1280 px, each 3.4219 px narrower. Astro 7
+  drops whitespace-only text nodes, so the collapsed space before the `/`
+  separator disappears; `gap`, `::after` margin and the text itself are
+  unchanged. Header screenshot, open phone panel and breadcrumb crop show **0
+  differing pixels**, and there is no horizontal overflow at 390 px. Decision:
+  accept, add no CSS.
+- **Overrides installed:** `@grpc/grpc-js 1.13.6` (root; the `firebase-tools`
+  chain keeps 1.14.7 copies), `@firebase/app 0.16.7`, `cross-spawn 7.1.2`,
+  `firebase 13.4.0`, `firebase-tools 15.37.0`, `sharp 0.35.6`, `astro 7.4.13`.
+  No downgrade; the grpc range exception keeps its revert trigger.
+- **Re-audit:** `npm audit` = **16 (1 critical / 1 high / 14 moderate / 0 low)**
+  against the unchanged lockfile. `websocket-driver 0.7.5` (critical, Node-only)
+  and `tar 7.5.23` (high, CLI chain) were published 2026-12-01, after the Batch 19
+  result of 14. Neither is referenced by any file in `dist/`; non-force
+  `npm audit fix` leaves 16 and the force path is the rejected
+  `firebase-tools@13.11.2` downgrade. Recorded as a deviation, not fixed —
+  `DEPENDENCY_TRIAGE.md` §9.
 
 ## Live content state
 - 28 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped by one when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline; production `/jobs/` already reports 28 and the local build agrees.

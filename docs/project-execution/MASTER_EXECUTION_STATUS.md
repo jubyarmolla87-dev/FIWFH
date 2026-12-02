@@ -1,19 +1,20 @@
 # FIWFH — Master Execution Status
 
-**Updated:** 2026-12-01
+**Updated:** 2026-12-02
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `9937ecb` (Batch 19 code) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
+**Branch:** `main` · **Last audited HEAD:** `9937ecb` (Batch 19 code; Batch 20 added documentation only, so the served application code is unchanged) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
 
-## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19)
+## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20)
 All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 28 verified jobs are live on production today; the remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 
-## Verified facts (re-checked 2026-12-01)
-- `npm test`: 236/236 (227 tracked + 9 in the untracked collector suite) · `npm run check`: 151 files, 0 errors/warnings/hints
+## Verified facts (re-checked 2026-12-02, Batch 20)
+- `npm test`: 236/236 (227 tracked + 9 in the untracked collector suite) · `npm run check`: 158 files, 0 errors/warnings/hints
 - `npm run build`: 321 pages
-- `qa:a11y` 0 findings (321 pages) · `qa:interaction` 80/80 · `qa:visual` 190 renders · `qa:budget` all 7 limits inside budget · `check:links` 321 HTML / 75,954 links
-- `qa:welcome` 49/49 and `qa:cross` 66 renders + 33 checks were measured on the Batch 09 build; nothing in Batch 10/11 changes account, layout or engine behaviour, so they were not re-run
+- `qa:a11y` 0 findings (321 pages) · `qa:interaction` 80/80 · `qa:visual` 190 renders, 0 problems · `qa:budget` all 7 limits inside budget · `check:links` 321 HTML / 75,954 links
+- `qa:cross` **66 renders + 33 homepage checks across Chromium, Firefox and WebKit, 0 problems**, and `qa:welcome` **49/49** — both re-run on the current Batch 19 build (not carried over from Batch 09)
+- `qa:account` 256/256
 - `qa:live` against production: 34/34 (after the Batch 10 deploy, and again 34/34 after the Batch 11 push)
 - Production `https://fiwfh.vercel.app/` HTTP 200; `/jobs/` reports 28 live jobs, matching the local build's 28 detail pages
 - Batch 09 release: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; live `/regions/` serves the `<h2>` cards
@@ -21,7 +22,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 - Batch 11: docs + `scripts/performance-budget.mjs` + `tests/performance-budget.test.mjs` only; no `src/`, `public/` or config change, so the served HTML is identical to the Batch 10 build
 - Batch 11 release: gate `52f6897`, docs `530fdd0`; later docs-only commits (Batch 12 `92dc613`, Batch 13 `512f78a` and this record) follow. Vercel builds `main` through its Git integration. Verified from here: the live site answered HTTP 200 and `qa:live` 34/34 after the push. **Not verified from here:** the new deployment's Ready state in the Vercel dashboard — the local `VERCEL_OIDC_TOKEN` is not accepted by the Vercel REST API (403), so the deployment record itself was not read
 - Page count moved 323 → 321 for a date reason, not a code change: `chile-sap-specialist-glencore` had `deadline: 2026-11-30` and its EN+BN detail pages are no longer generated on 2026-12-01. A clean build of the pre-Batch-10 HEAD today also produces 321, so the drop is not caused by Batch 10.
-- Security: no private key, service account or token in the tracked tree; `.env` never committed; after Batch 19 `npm audit` reports **14 vulnerable packages (0 critical / 0 high / 14 moderate / 0 low)**, all in the local `firebase-tools` CLI chain with no upstream fixed release; the pre-Batch-19 count was 24 (2/7/14/1). Per-package classification and the applied phases are in `DEPENDENCY_TRIAGE.md` §8; CSP still allows `'unsafe-inline'` (structural)
+- Security: no private key, service account or token in the tracked tree; `.env` never committed; after Batch 19 `npm audit` measured **14 vulnerable packages (0 critical / 0 high / 14 moderate / 0 low)**, all in the local `firebase-tools` CLI chain with no upstream fixed release; the pre-Batch-19 count was 24 (2/7/14/1). **Batch 20 re-audit (2026-12-02, same lockfile): 16 — 1 critical (`websocket-driver` 0.7.5, Node-only) + 1 high (`tar` 7.5.23, CLI chain) + the same 14 moderate.** Both new advisories were published 2026-12-01 and are absent from `dist/`; no bump or override was taken. Per-package classification, the applied phases and the new deviations are in `DEPENDENCY_TRIAGE.md` §8–§9; CSP still allows `'unsafe-inline'` (structural)
 - Batch 12 (doc hygiene): `AGENTS.md` lists `qa:a11y` + `qa:budget` in its commands and pre-finish checklist, the stale `qa:interaction` count is corrected to 80, and its doc index points at this file, `ROLLBACK_AND_ARCHITECTURE.md`, `SECURITY_AUDIT_2026_12.md` and `PERFORMANCE_BUDGET.md`; `tests/performance-budget.test.mjs` fails if those lines vanish. Reference scan over 69 Markdown files: 0 missing `docs/`/`src/`/`scripts/`/`tests/` targets. Docs only.
 - **Batch 13 (read-only proposals)**: `DEPENDENCY_TRIAGE.md` classifies all 24 vulnerable packages as runtime / build-time / dev-only and confirms only the Firebase trio reaches a shipped chunk, with `@grpc/grpc-js` absent from every JS file in `dist/`; **no upgrade and no `package.json`/lockfile change**. `AUTOMATION_ARCHITECTURE_PROPOSAL.md` compares scheduled rebuild vs Firestore delivery vs separate ingestion, recommends the scheduled rebuild with the human-merge gate, and states that nothing was activated (the workflow file stays untracked and unmerged). `FINAL_COMPLETION_STATUS_REPORT.md` splits VERIFIED / VERIFIED WITH LIMITS / NOT VERIFIED / DEFERRED / NEEDS THE OWNER and says explicitly that the project is **not** complete. Guarded by `tests/governance-docs.test.mjs` (4 tests then, 7 after Batch 14).
 - `npm test` counts include **9 tests from the untracked collector suite**, so the committed repository runs 227, not 236. Measured: 216 vs 225 at `b365003`; 219 vs 228 at `b561a59`; 223 vs 232 at `c8b79e5`; 224 vs 233 at the Batch 16 commit; unchanged in Batch 17 (no tracked test added); 226 vs 235 at the Batch 18 commit; 227 vs 236 at the Batch 19 commit (`CLEAN_CLONE_VERIFICATION.md`). Since Batch 17 this is the **documented, owner-chosen state** (B-02 = keep untracked), not a bookkeeping risk: 236 is the working-tree number only.
@@ -54,11 +55,31 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   header language switch still reads ENG / BN with all 46 job languages in the
   menu. The Vercel dashboard "Ready" state itself was **not** read (the local
   OIDC token returns 403), so only the live responses were verified.
+- **Batch 20 (post-remediation verification, 2026-12-02, no `src/` change)**:
+  - `qa:cross` **66 renders + 33 homepage checks, 3 engines, 0 problems** and
+    `qa:welcome` **49/49** — the two gates Batch 19 could not run. The welcome
+    gate needs a placeholder Firebase build; the default build was restored
+    afterwards and `dist/` contains no placeholder config.
+  - The Batch 19 P2 anomaly (50 `<li>` items 3.42 px narrower) is **accepted as
+    harmless whitespace normalisation**: Astro 7 drops whitespace-only text nodes,
+    which removes one collapsed space before the breadcrumb separator. Measured
+    evidence: only 8 of 50 items differ (the two breadcrumb items on `/jobs/` and
+    `/guides/` at 390 and 1280 px); every affected `<li>` is a breadcrumb; the
+    header, the open phone panel and the breadcrumb crop render **0 differing
+    pixels**; no overflow at 390 px. No CSS was added.
+  - Overrides re-verified installed: `@grpc/grpc-js 1.13.6` (root; nested copies in
+    the `firebase-tools` chain stay 1.14.7), `@firebase/app 0.16.7`, `cross-spawn
+    7.1.2`, `firebase 13.4.0`, `firebase-tools 15.37.0`, `sharp 0.35.6`, `astro
+    7.4.13`. No downgrade. The grpc range exception remains recorded with its
+    revert trigger (`DEPENDENCY_TRIAGE.md` §9).
+  - `npm audit` re-measured: **16 (1 critical / 1 high / 14 moderate / 0 low)**,
+    two advisories newer than the Batch 19 audit; both dev/Node-only, neither in
+    `dist/`, no new bump or override (`DEPENDENCY_TRIAGE.md` §9).
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 
 ## Open security/performance items (not defects fixed here)
-- `SECURITY_AUDIT_2026_12.md` §6: API-key referrer restriction (owner), CSP nonce/hash pipeline (design change), Firestore emulator tests (no Java here). Major dependency upgrades were resolved in Batch 19 (B-10); the 14 remaining moderate advisories are upstream `firebase-tools` chain items with no fixed release.
+- `SECURITY_AUDIT_2026_12.md` §6: API-key referrer restriction (owner), CSP nonce/hash pipeline (design change), Firestore emulator tests (no Java here). Major dependency upgrades were resolved in Batch 19 (B-10); the 14 remaining moderate advisories are upstream `firebase-tools` chain items with no fixed release, and the 2026-12-02 re-audit adds one critical (`websocket-driver`) and one high (`tar`) advisory published after that audit — both dev/Node-only and absent from `dist/`, recorded in `DEPENDENCY_TRIAGE.md` §9 as a deviation pending a new owner-approved phase.
 - `PERFORMANCE_BUDGET.md` §4: forced-colors mode and real screen-reader passes are **NOT TESTED**; no Lighthouse/CrUX field data. Never claim accessibility or security certification.
 
 ## Completed earlier (do not redo)
@@ -81,6 +102,9 @@ The next action is an **owner decision**, in this order:
 
 (B-02, B-08, B-10 and B-11 are resolved; nothing else is waiting on an agent. The
 14 moderate `firebase-tools` advisories are upstream-only and are re-checked when
-that CLI publishes a release, not by an owner decision.)
+that CLI publishes a release, not by an owner decision. The two advisories added
+on 2026-12-01 — `websocket-driver` (critical, Node-only) and `tar` (high, CLI
+chain) — are recorded deviations: clearing them needs a new approved dependency
+phase, and neither package reaches `dist/`.)
 
 One-page summary: `FINAL_OWNER_DECISION_SUMMARY.md`; steps, URLs and share/secret rules: `OWNER_ACTION_RUNBOOK.md`. After any approved change, run the gates and update this file. No question unless an irreversible, paid or externally visible action is required. For any revert or job restore, follow `ROLLBACK_AND_ARCHITECTURE.md`; for weight, run `npm run qa:budget` against `PERFORMANCE_BUDGET.md`.

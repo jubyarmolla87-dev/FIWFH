@@ -8,8 +8,11 @@ rules, Vercel headers/CSP, environment files
 was weakened, no key added, no dependency upgraded. (Batch 19, later the same day,
 applied the owner-approved P0–P4 upgrades — see §2 and `DEPENDENCY_TRIAGE.md` §8.)
 **Verdict:** no credential leak found in the repository; the dependency advisories
-that remain after Batch 19 are **14 moderate, `firebase-tools`-only**, plus one
-**structural CSP limitation**, recorded below.
+that remain after Batch 19 are **14 moderate (`firebase-tools` chain)**, plus **two
+advisories published after that audit** — one critical in `websocket-driver`
+(Node-only, `firebase → @firebase/database → faye-websocket`) and one high in `tar`
+(`firebase-tools` CLI chain). Neither is in `dist/`. One **structural CSP
+limitation** is also recorded below.
 
 > This is not a security certification. FIWFH is a static site with a
 > client-side Firebase SDK and no backend. Passing this review means "these
@@ -86,13 +89,22 @@ Every offered fix was a major version bump of Astro, Firebase or sharp, which
 cannot be validated in a read-only audit and would risk the 321-page build.
 
 **Update, same day, after owner decision B-10:** the owner approved P0–P4 and
-Batch 19 applied them sequentially. `npm audit` now reports **14 vulnerable
+Batch 19 applied them sequentially. `npm audit` then measured **14 vulnerable
 packages, all moderate, all in the local `firebase-tools` CLI chain** — 0 critical,
 0 high, 0 low. What cleared, and the per-phase evidence (byte-identical builds for
 P0/P1, a 321-page route/SEO/DOM diff for P2, the `@grpc/grpc-js` override for P3,
 and the "already latest, no fix exists" result for P4), is recorded in
 `DEPENDENCY_TRIAGE.md` §8. The 14 remaining items are upstream-only: every one is
 already the newest version its parent range allows.
+
+**Re-audit, 2026-12-02 (Batch 20, no dependency change):** `npm audit` now reports
+**16** vulnerable packages against the same lockfile — the 14 moderate CLI items
+above plus **1 critical** (`websocket-driver 0.7.5`, Node-only, reached through
+`firebase → @firebase/database → faye-websocket`) and **1 high** (`tar 7.5.23`,
+`firebase-tools`/`node-gyp` chain). Both advisories were published to the GitHub
+Advisory Database on 2026-12-01, after the Batch 19 audit; neither package is
+referenced by any file in `dist/`. No bump or override was taken in Batch 20 —
+this is a recorded deviation, not a fix. Detail: `DEPENDENCY_TRIAGE.md` §9.
 
 ## 3. Firestore rules review (read-only)
 

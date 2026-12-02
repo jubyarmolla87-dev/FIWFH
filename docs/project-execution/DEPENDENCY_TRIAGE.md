@@ -1,6 +1,6 @@
 # FIWFH — Dependency Triage (December 2026)
 
-**Date:** 2026-12-01 (triage) · 2026-12-01 (remediation applied)
+**Date:** 2026-12-01 (triage) · 2026-12-01 (remediation applied) · 2026-12-02 (post-remediation re-audit)
 **Audited HEAD:** `0510f0e`; the guard test for this document landed in `512f78a` (application code unchanged since `68cc6f1`)
 **Scope:** the 24 dependency nodes `npm audit` reported on 2026-12-01, the installed
 tree (`package-lock.json`), and every JavaScript file in `dist/`
@@ -8,9 +8,13 @@ tree (`package-lock.json`), and every JavaScript file in `dist/`
 resolution, a text scan of all built JS chunks, and a source-usage check per package.
 **Decision:** owner decision **B-10** approved phases **P0–P4** on 2026-12-01 and
 Batch 19 applied them sequentially. **§8 records exactly what changed and the
-measured result: 24 → 14 vulnerable packages, 0 critical, 0 high.** Sections 0–7
-are left as written before the approval, because they are the evidence the
-decision was made on — they are the record of *why*, not of *what is installed now*.
+measured result: 24 → 14 vulnerable packages on 2026-12-01.** A re-audit on
+2026-12-02 reports **16** against the **same, unchanged** installed tree, because
+two advisory groups were published to the GitHub Advisory Database after the
+Batch 19 audit (one critical in `websocket-driver`, one high in `tar`). §8 and §9
+record both numbers and why they differ. Sections 0–7 are left as written before
+the approval, because they are the evidence the decision was made on — they are
+the record of *why*, not of *what is installed now*.
 
 > This document classifies exposure. It is not a vulnerability assessment, not a
 > penetration test, and not a claim that the site is "secure" or "unaffected".
@@ -22,10 +26,14 @@ decision was made on — they are the record of *why*, not of *what is installed
 ## 0. Read this first: "24" counts packages, not advisories
 
 > **Status note (added after approval):** this section describes the tree *before*
-> Batch 19. The current tree has **14** vulnerable packages (all moderate, all in
-> the `firebase-tools` CLI chain). `astro`, `cross-spawn`, `sharp`, `firebase`,
-> `@firebase/firestore*`, `@grpc/grpc-js`, `zod`, `zod-to-ts` and `esbuild` are
-> clear. See §8 for the per-phase record.
+> Batch 19. The current tree has **16** vulnerable packages: **1 critical**
+> (`websocket-driver` 0.7.5, Node-only, via `firebase → @firebase/database →
+> faye-websocket`), **1 high** (`tar` 7.5.23, `firebase-tools` CLI chain), and
+> **14 moderate** (all `firebase-tools` CLI chain). `astro`, `cross-spawn`,
+> `sharp`, `firebase` itself, `@firebase/firestore*`, `@grpc/grpc-js`, `zod`,
+> `zod-to-ts` and `esbuild` are clear. The two new items were published on
+> 2026-12-01 after the Batch 19 audit; the installed tree did not change. See §8
+> for the per-phase record and §9 for the 2026-12-02 re-audit.
 
 `npm audit` reported **24 vulnerable dependency nodes** (`metadata.vulnerabilities.total = 24`),
 not 24 individual advisories. One package can carry several advisory entries —
@@ -193,10 +201,11 @@ bigger risk to this site than the advisories currently represent.
 ## 7. Not claimed
 
 This document does not claim the site is free of vulnerabilities, that the
-advisories are harmless, or that dependency risk is "accepted". `npm audit` still
-reports 14 moderate packages (all in the local Firebase CLI chain) and the CSP
-still contains `'unsafe-inline'` — see `SECURITY_AUDIT_2026_12.md`. Nothing here
-is a security certification.
+advisories are harmless, or that dependency risk is "accepted". `npm audit` on
+2026-12-02 reports **16 vulnerable packages** — 1 critical (`websocket-driver`,
+Node-only), 1 high (`tar`, CLI chain) and 14 moderate (Firebase CLI chain) — and
+the CSP still contains `'unsafe-inline'` — see `SECURITY_AUDIT_2026_12.md`.
+Nothing here is a security certification.
 
 ---
 
@@ -214,6 +223,7 @@ its own, after its own gate run. Measured `npm audit` totals:
 | After P1 | 22 | 1 | 6 | 14 | 1 |
 | After P2 | 18 | 0 | 4 | 14 | 0 |
 | After P3 | **14** | **0** | **0** | **14** | **0** |
+| 2026-12-02 re-audit (same tree) | **16** | **1** | **1** | **14** | **0** |
 
 ### P0 — `cross-spawn` (cleared 1 critical) · commit `59d7179`
 
@@ -314,6 +324,9 @@ a worse trade than the advisories, which are all dev-machine-only. Status:
 ### What is still open
 
 - 14 moderate advisories in the `firebase-tools` chain — upstream, dev-only.
+- 1 critical (`websocket-driver` 0.7.5) and 1 high (`tar` 7.5.23) advisory,
+  published after this audit — see §9. Both are Node/CLI-only and absent from
+  `dist/`; no change was made in Batch 20.
 - `@grpc/grpc-js 1.13.6` is outside `@firebase/firestore`'s declared `~1.9.0`
   range. It is a security override, reverted the moment upstream pins a fixed
   version.
@@ -321,3 +334,56 @@ a worse trade than the advisories, which are all dev-machine-only. Status:
 - No browser on a real old device (Safari 16.3, Chrome 103) was tested. The CSS
   target pin was chosen to keep those browsers working, but that is reasoning
   from the emitted syntax, not a device test.
+
+---
+
+## 9. Re-audit 2026-12-02 (Batch 20): 14 → 16 with **no dependency change**
+
+Batch 20 re-ran `npm audit --json` against the same lockfile Batch 19 shipped
+(`package.json` and `package-lock.json` unchanged since `9937ecb`). It reports
+**16** vulnerable packages, not 14:
+
+| Severity | Package | Installed | Latest | npm audit range | Path | In `dist/`? |
+|---|---|---|---|---|---|---|
+| critical | `websocket-driver` | 0.7.5 | 0.8.3 | `<=0.8.0` | `firebase → @firebase/database → faye-websocket` | **no** (0 references) |
+| high | `tar` | 7.5.23 | 8.0.5 | `<=8.0.1` | `firebase-tools` (+ `node-gyp` via `re2`) | **no** |
+
+Both were **published on 2026-12-01** and were absent from the Batch 19 audit
+result. The publish timestamps and fixed versions were read from the public OSV
+records (not from the audit alone):
+
+- `GHSA-v36f-rjg3-3v46` / CVE-2026-140004 — critical, published
+  2026-12-01T18:20Z, fixed in `0.8.0`. It is a draft75/76 WebSocket parser bug: a
+  crafted client frame corrupts messages or crashes a **server** that uses
+  `websocket-driver`. This repo ships no server; the browser SDK uses the native
+  `WebSocket` API, and `websocket-driver` is not referenced by any built file.
+- `GHSA-25mm-r35j-6hgm` / CVE-2026-140252 — high, published 2026-12-01T19:27Z,
+  affected `>= 7.5.22, < 8.0.0`. It wedges only consumers that pipe into `tar`'s
+  **sync stream** (`x({ sync: true })` without `file`) and await end/finish; the
+  default async and file-based APIs are unaffected. `tar` is a `firebase-tools`
+  / `node-gyp` packaging dependency, never part of a page build.
+
+**Why no change was made:** the Batch 20 instruction is to verify, not to bump
+("Bump nothing new", "do not invent an override for the rule-publishing CLI").
+Both items are in dev/CLI or Node-only trees and neither is in `dist/`, but the
+upgrade paths differ and both are now recorded:
+
+- `websocket-driver` — `faye-websocket@0.11.4` declares `>=0.5.1`, so `0.8.x`
+  **is** inside its declared range. A future approved phase can clear this with a
+  lockfile refresh, no override. Not taken here.
+- `tar` — both consumers cap at 7.x (`firebase-tools@15.37.0` declares
+  `^7.5.21`, `node-gyp@13.1.0` declares `^7.5.7`), so `8.x` needs a breaking
+  major override. `npm audit fix --dry-run` (non-force) leaves the count at 16;
+  `npm audit fix --force --dry-run` would add 122 / remove 174 / change 55
+  packages and its only offered CLI fix is the rejected `firebase-tools@13.11.2`
+  downgrade. Not taken here.
+
+They are recorded as a **known deviation pending a new owner-approved phase**,
+not as fixed.
+
+**Range exception (unchanged):** `@grpc/grpc-js 1.13.6` remains outside
+`@firebase/firestore@4.20.0`'s declared `~1.9.0`. It is intentional, scoped to
+that one parent, and pinned by `tests/governance-docs.test.mjs`. **Revert trigger:**
+when a firebase release (or its `@firebase/firestore`) declares a `@grpc/grpc-js`
+range whose minimum is `>= 1.13.6`, drop the override and re-run the full gate;
+do not bump it to a newer major on this project's own initiative.
