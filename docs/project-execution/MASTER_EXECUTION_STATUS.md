@@ -75,6 +75,8 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   - `npm audit` re-measured: **16 (1 critical / 1 high / 14 moderate / 0 low)**,
     two advisories newer than the Batch 19 audit; both dev/Node-only, neither in
     `dist/`, no new bump or override (`DEPENDENCY_TRIAGE.md` §9).
+  - `qa:live` after the docs push: **34/34** against
+    `https://fiwfh.vercel.app` (the docs commit does not change the built output).
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 

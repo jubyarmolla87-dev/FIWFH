@@ -49,6 +49,9 @@ Batch 20 closed the three evidence gaps Batch 19 left. No `src/`, `public/`,
   `npm audit fix` leaves 16 and the force path is the rejected
   `firebase-tools@13.11.2` downgrade. Recorded as a deviation, not fixed —
   `DEPENDENCY_TRIAGE.md` §9.
+- **Live:** `qa:live` **34/34** against `https://fiwfh.vercel.app` after the docs
+  push (2026-12-02). The docs commit does not change the built output, so this
+  verifies the same Batch 19 build the local gates measured.
 
 ## Live content state
 - 28 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped by one when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline; production `/jobs/` already reports 28 and the local build agrees.
