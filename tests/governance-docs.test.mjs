@@ -110,6 +110,13 @@ test('dependency remediation never downgrades and never ships a rejected version
   // is not exported"). Keep the pin until upstream ships a consistent tree.
   atLeast(pkg.overrides?.['@firebase/app'] ?? '0.0.0', '0.16.7');
 
+  // P5 (Batch 21): the critical websocket-driver advisory is cleared by a
+  // faye-websocket-scoped override. faye-websocket declares >=0.5.1, so 0.8.3
+  // is semver-safe; 0.8.3 in turn requires websocket-extensions >=0.2.0.
+  const driverOverride = pkg.overrides?.['faye-websocket']?.['websocket-driver'];
+  assert.ok(driverOverride, 'the faye-websocket -> websocket-driver override is missing');
+  atLeast(driverOverride, '0.8.3');
+
   // The two downgrade "fixes" npm suggested must never be taken.
   assert.doesNotMatch(pkg.dependencies.firebase, /9\.14\.0|^9\./);
   assert.doesNotMatch(pkg.devDependencies['firebase-tools'], /13\.11\.2|^13\./);
@@ -141,6 +148,14 @@ test('owner decision B-10 is recorded as applied with its measured audit result'
   assert.match(audit, /Re-audit, 2026-12-02/);
   assert.match(audit, /websocket-driver/);
   assert.match(audit, /tar 7\.5\.23/);
+  // P5 (Batch 21) cleared the critical advisory only: 16 -> 15, tar deferred.
+  assert.match(triage, /## 10\. Applied: owner-approved phase P5/);
+  assert.match(triage, /16 → 15/);
+  assert.match(triage, /\*\*15\*\*/);
+  assert.match(triage, /0dd40d9/);
+  assert.match(audit, /15 vulnerable packages/);
+  assert.match(audit, /0 critical/);
+  assert.match(audit, /GHSA-25mm-r35j-6hgm/);
   // The audit doc must keep saying what it is not.
   assert.match(audit, /not a security certification/i);
 });

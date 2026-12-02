@@ -1,7 +1,7 @@
 # FIWFH — Dependency Triage (December 2026)
 
-**Date:** 2026-12-01 (triage) · 2026-12-01 (remediation applied) · 2026-12-02 (post-remediation re-audit)
-**Audited HEAD:** `0510f0e`; the guard test for this document landed in `512f78a` (application code unchanged since `68cc6f1`)
+**Date:** 2026-12-01 (triage) · 2026-12-01 (remediation applied) · 2026-12-02 (post-remediation re-audit) · 2026-12-02 (P5: critical `websocket-driver` advisory cleared)
+**Audited HEAD:** `0510f0e`; the guard test for this document landed in `512f78a` (application code unchanged since `68cc6f1`; P5 is the dependency-only commit `0dd40d9`)
 **Scope:** the 24 dependency nodes `npm audit` reported on 2026-12-01, the installed
 tree (`package-lock.json`), and every JavaScript file in `dist/`
 **Method:** read-only for §0–§7. `npm audit --json`, `package-lock.json` path
@@ -12,9 +12,11 @@ measured result: 24 → 14 vulnerable packages on 2026-12-01.** A re-audit on
 2026-12-02 reports **16** against the **same, unchanged** installed tree, because
 two advisory groups were published to the GitHub Advisory Database after the
 Batch 19 audit (one critical in `websocket-driver`, one high in `tar`). §8 and §9
-record both numbers and why they differ. Sections 0–7 are left as written before
-the approval, because they are the evidence the decision was made on — they are
-the record of *why*, not of *what is installed now*.
+record both numbers and why they differ. A new owner-approved phase **P5**
+(2026-12-02, `0dd40d9`) then cleared the **critical** advisory only; **§10 records
+the 16 → 15 result and why the `tar` high advisory stays deferred.** Sections 0–7
+are left as written before the approval, because they are the evidence the
+decision was made on — they are the record of *why*, not of *what is installed now*.
 
 > This document classifies exposure. It is not a vulnerability assessment, not a
 > penetration test, and not a claim that the site is "secure" or "unaffected".
@@ -201,11 +203,13 @@ bigger risk to this site than the advisories currently represent.
 ## 7. Not claimed
 
 This document does not claim the site is free of vulnerabilities, that the
-advisories are harmless, or that dependency risk is "accepted". `npm audit` on
-2026-12-02 reports **16 vulnerable packages** — 1 critical (`websocket-driver`,
-Node-only), 1 high (`tar`, CLI chain) and 14 moderate (Firebase CLI chain) — and
-the CSP still contains `'unsafe-inline'` — see `SECURITY_AUDIT_2026_12.md`.
-Nothing here is a security certification.
+advisories are harmless, or that dependency risk is "accepted". `npm audit` after
+phase P5 (2026-12-02) reports **15 vulnerable packages**: **0 critical**, 1 high
+(`tar`, CLI chain) and 14 moderate (Firebase CLI chain). The critical
+`websocket-driver` advisory was cleared in P5; the high `tar` advisory stays
+deferred pending a separate breaking-major decision. The CSP still contains
+`'unsafe-inline'` — see `SECURITY_AUDIT_2026_12.md`. Nothing here is a security
+certification.
 
 ---
 
@@ -381,9 +385,102 @@ upgrade paths differ and both are now recorded:
 They are recorded as a **known deviation pending a new owner-approved phase**,
 not as fixed.
 
+**Update (Batch 21, 2026-12-02):** the owner approved a separate phase **P5** for
+the critical advisory only. `websocket-driver` is now **0.8.3**; §10 records the
+applied fix, the `websocket-extensions` floor it forced, and the measured
+16 → 15 audit. The `tar` high advisory is unchanged and remains deferred exactly
+as described in this section.
+
 **Range exception (unchanged):** `@grpc/grpc-js 1.13.6` remains outside
 `@firebase/firestore@4.20.0`'s declared `~1.9.0`. It is intentional, scoped to
 that one parent, and pinned by `tests/governance-docs.test.mjs`. **Revert trigger:**
 when a firebase release (or its `@firebase/firestore`) declares a `@grpc/grpc-js`
 range whose minimum is `>= 1.13.6`, drop the override and re-run the full gate;
 do not bump it to a newer major on this project's own initiative.
+
+---
+
+## 10. Applied: owner-approved phase P5 — critical `websocket-driver` only (Batch 21, 2026-12-02)
+
+**Commit:** `0dd40d9` — `fix(deps): P5 override websocket-driver 0.8.3 for
+GHSA-v36f-rjg3-3v46`. Two files changed: `package.json` (one scoped override) and
+`package-lock.json`. No other dependency version moved, and no npm-suggested
+downgrade was taken.
+
+### The real path, and why the override is semver-safe
+
+```
+firebase@13.4.0
+└── @firebase/database@1.1.6
+    └── faye-websocket@0.11.4   (declares websocket-driver: ">=0.5.1")
+        └── websocket-driver@0.7.5  →  0.8.3  (advisory range <=0.8.0)
+            └── websocket-extensions@0.1.4  →  0.3.0  (0.8.3 requires >=0.2.0)
+```
+
+`faye-websocket@0.11.4` declares `websocket-driver: ">=0.5.1"`, so **0.8.3 is
+inside the parent's own range** — no version constraint is broken. The override
+is scoped to that one parent:
+
+```json
+"faye-websocket": {
+  "websocket-driver": "0.8.3"
+}
+```
+
+`websocket-driver@0.8.3` raises its own floor to `websocket-extensions >=0.2.0`,
+so `websocket-extensions` **must** move from 0.1.4 to 0.3.0. That is a required
+consequence of the fix, not a discretionary bump: pinning extensions at 0.1.4
+would leave the driver outside its declared dependency range. Exactly those two
+lockfile entries changed.
+
+### Before / after audit (same machine, same time window)
+
+| Point | Total | Critical | High | Moderate | Low |
+|---|---|---|---|---|---|
+| Before P5 (Batch 20 re-audit) | **16** | **1** | 1 | 14 | 0 |
+| After P5 (`0dd40d9`) | **15** | **0** | 1 | 14 | 0 |
+
+The two advisory ids in this batch:
+
+- `GHSA-v36f-rjg3-3v46` / CVE-2026-140004 — **critical, CLEARED**. npm audit no
+  longer lists `websocket-driver` at all; installed version is 0.8.3.
+- `GHSA-25mm-r35j-6hgm` / CVE-2026-140252 — **high, STILL OPEN / DEFERRED**.
+  `tar@7.5.23` is unchanged; `firebase-tools@15.37.0` declares `^7.5.21` and
+  `node-gyp@13.1.0` declares `^7.5.7`, so the fixed `8.x` needs a breaking-major
+  decision of its own. Nothing was changed for it here.
+
+### Build-output proof (no shipped file changed)
+
+A full `dist/` sha256 manifest (549 files, path + hash + size) was taken before
+the install, after the install/build, and again after the placeholder-Firebase
+build used by `qa:welcome` was replaced by a default rebuild:
+
+- before → after P5: **0 added, 0 removed, 0 changed**
+- before → final default rebuild: **0 added, 0 removed, 0 changed**
+- text scan of every `.js`/`.css`/`.html`/`.json`/`.xml`/`.txt` in `dist/`:
+  **0 files** reference `websocket-driver` (or its class spelling)
+
+This matches the classification: the browser SDK uses the native `WebSocket`
+API; `websocket-driver` is only reachable through the Node `faye-websocket` path.
+It remains true that "not in `dist/`" is a classification of exposure, not proof
+that the advisory is harmless.
+
+### Gates after P5
+
+`npm test` 236/236 · `npm run check` 158 files 0/0/0 · build 321 pages ·
+`check:links` 321 HTML / 75,954 links · `qa:a11y` 0 · `qa:budget` 7/7 ·
+`qa:visual` 190/0 · `qa:interaction` 80/80 · `qa:account` 256/256 ·
+`qa:welcome` 49/49 · `qa:cross` 66 renders + 33 checks, 0 problems ·
+`qa:live` 34/34.
+
+### Revert trigger
+
+When `@firebase/database` (or the firebase release that pins it) ships a
+`faye-websocket`/`websocket-driver` tree whose resolved driver is already
+`>= 0.8.3`, delete the `faye-websocket` override and re-run the full gate. Do not
+raise it to a newer major, and do not extend it to unrelated consumers on this
+project's own initiative.
+
+**Still open and still not claimed:** the `tar` high advisory, the 14 moderate
+`firebase-tools` chain advisories (upstream), and the CSP `'unsafe-inline'`
+limitation. This section is not a security certification.

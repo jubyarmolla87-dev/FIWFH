@@ -1,17 +1,20 @@
 # FIWFH — Security & Dependency Audit (December 2026)
 
-**Date:** 2026-12-01
+**Date:** 2026-12-01 (initial) · 2026-12-02 (P5 dependency update)
 **Audited HEAD:** `52f6897` (application code unchanged since `68cc6f1`; this batch adds the budget gate and docs only)
 **Scope:** tracked repository (807 files), `dist/` output, dependency tree, Firebase
 rules, Vercel headers/CSP, environment files
 **Method:** read-only static review + `npm audit --json`. For this batch: no rule
 was weakened, no key added, no dependency upgraded. (Batch 19, later the same day,
 applied the owner-approved P0–P4 upgrades — see §2 and `DEPENDENCY_TRIAGE.md` §8.)
-**Verdict:** no credential leak found in the repository; the dependency advisories
-that remain after Batch 19 are **14 moderate (`firebase-tools` chain)**, plus **two
-advisories published after that audit** — one critical in `websocket-driver`
-(Node-only, `firebase → @firebase/database → faye-websocket`) and one high in `tar`
-(`firebase-tools` CLI chain). Neither is in `dist/`. One **structural CSP
+**Verdict:** no credential leak found in the repository. After phase P5
+(2026-12-02) `npm audit` reports **15 vulnerable packages: 0 critical, 1 high,
+14 moderate, 0 low**. The critical `websocket-driver` advisory
+(`GHSA-v36f-rjg3-3v46`, Node-only, `firebase → @firebase/database →
+faye-websocket`) was **cleared** by the scoped P5 override; the high `tar`
+advisory (`GHSA-25mm-r35j-6hgm`, `firebase-tools` CLI chain) remains deferred to
+a separate breaking-major decision, and the 14 moderate items are upstream-only.
+Neither affected package is referenced by `dist/`. One **structural CSP
 limitation** is also recorded below.
 
 > This is not a security certification. FIWFH is a static site with a
@@ -105,6 +108,16 @@ above plus **1 critical** (`websocket-driver 0.7.5`, Node-only, reached through
 Advisory Database on 2026-12-01, after the Batch 19 audit; neither package is
 referenced by any file in `dist/`. No bump or override was taken in Batch 20 —
 this is a recorded deviation, not a fix. Detail: `DEPENDENCY_TRIAGE.md` §9.
+
+**P5 applied, 2026-12-02 (Batch 21):** the owner approved a new phase for the
+**critical advisory only**. `websocket-driver` moved 0.7.5 → **0.8.3** through a
+`faye-websocket`-scoped override (`0dd40d9`), which also requires
+`websocket-extensions` 0.1.4 → 0.3.0 because 0.8.3 declares `>=0.2.0`.
+`faye-websocket@0.11.4` itself declares `websocket-driver: ">=0.5.1"`, so no
+parent range was broken. `npm audit` went **16 → 15 (critical 1 → 0)**; the `tar`
+high advisory is untouched and still awaits a separate breaking-major decision.
+A full 549-file `dist/` sha256 manifest showed **0 added / 0 removed / 0 changed**
+files across the change. Detail: `DEPENDENCY_TRIAGE.md` §10.
 
 ## 3. Firestore rules review (read-only)
 

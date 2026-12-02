@@ -1,6 +1,6 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-02 · **Last audited HEAD:** `9937ecb` (Batch 19 code; Batch 20 is documentation only, so the verified build is unchanged)
+**Updated:** 2026-12-02 · **Last audited HEAD:** `0dd40d9` (Batch 21 dependency-only P5; application `src/`, `public/` and page output unchanged)
 
 | Check | Result | Note |
 |---|---|---|
@@ -52,6 +52,30 @@ Batch 20 closed the three evidence gaps Batch 19 left. No `src/`, `public/`,
 - **Live:** `qa:live` **34/34** against `https://fiwfh.vercel.app` after the docs
   push (2026-12-02). The docs commit does not change the built output, so this
   verifies the same Batch 19 build the local gates measured.
+
+## Batch 21 verification (owner-approved P5, 2026-12-02)
+
+P5 fixed **only** the critical `websocket-driver` advisory. `tar` was explicitly
+left alone; no downgrade and no other package upgrade.
+
+- **Path:** `firebase@13.4.0 → @firebase/database@1.1.6 →
+  faye-websocket@0.11.4 → websocket-driver@0.7.5`. `faye-websocket` declares
+  `websocket-driver: ">=0.5.1"`, so 0.8.3 is semver-safe inside the parent range.
+- **Change:** scoped override `faye-websocket.websocket-driver = 0.8.3`
+  (`0dd40d9`). `websocket-driver@0.8.3` requires `websocket-extensions >=0.2.0`,
+  so that entry moved 0.1.4 → 0.3.0; exactly two lockfile entries changed and no
+  other installed package moved.
+- **Audit:** **16 (1 critical / 1 high / 14 moderate / 0 low)** →
+  **15 (0 critical / 1 high / 14 moderate / 0 low)**. `GHSA-v36f-rjg3-3v46` is
+  cleared; `GHSA-25mm-r35j-6hgm` (`tar 7.5.23`) remains open and deferred.
+- **Dist proof:** 549-file sha256 manifest before → after = **0 added / 0 removed
+  / 0 changed**, including the final default rebuild after the `qa:welcome`
+  placeholder build. `dist/` text scan: **0** references to `websocket-driver`.
+- **Gates:** check 158 files 0/0/0 · tests 236/236 · build 321 pages · links
+  321/75,954 · a11y 0 · budget 7/7 · visual 190/0 · interaction 80/80 · account
+  256/256 · welcome 49/49 · cross 66 renders + 33 checks, 0 problems · live 34/34.
+- **Not claimed:** the `tar` advisory, the 14 moderate CLI advisories and the CSP
+  `'unsafe-inline'` limitation remain open. This is not a security certification.
 
 ## Live content state
 - 28 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped by one when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline; production `/jobs/` already reports 28 and the local build agrees.
