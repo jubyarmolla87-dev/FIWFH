@@ -1,11 +1,11 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-02 · **Last audited HEAD:** `0dd40d9` (Batch 21 dependency-only P5; application `src/`, `public/` and page output unchanged)
+**Updated:** 2026-12-02 · **Last audited HEAD:** `0dd40d9` (Batch 21 dependency-only P5; Batch 22 is documentation/test only, so the verified build is unchanged)
 
 | Check | Result | Note |
 |---|---|---|
 | `npm test` | PASS 236/236 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. 9 of the 236 live in the untracked collector suite; the committed repository runs 227 (`CLEAN_CLONE_VERIFICATION.md`: 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5`, 224 vs 233 at the Batch 16 commit, 226 vs 235 at `10a1e1e`, 227 vs 236 at `ed9bef5`) |
-| `npm run check` | PASS 158 files, 0 errors / 0 warnings / 0 hints | |
+| `npm run check` | PASS 149 files, 0 errors / 0 warnings / 0 hints | Re-measured in Batch 22; the earlier 158 figure was not reproducible on the current tree, the result is 0/0/0 either way |
 | `npm run build` | PASS 321 pages | Date-based job and occupation gates preserved |
 | `check:links` | PASS 321 HTML files, 75,954 internal links | |
 | `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 321 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
@@ -76,6 +76,31 @@ left alone; no downgrade and no other package upgrade.
   256/256 · welcome 49/49 · cross 66 renders + 33 checks, 0 problems · live 34/34.
 - **Not claimed:** the `tar` advisory, the 14 moderate CLI advisories and the CSP
   `'unsafe-inline'` limitation remain open. This is not a security certification.
+
+## Batch 22 verification (`tar` = OPTION A, docs/test only, 2026-12-02)
+
+No dependency, lockfile, page, copy, account, Firebase flag or invite changed.
+`git diff --stat -- package.json package-lock.json` is **empty**, and `npm audit`
+is unchanged at **15 (0 critical / 1 high / 14 moderate / 0 low)** with `tar`
+still at 7.5.23.
+
+- **Recorded decision:** owner **B-10 / `tar` = OPTION A** — the high
+  `GHSA-25mm-r35j-6hgm` stays deferred as an **owner-accepted residual risk**.
+  No breaking-major override; both consumers cap at `tar` 7.x.
+- **Governance pin:** `tests/governance-docs.test.mjs` now asserts the four
+  severity counts, both GHSA ids, `tar@7.5.23`, `pkg.overrides.tar === undefined`
+  and the "no breaking-major override" wording. No false "fixed" claim exists.
+- **Dist proof:** the 549-file `dist/` sha256 manifest is **0 added / 0 removed /
+  0 changed** against the Batch 21 final build, before and after the
+  `qa:welcome` placeholder rebuild.
+- **Gates:** check **149 files** 0/0/0 (the earlier 158 figure was not
+  reproducible; the result is 0/0/0 either way) · tests **236/236** · build **321
+  pages** · links **321 / 75,954** · a11y **0** · budget **7/7** · visual
+  **190/0** · interaction **80/80** · account **256/256** · welcome **49/49** ·
+  cross **66 renders + 33 checks, 0 problems** · live **34/34**.
+- **Not claimed:** `tar` is **not fixed**, the 14 moderate CLI advisories remain
+  upstream, and the CSP `'unsafe-inline'` limitation is unchanged. This is not a
+  security certification.
 
 ## Live content state
 - 28 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped by one when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline; production `/jobs/` already reports 28 and the local build agrees.

@@ -155,7 +155,7 @@ RESOLVED (Option A) and that the seven conditions are still listed.
 
 ---
 
-## 4. B-10 — dependency phases (RESOLVED AND APPLIED in Batch 19)
+## 4. B-10 — dependency phases (RESOLVED AND APPLIED; `tar` = OPTION A accepted)
 
 **Status:** this section is kept as the record of the approved plan. The owner
 approved P0–P4 on 2026-12-01 and Batch 19 applied them sequentially, one commit
@@ -164,7 +164,21 @@ and push per green phase: `59d7179` (P0), `f5e6ae6` (P1), `cec7567` (P2),
 release. `npm audit` went from **24 (2 critical / 7 high / 14 moderate / 1 low)** to
 **14 (0 / 0 / 14 / 0)**; the 14 left are the CLI's own Cloud SDK chain, each already
 at the newest version its parent range allows, so they wait for **upstream**, not
-for you. Full evidence: `DEPENDENCY_TRIAGE.md` §8. Nothing below needs a reply.
+for you. Full evidence: `DEPENDENCY_TRIAGE.md` §8.
+
+**Then P5 (Batch 21, 2026-12-02)** cleared the critical `websocket-driver` advisory
+(`GHSA-v36f-rjg3-3v46`) with a `faye-websocket`-scoped override (`0dd40d9`), taking
+the audit from 16 to **15 (0 critical)**.
+
+**`tar` = OPTION A (Batch 22, 2026-12-02).** The remaining high advisory
+`GHSA-25mm-r35j-6hgm` (`tar@7.5.23`) is **kept deferred as an owner-accepted
+residual risk**. No breaking-major override was forced: `firebase-tools@15.37.0`
+declares `tar: "^7.5.21"` and `node-gyp@13.1.0` declares `^7.5.7`, so both cap at
+7.x. `tar` is Node/CLI-only and is not referenced by `dist/`, so the shipped site
+cannot exercise it — a bound on exposure, not a claim it is harmless. **Final audit
+truth: 15 — 0 critical / 1 high (deferred and accepted) / 14 moderate (upstream) /
+0 low.** Nothing below needs a reply, and this is not a security certification
+(the CSP still allows `'unsafe-inline'`). Evidence: `DEPENDENCY_TRIAGE.md` §10–§11.
 
 **Why it mattered.** `npm audit` reported 24 vulnerable packages. `DEPENDENCY_TRIAGE.md`
 classifies them: none had a confirmed exploitable path in the shipped static site,

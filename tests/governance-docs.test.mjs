@@ -156,6 +156,29 @@ test('owner decision B-10 is recorded as applied with its measured audit result'
   assert.match(audit, /15 vulnerable packages/);
   assert.match(audit, /0 critical/);
   assert.match(audit, /GHSA-25mm-r35j-6hgm/);
+
+  // Batch 22 (owner decision B-10 / tar = OPTION A): the remaining high
+  // advisory is DEFERRED as an owner-accepted residual risk. The record must
+  // state all four severity counts, both GHSA ids, and the explicit
+  // "no breaking-major tar override" decision -- never that it was fixed.
+  assert.match(triage, /## 11\. Owner decision: `tar` stays DEFERRED/);
+  assert.match(triage, /OPTION A/);
+  assert.match(triage, /owner-accepted residual risk/i);
+  assert.match(triage, /GHSA-25mm-r35j-6hgm/);
+  assert.match(triage, /tar@7\.5\.23/);
+  assert.match(triage, /0 critical[\s\S]{0,80}1 high[\s\S]{0,80}14 moderate[\s\S]{0,40}0 low/i);
+  assert.match(triage, /no[\s\S]{0,20}breaking-major override/i);
+  assert.match(blockers, /OWNER-ACCEPTED residual risk/i);
+  assert.match(blockers, /GHSA-25mm-r35j-6hgm/);
+  assert.match(audit, /owner-accepted residual risk/i);
+  assert.match(audit, /1 high \(deferred\/accepted\)/i);
+
+  // Pin the actual tree: tar stays at 7.5.23 and NO tar override exists.
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.overrides?.tar, undefined, 'a tar override must not be added (Option A)');
+  const lock = JSON.parse(read('package-lock.json'));
+  assert.equal(lock.packages['node_modules/tar']?.version, '7.5.23');
+
   // The audit doc must keep saying what it is not.
   assert.match(audit, /not a security certification/i);
 });
@@ -220,6 +243,11 @@ test('the final report keeps the project open while owner items remain', () => {
   assert.match(doc, /NOT VERIFIED/);
   assert.match(doc, /NEEDS THE OWNER/);
   assert.match(doc, /DEFERRED/);
+  // Batch 22: the tar high advisory is deferred/accepted, never quietly fixed.
+  assert.match(doc, /owner-accepted/);
+  assert.match(doc, /GHSA-25mm-r35j-6hgm/);
+  assert.match(doc, /0 critical, 1 high \(deferred and\s+owner-accepted\), 14 moderate/);
+  assert.doesNotMatch(doc, /tar[^\n]{0,40}\bfixed\b/i);
   assert.match(doc, /not a claim of security certification/i);
   // No unnegated certification claim anywhere in the document.
   const flat = doc.replace(/\s+/g, ' ');
@@ -384,4 +412,10 @@ test('the owner decision summary is one page, ordered and links the runbook', ()
   assert.match(doc, /B-08 resolved: unmoderated/);
   assert.match(doc, /B-10 resolved: applied/);
   assert.match(doc, /Next open decision: B-03 \/ B-04 \/ B-06/);
+  // Batch 22: the tar high advisory is deferred as an owner-accepted risk, not
+  // reported as fixed, and the summary must not claim the audit is clean.
+  assert.match(doc, /`tar` = OPTION A/);
+  assert.match(doc, /owner-accepted/);
+  assert.match(doc, /1 high \(deferred and\s+owner-accepted\)/);
+  assert.doesNotMatch(doc, /clean of critical\/high|0 high/);
 });

@@ -4,19 +4,19 @@
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
 **Branch:** `main` · **Last audited HEAD:** `0dd40d9` (Batch 21 dependency-only P5; application `src/`, `public/` and page output unchanged) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
 
-## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21)
+## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21) + `tar` DEFERRAL ACCEPTED & AGENT-SIDE WORK CLOSED (Batch 22)
 All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 28 verified jobs are live on production today; the remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 
-## Verified facts (re-checked 2026-12-02, Batch 21)
-- `npm test`: 236/236 (227 tracked + 9 in the untracked collector suite) · `npm run check`: 158 files, 0 errors/warnings/hints
+## Verified facts (re-checked 2026-12-02, Batch 22; no dependency or site change since Batch 21)
+- `npm test`: 236/236 (227 tracked + 9 in the untracked collector suite) · `npm run check`: 149 files, 0 errors/warnings/hints (re-measured in Batch 22; the earlier 158 figure was not reproducible on the current tree — the gate is 0/0/0 either way)
 - `npm run build`: 321 pages
 - `qa:a11y` 0 findings (321 pages) · `qa:interaction` 80/80 · `qa:visual` 190 renders, 0 problems · `qa:budget` all 7 limits inside budget · `check:links` 321 HTML / 75,954 links
 - `qa:cross` **66 renders + 33 homepage checks across Chromium, Firefox and WebKit, 0 problems**, and `qa:welcome` **49/49** — both re-run on the current build after P5
 - `qa:account` 256/256
 - `qa:live` against production: 34/34 (after the Batch 20 docs push, and again 34/34 after P5)
-- `npm audit` after P5: **15 (0 critical / 1 high / 14 moderate / 0 low)** — the critical `websocket-driver` advisory is cleared; `tar` remains deferred
+- `npm audit` after P5: **15 (0 critical / 1 high / 14 moderate / 0 low)** — the critical `websocket-driver` advisory is cleared; the 1 high `tar` advisory is **deferred by owner decision and accepted as residual risk** (Batch 22, `GHSA-25mm-r35j-6hgm`)
 - Production `https://fiwfh.vercel.app/` HTTP 200; `/jobs/` reports 28 live jobs, matching the local build's 28 detail pages
 - Batch 09 release: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; live `/regions/` serves the `<h2>` cards
 - Batch 10 code: `68cc6f1` (community copy + link gate); docs `f5f8577`, Vercel Git auto-deploy verified — live `/community/` serves all four owner invite URLs, the new moderation wording and no stale "group opens" copy; `qa:live` 34/34 after the deploy
@@ -91,18 +91,58 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   (236 tests, 321 pages, 75,954 links, a11y 0, budget 7/7, visual 190/0,
   interaction 80/80, account 256/256, welcome 49/49, cross 0 problems,
   live 34/34). Detail: `DEPENDENCY_TRIAGE.md` §10.
+- **Batch 22 (owner decision B-10 / `tar` = OPTION A, 2026-12-02)**: the remaining
+  high advisory `GHSA-25mm-r35j-6hgm` (`tar@7.5.23`) is **kept deferred as an
+  OWNER-ACCEPTED residual risk** — **no dependency, lockfile, page, copy, account,
+  Firebase flag or invite changed**. No breaking-major `tar` override was forced:
+  `firebase-tools@15.37.0` declares `^7.5.21` and `node-gyp@13.1.0` declares
+  `^7.5.7`, so both parents cap at 7.x. `tar` is Node/CLI-only and absent from
+  `dist/`, which bounds exposure without making the advisory harmless. Final audit
+  truth pinned: **15 (0 critical / 1 high deferred / 14 moderate / 0 low)**.
+  Recorded as accepted (not hidden) in `BLOCKERS_AND_USER_INPUT.md`,
+  `DEPENDENCY_TRIAGE.md` §11, `SECURITY_AUDIT_2026_12.md`,
+  `FINAL_OWNER_DECISION_SUMMARY.md`, `OWNER_ACTION_RUNBOOK.md` §4,
+  `FINAL_COMPLETION_STATUS_REPORT.md` and `tests/governance-docs.test.mjs`.
+  Docs/test-only; CSP `'unsafe-inline'` unchanged; not a security certification.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 
 ## Open security/performance items (not defects fixed here)
-- `SECURITY_AUDIT_2026_12.md` §6: API-key referrer restriction (owner), CSP nonce/hash pipeline (design change), Firestore emulator tests (no Java here). Major dependency upgrades were resolved in Batch 19 (B-10); the 14 remaining moderate advisories are upstream `firebase-tools` chain items with no fixed release. Phase P5 (Batch 21) cleared the critical `websocket-driver` advisory; the high `tar` advisory (`GHSA-25mm-r35j-6hgm`) is **still open and deferred** because both consumers cap at `tar` 7.x and the fixed 8.x needs a separate breaking-major decision. Neither package is in `dist/`. Evidence: `DEPENDENCY_TRIAGE.md` §10.
+- `SECURITY_AUDIT_2026_12.md` §6: API-key referrer restriction (owner), CSP nonce/hash pipeline (design change), Firestore emulator tests (no Java here). Major dependency upgrades were resolved in Batch 19 (B-10); the 14 remaining moderate advisories are upstream `firebase-tools` chain items with no fixed release. Phase P5 (Batch 21) cleared the critical `websocket-driver` advisory; the high `tar` advisory (`GHSA-25mm-r35j-6hgm`) is **deferred by owner decision B-10 / OPTION A and recorded as an owner-accepted residual risk** (Batch 22) — not fixed, not hidden. Both `tar` consumers cap at `tar` 7.x, so the fixed 8.x needs a separate breaking-major decision, and the package is absent from `dist/`. Evidence: `DEPENDENCY_TRIAGE.md` §10–§11.
 - `PERFORMANCE_BUDGET.md` §4: forced-colors mode and real screen-reader passes are **NOT TESTED**; no Lighthouse/CrUX field data. Never claim accessibility or security certification.
 
 ## Completed earlier (do not redo)
 Welcome modal, compact mobile drawer, Google sign-in + safe diagnostics, redirect retry single-owner, main navigation, EN/BN, account UI, Firestore rules, community links, visual QA, zero-job QA robustness, automation fixture.
 
+## Agent-side work — COMPLETE as of Batch 22 (2026-12-02)
+Every item the agent can build or verify from the repository is done and green.
+This is **not** a project-completion claim; what remains is listed under
+"Pending — WAITING_FOR_USER" and "Deferred" below, and it is owner-only.
+
+- **Phase 0–5**: complete. Phase 1 registry audit and Phase 5 accessibility/SEO
+  audit are written; the remaining Phase 1/3/4 coverage gaps are **EVIDENCE-BLOCKED**
+  (`PHASE1_REGISTRY_AUDIT.md`, `PHASE_GUIDES_SEARCH_AUDIT.md`) and will not be
+  filled with invented facts.
+- **Guides / Search**: complete (Batch 08), including the honest empty state.
+- **Community**: complete and **explicitly UNMODERATED** (B-08, Option A); the four
+  owner-supplied invites are informational only and `/report/` is the single route.
+- **Security / accessibility / SEO / performance gates**: complete and recorded in
+  `SECURITY_AUDIT_2026_12.md`, `QA_AND_VERIFICATION_REPORT.md` and
+  `PERFORMANCE_BUDGET.md`; `qa:a11y` 0 findings, `qa:budget` 7/7. Real screen
+  readers, forced-colors and field Core Web Vitals remain **NOT TESTED** and are
+  never claimed.
+- **Dependencies P0–P5**: complete. P0–P4 (Batch 19) plus P5 (Batch 21, critical
+  `websocket-driver` cleared). The one remaining high `tar` advisory is
+  **owner-accepted and deferred** (Batch 22, Option A), and the 14 moderate
+  `firebase-tools`-chain advisories are **WAITING FOR UPSTREAM**.
+- **Automation architecture**: **PROPOSAL ONLY** — nothing activated, no schedule,
+  no writes, no merged workflow (`AUTOMATION_ARCHITECTURE_PROPOSAL.md`).
+- **Job → occupation mapping**: **PROPOSAL ONLY** — `JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`;
+  no bulk mapping applied.
+
 ## Pending — WAITING_FOR_USER
 - Cross-device Firestore sync (B-03), display-name/Saved/Favorites/Preferences persistence (B-04), GA4 realtime (B-06) and the **current-build logout re-test (B-05)**: require owner-authenticated sessions. No real owner account was touched in code-level work.
+- Automation activation (B-07): `DEFERRED`; needs an explicit owner approval before any schedule, write or publish path exists.
 
 ## Deferred
 - Automation activation (schedule writes / publish) — requires explicit owner approval; collector files remain untouched and untracked by decision B-02. No workflow is merged, so no scheduled run exists.
@@ -115,13 +155,15 @@ Welcome modal, compact mobile drawer, Google sign-in + safe diagnostics, redirec
 The next action is an **owner decision**, in this order:
 1. **B-03 / B-04 / B-06** — account persistence and GA4, each requiring an authenticated or console session.
 2. **B-05** — whenever you next sign out and back in, report the current-build logout outcome.
+3. **B-07** — automation stays `DEFERRED`; activating it needs an explicit approval.
 
-(B-02, B-08, B-10 and B-11 are resolved; nothing else is waiting on an agent. The
-14 moderate `firebase-tools` advisories are upstream-only and are re-checked when
-that CLI publishes a release, not by an owner decision. Phase P5 closed the
+**All agent-side work is complete as of Batch 22.** Nothing else is waiting on an
+agent. (B-02, B-08, B-10 and B-11 are resolved; the dependency P0–P5 work is done.
+The 14 moderate `firebase-tools` advisories are upstream-only and are re-checked
+when that CLI publishes a release, not by an owner decision. Phase P5 closed the
 critical `websocket-driver` advisory on 2026-12-02. The remaining high `tar`
-advisory (`GHSA-25mm-r35j-6hgm`) is a recorded deviation: both consumers cap at
-`tar` 7.x, so clearing it needs a separate breaking-major decision, and the
-package never reaches `dist/`.)
+advisory (`GHSA-25mm-r35j-6hgm`) is an **owner-accepted residual risk** by
+decision B-10 / OPTION A: both consumers cap at `tar` 7.x, so clearing it needs a
+separate breaking-major decision, and the package never reaches `dist/`.)
 
 One-page summary: `FINAL_OWNER_DECISION_SUMMARY.md`; steps, URLs and share/secret rules: `OWNER_ACTION_RUNBOOK.md`. After any approved change, run the gates and update this file. No question unless an irreversible, paid or externally visible action is required. For any revert or job restore, follow `ROLLBACK_AND_ARCHITECTURE.md`; for weight, run `npm run qa:budget` against `PERFORMANCE_BUDGET.md`.

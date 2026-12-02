@@ -1,6 +1,6 @@
 # FIWFH — Security & Dependency Audit (December 2026)
 
-**Date:** 2026-12-01 (initial) · 2026-12-02 (P5 dependency update)
+**Date:** 2026-12-01 (initial) · 2026-12-02 (P5 dependency update) · 2026-12-02 (`tar` deferral recorded as owner-accepted, Batch 22)
 **Audited HEAD:** `52f6897` (application code unchanged since `68cc6f1`; this batch adds the budget gate and docs only)
 **Scope:** tracked repository (807 files), `dist/` output, dependency tree, Firebase
 rules, Vercel headers/CSP, environment files
@@ -12,8 +12,9 @@ applied the owner-approved P0–P4 upgrades — see §2 and `DEPENDENCY_TRIAGE.m
 14 moderate, 0 low**. The critical `websocket-driver` advisory
 (`GHSA-v36f-rjg3-3v46`, Node-only, `firebase → @firebase/database →
 faye-websocket`) was **cleared** by the scoped P5 override; the high `tar`
-advisory (`GHSA-25mm-r35j-6hgm`, `firebase-tools` CLI chain) remains deferred to
-a separate breaking-major decision, and the 14 moderate items are upstream-only.
+advisory (`GHSA-25mm-r35j-6hgm`, `firebase-tools` CLI chain) is **deferred by
+owner decision B-10 / OPTION A and recorded as an owner-accepted residual risk**
+(Batch 22) — not fixed, not hidden — and the 14 moderate items are upstream-only.
 Neither affected package is referenced by `dist/`. One **structural CSP
 limitation** is also recorded below.
 
@@ -118,6 +119,18 @@ parent range was broken. `npm audit` went **16 → 15 (critical 1 → 0)**; the 
 high advisory is untouched and still awaits a separate breaking-major decision.
 A full 549-file `dist/` sha256 manifest showed **0 added / 0 removed / 0 changed**
 files across the change. Detail: `DEPENDENCY_TRIAGE.md` §10.
+
+**`tar` decision recorded, 2026-12-02 (Batch 22):** by owner decision **B-10 /
+`tar` = OPTION A**, the remaining high advisory `GHSA-25mm-r35j-6hgm`
+(`tar@7.5.23`) stays **deferred as an owner-accepted residual risk**. No
+breaking-major override was forced, because `firebase-tools@15.37.0` declares
+`tar: "^7.5.21"` and `node-gyp@13.1.0` declares `^7.5.7` — both cap at 7.x. The
+package is Node/CLI-only and is not referenced by any file in `dist/`, so a
+browser visiting the site cannot exercise it; that bounds the exposure, it does
+**not** make the advisory harmless. Final audit truth is unchanged from P5:
+**15 vulnerable packages — 0 critical, 1 high (deferred/accepted), 14 moderate
+(CLI chain, waiting upstream), 0 low.** The CSP still allows `'unsafe-inline'`;
+nothing here is a security certification. Record: `DEPENDENCY_TRIAGE.md` §11.
 
 ## 3. Firestore rules review (read-only)
 

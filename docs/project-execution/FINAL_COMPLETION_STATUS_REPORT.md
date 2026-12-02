@@ -1,7 +1,6 @@
 # FIWFH — Final Completion & Status Report
 
-**Date:** 2026-12-01
-**Audited HEAD:** `0510f0e`; the guard test for this document landed in `512f78a` (application code unchanged since `68cc6f1`)
+**Date:** 2026-12-01 · **Last updated:** 2026-12-02 (P5 + `tar` deferral recorded) · **Audited HEAD:** `0dd40d9` (Batch 21 dependency-only P5; Batch 22 adds documentation and a test guard, application code unchanged since `68cc6f1`)
 **Source of truth:** `MASTER_EXECUTION_STATUS.md`; this report is a *derived*
 summary, produced after Batches 01–13.
 **Branch:** `main` · production `https://fiwfh.vercel.app`
@@ -11,6 +10,13 @@ summary, produced after Batches 01–13.
 > owner can do, or (b) work that has been deliberately deferred for approval.
 > This report says which is which, and does not round "implemented" up to
 > "verified".
+
+**Agent-side work is complete as of Batch 22 (2026-12-02).** Phase 0–5,
+Guides/Search, Community (explicitly unmoderated), the security/a11y/SEO/budget
+gates and dependency P0–P5 are done; automation architecture and job→occupation
+mapping remain **PROPOSAL ONLY**. The only open items are owner actions:
+B-03/B-04/B-06 `WAITING_FOR_USER`, B-05 logout retest, and B-07 automation
+`DEFERRED`. "Agent-side complete" is **not** a project-completion claim.
 
 ---
 
@@ -22,13 +28,13 @@ summary, produced after Batches 01–13.
 | Indexable in preview | 0 (all `noindex`) | `qa:a11y` |
 | Internal links checked | 75,954 across 321 HTML files | `npm run check:links` |
 | Unit tests | **236 / 236** (227 in tracked suites + 9 in the untracked collector suite) | `npm test` |
-| Astro/TS diagnostics | 148 files, 0 errors / 0 warnings / 0 hints | `npm run check` |
+| Astro/TS diagnostics | 149 files, 0 errors / 0 warnings / 0 hints (earlier 158 was not reproducible; gate result unchanged) | `npm run check` |
 | A11y + per-route SEO findings | 0 | `npm run qa:a11y` |
-| Static weight budget | 7 / 7 limits inside budget (38.33 MB total) | `npm run qa:budget` |
+| Static weight budget | 7 / 7 limits inside budget (37.60 MB total) | `npm run qa:budget` |
 | Live checks | 34 / 34 | `npm run qa:live` |
 | Published jobs | **28** real vacancies, 82 records total (14 demo) | content gate + live `/jobs/` |
 | Countries / regions / work routes | 61 / 7 / 9 | `src/data/*` |
-| npm advisories | 24 vulnerable packages, 0 applied fixes | `DEPENDENCY_TRIAGE.md` |
+| npm advisories | **15** vulnerable packages — 0 critical, 1 high (deferred and owner-accepted), 14 moderate (upstream) | `npm audit`; `DEPENDENCY_TRIAGE.md` §10–§11 |
 
 ---
 
@@ -73,7 +79,12 @@ summary, produced after Batches 01–13.
 7. **Lighthouse / Core Web Vitals field data** — not measured.
 8. **56 of 61 country pages** — no verified work route; the honest "research required" panel is the correct output, not a gap to invent around.
 9. **Occupation/country-profile coverage** — only verified identities generate pages; the rest are evidence-blocked (`PHASE1_REGISTRY_AUDIT.md`).
-10. **Dependency advisories** — open by decision, not by oversight (`DEPENDENCY_TRIAGE.md`).
+10. **Dependency advisories** — open by decision, not by oversight: 1 **high**
+    (`tar@7.5.23`, `GHSA-25mm-r35j-6hgm`) is **deferred by owner decision B-10 /
+    OPTION A and accepted as a residual risk** (Node/CLI-only, absent from
+    `dist/`, both consumers cap at `tar` 7.x), and 14 moderate `firebase-tools`
+    chain items await upstream. The critical `websocket-driver` advisory was
+    cleared by P5. This is not a security certification.
 
 ### B-11 — resolved by owner decision A (2026-12-01)
 
@@ -102,7 +113,7 @@ open for **logout on the current build** only: the recorded logout evidence is t
 |---|---|---|
 | Automation activation (schedule, writes, PR bot) | DEFERRED | owner approval; see `AUTOMATION_ARCHITECTURE_PROPOSAL.md` |
 | Bulk job → occupation mapping | PROPOSAL ONLY | owner approval; `JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md` |
-| Dependency upgrades (24 packages) | NOT APPLIED | owner approval per phase; `DEPENDENCY_TRIAGE.md` §5 |
+| Dependency remediation | **P0–P5 APPLIED**; `tar` high advisory **DEFERRED as owner-accepted** | owner decision B-10 / `tar` = OPTION A; `DEPENDENCY_TRIAGE.md` §10–§11 |
 | CSP nonce/hash pipeline (drop `'unsafe-inline'`) | DESIGN ONLY | needs its own build change + QA |
 | Additional country work routes | NOT STARTED | requires a verified official source per country |
 | 9 collector files | UNTRACKED BY DECISION (B-02 = keep) | deliberate: automation stays DEFERRED; a future ingestion feature needs a new owner decision |
@@ -118,7 +129,7 @@ open for **logout on the current build** only: the recorded logout evidence is t
 | 5 | ~~Decide the 9 collector files~~ — **done**, B-02 = keep untracked (2026-12-01) | committed repo 224 at that commit (226 after Batch 18 added two guards); working tree adds the 9 untracked tests |
 | 6 | ~~Decide moderation capacity~~ — **done**, B-08 = explicitly unmoderated (2026-12-01) | invites stay informational; no "moderated" claim; the seven §6 conditions still gate any future claim |
 | 7 | Approve or reject automation Option A (`AUTOMATION_ARCHITECTURE_PROPOSAL.md` §5) | B-07 |
-| 8 | Approve dependency phases P0–P4 one at a time | dependency risk |
+| 8 | ~~Approve dependency phases P0–P4 one at a time~~ — **done**, P0–P5 applied; `tar` = Option A (accepted residual risk) 2026-12-02 | dependency risk (0 critical; 1 high accepted, 14 moderate upstream) |
 | 9 | Restrict the Firebase web API key to production referrers in Google Cloud | S-1 |
 | 10 | Confirm the 28 published jobs still matter commercially, and whether re-verification should continue | content freshness |
 

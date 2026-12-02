@@ -1,6 +1,6 @@
 # FIWFH — Dependency Triage (December 2026)
 
-**Date:** 2026-12-01 (triage) · 2026-12-01 (remediation applied) · 2026-12-02 (post-remediation re-audit) · 2026-12-02 (P5: critical `websocket-driver` advisory cleared)
+**Date:** 2026-12-01 (triage) · 2026-12-01 (remediation applied) · 2026-12-02 (post-remediation re-audit) · 2026-12-02 (P5: critical `websocket-driver` advisory cleared) · 2026-12-02 (Batch 22: `tar` high advisory kept deferred as an owner-accepted residual risk)
 **Audited HEAD:** `0510f0e`; the guard test for this document landed in `512f78a` (application code unchanged since `68cc6f1`; P5 is the dependency-only commit `0dd40d9`)
 **Scope:** the 24 dependency nodes `npm audit` reported on 2026-12-01, the installed
 tree (`package-lock.json`), and every JavaScript file in `dist/`
@@ -203,13 +203,15 @@ bigger risk to this site than the advisories currently represent.
 ## 7. Not claimed
 
 This document does not claim the site is free of vulnerabilities, that the
-advisories are harmless, or that dependency risk is "accepted". `npm audit` after
-phase P5 (2026-12-02) reports **15 vulnerable packages**: **0 critical**, 1 high
-(`tar`, CLI chain) and 14 moderate (Firebase CLI chain). The critical
-`websocket-driver` advisory was cleared in P5; the high `tar` advisory stays
-deferred pending a separate breaking-major decision. The CSP still contains
-`'unsafe-inline'` — see `SECURITY_AUDIT_2026_12.md`. Nothing here is a security
-certification.
+advisories are harmless, or that dependency risk as a whole has been accepted.
+`npm audit` after phase P5 (2026-12-02) reports **15 vulnerable packages**:
+**0 critical**, 1 high (`tar`, CLI chain) and 14 moderate (Firebase CLI chain).
+The critical `websocket-driver` advisory was cleared in P5; the high `tar`
+advisory stays deferred pending a separate breaking-major decision **and, by
+owner decision B-10 / `tar` = OPTION A (Batch 22), is recorded as an
+owner-accepted residual risk in §11 — accepted for the shipped site, not fixed.**
+The CSP still contains `'unsafe-inline'` — see `SECURITY_AUDIT_2026_12.md`.
+Nothing here is a security certification.
 
 ---
 
@@ -484,3 +486,49 @@ project's own initiative.
 **Still open and still not claimed:** the `tar` high advisory, the 14 moderate
 `firebase-tools` chain advisories (upstream), and the CSP `'unsafe-inline'`
 limitation. This section is not a security certification.
+
+---
+
+## 11. Owner decision: `tar` stays DEFERRED as an accepted residual risk (Batch 22, 2026-12-02)
+
+**Decision: B-10 / `tar` = OPTION A — keep `GHSA-25mm-r35j-6hgm` deferred; no
+breaking-major override.** This batch changed **no dependency and no lockfile
+entry**. It is the written record that the remaining high advisory is a deliberate,
+owner-accepted residual risk, not an oversight and not a fix.
+
+### What is installed, exactly
+
+| Item | Value |
+|---|---|
+| Advisory | `GHSA-25mm-r35j-6hgm` (high) |
+| Package | `tar@7.5.23` — **unchanged by this batch** |
+| Path | `firebase-tools@15.37.0 → … → tar` and the `node-gyp@13.1.0` chain |
+| Fixed range | `>=8.0.2` (advisory range is `<=8.0.1`) |
+| Why no fix here | `firebase-tools@15.37.0` declares `tar: "^7.5.21"`; `node-gyp@13.1.0` declares `tar: "^7.5.7"`. Both cap at 7.x, so 8.x requires forcing a **breaking major** past two parents. |
+| Shipped exposure | **None** — `tar` is a Node/CLI dependency and no file in `dist/` references it |
+
+Forcing `tar@8` through an override would put both parents outside their declared
+dependency ranges and cannot be validated by this project's gates; that is why
+**Option A was chosen over a forced override**. Taking npm's suggested
+`firebase-tools@13.11.2` downgrade remains rejected for the reasons in §6.
+
+### Final audit truth (unchanged by Batch 22)
+
+`npm audit` = **15 vulnerable packages — 0 critical, 1 high, 14 moderate, 0 low**.
+
+- **0 critical** — `GHSA-v36f-rjg3-3v46` (`websocket-driver`) was cleared by P5.
+- **1 high** — `GHSA-25mm-r35j-6hgm` (`tar@7.5.23`), **deferred by owner decision
+  and accepted as residual risk**. Not fixed, not hidden.
+- **14 moderate** — the `firebase-tools` Cloud SDK chain, each already at the
+  newest version its parent range allows → **WAITING FOR UPSTREAM**.
+
+This is a classification of exposure and an accepted-risk record, **not** a
+security certification, and **not** a claim that the advisory is harmless. The CSP
+still allows `'unsafe-inline'`.
+
+### Revert / upgrade trigger
+
+When a `firebase-tools` release (or the `node-gyp` that ships with it) declares a
+`tar` range whose minimum is `>= 8.0.2`, bump normally and re-run the full gate.
+Do **not** force a major override on this project's own initiative, and do not
+extend any override to unrelated consumers.
