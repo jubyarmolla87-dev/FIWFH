@@ -131,6 +131,16 @@ test('owner decision B-10 is recorded as applied with its measured audit result'
   assert.match(triage, /WAITING FOR UPSTREAM/);
   assert.match(blockers, /B-10 \|[^\n]*RESOLVED AND APPLIED/);
   assert.match(audit, /14 vulnerable/i);
+  // Batch 20 re-audit: the count rose to 16 because two advisories were
+  // published after the Batch 19 audit. The record must stay traceable and
+  // must not quietly disappear.
+  assert.match(triage, /## 9\. Re-audit 2026-12-02/);
+  assert.match(triage, /GHSA-v36f-rjg3-3v46/);
+  assert.match(triage, /GHSA-25mm-r35j-6hgm/);
+  assert.match(triage, /\*\*16\*\*/);
+  assert.match(audit, /Re-audit, 2026-12-02/);
+  assert.match(audit, /websocket-driver/);
+  assert.match(audit, /tar 7\.5\.23/);
   // The audit doc must keep saying what it is not.
   assert.match(audit, /not a security certification/i);
 });
