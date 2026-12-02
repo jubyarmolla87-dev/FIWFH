@@ -50,6 +50,9 @@
     "@firebase/firestore": {
       "@grpc/grpc-js": "1.13.6"
     },
-    "@firebase/app": "0.16.7"
+    "@firebase/app": "0.16.7",
+    "faye-websocket": {
+      "websocket-driver": "0.8.3"
+    }
   }
 }
