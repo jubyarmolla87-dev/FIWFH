@@ -259,49 +259,133 @@ async function consumeRedirectOnce(): Promise<RedirectOutcome> {
   }
 }
 
-/* Exactly one consumption runs at a time: concurrent callers share the same
-   promise. Sequential retries are allowed because getRedirectResult() is safe
-   to call again and returns null until the result is available. */
-let redirectInflight: Promise<RedirectOutcome> | null = null;
-function guardedConsume(): Promise<RedirectOutcome> {
-  if (!redirectInflight) {
-    redirectInflight = consumeRedirectOnce().finally(() => {
-      redirectInflight = null;
-    });
-  }
-  return redirectInflight;
+/** Reports the honest failure once the bounded retry window is exhausted. */
+function reportMissingRedirectResult(diagnostic: AuthDiagnostic): void {
+  console.warn('[fiwfh-auth] redirect returned no result after retries');
+  publishAuthError('redirect-result-null', diagnostic);
 }
+
+export interface RedirectCompletionHooks {
+  /** Performs the one Firebase redirect read; may resolve null while pending. */
+  consume: () => Promise<RedirectOutcome>;
+  /** Clears the session marker once the outcome is final. */
+  clearPending: () => void;
+  /** Test seam; production reports through publishAuthError. */
+  fail?: (diagnostic: AuthDiagnostic) => void;
+  /** Test seam; production waits 700 ms between bounded retries. */
+  delay?: () => Promise<void>;
+}
+
+export interface RedirectCompletion {
+  complete: () => Promise<RedirectOutcome>;
+  retry: () => Promise<RedirectOutcome | null>;
+  /** True once this page load has a definitive outcome (success or real error). */
+  isSettled: () => boolean;
+}
+
+/**
+ * Bounded redirect state machine.
+ *
+ * Firebase getRedirectResult() is single-consumption: once a successful result
+ * has been read, every later call resolves null. Retrying after a success used
+ * to publish a false "result not found" banner, so this guard records the
+ * definitive outcome and both complete() and retry() return it without asking
+ * Firebase again. Only a genuinely empty read (no user, no error) is retried.
+ */
+export function createRedirectCompletion(hooks: RedirectCompletionHooks): RedirectCompletion {
+  const wait =
+    hooks.delay ?? (() => new Promise<void>((resolve) => setTimeout(resolve, 700)));
+  const fail = hooks.fail ?? reportMissingRedirectResult;
+
+  let redirectInflight: Promise<RedirectOutcome> | null = null;
+  let settled: RedirectOutcome | null = null;
+  let redirectSucceeded = false;
+  let redirectFailed = false;
+
+  async function guardedConsume(): Promise<RedirectOutcome> {
+    // A definitive outcome must never be re-read: the result is already consumed.
+    if (settled) return settled;
+    if (!redirectInflight) {
+      redirectInflight = hooks.consume()
+        .then((outcome) => {
+          if (outcome.user) {
+            redirectSucceeded = true;
+            settled = { user: outcome.user, error: null };
+            hooks.clearPending();
+          } else if (outcome.error) {
+            redirectFailed = true;
+            settled = { user: null, error: outcome.error };
+          }
+          return outcome;
+        })
+        .finally(() => {
+          redirectInflight = null;
+        });
+    }
+    return redirectInflight;
+  }
+
+  async function complete(): Promise<RedirectOutcome> {
+    return guardedConsume();
+  }
+
+  async function retry(): Promise<RedirectOutcome | null> {
+    // Never retry after a success or a real error: a second getRedirectResult()
+    // is null and must not replace the truth with a false failure banner.
+    if (redirectSucceeded || redirectFailed) return settled;
+
+    let result: RedirectOutcome | null = null;
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      if (attempt > 0) await wait();
+      result = await guardedConsume();
+      if (result.user || result.error) return result;
+    }
+    // A concurrent caller may have settled the outcome while we waited.
+    if (redirectSucceeded || redirectFailed) return settled;
+    // Tried and found nothing: make the failure visible instead of silently
+    // settling on a signed-out page.
+    const diagnostic: AuthDiagnostic = {
+      code: 'redirect-result-null',
+      stage: 'redirect-result',
+      method: 'redirect',
+      redirectResult: 'null',
+    };
+    fail(diagnostic);
+    hooks.clearPending();
+    return result;
+  }
+
+  return {
+    complete,
+    retry,
+    isSettled: () => settled !== null,
+  };
+}
+
+const redirectCompletion = createRedirectCompletion({
+  consume: consumeRedirectOnce,
+  clearPending: clearRedirectFlag,
+});
 
 /** One authoritative redirect-result consumer for the current page load. */
 export function completeAuthRedirect(): Promise<RedirectOutcome> {
-  return guardedConsume();
+  return redirectCompletion.complete();
 }
 
 /**
  * Android Chrome can restore the returning page from bfcache or finish writing
  * the Firebase result slightly after page load, so a single early
  * getRedirectResult() can see null. Retry a bounded number of times, then show
- * a safe message if the result truly never appears.
+ * a safe message if the result truly never appears. After a success or a real
+ * error this returns immediately: the result is already consumed.
  */
 export async function retryRedirectCompletion(): Promise<RedirectOutcome | null> {
-  let result: RedirectOutcome | null = null;
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 700));
-    result = await guardedConsume();
-    if (result.user || result.error) return result;
-  }
-  // Tried and found nothing: make the failure visible instead of silently
-  // settling on a signed-out page.
-  const diagnostic: AuthDiagnostic = {
-    code: 'redirect-result-null',
-    stage: 'redirect-result',
-    method: 'redirect',
-    redirectResult: 'null',
-  };
-  console.warn('[fiwfh-auth] redirect returned no result after retries');
-  publishAuthError('redirect-result-null', diagnostic);
-  clearRedirectFlag();
-  return result;
+  return redirectCompletion.retry();
+}
+
+/** True once this page load has a definitive redirect outcome. */
+export function redirectResultSettled(): boolean {
+  return redirectCompletion.isSettled();
 }
 
 /**

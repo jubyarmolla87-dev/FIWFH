@@ -16,6 +16,7 @@ import {
   completeAuthRedirect,
   isRedirectPending,
   pageStrings,
+  redirectResultSettled,
   retryRedirectCompletion,
   subscribeAuthError,
 } from '../lib/account-session.ts';
@@ -48,14 +49,21 @@ if (document.getElementById('auth-config')) {
   });
 
   const redirectWasPending = isRedirectPending();
-  void completeAuthRedirect().then(() => {
+  void completeAuthRedirect().then((outcome) => {
     if (!redirectWasPending) return;
+    // getRedirectResult() is single-consumption: retrying after a success (or
+    // after a real error) reads null and would replace the truth with a false
+    // "result not found" banner. Retry only when the first read was genuinely
+    // empty — no user and no error.
+    if (outcome.user || outcome.error || redirectResultSettled()) return;
     // The redirect result can arrive slightly after page load, or the page can
     // be restored from bfcache. Retry within a bounded window before reporting
     // a failure to the visitor.
     void retryRedirectCompletion();
   });
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted && isRedirectPending()) void retryRedirectCompletion();
+    if (!event.persisted) return;
+    if (!isRedirectPending() || redirectResultSettled()) return;
+    void retryRedirectCompletion();
   });
 }

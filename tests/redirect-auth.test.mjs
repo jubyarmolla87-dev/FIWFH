@@ -12,6 +12,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 import { singleFlight } from '../src/lib/single-flight.ts';
+import { createRedirectCompletion } from '../src/lib/account-session.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
@@ -166,4 +167,91 @@ test('return URL and signed-out behaviour remain intact', () => {
   assert.match(read('src/scripts/welcome-modal.ts'), /shouldShowWelcome\(/);
   assert.match(read('src/lib/welcome.ts'), /isPrivateWelcomePath/);
   assert.match(read('src/views/Profile.astro'), /root\.dataset\.state = signedIn \? 'signed-in' : 'signed-out'/);
+});
+
+// --------------------------------------- redirect outcome state machine (Batch 23)
+//
+// Regression for the false "sign-in result not found" banner: a successful
+// redirect was consumed, then retryRedirectCompletion() read getRedirectResult()
+// again (always null) and published 'redirect-result-null'. These tests drive
+// the production factory with fake outcomes; no Firebase call is made.
+
+function redirectHarness(outcomes) {
+  const calls = [];
+  const failures = [];
+  let cleared = 0;
+  let index = 0;
+  const completion = createRedirectCompletion({
+    consume: async () => {
+      const outcome = outcomes[Math.min(index, outcomes.length - 1)];
+      index += 1;
+      calls.push(outcome);
+      return outcome;
+    },
+    clearPending: () => {
+      cleared += 1;
+    },
+    fail: (diagnostic) => failures.push(diagnostic),
+    delay: async () => {},
+  });
+  return { completion, calls, failures, cleared: () => cleared };
+}
+
+test('a successful redirect is never retried into a false "result not found" banner', async () => {
+  const h = redirectHarness([{ user: { uid: 'u1' }, error: null }]);
+  const first = await h.completion.complete();
+  assert.equal(first.user.uid, 'u1');
+  assert.equal(h.completion.isSettled(), true);
+
+  const retried = await h.completion.retry();
+  assert.equal(retried.user.uid, 'u1');
+  assert.equal(h.calls.length, 1, 'retry must not read Firebase again after a success');
+  assert.deepEqual(h.failures, [], 'no false failure may be published after a success');
+});
+
+test('a genuinely empty redirect result still reports the honest bounded failure', async () => {
+  const h = redirectHarness([{ user: null, error: null }]);
+  const retried = await h.completion.retry();
+  assert.equal(retried.error, null);
+  assert.equal(h.calls.length, 4, 'four bounded attempts before reporting');
+  assert.equal(h.failures.length, 1);
+  assert.equal(h.failures[0].code, 'redirect-result-null');
+  assert.equal(h.failures[0].redirectResult, 'null');
+});
+
+test('a real redirect error is kept and never overwritten by the null fallback', async () => {
+  const h = redirectHarness([{ user: null, error: 'unauthorized-domain' }]);
+  const first = await h.completion.complete();
+  assert.equal(first.error, 'unauthorized-domain');
+
+  const retried = await h.completion.retry();
+  assert.equal(retried.error, 'unauthorized-domain');
+  assert.equal(h.calls.length, 1, 'a real error must not be re-read or retried');
+  assert.deepEqual(h.failures, [], 'the real error code must not be replaced');
+});
+
+test('a late-arriving redirect result is picked up without a false failure', async () => {
+  const h = redirectHarness([
+    { user: null, error: null },
+    { user: { uid: 'u2' }, error: null },
+  ]);
+  const retried = await h.completion.retry();
+  assert.equal(retried.user.uid, 'u2');
+  assert.deepEqual(h.failures, []);
+});
+
+test('the bootstrap only retries when the first outcome is genuinely empty', () => {
+  const bootstrap = read('src/scripts/auth-bootstrap.ts');
+  assert.match(bootstrap, /\.then\(\(outcome\) => \{/);
+  assert.match(bootstrap, /if \(outcome\.user \|\| outcome\.error \|\| redirectResultSettled\(\)\) return;/);
+  assert.match(bootstrap, /redirectResultSettled\(\)/);
+  assert.doesNotMatch(bootstrap, /void completeAuthRedirect\(\)\.then\(\(\) =>/);
+});
+
+test('retry is idempotent after a success or a real error', () => {
+  const session = read('src/lib/account-session.ts');
+  assert.match(session, /let redirectSucceeded = false/);
+  assert.match(session, /let redirectFailed = false/);
+  assert.match(session, /if \(redirectSucceeded \|\| redirectFailed\) return settled;/);
+  assert.match(session, /export function redirectResultSettled\(\)/);
 });
