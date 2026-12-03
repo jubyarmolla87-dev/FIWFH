@@ -1,21 +1,50 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-02 · **Last audited HEAD:** `0dd40d9` (Batch 21 dependency-only P5; Batch 22 is documentation/test only, so the verified build is unchanged)
+**Updated:** 2026-12-03 · **Last audited HEAD:** `a4a49e6` (Batch 22 docs-only; Batch 23 is the auth fix, committed after this audit)
 
 | Check | Result | Note |
 |---|---|---|
-| `npm test` | PASS 236/236 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. 9 of the 236 live in the untracked collector suite; the committed repository runs 227 (`CLEAN_CLONE_VERIFICATION.md`: 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5`, 224 vs 233 at the Batch 16 commit, 226 vs 235 at `10a1e1e`, 227 vs 236 at `ed9bef5`) |
-| `npm run check` | PASS 149 files, 0 errors / 0 warnings / 0 hints | Re-measured in Batch 22; the earlier 158 figure was not reproducible on the current tree, the result is 0/0/0 either way |
-| `npm run build` | PASS 321 pages | Date-based job and occupation gates preserved |
-| `check:links` | PASS 321 HTML files, 75,954 internal links | |
-| `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 321 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
-| `qa:budget` | PASS 7/7 static limits | `PERFORMANCE_BUDGET.md`; measured 37.60 MB total, median HTML 91.1 KB, JS 0.63 MB. Live LCP/CLS/INP not measured |
-| `qa:welcome` | PASS 49/49 | Re-run in Batch 20 on the current build with placeholder Firebase config; default build restored afterwards |
+| `npm test` | PASS 242/242 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. Batch 23 added 6 redirect regression tests. 9 of the 242 live in the untracked collector suite; the committed repository runs 233 (`CLEAN_CLONE_VERIFICATION.md`: 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5`, 224 vs 233 at the Batch 16 commit, 226 vs 235 at `10a1e1e`, 227 vs 236 at `ed9bef5`) |
+| `npm run check` | PASS 149 files, 0 errors / 0 warnings / 0 hints | Re-measured in Batch 23; the earlier 158 figure was not reproducible on the current tree, the result is 0/0/0 either way |
+| `npm run build` | PASS 319 pages | Date-based job and occupation gates preserved; the 321 → 319 drop is the `singapore-food-supervisor-vienna` `2026-12-02` deadline |
+| `check:links` | PASS 319 HTML files, 75,448 internal links | |
+| `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 319 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
+| `qa:budget` | PASS 7/7 static limits | `PERFORMANCE_BUDGET.md`; measured 37.36 MB total, median HTML 91.1 KB, JS 0.63 MB. Live LCP/CLS/INP not measured |
+| `qa:welcome` | PASS 49/49 | Re-run in Batch 23 on the current build with placeholder Firebase config; default build restored afterwards |
 | `qa:interaction` | PASS 80/80 | Theme, language drawer, nav, hero search, job filters, guide-search checks |
-| `qa:account` | PASS 256/256 | Signed-out account journey, no fake user; re-run in Batch 20 |
+| `qa:account` | PASS 256/256 | Signed-out account journey, no fake user; re-run in Batch 23 |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
-| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit; re-run in Batch 20 on the current build |
-| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; Batch 19 result, re-run after the Batch 20 docs push |
+| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit; re-run in Batch 23 on the current build |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; Batch 23 run |
+
+## Batch 23 verification (2026-12-03)
+
+Batch 23 fixes the false "Google returned to FIWFH but the sign-in result was not
+found" banner that appeared after a **successful** redirect sign-in.
+
+- **Root cause:** `src/scripts/auth-bootstrap.ts` retried unconditionally after
+  `completeAuthRedirect()`, and the retry re-read Firebase's
+  single-consumption `getRedirectResult()`. The second read is always `null`
+  after a success, so the loop published `redirect-result-null` over the truth.
+- **Fix:** `src/lib/account-session.ts` records a definitive outcome
+  (`settled` / `redirectSucceeded` / `redirectFailed`) and returns it instead of
+  re-reading; `retry()` exits immediately after a success or a real error; only
+  a genuinely empty read runs the 4 bounded 700 ms attempts and then reports the
+  honest failure. `src/scripts/auth-bootstrap.ts` retries only when the first
+  outcome has no user and no error, with the same guard on `pageshow`. Success
+  still clears the banner.
+- **Tests:** 6 new cases in `tests/redirect-auth.test.mjs` drive the production
+  factory with fake outcomes (success→retry publishes nothing, genuine null still
+  reports after 4 attempts, a real Firebase code is preserved, a late result is
+  picked up, the bootstrap guard is pinned, retry idempotence is pinned). No
+  Firebase call, no fake sign-in.
+- **Gates:** check 149 files 0/0/0 · tests 242/242 · build 319 pages · links 319
+  / 75,448 · a11y 0 · budget 7/7 · visual 190/0 · interaction 80/80 · account
+  256/256 · welcome 49/49 · cross 66 renders + 33 checks, 0 problems · live 34/34.
+- **Scope:** three source/test files plus docs. No Firebase API change, no
+  dependency, no credential, no public copy, no page change, no owner decision.
+- **Not verified by the agent:** a real Google redirect round trip. The owner must
+  confirm one phone sign-in shows **My Profile** with no banner after deploy.
 
 ## Batch 20 verification (2026-12-02)
 
@@ -103,8 +132,8 @@ still at 7.5.23.
   security certification.
 
 ## Live content state
-- 28 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped by one when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline; production `/jobs/` already reports 28 and the local build agrees.
-- Page count fell 323 → 321 for the same reason (one job's EN + BN detail pages). A clean build of the pre-Batch-10 HEAD on 2026-12-01 also produces 321, so no code change caused it.
+- 27 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped to 28 when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline, then to 27 when `singapore-food-supervisor-vienna` reached `2026-12-02`; production `/jobs/` and the local build agree.
+- Page count fell 323 → 321 → 319 for the same reason (each expired job removes its EN + BN detail pages). Both drops are reproducible from the content dates, so no code change caused them.
 - Sitemap 308 URLs at the Batch 09 launch audit; `/profile/` and `/dashboard/` excluded; all EN/BN public routes 200.
 - JobPosting JSON-LD present with correct canonical; `directApply` honest (application goes to the original source).
 
