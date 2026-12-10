@@ -141,13 +141,15 @@ test('redirect completion errors are published as safe visible codes', () => {
 
 // ----------------------------------------------- preserved authentication flows
 
-test('popup, mobile redirect and popup-blocked fallback remain intact', () => {
+test('the redirect flow is the primary sign-in on every device and stays single-owner', () => {
   const client = read('src/lib/auth-client.ts');
-  assert.match(client, /signInWithPopup\(auth, provider\)/);
   assert.match(client, /signInWithRedirect\(auth, provider\)/);
   assert.match(client, /getRedirectResult\(auth\)/);
-  assert.match(client, /code === 'popup-blocked'/);
   assert.match(client, /AUTH_REDIRECT_FLAG/);
+  assert.match(client, /stage: 'redirect-init'/);
+  // Desktop popup-first was the failing path; it must not come back.
+  assert.equal(/signInWithPopup\(auth, provider\)/.test(client), false);
+  assert.equal(/code === 'popup-blocked'/.test(client), false);
   assert.equal(/console\.(log|error)\(.*(uid|email|token)/i.test(client), false);
 });
 
@@ -254,4 +256,59 @@ test('retry is idempotent after a success or a real error', () => {
   assert.match(session, /let redirectFailed = false/);
   assert.match(session, /if \(redirectSucceeded \|\| redirectFailed\) return settled;/);
   assert.match(session, /export function redirectResultSettled\(\)/);
+});
+
+// --------------------------------------- desktop redirect-primary (Batch 24)
+//
+// Desktop Chrome/Firefox used to attempt a popup first, fall back to redirect,
+// and then report a false "result not found" banner. Sign-in now redirects on
+// every device, and a restored Firebase session is never reported as missing.
+
+test('a redirect sign-in that returns a user clears the marker and shows no banner', async () => {
+  const h = redirectHarness([{ user: { uid: 'desk-1' }, error: null }]);
+  const first = await h.completion.complete();
+  assert.equal(first.user.uid, 'desk-1');
+  // The pageshow/bfcache retry must not publish a false failure.
+  await h.completion.retry();
+  assert.equal(h.calls.length, 1, 'a success is never re-read');
+  assert.deepEqual(h.failures, []);
+  assert.ok(h.cleared() >= 1, 'the redirect marker is cleared on success');
+});
+
+test('a desktop redirect that ends in a real auth error shows the honest code', async () => {
+  const h = redirectHarness([{ user: null, error: 'unauthorized-domain' }]);
+  const outcome = await h.completion.retry();
+  assert.equal(outcome.error, 'unauthorized-domain');
+  assert.deepEqual(h.failures, [], 'a real error is never replaced by the null message');
+});
+
+test('a desktop redirect that never completes still reports the honest message', async () => {
+  const h = redirectHarness([{ user: null, error: null }]);
+  await h.completion.retry();
+  assert.equal(h.calls.length, 4, 'bounded attempts before reporting');
+  assert.equal(h.failures.length, 1);
+  assert.equal(h.failures[0].code, 'redirect-result-null');
+});
+
+test('a null redirect result with a persisted session is not reported as an error', () => {
+  const client = read('src/lib/auth-client.ts');
+  const complete = client.match(/async completeRedirect\(\) \{[\s\S]*?\n    \},/);
+  assert.ok(complete, 'completeRedirect missing');
+  assert.match(complete[0], /const result = await getRedirectResult\(auth\)/);
+  assert.match(complete[0], /if \(result\?\.user\)/);
+  assert.match(complete[0], /if \(auth\.currentUser\)/);
+  assert.match(complete[0], /toProfile\(auth\.currentUser\)/);
+});
+
+test('a restored session clears a stale redirect banner', () => {
+  const session = read('src/lib/account-session.ts');
+  assert.match(session, /if \(user\) publishAuthError\(null, null\);/);
+});
+
+test('sign-in logs the method and flag state without sensitive data', () => {
+  const client = read('src/lib/auth-client.ts');
+  assert.match(client, /\[fiwfh-auth\] starting sign-in via redirect/);
+  assert.match(client, /flag set:/);
+  assert.match(client, /function clearRedirect\(\)/);
+  assert.equal(/console\.(log|error)\(/.test(client), false, 'only console.info/warn are used');
 });

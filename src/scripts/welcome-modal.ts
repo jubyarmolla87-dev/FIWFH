@@ -248,7 +248,7 @@ if (dialog && typeof dialog.showModal === 'function') {
       const diagnostic: AuthDiagnostic = (error as { diagnostic?: AuthDiagnostic })?.diagnostic ?? {
         code: safeAuthCode(error),
         stage: 'sign-in-init',
-        method: /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) ? 'redirect' : 'popup',
+        method: 'redirect',
         redirectResult: 'not-run',
       };
       const code = shortAuthCode(error);

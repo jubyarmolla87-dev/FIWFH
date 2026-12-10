@@ -122,6 +122,10 @@ export function watchAccount(callback: (user: AuthProfile | null) => void): () =
     }
     unsubscribe = controller.watch((user) => {
       setCachedUid(user?.uid ?? null);
+      // Firebase auth state is authoritative: once a user is present, a stale
+      // "result not found" banner (e.g. published while the session was still
+      // being restored) is false and must disappear.
+      if (user) publishAuthError(null, null);
       callback(user);
     });
   }).catch(() => callback(null));

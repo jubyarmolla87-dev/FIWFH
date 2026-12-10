@@ -74,14 +74,18 @@ test('diagnostic text carries only code, stage, method and redirect state', () =
 
 // ---------------------------------------------------------- source wiring
 
-test('mobile uses redirect, desktop uses popup, with a popup-blocked fallback', () => {
+test('every device uses the proven redirect flow as the primary sign-in', () => {
   const client = read('src/lib/auth-client.ts');
   const signIn = client.match(/async signIn\(\): Promise<'popup' \| 'redirect'> \{[\s\S]*?\n    \},/);
   assert.ok(signIn, 'signIn implementation missing');
-  assert.match(signIn[0], /if \(mobile\)/);
   assert.match(signIn[0], /signInWithRedirect\(auth, provider\)/);
-  assert.match(signIn[0], /signInWithPopup\(auth, provider\)/);
-  assert.match(signIn[0], /code === 'popup-blocked'/);
+  assert.match(signIn[0], /markRedirect\(\)/);
+  assert.match(signIn[0], /return 'redirect'/);
+  // Desktop no longer attempts a popup first: popup blocking was the failing path.
+  assert.doesNotMatch(signIn[0], /signInWithPopup/);
+  // Safe diagnostics only: the chosen method and the flag state.
+  assert.match(signIn[0], /\[fiwfh-auth\] starting sign-in via redirect/);
+  assert.doesNotMatch(signIn[0], /uid|email|token/i);
 });
 
 test('redirect completion retries within a bounded window and then reports safely', () => {

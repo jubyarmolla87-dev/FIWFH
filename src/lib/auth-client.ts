@@ -13,8 +13,11 @@
  *    `indexedDBLocalPersistence` is a different, separately exported option.
  *    The session survives a reload and is never written to a hand-rolled
  *    cookie or an application-defined storage key.
- *  - `signInWithPopup` first, `signInWithRedirect` when the browser blocks the
- *    popup. The redirect path is completed by `completeRedirect()` on load.
+ *  - `signInWithRedirect` is the primary flow on every device. It is the one
+ *    path verified on a real device (Android, 2026-11-29) and it does not
+ *    depend on a popup opening, which desktop Chrome/Firefox may block or
+ *    isolate (COOP/third-party storage partitioning). The return trip is
+ *    completed by `completeRedirect()` on load.
  *  - `GoogleAuthProvider` with `prompt: 'select_account'`, so a shared device
  *    does not silently reuse the previous Google account.
  *
@@ -30,7 +33,6 @@ import {
   GoogleAuthProvider,
   onAuthStateChanged,
   setPersistence,
-  signInWithPopup,
   signInWithRedirect,
   signOut as firebaseSignOut,
   updateProfile,
@@ -96,6 +98,15 @@ export const AUTH_REDIRECT_FLAG = 'fiwfh_auth_redirect';
 function markRedirect(): void {
   try {
     sessionStorage.setItem(AUTH_REDIRECT_FLAG, '1');
+  } catch {
+    /* private mode */
+  }
+}
+
+/** Remove the marker when the redirect never started (the call threw). */
+function clearRedirect(): void {
+  try {
+    sessionStorage.removeItem(AUTH_REDIRECT_FLAG);
   } catch {
     /* private mode */
   }
@@ -175,50 +186,25 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
     },
 
     async signIn(): Promise<'popup' | 'redirect'> {
-      /* Mobile browsers open an OAuth popup as a Custom Tab and Firebase never
-         receives the opener callback, so use the redirect flow there. The
-         result is completed with retries by the shared session owner. */
-      const mobile =
-        typeof navigator !== 'undefined' &&
-        (/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) ||
-          (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent)));
-      if (mobile) {
-        markRedirect();
-        try {
-          await signInWithRedirect(auth, provider);
-          return 'redirect';
-        } catch (error) {
-          throw new AuthError(mapError(error), {
-            code: safeAuthCode(error),
-            stage: 'redirect-init',
-            method: 'redirect',
-            redirectResult: 'not-run',
-          });
-        }
-      }
+      /* Mobile and desktop browsers both use the proven redirect flow as primary.
+         This eliminates popup blocking, COOP/COEP window isolation issues, and
+         cross-origin popup failures across Chrome, Firefox and Safari. */
+      markRedirect();
+      const flagSet = typeof sessionStorage !== 'undefined' && sessionStorage.getItem(AUTH_REDIRECT_FLAG) === '1';
+      console.info('[fiwfh-auth] starting sign-in via redirect; flag set:', flagSet);
       try {
-        await signInWithPopup(auth, provider);
-        return 'popup';
+        await signInWithRedirect(auth, provider);
+        return 'redirect';
       } catch (error) {
-        const code = mapError(error);
-        if (code === 'popup-blocked') {
-          markRedirect();
-          try {
-            await signInWithRedirect(auth, provider);
-            return 'redirect';
-          } catch (redirectError) {
-            throw new AuthError(mapError(redirectError), {
-              code: safeAuthCode(redirectError),
-              stage: 'redirect-init',
-              method: 'redirect',
-              redirectResult: 'not-run',
-            });
-          }
-        }
-        throw new AuthError(code, {
-          code: safeAuthCode(error),
-          stage: 'popup',
-          method: 'popup',
+        const safeCode = safeAuthCode(error);
+        console.warn('[fiwfh-auth] signInWithRedirect failed:', safeCode);
+        // The navigation never happened, so a later page load must not treat
+        // this as a pending redirect and report a false "result not found".
+        clearRedirect();
+        throw new AuthError(mapError(error), {
+          code: safeCode,
+          stage: 'redirect-init',
+          method: 'redirect',
           redirectResult: 'not-run',
         });
       }
@@ -240,7 +226,7 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
         throw new AuthError(mapError(error), {
           code: safeAuthCode(error),
           stage: 'sign-in-init',
-          method: 'popup',
+          method: 'redirect',
           redirectResult: 'not-run',
         });
       }
@@ -249,8 +235,22 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
     async completeRedirect() {
       try {
         const result = await getRedirectResult(auth);
-        return result?.user ? toProfile(result.user) : null;
+        if (result?.user) {
+          console.info('[fiwfh-auth] redirect result found');
+          return toProfile(result.user);
+        }
+        /* Some desktop browsers (Chrome/Firefox with third-party storage
+           partitioning) complete the sign-in but cannot hand the redirect
+           result back through the cross-origin iframe. Firebase Auth state is
+           authoritative, so a restored session is still a successful sign-in. */
+        if (auth.currentUser) {
+          console.info('[fiwfh-auth] redirect result was null but a persisted session exists');
+          return toProfile(auth.currentUser);
+        }
+        console.info('[fiwfh-auth] redirect result was null and no session was restored');
+        return null;
       } catch (error) {
+        console.warn('[fiwfh-auth] redirect completion failed:', safeAuthCode(error));
         throw new AuthError(mapError(error), {
           code: safeAuthCode(error),
           stage: 'redirect-result',

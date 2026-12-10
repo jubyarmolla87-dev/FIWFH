@@ -107,15 +107,16 @@ test('the sign-in button reuses the real Firebase flow with mobile redirect supp
   assert.equal(/setTimeout\([^)]*close\(\)/.test(script), false, 'the dialog must never auto-dismiss');
 });
 
-test('auth controller chooses popup or redirect and completes redirect results', () => {
+test('auth controller uses the redirect flow and completes redirect results', () => {
   const auth = read('src/lib/auth-client.ts');
   assert.match(auth, /Promise<'popup' \| 'redirect'>/);
-  assert.match(auth, /Mobile browsers open an OAuth popup as a Custom Tab/);
-  assert.match(auth, /signInWithPopup\(auth, provider\)/);
   assert.match(auth, /signInWithRedirect\(auth, provider\)/);
   assert.match(auth, /getRedirectResult\(auth\)/);
   assert.match(auth, /markRedirect\(\)/);
-  assert.match(auth, /code === 'popup-blocked'/);
+  // Desktop browsers may complete the sign-in but return a null redirect
+  // result; Firebase auth state is authoritative for that case.
+  assert.match(auth, /auth\.currentUser/);
+  assert.match(auth, /redirect result was null but a persisted session exists/);
   assert.equal(/console\.(log|error)\(.*(uid|email|token)/i.test(auth), false, 'no sensitive logging');
 });
 
