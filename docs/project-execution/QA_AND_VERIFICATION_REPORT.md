@@ -1,6 +1,6 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-10 · **Last audited HEAD:** `ed479ab` (Batch 23 fix; Batch 24 is the redirect-primary auth change, committed after this audit)
+**Updated:** 2026-12-10 · **Last audited HEAD:** `ba443f1` (Batch 25 same-origin auth handler; `qa:live` re-run after that deployment finished)
 
 | Check | Result | Note |
 |---|---|---|
@@ -15,7 +15,37 @@
 | `qa:account` | PASS 242/242 | Signed-out account journey, no fake user; listing checks skip in the zero-job state |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
 | `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit; re-run in Batch 24 |
-| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; measured **after** the Batch 24 deploy (`fcf6742`), which serves `_astro/account-session.Cq22lr2A.js` with the redirect-primary fallback |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; re-run on the finished Batch 25 deployment (`ba443f1`). `qa:live` itself does **not** request `/__/auth/*` — those were checked separately (see the Batch 25 section) |
+
+## Batch 25 verification (2026-12-10)
+
+Batch 25 makes the Firebase redirect handler same-origin so the post-redirect
+session is not lost to cross-domain storage partitioning.
+
+- **Change:** `authDomain` is derived from `PUBLIC_SITE_URL`
+  (`fiwfh.vercel.app`) instead of a separate `PUBLIC_FIREBASE_AUTH_DOMAIN`;
+  `vercel.json` proxies `/__/auth/(.*)` to
+  `https://fiwfh-e4486.firebaseapp.com/__/auth/$1` while keeping the `/en`
+  redirects and all header rules; `completeRedirect()` waits for
+  `authStateReady()` and treats a restored `auth.currentUser` as the result when
+  `getRedirectResult()` returns `null`.
+- **Local gates on the tree:** check 149 files 0/0/0 · tests 250/250 (241 tracked
+  + 9 untracked collector) · build 261 pages · links 261 / 60,904 · a11y 0
+  findings · budget 7/7 · `qa:account` signed-out journey PASS.
+- **Deploy proof (measured after the deployment finished):**
+  - `npm run qa:live`: **34/34** against `https://fiwfh.vercel.app`.
+  - `/profile/` and `/bn/profile/` emit `"authDomain":"fiwfh.vercel.app"`.
+  - `/__/auth/handler` and `/__/auth/iframe` answer **HTTP 200** through the
+    Vercel rewrite. Both returned **404** before this deployment, so the proxy is
+    genuinely live and not a cached page.
+  - The language-filter check that failed on the earlier run now passes:
+    `{"hasSelect":true,"value":"ja","cards":0,"chip":"Japanese"}`. That earlier
+    failure was production still serving the previous build, **not** a code
+    defect — the same check passed on the Batch 24 deploy and the view code did
+    not change in Batch 25.
+- **Not verified by the agent:** a real Google round trip on Android Chrome or
+  desktop. `qa:live` does not cover the OAuth handshake, and the owner's
+  current-build logout retest (B-05) is still outstanding.
 
 ## Batch 24 verification (2026-12-10)
 

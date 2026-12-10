@@ -2,9 +2,9 @@
 
 **Updated:** 2026-12-10
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `ed479ab` (Batch 23 fix; Batch 24 is the redirect-primary auth change, committed after this audit) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
+**Branch:** `main` · **Last audited HEAD:** `ba443f1` (Batch 25 same-origin auth handler, deployed and verified live after this audit) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
 
-## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21) + `tar` DEFERRAL ACCEPTED & AGENT-SIDE WORK CLOSED (Batch 22) + FALSE REDIRECT BANNER FIXED (Batch 23) + REDIRECT-PRIMARY SIGN-IN ON EVERY DEVICE (Batch 24)
+## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21) + `tar` DEFERRAL ACCEPTED & AGENT-SIDE WORK CLOSED (Batch 22) + FALSE REDIRECT BANNER FIXED (Batch 23) + REDIRECT-PRIMARY SIGN-IN ON EVERY DEVICE (Batch 24) + SAME-ORIGIN AUTH HANDLER + STATE-RESTORE FALLBACK DEPLOYED AND VERIFIED LIVE (Batch 25)
 All 82 job records re-verified across 5 evidence-backed batches (oldest-first). **0 jobs are live on 2026-12-10**: every published record (latest `lastVerifiedAt` 2026-11-30) is outside the 7-day review window, so the honest publication gate hides all of them until the owner re-verifies. The remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
@@ -145,6 +145,30 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   `scripts/qa-live.mjs` to treat three listing checks as not-applicable at zero
   jobs rather than red. **Real desktop OAuth not run by the agent** — owner live
   check pending.
+- **Batch 25 (same-origin Firebase auth handler + restored-session fallback, deployed 2026-12-10)**:
+  `ba443f1` is live. `authDomain` is now derived from `PUBLIC_SITE_URL` (site host)
+  instead of a separate `PUBLIC_FIREBASE_AUTH_DOMAIN`, so Firebase's redirect
+  handler is served same-origin; `vercel.json` gained a `/__/auth/(.*)` →
+  `https://fiwfh-e4486.firebaseapp.com/__/auth/$1` rewrite and kept the existing
+  `/en` + `/en/(.*)` redirects and every header rule unchanged;
+  `completeRedirect()` now waits for `authStateReady()` and falls back to a
+  restored `auth.currentUser` when `getRedirectResult()` resolves `null`, so a
+  restored session is not reported as a missing result. Gates on this tree:
+  `npm run check` 149 files 0/0/0 · `npm test` 250/250 (241 tracked + the 9
+  untracked collector tests) · `npm run build` 261 pages · `check:links` 261 HTML
+  / 60,904 links · `qa:a11y` 0 findings · `qa:budget` 7/7 limits.
+  **Deploy proof, measured after the deployment finished:** `qa:live`
+  **34/34** against `https://fiwfh.vercel.app`; `/profile/` and `/bn/profile/`
+  emit `"authDomain":"fiwfh.vercel.app"`; `/__/auth/handler` and
+  `/__/auth/iframe` answer **HTTP 200** through the Vercel rewrite (both returned
+  404 on the pre-Batch-25 deployment). The earlier Batch 25 `qa:live` run failed
+  only the `?language=ja` filter check while production still served the previous
+  build; on the finished deploy the same check passes
+  (`value=ja`, `cards=0`, `chip=Japanese`), so it was deploy timing, not a code
+  defect. **Not covered by `qa:live`:** the `/__/auth/*` endpoints and the emitted
+  `authDomain` were verified separately, and a real Google round trip was **not**
+  run by the agent — the owner's Android Chrome and desktop sign-in check, plus
+  the current-build logout retest (B-05), are still outstanding.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 
@@ -155,7 +179,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 ## Completed earlier (do not redo)
 Welcome modal, compact mobile drawer, Google sign-in + safe diagnostics, redirect retry single-owner, main navigation, EN/BN, account UI, Firestore rules, community links, visual QA, zero-job QA robustness, automation fixture.
 
-## Agent-side work — COMPLETE as of Batch 24 (2026-12-10)
+## Agent-side work — COMPLETE as of Batch 25 (2026-12-10)
 Every item the agent can build or verify from the repository is done and green.
 This is **not** a project-completion claim; what remains is listed under
 "Pending — WAITING_FOR_USER" and "Deferred" below, and it is owner-only.
@@ -178,11 +202,12 @@ This is **not** a project-completion claim; what remains is listed under
   `firebase-tools`-chain advisories are **WAITING FOR UPSTREAM**.
 - **Automation architecture**: **PROPOSAL ONLY** — nothing activated, no schedule,
   no writes, no merged workflow (`AUTOMATION_ARCHITECTURE_PROPOSAL.md`).
-- **Sign-in redirect banner**: fixed in Batch 23 and hardened in Batch 24.
-  Redirect is now the primary path on every device, and a restored session is no
-  longer reported as a missing redirect result. A genuinely empty result and a
-  real Firebase error still surface honestly. The real desktop Google round trip
-  must still be confirmed by the owner.
+- **Sign-in redirect banner**: fixed in Batch 23, hardened in Batch 24 and
+  deployed same-origin in Batch 25. Redirect is now the primary path on every
+  device, the handler is proxied on `fiwfh.vercel.app/__/auth/*`, and a restored
+  session is no longer reported as a missing redirect result. A genuinely empty
+  result and a real Firebase error still surface honestly. The real desktop and
+  Android Google round trips must still be confirmed by the owner.
 - **Job → occupation mapping**: **PROPOSAL ONLY** — `JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`;
   no bulk mapping applied.
 

@@ -1,3 +1,66 @@
+# PROGRESS — Batch 25 (same-origin Firebase auth handler)
+
+**Status:** COMPLETE and deployed (2026-12-10) · commit `ba443f1`
+
+## Task
+
+On Android Chrome a Google sign-in returned but settled as signed out
+(`redirect-result-null`). Owner direction: serve Firebase's redirect handler on
+the site's own domain, keep the Batch 23/24 single-owner and settled-result
+guards, and wait for Firebase to restore its persisted session before treating a
+`null` redirect result as a failure.
+
+## What was done
+
+- `src/lib/firebase-config.ts`: `authDomain` is derived from `PUBLIC_SITE_URL`
+  (fallback `https://fiwfh.vercel.app`) instead of the separate
+  `PUBLIC_FIREBASE_AUTH_DOMAIN` variable, so the handler is same-origin. Only
+  `API_KEY`, `PROJECT_ID` and `APP_ID` remain required; `.env.example`,
+  `docs/AUTH_SETUP.md` and `AGENTS.md` were updated to match.
+- `vercel.json`: added the rewrite `/__/auth/(.*)` →
+  `https://fiwfh-e4486.firebaseapp.com/__/auth/$1`. The existing `/en` and
+  `/en/(.*)` redirects, the security headers and the CSP are unchanged.
+- `src/lib/auth-client.ts`: `resolveRedirectUser()` awaits `auth.authStateReady()`
+  and returns `auth.currentUser` when `getRedirectResult()` resolves `null`;
+  `completeRedirect()` uses it. The redirect marker and single-flight consumer
+  are unchanged.
+- Tests: `tests/redirect-auth.test.mjs` covers the restore path (success after
+  `authStateReady`, no banner), `tests/auth.test.mjs` pins the new config
+  derivation and the Vercel rewrite, `tests/welcome.test.mjs` follows the new
+  client behaviour.
+
+## Gates
+
+check 149 files 0/0/0 · tests 250/250 (241 tracked + 9 untracked collector) ·
+build 261 pages · links 261 / 60,904 · a11y 0 findings · budget 7/7 ·
+`qa:account` signed-out journey PASS.
+
+## Deploy proof
+
+Measured after the deployment finished, not while it was still building:
+
+- `npm run qa:live`: **34/34** on `https://fiwfh.vercel.app`.
+- `/profile/` and `/bn/profile/` emit `"authDomain":"fiwfh.vercel.app"`.
+- `/__/auth/handler` → **200**, `/__/auth/iframe` → **200** (both were 404 on the
+  previous deployment), served through the Vercel rewrite.
+- The `?language=ja` filter check that failed on the pre-deployment run now passes
+  (`value=ja`, `cards=0`, `chip=Japanese`). That failure was production serving
+  the previous build, not a code defect.
+
+## Remaining (owner only)
+
+1. One real Android Chrome sign-in and one desktop sign-in on this build: after
+   returning, the header must show **My Profile**, the session must survive a
+   refresh, and no banner may appear. Then log out once (B-05).
+2. Job re-verification: 0 jobs are publishable on 2026-12-10 because every
+   published record is outside the 7-day review window. Deferred owner task, not
+   performed.
+
+`qa:live` does not perform the OAuth handshake, so a successful real sign-in is
+**not** claimed here.
+
+---
+
 # PROGRESS — Batch 24 (desktop redirect sign-in fix)
 
 **Status:** COMPLETE (2026-12-10)
