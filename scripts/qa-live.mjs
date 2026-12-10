@@ -181,10 +181,16 @@ async function indexingChecks() {
     noindex !== hasSitemap,
     `noindex=${noindex} sitemap=${sitemap.status}`,
   );
+  /* The homepage only labels demo records when it actually lists jobs. In the
+     honest zero-job state (every published record outside its review window)
+     there is nothing to label, so the check is not applicable rather than red. */
+  const listsJobs = /data-job-card/.test(body);
   check(
-    'demo labelling is visible while demo records are published',
-    /demo/i.test(body),
-    noindex ? 'demo mode' : 'check manually',
+    listsJobs
+      ? 'demo labelling is visible while demo records are published'
+      : 'demo labelling check skipped (no published records)',
+    listsJobs ? /demo/i.test(body) : true,
+    listsJobs ? (noindex ? 'demo mode' : 'check manually') : '0 published records',
   );
 
   /* The permanent pages added in 1.8.0 make promises about indexing: Profile is
@@ -227,11 +233,18 @@ async function indexingChecks() {
     '',
   );
   const liveJobForSitemap = await firstLiveJobPath();
+  const regionInSitemap = urls.some((u) => u.includes('/regions/north-america/'));
+  /* With no eligible job today there is no job URL to expect; the region check
+     still runs, so the sitemap cannot silently lose its permanent pages. */
+  const jobInSitemap = liveJobForSitemap
+    ? urls.some((u) => u.includes(`/jobs/${liveJobForSitemap}/`))
+    : true;
   check(
-    'the sitemap includes a live published job and a new region',
-    urls.some((u) => u.includes(`/jobs/${liveJobForSitemap}/`)) &&
-      urls.some((u) => u.includes('/regions/north-america/')),
-    '',
+    liveJobForSitemap
+      ? 'the sitemap includes a live published job and a new region'
+      : 'the sitemap includes a new region (no live job today)',
+    regionInSitemap && jobInSitemap,
+    liveJobForSitemap ? '' : '0 live jobs',
   );
 }
 

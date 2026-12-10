@@ -131,9 +131,12 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
   import { matchesAll, normalize } from '../utils/search.ts';
 
   const grid = document.getElementById('jobs-grid');
-  if (grid) {
-    const PAGE_SIZE = Number(grid.dataset.pageSize ?? 12);
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]'));
+  /* The filter state lives in the URL, so it must still restore when nothing is
+     publishable: `?language=ja` keeps its select value and its chip even when
+     the honest zero-job state renders no grid. */
+  if (grid || document.getElementById('job-filters')) {
+    const PAGE_SIZE = Number(grid?.dataset.pageSize ?? 12);
+    const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]')) : [];
     const form = document.getElementById('job-filters') as HTMLFormElement | null;
     const countEl = document.querySelector<HTMLElement>('[data-result-count]');
     const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
