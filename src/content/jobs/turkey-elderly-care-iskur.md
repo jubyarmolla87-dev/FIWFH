@@ -24,16 +24,16 @@ visaSupport: not-stated
 experienceLevel: entry
 sourceKind: government
 summary:
-  en: "Patient / Elderly Care Worker at Hayat Ağacı Huzurevi ve Yaşlı Bakım Merkezi in Antalya / Konyaaltı. International applicant eligibility is not stated in the source. The source does not state visa support. Advertised until 2026-12-13. Verified against the original source on 2026-11-17. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Patient / Elderly Care Worker — Hayat Ağacı Huzurevi ve Yaşlı Bakım Merkezi, আন্তাল্যা / কোনিয়ালতি। আন্তর্জাতিক আবেদনযোগ্যতা সোর্সে উল্লেখ নেই। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। শেষ তারিখ 2026-12-13। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  en: "Patient / Elderly Care Worker at Hayat Ağacı Huzurevi ve Yaşlı Bakım Merkezi in Antalya / Konyaaltı. International applicant eligibility is not stated in the source. The source does not state visa support. Advertised until 2026-12-13. Verified against the original source on 2026-12-10. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
+  bn: "Patient / Elderly Care Worker — Hayat Ağacı Huzurevi ve Yaşlı Bakım Merkezi, আন্তাল্যা / কোনিয়ালতি। আন্তর্জাতিক আবেদনযোগ্যতা সোর্সে উল্লেখ নেই। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। শেষ তারিখ 2026-12-13। ২০২৬-১২-১০ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "İŞKUR — Hasta ve Yaşlı Bakım Elemanı"
     url: "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=00009901888"
     type: government
-    accessedAt: 2026-11-30
-    claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-30
-reviewDueAt: 2026-12-07
+    accessedAt: 2026-12-10
+    claims: "Title, employer, location, vacancy status and application route were visible on the source on 2026-12-10."
+lastVerifiedAt: 2026-12-10
+reviewDueAt: 2026-12-17
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false

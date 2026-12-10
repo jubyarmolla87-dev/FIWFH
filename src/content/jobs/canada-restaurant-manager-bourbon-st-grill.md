@@ -68,10 +68,10 @@ sources:
   - title: "Job Bank — Government of Canada (posting 50723030)"
     url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50723030"
     type: government
-    accessedAt: 2026-11-30
-    claims: "Title, employer, location, wage, hours, education, experience, vacancies, closing date and the 'who can apply' statement."
-lastVerifiedAt: 2026-11-30
-reviewDueAt: 2026-12-07
+    accessedAt: 2026-12-10
+    claims: "Title, employer, location, vacancy status and application route were visible on the source on 2026-12-10; the source also states wage, hours, education, experience, vacancies, closing date and the 'who can apply' statement."
+lastVerifiedAt: 2026-12-10
+reviewDueAt: 2026-12-17
 ownerApproved: true
 publishedAt: 2026-11-14
 ---

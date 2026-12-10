@@ -32,16 +32,16 @@ restrictionNote:
   bn: "নিউজিল্যান্ডের কাজের অনুমতি আগে থেকেই থাকতে হবে।"
 sourceKind: employer
 summary:
-  en: "Chef de Partie at Sofitel Queenstown Hotel & Spa (Accor) in Queenstown. This posting states restrictions; check the original source before applying. No visa support is offered. Verified against the original source on 2026-11-17. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Chef de Partie — Sofitel Queenstown Hotel & Spa (Accor), কুইনস্টাউন। এই বিজ্ঞাপনে সীমাবদ্ধতা উল্লেখ আছে; আবেদনের আগে মূল সোর্স যাচাই করুন। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  en: "Chef de Partie at Sofitel Queenstown Hotel & Spa (Accor) in Queenstown. This posting states restrictions; check the original source before applying. No visa support is offered. Verified against the original source on 2026-12-10. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
+  bn: "Chef de Partie — Sofitel Queenstown Hotel & Spa (Accor), কুইনস্টাউন। এই বিজ্ঞাপনে সীমাবদ্ধতা উল্লেখ আছে; আবেদনের আগে মূল সোর্স যাচাই করুন। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। ২০২৬-১২-১০ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "Accor careers — Chef de Partie"
     url: "https://careers.accor.com/global/en/job/chef-de-partie-in-sofitel-queenstown-hotel-and-spa-queenstown-new-ze-jid-111602"
     type: employer
-    accessedAt: 2026-11-30
-    claims: "Title, employer, location, vacancy status and application route visible on the source on 2026-11-17."
-lastVerifiedAt: 2026-11-30
-reviewDueAt: 2026-12-07
+    accessedAt: 2026-12-10
+    claims: "Title, employer, location, vacancy status and application route were visible on the source on 2026-12-10."
+lastVerifiedAt: 2026-12-10
+reviewDueAt: 2026-12-17
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
