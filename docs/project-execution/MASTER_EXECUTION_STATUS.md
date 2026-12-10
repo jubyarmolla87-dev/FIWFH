@@ -12,10 +12,10 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 ## Verified facts (re-checked 2026-12-10, Batch 24; no dependency change since Batch 22)
 - `npm test`: 248/248 (239 tracked + 9 in the untracked collector suite; Batch 24 added 6 redirect-primary regression tests) · `npm run check`: 149 files, 0 errors/warnings/hints (re-measured in Batch 24; the earlier 158 figure was not reproducible on the current tree — the gate is 0/0/0 either way)
 - `npm run build`: **261 pages and 0 live job pages**. This is a date-driven gate state, not code: on 2026-12-10 every published record is past its 7-day review window (`lastVerifiedAt` ≤ 2026-11-30 → review due ≤ 2026-12-07), so `isPubliclyEligible()` hides them. Re-verification is the owner's deferred task and was **not** performed.
-- `qa:a11y` 0 findings (261 pages) · `qa:interaction` **65/65** · `qa:visual` 190 renders, 0 problems · `qa:budget` all 7 limits inside budget · `check:links` 261 HTML / 60,904 links
-- `qa:cross` **66 renders + 33 homepage checks across Chromium, Firefox and WebKit, 0 problems**, and `qa:welcome` **47/47** — both re-run on the Batch 24 build. `qa:interaction` and `qa:account` report fewer checks than in the 27-job build because their job-filter/listing checks are skipped in the honest zero-job state (Batch 20 behaviour).
+- `qa:a11y` 0 findings (261 pages) · `qa:interaction` **68/68** · `qa:visual` 190 renders, 0 problems · `qa:budget` all 7 limits inside budget · `check:links` 261 HTML / 60,904 links
+- `qa:cross` **66 renders + 33 homepage checks across Chromium, Firefox and WebKit, 0 problems**, and `qa:welcome` **47/47** — both re-run on the Batch 24 build. `qa:interaction` and `qa:account` still report fewer checks than in the 27-job build because their listing checks skip in the honest zero-job state (Batch 20 behaviour); the Batch 24 filter fix restored the three `?language=` checks (65 → 68).
 - `qa:account` **242/242**
-- `qa:live` against production: 34/34 before the Batch 24 deploy (production was still the Batch 23 build)
+- `qa:live` against production: **34/34 after the Batch 24 deploy** (`fcf6742`); production serves `_astro/account-session.Cq22lr2A.js` with the redirect-primary fallback and no `signInWithPopup`. `_astro/JobsIndex.astro_astro_type_script_index_0_lang.G3ue-8xQ.js` also serves 200.
 - `npm audit` after P5: **15 (0 critical / 1 high / 14 moderate / 0 low)** — the critical `websocket-driver` advisory is cleared; the 1 high `tar` advisory is **deferred by owner decision and accepted as residual risk** (Batch 22, `GHSA-25mm-r35j-6hgm`)
 - Production `https://fiwfh.vercel.app/` HTTP 200; before the Batch 24 deploy `/jobs/` reported 27 live jobs. After the Batch 24 deploy the build has **0 live jobs** for a date reason: on 2026-12-10 every published record is past its 7-day review window (`singapore-food-supervisor-vienna` crossed `2026-12-02`; the rest were verified by 2026-11-30). The owner's job re-verification is the unblocking task and was **not** performed here.
 - Batch 09 release: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; live `/regions/` serves the `<h2>` cards
@@ -138,9 +138,13 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   flag state and allow-listed `auth/*` codes. 6 new regression tests; **no
   Firebase API, dependency, credential, persistence or page change**. Gates:
   248 tests, 261 pages (0 live jobs — date-driven review window, see above),
-  60,904 links, a11y 0, budget 7/7, visual 190/0, interaction 65/65, account
-  242/242, welcome 47/47, cross 0 problems, live 34/34 pre-deploy. **Real
-  desktop OAuth not run by the agent** — owner live check pending.
+  60,904 links, a11y 0, budget 7/7, visual 190/0, interaction 68/68, account
+  242/242, welcome 47/47, cross 0 problems, live 34/34 after deploy. A follow-up
+  in the same batch keeps `?language=` filter state in the zero-job state
+  (the grid is absent, so the script now runs on the form) and teaches
+  `scripts/qa-live.mjs` to treat three listing checks as not-applicable at zero
+  jobs rather than red. **Real desktop OAuth not run by the agent** — owner live
+  check pending.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 

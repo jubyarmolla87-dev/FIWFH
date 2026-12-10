@@ -11,11 +11,11 @@
 | `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 261 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
 | `qa:budget` | PASS 7/7 static limits | `PERFORMANCE_BUDGET.md`; measured 30.69 MB total, median HTML 85.2 KB, JS 0.63 MB. Live LCP/CLS/INP not measured |
 | `qa:welcome` | PASS 47/47 | Re-run in Batch 24 with placeholder Firebase config; default build restored afterwards |
-| `qa:interaction` | PASS 65/65 | Theme, language drawer, nav, hero search and guide-search checks; job-filter checks skip in the honest zero-job state |
+| `qa:interaction` | PASS 68/68 | Theme, language drawer, nav, hero search, guide search and the three `?language=` filter checks; pure listing checks skip in the honest zero-job state |
 | `qa:account` | PASS 242/242 | Signed-out account journey, no fake user; listing checks skip in the zero-job state |
 | `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
 | `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit; re-run in Batch 24 |
-| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; measured before the Batch 24 deploy, when production was still the Batch 23 build |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; measured **after** the Batch 24 deploy (`fcf6742`), which serves `_astro/account-session.Cq22lr2A.js` with the redirect-primary fallback |
 
 ## Batch 24 verification (2026-12-10)
 
@@ -37,9 +37,20 @@ Batch 24 fixes the desktop (Chrome/Firefox) false
   redirect-primary assertions in `tests/auth-diagnostics.test.mjs` and
   `tests/welcome.test.mjs`. Fake outcomes only; no Firebase call.
 - **Gates:** check 149 files 0/0/0 · tests 248/248 · build 261 pages · links 261
-  / 60,904 · a11y 0 · budget 7/7 · visual 190/0 · interaction 65/65 · account
+  / 60,904 · a11y 0 · budget 7/7 · visual 190/0 · interaction 68/68 · account
   242/242 · welcome 47/47 · cross 66 renders + 33 checks, 0 problems · live 34/34
-  before deploy.
+  after deploy.
+- **Zero-job follow-up:** `qa:live` caught a real regression in the honest
+  zero-job state — with no `#jobs-grid` the filter script never restored URL
+  state, so `?language=ja` lost its value and chip. `src/views/JobsIndex.astro`
+  now initialises whenever the filter form exists (empty card list), and
+  `scripts/qa-live.mjs` treats three listing checks as not-applicable at zero
+  jobs. Interaction checks rose 65 → 68 because those three now run.
+- **Deploy proof:** `https://fiwfh.vercel.app/_astro/account-session.Cq22lr2A.js`
+  serves 200 with 116,789 bytes, contains the restored-session fallback
+  (`redirect result was null but a persisted session exists`) and the safe
+  `starting sign-in via redirect` log, and contains **no** `signInWithPopup`.
+  `_astro/JobsIndex.astro_astro_type_script_index_0_lang.G3ue-8xQ.js` serves 200.
 - **Date-driven content state:** 0 jobs are publishable on 2026-12-10 because
   every published record is outside the 7-day review window. This is not a code
   change and re-verification was not performed.

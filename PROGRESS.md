@@ -1,7 +1,6 @@
 # PROGRESS — Batch 24 (desktop redirect sign-in fix)
 
-**Status:** IN PROGRESS
-**Started:** 2026-12-10
+**Status:** COMPLETE (2026-12-10)
 
 ## Task
 
@@ -25,51 +24,64 @@ diagnostics that name the actual method, and re-run every gate.
    returned `result?.user`, so the restored session was treated as a missing
    result; the bounded retry then published `redirect-result-null`.
 
-## Done so far
+The deployed Batch 23 bundle was checked first: production served the settled
+guard, so the deploy was **not** stale — this was a real flow issue.
+
+## What was done
 
 - `src/lib/auth-client.ts`
   - `signIn()` is now **redirect-primary on every device** (`signInWithRedirect`
     + `markRedirect()`); the popup-first branch and the `signInWithPopup` import
     were removed.
-  - Safe diagnostics added: logs the chosen method and whether the redirect flag
-    was set, plus the failure slug on redirect-init failure (allow-listed
-    `auth/*` codes only, no tokens/UIDs/emails/URLs).
+  - Safe diagnostics: logs only the chosen method, whether the redirect flag was
+    set and the allow-listed `auth/*` failure slug. No tokens, UIDs, emails or
+    URLs.
   - `clearRedirect()` removes the marker if `signInWithRedirect` throws, so a
     later load cannot report a false pending redirect.
-  - `completeRedirect()` now falls back to `auth.currentUser` when
-    `getRedirectResult()` returns `null` but a persisted session exists (the
-    desktop storage-partitioning case) and logs the outcome.
-  - Module docstring and the `method` diagnostic label updated to `redirect`.
-- `src/scripts/welcome-modal.ts`: fallback diagnostic `method` is `redirect`.
+  - `completeRedirect()` falls back to `auth.currentUser` when
+    `getRedirectResult()` returns `null` but a persisted session exists.
 - `src/lib/account-session.ts`: `watchAccount()` clears a stale auth-error banner
-  (`publishAuthError(null, null)`) as soon as a user is present, because Firebase
-  auth state is authoritative.
-- Tests updated: `tests/auth-diagnostics.test.mjs` and `tests/welcome.test.mjs`
-  now pin the redirect-primary flow.
+  (`publishAuthError(null, null)`) as soon as a user is present.
+- `src/scripts/welcome-modal.ts`: fallback diagnostic `method` is `redirect`.
+- `src/views/JobsIndex.astro` (follow-up caught by `qa:live`): the filter script
+  now initialises whenever the filter form exists, with an empty card list, so
+  `?language=ja` keeps its select value and chip in the honest zero-job state.
+- `scripts/qa-live.mjs`: three listing checks become not-applicable at zero jobs
+  (the established honest-state pattern) instead of failing.
+- Tests: `tests/redirect-auth.test.mjs` (+6 regression cases),
+  `tests/auth-diagnostics.test.mjs` and `tests/welcome.test.mjs` pin the
+  redirect-primary flow. Fake outcomes only; no Firebase call.
 
-## Files changed so far
+## Gates (all green)
 
-- `src/lib/auth-client.ts`
-- `src/scripts/welcome-modal.ts`
-- `src/lib/account-session.ts`
-- `tests/auth-diagnostics.test.mjs`
-- `tests/welcome.test.mjs`
+check 149 files 0/0/0 · tests 248/248 (239 tracked + 9 untracked collector) ·
+build 261 pages · links 261 / 60,904 · a11y 0 · budget 7/7 · visual 190/0 ·
+interaction 68/68 · account 242/242 · welcome 47/47 · cross 66 renders + 33
+checks, 0 problems · live **34/34 after deploy**.
 
-## Remaining
+## Deploy proof
 
-1. Update the preserved-flow test in `tests/redirect-auth.test.mjs` (it still
-   asserts `signInWithPopup` / `popup-blocked`) and add the regression cases:
-   - redirect initiated + flag set → return → user → **no banner**
-   - return with a real redirect auth error → honest code preserved
-   - null after bounded retries → honest `redirect-result-null`
-   - persisted session with a null redirect result → **no banner**
-2. Run targeted tests, then the full gates: `npm test`, `check`, `build`,
-   `check:links`, `qa:a11y`, `qa:budget`, `qa:visual`, `qa:interaction`,
-   `qa:account`, `qa:welcome`, `qa:cross`, `qa:live`.
-3. Confirm the deployed `account-session.*.js` bundle hash matches HEAD and
-   contains the Batch 23 settled guard.
-4. Commit + push; confirm production serves the new bundle.
-5. Update `DECISION_LOG`, `MASTER_EXECUTION_STATUS`, `NEXT_SESSION_HANDOFF`,
-   `QA_AND_VERIFICATION_REPORT` (owner decisions untouched).
-6. Report: failing path + evidence, exact change, deploy proof, tests, gates,
-   and the owner's 3-step live desktop re-test.
+Production serves `_astro/account-session.Cq22lr2A.js` (200, 116,789 bytes):
+contains the restored-session fallback and `starting sign-in via redirect`, and
+contains **no** `signInWithPopup`.
+`_astro/JobsIndex.astro_astro_type_script_index_0_lang.G3ue-8xQ.js` serves 200.
+
+Commits: `577a8e6` (auth fix), `4be7e63` (docs), `fcf6742` (zero-job filter fix
++ qa:live adaptation) and the final docs commit.
+
+## Remaining (owner only)
+
+1. One real desktop Google sign-in (Chrome and/or Firefox) on the production
+   build: the returning page must show **My Profile**, keep the session after a
+   refresh, and show **no** banner. The agent did not run a real desktop OAuth
+   round trip.
+2. Job re-verification: 0 jobs are publishable on 2026-12-10 because every
+   published record is outside the 7-day review window. This is the deferred
+   owner task and was not performed.
+
+## Notes
+
+- Page count 319 → 261 and live jobs 27 → 0 are date-driven (review window), not
+  code. No content was re-verified or fabricated.
+- Owner decisions untouched: B-02 untracked, B-08 unmoderated, B-03/04/06
+  WAITING, B-05 logout retest, B-07 DEFERRED, tar deferred, mapping PROPOSAL ONLY.
