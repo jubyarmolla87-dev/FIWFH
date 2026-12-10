@@ -1,23 +1,23 @@
 # FIWFH — Master Execution Status
 
-**Updated:** 2026-12-03
+**Updated:** 2026-12-10
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `a4a49e6` (Batch 22 docs-only; Batch 23 is an auth bug fix in `src/`, committed after this audit) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
+**Branch:** `main` · **Last audited HEAD:** `ed479ab` (Batch 23 fix; Batch 24 is the redirect-primary auth change, committed after this audit) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
 
-## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21) + `tar` DEFERRAL ACCEPTED & AGENT-SIDE WORK CLOSED (Batch 22) + FALSE REDIRECT BANNER FIXED (Batch 23)
-All 82 job records re-verified across 5 evidence-backed batches (oldest-first). 28 verified jobs are live on production today; the remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
+## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21) + `tar` DEFERRAL ACCEPTED & AGENT-SIDE WORK CLOSED (Batch 22) + FALSE REDIRECT BANNER FIXED (Batch 23) + REDIRECT-PRIMARY SIGN-IN ON EVERY DEVICE (Batch 24)
+All 82 job records re-verified across 5 evidence-backed batches (oldest-first). **0 jobs are live on 2026-12-10**: every published record (latest `lastVerifiedAt` 2026-11-30) is outside the 7-day review window, so the honest publication gate hides all of them until the owner re-verifies. The remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 
-## Verified facts (re-checked 2026-12-03, Batch 23; no dependency change since Batch 22)
-- `npm test`: 242/242 (233 tracked + 9 in the untracked collector suite; Batch 23 added 6 redirect regression tests) · `npm run check`: 149 files, 0 errors/warnings/hints (re-measured in Batch 23; the earlier 158 figure was not reproducible on the current tree — the gate is 0/0/0 either way)
-- `npm run build`: 319 pages (321 in Batch 22; `singapore-food-supervisor-vienna` crossed its `2026-12-02` deadline at the 2026-12-03 rollover, removing its EN+BN pages — date-driven, not code)
-- `qa:a11y` 0 findings (319 pages) · `qa:interaction` 80/80 · `qa:visual` 190 renders, 0 problems · `qa:budget` all 7 limits inside budget · `check:links` 319 HTML / 75,448 links
-- `qa:cross` **66 renders + 33 homepage checks across Chromium, Firefox and WebKit, 0 problems**, and `qa:welcome` **49/49** — both re-run on the Batch 23 build
-- `qa:account` 256/256
-- `qa:live` against production: 34/34 (Batch 23 run)
+## Verified facts (re-checked 2026-12-10, Batch 24; no dependency change since Batch 22)
+- `npm test`: 248/248 (239 tracked + 9 in the untracked collector suite; Batch 24 added 6 redirect-primary regression tests) · `npm run check`: 149 files, 0 errors/warnings/hints (re-measured in Batch 24; the earlier 158 figure was not reproducible on the current tree — the gate is 0/0/0 either way)
+- `npm run build`: **261 pages and 0 live job pages**. This is a date-driven gate state, not code: on 2026-12-10 every published record is past its 7-day review window (`lastVerifiedAt` ≤ 2026-11-30 → review due ≤ 2026-12-07), so `isPubliclyEligible()` hides them. Re-verification is the owner's deferred task and was **not** performed.
+- `qa:a11y` 0 findings (261 pages) · `qa:interaction` **65/65** · `qa:visual` 190 renders, 0 problems · `qa:budget` all 7 limits inside budget · `check:links` 261 HTML / 60,904 links
+- `qa:cross` **66 renders + 33 homepage checks across Chromium, Firefox and WebKit, 0 problems**, and `qa:welcome` **47/47** — both re-run on the Batch 24 build. `qa:interaction` and `qa:account` report fewer checks than in the 27-job build because their job-filter/listing checks are skipped in the honest zero-job state (Batch 20 behaviour).
+- `qa:account` **242/242**
+- `qa:live` against production: 34/34 before the Batch 24 deploy (production was still the Batch 23 build)
 - `npm audit` after P5: **15 (0 critical / 1 high / 14 moderate / 0 low)** — the critical `websocket-driver` advisory is cleared; the 1 high `tar` advisory is **deferred by owner decision and accepted as residual risk** (Batch 22, `GHSA-25mm-r35j-6hgm`)
-- Production `https://fiwfh.vercel.app/` HTTP 200; `/jobs/` reports 27 live jobs, matching the local build's 27 detail pages (28 in Batch 22 — `singapore-food-supervisor-vienna` crossed its `2026-12-02` deadline)
+- Production `https://fiwfh.vercel.app/` HTTP 200; before the Batch 24 deploy `/jobs/` reported 27 live jobs. After the Batch 24 deploy the build has **0 live jobs** for a date reason: on 2026-12-10 every published record is past its 7-day review window (`singapore-food-supervisor-vienna` crossed `2026-12-02`; the rest were verified by 2026-11-30). The owner's job re-verification is the unblocking task and was **not** performed here.
 - Batch 09 release: code `84944a3`, docs `8d004a3`, Vercel Git auto-deploy; live `/regions/` serves the `<h2>` cards
 - Batch 10 code: `68cc6f1` (community copy + link gate); docs `f5f8577`, Vercel Git auto-deploy verified — live `/community/` serves all four owner invite URLs, the new moderation wording and no stale "group opens" copy; `qa:live` 34/34 after the deploy
 - Batch 11: docs + `scripts/performance-budget.mjs` + `tests/performance-budget.test.mjs` only; no `src/`, `public/` or config change, so the served HTML is identical to the Batch 10 build
@@ -122,6 +122,25 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   budget 7/7, visual 190/0, interaction 80/80, account 256/256, welcome 49/49,
   cross 0 problems, live 34/34. **Real Google redirect not retested by the agent**
   — owner verification pending.
+- **Batch 24 (owner-reported desktop defect, 2026-12-10)**: desktop Chrome and
+  Firefox still showed the false `redirect-result-null` banner after Batch 23.
+  Diagnosis, in order: (1) the live `_astro/account-session.CP6AuwVw.js` served
+  the Batch 23 settled guard, so the deploy was **not** stale; (2) `signIn()` was
+  popup-first on desktop and only fell back to redirect when the popup was
+  blocked — the failing desktop path; (3) `getRedirectResult()` can resolve
+  `null` on return while the Firebase session was restored from persistence, and
+  `completeRedirect()` treated that as a missing result. **Fix:** redirect is now
+  the primary sign-in on **every** device (`signInWithRedirect` + `markRedirect`,
+  popup-first removed); `clearRedirect()` removes the marker if the redirect
+  never starts; `completeRedirect()` falls back to `auth.currentUser` when the
+  redirect result is null but a session exists; `watchAccount()` clears a stale
+  banner as soon as a user is present. Safe diagnostics log only the method, the
+  flag state and allow-listed `auth/*` codes. 6 new regression tests; **no
+  Firebase API, dependency, credential, persistence or page change**. Gates:
+  248 tests, 261 pages (0 live jobs — date-driven review window, see above),
+  60,904 links, a11y 0, budget 7/7, visual 190/0, interaction 65/65, account
+  242/242, welcome 47/47, cross 0 problems, live 34/34 pre-deploy. **Real
+  desktop OAuth not run by the agent** — owner live check pending.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
 - Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
 
@@ -132,7 +151,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 ## Completed earlier (do not redo)
 Welcome modal, compact mobile drawer, Google sign-in + safe diagnostics, redirect retry single-owner, main navigation, EN/BN, account UI, Firestore rules, community links, visual QA, zero-job QA robustness, automation fixture.
 
-## Agent-side work — COMPLETE as of Batch 23 (2026-12-03)
+## Agent-side work — COMPLETE as of Batch 24 (2026-12-10)
 Every item the agent can build or verify from the repository is done and green.
 This is **not** a project-completion claim; what remains is listed under
 "Pending — WAITING_FOR_USER" and "Deferred" below, and it is owner-only.
@@ -155,10 +174,11 @@ This is **not** a project-completion claim; what remains is listed under
   `firebase-tools`-chain advisories are **WAITING FOR UPSTREAM**.
 - **Automation architecture**: **PROPOSAL ONLY** — nothing activated, no schedule,
   no writes, no merged workflow (`AUTOMATION_ARCHITECTURE_PROPOSAL.md`).
-- **Sign-in redirect banner**: fixed in Batch 23 — a successful redirect is no
-  longer re-read and can no longer produce a false "result not found" message.
-  A genuinely empty result and a real Firebase error still surface honestly.
-  The real Google round trip must still be confirmed by the owner.
+- **Sign-in redirect banner**: fixed in Batch 23 and hardened in Batch 24.
+  Redirect is now the primary path on every device, and a restored session is no
+  longer reported as a missing redirect result. A genuinely empty result and a
+  real Firebase error still surface honestly. The real desktop Google round trip
+  must still be confirmed by the owner.
 - **Job → occupation mapping**: **PROPOSAL ONLY** — `JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`;
   no bulk mapping applied.
 
@@ -179,7 +199,7 @@ The next action is an **owner decision**, in this order:
 2. **B-05** — whenever you next sign out and back in, report the current-build logout outcome.
 3. **B-07** — automation stays `DEFERRED`; activating it needs an explicit approval.
 
-**All agent-side work is complete as of Batch 23.** Nothing else is waiting on an
+**All agent-side work is complete as of Batch 24.** Nothing else is waiting on an
 agent. (B-02, B-08, B-10 and B-11 are resolved; the dependency P0–P5 work is done.
 The 14 moderate `firebase-tools` advisories are upstream-only and are re-checked
 when that CLI publishes a release, not by an owner decision. Phase P5 closed the
@@ -188,9 +208,13 @@ advisory (`GHSA-25mm-r35j-6hgm`) is an **owner-accepted residual risk** by
 decision B-10 / OPTION A: both consumers cap at `tar` 7.x, so clearing it needs a
 separate breaking-major decision, and the package never reaches `dist/`.)
 
-**Owner live check still owed from Batch 23:** one real Google sign-in on a phone
-after the next deploy — the success page must show **My Profile** and **no**
-"sign-in result was not found" banner. This is the only unverified part of the
-fix; the agent did not run a real OAuth round trip.
+**Owner live checks still owed:**
+1. **One desktop Google sign-in (Chrome and/or Firefox)** after the Batch 24
+   deploy — the returning page must show **My Profile**, keep the session after a
+   refresh, and show **no** "sign-in result was not found" banner. The agent did
+   not run a real desktop OAuth round trip.
+2. **Job re-verification** — 0 jobs are publishable on 2026-12-10 because every
+   published record is outside the 7-day review window. This is the deferred
+   owner task and was not performed.
 
 One-page summary: `FINAL_OWNER_DECISION_SUMMARY.md`; steps, URLs and share/secret rules: `OWNER_ACTION_RUNBOOK.md`. After any approved change, run the gates and update this file. No question unless an irreversible, paid or externally visible action is required. For any revert or job restore, follow `ROLLBACK_AND_ARCHITECTURE.md`; for weight, run `npm run qa:budget` against `PERFORMANCE_BUDGET.md`.

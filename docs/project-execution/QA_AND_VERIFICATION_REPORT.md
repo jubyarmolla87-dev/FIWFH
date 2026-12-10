@@ -1,10 +1,50 @@
 # FIWFH — QA & Verification Report
 
-**Updated:** 2026-12-03 · **Last audited HEAD:** `a4a49e6` (Batch 22 docs-only; Batch 23 is the auth fix, committed after this audit)
+**Updated:** 2026-12-10 · **Last audited HEAD:** `ed479ab` (Batch 23 fix; Batch 24 is the redirect-primary auth change, committed after this audit)
 
 | Check | Result | Note |
 |---|---|---|
-| `npm test` | PASS 242/242 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. Batch 23 added 6 redirect regression tests. 9 of the 242 live in the untracked collector suite; the committed repository runs 233 (`CLEAN_CLONE_VERIFICATION.md`: 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5`, 224 vs 233 at the Batch 16 commit, 226 vs 235 at `10a1e1e`, 227 vs 236 at `ed9bef5`) |
+| `npm test` | PASS 248/248 | Includes evidence, guides, i18n, SEO, community, budget-artifact, governance-doc and account tests. Batch 24 added 6 redirect-primary regression tests. 9 of the 248 live in the untracked collector suite; the committed repository runs 239 (`CLEAN_CLONE_VERIFICATION.md`: 216 vs 225 at `b365003`, 219 vs 228 at `b561a59`, 223 vs 232 at `c8b79e5`, 224 vs 233 at the Batch 16 commit, 226 vs 235 at `10a1e1e`, 227 vs 236 at `ed9bef5`) |
+| `npm run check` | PASS 149 files, 0 errors / 0 warnings / 0 hints | Re-measured in Batch 24; the earlier 158 figure was not reproducible on the current tree, the result is 0/0/0 either way |
+| `npm run build` | PASS 261 pages, 0 live job pages | Date-driven gate state: on 2026-12-10 every published record is past its 7-day review window. Re-verification is the owner's deferred task |
+| `check:links` | PASS 261 HTML files, 60,904 internal links | |
+| `qa:a11y` | PASS 0 findings | Per-route accessibility + SEO over all 261 pages; see `PHASE5_ACCESSIBILITY_AUDIT.md` |
+| `qa:budget` | PASS 7/7 static limits | `PERFORMANCE_BUDGET.md`; measured 30.69 MB total, median HTML 85.2 KB, JS 0.63 MB. Live LCP/CLS/INP not measured |
+| `qa:welcome` | PASS 47/47 | Re-run in Batch 24 with placeholder Firebase config; default build restored afterwards |
+| `qa:interaction` | PASS 65/65 | Theme, language drawer, nav, hero search and guide-search checks; job-filter checks skip in the honest zero-job state |
+| `qa:account` | PASS 242/242 | Signed-out account journey, no fake user; listing checks skip in the zero-job state |
+| `qa:visual` | PASS 190 renders, 0 problems | 19 page types × viewports × languages × themes |
+| `qa:cross` | PASS 66 renders + 33 homepage checks, 0 problems | Chromium, Firefox, WebKit; re-run in Batch 24 |
+| `qa:live` | PASS 34/34 | Production `https://fiwfh.vercel.app`; measured before the Batch 24 deploy, when production was still the Batch 23 build |
+
+## Batch 24 verification (2026-12-10)
+
+Batch 24 fixes the desktop (Chrome/Firefox) false
+`redirect-result-null` banner that survived Batch 23.
+
+- **Deploy check:** the live `_astro/account-session.CP6AuwVw.js` contained the
+  Batch 23 settled guard (`redirectSucceeded`/`isSettled`), so production was not
+  stale. The failure is a real flow issue.
+- **Root cause:** desktop was popup-first and fell back to redirect when the
+  popup was blocked; and a restored Firebase session could carry a `null`
+  `getRedirectResult()`, which `completeRedirect()` treated as a missing result.
+- **Fix:** redirect is the primary sign-in on every device; the popup-first
+  branch is removed; a null redirect result with a restored session is treated as
+  a success; a stale banner is cleared when a user appears; the redirect marker
+  is removed if the redirect never starts. Safe diagnostics log the method, flag
+  state and allow-listed `auth/*` codes only.
+- **Tests:** 6 new cases in `tests/redirect-auth.test.mjs` plus the
+  redirect-primary assertions in `tests/auth-diagnostics.test.mjs` and
+  `tests/welcome.test.mjs`. Fake outcomes only; no Firebase call.
+- **Gates:** check 149 files 0/0/0 · tests 248/248 · build 261 pages · links 261
+  / 60,904 · a11y 0 · budget 7/7 · visual 190/0 · interaction 65/65 · account
+  242/242 · welcome 47/47 · cross 66 renders + 33 checks, 0 problems · live 34/34
+  before deploy.
+- **Date-driven content state:** 0 jobs are publishable on 2026-12-10 because
+  every published record is outside the 7-day review window. This is not a code
+  change and re-verification was not performed.
+- **Not verified by the agent:** a real desktop OAuth round trip. The owner must
+  confirm one desktop sign-in shows **My Profile** with no banner.
 | `npm run check` | PASS 149 files, 0 errors / 0 warnings / 0 hints | Re-measured in Batch 23; the earlier 158 figure was not reproducible on the current tree, the result is 0/0/0 either way |
 | `npm run build` | PASS 319 pages | Date-based job and occupation gates preserved; the 321 → 319 drop is the `singapore-food-supervisor-vienna` `2026-12-02` deadline |
 | `check:links` | PASS 319 HTML files, 75,448 internal links | |
@@ -132,8 +172,8 @@ still at 7.5.23.
   security certification.
 
 ## Live content state
-- 27 verified jobs live today; remaining records EXPIRED or NEEDS_REVIEW and intentionally hidden. The Batch 09 figure of 29 dropped to 28 when `chile-sap-specialist-glencore` reached its `2026-11-30` deadline, then to 27 when `singapore-food-supervisor-vienna` reached `2026-12-02`; production `/jobs/` and the local build agree.
-- Page count fell 323 → 321 → 319 for the same reason (each expired job removes its EN + BN detail pages). Both drops are reproducible from the content dates, so no code change caused them.
+- **0 verified jobs are live on 2026-12-10.** Every published record (latest `lastVerifiedAt` 2026-11-30) is outside the 7-day review window, so `isPubliclyEligible()` hides all of them. The Batch 09 figure of 29 fell to 28, then 27, then 0 for date reasons only (deadlines plus the review window). Re-verification is the owner's deferred task and was not performed.
+- Page count fell 323 → 321 → 319 → 261 for the same reason (each hidden job removes its EN + BN detail pages). Every drop is reproducible from the content dates, so no code change caused them.
 - Sitemap 308 URLs at the Batch 09 launch audit; `/profile/` and `/dashboard/` excluded; all EN/BN public routes 200.
 - JobPosting JSON-LD present with correct canonical; `directApply` honest (application goes to the original source).
 
