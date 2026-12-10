@@ -7,7 +7,7 @@
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
 > **Historical baseline:** 14 November 2026, against `main` after PR #7 (merge `5554816`). Older counts and deployment details below are historical and were true for that release only.
 >
-> **Current state (2026-11-21):** the account/Firestore/GA4/community release was committed as `08879c8` and deployed to `https://fiwfh.vercel.app` (Ready); the release record is `docs/RELEASE_2026_11_21_FINAL_REPORT.md`. A **new, uncommitted local pass** turns `/profile/` into an Account Hub, makes the header auth-aware, removes dark mode entirely, restores the mobile search icon and adds the fourth official community link. See `PROJECT_STATUS.md` for current counts. Do not treat the historical dark-mode notes below as current.
+> **Historical state (2026-11-21):** the account/Firestore/GA4/community release was committed as `08879c8` and deployed to `https://fiwfh.vercel.app` (Ready); its report is `docs/RELEASE_2026_11_21_FINAL_REPORT.md`. The local pass described in that report is no longer uncommitted. **Current project state is maintained in `docs/project-execution/MASTER_EXECUTION_STATUS.md` and the dated checkpoint in `docs/project-execution/NEXT_SESSION_HANDOFF.md`** (Batch 25 live proof commit `109b19a`; code `ba443f1`). Do not treat the historical dark-mode notes or old QA counts below as current.
 
 ---
 
@@ -77,7 +77,7 @@ npm run verify:sources  # re-open every published job's source URL
 npm run preview      # serve dist/
 ```
 
-### Last verified run (`main` after PR #7, 14 November 2026)
+### Historical verified run (`main` after PR #7, 14 November 2026 — superseded; current status is in `MASTER_EXECUTION_STATUS.md`)
 
 | Check | Result |
 |---|---|
@@ -90,7 +90,7 @@ npm run preview      # serve dist/
 | `npm run qa:cross` | **66 renders + 33 homepage checks** in Chromium, Firefox and WebKit, 0 problems |
 | `npm run qa:live` | **32 / 32 checks** against `https://fiwfh.vercel.app` after the 3.3.0 deploy (`6fe569c`); **not re-run for 3.3.1 because that build is not deployed** |
 | Production spot-check | 15 captures (home 1920/1440/390/375/360, bn, dark, country, route, category, real job, jobs, guides, community), 0 problems |
-| Google sign-in | Both build states verified locally; **real OAuth untested** (no Firebase project yet) |
+| Google sign-in | At this historical 2026-11-14 snapshot, both build states were verified locally; real OAuth had not run because no Firebase project was then configured. Current Batch 25 owner-reported device results are in `MASTER_EXECUTION_STATUS.md`. |
 
 These are recorded results, not a guarantee for the current working tree. Re-run
 them after any change.
@@ -545,11 +545,12 @@ Still unverified or unfinished:
 - **Only three vacancies are mapped to a route** (the real Canada jobs, on
   `canada-tfwp`). The Japan, Germany, Korea and UK route pages show eligibility,
   permit, steps and sources but an honest "no verified vacancy is open" panel.
-- **Google sign-in is implemented but not production-tested.** No Firebase
-  project exists, so the popup round trip has never run against Google. Both
-  build states are verified locally (disabled button + no SDK request when
-  unconfigured; config JSON + enabled button when configured). Owner checklist:
-  `docs/AUTH_SETUP.md`.
+- **Historical limitation (written before Firebase was configured):** the earlier
+  popup round trip had not run against Google. Current auth deployment and
+  owner-reported Batch 25 desktop/Android results are recorded in
+  `docs/project-execution/MASTER_EXECUTION_STATUS.md`; Android still reports
+  `redirect-result-null`, the owner is handling that fix separately, and B-05
+  current-build logout retest remains open. Setup details: `docs/AUTH_SETUP.md`.
 - **The hero shows one traveller, not two.** Image generation was unavailable (no
   credits), so the owner-supplied AI composite is reused. This is the one known
   visual-fidelity gap against the reference design.
