@@ -46,7 +46,6 @@ test('with no build-time variables the page reports "not configured"', () => {
   assert.deepEqual([...MISSING_FIREBASE_KEYS].sort(), [
     'PUBLIC_FIREBASE_API_KEY',
     'PUBLIC_FIREBASE_APP_ID',
-    'PUBLIC_FIREBASE_AUTH_DOMAIN',
     'PUBLIC_FIREBASE_PROJECT_ID',
   ]);
 });
@@ -55,7 +54,6 @@ test('.env.example documents the Firebase variables with empty placeholders', ()
   const env = read('.env.example');
   for (const key of [
     'PUBLIC_FIREBASE_API_KEY',
-    'PUBLIC_FIREBASE_AUTH_DOMAIN',
     'PUBLIC_FIREBASE_PROJECT_ID',
     'PUBLIC_FIREBASE_APP_ID',
   ]) {
@@ -121,7 +119,7 @@ test('the profile page never simulates a signed-in state', () => {
   assert.match(profile, /disabled=\{!FIREBASE_CONFIGURED\}/);
   assert.match(profile, /auth\.unconfiguredText/);
   // Config is emitted once by the shared layout, so no page can duplicate the
-  // element id. It is only emitted when all four values exist.
+  // element id. It is only emitted when all three required identifiers exist.
   const layout = read('src/layouts/MainLayout.astro');
   assert.match(layout, /<AccountBootstrap lang=\{lang\} \/>/);
   assert.equal((layout.match(/<AccountBootstrap/g) ?? []).length, 1);
@@ -152,7 +150,28 @@ test('CSP allows the Firebase and Google origins the popup flow needs', () => {
   assert.match(csp, /img-src[^;]*googleusercontent\.com/);
 });
 
-test('COOP is relaxed exactly enough for signInWithPopup', () => {
+test('Vercel serves Firebase auth handlers on the site domain and preserves existing routing', () => {
+  const vercel = JSON.parse(read('vercel.json'));
+  assert.ok(vercel.rewrites.some((rule) =>
+    rule.source === '/__/auth/(.*)' &&
+    rule.destination === 'https://fiwfh-e4486.firebaseapp.com/__/auth/$1',
+  ));
+  assert.deepEqual(vercel.redirects, [
+    { source: '/en', destination: '/', permanent: true },
+    { source: '/en/(.*)', destination: '/$1', permanent: true },
+  ]);
+  assert.ok(vercel.headers.some((rule) => rule.source === '/(.*)'));
+});
+
+test("Firebase authDomain is derived from the site's public host", () => {
+  const config = read('src/lib/firebase-config.ts');
+  assert.match(config, /const siteUrl = read\('PUBLIC_SITE_URL'\) \|\| 'https:\/\/fiwfh\.vercel\.app'/);
+  assert.match(config, /const siteAuthDomain = new URL\(siteUrl\)\.hostname/);
+  assert.match(config, /authDomain: siteAuthDomain/);
+  assert.doesNotMatch(config, /authDomain: read\('PUBLIC_FIREBASE_AUTH_DOMAIN'\)/);
+});
+
+test('COOP retains the existing same-origin-allow-popups policy', () => {
   const vercel = JSON.parse(read('vercel.json'));
   const headers = vercel.headers.find((h) => h.source === '/(.*)').headers;
   const coop = headers.find((h) => h.key === 'Cross-Origin-Opener-Policy').value;

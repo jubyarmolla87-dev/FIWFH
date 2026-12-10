@@ -16,9 +16,9 @@ never downloaded. That is deliberate — a dead button is better than a fake one
 | Piece | Where | Notes |
 | --- | --- | --- |
 | Public config reader | `src/lib/firebase-config.ts` | Reads `PUBLIC_FIREBASE_*` at build time, exposes `FIREBASE_CONFIG` / `FIREBASE_CONFIGURED` / `MISSING_FIREBASE_KEYS`. |
-| Browser auth module | `src/lib/auth-client.ts` | `initializeApp` + `getAuth`, `GoogleAuthProvider`, popup → redirect fallback, `browserLocalPersistence`, error codes, `updateProfile` for the display name. |
+| Browser auth module | `src/lib/auth-client.ts` | `initializeApp` + `getAuth`, `GoogleAuthProvider`, redirect flow, `browserLocalPersistence`, error codes, `updateProfile` for the display name. |
 | Profile page | `src/views/Profile.astro` | Three honest states (signed out / signed in / unconfigured), scoped styles, the client script. |
-| Transport rules | `vercel.json` | CSP allows the Firebase auth endpoints and the Google frame; COOP is `same-origin-allow-popups`. |
+| Transport rules | `vercel.json` | `/__/auth/*` is proxied to the Firebase project on the site's own domain; CSP allows Firebase auth endpoints and the Google frame. |
 | Variables template | `.env.example` | Placeholder names only, all empty. |
 | Guard tests | `tests/auth.test.mjs` | Fails the build if a second provider, Supabase, or a fake signed-in state is introduced. |
 
@@ -49,11 +49,11 @@ no other page pays for it. The emitted chunk is about 158 kB (32.5 kB gzip).
 1. **Project settings (gear) → General → Your apps → Web (`</>`)**.
 2. Register the app with a nickname such as `fiwfh-web`. Do **not** tick
    Firebase Hosting — the site is deployed on Vercel.
-3. Copy the `firebaseConfig` object. The four values the site needs are:
+3. Copy the `firebaseConfig` object. The site uses three Firebase identifiers; `authDomain` is set to the site's host so the redirect handler is same-origin:
 
 ```
 apiKey            → PUBLIC_FIREBASE_API_KEY
-authDomain        → PUBLIC_FIREBASE_AUTH_DOMAIN
+authDomain        → site host (`fiwfh.vercel.app` in production)
 projectId         → PUBLIC_FIREBASE_PROJECT_ID
 appId             → PUBLIC_FIREBASE_APP_ID
 ```
@@ -72,7 +72,7 @@ present.
 **Authentication → Settings → Authorized domains** must list:
 
 - `localhost` — present by default; needed for local development.
-- `fiwfh.vercel.app` — production.
+- `fiwfh.vercel.app` — production and the same-domain Firebase auth handler (`/__/auth/*` is proxied to the Firebase project).
 - Any custom domain, once it is connected.
 - Every Vercel **preview** domain you intend to test on. Preview URLs change per
   deployment (`fiwfh-<hash>-<team>.vercel.app`), so either add the specific ones
@@ -85,16 +85,18 @@ profile page reports with the exact instruction to add it.
 
 ### Vercel (production and preview)
 
-**Project → Settings → Environment Variables**, add the four values for the
-Production (and Preview, if wanted) environment, then **redeploy**. Astro inlines
-`PUBLIC_*` variables at build time, so an existing deployment does not pick them
-up without a new build.
+**Project → Settings → Environment Variables**, add the three required values
+(`PUBLIC_FIREBASE_API_KEY`, `PUBLIC_FIREBASE_PROJECT_ID`, and
+`PUBLIC_FIREBASE_APP_ID`) for the Production (and Preview, if wanted) environment,
+then **redeploy**. `authDomain` is derived from `PUBLIC_SITE_URL`; no
+`PUBLIC_FIREBASE_AUTH_DOMAIN` variable is used. Astro inlines `PUBLIC_*` variables
+at build time, so an existing deployment does not pick them up without a new build.
 
 ### Local development
 
 ```powershell
 Copy-Item .env.example .env
-# then edit .env and fill the four PUBLIC_FIREBASE_* lines
+# then edit .env and fill the three required PUBLIC_FIREBASE_* values
 npm run dev
 ```
 

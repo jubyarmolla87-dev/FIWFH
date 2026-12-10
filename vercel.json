@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/__/auth/(.*)",
+      "destination": "https://fiwfh-e4486.firebaseapp.com/__/auth/$1"
+    }
+  ],
   "redirects": [
     {
       "source": "/en",

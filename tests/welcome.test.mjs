@@ -113,10 +113,10 @@ test('auth controller uses the redirect flow and completes redirect results', ()
   assert.match(auth, /signInWithRedirect\(auth, provider\)/);
   assert.match(auth, /getRedirectResult\(auth\)/);
   assert.match(auth, /markRedirect\(\)/);
-  // Desktop browsers may complete the sign-in but return a null redirect
-  // result; Firebase auth state is authoritative for that case.
+  // A null redirect result waits for Firebase's restored auth state.
   assert.match(auth, /auth\.currentUser/);
-  assert.match(auth, /redirect result was null but a persisted session exists/);
+  assert.match(auth, /auth\.authStateReady\(\)/);
+  assert.match(auth, /redirect result or restored session found/);
   assert.equal(/console\.(log|error)\(.*(uid|email|token)/i.test(auth), false, 'no sensitive logging');
 });
 

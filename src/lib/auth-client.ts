@@ -142,6 +142,19 @@ function toProfile(user: User): AuthProfile {
   };
 }
 
+/** Resolve the redirect response, then wait for Firebase's persisted auth state
+ * before treating a null result as signed out. This is important when the SDK
+ * restores its browser-local session just after getRedirectResult() returns. */
+export async function resolveRedirectUser(
+  getResult: () => Promise<{ user: User } | null>,
+  auth: Pick<Auth, 'authStateReady' | 'currentUser'>,
+): Promise<User | null> {
+  const result = await getResult();
+  if (result?.user) return result.user;
+  await auth.authStateReady();
+  return auth.currentUser;
+}
+
 function mapError(error: unknown): AuthErrorCode {
   const code = (error as { code?: string } | null)?.code ?? '';
   switch (code) {
@@ -234,18 +247,10 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
 
     async completeRedirect() {
       try {
-        const result = await getRedirectResult(auth);
-        if (result?.user) {
-          console.info('[fiwfh-auth] redirect result found');
-          return toProfile(result.user);
-        }
-        /* Some desktop browsers (Chrome/Firefox with third-party storage
-           partitioning) complete the sign-in but cannot hand the redirect
-           result back through the cross-origin iframe. Firebase Auth state is
-           authoritative, so a restored session is still a successful sign-in. */
-        if (auth.currentUser) {
-          console.info('[fiwfh-auth] redirect result was null but a persisted session exists');
-          return toProfile(auth.currentUser);
+        const user = await resolveRedirectUser(() => getRedirectResult(auth), auth);
+        if (user) {
+          console.info('[fiwfh-auth] redirect result or restored session found');
+          return toProfile(user);
         }
         console.info('[fiwfh-auth] redirect result was null and no session was restored');
         return null;

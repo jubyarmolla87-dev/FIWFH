@@ -13,6 +13,7 @@ import path from 'node:path';
 
 import { singleFlight } from '../src/lib/single-flight.ts';
 import { createRedirectCompletion } from '../src/lib/account-session.ts';
+import { resolveRedirectUser } from '../src/lib/auth-client.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
@@ -290,14 +291,37 @@ test('a desktop redirect that never completes still reports the honest message',
   assert.equal(h.failures[0].code, 'redirect-result-null');
 });
 
-test('a null redirect result with a persisted session is not reported as an error', () => {
+test('null redirect result waits for authStateReady and restored session succeeds without a banner', async () => {
+  const user = { uid: 'restored-after-ready' };
+  let readyCalls = 0;
+  const auth = {
+    currentUser: null,
+    async authStateReady() {
+      readyCalls += 1;
+      auth.currentUser = user;
+    },
+  };
+  const failures = [];
+  const completion = createRedirectCompletion({
+    consume: async () => {
+      const restored = await resolveRedirectUser(async () => null, auth);
+      return { user: restored ? { uid: restored.uid } : null, error: null };
+    },
+    clearPending: () => {},
+    fail: (diagnostic) => failures.push(diagnostic),
+    delay: async () => {},
+  });
+
+  const outcome = await completion.retry();
+  assert.deepEqual(outcome, { user: { uid: 'restored-after-ready' }, error: null });
+  assert.equal(readyCalls, 1, 'null result waits for Firebase state restoration');
+  assert.equal(completion.isSettled(), true);
+  assert.deepEqual(failures, [], 'restored session must not publish the missing-result banner');
+
   const client = read('src/lib/auth-client.ts');
   const complete = client.match(/async completeRedirect\(\) \{[\s\S]*?\n    \},/);
   assert.ok(complete, 'completeRedirect missing');
-  assert.match(complete[0], /const result = await getRedirectResult\(auth\)/);
-  assert.match(complete[0], /if \(result\?\.user\)/);
-  assert.match(complete[0], /if \(auth\.currentUser\)/);
-  assert.match(complete[0], /toProfile\(auth\.currentUser\)/);
+  assert.match(complete[0], /resolveRedirectUser\(\(\) => getRedirectResult\(auth\), auth\)/);
 });
 
 test('a restored session clears a stale redirect banner', () => {

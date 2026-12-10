@@ -303,11 +303,13 @@ instead of trusting them.
   on Cloudflare Pages. Keep both, edit the one for the host in use.
 - The CSP still contains `'unsafe-inline'`. Never describe the site as
   security-certified.
-- Google sign-in needs four `PUBLIC_FIREBASE_*` variables (`API_KEY`,
-  `AUTH_DOMAIN`, `PROJECT_ID`, `APP_ID`). Astro inlines `PUBLIC_*` at build time,
-  so adding them in Vercel requires a **redeploy**. They are public identifiers,
-  not secrets; a service-account key must never be added. Missing variables are
-  not fatal: the build warns once and `/profile/` renders a disabled button.
+- Google sign-in needs three `PUBLIC_FIREBASE_*` variables (`API_KEY`,
+  `PROJECT_ID`, `APP_ID`). `authDomain` is derived from `PUBLIC_SITE_URL` (the
+  production host is `fiwfh.vercel.app`) and `/__/auth/*` is proxied to the
+  Firebase project by `vercel.json`. Astro inlines `PUBLIC_*` at build time, so
+  changing them in Vercel requires a **redeploy**. These are public identifiers,
+  not secrets; a service-account key must never be added. Missing required values
+  are not fatal: the build warns once and `/profile/` renders a disabled button.
   Checklist: `docs/AUTH_SETUP.md`.
 
 ## Features that are easy to break
@@ -380,8 +382,10 @@ architecture, the public URLs or the Google-only sign-in policy.
 
 - **Auth stays Google-only.** `src/lib/auth-client.ts` is dynamically imported by
   `/profile/` and the account pages. Public config is emitted by
-  `src/components/AccountBootstrap.astro` only when all four `PUBLIC_FIREBASE_*`
-  values exist; no service-account key or private secret belongs in `src/`.
+  `src/components/AccountBootstrap.astro` only when the Firebase API key, project
+  ID and app ID exist; `authDomain` is derived from `PUBLIC_SITE_URL`, and Vercel
+  proxies `/__/auth/*` to the Firebase project. No service-account key or private
+  secret belongs in `src/`.
 - **Per-user data interface.** `src/lib/user-store.ts` is the only place that
   reads or writes user records. `LocalUserStore` is active by default
   (`fiwfh_user_<uid>`, browser-local, no cross-device claim); `FirestoreUserStore`

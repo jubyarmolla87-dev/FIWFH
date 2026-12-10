@@ -35,17 +35,24 @@ const env = (import.meta.env as unknown as Record<string, string | undefined> | 
 
 const read = (name: string): string => (env[name] ?? '').trim();
 
+/* Firebase's redirect handler must be served on the same site origin to avoid
+   cross-domain storage partitioning. Derive its host from the public site URL;
+   the Firebase project remains the upstream behind Vercel's /__/auth rewrites. */
+const siteUrl = read('PUBLIC_SITE_URL') || 'https://fiwfh.vercel.app';
+const siteAuthDomain = new URL(siteUrl).hostname;
+
 const config: FirebaseWebConfig = {
   apiKey: read('PUBLIC_FIREBASE_API_KEY'),
-  authDomain: read('PUBLIC_FIREBASE_AUTH_DOMAIN'),
+  authDomain: siteAuthDomain,
   projectId: read('PUBLIC_FIREBASE_PROJECT_ID'),
   appId: read('PUBLIC_FIREBASE_APP_ID'),
   messagingSenderId: read('PUBLIC_FIREBASE_MESSAGING_SENDER_ID') || undefined,
   storageBucket: read('PUBLIC_FIREBASE_STORAGE_BUCKET') || undefined,
 };
 
-/** The four values Google sign-in cannot work without. */
-const REQUIRED = ['apiKey', 'authDomain', 'projectId', 'appId'] as const;
+/** Firebase web identifiers required before the SDK can be loaded. The auth
+ * domain is the site's host, not a Firebase environment variable. */
+const REQUIRED = ['apiKey', 'projectId', 'appId'] as const;
 
 /** Names (not values) of the variables still missing, for the honest notice. */
 export const MISSING_FIREBASE_KEYS: string[] = REQUIRED.filter((key) => !config[key]).map(
