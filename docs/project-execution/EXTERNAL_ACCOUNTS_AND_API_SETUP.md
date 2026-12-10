@@ -7,7 +7,7 @@
 |---|---|---|---|
 | Vercel | Production hosting | ACTIVE | `fiwfh.vercel.app` HTTP 200 |
 | Firebase project `fiwfh-e4486` | Google Auth + Firestore | ACTIVE | Real Android sign-in verified 2026-11-29 |
-| GA4 `G-MH119HFP8F` | Analytics | IMPLEMENTED | Realtime/event review pending (owner access) |
+| GA4 `G-MH19HFP8FF` | Analytics | IMPLEMENTED | Realtime/event review pending (owner access) |
 | Greenhouse public board API | Read-only job discovery dry run | VERIFIED 2026-11-20 | HTTP 200, no credentials needed |
 
 ## Not configured — owner action would be required

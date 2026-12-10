@@ -45,7 +45,7 @@ and rotate it in Vercel if it is ever shared.
 auth domain, project id, app id) and the GA4 measurement ID are compiled into the
 page on purpose. A Firebase web API key identifies a project; it does not grant
 data access — Firestore rules and Google's OAuth flow do. The GA4 id
-`G-MH119HFP8F` is public.
+`G-MH19HFP8FF` is public.
 
 **Owner check that code cannot perform:** confirm in Google Cloud Console that the
 Firebase web API key is restricted to the production HTTP referrers and to the

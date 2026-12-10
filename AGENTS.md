@@ -508,7 +508,7 @@ architecture, the public URLs or the Google-only sign-in policy.
   (project `fiwfh-e4486`, `(default)` database); rules were published 2026-11-21.
 - `docs/ACCOUNT_OWNER_VISIBILITY.md` — where registered users and their
   Firestore document (`users/{uid}`) appear in the Firebase Console.
-- `docs/GA4_SETUP.md` — GA4 property `G-MH119HFP8F`, single `gtag.js` tag in
+- `docs/GA4_SETUP.md` — GA4 property `G-MH19HFP8FF`, single `gtag.js` tag in
   `MainLayout`, private-page exclusion, privacy defaults and owner verification.
   Analytics is off in preview builds; no consent banner was added.
 - `docs/TECHNICAL_LIMITATIONS.md` — the standing gaps (hero image, country

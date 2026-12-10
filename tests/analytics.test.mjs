@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (file) => readFileSync(file, 'utf8');
-const ID = 'G-MH119HFP8F';
+const ID = 'G-MH19HFP8FF';
 
 test('the measurement ID is configured once in the central site config', () => {
   const site = read('src/data/site.ts');

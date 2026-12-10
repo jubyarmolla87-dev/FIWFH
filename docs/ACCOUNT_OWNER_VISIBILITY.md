@@ -67,7 +67,7 @@ Rules were compiled and published on 2026-11-21 (see
 
 ## 4. Website analytics
 
-- **Google Analytics 4 is configured** with measurement ID `G-MH119HFP8F`, but
+- **Google Analytics 4 is configured** with measurement ID `G-MH19HFP8FF`, but
   the tag is deliberately excluded from every private account page. See
   `docs/GA4_SETUP.md`.
 - The site also has an *optional* Cloudflare Web Analytics beacon

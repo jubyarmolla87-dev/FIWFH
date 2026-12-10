@@ -178,7 +178,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>যোগাযোগ বা রিপোর্ট করতে আপনি হয় ইমেইল করতে পারেন, নয়তো ফর্ম ব্যবহার করতে পারেন। ফর্মটি তৃতীয় পক্ষের সেবা (যেমন Google Forms) দিয়ে পরিচালিত হতে পারে। সেক্ষেত্রে আপনার দেওয়া তথ্য সেই সেবা প্রদানকারীর নিজস্ব প্রাইভেসি নীতির অধীনে সংরক্ষিত হয়। ফর্মে অপ্রয়োজনীয় ব্যক্তিগত তথ্য দেবেন না।</p>
 
 <h2>৪. বিশ্লেষণ (analytics)</h2>
-<p>সাইটটি কতজন ব্যবহার করছেন তা বোঝার জন্য আমরা Google Analytics 4 (G-MH119HFP8F) ব্যবহার করি। ট্যাগটি শুধু পাবলিক পেজে একবার লোড হয়; প্রোফাইল, ড্যাশবোর্ড, সংরক্ষিত চাকরি, পছন্দ, অ্যালার্ট ও ক্যারিয়ার প্রস্তুতির মতো ব্যক্তিগত পেজে এটি লোড হয় না। আমরা GA4-এ সংরক্ষণ (storage) বন্ধ রেখেছি, Google সিগন্যাল ও বিজ্ঞাপন-ব্যক্তিগতকরণ সিগন্যাল পাঠাই না, এবং কোনো ইমেইল, নাম, UID, অ্যাকাউন্ট তথ্য বা ফর্মের তথ্য পাঠাই না। কোনো কাস্টম ইভেন্ট বা কনভার্জন ট্র্যাকিং সেট করা নেই। ঐচ্ছিক কুকি-মুক্ত Cloudflare Web Analytics beacon-ও থাকতে পারে; সেটিও শুধু ট্র্যাফিক পরিমাপ করে।</p>
+<p>সাইটটি কতজন ব্যবহার করছেন তা বোঝার জন্য আমরা Google Analytics 4 (G-MH19HFP8FF) ব্যবহার করি। ট্যাগটি শুধু পাবলিক পেজে একবার লোড হয়; প্রোফাইল, ড্যাশবোর্ড, সংরক্ষিত চাকরি, পছন্দ, অ্যালার্ট ও ক্যারিয়ার প্রস্তুতির মতো ব্যক্তিগত পেজে এটি লোড হয় না। আমরা GA4-এ সংরক্ষণ (storage) বন্ধ রেখেছি, Google সিগন্যাল ও বিজ্ঞাপন-ব্যক্তিগতকরণ সিগন্যাল পাঠাই না, এবং কোনো ইমেইল, নাম, UID, অ্যাকাউন্ট তথ্য বা ফর্মের তথ্য পাঠাই না। কোনো কাস্টম ইভেন্ট বা কনভার্জন ট্র্যাকিং সেট করা নেই। ঐচ্ছিক কুকি-মুক্ত Cloudflare Web Analytics beacon-ও থাকতে পারে; সেটিও শুধু ট্র্যাফিক পরিমাপ করে।</p>
 
 <h2>৫. বাহ্যিক লিংক</h2>
 <p>চাকরির “আবেদন করুন” বাটনে ক্লিক করলে আপনি মূল সোর্সের ওয়েবসাইটে চলে যাবেন। সেখানে আপনার তথ্য কীভাবে ব্যবহৃত হয়, তা সেই সাইটের নীতিতে নির্ধারিত। আমরা সেই তথ্য পাই না।</p>
@@ -216,7 +216,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>You can contact us by email or by using a form. The form may be hosted by a third-party service (for example Google Forms). In that case the information you submit is stored under that provider’s own privacy policy. Do not submit unnecessary personal information.</p>
 
 <h2>4. Analytics</h2>
-<p>We use Google Analytics 4 (G-MH119HFP8F) to understand how many people use the site. The tag loads once on public pages only; it is never loaded on private account pages (profile, dashboard, saved jobs, favourites, preferences, alerts and career readiness). Storage is disabled, Google signals and ad-personalisation signals are off, and we send no email address, name, Firebase UID, account data or form input. No custom events or conversion tracking are configured. An optional cookie-free Cloudflare Web Analytics beacon may also be present; it measures traffic only.</p>
+<p>We use Google Analytics 4 (G-MH19HFP8FF) to understand how many people use the site. The tag loads once on public pages only; it is never loaded on private account pages (profile, dashboard, saved jobs, favourites, preferences, alerts and career readiness). Storage is disabled, Google signals and ad-personalisation signals are off, and we send no email address, name, Firebase UID, account data or form input. No custom events or conversion tracking are configured. An optional cookie-free Cloudflare Web Analytics beacon may also be present; it measures traffic only.</p>
 
 <h2>5. External links</h2>
 <p>Clicking “Apply at original source” takes you to another website. How your information is handled there is governed by that site’s policy. We do not receive it.</p>

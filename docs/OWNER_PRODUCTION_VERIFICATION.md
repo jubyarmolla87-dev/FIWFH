@@ -40,7 +40,7 @@ renders + 33 checks / 0 problems · `qa:analytics` 40/40.
     **Firestore Database → Data → `(default)` → `users` → your UID**. Confirm
     fields `uid`, `savedJobs`, `favoriteJobs`, `preferences`, `career`,
     `notifications`, `updatedAt`, and that no other UID's data is visible.
-11. **GA4 Realtime** — GA4 property for `G-MH119HFP8F` → **Admin → Data Streams**
+11. **GA4 Realtime** — GA4 property for `G-MH19HFP8FF` → **Admin → Data Streams**
     (web stream `fiwfh.vercel.app`), then **Realtime/DebugView**. Open a few
     public pages and confirm `page_view` events arrive. Allow several minutes.
     Confirm **no** GA4 request on signed-in private account pages.

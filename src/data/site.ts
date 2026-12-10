@@ -37,7 +37,7 @@ export const SITE = {
   reportFormUrl: env.PUBLIC_REPORT_FORM_URL ?? '',
   analyticsToken: env.PUBLIC_CF_ANALYTICS_TOKEN ?? '',
   /** Public GA4 measurement ID (not a secret). */
-  ga4MeasurementId: env.PUBLIC_GA4_MEASUREMENT_ID ?? 'G-MH119HFP8F',
+  ga4MeasurementId: env.PUBLIC_GA4_MEASUREMENT_ID ?? 'G-MH19HFP8FF',
 
   locale: 'bn-BD',
   timezone: 'Asia/Dhaka',

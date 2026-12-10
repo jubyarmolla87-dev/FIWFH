@@ -250,12 +250,12 @@ no page displays another user's data. Record the outcome in
 
 ## 6. B-06 — GA4 realtime and privacy
 
-**Why it matters.** One `gtag.js` tag (`G-MH119HFP8F`) ships on public pages and is
+**Why it matters.** One `gtag.js` tag (`G-MH19HFP8FF`) ships on public pages and is
 excluded from private account pages. Nobody has yet looked at Realtime to confirm
 the tag fires and that private routes stay out. Until then the analytics claim is
 "deployed", not "verified".
 
-**Where.** `https://analytics.google.com/` → property `G-MH119HFP8F` → Reports →
+**Where.** `https://analytics.google.com/` → property `G-MH19HFP8FF` → Reports →
 **Realtime**.
 
 **Steps**

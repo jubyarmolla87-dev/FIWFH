@@ -1,12 +1,12 @@
 # Google Analytics 4 — FIWFH
 
 **Status:** repository integration complete; not deployed by this work.
-**Property / Measurement ID:** `G-MH119HFP8F`. This is a public identifier, not a secret.
+**Property / Measurement ID:** `G-MH19HFP8FF`. This is a public identifier, not a secret.
 
 ## 1. What was integrated
 
 - The official **Google tag (`gtag.js`)** from
-  `https://www.googletagmanager.com/gtag/js?id=G-MH119HFP8F`.
+  `https://www.googletagmanager.com/gtag/js?id=G-MH19HFP8FF`.
 - A single component `src/components/Analytics.astro`, included once in
   `src/layouts/MainLayout.astro` `<head>`, so every rendered page gets exactly
   one tag. No other GA4 tag or gtag snippet exists in the repository.
@@ -84,10 +84,10 @@ build**. It does **not** prove production Realtime reporting.
 
 1. Review and deploy this code (deployment is not performed by this work).
    `PUBLIC_GA4_MEASUREMENT_ID` is optional: the repository default is already
-   `G-MH119HFP8F`. No new Vercel variable is required.
+   `G-MH19HFP8FF`. No new Vercel variable is required.
 2. Open `https://fiwfh.vercel.app/` and `/bn/` in a browser with the Network
    panel open; confirm one request to
-   `https://www.googletagmanager.com/gtag/js?id=G-MH119HFP8F` and a request to
+   `https://www.googletagmanager.com/gtag/js?id=G-MH19HFP8FF` and a request to
    `www.google-analytics.com` (or a regional endpoint).
 3. Confirm no GA4 request on `/profile/`, `/dashboard/`, `/saved-jobs/` etc.
    while signed in.
