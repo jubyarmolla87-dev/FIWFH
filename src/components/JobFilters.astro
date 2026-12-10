@@ -1,7 +1,6 @@
 ---
 import type { Lang } from '../data/site';
-import { t, jobTypeLabel } from '../i18n/ui';
-import { REGIONS } from '../data/regions';
+import { t } from '../i18n/ui';
 import { COUNTRIES } from '../data/countries';
 import { SECTORS } from '../data/sectors';
 import { LANGUAGES } from '../data/languages';
@@ -9,26 +8,23 @@ import { languageName } from '../utils/languages';
 
 interface Props {
   lang: Lang;
-  /** Currencies actually present in the current job set. */
-  currencies: string[];
   /** Only offer filter values that a published job really carries. */
-  internationalValues: string[];
-  bangladeshValues: string[];
-  visaValues: string[];
   experienceValues: string[];
 }
-const { lang, currencies, internationalValues, bangladeshValues, visaValues, experienceValues } = Astro.props;
+const { lang, experienceValues } = Astro.props;
 
-const regionName = (id: string) => {
-  const r = REGIONS.find((x) => x.id === id);
-  return r ? (lang === 'en' ? r.nameEn : r.nameBn) : id;
-};
 const countryName = (c: (typeof COUNTRIES)[number]) => (lang === 'en' ? c.nameEn : c.nameBn);
 const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : s.nameBn);
-
-const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
 ---
 
+<!--
+  Four filters only: country, sector, minimum salary, experience level.
+  The owner removed the rest (region, job type, verification, qualification,
+  verified-only, international applicants, Bangladesh eligibility, visa support,
+  currency, pay period and maximum salary) because the panel was too complex for
+  visitors. Their strings stay in `src/i18n/ui.ts` untouched; nothing here reads
+  them, so old URLs that still carry those parameters are simply ignored.
+-->
 <form class="filters" id="job-filters" aria-label={t(lang, 'common.filters')}>
   <div class="filters-head">
     <h2>{t(lang, 'jobs.filterTitle')}</h2>
@@ -48,14 +44,6 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
     </div>
 
     <div class="field">
-      <label for="f-region">{t(lang, 'filter.region')}</label>
-      <select id="f-region" name="region">
-        <option value="">{t(lang, 'filter.any')}</option>
-        {REGIONS.map((r) => <option value={r.id}>{regionName(r.id)}</option>)}
-      </select>
-    </div>
-
-    <div class="field">
       <label for="f-country">{t(lang, 'filter.country')}</label>
       <select id="f-country" name="country">
         <option value="">{t(lang, 'filter.any')}</option>
@@ -71,15 +59,7 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       </select>
     </div>
 
-    <div class="field">
-      <label for="f-type">{t(lang, 'filter.jobType')}</label>
-      <select id="f-type" name="type">
-        <option value="">{t(lang, 'filter.any')}</option>
-        {jobTypes.map((jt) => <option value={jt}>{jobTypeLabel(lang, jt)}</option>)}
-      </select>
-    </div>
-
-    {/* The language is chosen in the header drawer now, not here. This hidden
+    {/* The language is chosen in the header drawer, not here. This hidden
         select stays as the form's state holder so `?language=xx` still restores
         the filter, the reset button still clears it, and the filter script keeps
         reading it through FormData. */}
@@ -88,72 +68,21 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       {LANGUAGES.map((l) => <option value={l.code}>{languageName(l.code, lang)}</option>)}
     </select>
 
-    {/* "A" and "B" on their own told a first-time visitor nothing, so each
-        option spells out what the level means. The values stay A/B: they are
-        what the cards and the URL use. */}
+    {/* A single number: the currency picker is gone, so a figure is compared
+        against each listing's own advertised amount and currency. A job with no
+        published salary is not claimed to meet the minimum. */}
     <div class="field">
-      <label for="f-verify">{t(lang, 'filter.verification')}</label>
-      <select id="f-verify" name="verify">
-        <option value="">{t(lang, 'filter.any')}</option>
-        <option value="A">{t(lang, 'filter.verifyA')}</option>
-        <option value="B">{t(lang, 'filter.verifyB')}</option>
-      </select>
+      <label for="f-min">{t(lang, 'filter.minSalary')}</label>
+      <input
+        id="f-min"
+        name="min"
+        type="number"
+        min="0"
+        step="50"
+        inputmode="numeric"
+        aria-describedby="f-salary-hint"
+      />
     </div>
-
-    <div class="field">
-      <label for="f-qualification">{t(lang, 'filter.qualification')}</label>
-      <select id="f-qualification" name="qualification">
-        <option value="">{t(lang, 'filter.anyQualification')}</option>
-        <option value="none">{t(lang, 'qualification.none')}</option>
-        <option value="secondary">{t(lang, 'qualification.secondary')}</option>
-        <option value="vocational">{t(lang, 'qualification.vocational')}</option>
-        <option value="degree">{t(lang, 'qualification.degree')}</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label for="f-verified">{t(lang, 'filter.verifiedOnly')}</label>
-      <select id="f-verified" name="verified">
-        <option value="">{t(lang, 'filter.verifiedOnlyAll')}</option>
-        <option value="1">{t(lang, 'filter.verifiedOnlyYes')}</option>
-      </select>
-    </div>
-
-    {internationalValues.length > 0 && (
-      <div class="field">
-        <label for="f-international">{t(lang, 'filter.international')}</label>
-        <select id="f-international" name="international">
-          <option value="">{t(lang, 'filter.any')}</option>
-          {internationalValues.includes('open') && <option value="open">{t(lang, 'filter.internationalOpen')}</option>}
-          {internationalValues.includes('restricted') && <option value="restricted">{t(lang, 'filter.internationalRestricted')}</option>}
-          {internationalValues.includes('unknown') && <option value="unknown">{t(lang, 'filter.internationalUnknown')}</option>}
-        </select>
-      </div>
-    )}
-
-    {bangladeshValues.length > 0 && (
-      <div class="field">
-        <label for="f-bangladesh">{t(lang, 'filter.bangladesh')}</label>
-        <select id="f-bangladesh" name="bangladesh">
-          <option value="">{t(lang, 'filter.any')}</option>
-          {bangladeshValues.includes('yes') && <option value="yes">{t(lang, 'filter.bangladeshYes')}</option>}
-          {bangladeshValues.includes('no') && <option value="no">{t(lang, 'filter.bangladeshNo')}</option>}
-          {bangladeshValues.includes('unknown') && <option value="unknown">{t(lang, 'filter.bangladeshUnknown')}</option>}
-        </select>
-      </div>
-    )}
-
-    {visaValues.length > 0 && (
-      <div class="field">
-        <label for="f-visa">{t(lang, 'filter.visa')}</label>
-        <select id="f-visa" name="visa">
-          <option value="">{t(lang, 'filter.any')}</option>
-          {visaValues.includes('employer-assisted') && <option value="employer-assisted">{t(lang, 'filter.visaEmployer')}</option>}
-          {visaValues.includes('not-stated') && <option value="not-stated">{t(lang, 'filter.visaNotStated')}</option>}
-          {visaValues.includes('not-available') && <option value="not-available">{t(lang, 'filter.visaNotAvailable')}</option>}
-        </select>
-      </div>
-    )}
 
     {experienceValues.length > 0 && (
       <div class="field">
@@ -167,60 +96,7 @@ const jobTypes = ['full-time', 'contract', 'seasonal', 'part-time'] as const;
       </div>
     )}
 
-    {/* A currency and a range are one condition, so the three controls travel
-        together in a single grid unit. Spanning two columns also makes the grid
-        land exactly full at three columns, instead of leaving the maximum on a
-        row of its own. */}
-    <div class="field-salary">
-      <div class="field">
-        <label for="f-currency">{t(lang, 'filter.currency')}</label>
-        <select id="f-currency" name="currency" aria-describedby="f-salary-hint">
-          <option value="">{t(lang, 'filter.any')}</option>
-          {currencies.map((c) => <option value={c}>{c}</option>)}
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="f-period">{t(lang, 'filter.salaryPeriod')}</label>
-        <select id="f-period" name="period" aria-describedby="f-salary-hint">
-          <option value="">{t(lang, 'filter.any')}</option>
-          <option value="hour">{lang === 'en' ? 'Per hour' : 'প্রতি ঘণ্টা'}</option>
-          <option value="day">{lang === 'en' ? 'Per day' : 'প্রতি দিন'}</option>
-          <option value="month">{lang === 'en' ? 'Per month' : 'প্রতি মাস'}</option>
-          <option value="year">{lang === 'en' ? 'Per year' : 'প্রতি বছর'}</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="f-min">{t(lang, 'filter.minSalary')}</label>
-        <input
-          id="f-min"
-          name="min"
-          type="number"
-          min="0"
-          step="50"
-          inputmode="numeric"
-          aria-describedby="f-salary-hint"
-        />
-      </div>
-
-      <div class="field">
-        <label for="f-max">{t(lang, 'filter.maxSalary')}</label>
-        <input
-          id="f-max"
-          name="max"
-          type="number"
-          min="0"
-          step="50"
-          inputmode="numeric"
-          aria-describedby="f-salary-hint"
-        />
-      </div>
-    </div>
-
-    {/* The two salary boxes stay disabled until a currency is picked, so the
-        hint explains why instead of leaving a dead control unexplained. */}
-    <p class="filter-hint" id="f-salary-hint">{t(lang, 'filter.salaryHint')}</p>
+    <p class="filter-hint" id="f-salary-hint">{t(lang, 'filter.salaryHintSimple')}</p>
   </div>
 
   <div class="filter-actions">

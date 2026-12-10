@@ -4,11 +4,14 @@ import { getCountry } from '../data/countries';
 import { getSector } from '../data/sectors';
 import { t, jobTypeLabel, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
-import { formatDate, daysLeft } from '../utils/dates';
+import { formatDate, daysLeft, dateInZone } from '../utils/dates';
 import { formatSalary, formatBdtEstimate, hasPublishedSalaryEvidence } from '../utils/salary';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import type { JobRecord } from '../utils/jobs';
+import { isExpired } from '../utils/jobs';
 import { normalize } from '../utils/search';
+import { applyCtaKind, isDirectApplication } from '../utils/application-destinations.ts';
+import { isSafeExternalUrl, withUtm } from '../utils/urls';
 import { languageChipText, languageSearchText, sortedLanguages } from '../utils/languages';
 import { flagSrc } from '../data/images';
 import VerificationBadge from './VerificationBadge.astro';
@@ -34,6 +37,21 @@ const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
 const bdt = salary ? formatBdtEstimate(d, lang) : null;
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 const langs = sortedLanguages(d.languages);
+
+const today = dateInZone(OPERATIONAL_TIMEZONE);
+const expired = isExpired(d, today);
+const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
+const declaredType = d.applicationDestinationType === 'source-only' ? undefined : d.applicationDestinationType;
+const directApply = isDirectApplication(d.applicationUrl, declaredType);
+const canApply = Boolean(applyUrl) && !expired && !d.demo && directApply;
+const viewSourceOnly = Boolean(applyUrl) && !expired && !d.demo && !directApply;
+const ctaKind = applyCtaKind(d.applicationUrl, declaredType);
+const applyLabel =
+  ctaKind === 'apply'
+    ? t(lang, 'job.applyNow')
+    : ctaKind === 'career'
+      ? t(lang, 'job.applyCareerPage')
+      : t(lang, 'job.applyAtSource');
 
 const searchBlob = normalize(
   [
@@ -65,23 +83,13 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
   data-job-card
   data-search={searchBlob}
   data-country={d.country}
-  data-region={d.region}
   data-sector={d.sector}
-  data-type={d.jobType}
-  data-verify={d.verification}
   data-salary-min={d.salaryMin ?? ''}
-  data-salary-max={d.salaryMax ?? ''}
-  data-currency={d.currency ?? ''}
-  data-salary-period={d.salaryMin !== undefined || d.salaryMax !== undefined ? d.salaryPeriod : ''}
   data-languages={langs.map((l) => l.code).join(' ')}
-  data-qualification={d.qualificationLevel ?? ''}
   data-eligibility={d.eligibility}
   data-demo={d.demo ? '1' : '0'}
   data-deadline={d.deadline ?? ''}
   data-published={d.publishedAt}
-  data-international={d.internationalApplicants}
-  data-bangladesh={d.bangladeshEligible}
-  data-visa={d.visaSupport}
   data-experience={d.experienceLevel ?? ''}
 >
   <div class="job-card-head">
@@ -175,6 +183,12 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
         <span>{t(lang, 'user.favorite')}</span>
       </button>
     </div>
-    <a class="btn btn-outline btn-sm" href={jobUrl}>{t(lang, 'common.viewDetails')}</a>
+    {canApply ? (
+      <a class="btn btn-accent btn-sm job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">{applyLabel}</a>
+    ) : viewSourceOnly ? (
+      <a class="btn btn-outline btn-sm" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">{applyLabel}</a>
+    ) : (
+      <span class="btn btn-outline btn-sm btn-disabled" aria-disabled="true">{expired ? t(lang, 'job.closed') : applyLabel}</span>
+    )}
   </div>
 </article>

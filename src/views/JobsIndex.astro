@@ -15,14 +15,12 @@ interface Props {
 const { lang } = Astro.props;
 
 const { jobs } = await loadSite();
-const currencies = [...new Set(jobs.map((j) => j.data.currency).filter(Boolean))] as string[];
 /* A filter only offers values that at least one published job actually has,
-   so the UI never implies data we do not hold. */
+   so the UI never implies data we do not hold.
+   Only the experience list is still needed: country and sector come from their
+   registries and the salary box is a single number. */
 const present = (values: (string | undefined)[]) =>
   [...new Set(values.filter(Boolean))] as string[];
-const internationalValues = present(jobs.map((j) => j.data.internationalApplicants));
-const bangladeshValues = present(jobs.map((j) => j.data.bangladeshEligible));
-const visaValues = present(jobs.map((j) => j.data.visaSupport));
 const experienceValues = present(jobs.map((j) => j.data.experienceLevel));
 const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 ---
@@ -61,7 +59,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       </div>
     </div>
 
-    <JobFilters lang={lang} currencies={currencies} internationalValues={internationalValues} bangladeshValues={bangladeshValues} visaValues={visaValues} experienceValues={experienceValues} />
+    <JobFilters lang={lang} experienceValues={experienceValues} />
 
     {/* Built by the filter script from the current form state, so it always
         matches the selects and never drifts from them. */}
@@ -127,7 +125,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
 <script>
   import '../scripts/job-actions.ts';
-  import { salaryMatchesFilter } from '../utils/salary.ts';
   import { matchesAll, normalize } from '../utils/search.ts';
 
   const grid = document.getElementById('jobs-grid');
@@ -145,9 +142,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const languageSel = document.getElementById('f-language') as HTMLSelectElement | null;
     const languageChip = document.querySelector<HTMLElement>('[data-language-chip]');
     const languageChipText = document.querySelector<HTMLElement>('[data-language-chip-text]');
-    const currencySel = document.getElementById('f-currency') as HTMLSelectElement | null;
     const minInput = document.getElementById('f-min') as HTMLInputElement | null;
-    const maxInput = document.getElementById('f-max') as HTMLInputElement | null;
     const activeBox = document.querySelector<HTMLElement>('[data-active-filters]');
     const activeList = document.querySelector<HTMLElement>('[data-active-filters-list]');
     const clearAllBtn = document.querySelector<HTMLButtonElement>('[data-clear-all]');
@@ -193,32 +188,12 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       };
 
       if (s.q) add('q', `“${s.q}”`);
-      if (s.region) add('region', `${fieldLabel('f-region')}: ${selectedLabel('f-region')}`);
       if (s.country) add('country', `${fieldLabel('f-country')}: ${selectedLabel('f-country')}`);
       if (s.sector) add('sector', `${fieldLabel('f-sector')}: ${selectedLabel('f-sector')}`);
-      if (s.type) add('type', `${fieldLabel('f-type')}: ${selectedLabel('f-type')}`);
-      if (s.verify) add('verify', `${fieldLabel('f-verify')}: ${selectedLabel('f-verify')}`);
-      if (s.qualification) {
-        add('qualification', `${fieldLabel('f-qualification')}: ${selectedLabel('f-qualification')}`);
-      }
-      if (s.verified) add('verified', selectedLabel('f-verified'));
-      if (s.international) {
-        add('international', `${fieldLabel('f-international')}: ${selectedLabel('f-international')}`);
-      }
-      if (s.bangladesh) {
-        add('bangladesh', `${fieldLabel('f-bangladesh')}: ${selectedLabel('f-bangladesh')}`);
-      }
-      if (s.visa) add('visa', `${fieldLabel('f-visa')}: ${selectedLabel('f-visa')}`);
       if (s.experience) {
         add('experience', `${fieldLabel('f-experience')}: ${selectedLabel('f-experience')}`);
       }
-
-      // The salary range is one condition, so it gets one chip.
-      if (s.currency || s.min || s.max) {
-        const range =
-          s.min && s.max ? `${s.min}–${s.max}` : s.min ? `≥ ${s.min}` : s.max ? `≤ ${s.max}` : '';
-        add('salary', [range, s.currency].filter(Boolean).join(' '));
-      }
+      if (s.min) add('salary', `${fieldLabel('f-min')}: ≥ ${s.min}`);
 
       activeBox.hidden = activeList.childElementCount === 0;
     }
@@ -229,52 +204,33 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         const q = document.getElementById('f-q') as HTMLInputElement | null;
         if (q) q.value = '';
       } else if (name === 'salary') {
-        for (const id of ['f-min', 'f-max', 'f-currency']) {
-          const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
-          if (el) el.value = '';
-        }
+        if (minInput) minInput.value = '';
       } else {
         const el = form.querySelector<HTMLSelectElement>(`[name="${name}"]`);
         if (el) el.value = '';
       }
-      syncSalaryState();
       apply();
     }
 
-    function syncSalaryState() {
-      const needsCurrency = Boolean(minInput?.value || maxInput?.value);
-      if (currencySel) {
-        if (needsCurrency && !currencySel.value) {
-          // Salary range without a currency would compare unlike currencies.
-          minInput && (minInput.value = '');
-          maxInput && (maxInput.value = '');
-        }
-        const disabled = !currencySel.value;
-        if (minInput) minInput.disabled = disabled;
-        if (maxInput) maxInput.disabled = disabled;
-      }
-    }
-
+    /*
+     * Only four parameters are read from the form: q, country, sector, min and
+     * experience (plus the hidden language select and sort).
+     *
+     * Removed filters (region, type, verify, qualification, verified,
+     * international, bangladesh, visa, currency, period, max) are deliberately
+     * absent. An old link such as `?region=europe&visa=not-stated` still loads:
+     * the unknown keys simply match no input, so they are ignored and the
+     * page renders normally instead of breaking.
+     */
     function collect() {
       const fd = new FormData(form!);
       return {
         q: String(fd.get('q') ?? '').trim(),
-        region: String(fd.get('region') ?? ''),
         country: String(fd.get('country') ?? ''),
         sector: String(fd.get('sector') ?? ''),
-        type: String(fd.get('type') ?? ''),
         language: String(fd.get('language') ?? ''),
-        verify: String(fd.get('verify') ?? ''),
-        qualification: String(fd.get('qualification') ?? ''),
-        verified: String(fd.get('verified') ?? ''),
-        international: String(fd.get('international') ?? ''),
-        bangladesh: String(fd.get('bangladesh') ?? ''),
-        visa: String(fd.get('visa') ?? ''),
         experience: String(fd.get('experience') ?? ''),
-        currency: String(fd.get('currency') ?? ''),
-        period: String(fd.get('period') ?? ''),
         min: String(fd.get('min') ?? ''),
-        max: String(fd.get('max') ?? ''),
         sort: sortSel?.value ?? 'newest',
       };
     }
@@ -284,39 +240,26 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       const s = collect();
       const q = normalize(s.q);
       const min = s.min ? Number(s.min) : null;
-      const max = s.max ? Number(s.max) : null;
 
       filtered = cards.filter((card) => {
         const d = card.dataset;
         if (q && !matchesAll(d.search ?? '', q)) return false;
-        if (s.region && d.region !== s.region) return false;
         if (s.country && d.country !== s.country) return false;
         if (s.sector && d.sector !== s.sector) return false;
-        if (s.type && d.type !== s.type) return false;
         if (s.language && !(d.languages ?? '').split(' ').includes(s.language)) return false;
-        if (s.verify && d.verify !== s.verify) return false;
-        if (s.qualification && d.qualification !== s.qualification) return false;
-        /* "Verified only" means real, published listings: demo fixtures are
-           sample data and must never appear in a verified-only view. */
-        if (s.verified === '1' && d.demo === '1') return false;
-        if (s.international && d.international !== s.international) return false;
-        if (s.bangladesh && d.bangladesh !== s.bangladesh) return false;
-        if (s.visa && d.visa !== s.visa) return false;
         if (s.experience && d.experience !== s.experience) return false;
-        if (
-          !salaryMatchesFilter(
-            {
-              currency: d.currency || undefined,
-              salaryPeriod: d.salaryPeriod || undefined,
-              salaryMin: d.salaryMin !== '' ? Number(d.salaryMin) : undefined,
-              salaryMax: d.salaryMax !== '' ? Number(d.salaryMax) : undefined,
-            },
-            s.currency,
-            s.period,
-            min,
-            max,
-          )
-        ) return false;
+        /* With no currency picker, the minimum is compared against each
+           listing's own advertised amount. A job that states no salary does not
+           meet a minimum it cannot be shown to meet. */
+        if (min !== null) {
+          const amount =
+            d.salaryMin !== '' && d.salaryMin !== undefined
+              ? Number(d.salaryMin)
+              : d.salaryMax !== '' && d.salaryMax !== undefined
+                ? Number(d.salaryMax)
+                : null;
+          if (amount === null || Number.isNaN(amount) || amount < min) return false;
+        }
         return true;
       });
 
@@ -373,23 +316,15 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     }
     if (sortSel && params.get('sort')) sortSel.value = params.get('sort')!;
 
-    syncSalaryState();
     apply(false);
 
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      syncSalaryState();
       apply();
     });
-    form?.addEventListener('change', () => {
-      syncSalaryState();
-      apply();
-    });
+    form?.addEventListener('change', () => apply());
     form?.addEventListener('reset', () => {
-      setTimeout(() => {
-        syncSalaryState();
-        apply();
-      }, 0);
+      setTimeout(() => apply(), 0);
     });
     // Dropping the language chip clears only the language, not every filter.
     languageChip?.addEventListener('click', () => {
@@ -405,7 +340,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     clearAllBtn?.addEventListener('click', () => {
       form?.reset();
-      syncSalaryState();
       apply();
     });
 
@@ -413,7 +347,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
        into no results does not have to hunt for the filter bar. */
     clearAllEmptyBtn?.addEventListener('click', () => {
       form?.reset();
-      syncSalaryState();
       apply();
       document.getElementById('f-q')?.focus();
     });

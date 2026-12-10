@@ -547,21 +547,52 @@ async function jobFilterChecks(browser) {
     `count=${await resultCount(page)} expected=${constructionTotal} cards=${sectorCards.join(',')}`,
   );
 
-  /* --- verified only ---------------------------------------------------- */
+  /* --- the panel holds exactly four filters ------------------------------ */
   await page.click('[data-clear-all]');
-  await page.selectOption('#f-verified', '1');
-  const verifiedDemo = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
-    els.filter((e) => e.dataset.demo === '1').length,
+  const filterIds = await page.$$eval('#job-filters select:not([hidden]), #job-filters input:not([hidden])', (els) =>
+    els.map((e) => e.id).filter((id) => id && id !== 'f-language'),
   );
+  const expectedFilters = ['f-q', 'f-country', 'f-sector', 'f-min', 'f-experience'];
   check(
-    'the verified-only filter hides every demo record',
-    (await resultCount(page)) === stats.real && verifiedDemo === 0,
-    `count=${await resultCount(page)} demos=${verifiedDemo}`,
+    'the filter panel exposes only the four approved filters',
+    filterIds.length === expectedFilters.length && expectedFilters.every((id) => filterIds.includes(id)),
+    `found=${filterIds.join(',')}`,
+  );
+  const removedIds = ['f-region', 'f-type', 'f-verify', 'f-qualification', 'f-verified', 'f-international', 'f-bangladesh', 'f-visa', 'f-currency', 'f-period', 'f-max'];
+  check(
+    'every removed filter control is gone',
+    (await page.$$eval(removedIds.map((id) => `#${id}`).join(','), (els) => els.length)) === 0,
   );
 
-  /* --- salary range ----------------------------------------------------- */
+  /* --- experience level (replaces the removed verified-only filter) ------ */
+  const entryTotal = await page.evaluate(
+    () => document.querySelectorAll('[data-job-card][data-experience="entry"]').length,
+  );
+  await page.selectOption('#f-experience', 'entry');
+  const entryCards = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
+    els.map((e) => e.dataset.experience),
+  );
+  check(
+    'the experience filter shows only that level',
+    (await resultCount(page)) === entryTotal &&
+      entryCards.length > 0 &&
+      entryCards.every((e) => e === 'entry'),
+    `count=${await resultCount(page)} expected=${entryTotal}`,
+  );
+
+  /* --- an old URL with removed parameters must still render ------------- */
+  await page.goto(`${BASE}/jobs/?region=europe&visa=not-stated&verified=1&currency=CAD`, {
+    waitUntil: 'load',
+  });
+  const oldUrlCards = await page.$$eval('[data-job-card]', (els) => els.length);
+  check(
+    'a URL with removed filter parameters still lists every job',
+    (await resultCount(page)) === total && oldUrlCards > 0,
+    `count=${await resultCount(page)} cards=${oldUrlCards}`,
+  );
+
+  /* --- minimum salary (no currency picker any more) ---------------------- */
   await page.click('[data-clear-all]');
-  await page.selectOption('#f-currency', 'CAD');
   await page.fill('#f-min', '999999');
   await page.dispatchEvent('#f-min', 'change');
   const emptyVisible = await page.evaluate(() => {

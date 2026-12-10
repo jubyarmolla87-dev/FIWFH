@@ -9,7 +9,7 @@ import { getRouteCategory, getWorkRoute } from '../data/work-routes';
 import { REGIONS } from '../data/regions';
 import { formatDate, daysLeft } from '../utils/dates';
 import { formatSalary, formatBdtEstimate, hasPublishedSalaryEvidence } from '../utils/salary';
-import { isDirectApplication } from '../utils/application-destinations.ts';
+import { isDirectApplication, applyCtaKind } from '../utils/application-destinations.ts';
 import { isExpired, needsReview, type JobRecord } from '../utils/jobs';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import { dateInZone } from '../utils/dates';
@@ -115,9 +115,84 @@ const genderLabel: Record<string, string> =
     : { any: 'যে কেউ', male: 'শুধু পুরুষ (সোর্সে উল্লেখ আছে)', female: 'শুধু মহিলা (সোর্সে উল্লেখ আছে)' };
 
 const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
-const directApply = isDirectApplication(d.applicationUrl, d.applicationDestinationType);
+/*
+ * `applicationDestinationType` defaults to `source-only` in the schema, and no
+ * record declares a type yet. That default is a placeholder, not a source
+ * review, so it must not be allowed to hide a genuine employer vacancy: before
+ * this change it classified every published job as non-apply, which is why the
+ * CTA read "View original source" on every page (the owner's complaint).
+ *
+ * A declared non-apply type is still respected. When the value is the schema
+ * default, classification falls back to the evidence-based host deny-list,
+ * which was built from the source audit and keeps aggregators and article pages
+ * from ever being presented as direct applications.
+ */
+const declaredType =
+  d.applicationDestinationType === 'source-only' ? undefined : d.applicationDestinationType;
+const directApply = isDirectApplication(d.applicationUrl, declaredType);
 const canApply = Boolean(applyUrl) && !expired && !d.demo && directApply;
 const viewSourceOnly = Boolean(applyUrl) && !expired && !d.demo && !directApply;
+
+/* The CTA copy is chosen by destination type, so "Apply Now" only ever appears
+   on a real vacancy. The URL itself, its UTM tags and every source link are
+   untouched — this is wording only. */
+const ctaKind = applyCtaKind(d.applicationUrl, declaredType);
+const applyLabel =
+  ctaKind === 'apply'
+    ? t(lang, 'job.applyNow')
+    : ctaKind === 'career'
+      ? t(lang, 'job.applyCareerPage')
+      : t(lang, 'job.applyAtSource');
+
+/* ------------------------------------------------------------------ core facts
+ * The owner asked for the essentials first: five facts, only the fields that
+ * actually exist. Anything the source does not state is labelled honestly and
+ * is never filled with a guess.
+ */
+const coreFacts = [
+  {
+    key: 'salary',
+    label: t(lang, 'job.coreSalary'),
+    value: salary,
+    hint: bdt,
+  },
+  {
+    key: 'deadline',
+    label: t(lang, 'job.coreDeadline'),
+    value: d.deadline
+      ? `${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` · ${daysLeftLabel(lang, left)}` : ''}`
+      : null,
+    hint: null,
+  },
+  {
+    key: 'location',
+    label: t(lang, 'job.coreLocation'),
+    value: `${countryName}${city ? `, ${city}` : ''}`,
+    hint: null,
+  },
+  {
+    key: 'requirement',
+    label: t(lang, 'job.coreRequirement'),
+    value: d.experience
+      ? lang === 'en'
+        ? d.experience.en
+        : d.experience.bn
+      : d.qualificationLevel
+        ? qualificationText
+        : null,
+    hint: d.education ? (lang === 'en' ? d.education.en : d.education.bn) : null,
+  },
+  {
+    key: 'language',
+    label: t(lang, 'job.coreLanguage'),
+    value: d.languageRequirement
+      ? lang === 'en'
+        ? d.languageRequirement.en
+        : d.languageRequirement.bn
+      : null,
+    hint: null,
+  },
+].map((fact) => ({ ...fact, value: fact.value ?? notSpecified }));
 
 const pageUrl = `${Astro.site?.toString().replace(/\/$/, '') ?? ''}${localePath(lang, `jobs/${job.id}`)}`;
 
@@ -258,40 +333,7 @@ const breadcrumbItems = [
       </div>
 
       <div class="job-hero-side">
-        <div class="job-hero-salary">
-          <span class="label">{t(lang, 'job.salary')}</span>
-          {salary ? (
-            <>
-              <strong>{salary}</strong>
-              {bdt && <span class="approx">{bdt}</span>}
-            </>
-          ) : (
-            <strong class="missing">{t(lang, 'common.notSpecified')}</strong>
-          )}
-          {rateNote && <span class="rate-note">{rateNote}</span>}
-        </div>
-        {canApply ? (
-          <a class="btn btn-accent btn-lg btn-block job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-            {t(lang, 'job.applyNow')}
-          </a>
-        ) : viewSourceOnly ? (
-          <a class="btn btn-outline btn-lg btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-            {t(lang, 'job.viewSource')}
-          </a>
-        ) : (
-          <span class="btn btn-lg btn-block btn-disabled" aria-disabled="true">
-            {expired ? t(lang, 'job.closed') : t(lang, 'job.applyNow')}
-          </span>
-        )}
-        <p class="job-hero-domain">
-          {applyUrl
-            ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
-            : d.demo
-              ? t(lang, 'job.demoNoLink')
-              : t(lang, 'job.noLink')}
-        </p>
-        {viewSourceOnly && <p class="small muted">{t(lang, 'job.applyUnverified')}</p>}
-        <p class="job-hero-nofee">{t(lang, 'job.noFee')}</p>
+        {rateNote && <span class="rate-note">{rateNote}</span>}
         {d.restrictionNote && (
           <p class="job-hero-restricted">
             <strong>{lang === 'en' ? 'Restricted:' : 'সীমিত:'}</strong>{' '}
@@ -304,14 +346,59 @@ const breadcrumbItems = [
             {d.visaEvidence}
           </p>
         )}
-        {d.deadline && (
-          <span class="job-hero-deadline">
-            {t(lang, 'job.deadline')}: {formatDate(d.deadline, lang)}
-            {left !== null && left >= 0 ? ` · ${daysLeftLabel(lang, left)}` : ''}
-          </span>
-        )}
       </div>
     </div>
+
+    {/*
+      Core facts first: the five things a reader needs before scrolling. Every
+      value comes from the record; a field the source does not state is labelled
+      "not specified" rather than invented or hidden.
+    */}
+    <section class="core-facts" aria-labelledby="core-facts-title">
+      <div class="core-facts-head">
+        <h2 id="core-facts-title">{t(lang, 'job.coreFacts')}</h2>
+        <p class="core-facts-hint small muted">{t(lang, 'job.coreFactsHint')}</p>
+      </div>
+
+      <dl class="core-facts-grid">
+        {coreFacts.map((fact) => (
+          <div class="core-fact" data-core-fact={fact.key}>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}{fact.hint ? <span class="core-fact-hint">{fact.hint}</span> : null}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* The CTA sits directly below the facts, so it is visible without
+          scrolling on a phone. Wording follows the destination type. */}
+      <div class="core-facts-cta">
+        {canApply ? (
+          <a class="btn btn-accent btn-lg btn-block job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+            {applyLabel}
+          </a>
+        ) : viewSourceOnly ? (
+          <a class="btn btn-outline btn-lg btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+            {applyLabel}
+          </a>
+        ) : (
+          <span class="btn btn-lg btn-block btn-disabled" aria-disabled="true">
+            {expired ? t(lang, 'job.closed') : applyLabel}
+          </span>
+        )}
+        <p class="job-hero-domain">
+          {applyUrl
+            ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
+            : d.demo
+              ? t(lang, 'job.demoNoLink')
+              : t(lang, 'job.noLink')}
+        </p>
+        {ctaKind === 'career' && !expired && !d.demo && (
+          <p class="small muted">{t(lang, 'job.applyCareerPageNote')}</p>
+        )}
+        {viewSourceOnly && <p class="small muted">{t(lang, 'job.applyUnverified')}</p>}
+        <p class="job-hero-nofee">{t(lang, 'job.noFee')}</p>
+      </div>
+    </section>
 
     <div class:list={['job-layout', related.length === 0 && 'is-single']}>
       <div class="job-main">
@@ -479,15 +566,15 @@ const breadcrumbItems = [
           <div class="job-apply-block">
             {canApply ? (
               <a class="btn btn-accent btn-lg job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-                {t(lang, 'job.applyNow')}
+                {applyLabel}
               </a>
             ) : viewSourceOnly ? (
               <a class="btn btn-outline btn-lg" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-                {t(lang, 'job.viewSource')}
+                {applyLabel}
               </a>
             ) : (
               <span class="btn btn-lg btn-disabled" aria-disabled="true">
-                {expired ? t(lang, 'job.closed') : t(lang, 'job.applyNow')}
+                {expired ? t(lang, 'job.closed') : applyLabel}
               </span>
             )}
             <p class="small muted">
@@ -497,6 +584,9 @@ const breadcrumbItems = [
                   ? t(lang, 'job.demoNoLink')
                   : t(lang, 'job.noLink')}
             </p>
+            {ctaKind === 'career' && !expired && !d.demo && (
+              <p class="small muted">{t(lang, 'job.applyCareerPageNote')}</p>
+            )}
             {viewSourceOnly && <p class="small muted">{t(lang, 'job.applyUnverified')}</p>}
           </div>
         </section>
@@ -593,6 +683,90 @@ const breadcrumbItems = [
 </MainLayout>
 
 <style>
+  /* ---------------------------------------------------------- core facts
+     The essentials sit above everything else so a reader on a phone sees the
+     facts and the Apply button before scrolling. Two columns on wide screens,
+     one column on a phone. */
+  .core-facts {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg, 16px);
+    background: var(--surface, #fff);
+    padding: 18px 18px 20px;
+    margin: 18px 0 22px;
+    box-shadow: 0 10px 26px -22px rgba(8, 43, 80, 0.55);
+  }
+
+  .core-facts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-bottom: 12px;
+  }
+
+  .core-facts-head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .core-facts-hint {
+    margin: 0;
+  }
+
+  .core-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+    margin: 0;
+  }
+
+  .core-fact dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .core-fact dd {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .core-fact-hint {
+    display: block;
+    font-weight: 400;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .core-facts-cta {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .core-facts-cta .job-hero-domain,
+  .core-facts-cta .job-hero-nofee {
+    margin: 8px 0 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .core-facts {
+      padding: 14px 14px 16px;
+      margin: 14px 0 18px;
+    }
+
+    .core-facts-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+
   /* The approved primary action colour is blue. Only the two Apply Now actions
      on this page take it; the share actions stay outline so the application path
      remains the single obvious primary action. Destinations and query strings

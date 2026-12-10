@@ -52,6 +52,30 @@ export function isDirectApplication(
   }
 }
 
+/**
+ * How the call-to-action should be worded for this destination.
+ *
+ * `apply`     — a real vacancy page: "Apply Now".
+ * `career`    — the employer's own career site: say so, do not imply a form.
+ * `source`    — aggregator, article or unverified link: "Apply at original source".
+ *
+ * This only chooses wording. The link, UTM parameters and destination are never
+ * changed, and a non-apply destination can never be presented as a vacancy.
+ */
+export type ApplyCtaKind = 'apply' | 'career' | 'source';
+
+export function applyCtaKind(url: string | undefined | null, declared?: string): ApplyCtaKind {
+  if (!url) return 'source';
+  if (declared && NON_APPLY_TYPES.has(declared)) return 'source';
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    if (NON_APPLY_HOSTS.has(host)) return 'source';
+  } catch {
+    return 'source';
+  }
+  return 'apply';
+}
+
 /** The default classification for a URL, used to seed frontmatter review. */
 export function suggestedDestinationType(
   url: string | undefined | null,

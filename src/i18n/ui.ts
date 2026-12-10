@@ -415,6 +415,30 @@ const D = {
   'job.note': ['নোট', 'Note'],
   'job.opensAt': ['খুলবে', 'Opens'],
   'job.viewSource': ['মূল সোর্স দেখুন', 'View original source'],
+  /* The Apply CTA is labelled by destination type, so a reader never reads
+     "Apply Now" on a page that is not a direct application form.
+     - direct vacancy      → Apply Now
+     - employer career page → Apply on the employer site
+     - aggregator / article → Apply at original source */
+  'job.applyCareerPage': [
+    'নিয়োগকর্তার সাইটে আবেদন করুন',
+    'Apply on the employer site',
+  ],
+  'job.applyAtSource': ['মূল সোর্সে আবেদন করুন', 'Apply at original source'],
+  'job.applyCareerPageNote': [
+    'এই লিংকটি নিয়োগকর্তার ক্যারিয়ার পেজ — সরাসরি এই পদের আবেদন ফর্ম নয়।',
+    'This link is the employer career page, not a direct application form for this vacancy.',
+  ],
+  'job.coreFacts': ['মূল তথ্য', 'Key facts'],
+  'job.coreFactsHint': [
+    'সংক্ষেপে সবচেয়ে জরুরি তথ্য। বিস্তারিত নিচে।',
+    'The essentials at a glance. Full details below.',
+  ],
+  'job.coreSalary': ['বেতন', 'Salary'],
+  'job.coreDeadline': ['আবেদনের শেষ তারিখ', 'Apply by'],
+  'job.coreLocation': ['দেশ ও স্থান', 'Country & location'],
+  'job.coreRequirement': ['অভিজ্ঞতা ও শিক্ষা', 'Experience & education'],
+  'job.coreLanguage': ['ভাষার শর্ত', 'Language'],
   'job.viewOccupation': ['এই পেশা সম্পর্কে', 'About this occupation'],
   'job.applyUnverified': [
     'এই লিংকটি সরাসরি আবেদন পেজ কি না তা যাচাই করা যায়নি। মূল সোর্সে গিয়ে আবেদন প্রক্রিয়া দেখুন।',
@@ -500,6 +524,12 @@ const D = {
   'filter.salaryHint': [
     'বেতন পরিসীমা কাজ করাতে আগে মুদ্রা বেছে নিন।',
     'Choose a currency first — a salary range only compares one currency at a time.',
+  ],
+  /* The currency picker was removed, so the hint now explains the single box:
+     each listing is compared against its own advertised amount. */
+  'filter.salaryHintSimple': [
+    'প্রতিটি বিজ্ঞপ্তির নিজের ঘোষিত মুদ্রায় বেতন তুলনা করা হয়। যে বিজ্ঞপ্তিতে বেতন উল্লেখ নেই, সেটি ন্যূনতম বেতনের শর্ত পূরণ করেছে বলে দেখানো হয় না।',
+    'Each listing is compared in its own advertised currency. A listing that states no salary is not counted as meeting the minimum.',
   ],
 
   // -------------------------------------------------------------- languages

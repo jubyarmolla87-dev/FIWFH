@@ -1,4 +1,37 @@
-# PROGRESS — Batch 25 (same-origin Firebase auth handler)
+# PROGRESS — Batch 26 (jobs filter simplification + Apply CTA + job detail core facts)
+
+**Status:** IN PROGRESS (uncommitted) · local changes only
+
+## Task
+
+Three owner-requested changes to the FIWFH jobs UI:
+
+1. Simplify jobs page filters to exactly four: Country, Sector, Min salary, Experience level.
+2. Make the Apply button label clear — "Apply Now" style, truthful to destination type.
+3. Job detail page: show core facts + Apply button first, full details below.
+
+## The 3 changes and their status
+
+| # | Change | Status | Files changed | Evidence from diff |
+|---|--------|--------|---------------|-------------------|
+| 1 | Jobs page filters reduced to 4 (country, sector, min salary, experience) | ✅ DONE | `src/components/JobFilters.astro`, `src/views/JobsIndex.astro`, `scripts/qa-interaction.mjs`, `src/i18n/ui.ts` | `JobFilters.astro` now renders only `f-q`, `f-country`, `f-sector`, `f-min`, `f-experience` (language stays as hidden state). Removed: region, job type, verification, qualification, verified-only, international applicants, Bangladesh eligibility, visa support, currency, pay period, max salary. `JobsIndex.astro` passes only `experienceValues` to `JobFilters`. QA test `scripts/qa-interaction.mjs` asserts exactly 4 filter controls and that removed controls are absent from DOM. |
+| 2 | Apply button label clear ("Apply Now" style, truthful by destination) | ⚠️ PARTLY DONE | `src/views/JobDetail.astro`, `src/utils/application-destinations.ts`, `src/i18n/ui.ts` | `JobDetail.astro` now computes `applyLabel` via new `applyCtaKind()`: direct vacancy → "Apply Now", employer career page → "Apply on the employer site", aggregator/article → "Apply at original source". Translation strings added in `src/i18n/ui.ts`. **NOT YET DONE:** `src/components/JobCard.astro` still uses the old hard-coded label — no change in its diff. |
+| 3 | Job detail page: core facts + Apply button first, full details below | ✅ DONE | `src/views/JobDetail.astro`, `src/i18n/ui.ts` | `JobDetail.astro` now renders a `coreFacts` section (salary, apply-by deadline, country & location, experience & education, language) before the rest of the page. New CSS `.core-facts`, `.core-facts-grid`, `.core-facts-cta` styles added. Apply button block appears after core facts. Translation strings `job.coreFacts`, `job.coreFactsHint`, `job.coreSalary`, `job.coreDeadline`, `job.coreLocation`, `job.coreRequirement`, `job.coreLanguage` added. |
+
+## What remains to finish the batch
+
+1. **Apply button label in JobCard** — `src/components/JobCard.astro` needs the same `applyLabel`/`applyCtaKind` treatment as `JobDetail.astro` so job cards also show truthful CTA wording.
+2. **Run QA gates** — `npm run check`, `npm run build`, `npm run smoke`, `npm run test:auth`, and interaction QA (`scripts/qa-interaction.mjs`) to confirm nothing broke.
+3. **Commit** — Stage and commit all 7 modified files with a descriptive message.
+4. **Deploy (owner decision)** — Push to GitHub `main` and/or run `npx vercel deploy --prod` if the owner wants the changes live.
+
+## Notes
+
+- No project code was deleted or rewritten outside the 7 files above.
+- Untracked new files exist (logs, scripts, docs) but are not part of this batch.
+- The previous PROGRESS.md entries (Batch 24, Batch 25) are preserved below for history.
+
+---
 
 **Status:** COMPLETE and deployed (2026-12-10) · commit `ba443f1`
 
