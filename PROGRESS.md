@@ -1,3 +1,66 @@
+# PROGRESS — Batch 30 (expire 6 closed postings, re-verify 19 live records)
+
+**Status:** COMPLETE (2026-12-11) · content commit `a03af70`
+
+## Task
+
+Owner-approved, job records only (no code, schema, homepage or layout change):
+
+1. Unpublish six records whose original postings were re-checked on 2026-12-11
+   and had closed.
+2. Correct two deadlines and refresh the verification dates of the 19 live
+   records so they stay published through the next weekly cycle.
+
+## Part 1 — six closed records unpublished
+
+`canada-baker-sharma-sweets`, `chile-analyst-bhp`,
+`china-k12-kindergarten-teacher`, `norway-cleaner-achive`,
+`nz-chef-de-partie-sofitel-restricted`, `uae-commis-i-rixos`:
+
+- `status: published` → `draft` (the schema has no separate "expired" status;
+  draft is its only unpublished value).
+- `closedAt: 2026-12-11` added, the schema's own marker for "the employer has
+  closed the vacancy; never shown as active".
+- `lastVerifiedAt` → 2026-12-11 and `reviewDueAt` removed (a closed record has
+  no review cycle).
+- `sources[].accessedAt` → 2026-12-11; the claims line now says the posting was
+  re-checked on 2026-12-11 and had closed. Summary dates in both languages
+  updated to 2026-12-11.
+- Files kept, not deleted. Their `/jobs/<id>/` and `/bn/jobs/<id>/` pages are no
+  longer generated.
+
+## Part 2 — deadline corrections and the 19 live records
+
+- `canada-restaurant-manager-bourbon-st-grill`: `deadline` 2026-12-11 →
+  **2026-12-23** (original posting).
+- `bahrain-head-baker-raffles`: `deadline: 2026-12-19` added (original
+  validThrough).
+- The other 17 live records, plus those two: `lastVerifiedAt` 2026-12-10 →
+  **2026-12-11**, `reviewDueAt` 2026-12-17 → **2026-12-18**,
+  `sources[].accessedAt` → 2026-12-11, and the claims/summary verification dates
+  in EN and BN updated to 2026-12-11. No employer, salary, eligibility,
+  restriction, URL or application field changed.
+- `korea-manufacturing-work24` is **UNCERTAIN**: its dates are deliberately
+  unchanged (still 2026-12-10 / 2026-12-17). It remains listed today but needs
+  an owner decision at the next cycle. Flagged, not silently altered.
+
+## Gates (this tree)
+
+`npm run check` 152 files 0/0/0 · `npm test` 256/256 (247 tracked + 9 untracked
+collector) · `npm run build` **305 pages** (12 fewer: 6 records × 2 languages) ·
+`npm run check:links` 305 HTML / 71,616 links, 0 problems · `qa:a11y` 305 pages /
+0 findings · `qa:budget` 7/7.
+
+Built output: `/jobs/` and `/bn/jobs/` each link exactly **20** vacancy pages;
+none of the six closed records has an EN or BN job page left.
+
+## Notes
+
+- No schema, view, style, i18n or route file changed.
+- Untracked collector/log files remain untouched (owner decision B-02).
+
+---
+
 # PROGRESS — Batch 29 (homepage community band: open, not "coming soon")
 
 **Status:** COMPLETE and deployed (2026-12-11) · commit `4702ca9`
