@@ -622,7 +622,15 @@ const D = {
     'Visa types, work permits, lawful pathways and what to do before departure.',
   ],
   'home.regionsLede': ['অঞ্চল বেছে নিন', 'Or start from a region'],
-  'home.communitySoon': ['শীঘ্রই আসছে', 'Coming soon'],
+  'home.communityText': [
+    'কমিউনিটিতে যোগ দিন — আমাদের WhatsApp ও Telegram গ্রুপে প্রশ্ন করুন আর চাকরির আপডেট পান।',
+    'Join the community — ask questions and get job updates in our WhatsApp and Telegram groups.',
+  ],
+  'home.communityNote': [
+    'গ্রুপগুলো WhatsApp ও Telegram-এ চলে; FIWFH সেগুলো মডারেট করে না এবং প্রতিটি বার্তা পড়তে পারে না।',
+    'The groups run on WhatsApp and Telegram; FIWFH does not moderate them and cannot read every message.',
+  ],
+  'home.communityCta': ['কমিউনিটি পেজ দেখুন', 'Visit the community page'],
 
   // ------------------------------------------------------------ work routes
   // The middle layer between a country and its jobs. Labels here are shared by

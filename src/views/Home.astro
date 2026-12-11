@@ -963,17 +963,12 @@ const languageCards =
     <section class="hp-section" aria-labelledby="community-title">
       <div class="hp-band">
         <div>
-          <span class="hp-tag">{t(lang, 'home.communitySoon')}</span>
           <h2 id="community-title">{t(lang, 'nav.community')}</h2>
-          <p>
-            {L(
-              'WhatsApp ও Telegram গ্রুপ এখনো চালু হয়নি। লিংক তৈরি হলে এখানে যুক্ত হবে — আজ কোনো ভুয়া গ্রুপ বা ডেড বাটন নেই।',
-              'The WhatsApp and Telegram groups are not open yet. Real links will appear here when they exist — there are no fake groups or dead buttons today.',
-            )}
-          </p>
+          <p>{t(lang, 'home.communityText')}</p>
+          <p class="hp-band-note">{t(lang, 'home.communityNote')}</p>
         </div>
         <div class="hp-band-actions">
-          <a class="btn btn-outline" href={link('community')}>{t(lang, 'common.viewDetails')}</a>
+          <a class="btn btn-primary" href={link('community')}>{t(lang, 'home.communityCta')}</a>
           <a class="btn btn-outline" href={link('profile')}>{t(lang, 'nav.profile')}</a>
         </div>
       </div>
@@ -2330,7 +2325,7 @@ const languageCards =
   }
 
   .hp-band h2 {
-    margin: 8px 0 0;
+    margin: 0 0 6px;
     font-size: 1.2rem;
     color: var(--ink);
   }
@@ -2342,23 +2337,16 @@ const languageCards =
     color: var(--muted-strong);
   }
 
+  .hp-band .hp-band-note {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
   .hp-band-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-  }
-
-  .hp-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    background: var(--brand-orange-50);
-    color: #b34700;
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .hp-cta {
