@@ -42,8 +42,9 @@ export default defineConfig({
             filter: (page) =>
               !page.includes('/404') &&
               !/\/jobs\/demo-[^/]*\/?$/.test(page) &&
-              /* Private account surfaces carry noindex and must never be in the sitemap. */
-              !/^\/?(?:bn\/)?(?:profile|dashboard|saved-jobs|favorites|alerts|career-readiness|preferences)\/?$/.test(
+              /* Private account surfaces and the owner admin panel carry noindex
+                 and must never be in the sitemap. */
+              !/^\/?(?:bn\/)?(?:profile|dashboard|saved-jobs|favorites|alerts|career-readiness|preferences|admin)\/?$/.test(
                 new URL(page).pathname,
               ),
           }),

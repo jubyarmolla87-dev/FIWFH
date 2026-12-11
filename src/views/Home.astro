@@ -40,6 +40,7 @@ import {
   guideArt,
   flagSrc,
 } from '../data/images';
+import { ADMIN_SETTINGS } from '../data/admin-settings';
 import JobCard from '../components/JobCard.astro';
 import WarningBox from '../components/WarningBox.astro';
 
@@ -427,6 +428,15 @@ const languageCards =
   description={lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn}
   jsonLd={jsonLd}
 >
+  {/* Owner announcement from /admin/ settings. Empty text = no banner, so
+      the homepage is byte-identical to before until the owner sets one. */}
+  {(lang === 'en' ? ADMIN_SETTINGS.announcementEn : ADMIN_SETTINGS.announcementBn) && (
+    <div class="hp-announcement" role="region" aria-label={lang === 'en' ? 'Announcement' : 'ঘোষণা'}>
+      <div class="container">
+        <p>{lang === 'en' ? ADMIN_SETTINGS.announcementEn : ADMIN_SETTINGS.announcementBn}</p>
+      </div>
+    </div>
+  )}
   <!-- ------------------------------------------------------------- hero -->
   <section class="hp-hero">
     <div class="hp-hero-inner">
@@ -995,6 +1005,21 @@ const languageCards =
      homepage, and keeping it here stops the global stylesheet from growing
      another layer of overrides. Tokens come from `global.css`.
      ========================================================================== */
+
+  /* Owner announcement (set in /admin/; empty = never rendered). */
+  .hp-announcement {
+    background: var(--d2-orange, #ff6b0a);
+    color: var(--btn-accent-ink, #0b1a29);
+  }
+
+  .hp-announcement p {
+    margin: 0;
+    padding: 10px 0;
+    text-align: center;
+    font-weight: 650;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
 
   /* --------------------------------------------------------------- hero */
   /* The reference composition: copy on the left, and one large photograph

@@ -19,8 +19,9 @@ const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://fiwfh.vercel.app';
 const JSON_OUT = process.argv.includes('--json');
 
-/** Account routes: noindex, nofollow, and never in the sitemap. */
+/** Account routes + the owner admin panel: noindex, nofollow, never in the sitemap. */
 const PRIVATE = new Set([
+  'admin',
   'profile',
   'dashboard',
   'saved-jobs',
@@ -225,6 +226,9 @@ for (const file of htmlFiles(DIST)) {
 
   // ---- SEO ---------------------------------------------------------------
   const is404 = p === '/404.html';
+  /* /admin/ is a standalone owner tool with no Bengali twin, so the
+     EN/BN hreflang pair does not apply to it (every other check still does). */
+  const isAdmin = p === '/admin/';
   const expected = p === '/' ? `${ORIGIN}/` : `${ORIGIN}${p}`;
   const lang = p === '/bn/' || p.startsWith('/bn/') ? 'bn' : 'en';
 
@@ -245,12 +249,14 @@ for (const file of htmlFiles(DIST)) {
     if (page.canonical.length !== 1) add(p, 'canonical-count', String(page.canonical.length));
     else if (page.canonical[0] !== expected) add(p, 'canonical-value', `${page.canonical[0]} != ${expected}`);
 
-    const map = Object.fromEntries(page.hreflang.map((x) => x.split('=')));
-    const en = p.startsWith('/bn/') ? p.slice(3) : p;
-    const bn = p.startsWith('/bn/') ? p : `/bn${p}`;
-    const alts = { en: `${ORIGIN}${en}`, 'bn-BD': `${ORIGIN}${bn}`, 'x-default': `${ORIGIN}${en}` };
-    for (const [code, href] of Object.entries(alts)) {
-      if (map[code] !== href) add(p, 'hreflang', `${code}: ${map[code] ?? '(missing)'} != ${href}`);
+    if (!isAdmin) {
+      const map = Object.fromEntries(page.hreflang.map((x) => x.split('=')));
+      const en = p.startsWith('/bn/') ? p.slice(3) : p;
+      const bn = p.startsWith('/bn/') ? p : `/bn${p}`;
+      const alts = { en: `${ORIGIN}${en}`, 'bn-BD': `${ORIGIN}${bn}`, 'x-default': `${ORIGIN}${en}` };
+      for (const [code, href] of Object.entries(alts)) {
+        if (map[code] !== href) add(p, 'hreflang', `${code}: ${map[code] ?? '(missing)'} != ${href}`);
+      }
     }
   } else {
     if (page.canonical.length) add(p, 'canonical-404', page.canonical.join(','));

@@ -92,12 +92,13 @@ for (const path of forbidden) {
 
 // --- language leak checks ------------------------------------------------
 // English is the default and lives at the root, so every page outside /bn/
-// must be free of Bengali interface text. Two page types are exempt because
+// must be free of Bengali interface text. Three page types are exempt because
 // Bengali there is the actual content, not a translation bug: guide bodies that
-// have no English translation yet, and job detail pages (the original source
-// title and source notes are quoted verbatim).
+// have no English translation yet, job detail pages (the original source
+// title and source notes are quoted verbatim), and the owner-only /admin/
+// panel (English UI with Bengali helper labels, noindex and unlinked).
 const BENGALI = /[\u0980-\u09FF]/;
-const BENGALI_ALLOWED = [/^guides\/[^/]+\/index\.html$/, /^jobs\/[^/]+\/index\.html$/];
+const BENGALI_ALLOWED = [/^guides\/[^/]+\/index\.html$/, /^jobs\/[^/]+\/index\.html$/, /^admin\/index\.html$/];
 
 for (const file of htmlFiles) {
   const rel = relative(dist, file).replace(/\\/g, '/');

@@ -459,6 +459,53 @@ architecture, the public URLs or the Google-only sign-in policy.
   owner setup: `docs/PHASES_1_5_FINAL_COMPLETION_REPORT.md` and
   `docs/USER_DATA_SETUP.md`.
 
+## Owner admin panel (2026-12-11)
+
+`/admin/` (`src/pages/admin.astro` → `src/views/Admin.astro`) is the single
+owner tool: English UI with Bengali helper labels, `noindex`, unlinked, and
+excluded from the sitemap. It is **not** part of the bilingual catch-all
+route and has no Bengali twin.
+
+- **Writes go through one Vercel function** (`api/admin.js` →
+  `api/_lib/handler.mjs`), never from the browser. Each save is a GitHub
+  Contents-API commit to `main` (`admin: … by jubyarmolla87@gmail.com`) —
+  the commit is the publish step (Vercel rebuilds) and the audit trail.
+  Firestore was rejected for job data: the static build publishes from
+  Markdown, so a second store would never go live without a build trigger.
+- **Access is enforced server-side.** The handler verifies the Firebase ID
+  token against Google's JWKS (`api/_lib/auth.mjs`, Node crypto, no new
+  dependency) and requires the hard-coded `ADMIN_EMAIL`
+  (`jubyarmolla87@gmail.com`) **before** the GitHub client is constructed.
+  Any other account gets 403 and can change nothing; the UI denied screen
+  only mirrors this. `tests/admin.test.mjs` proves the denial with
+  self-signed tokens (expired/wrong-aud/tampered rejected, non-owner 403
+  with zero GitHub calls).
+- **The only credential is server-side:** `ADMIN_GITHUB_TOKEN` (fine-grained
+  PAT, Contents read/write on this repo only) plus `FIREBASE_PROJECT_ID`,
+  set by the owner in Vercel Production env vars — never `PUBLIC_`-prefixed,
+  never in the repo, never in client code. Missing token ⇒ honest 503 /
+  "server setup needed" panel. Setup: `docs/ADMIN_PANEL_SETUP.md`.
+- **Validation is one shared rule set** (`src/lib/admin/job-validation.mjs`)
+  used by the form and the server, mirroring the Zod schema + superRefine
+  gates (level C never published, published needs approval + applicationUrl,
+  restricted postings keep `restrictionNote`, evidence quotations required)
+  plus https-only URLs and registry-backed country/sector/language/route
+  checks. `src/lib/admin/job-markdown.mjs` parses/serialises frontmatter and
+  round-trips every real job file in tests; `src/lib/admin/registries.mjs`
+  is a generated snapshot for the server (regenerate with
+  `scripts/generate-admin-registries.mjs` after registry changes; the test
+  fails on drift). Unpublish = draft + `closedAt` today; re-verify =
+  `lastVerifiedAt` today + 7-day `reviewDueAt`, applied server-side to the
+  file as stored in GitHub.
+- **Site settings without code** live in `src/data/admin-settings.ts`
+  (homepage announcement EN+BN, rendered by `Home.astro` only when both are
+  set; the four community URLs read by `src/data/community.ts`). The admin
+  API rewrites that one file; invite URLs must pass the same allowlist as
+  `community.ts`.
+- **Drafts are never embedded in the page.** Job data is fetched from the
+  API only after owner verification, so removing `api/` + the admin page
+  leaves the public static site working unchanged (documented rollback).
+
 ## Where the detail lives
 
 - `docs/AI_CONTEXT.md` — verified current-state context for a new session.
@@ -497,6 +544,9 @@ architecture, the public URLs or the Google-only sign-in policy.
   what was built, what was verified, what is still open.
 - `docs/AUTH_SETUP.md` — Firebase project, Google provider, authorised domains,
   Vercel variables, and the exact steps to verify a real sign-in.
+- `docs/ADMIN_PANEL_SETUP.md` — /admin/ architecture (GitHub-commit writes via
+  the Vercel function, server-side owner allowlist), the owner's exact
+  GitHub-token + Vercel env steps, troubleshooting and rollback.
 - `docs/USER_DATA_SETUP.md` — storage adapters, the Firestore flag and the
   owner's external setup steps for persistence, alerts and community links.
 - `docs/OWNER_SETUP_GUIDE.md` — the single ordered checklist for the owner's

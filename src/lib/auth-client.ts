@@ -87,6 +87,9 @@ export interface AuthController {
   updateDisplayName(name: string): Promise<AuthProfile | null>;
   /** Completes a `signInWithRedirect` round trip. Safe to call on every load. */
   completeRedirect(): Promise<AuthProfile | null>;
+  /** Fresh Firebase ID token for the signed-in user, or null when signed out.
+   *  Used only by /admin/ to prove identity to the server API on each call. */
+  getIdToken(): Promise<string | null>;
 }
 
 const GOOGLE_PHOTO_HOSTS = new Set(['googleusercontent.com', 'ggpht.com']);
@@ -225,6 +228,12 @@ export function createAuthController(config: FirebaseWebConfig): AuthController 
 
     async signOut() {
       await firebaseSignOut(auth);
+    },
+
+    async getIdToken() {
+      const user = auth.currentUser;
+      if (!user) return null;
+      return user.getIdToken();
     },
 
     async updateDisplayName(name) {

@@ -16,7 +16,12 @@
  * Channel lives at `whatsapp.com/channel/<id>`. That last host is wider than a
  * bare invite domain, so it is flagged for owner review in the Batch 10 audit.
  * `npm test` rejects every other host, so a typo or redirector cannot ship.
+ *
+ * The four URLs themselves live in `src/data/admin-settings.ts`, which the
+ * owner edits through /admin/ (no code change needed). The defaults
+ * committed there are the same owner-supplied invites listed above.
  */
+import { ADMIN_SETTINGS } from './admin-settings.ts';
 
 export interface CommunityChannel {
   id: 'whatsapp' | 'whatsapp-community' | 'telegram' | 'telegram-group';
@@ -55,7 +60,7 @@ const ALLOWED_COMMUNITY_PATHS: Record<(typeof ALLOWED_COMMUNITY_HOSTS)[number], 
 export const COMMUNITY_CHANNELS: CommunityChannel[] = [
   {
     id: 'telegram',
-    url: 'https://t.me/fiwfhofficial',
+    url: ADMIN_SETTINGS.communityUrls.telegram,
     nameEn: 'FIWFH Official Channel',
     nameBn: 'FIWFH অফিসিয়াল চ্যানেল',
     descriptionEn:
@@ -78,7 +83,7 @@ export const COMMUNITY_CHANNELS: CommunityChannel[] = [
   },
   {
     id: 'whatsapp',
-    url: 'https://whatsapp.com/channel/0029VbBfaxCKLaHuPjNQ1y1z',
+    url: ADMIN_SETTINGS.communityUrls.whatsapp,
     nameEn: 'FIWFH WhatsApp Channel',
     nameBn: 'FIWFH WhatsApp চ্যানেল',
     descriptionEn:
@@ -101,7 +106,7 @@ export const COMMUNITY_CHANNELS: CommunityChannel[] = [
   },
   {
     id: 'whatsapp-community',
-    url: 'https://chat.whatsapp.com/EpXnt44iyCR5sRRqJ9zhD3',
+    url: ADMIN_SETTINGS.communityUrls.whatsappCommunity,
     nameEn: 'Join FIWFH WhatsApp Community',
     nameBn: 'FIWFH WhatsApp কমিউনিটিতে যোগ দিন',
     descriptionEn:
@@ -124,7 +129,7 @@ export const COMMUNITY_CHANNELS: CommunityChannel[] = [
   },
   {
     id: 'telegram-group',
-    url: 'https://t.me/+VO3bXku2SJVkYTll',
+    url: ADMIN_SETTINGS.communityUrls.telegramGroup,
     nameEn: 'Telegram Discussion Group',
     nameBn: 'Telegram আলোচনা গ্রুপ',
     descriptionEn:

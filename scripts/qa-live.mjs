@@ -54,6 +54,7 @@ async function surfaceChecks() {
     '/community/',
     '/bn/community/',
     '/profile/',
+    '/admin/',
     '/regions/north-america/',
     '/countries/canada/',
     ...(liveJob ? [`/jobs/${liveJob}/`] : []),
@@ -205,6 +206,24 @@ async function indexingChecks() {
     `status=${profile.status} robots=${profileRobots || 'none'}`,
   );
 
+  /* The owner admin panel: served, noindex, and its API refuses
+     unauthenticated calls (the function itself must be deployed). */
+  const admin = await get('/admin/');
+  const adminRobots = (
+    admin.body.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? ''
+  ).toLowerCase();
+  check(
+    'the admin page is served but stays noindex',
+    admin.status === 200 && adminRobots.includes('noindex') && adminRobots.includes('nofollow'),
+    `status=${admin.status} robots=${adminRobots || 'none'}`,
+  );
+  const adminApi = await get('/api/admin?resource=status');
+  check(
+    'the admin API rejects unauthenticated calls',
+    adminApi.status === 401,
+    `status=${adminApi.status}`,
+  );
+
   const community = await get('/community/');
   check(
     'the community page is a real indexable page',
@@ -226,6 +245,11 @@ async function indexingChecks() {
     'the sitemap excludes /profile/',
     !urls.some((u) => /\/profile\/$/.test(u)),
     urls.filter((u) => u.includes('/profile')).join(', '),
+  );
+  check(
+    'the sitemap excludes /admin/',
+    !urls.some((u) => /\/admin\/$/.test(u)),
+    urls.filter((u) => u.includes('/admin')).join(', '),
   );
   check(
     'the sitemap includes the permanent community page',

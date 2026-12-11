@@ -1,0 +1,114 @@
+/**
+ * Minimal GitHub Contents/Git API client for the admin writes.
+ *
+ * One fine-grained credential powers it: `ADMIN_GITHUB_TOKEN`, held only in
+ * the server environment (Vercel variable, never `PUBLIC_`-prefixed, never
+ * in the repo). Every save is a real commit on `main`, which is both the
+ * publish step (Vercel rebuilds) and the audit trail (commit message +
+ * GitHub history). No other GitHub access exists anywhere in the site.
+ */
+
+export const JOBS_DIR = 'src/content/jobs';
+export const SETTINGS_PATH = 'src/data/admin-settings.ts';
+
+export class GitHubError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.name = 'GitHubError';
+    this.status = status;
+  }
+}
+
+export function createGitHubClient({ token, repo, branch = 'main', fetchImpl = fetch, apiBase = 'https://api.github.com' }) {
+  const headers = {
+    accept: 'application/vnd.github+json',
+    authorization: `Bearer ${token}`,
+    'x-github-api-version': '2022-11-28',
+    'user-agent': 'fiwfh-admin',
+  };
+
+  async function request(path, init = {}) {
+    const res = await fetchImpl(`${apiBase}${path}`, {
+      ...init,
+      headers: { ...headers, ...(init.headers ?? {}) },
+    });
+    if (res.status === 204) return null;
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const detail = typeof body?.message === 'string' ? body.message : `HTTP ${res.status}`;
+      throw new GitHubError(res.status, detail);
+    }
+    return body;
+  }
+
+  const encodedPath = (p) => p.split('/').map(encodeURIComponent).join('/');
+
+  return {
+    /** File at path → {sha, content} (utf8), or null when it does not exist. */
+    async getFile(path) {
+      try {
+        const body = await request(`/repos/${repo}/contents/${encodedPath(path)}?ref=${encodeURIComponent(branch)}`);
+        const content = Buffer.from(String(body.content ?? '').replace(/\n/g, ''), 'base64').toString('utf8');
+        return { sha: body.sha, content };
+      } catch (error) {
+        if (error instanceof GitHubError && error.status === 404) return null;
+        throw error;
+      }
+    },
+
+    /** Create or update a file in one commit. `sha` is required for updates. */
+    async putFile(path, content, message, sha) {
+      const body = {
+        message,
+        branch,
+        content: Buffer.from(content, 'utf8').toString('base64'),
+        ...(sha ? { sha } : {}),
+      };
+      const result = await request(`/repos/${repo}/contents/${encodedPath(path)}`, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      return {
+        sha: result?.content?.sha ?? null,
+        commitSha: result?.commit?.sha ?? null,
+        commitUrl: result?.commit?.html_url ?? null,
+      };
+    },
+
+    /** Every job file via one tree listing + blob reads (12 at a time). */
+    async listJobFiles() {
+      const tree = await request(`/repos/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+      const entries = (tree.tree ?? []).filter(
+        (e) => e.type === 'blob' && e.path.startsWith(`${JOBS_DIR}/`) && e.path.endsWith('.md'),
+      );
+      const files = [];
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(12, entries.length || 1) }, async () => {
+        while (cursor < entries.length) {
+          const entry = entries[cursor];
+          cursor += 1;
+          const blob = await request(`/repos/${repo}/git/blobs/${entry.sha}`);
+          const content = Buffer.from(String(blob.content ?? '').replace(/\n/g, ''), 'base64').toString('utf8');
+          const filename = entry.path.slice(JOBS_DIR.length + 1);
+          files.push({ id: filename.replace(/\.md$/, ''), path: entry.path, sha: entry.sha, content });
+        }
+      });
+      await Promise.all(workers);
+      return files.sort((a, b) => a.id.localeCompare(b.id));
+    },
+
+    /** Recent commits (optionally limited to a path), newest first. */
+    async listCommits(path, perPage = 30) {
+      const qs = new URLSearchParams({ sha: branch, per_page: String(perPage) });
+      if (path) qs.set('path', path);
+      const body = await request(`/repos/${repo}/commits?${qs.toString()}`);
+      return (Array.isArray(body) ? body : []).map((c) => ({
+        sha: c.sha,
+        message: c.commit?.message ?? '',
+        date: c.commit?.author?.date ?? c.commit?.committer?.date ?? null,
+        url: c.html_url ?? null,
+      }));
+    },
+  };
+}

@@ -1,0 +1,1478 @@
+---
+/**
+ * Owner admin panel (/admin/) — English UI with Bengali helper labels.
+ *
+ * Security model: this page only renders the sign-in prompt until Firebase
+ * reports a session AND the server API (`/api/admin`, Vercel function)
+ * verifies the ID token and the single owner email allowlist. Job drafts
+ * are never embedded in this HTML — they are fetched from the API after
+ * that check, so removing this page (or the api/ folder) leaves the
+ * public static site untouched. The page is noindex and unlinked.
+ */
+import '../styles/global.css';
+import AccountBootstrap from '../components/AccountBootstrap.astro';
+import { FIREBASE_CONFIGURED } from '../lib/firebase-config';
+import { COUNTRIES } from '../data/countries';
+import { SECTORS } from '../data/sectors';
+import { OCCUPATIONS } from '../data/occupations';
+import { SITE_URL } from '../data/site';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin · FIWFH</title>
+    <meta name="description" content="FIWFH owner admin panel. Private — sign-in required." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={`${SITE_URL}/admin/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FIWFH" />
+    <meta property="og:title" content="Admin · FIWFH" />
+    <meta property="og:description" content="FIWFH owner admin panel. Private — sign-in required." />
+    <meta property="og:url" content={`${SITE_URL}/admin/`} />
+    <meta property="og:image" content={`${SITE_URL}/og-default.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Admin · FIWFH" />
+    <meta name="twitter:description" content="FIWFH owner admin panel. Private — sign-in required." />
+    <meta name="theme-color" content="#0B1B33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <AccountBootstrap lang="en" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('fiwfh_theme');
+          document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body data-admin data-configured={FIREBASE_CONFIGURED ? 'true' : 'false'}>
+    <a class="skip-link" href="#main">Skip to admin content</a>
+
+    <header class="adm-top">
+      <div class="adm-top-inner">
+        <p class="adm-brand">FIWFH Admin <span class="adm-bn-sub">অ্যাডমিন প্যানেল</span></p>
+        <div class="adm-top-actions">
+          <span class="adm-user-email" id="adm-user-email" hidden></span>
+          <button class="btn btn-outline btn-sm" type="button" id="adm-signout" hidden>Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="adm-main">
+      <p class="adm-state" id="adm-loading" role="status">Checking sign-in… <span class="adm-bn-sub">সাইন-ইন যাচাই হচ্ছে…</span></p>
+
+      <!-- Signed out -->
+      <section class="adm-panel" id="adm-login" hidden aria-labelledby="adm-login-title">
+        <h1 id="adm-login-title">Admin sign-in</h1>
+        <p>
+          This panel is for the site owner only. Sign in with the owner Google account —
+          any other account gets an access-denied screen and can change nothing.
+          <span class="adm-bn-sub">শুধু সাইটের মালিকের অ্যাকাউন্টেই প্রবেশ করা যাবে।</span>
+        </p>
+        {!FIREBASE_CONFIGURED && (
+          <p class="adm-alert" role="alert">
+            Google sign-in is not configured in this build (missing PUBLIC_FIREBASE_* variables).
+            See docs/AUTH_SETUP.md, then redeploy.
+          </p>
+        )}
+        <button class="btn btn-primary auth-google" type="button" id="adm-signin" disabled={!FIREBASE_CONFIGURED}>
+          Continue with Google
+        </button>
+        <p class="adm-alert" id="adm-login-error" role="alert" hidden></p>
+      </section>
+
+      <!-- Signed in, but not the owner (UI mirror of the server-side 403) -->
+      <section class="adm-panel" id="adm-denied" hidden aria-labelledby="adm-denied-title">
+        <h2 id="adm-denied-title">Access denied</h2>
+        <p>
+          You are signed in as <strong id="adm-denied-email"></strong>, which is not the
+          owner account, so the admin panel and its API stay locked.
+          <span class="adm-bn-sub">এই অ্যাকাউন্টে অ্যাডমিন প্যানেলে প্রবেশের অনুমতি নেই।</span>
+        </p>
+        <button class="btn btn-outline" type="button" id="adm-denied-signout">Sign out and switch account</button>
+      </section>
+
+      <!-- Owner verified by the server, but the server credential is missing -->
+      <section class="adm-panel" id="adm-setup" hidden aria-labelledby="adm-setup-title">
+        <h2 id="adm-setup-title">Server setup needed</h2>
+        <p>
+          You are verified as the owner, but the admin API has no GitHub credential yet,
+          so nothing can be read or changed. The owner must set the server environment
+          variables in Vercel (never in this page) and redeploy:
+        </p>
+        <ul class="adm-list">
+          <li><code>ADMIN_GITHUB_TOKEN</code> — fine-grained GitHub token, Contents read/write on this repo only</li>
+          <li><code>ADMIN_GITHUB_REPO</code> — optional, defaults to this repository</li>
+          <li><code>ADMIN_GITHUB_BRANCH</code> — optional, defaults to <code>main</code></li>
+          <li><code>FIREBASE_PROJECT_ID</code> — the Firebase project id (e.g. fiwfh-e4486)</li>
+        </ul>
+        <p>Exact steps: <code>docs/ADMIN_PANEL_SETUP.md</code>. <span class="adm-bn-sub">সার্ভারে সেটআপ বাকি আছে।</span></p>
+      </section>
+
+      <!-- Owner app -->
+      <div id="adm-app" hidden>
+        <nav class="adm-tabs" aria-label="Admin sections">
+          <a href="#adm-tab-dashboard">Dashboard</a>
+          <a href="#adm-tab-jobs">Jobs · চাকরি</a>
+          <a href="#adm-tab-queue">Review queue · যাচাই বাকি</a>
+          <a href="#adm-tab-settings">Settings · সেটিংস</a>
+          <a href="#adm-tab-audit">Audit · রেকর্ড</a>
+        </nav>
+
+        <p class="adm-alert" id="adm-data-warnings" role="alert" hidden></p>
+
+        <section class="adm-section" id="adm-tab-dashboard" aria-labelledby="adm-dash-title">
+          <h2 id="adm-dash-title">Dashboard <span class="adm-bn-sub">সারসংক্ষেপ</span></h2>
+          <div class="adm-stats" id="adm-stats"></div>
+          <div class="adm-grid-2">
+            <div class="adm-card">
+              <h3>By country</h3>
+              <ul class="adm-count-list" id="adm-count-country"></ul>
+            </div>
+            <div class="adm-card">
+              <h3>By sector</h3>
+              <ul class="adm-count-list" id="adm-count-sector"></ul>
+            </div>
+            <div class="adm-card">
+              <h3>By verification level</h3>
+              <ul class="adm-count-list" id="adm-count-level"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="adm-section" id="adm-tab-jobs" aria-labelledby="adm-jobs-title">
+          <div class="adm-section-head">
+            <h2 id="adm-jobs-title">Jobs <span class="adm-bn-sub">চাকরি (<span id="adm-jobs-count">0</span>)</span></h2>
+            <button class="btn btn-accent" type="button" id="adm-new">+ New job</button>
+          </div>
+          <div class="adm-filters">
+            <label>Search <input class="adm-input" type="search" id="adm-search" placeholder="Title, employer, city…" /></label>
+            <label>Status
+              <select class="adm-input" id="adm-f-status">
+                <option value="">All</option><option value="published">Published</option>
+                <option value="draft">Draft</option><option value="closed">Closed</option>
+              </select>
+            </label>
+            <label>Level
+              <select class="adm-input" id="adm-f-level">
+                <option value="">All levels</option><option>A</option><option>B</option><option>C</option>
+              </select>
+            </label>
+            <label>Country
+              <select class="adm-input" id="adm-f-country">
+                <option value="">All countries</option>
+                {COUNTRIES.map((c) => <option value={c.id}>{c.nameEn}</option>)}
+              </select>
+            </label>
+            <label>Sector
+              <select class="adm-input" id="adm-f-sector">
+                <option value="">All sectors</option>
+                {SECTORS.map((s) => <option value={s.id}>{s.nameEn}</option>)}
+              </select>
+            </label>
+          </div>
+          <ul class="adm-jobs" id="adm-jobs"></ul>
+          <p class="adm-empty" id="adm-jobs-empty" hidden>No jobs match. <span class="adm-bn-sub">কোনো চাকরি মিলছে না।</span></p>
+        </section>
+
+        <section class="adm-section" id="adm-jobform-section" hidden aria-labelledby="adm-form-title">
+          <h2 id="adm-form-title">Job form</h2>
+          <p class="adm-note">
+            Saving commits the Markdown file to GitHub <code>main</code> (the audit trail) and the
+            site rebuilds from it. Invalid records cannot be saved — the same rules run here
+            and again on the server. Never invent facts: unknown stays “Not stated”.
+          </p>
+          <ul class="adm-errors" id="adm-errors" role="alert" hidden></ul>
+          <form id="adm-form" novalidate>
+            <fieldset>
+              <legend>Identity · পরিচিতি</legend>
+              <div class="adm-fields">
+                <label>Slug / job id * <input class="adm-input" id="f-id" required placeholder="country-role-employer" /></label>
+                <label>Status *
+                  <select class="adm-input" id="f-status"><option value="draft">draft</option><option value="published">published</option></select>
+                </label>
+                <label>Verification level *
+                  <select class="adm-input" id="f-verification"><option>A</option><option>B</option><option>C</option></select>
+                </label>
+                <label class="adm-check"><input type="checkbox" id="f-ownerApproved" /> Owner approved</label>
+                <label class="adm-check"><input type="checkbox" id="f-demo" /> Demo record (never public/real)</label>
+                <label>Title (English) * <input class="adm-input" id="f-titleEn" /></label>
+                <label>Title (বাংলা) * <input class="adm-input" id="f-titleBn" lang="bn" /></label>
+                <label>Original title <input class="adm-input" id="f-originalTitle" /></label>
+                <label>Occupation (English) * <input class="adm-input" id="f-occEn" /></label>
+                <label>Occupation (বাংলা) * <input class="adm-input" id="f-occBn" lang="bn" /></label>
+                <label>Occupation registry id
+                  <select class="adm-input" id="f-occupationId">
+                    <option value="">— none —</option>
+                    {OCCUPATIONS.map((o) => <option value={o.id}>{o.id} · {o.name.en}</option>)}
+                  </select>
+                </label>
+                <label>Mapping evidence (quote, if registry id set) <textarea class="adm-input" id="f-mappingEvidence" rows="2"></textarea></label>
+                <label>Sector *
+                  <select class="adm-input" id="f-sector">
+                    {SECTORS.map((s) => <option value={s.id}>{s.nameEn}</option>)}
+                  </select>
+                </label>
+                <label>Country *
+                  <select class="adm-input" id="f-country">
+                    {COUNTRIES.map((c) => <option value={c.id}>{c.nameEn}</option>)}
+                  </select>
+                </label>
+                <p class="adm-note" id="f-region-note">Region: —</p>
+                <label>City (English) <input class="adm-input" id="f-cityEn" /></label>
+                <label>City (বাংলা) <input class="adm-input" id="f-cityBn" lang="bn" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Vacancy &amp; employer · নিয়োগকর্তা</legend>
+              <div class="adm-fields">
+                <label>Job type *
+                  <select class="adm-input" id="f-jobType">
+                    <option>full-time</option><option>contract</option><option>seasonal</option><option>part-time</option>
+                  </select>
+                </label>
+                <label>Vacancies <input class="adm-input" id="f-vacancies" type="number" min="1" step="1" /></label>
+                <label>Contract months <input class="adm-input" id="f-contractMonths" type="number" min="1" step="1" /></label>
+                <label>Employer name * <input class="adm-input" id="f-employerName" /></label>
+                <label>Employer website <input class="adm-input" id="f-employerWebsite" type="url" placeholder="https://…" /></label>
+                <label>Employer evidence <input class="adm-input" id="f-employerEvidence" /></label>
+                <label>Contract note (English) <input class="adm-input" id="f-contractNoteEn" /></label>
+                <label>Contract note (বাংলা) <input class="adm-input" id="f-contractNoteBn" lang="bn" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Salary · বেতন</legend>
+              <div class="adm-fields">
+                <label>Salary min <input class="adm-input" id="f-salaryMin" type="number" min="0" step="any" /></label>
+                <label>Salary max <input class="adm-input" id="f-salaryMax" type="number" min="0" step="any" /></label>
+                <label>Currency (3 letters) <input class="adm-input" id="f-currency" maxlength="3" placeholder="SAR" /></label>
+                <label>Per
+                  <select class="adm-input" id="f-salaryPeriod"><option>month</option><option>year</option><option>day</option><option>hour</option></select>
+                </label>
+                <label class="adm-check"><input type="checkbox" id="f-salaryGross" /> Gross salary</label>
+                <label>BDT estimate <input class="adm-input" id="f-bdtEstimate" type="number" min="0" step="any" /></label>
+                <label>Exchange rate <input class="adm-input" id="f-exchangeRate" type="number" min="0" step="any" /></label>
+                <label>Rate source <input class="adm-input" id="f-exchangeRateSource" /></label>
+                <label>Rate date <input class="adm-input" id="f-exchangeRateDate" type="date" /></label>
+                <label class="adm-wide">Salary evidence (quote the source wording) <textarea class="adm-input" id="f-salaryEvidence" rows="2"></textarea></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Benefits · সুবিধা</legend>
+              <div class="adm-fields">
+                <label>Overtime (English) <input class="adm-input" id="f-overtimeEn" /></label>
+                <label>Overtime (বাংলা) <input class="adm-input" id="f-overtimeBn" lang="bn" /></label>
+                <label>Accommodation
+                  <select class="adm-input" id="f-accommodation"><option>unknown</option><option>provided</option><option>allowance</option><option>not-provided</option></select>
+                </label>
+                <label>Meals
+                  <select class="adm-input" id="f-meals"><option>unknown</option><option>provided</option><option>allowance</option><option>not-provided</option></select>
+                </label>
+                <label>Transport
+                  <select class="adm-input" id="f-transport"><option>unknown</option><option>provided</option><option>allowance</option><option>not-provided</option></select>
+                </label>
+                <label>Airfare
+                  <select class="adm-input" id="f-airfare"><option>unknown</option><option>employer</option><option>employee</option><option>shared</option></select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Requirements · যোগ্যতা</legend>
+              <div class="adm-fields">
+                <label>Age min <input class="adm-input" id="f-ageMin" type="number" min="16" max="70" /></label>
+                <label>Age max <input class="adm-input" id="f-ageMax" type="number" min="16" max="70" /></label>
+                <label>Education (English) <input class="adm-input" id="f-educationEn" /></label>
+                <label>Education (বাংলা) <input class="adm-input" id="f-educationBn" lang="bn" /></label>
+                <label>Experience (English) <input class="adm-input" id="f-experienceEn" /></label>
+                <label>Experience (বাংলা) <input class="adm-input" id="f-experienceBn" lang="bn" /></label>
+                <label>Language requirement (English) <input class="adm-input" id="f-languageRequirementEn" /></label>
+                <label>Language requirement (বাংলা) <input class="adm-input" id="f-languageRequirementBn" lang="bn" /></label>
+                <label>Gender
+                  <select class="adm-input" id="f-gender"><option>any</option><option>male</option><option>female</option></select>
+                </label>
+              </div>
+              <p class="adm-note">Structured languages</p>
+              <div id="adm-languages"></div>
+              <button class="btn btn-outline btn-sm" type="button" id="adm-add-language">+ language</button>
+              <p class="adm-note">Skills (EN + BN each)</p>
+              <div id="adm-skills"></div>
+              <button class="btn btn-outline btn-sm" type="button" id="adm-add-skill">+ skill</button>
+              <p class="adm-note">Documents (EN + BN each)</p>
+              <div id="adm-documents"></div>
+              <button class="btn btn-outline btn-sm" type="button" id="adm-add-document">+ document</button>
+            </fieldset>
+
+            <fieldset>
+              <legend>Eligibility &amp; evidence · আবেদনযোগ্যতা</legend>
+              <div class="adm-fields">
+                <label>Eligibility
+                  <select class="adm-input" id="f-eligibility"><option>unclear</option><option>explicitly-open</option><option>restricted</option></select>
+                </label>
+                <label>Eligibility evidence (quote) <textarea class="adm-input" id="f-eligibilityEvidence" rows="2"></textarea></label>
+                <label>Qualification level
+                  <select class="adm-input" id="f-qualificationLevel"><option value="">— not stated —</option><option>none</option><option>secondary</option><option>vocational</option><option>degree</option></select>
+                </label>
+                <label>Qualification evidence (quote) <textarea class="adm-input" id="f-qualificationEvidence" rows="2"></textarea></label>
+                <label>Visa type (English) <input class="adm-input" id="f-visaTypeEn" /></label>
+                <label>Visa type (বাংলা) <input class="adm-input" id="f-visaTypeBn" lang="bn" /></label>
+                <label>International applicants
+                  <select class="adm-input" id="f-internationalApplicants"><option>unknown</option><option>open</option><option>restricted</option></select>
+                </label>
+                <label>International evidence (quote) <textarea class="adm-input" id="f-internationalEvidence" rows="2"></textarea></label>
+                <label>Bangladesh eligible
+                  <select class="adm-input" id="f-bangladeshEligible"><option>unknown</option><option>yes</option><option>no</option></select>
+                </label>
+                <label>Bangladesh evidence (quote) <textarea class="adm-input" id="f-bangladeshEvidence" rows="2"></textarea></label>
+                <label>Visa support
+                  <select class="adm-input" id="f-visaSupport"><option>not-stated</option><option>employer-assisted</option><option>not-available</option></select>
+                </label>
+                <label>Visa evidence (quote) <textarea class="adm-input" id="f-visaEvidence" rows="2"></textarea></label>
+                <label>Experience level
+                  <select class="adm-input" id="f-experienceLevel"><option value="">— not stated —</option><option>entry</option><option>mid</option><option>senior</option></select>
+                </label>
+                <label>Source kind
+                  <select class="adm-input" id="f-sourceKind"><option>employer</option><option>government</option><option>recognized-platform</option><option>aggregator</option></select>
+                </label>
+                <label>Restriction note (English) <input class="adm-input" id="f-restrictionNoteEn" /></label>
+                <label>Restriction note (বাংলা) <input class="adm-input" id="f-restrictionNoteBn" lang="bn" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Work route · ভিসা পথ</legend>
+              <p class="adm-note">Leave unmapped unless the visa path was checked against the route’s official source.</p>
+              <div class="adm-fields">
+                <label>Work route
+                  <select class="adm-input" id="f-workRoute"><option value="">— none —</option></select>
+                </label>
+                <label>Route category
+                  <select class="adm-input" id="f-workCategory"><option value="">— none —</option></select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Application · আবেদন</legend>
+              <div class="adm-fields">
+                <label class="adm-wide">Application URL * (published) <input class="adm-input" id="f-applicationUrl" type="url" placeholder="https://…" /></label>
+                <label>Destination type
+                  <select class="adm-input" id="f-applicationDestinationType">
+                    <option>source-only</option><option>direct-employer-vacancy</option><option>employer-career-page</option>
+                    <option>verified-third-party</option><option>aggregator-listing</option><option>news-or-article</option><option>broken-or-expired</option>
+                  </select>
+                </label>
+                <label>Application URL checked <input class="adm-input" id="f-applicationUrlCheckedAt" type="date" /></label>
+                <label>Deadline <input class="adm-input" id="f-deadline" type="date" /></label>
+                <label>Closed at <input class="adm-input" id="f-closedAt" type="date" /></label>
+                <label>Deadline timezone <input class="adm-input" id="f-deadlineTimezone" placeholder="Asia/Dhaka" /></label>
+                <label>Application note (English) <input class="adm-input" id="f-applicationNoteEn" /></label>
+                <label>Application note (বাংলা) <input class="adm-input" id="f-applicationNoteBn" lang="bn" /></label>
+                <label>Deadline note (English) <input class="adm-input" id="f-deadlineNoteEn" /></label>
+                <label>Deadline note (বাংলা) <input class="adm-input" id="f-deadlineNoteBn" lang="bn" /></label>
+                <label>BMET note (English) <input class="adm-input" id="f-bmetNoteEn" /></label>
+                <label>BMET note (বাংলা) <input class="adm-input" id="f-bmetNoteBn" lang="bn" /></label>
+                <label>Govt cost note (English) <input class="adm-input" id="f-govtCostNoteEn" /></label>
+                <label>Govt cost note (বাংলা) <input class="adm-input" id="f-govtCostNoteBn" lang="bn" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Copy &amp; sources · লেখা ও উৎস</legend>
+              <div class="adm-fields">
+                <label class="adm-wide">Summary (English) * <textarea class="adm-input" id="f-summaryEn" rows="4"></textarea></label>
+                <label class="adm-wide">Summary (বাংলা) * <textarea class="adm-input" id="f-summaryBn" rows="4" lang="bn"></textarea></label>
+                <label class="adm-wide">Search aliases (comma separated) <textarea class="adm-input" id="f-searchAliases" rows="2"></textarea></label>
+              </div>
+              <p class="adm-note">Sources — at least one, the page you opened to verify this job *</p>
+              <div id="adm-sources"></div>
+              <button class="btn btn-outline btn-sm" type="button" id="adm-add-source">+ source</button>
+            </fieldset>
+
+            <fieldset>
+              <legend>Verification dates · যাচাইয়ের তারিখ</legend>
+              <div class="adm-fields">
+                <label>Last verified * <input class="adm-input" id="f-lastVerifiedAt" type="date" /></label>
+                <label>Review due <input class="adm-input" id="f-reviewDueAt" type="date" /></label>
+                <label>Published at * <input class="adm-input" id="f-publishedAt" type="date" /></label>
+                <label>Last updated <input class="adm-input" id="f-lastUpdatedAt" type="date" /></label>
+                <label class="adm-check"><input type="checkbox" id="f-sponsored" /> Sponsored</label>
+                <label>Sponsorship label <input class="adm-input" id="f-sponsorshipLabel" /></label>
+              </div>
+            </fieldset>
+
+            <div class="adm-form-actions">
+              <button class="btn btn-accent" type="submit" id="adm-save">Save job</button>
+              <button class="btn btn-outline" type="button" id="adm-cancel-form">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="adm-section" id="adm-tab-queue" aria-labelledby="adm-queue-title">
+          <h2 id="adm-queue-title">Review queue <span class="adm-bn-sub">যাচাই বাকি — পুরনো আগে</span></h2>
+          <p class="adm-note">Published jobs past their review date first (oldest first), then those due within 7 days. Open the original posting, then use Re-verify.</p>
+          <ul class="adm-jobs" id="adm-queue"></ul>
+          <p class="adm-empty" id="adm-queue-empty" hidden>Nothing is due. <span class="adm-bn-sub">সব ঠিক আছে।</span></p>
+        </section>
+
+        <section class="adm-section" id="adm-tab-settings" aria-labelledby="adm-settings-title">
+          <h2 id="adm-settings-title">Site settings <span class="adm-bn-sub">সাইট সেটিংস</span></h2>
+          <form id="adm-settings-form" novalidate>
+            <ul class="adm-errors" id="adm-settings-errors" role="alert" hidden></ul>
+            <div class="adm-fields">
+              <label class="adm-wide">Homepage announcement (English) <textarea class="adm-input" id="s-announcementEn" rows="2" maxlength="500"></textarea></label>
+              <label class="adm-wide">Homepage announcement (বাংলা) <textarea class="adm-input" id="s-announcementBn" rows="2" maxlength="500" lang="bn"></textarea></label>
+              <label>Telegram channel URL <input class="adm-input" id="s-telegram" type="url" placeholder="https://t.me/…" /></label>
+              <label>WhatsApp channel URL <input class="adm-input" id="s-whatsapp" type="url" placeholder="https://whatsapp.com/channel/…" /></label>
+              <label>WhatsApp community URL <input class="adm-input" id="s-whatsappCommunity" type="url" placeholder="https://chat.whatsapp.com/…" /></label>
+              <label>Telegram group URL <input class="adm-input" id="s-telegramGroup" type="url" placeholder="https://t.me/+…" /></label>
+            </div>
+            <p class="adm-note">Only https invite links on wa.me, chat.whatsapp.com, whatsapp.com/channel/… or t.me can be saved. Leave a field empty to hide that Join button.</p>
+            <button class="btn btn-accent" type="submit">Save settings</button>
+          </form>
+        </section>
+
+        <section class="adm-section" id="adm-tab-audit" aria-labelledby="adm-audit-title">
+          <h2 id="adm-audit-title">Audit trail <span class="adm-bn-sub">পরিবর্তনের রেকর্ড</span></h2>
+          <p class="adm-note">Every save above is a GitHub commit on <code>main</code> — this list is the recent admin commits; full history lives in the repository.</p>
+          <ul class="adm-jobs" id="adm-audit"></ul>
+        </section>
+      </div>
+
+      <div class="adm-toast" id="adm-toast" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <footer class="adm-foot">
+      <p>FIWFH Admin — owner tool only. <a href="/">Back to the public site</a></p>
+    </footer>
+
+    <script>
+      import { authController, completeAuthRedirect, subscribeAuth } from '../lib/account-session.ts';
+      import { COUNTRIES } from '../data/countries.ts';
+      import { SECTORS } from '../data/sectors.ts';
+      import { LANGUAGES } from '../data/languages.ts';
+      import { WORK_ROUTES, routesForCountry } from '../data/work-routes.ts';
+      import { OCCUPATIONS } from '../data/occupations.ts';
+      import {
+        normalizeJobInput,
+        validateJob,
+        ENUMS,
+        JOB_ID_RE,
+        todayInDhaka,
+        addDays,
+        isValidDateString,
+      } from '../lib/admin/job-validation.mjs';
+      import { validateAdminSettings } from '../lib/admin/settings-validation.mjs';
+
+      const ADMIN_EMAIL = 'jubyarmolla87@gmail.com';
+      const configuredBuild = document.body?.dataset.configured === 'true';
+      const $ = (id: string) => document.getElementById(id) as HTMLElement | null;
+      const input = (id: string) => document.getElementById(id) as HTMLInputElement | null;
+      const select = (id: string) => document.getElementById(id) as HTMLSelectElement | null;
+      const area = (id: string) => document.getElementById(id) as HTMLTextAreaElement | null;
+
+      type Job = Record<string, any>;
+      interface JobEntry { id: string; sha: string | null; data: Job }
+
+      const registries = {
+        countries: COUNTRIES.map((c) => ({ id: c.id, region: c.region })),
+        sectors: SECTORS.map((s) => s.id),
+        languages: LANGUAGES.map((l) => l.code),
+        occupations: OCCUPATIONS.map((o) => o.id),
+        routes: WORK_ROUTES.map((r) => ({ id: r.id, country: r.country, categories: r.categories.map((c) => c.id) })),
+      };
+
+      let controller: any = null;
+      let jobs: JobEntry[] = [];
+      let auditCommits: any[] = [];
+      let editingId: string | null = null;
+      let editingSha: string | null = null;
+      let loadingData = false;
+
+      /* ------------------------------------------------------------- utils */
+      const today = () => todayInDhaka();
+      const reviewDue = (d: Job): string => {
+        if (typeof d?.reviewDueAt === 'string' && isValidDateString(d.reviewDueAt)) return d.reviewDueAt;
+        if (typeof d?.lastVerifiedAt === 'string' && isValidDateString(d.lastVerifiedAt)) return addDays(d.lastVerifiedAt, 7);
+        return '9999-12-31';
+      };
+      const isLiveNow = (d: Job): boolean => {
+        const t = today();
+        if (d.status !== 'published' || d.ownerApproved !== true || d.verification === 'C') return false;
+        if (d.closedAt || d.demo === true) return false;
+        if (!d.applicationUrl) return false;
+        if (d.deadline && d.deadline < t) return false;
+        return reviewDue(d) >= t;
+      };
+      const countryName = (id: string) => COUNTRIES.find((c) => c.id === id)?.nameEn ?? id;
+      const sectorName = (id: string) => SECTORS.find((s) => s.id === id)?.nameEn ?? id;
+      function el(tag: string, cls?: string, text?: string): HTMLElement {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+      function toast(message: string): void {
+        const box = $('adm-toast');
+        if (!box) return;
+        box.textContent = message;
+        box.hidden = false;
+        window.setTimeout(() => { box.hidden = true; }, 6000);
+      }
+      function showErrors(listEl: HTMLElement | null, errors: { field: string; message: string }[]): void {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+        for (const e of errors) listEl.append(el('li', undefined, `${e.field}: ${e.message}`));
+        listEl.hidden = errors.length === 0;
+        if (errors.length > 0) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* --------------------------------------------------------------- API */
+      async function apiCall(resource: string, init?: RequestInit): Promise<any> {
+        if (!controller?.getIdToken) throw new Error('admin unavailable');
+        const token = await controller.getIdToken();
+        if (!token) throw new Error('signed out');
+        const res = await fetch(`/api/admin?resource=${encodeURIComponent(resource)}`, {
+          ...init,
+          headers: {
+            authorization: `Bearer ${token}`,
+            ...(init?.body ? { 'content-type': 'application/json' } : {}),
+            ...(init?.headers ?? {}),
+          },
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err: any = new Error(payload?.message ?? payload?.error ?? `request failed (${res.status})`);
+          err.status = res.status;
+          err.payload = payload;
+          throw err;
+        }
+        return payload;
+      }
+
+      function describeError(error: any): { field: string; message: string }[] {
+        const errs = error?.payload?.errors;
+        if (Array.isArray(errs) && errs.length > 0) return errs;
+        if (error?.status === 503) return [{ field: 'server', message: 'Admin server is not configured yet (ADMIN_GITHUB_TOKEN). See docs/ADMIN_PANEL_SETUP.md.' }];
+        if (error?.status === 409) return [{ field: 'conflict', message: error.message ?? 'This record changed elsewhere. Reload and try again.' }];
+        return [{ field: 'error', message: error?.message ?? 'Something went wrong. Nothing was saved.' }];
+      }
+
+      /* ------------------------------------------------------------ render */
+      function statCard(label: string, value: number, sub?: string): HTMLElement {
+        const card = el('div', 'adm-stat');
+        card.append(el('p', 'adm-stat-value', String(value)));
+        card.append(el('p', 'adm-stat-label', label));
+        if (sub) card.append(el('p', 'adm-stat-sub', sub));
+        return card;
+      }
+
+      function countList(targetId: string, counts: Map<string, number>, nameOf: (id: string) => string): void {
+        const list = $(targetId);
+        if (!list) return;
+        list.innerHTML = '';
+        const rows = [...counts.entries()].sort((a, b) => b[1] - a[1] || nameOf(a[0]).localeCompare(nameOf(b[0])));
+        for (const [id, n] of rows) list.append(el('li', undefined, `${nameOf(id)} — ${n}`));
+        if (rows.length === 0) list.append(el('li', 'adm-note', 'None'));
+      }
+
+      function renderDashboard(): void {
+        const t = today();
+        const week = addDays(t, 7);
+        const published = jobs.filter((j) => j.data.status === 'published');
+        const live = jobs.filter((j) => isLiveNow(j.data));
+        const expiring = published.filter((j) => typeof j.data.deadline === 'string' && j.data.deadline >= t && j.data.deadline <= week);
+        const pastReview = published.filter((j) => !j.data.closedAt && reviewDue(j.data) < t);
+        const stats = $('adm-stats');
+        if (stats) {
+          stats.innerHTML = '';
+          stats.append(statCard('Published records', published.length));
+          stats.append(statCard('Live now on the site', live.length, 'passes every public gate today'));
+          stats.append(statCard('Deadline in next 7 days', expiring.length));
+          stats.append(statCard('Past review date', pastReview.length, 'hidden until re-verified'));
+          stats.append(statCard('Drafts', jobs.filter((j) => j.data.status === 'draft').length));
+          stats.append(statCard('Closed', jobs.filter((j) => typeof j.data.closedAt === 'string').length));
+          stats.append(statCard('Level C (never published)', jobs.filter((j) => j.data.verification === 'C').length));
+          stats.append(statCard('All records', jobs.length));
+        }
+        const byCountry = new Map<string, number>();
+        const bySector = new Map<string, number>();
+        const byLevel = new Map<string, number>();
+        for (const j of jobs) {
+          byCountry.set(j.data.country ?? '?', (byCountry.get(j.data.country ?? '?') ?? 0) + 1);
+          bySector.set(j.data.sector ?? '?', (bySector.get(j.data.sector ?? '?') ?? 0) + 1);
+          byLevel.set(j.data.verification ?? '?', (byLevel.get(j.data.verification ?? '?') ?? 0) + 1);
+        }
+        countList('adm-count-country', byCountry, countryName);
+        countList('adm-count-sector', bySector, sectorName);
+        countList('adm-count-level', byLevel, (id) => `Level ${id}`);
+      }
+
+      function jobCard(entry: JobEntry, opts: { queue?: boolean } = {}): HTMLElement {
+        const d = entry.data;
+        const li = el('li', 'adm-job');
+        const head = el('div', 'adm-job-head');
+        const titleBox = el('div');
+        titleBox.append(el('p', 'adm-job-title', `${d.title?.en ?? entry.id}`));
+        titleBox.append(el('p', 'adm-job-sub', `${d.title?.bn ?? ''} · ${d.employerName ?? ''}`));
+        head.append(titleBox);
+        const chips = el('div', 'adm-chips');
+        const status = d.closedAt ? 'closed' : d.status;
+        chips.append(el('span', 'adm-chip', String(status)));
+        chips.append(el('span', 'adm-chip', `Level ${d.verification ?? '?'}`));
+        chips.append(el('span', 'adm-chip', countryName(d.country ?? '')));
+        chips.append(el('span', 'adm-chip', sectorName(d.sector ?? '')));
+        if (opts.queue) {
+          const due = reviewDue(d);
+          const overdue = due < today();
+          chips.append(el('span', `adm-chip ${overdue ? 'is-bad' : 'is-warn'}`, overdue ? `review overdue (${due})` : `review due ${due}`));
+        } else {
+          chips.append(el('span', 'adm-chip', `review ${reviewDue(d)}`));
+          if (d.deadline) chips.append(el('span', 'adm-chip', `deadline ${d.deadline}`));
+        }
+        head.append(chips);
+        li.append(head);
+
+        const actions = el('div', 'adm-job-actions');
+        const editBtn = el('button', 'btn btn-primary btn-sm', 'Edit') as HTMLButtonElement;
+        editBtn.type = 'button';
+        editBtn.addEventListener('click', () => openForm(entry));
+        actions.append(editBtn);
+
+        if (typeof d.applicationUrl === 'string' && d.applicationUrl.startsWith('https://')) {
+          const source = el('a', 'btn btn-outline btn-sm', 'Open source ↗') as HTMLAnchorElement;
+          source.href = d.applicationUrl;
+          source.target = '_blank';
+          source.rel = 'noopener noreferrer';
+          actions.append(source);
+        }
+        if (!d.closedAt) {
+          const reverifyBtn = el('button', 'btn btn-outline btn-sm', 'Re-verify today') as HTMLButtonElement;
+          reverifyBtn.type = 'button';
+          reverifyBtn.addEventListener('click', () => transformJob(entry, 'reverify'));
+          actions.append(reverifyBtn);
+          const unpublishBtn = el('button', 'btn btn-outline btn-sm', 'Unpublish / expire') as HTMLButtonElement;
+          unpublishBtn.type = 'button';
+          unpublishBtn.addEventListener('click', () => transformJob(entry, 'unpublish'));
+          actions.append(unpublishBtn);
+        }
+        li.append(actions);
+        return li;
+      }
+
+      function filteredJobs(): JobEntry[] {
+        const q = (input('adm-search')?.value ?? '').trim().toLowerCase();
+        const status = select('adm-f-status')?.value ?? '';
+        const level = select('adm-f-level')?.value ?? '';
+        const country = select('adm-f-country')?.value ?? '';
+        const sector = select('adm-f-sector')?.value ?? '';
+        return jobs.filter((j) => {
+          const d = j.data;
+          if (status === 'closed' && !d.closedAt) return false;
+          if (status !== '' && status !== 'closed' && d.status !== status) return false;
+          if (level && d.verification !== level) return false;
+          if (country && d.country !== country) return false;
+          if (sector && d.sector !== sector) return false;
+          if (q) {
+            const hay = `${j.id} ${d.title?.en ?? ''} ${d.title?.bn ?? ''} ${d.employerName ?? ''} ${d.city?.en ?? ''} ${d.city?.bn ?? ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderJobs(): void {
+        const list = $('adm-jobs');
+        if (!list) return;
+        const rows = filteredJobs();
+        list.innerHTML = '';
+        for (const entry of rows) list.append(jobCard(entry));
+        const empty = $('adm-jobs-empty');
+        if (empty) empty.hidden = rows.length > 0;
+        const count = $('adm-jobs-count');
+        if (count) count.textContent = String(rows.length);
+      }
+
+      function renderQueue(): void {
+        const list = $('adm-queue');
+        if (!list) return;
+        const t = today();
+        const week = addDays(t, 7);
+        const due = jobs
+          .filter((j) => j.data.status === 'published' && !j.data.closedAt && reviewDue(j.data) <= week)
+          .sort((a, b) => reviewDue(a.data).localeCompare(reviewDue(b.data)) || a.id.localeCompare(b.id));
+        void t;
+        list.innerHTML = '';
+        for (const entry of due) list.append(jobCard(entry, { queue: true }));
+        const empty = $('adm-queue-empty');
+        if (empty) empty.hidden = due.length > 0;
+      }
+
+      function renderAudit(): void {
+        const list = $('adm-audit');
+        if (!list) return;
+        list.innerHTML = '';
+        for (const c of auditCommits) {
+          const li = el('li', 'adm-job');
+          li.append(el('p', 'adm-job-title', String(c.message ?? '')));
+          li.append(el('p', 'adm-job-sub', String(c.date ?? '').slice(0, 10)));
+          list.append(li);
+        }
+        if (auditCommits.length === 0) list.append(el('li', 'adm-note', 'No admin commits yet.'));
+      }
+
+      function renderWarnings(warnings: any[]): void {
+        const box = $('adm-data-warnings');
+        if (!box) return;
+        if (!warnings || warnings.length === 0) { box.hidden = true; return; }
+        box.textContent = `Some job files could not be read: ${warnings.map((w) => w.id).join(', ')}. Reload; if it persists, check those files on GitHub.`;
+        box.hidden = false;
+      }
+
+      async function loadAll(): Promise<void> {
+        if (loadingData) return;
+        loadingData = true;
+        try {
+          const [jobsRes, settingsRes, auditRes] = await Promise.all([
+            apiCall('jobs'),
+            apiCall('settings'),
+            apiCall('audit').catch(() => ({ commits: [] })),
+          ]);
+          jobs = Array.isArray(jobsRes.jobs) ? jobsRes.jobs : [];
+          auditCommits = Array.isArray(auditRes.commits) ? auditRes.commits : [];
+          renderWarnings(jobsRes.warnings ?? []);
+          renderDashboard();
+          renderJobs();
+          renderQueue();
+          renderAudit();
+          fillSettings(settingsRes.settings ?? {});
+          toast('Loaded.');
+        } catch (error) {
+          showErrors($('adm-data-warnings'), describeError(error));
+        } finally {
+          loadingData = false;
+        }
+      }
+
+      /* ------------------------------------------------------------- forms */
+      const pairOf = (enId: string, bnId: string): any => {
+        const en = input(enId)?.value.trim() ?? '';
+        const bn = input(bnId)?.value.trim() ?? '';
+        return en === '' && bn === '' ? undefined : { bn, en };
+      };
+      const numOf = (id: string): number | undefined => {
+        const v = input(id)?.value.trim() ?? '';
+        return v === '' ? undefined : Number(v);
+      };
+      const strOf = (id: string): string | undefined => {
+        const v = input(id)?.value.trim() ?? '';
+        return v === '' ? undefined : v;
+      };
+
+      function ensureOption(sel: HTMLSelectElement | null, value: string, label: string): void {
+        if (!sel || value === '') return;
+        if (![...sel.options].some((o) => o.value === value)) {
+          const opt = document.createElement('option');
+          opt.value = value;
+          opt.textContent = label;
+          sel.append(opt);
+        }
+        sel.value = value;
+      }
+
+      function refreshRegionNote(): void {
+        const country = COUNTRIES.find((c) => c.id === (select('f-country')?.value ?? ''));
+        const note = $('f-region-note');
+        if (note) note.textContent = country ? `Region: ${country.region} (from ${country.nameEn})` : 'Region: —';
+        refreshRouteOptions(country?.id ?? '');
+      }
+
+      function refreshRouteOptions(countryId: string): void {
+        const routeSel = select('f-workRoute');
+        const catSel = select('f-workCategory');
+        if (!routeSel || !catSel) return;
+        const previous = routeSel.value;
+        routeSel.innerHTML = '<option value="">— none —</option>';
+        for (const r of routesForCountry(countryId)) {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = `${r.id} · ${r.name.en}`;
+          routeSel.append(opt);
+        }
+        routeSel.value = previous;
+        refreshCategoryOptions();
+      }
+
+      function refreshCategoryOptions(): void {
+        const routeSel = select('f-workRoute');
+        const catSel = select('f-workCategory');
+        if (!routeSel || !catSel) return;
+        const previous = catSel.value;
+        const route = WORK_ROUTES.find((r) => r.id === routeSel.value);
+        catSel.innerHTML = '<option value="">— none —</option>';
+        for (const c of route?.categories ?? []) {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.name.en;
+          catSel.append(opt);
+        }
+        catSel.value = previous;
+      }
+
+      function removeRow(btn: HTMLButtonElement): void {
+        btn.closest('[data-row]')?.remove();
+      }
+
+      function addLanguageRow(value: any = {}): void {
+        const wrap = $('adm-languages');
+        if (!wrap) return;
+        const row = el('div', 'adm-row') as HTMLElement;
+        row.dataset.row = 'language';
+        const code = document.createElement('select');
+        code.className = 'adm-input';
+        code.dataset.field = 'code';
+        for (const l of LANGUAGES) {
+          const opt = document.createElement('option');
+          opt.value = l.code;
+          opt.textContent = `${l.nameEn} (${l.code})`;
+          code.append(opt);
+        }
+        code.value = typeof value.code === 'string' ? value.code : 'en';
+        const level = document.createElement('select');
+        level.className = 'adm-input';
+        level.dataset.field = 'level';
+        for (const lv of ENUMS.languageLevel) {
+          const opt = document.createElement('option');
+          opt.value = lv;
+          opt.textContent = lv;
+          level.append(opt);
+        }
+        level.value = typeof value.level === 'string' ? value.level : 'basic';
+        const cert = document.createElement('input');
+        cert.className = 'adm-input';
+        cert.dataset.field = 'certificate';
+        cert.placeholder = 'Certificate (e.g. N4)';
+        cert.value = value.certificate ?? '';
+        const noteEn = document.createElement('input');
+        noteEn.className = 'adm-input';
+        noteEn.dataset.field = 'noteEn';
+        noteEn.placeholder = 'Note (English)';
+        noteEn.value = value.note?.en ?? '';
+        const noteBn = document.createElement('input');
+        noteBn.className = 'adm-input';
+        noteBn.dataset.field = 'noteBn';
+        noteBn.placeholder = 'নোট (বাংলা)';
+        noteBn.value = value.note?.bn ?? '';
+        const btn = el('button', 'btn btn-outline btn-sm', 'Remove') as HTMLButtonElement;
+        btn.type = 'button';
+        btn.addEventListener('click', () => removeRow(btn));
+        row.append(code, level, cert, noteEn, noteBn, btn);
+        wrap.append(row);
+      }
+
+      function addPairRow(containerId: string, value: any = {}): void {
+        const wrap = $(containerId);
+        if (!wrap) return;
+        const row = el('div', 'adm-row') as HTMLElement;
+        row.dataset.row = 'pair';
+        const enInput = document.createElement('input');
+        enInput.className = 'adm-input';
+        enInput.dataset.field = 'en';
+        enInput.placeholder = 'English';
+        enInput.value = value?.en ?? (typeof value === 'string' ? value : '');
+        const bnInput = document.createElement('input');
+        bnInput.className = 'adm-input';
+        bnInput.dataset.field = 'bn';
+        bnInput.placeholder = 'বাংলা';
+        bnInput.lang = 'bn';
+        bnInput.value = value?.bn ?? (typeof value === 'string' ? value : '');
+        const btn = el('button', 'btn btn-outline btn-sm', 'Remove') as HTMLButtonElement;
+        btn.type = 'button';
+        btn.addEventListener('click', () => removeRow(btn));
+        row.append(enInput, bnInput, btn);
+        wrap.append(row);
+      }
+
+      function addSourceRow(value: any = {}): void {
+        const wrap = $('adm-sources');
+        if (!wrap) return;
+        const row = el('div', 'adm-row adm-row-source') as HTMLElement;
+        row.dataset.row = 'source';
+        const mk = (field: string, placeholder: string, val: string, type = 'text') => {
+          const inp = document.createElement('input');
+          inp.className = 'adm-input';
+          inp.dataset.field = field;
+          inp.placeholder = placeholder;
+          inp.type = type;
+          inp.value = val;
+          return inp;
+        };
+        const type = document.createElement('select');
+        type.className = 'adm-input';
+        type.dataset.field = 'type';
+        for (const t of ENUMS.sourceType) {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = t;
+          type.append(opt);
+        }
+        type.value = typeof value.type === 'string' ? value.type : 'employer';
+        const btn = el('button', 'btn btn-outline btn-sm', 'Remove') as HTMLButtonElement;
+        btn.type = 'button';
+        btn.addEventListener('click', () => removeRow(btn));
+        row.append(
+          mk('title', 'Source title *', value.title ?? ''),
+          mk('url', 'https://… *', value.url ?? '', 'url'),
+          type,
+          mk('accessedAt', 'Accessed on *', value.accessedAt ?? today(), 'date'),
+          mk('claims', 'What it supports', value.claims ?? ''),
+          btn,
+        );
+        wrap.append(row);
+      }
+
+      function clearRepeatables(): void {
+        for (const id of ['adm-languages', 'adm-skills', 'adm-documents', 'adm-sources']) {
+          const node = $(id);
+          if (node) node.innerHTML = '';
+        }
+      }
+
+      function setPick(id: string, value: string | undefined): void {
+        const sel = select(id);
+        if (sel && value !== undefined) ensureOption(sel, value, value);
+      }
+
+      function openForm(entry?: JobEntry): void {
+        const d: Job = entry?.data ?? {};
+        editingId = entry?.id ?? null;
+        editingSha = entry?.sha ?? null;
+        const title = $('adm-form-title');
+        if (title) title.textContent = entry ? `Edit job: ${entry.id}` : 'New job';
+        showErrors($('adm-errors'), []);
+
+        const idInput = input('f-id');
+        if (idInput) { idInput.value = entry?.id ?? ''; idInput.disabled = Boolean(entry); }
+
+        setPick('f-status', d.status ?? 'draft');
+        setPick('f-verification', d.verification ?? 'B');
+        if (input('f-ownerApproved')) input('f-ownerApproved')!.checked = d.ownerApproved === true;
+        if (input('f-demo')) input('f-demo')!.checked = d.demo === true;
+        if (input('f-titleEn')) input('f-titleEn')!.value = d.title?.en ?? '';
+        if (input('f-titleBn')) input('f-titleBn')!.value = d.title?.bn ?? '';
+        if (input('f-originalTitle')) input('f-originalTitle')!.value = d.originalTitle ?? '';
+        if (input('f-occEn')) input('f-occEn')!.value = d.occupation?.en ?? '';
+        if (input('f-occBn')) input('f-occBn')!.value = d.occupation?.bn ?? '';
+        setPick('f-occupationId', d.occupationId ?? '');
+        if (select('f-occupationId')) select('f-occupationId')!.value = d.occupationId ?? '';
+        if (area('f-mappingEvidence')) area('f-mappingEvidence')!.value = d.mappingEvidence ?? '';
+        ensureOption(select('f-sector'), d.sector ?? '', `${d.sector ?? ''} (not in registry — choose one)`);
+        setPick('f-country', d.country ?? 'saudi-arabia');
+        if (input('f-cityEn')) input('f-cityEn')!.value = d.city?.en ?? '';
+        if (input('f-cityBn')) input('f-cityBn')!.value = d.city?.bn ?? '';
+
+        setPick('f-jobType', d.jobType ?? 'full-time');
+        if (input('f-vacancies')) input('f-vacancies')!.value = d.vacancies ?? '';
+        if (input('f-contractMonths')) input('f-contractMonths')!.value = d.contractMonths ?? '';
+        if (input('f-employerName')) input('f-employerName')!.value = d.employerName ?? '';
+        if (input('f-employerWebsite')) input('f-employerWebsite')!.value = d.employerWebsite ?? '';
+        if (input('f-employerEvidence')) input('f-employerEvidence')!.value = d.employerEvidence ?? '';
+        if (input('f-contractNoteEn')) input('f-contractNoteEn')!.value = d.contractNote?.en ?? '';
+        if (input('f-contractNoteBn')) input('f-contractNoteBn')!.value = d.contractNote?.bn ?? '';
+
+        if (input('f-salaryMin')) input('f-salaryMin')!.value = d.salaryMin ?? '';
+        if (input('f-salaryMax')) input('f-salaryMax')!.value = d.salaryMax ?? '';
+        if (input('f-currency')) input('f-currency')!.value = d.currency ?? '';
+        setPick('f-salaryPeriod', d.salaryPeriod ?? 'month');
+        if (input('f-salaryGross')) input('f-salaryGross')!.checked = d.salaryGross === true;
+        if (area('f-salaryEvidence')) area('f-salaryEvidence')!.value = d.salaryEvidence ?? '';
+        if (input('f-bdtEstimate')) input('f-bdtEstimate')!.value = d.bdtEstimate ?? '';
+        if (input('f-exchangeRate')) input('f-exchangeRate')!.value = d.exchangeRate ?? '';
+        if (input('f-exchangeRateSource')) input('f-exchangeRateSource')!.value = d.exchangeRateSource ?? '';
+        if (input('f-exchangeRateDate')) input('f-exchangeRateDate')!.value = d.exchangeRateDate ?? '';
+
+        if (input('f-overtimeEn')) input('f-overtimeEn')!.value = d.overtime?.en ?? '';
+        if (input('f-overtimeBn')) input('f-overtimeBn')!.value = d.overtime?.bn ?? '';
+        setPick('f-accommodation', d.accommodation ?? 'unknown');
+        setPick('f-meals', d.meals ?? 'unknown');
+        setPick('f-transport', d.transport ?? 'unknown');
+        setPick('f-airfare', d.airfare ?? 'unknown');
+
+        if (input('f-ageMin')) input('f-ageMin')!.value = d.ageMin ?? '';
+        if (input('f-ageMax')) input('f-ageMax')!.value = d.ageMax ?? '';
+        if (input('f-educationEn')) input('f-educationEn')!.value = d.education?.en ?? '';
+        if (input('f-educationBn')) input('f-educationBn')!.value = d.education?.bn ?? '';
+        if (input('f-experienceEn')) input('f-experienceEn')!.value = d.experience?.en ?? '';
+        if (input('f-experienceBn')) input('f-experienceBn')!.value = d.experience?.bn ?? '';
+        if (input('f-languageRequirementEn')) input('f-languageRequirementEn')!.value = d.languageRequirement?.en ?? '';
+        if (input('f-languageRequirementBn')) input('f-languageRequirementBn')!.value = d.languageRequirement?.bn ?? '';
+        setPick('f-gender', d.gender ?? 'any');
+
+        clearRepeatables();
+        for (const l of Array.isArray(d.languages) ? d.languages : []) addLanguageRow(l);
+        for (const s of Array.isArray(d.skills) ? d.skills : []) addPairRow('adm-skills', s);
+        for (const s of Array.isArray(d.documents) ? d.documents : []) addPairRow('adm-documents', s);
+        const sources = Array.isArray(d.sources) && d.sources.length > 0 ? d.sources : [{}];
+        for (const s of sources) addSourceRow(s);
+
+        setPick('f-eligibility', d.eligibility ?? 'unclear');
+        if (area('f-eligibilityEvidence')) area('f-eligibilityEvidence')!.value = d.eligibilityEvidence ?? '';
+        if (select('f-qualificationLevel')) select('f-qualificationLevel')!.value = d.qualificationLevel ?? '';
+        if (area('f-qualificationEvidence')) area('f-qualificationEvidence')!.value = d.qualificationEvidence ?? '';
+        if (input('f-visaTypeEn')) input('f-visaTypeEn')!.value = d.visaType?.en ?? '';
+        if (input('f-visaTypeBn')) input('f-visaTypeBn')!.value = d.visaType?.bn ?? '';
+        setPick('f-internationalApplicants', d.internationalApplicants ?? 'unknown');
+        if (area('f-internationalEvidence')) area('f-internationalEvidence')!.value = d.internationalEvidence ?? '';
+        setPick('f-bangladeshEligible', d.bangladeshEligible ?? 'unknown');
+        if (area('f-bangladeshEvidence')) area('f-bangladeshEvidence')!.value = d.bangladeshEvidence ?? '';
+        setPick('f-visaSupport', d.visaSupport ?? 'not-stated');
+        if (area('f-visaEvidence')) area('f-visaEvidence')!.value = d.visaEvidence ?? '';
+        if (select('f-experienceLevel')) select('f-experienceLevel')!.value = d.experienceLevel ?? '';
+        setPick('f-sourceKind', d.sourceKind ?? 'employer');
+        if (input('f-restrictionNoteEn')) input('f-restrictionNoteEn')!.value = d.restrictionNote?.en ?? '';
+        if (input('f-restrictionNoteBn')) input('f-restrictionNoteBn')!.value = d.restrictionNote?.bn ?? '';
+
+        refreshRegionNote();
+        if (select('f-workRoute')) select('f-workRoute')!.value = d.workRoute ?? '';
+        refreshCategoryOptions();
+        if (select('f-workCategory')) select('f-workCategory')!.value = d.workCategory ?? '';
+
+        if (input('f-applicationUrl')) input('f-applicationUrl')!.value = d.applicationUrl ?? '';
+        setPick('f-applicationDestinationType', d.applicationDestinationType ?? 'source-only');
+        if (input('f-applicationUrlCheckedAt')) input('f-applicationUrlCheckedAt')!.value = d.applicationUrlCheckedAt ?? '';
+        if (input('f-deadline')) input('f-deadline')!.value = d.deadline ?? '';
+        if (input('f-closedAt')) input('f-closedAt')!.value = d.closedAt ?? '';
+        if (input('f-deadlineTimezone')) input('f-deadlineTimezone')!.value = d.deadlineTimezone ?? 'Asia/Dhaka';
+        if (input('f-applicationNoteEn')) input('f-applicationNoteEn')!.value = d.applicationNote?.en ?? '';
+        if (input('f-applicationNoteBn')) input('f-applicationNoteBn')!.value = d.applicationNote?.bn ?? '';
+        if (input('f-deadlineNoteEn')) input('f-deadlineNoteEn')!.value = d.deadlineNote?.en ?? '';
+        if (input('f-deadlineNoteBn')) input('f-deadlineNoteBn')!.value = d.deadlineNote?.bn ?? '';
+        if (input('f-bmetNoteEn')) input('f-bmetNoteEn')!.value = d.bmetNote?.en ?? '';
+        if (input('f-bmetNoteBn')) input('f-bmetNoteBn')!.value = d.bmetNote?.bn ?? '';
+        if (input('f-govtCostNoteEn')) input('f-govtCostNoteEn')!.value = d.govtCostNote?.en ?? '';
+        if (input('f-govtCostNoteBn')) input('f-govtCostNoteBn')!.value = d.govtCostNote?.bn ?? '';
+
+        if (area('f-summaryEn')) area('f-summaryEn')!.value = d.summary?.en ?? '';
+        if (area('f-summaryBn')) area('f-summaryBn')!.value = d.summary?.bn ?? '';
+        if (area('f-searchAliases')) area('f-searchAliases')!.value = Array.isArray(d.searchAliases) ? d.searchAliases.join(', ') : '';
+
+        const t = today();
+        if (input('f-lastVerifiedAt')) input('f-lastVerifiedAt')!.value = d.lastVerifiedAt ?? t;
+        if (input('f-reviewDueAt')) input('f-reviewDueAt')!.value = d.reviewDueAt ?? addDays(t, 7);
+        if (input('f-publishedAt')) input('f-publishedAt')!.value = d.publishedAt ?? t;
+        if (input('f-lastUpdatedAt')) input('f-lastUpdatedAt')!.value = d.lastUpdatedAt ?? t;
+        if (input('f-sponsored')) input('f-sponsored')!.checked = d.sponsored === true;
+        if (input('f-sponsorshipLabel')) input('f-sponsorshipLabel')!.value = d.sponsorshipLabel ?? '';
+
+        const section = $('adm-jobform-section');
+        if (section) { section.hidden = false; section.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        input('f-id')?.focus();
+      }
+
+      function collectJob(): any {
+        const job: any = {
+          status: select('f-status')?.value,
+          verification: select('f-verification')?.value,
+          demo: input('f-demo')?.checked === true,
+          ownerApproved: input('f-ownerApproved')?.checked === true,
+          title: pairOf('f-titleEn', 'f-titleBn'),
+          originalTitle: strOf('f-originalTitle'),
+          occupation: pairOf('f-occEn', 'f-occBn'),
+          occupationId: strOf('f-occupationId'),
+          mappingEvidence: strOf('f-mappingEvidence'),
+          sector: select('f-sector')?.value,
+          country: select('f-country')?.value,
+          region: COUNTRIES.find((c) => c.id === select('f-country')?.value)?.region,
+          city: pairOf('f-cityEn', 'f-cityBn'),
+          jobType: select('f-jobType')?.value,
+          vacancies: numOf('f-vacancies'),
+          contractMonths: numOf('f-contractMonths'),
+          contractNote: pairOf('f-contractNoteEn', 'f-contractNoteBn'),
+          employerName: strOf('f-employerName'),
+          employerWebsite: strOf('f-employerWebsite'),
+          employerEvidence: strOf('f-employerEvidence'),
+          salaryMin: numOf('f-salaryMin'),
+          salaryMax: numOf('f-salaryMax'),
+          currency: strOf('f-currency'),
+          salaryPeriod: select('f-salaryPeriod')?.value,
+          salaryGross: input('f-salaryGross')?.checked === true,
+          salaryEvidence: strOf('f-salaryEvidence'),
+          bdtEstimate: numOf('f-bdtEstimate'),
+          exchangeRate: numOf('f-exchangeRate'),
+          exchangeRateSource: strOf('f-exchangeRateSource'),
+          exchangeRateDate: strOf('f-exchangeRateDate'),
+          overtime: pairOf('f-overtimeEn', 'f-overtimeBn'),
+          accommodation: select('f-accommodation')?.value,
+          meals: select('f-meals')?.value,
+          transport: select('f-transport')?.value,
+          airfare: select('f-airfare')?.value,
+          ageMin: numOf('f-ageMin'),
+          ageMax: numOf('f-ageMax'),
+          education: pairOf('f-educationEn', 'f-educationBn'),
+          experience: pairOf('f-experienceEn', 'f-experienceBn'),
+          languageRequirement: pairOf('f-languageRequirementEn', 'f-languageRequirementBn'),
+          gender: select('f-gender')?.value,
+          eligibility: select('f-eligibility')?.value,
+          eligibilityEvidence: strOf('f-eligibilityEvidence'),
+          qualificationLevel: strOf('f-qualificationLevel'),
+          qualificationEvidence: strOf('f-qualificationEvidence'),
+          visaType: pairOf('f-visaTypeEn', 'f-visaTypeBn'),
+          internationalApplicants: select('f-internationalApplicants')?.value,
+          internationalEvidence: strOf('f-internationalEvidence'),
+          bangladeshEligible: select('f-bangladeshEligible')?.value,
+          bangladeshEvidence: strOf('f-bangladeshEvidence'),
+          visaSupport: select('f-visaSupport')?.value,
+          visaEvidence: strOf('f-visaEvidence'),
+          experienceLevel: strOf('f-experienceLevel'),
+          sourceKind: select('f-sourceKind')?.value,
+          restrictionNote: pairOf('f-restrictionNoteEn', 'f-restrictionNoteBn'),
+          workRoute: strOf('f-workRoute'),
+          workCategory: strOf('f-workCategory'),
+          applicationUrl: strOf('f-applicationUrl'),
+          applicationDestinationType: select('f-applicationDestinationType')?.value,
+          applicationUrlCheckedAt: strOf('f-applicationUrlCheckedAt'),
+          applicationNote: pairOf('f-applicationNoteEn', 'f-applicationNoteBn'),
+          deadline: strOf('f-deadline'),
+          closedAt: strOf('f-closedAt'),
+          deadlineTimezone: strOf('f-deadlineTimezone') ?? 'Asia/Dhaka',
+          deadlineNote: pairOf('f-deadlineNoteEn', 'f-deadlineNoteBn'),
+          bmetNote: pairOf('f-bmetNoteEn', 'f-bmetNoteBn'),
+          govtCostNote: pairOf('f-govtCostNoteEn', 'f-govtCostNoteBn'),
+          summary: pairOf('f-summaryEn', 'f-summaryBn'),
+          searchAliases: area('f-searchAliases')?.value ?? '',
+          lastVerifiedAt: strOf('f-lastVerifiedAt'),
+          reviewDueAt: strOf('f-reviewDueAt'),
+          publishedAt: strOf('f-publishedAt'),
+          lastUpdatedAt: strOf('f-lastUpdatedAt') ?? today(),
+          sponsored: input('f-sponsored')?.checked === true,
+          sponsorshipLabel: strOf('f-sponsorshipLabel'),
+        };
+
+        const languages: any[] = [];
+        document.querySelectorAll('[data-row="language"]').forEach((row) => {
+          const get = (f: string) => (row.querySelector(`[data-field="${f}"]`) as HTMLInputElement | HTMLSelectElement | null)?.value ?? '';
+          const noteEn = get('noteEn').trim();
+          const noteBn = get('noteBn').trim();
+          languages.push({
+            code: get('code'),
+            level: get('level') || 'basic',
+            certificate: get('certificate').trim() || undefined,
+            note: noteEn || noteBn ? { en: noteEn, bn: noteBn } : undefined,
+          });
+        });
+        job.languages = languages;
+
+        const docRows: any[] = [];
+        document.querySelectorAll('#adm-documents [data-row="pair"]').forEach((row) => {
+          const enValue = (row.querySelector('[data-field="en"]') as HTMLInputElement | null)?.value.trim() ?? '';
+          const bnValue = (row.querySelector('[data-field="bn"]') as HTMLInputElement | null)?.value.trim() ?? '';
+          if (enValue || bnValue) docRows.push({ bn: bnValue, en: enValue });
+        });
+        job.documents = docRows;
+        const skillRows: any[] = [];
+        document.querySelectorAll('#adm-skills [data-row="pair"]').forEach((row) => {
+          const enValue = (row.querySelector('[data-field="en"]') as HTMLInputElement | null)?.value.trim() ?? '';
+          const bnValue = (row.querySelector('[data-field="bn"]') as HTMLInputElement | null)?.value.trim() ?? '';
+          if (enValue || bnValue) skillRows.push({ bn: bnValue, en: enValue });
+        });
+        job.skills = skillRows;
+
+        const sources: any[] = [];
+        document.querySelectorAll('#adm-sources [data-row="source"]').forEach((row) => {
+          const get = (f: string) => (row.querySelector(`[data-field="${f}"]`) as HTMLInputElement | HTMLSelectElement | null)?.value ?? '';
+          sources.push({ title: get('title'), url: get('url'), type: get('type'), accessedAt: get('accessedAt'), claims: get('claims') || undefined });
+        });
+        job.sources = sources;
+        return job;
+      }
+
+      async function saveJob(event: Event): Promise<void> {
+        event.preventDefault();
+        const id = (input('f-id')?.value ?? '').trim().toLowerCase();
+        const errors: { field: string; message: string }[] = [];
+        if (!JOB_ID_RE.test(id) || id.length > 90) {
+          errors.push({ field: 'id', message: 'job id must be lowercase letters, numbers and hyphens (e.g. canada-baker-…)' });
+        }
+        const job = normalizeJobInput(collectJob());
+        errors.push(...validateJob(job, registries as any));
+        showErrors($('adm-errors'), errors);
+        if (errors.length > 0) return;
+
+        const btn = $('adm-save') as HTMLButtonElement | null;
+        if (btn) btn.disabled = true;
+        try {
+          await apiCall('jobs', {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'save',
+              mode: editingId ? 'update' : 'create',
+              id,
+              sha: editingSha ?? undefined,
+              job,
+            }),
+          });
+          const section = $('adm-jobform-section');
+          if (section) section.hidden = true;
+          toast('Saved and committed to GitHub. The public site rebuilds from main — live in about a minute.');
+          await loadAll();
+          document.getElementById('adm-tab-jobs')?.scrollIntoView({ behavior: 'smooth' });
+        } catch (error) {
+          showErrors($('adm-errors'), describeError(error));
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      async function transformJob(entry: JobEntry, action: 'unpublish' | 'reverify'): Promise<void> {
+        const label = action === 'unpublish' ? 'Unpublish this job (draft + closed today)? It disappears from the public site after the rebuild.' : 'Mark this job re-verified today? This sets lastVerifiedAt to today and review due in 7 days — only if you opened the original posting.';
+        if (!window.confirm(`${label}\n\n${entry.id}`)) return;
+        try {
+          await apiCall('jobs', { method: 'POST', body: JSON.stringify({ action, id: entry.id }) });
+          toast(action === 'unpublish' ? 'Unpublished and committed. The site rebuild will remove it.' : 'Re-verified and committed.');
+          await loadAll();
+        } catch (error) {
+          toast(describeError(error).map((e) => e.message).join(' '));
+        }
+      }
+
+      /* ------------------------------------------------------------ settings */
+      function fillSettings(s: any): void {
+        if (area('s-announcementEn')) area('s-announcementEn')!.value = s?.announcementEn ?? '';
+        if (area('s-announcementBn')) area('s-announcementBn')!.value = s?.announcementBn ?? '';
+        if (input('s-telegram')) input('s-telegram')!.value = s?.communityUrls?.telegram ?? '';
+        if (input('s-whatsapp')) input('s-whatsapp')!.value = s?.communityUrls?.whatsapp ?? '';
+        if (input('s-whatsappCommunity')) input('s-whatsappCommunity')!.value = s?.communityUrls?.whatsappCommunity ?? '';
+        if (input('s-telegramGroup')) input('s-telegramGroup')!.value = s?.communityUrls?.telegramGroup ?? '';
+      }
+
+      async function saveSettings(event: Event): Promise<void> {
+        event.preventDefault();
+        const payload = {
+          announcementEn: area('s-announcementEn')?.value ?? '',
+          announcementBn: area('s-announcementBn')?.value ?? '',
+          communityUrls: {
+            telegram: input('s-telegram')?.value ?? '',
+            whatsapp: input('s-whatsapp')?.value ?? '',
+            whatsappCommunity: input('s-whatsappCommunity')?.value ?? '',
+            telegramGroup: input('s-telegramGroup')?.value ?? '',
+          },
+        };
+        const { errors } = validateAdminSettings(payload);
+        showErrors($('adm-settings-errors'), errors);
+        if (errors.length > 0) return;
+        try {
+          await apiCall('settings', { method: 'POST', body: JSON.stringify({ settings: payload }) });
+          showErrors($('adm-settings-errors'), []);
+          toast('Settings saved and committed. The homepage and community page update after the rebuild.');
+          const auditRes = await apiCall('audit').catch(() => null);
+          if (auditRes) { auditCommits = auditRes.commits ?? []; renderAudit(); }
+        } catch (error) {
+          showErrors($('adm-settings-errors'), describeError(error));
+        }
+      }
+
+      /* ---------------------------------------------------------------- auth */
+      function showOnly(id: string | null): void {
+        for (const key of ['adm-loading', 'adm-login', 'adm-denied', 'adm-setup', 'adm-app']) {
+          const node = $(key);
+          if (node) node.hidden = key !== id;
+        }
+        const emailEl = $('adm-user-email');
+        const signout = $('adm-signout');
+        const signedIn = id === 'adm-app' || id === 'adm-setup';
+        if (emailEl) emailEl.hidden = !signedIn;
+        if (signout) signout.hidden = !signedIn;
+      }
+
+      async function handleUser(user: any): Promise<void> {
+        const loading = $('adm-loading');
+        if (loading) loading.hidden = false;
+        if (!user) {
+          showOnly('adm-login');
+          return;
+        }
+        const email = String(user.email ?? '').toLowerCase();
+        const emailEl = $('adm-user-email');
+        if (emailEl) emailEl.textContent = user.email ?? '';
+        if (email !== ADMIN_EMAIL) {
+          const deniedEmail = $('adm-denied-email');
+          if (deniedEmail) deniedEmail.textContent = user.email ?? '';
+          showOnly('adm-denied');
+          return;
+        }
+        showOnly(null);
+        if (loading) loading.hidden = false;
+        try {
+          const status = await apiCall('status');
+          if (!status?.configured?.githubToken) {
+            showOnly('adm-setup');
+            return;
+          }
+          showOnly('adm-app');
+          if (!loadingData && jobs.length === 0) await loadAll();
+        } catch (error: any) {
+          if (error?.status === 403) {
+            const deniedEmail = $('adm-denied-email');
+            if (deniedEmail) deniedEmail.textContent = user.email ?? '';
+            showOnly('adm-denied');
+            return;
+          }
+          showOnly('adm-login');
+          const errBox = $('adm-login-error');
+          if (errBox) {
+            errBox.textContent = 'Could not reach the admin server. On the deployed site this means the /api/admin function is not running yet — deploy this build first, then reload.';
+            errBox.hidden = false;
+          }
+        } finally {
+          if (loading) loading.hidden = true;
+        }
+      }
+
+      async function init(): Promise<void> {
+        // Wire static controls first so they work in every auth state.
+        $('adm-signin')?.addEventListener('click', async () => {
+          try { await controller?.signIn(); } catch { toast('Sign-in could not start. Check the connection and try again.'); }
+        });
+        const doSignOut = async () => {
+          jobs = [];
+          try { await controller?.signOut(); } catch { /* state handled below */ }
+          showOnly('adm-login');
+        };
+        $('adm-signout')?.addEventListener('click', doSignOut);
+        $('adm-denied-signout')?.addEventListener('click', doSignOut);
+        $('adm-new')?.addEventListener('click', () => openForm());
+        $('adm-cancel-form')?.addEventListener('click', () => {
+          const section = $('adm-jobform-section');
+          if (section) section.hidden = true;
+          editingId = null;
+          editingSha = null;
+        });
+        $('adm-form')?.addEventListener('submit', saveJob);
+        $('adm-settings-form')?.addEventListener('submit', saveSettings);
+        $('adm-add-language')?.addEventListener('click', () => addLanguageRow());
+        $('adm-add-skill')?.addEventListener('click', () => addPairRow('adm-skills'));
+        $('adm-add-document')?.addEventListener('click', () => addPairRow('adm-documents'));
+        $('adm-add-source')?.addEventListener('click', () => addSourceRow());
+        select('f-country')?.addEventListener('change', refreshRegionNote);
+        select('f-workRoute')?.addEventListener('change', refreshCategoryOptions);
+        for (const id of ['adm-search']) input(id)?.addEventListener('input', renderJobs);
+        for (const id of ['adm-f-status', 'adm-f-level', 'adm-f-country', 'adm-f-sector']) {
+          select(id)?.addEventListener('change', renderJobs);
+        }
+
+        if (!configuredBuild) {
+          showOnly('adm-login');
+          return;
+        }
+        try {
+          controller = await authController();
+        } catch {
+          controller = null;
+        }
+        if (!controller) {
+          showOnly('adm-login');
+          const errBox = $('adm-login-error');
+          if (errBox) { errBox.textContent = 'Sign-in could not load on this device/browser.'; errBox.hidden = false; }
+          return;
+        }
+        await completeAuthRedirect().catch(() => null);
+        subscribeAuth((user) => { void handleUser(user); });
+      }
+
+      void init();
+    </script>
+  </body>
+</html>
+
+<style>
+  .adm-bn-sub { color: var(--muted); font-size: 0.85em; }
+  .adm-top { background: var(--navy, #082b50); color: #fff; }
+  .adm-top-inner {
+    max-width: 1100px; margin: 0 auto; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .adm-brand { margin: 0; font-weight: 750; font-size: 1.05rem; }
+  .adm-brand .adm-bn-sub { color: #bfd9f2; font-weight: 500; }
+  .adm-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .adm-user-email { font-size: 0.85rem; overflow-wrap: anywhere; }
+  .adm-main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 64px; display: flex; flex-direction: column; gap: 18px; }
+  .adm-state, .adm-note { color: var(--muted); }
+  .adm-panel, .adm-card, .adm-section {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  }
+  .adm-panel h1, .adm-section h2 { margin-top: 0; }
+  .adm-alert {
+    border: 1px solid var(--red-line, #f3b8b8); background: var(--red-bg, #fdf0f0);
+    color: var(--red-ink, #7a1f1f); border-radius: 10px; padding: 10px 12px;
+  }
+  ul.adm-alert { margin: 0; padding-left: 30px; }
+  .adm-alert[hidden], .adm-errors[hidden], [hidden] { display: none !important; }
+  .adm-errors { border: 1px solid var(--amber-line, #e5c07b); background: var(--amber-bg, #fff8e6); color: var(--amber-ink, #6b4e00); border-radius: 10px; padding: 10px 12px 10px 30px; margin: 0 0 14px; }
+  .adm-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .adm-tabs a {
+    flex: 0 0 auto; min-height: 42px; display: inline-flex; align-items: center; padding: 8px 14px;
+    border-radius: 999px; border: 1px solid var(--line-strong, var(--line)); background: var(--surface);
+    color: var(--ink); text-decoration: none; font-weight: 650;
+  }
+  .adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .adm-stat { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--surface-sunken, var(--surface)); }
+  .adm-stat p { margin: 0; }
+  .adm-stat-value { font-size: 1.6rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .adm-stat-label { font-weight: 650; color: var(--ink); }
+  .adm-stat-sub { color: var(--muted); font-size: 0.82rem; }
+  .adm-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .adm-count-list { margin: 0; padding-left: 20px; line-height: 1.7; }
+  .adm-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .adm-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+  .adm-filters label, .adm-fields label { display: flex; flex-direction: column; gap: 5px; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+  .adm-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .adm-fields .adm-wide { grid-column: 1 / -1; }
+  .adm-fields .adm-check { flex-direction: row; align-items: center; min-height: 42px; }
+  .adm-input {
+    width: 100%; min-height: 44px; padding: 9px 10px; border: 1px solid var(--line-strong, var(--line));
+    border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 500;
+  }
+  textarea.adm-input { min-height: 0; }
+  .adm-input:focus-visible, .adm-tabs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .adm-jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .adm-job { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--surface); }
+  .adm-job-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .adm-job p { margin: 0; }
+  .adm-job-title { font-weight: 700; color: var(--ink); }
+  .adm-job-sub { color: var(--muted); font-size: 0.85rem; }
+  .adm-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
+  .adm-chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; background: var(--surface-sunken, var(--surface)); }
+  .adm-chip.is-bad { border-color: var(--red-line, #f3b8b8); background: var(--red-bg, #fdf0f0); }
+  .adm-chip.is-warn { border-color: var(--amber-line, #e5c07b); background: var(--amber-bg, #fff8e6); }
+  .adm-job-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .adm-job-actions .btn, .adm-form-actions .btn { min-height: 42px; }
+  .adm-empty { color: var(--muted); }
+  .adm-section fieldset { border: 1px solid var(--line); border-radius: 14px; margin: 0 0 14px; padding: 14px; }
+  .adm-section legend { font-weight: 750; padding: 0 6px; }
+  .adm-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: center; margin-bottom: 8px; }
+  .adm-row .btn { min-height: 42px; }
+  .adm-form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .adm-toast {
+    position: sticky; bottom: 12px; border-radius: 12px; padding: 12px 14px;
+    background: var(--navy, #082b50); color: #fff; box-shadow: var(--shadow-md, 0 8px 24px rgba(8, 43, 80, .25));
+  }
+  .adm-list { line-height: 1.8; }
+  .adm-foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 16px 20px; }
+  @media (max-width: 560px) {
+    .adm-main { padding: 14px 10px 48px; }
+    .adm-panel, .adm-card, .adm-section { padding: 14px; }
+    .adm-fields { grid-template-columns: 1fr; }
+    .adm-filters { grid-template-columns: 1fr; }
+    .adm-job-actions .btn { flex: 1 1 42%; }
+  }
+</style>
