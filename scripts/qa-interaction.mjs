@@ -471,10 +471,10 @@ async function menuChecks(browser) {
 /* ------------------------------------------------------- jobs filters */
 
 /**
- * The brief asks specifically for the country, sector, salary and verification
- * filters and for "clear all". The language filter is covered above; these
- * checks drive the other controls the way a reader would and read the result
- * counter, the URL and the rendered cards back.
+ * The owner's simplified panel has exactly three filters — country, sector and
+ * experience level — plus keyword search, sort and "clear all". The language
+ * filter is covered above; these checks drive the other controls the way a
+ * reader would and read the result counter, the URL and the rendered cards back.
  */
 async function jobFilterChecks(browser) {
   const stats = await publishedCounts();
@@ -547,18 +547,18 @@ async function jobFilterChecks(browser) {
     `count=${await resultCount(page)} expected=${constructionTotal} cards=${sectorCards.join(',')}`,
   );
 
-  /* --- the panel holds exactly four filters ------------------------------ */
+  /* --- the panel holds exactly three filters ----------------------------- */
   await page.click('[data-clear-all]');
   const filterIds = await page.$$eval('#job-filters select:not([hidden]), #job-filters input:not([hidden])', (els) =>
     els.map((e) => e.id).filter((id) => id && id !== 'f-language'),
   );
-  const expectedFilters = ['f-q', 'f-country', 'f-sector', 'f-min', 'f-experience'];
+  const expectedFilters = ['f-q', 'f-country', 'f-sector', 'f-experience'];
   check(
-    'the filter panel exposes only the four approved filters',
+    'the filter panel exposes only the three approved filters',
     filterIds.length === expectedFilters.length && expectedFilters.every((id) => filterIds.includes(id)),
     `found=${filterIds.join(',')}`,
   );
-  const removedIds = ['f-region', 'f-type', 'f-verify', 'f-qualification', 'f-verified', 'f-international', 'f-bangladesh', 'f-visa', 'f-currency', 'f-period', 'f-max'];
+  const removedIds = ['f-region', 'f-type', 'f-verify', 'f-qualification', 'f-verified', 'f-international', 'f-bangladesh', 'f-visa', 'f-currency', 'f-period', 'f-max', 'f-min'];
   check(
     'every removed filter control is gone',
     (await page.$$eval(removedIds.map((id) => `#${id}`).join(','), (els) => els.length)) === 0,
@@ -581,26 +581,27 @@ async function jobFilterChecks(browser) {
   );
 
   /* --- an old URL with removed parameters must still render ------------- */
-  await page.goto(`${BASE}/jobs/?region=europe&visa=not-stated&verified=1&currency=CAD`, {
+  await page.goto(`${BASE}/jobs/?region=europe&visa=not-stated&verified=1&currency=CAD&min=50000`, {
     waitUntil: 'load',
   });
   const oldUrlCards = await page.$$eval('[data-job-card]', (els) => els.length);
   check(
-    'a URL with removed filter parameters still lists every job',
+    'a URL with removed filter parameters (including ?min=) still lists every job',
     (await resultCount(page)) === total && oldUrlCards > 0,
     `count=${await resultCount(page)} cards=${oldUrlCards}`,
   );
 
-  /* --- minimum salary (no currency picker any more) ---------------------- */
-  await page.click('[data-clear-all]');
-  await page.fill('#f-min', '999999');
-  await page.dispatchEvent('#f-min', 'change');
+  /* --- an impossible keyword search shows the same empty state ----------- */
+  // The fresh navigation above already has no filters set, so there is no
+  // clear-all chip to click here.
+  await page.fill('#f-q', 'zzzz-no-such-job');
+  await page.dispatchEvent('#f-q', 'change');
   const emptyVisible = await page.evaluate(() => {
     const el = document.querySelector('[data-empty]');
     return el ? !el.hasAttribute('hidden') : false;
   });
   check(
-    'an impossible salary range shows the empty state, not a blank page',
+    'a keyword with no match shows the empty state, not a blank page',
     (await resultCount(page)) === 0 && emptyVisible,
     `count=${await resultCount(page)} empty=${emptyVisible}`,
   );

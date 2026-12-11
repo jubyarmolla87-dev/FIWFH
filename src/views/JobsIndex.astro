@@ -18,7 +18,7 @@ const { jobs } = await loadSite();
 /* A filter only offers values that at least one published job actually has,
    so the UI never implies data we do not hold.
    Only the experience list is still needed: country and sector come from their
-   registries and the salary box is a single number. */
+   registries; there is no salary filter any more. */
 const present = (values: (string | undefined)[]) =>
   [...new Set(values.filter(Boolean))] as string[];
 const experienceValues = present(jobs.map((j) => j.data.experienceLevel));
@@ -31,8 +31,8 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
   title={title}
   description={
     lang === 'en'
-      ? 'Search verified overseas jobs by country, sector, salary and closing date.'
-      : 'দেশ, পেশা, বেতন ও শেষ তারিখ অনুযায়ী যাচাইকৃত বিদেশের চাকরি খুঁজুন।'
+      ? 'Search verified overseas jobs by country, sector and experience level.'
+      : 'দেশ, পেশা ও অভিজ্ঞতার স্তর অনুযায়ী যাচাইকৃত বিদেশের চাকরি খুঁজুন।'
   }
 >
   <div class="container">
@@ -142,7 +142,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const languageSel = document.getElementById('f-language') as HTMLSelectElement | null;
     const languageChip = document.querySelector<HTMLElement>('[data-language-chip]');
     const languageChipText = document.querySelector<HTMLElement>('[data-language-chip-text]');
-    const minInput = document.getElementById('f-min') as HTMLInputElement | null;
     const activeBox = document.querySelector<HTMLElement>('[data-active-filters]');
     const activeList = document.querySelector<HTMLElement>('[data-active-filters-list]');
     const clearAllBtn = document.querySelector<HTMLButtonElement>('[data-clear-all]');
@@ -193,7 +192,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       if (s.experience) {
         add('experience', `${fieldLabel('f-experience')}: ${selectedLabel('f-experience')}`);
       }
-      if (s.min) add('salary', `${fieldLabel('f-min')}: ≥ ${s.min}`);
 
       activeBox.hidden = activeList.childElementCount === 0;
     }
@@ -203,8 +201,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       if (name === 'q') {
         const q = document.getElementById('f-q') as HTMLInputElement | null;
         if (q) q.value = '';
-      } else if (name === 'salary') {
-        if (minInput) minInput.value = '';
       } else {
         const el = form.querySelector<HTMLSelectElement>(`[name="${name}"]`);
         if (el) el.value = '';
@@ -213,14 +209,14 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     }
 
     /*
-     * Only four parameters are read from the form: q, country, sector, min and
-     * experience (plus the hidden language select and sort).
+     * Only three filters are read from the form: q (keyword), country, sector
+     * and experience (plus the hidden language select and sort).
      *
      * Removed filters (region, type, verify, qualification, verified,
-     * international, bangladesh, visa, currency, period, max) are deliberately
-     * absent. An old link such as `?region=europe&visa=not-stated` still loads:
-     * the unknown keys simply match no input, so they are ignored and the
-     * page renders normally instead of breaking.
+     * international, bangladesh, visa, currency, period, max, min) are
+     * deliberately absent. An old link such as `?region=europe&visa=not-stated`
+     * or `?min=50000` still loads: the unknown keys simply match no input, so
+     * they are ignored and the page renders normally instead of breaking.
      */
     function collect() {
       const fd = new FormData(form!);
@@ -230,7 +226,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         sector: String(fd.get('sector') ?? ''),
         language: String(fd.get('language') ?? ''),
         experience: String(fd.get('experience') ?? ''),
-        min: String(fd.get('min') ?? ''),
         sort: sortSel?.value ?? 'newest',
       };
     }
@@ -239,7 +234,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       if (!form) return;
       const s = collect();
       const q = normalize(s.q);
-      const min = s.min ? Number(s.min) : null;
 
       filtered = cards.filter((card) => {
         const d = card.dataset;
@@ -248,18 +242,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         if (s.sector && d.sector !== s.sector) return false;
         if (s.language && !(d.languages ?? '').split(' ').includes(s.language)) return false;
         if (s.experience && d.experience !== s.experience) return false;
-        /* With no currency picker, the minimum is compared against each
-           listing's own advertised amount. A job that states no salary does not
-           meet a minimum it cannot be shown to meet. */
-        if (min !== null) {
-          const amount =
-            d.salaryMin !== '' && d.salaryMin !== undefined
-              ? Number(d.salaryMin)
-              : d.salaryMax !== '' && d.salaryMax !== undefined
-                ? Number(d.salaryMax)
-                : null;
-          if (amount === null || Number.isNaN(amount) || amount < min) return false;
-        }
         return true;
       });
 

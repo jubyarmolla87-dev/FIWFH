@@ -311,8 +311,8 @@ const D = {
   'jobs.removeFilter': ['এই ফিল্টার সরান', 'Remove this filter'],
   'jobs.filterTitle': ['চাকরি খুঁজুন', 'Find a job'],
   'jobs.filterSub': [
-    'দেশ, পেশা, ভাষা বা বেতন দিয়ে তালিকা ছোট করুন।',
-    'Narrow the list by country, occupation, language or salary.',
+    'দেশ, পেশা ও অভিজ্ঞতা স্তর দিয়ে তালিকা ছোট করুন।',
+    'Narrow the list by country, occupation and experience level.',
   ],
 
   // ------------------------------------------------ homepage (redesign v2)
@@ -394,8 +394,8 @@ const D = {
     'Browse by occupation. Counts come from the jobs currently published.',
   ],
   'page.jobsIntro': [
-    'দেশ, পেশা, বেতন ও শেষ তারিখ দিয়ে ফিল্টার করুন। প্রতিটি চাকরির সাথে যাচাইয়ের স্তর ও মূল সোর্সের লিংক আছে।',
-    'Filter by country, sector, salary and closing date. Every listing shows its verification level and the original source.',
+    'দেশ, পেশা ও অভিজ্ঞতা স্তর দিয়ে ফিল্টার করুন। প্রতিটি চাকরির সাথে যাচাইয়ের স্তর, আবেদনের শেষ তারিখ ও মূল সোর্সের লিংক আছে।',
+    'Filter by country, sector and experience level. Every listing shows its verification level, closing date and the original source.',
   ],
   'page.notFoundTitle': ['পেজটি পাওয়া যায়নি', 'Page not found'],
   'page.notFoundBody': [
@@ -479,7 +479,6 @@ const D = {
   'filter.country': ['দেশ', 'Country'],
   'filter.sector': ['পেশা', 'Sector'],
   'filter.jobType': ['কাজের ধরন', 'Job type'],
-  'filter.minSalary': ['সর্বনিম্ন বেতন', 'Min salary'],
   'filter.maxSalary': ['সর্বোচ্চ বেতন', 'Max salary'],
   'filter.currency': ['মুদ্রা', 'Currency'],
   'filter.salaryPeriod': ['বেতনের সময়কাল', 'Pay period'],
@@ -525,13 +524,6 @@ const D = {
     'বেতন পরিসীমা কাজ করাতে আগে মুদ্রা বেছে নিন।',
     'Choose a currency first — a salary range only compares one currency at a time.',
   ],
-  /* The currency picker was removed, so the hint now explains the single box:
-     each listing is compared against its own advertised amount. */
-  'filter.salaryHintSimple': [
-    'প্রতিটি বিজ্ঞপ্তির নিজের ঘোষিত মুদ্রায় বেতন তুলনা করা হয়। যে বিজ্ঞপ্তিতে বেতন উল্লেখ নেই, সেটি ন্যূনতম বেতনের শর্ত পূরণ করেছে বলে দেখানো হয় না।',
-    'Each listing is compared in its own advertised currency. A listing that states no salary is not counted as meeting the minimum.',
-  ],
-
   // -------------------------------------------------------------- languages
   'language.required': ['ভাষার শর্ত', 'Language requirement'],
   'language.noneRequired': [

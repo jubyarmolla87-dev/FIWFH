@@ -18,12 +18,14 @@ const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : 
 ---
 
 <!--
-  Four filters only: country, sector, minimum salary, experience level.
-  The owner removed the rest (region, job type, verification, qualification,
-  verified-only, international applicants, Bangladesh eligibility, visa support,
-  currency, pay period and maximum salary) because the panel was too complex for
-  visitors. Their strings stay in `src/i18n/ui.ts` untouched; nothing here reads
-  them, so old URLs that still carry those parameters are simply ignored.
+  Three filters only: country, sector, experience level.
+  The minimum-salary filter was removed because cross-currency comparison
+  without conversion is misleading. The owner removed the rest (region, job
+  type, verification, qualification, verified-only, international applicants,
+  Bangladesh eligibility, visa support, currency, pay period and maximum
+  salary) because the panel was too complex for visitors. Their strings stay in
+  `src/i18n/ui.ts` untouched; nothing here reads them, so old URLs that still
+  carry those parameters (including `?min=`) are simply ignored.
 -->
 <form class="filters" id="job-filters" aria-label={t(lang, 'common.filters')}>
   <div class="filters-head">
@@ -68,22 +70,6 @@ const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : 
       {LANGUAGES.map((l) => <option value={l.code}>{languageName(l.code, lang)}</option>)}
     </select>
 
-    {/* A single number: the currency picker is gone, so a figure is compared
-        against each listing's own advertised amount and currency. A job with no
-        published salary is not claimed to meet the minimum. */}
-    <div class="field">
-      <label for="f-min">{t(lang, 'filter.minSalary')}</label>
-      <input
-        id="f-min"
-        name="min"
-        type="number"
-        min="0"
-        step="50"
-        inputmode="numeric"
-        aria-describedby="f-salary-hint"
-      />
-    </div>
-
     {experienceValues.length > 0 && (
       <div class="field">
         <label for="f-experience">{t(lang, 'filter.experience')}</label>
@@ -96,7 +82,6 @@ const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : 
       </div>
     )}
 
-    <p class="filter-hint" id="f-salary-hint">{t(lang, 'filter.salaryHintSimple')}</p>
   </div>
 
   <div class="filter-actions">
