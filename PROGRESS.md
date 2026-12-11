@@ -46,6 +46,14 @@ restriction), B-05 closed / Android resolved (missing OAuth redirect URI), the
 Firebase authorized domains, the basic-fixes batch, the duplicate "Batch 26"
 label (annotated, not rewritten) and the still-open owner items.
 
+## Deploy
+
+Task 1 `a6443d8` and Task 2 `8c5c16d` pushed to `main`. Vercel served the new
+build within a minute (polled at 12:06:47 → 12:07:08): live `/jobs/` and
+`/bn/jobs/` no longer contain `id="f-min"` and still contain `f-country`,
+`f-sector`, `f-experience`. `npm run qa:live` **34/34** against
+`https://fiwfh.vercel.app`.
+
 ## Gates (this tree)
 
 `npm run check` 150 files 0/0/0 · `npm test` 256/256 (247 tracked + 9 untracked
