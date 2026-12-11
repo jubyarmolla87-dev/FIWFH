@@ -5,7 +5,8 @@ export type RegionId =
   | 'north-america'
   | 'oceania'
   | 'africa'
-  | 'latin-america';
+  | 'latin-america'
+  | 'remote';
 
 export interface Region {
   id: RegionId;
@@ -109,6 +110,18 @@ export const REGIONS: Region[] = [
     descriptionEn:
       'In Chile and Panama a work permit is hard without Spanish and an employer sponsor. Construction, logistics and services offer limited openings, and visa rules differ by country.',
     order: 7,
+  },
+  {
+    id: 'remote',
+    nameBn: 'রিমোট',
+    nameEn: 'Remote',
+    shortBn: 'রিমোট',
+    shortEn: 'Remote',
+    descriptionBn:
+      'রিমোট কাজ কোনো নির্দিষ্ট গন্তব্য দেশের সঙ্গে যুক্ত নয় — নিয়োগকর্তা একাধিক দেশ থেকে লোক নেন, আর যোগ্যতার নিয়ম আসে নিয়োগকর্তার নিজের দেশের শ্রম ও ভিসা আইন থেকে। আবেদনের আগে কাজের সময় অঞ্চল (টাইম জোন), পেমেন্টের মাধ্যম এবং বাংলাদেশ থেকে কাজ করার অনুমতি আছে কি না তা নিয়োগকর্তার কাছেই লিখিতভাবে নিশ্চিত করুন।',
+    descriptionEn:
+      'Remote roles are not tied to one destination country: an employer hires across borders, and the eligibility rules come from the employer’s own country and its labour and tax law. Before applying, confirm in writing the working time zone, how you are paid, and whether the employer accepts applicants working from Bangladesh.',
+    order: 8,
   },
 ];
 

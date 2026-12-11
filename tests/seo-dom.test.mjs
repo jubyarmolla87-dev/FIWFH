@@ -44,7 +44,7 @@ test('job-to-occupation mapping is evidence-backed and never applied to demos', 
     assert.match(c, /^occupationId:\s*baker$/m);
     mapped.push(f);
   }
-  assert.equal(mapped.length, 3);
+  assert.equal(mapped.length, 5);
   for (const f of [
     'canada-baker-sharma-sweets.md',
     'czech-baker-dee-and-d.md',
@@ -64,6 +64,6 @@ test('salary evidence coverage is complete for all figures shown in public UI', 
     if (/^salaryMin:/m.test(c)) withSalary++;
     if (/^salaryEvidence:\s*\S/m.test(c)) evidenced++;
   }
-  assert.equal(withSalary, 26);
-  assert.equal(evidenced, 22);
+  assert.equal(withSalary, 103);
+  assert.equal(evidenced, 100);
 });

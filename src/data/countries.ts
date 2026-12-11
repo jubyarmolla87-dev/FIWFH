@@ -794,6 +794,20 @@ export const COUNTRIES: Country[] = [
     descriptionEn:
       'Kazakhstan offers oil and gas, construction, mining and logistics work. Permits follow an employer quota, and Kazakh or Russian is usually needed.',
   },
+  {
+    id: 'philippines',
+    slug: 'philippines',
+    nameBn: 'ফিলিপাইন',
+    nameEn: 'Philippines',
+    region: 'asia',
+    code: 'PH',
+    languages: ['en', 'tl'],
+    aliases: ['manila', 'ফিলিপাইন', 'ম্যানিলা'],
+    descriptionBn:
+      'ফিলিপাইনে গৃহকর্ম, নার্সিং, কেয়ারগিভিং, জাহাজ ও আতিথেয়তার কাজের চাহিদা আছে। ইংরেজি ব্যাপকভাবে চলে, যা বাংলাদেশি কর্মীদের জন্য যোগাযোগ সহজ করে। নিয়োগকর্তার লাইসেন্স ও চুক্তি লিখিতভাবে যাচাই করা জরুরি।',
+    descriptionEn:
+      'The Philippines has demand in domestic work, nursing, caregiving, maritime and hospitality. English is widely used, which makes communication easier for Bangladeshi workers. Verify the employer’s licence and contract in writing before applying.',
+  },
 
   // ----------------------------------------------------------- Oceania (new)
   {
@@ -897,6 +911,21 @@ export const COUNTRIES: Country[] = [
       'পানামায় লজিস্টিকস, নির্মাণ, পর্যটন ও সেবাখাতে কাজ আছে। কাজের অনুমতি নিয়োগকর্তার আবেদনে হয় এবং স্প্যানিশ ভাষা প্রায়ই শর্ত; বাজার ছোট।',
     descriptionEn:
       'Panama offers logistics, construction, tourism and service work. The employer applies for the permit, Spanish is often required, and the market is small.',
+  },
+  // ----------------------------------------------------------- Remote (pseudo-country)
+  {
+    id: 'remote',
+    slug: 'remote',
+    nameBn: 'রিমোট',
+    nameEn: 'Remote',
+    region: 'remote',
+    code: 'XX',
+    languages: ['en'],
+    aliases: ['remote', 'রিমোট', 'anywhere', 'worldwide'],
+    descriptionBn:
+      'রিমোট বা দূরস্থান থেকে কাজ কোনো নির্দিষ্ট গন্তব্য দেশের সঙ্গে যুক্ত নয়। নিয়োগকর্তা একাধিক দেশ থেকে লোক নেন এবং যোগ্যতার নিয়ম নিয়োগকর্তার নিজের দেশের শ্রম ও ভিসা আইন থেকে আসে। আবেদনের আগে কাজের সময় অঞ্চল, পেমেন্টের মাধ্যম এবং বাংলাদেশ থেকে কাজ করার অনুমতি লিখিতভাবে নিশ্চিত করুন।',
+    descriptionEn:
+      'Remote work is not tied to one destination country. An employer hires across borders, and eligibility rules come from the employer’s own country and its labour and tax law. Before applying, confirm in writing the working time zone, payment method, and whether the employer accepts applicants working from Bangladesh.',
   },
 ];
 

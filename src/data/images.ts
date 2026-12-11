@@ -112,6 +112,16 @@ export const PHOTOS: Record<string, Photo> = {
       en: 'Downtown São Paulo skyline above a main avenue, an illustrative view of a Latin American destination',
     },
   },
+  'region-remote': {
+    id: 'region-remote',
+    group: 'regions',
+    widths: [480, 800],
+    ratio: 4 / 3,
+    alt: {
+      bn: 'বাড়ির ডেস্কে ল্যাপটপ নিয়ে দূর থেকে কাজ করা একজন কর্মীর হাত',
+      en: 'A remote worker’s hands on a laptop at a desk at home',
+    },
+  },
   'sector-construction': {
     id: 'sector-construction',
     group: 'sectors',
@@ -413,6 +423,7 @@ const REGION_PHOTOS: Record<string, string> = {
   oceania: 'region-oceania',
   africa: 'region-africa',
   'latin-america': 'region-latin-america',
+  remote: 'region-remote',
 };
 
 /**
@@ -532,7 +543,7 @@ const FLAG_PNG = new Set([
 ]);
 const FLAG_SVG = new Set([
   'at', 'bd', 'be', 'ch', 'cn', 'cz', 'dk', 'fi', 'fr', 'ge', 'gr', 'hu', 'id', 'ie', 'it', 'lt', 'lv',
-  'mv', 'nl', 'no', 'se', 'th', 'tr', 'vn',
+  'mv', 'nl', 'no', 'ph', 'se', 'th', 'tr', 'vn', 'xx',
 ]);
 
 /** Flag asset path for an ISO 3166-1 alpha-2 code (any case). */
