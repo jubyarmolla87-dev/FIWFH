@@ -1,4 +1,65 @@
-# PROGRESS — Batch 26 (jobs filter simplification + Apply CTA + job detail core facts)
+# PROGRESS — Batch 28 (3-filter jobs panel + documentation sync)
+
+**Status:** COMPLETE (2026-12-11) · Task 1 code `a6443d8` · Task 2 docs this commit
+
+## Task
+
+Two owner-approved tasks in one batch:
+
+1. Remove the **Min salary** filter so the jobs panel ends with exactly Country,
+   Sector and Experience level.
+2. Sync the project status docs with the verified reality of 2026-12-10/11.
+
+## Task 1 — Min salary filter removed
+
+- `src/components/JobFilters.astro`: the `f-min` number input and its hint are
+  gone; only `f-q`, `f-country`, `f-sector` and `f-experience` remain (the
+  hidden `f-language` state-holder is not a filter).
+- `src/views/JobsIndex.astro`: `collect()`, filtering, active-filter chips and
+  clear-field handling no longer read or clear `min`. An old `?min=` URL is
+  ignored gracefully. Keyword search, sort, result count, empty state,
+  clear/reset and URL state stay wired for the remaining filters.
+- `src/components/JobCard.astro`: the now-dead `data-salary-min` attribute is
+  removed. Salary display is untouched.
+- `src/i18n/ui.ts`: `filter.minSalary` and `filter.salaryHintSimple` deleted
+  (nothing else referenced them); the jobs intro, filter subtitle and page
+  description stop advertising a salary filter.
+- `tests/jobs-ui.test.mjs`: asserts the three-filter panel, all twelve removed
+  controls absent, `collect()` not reading `min`, the ignored `?min=` URL and
+  the removed card attribute. **Test count is unchanged at 6 in this file** —
+  the assertions were updated in place; the repo-wide working-tree total is
+  256 (247 tracked + 9 untracked collector).
+- `scripts/qa-interaction.mjs`: expects three filters, checks `f-min` is gone,
+  loads `?region=…&min=50000` to prove old links still render, and replaces the
+  impossible-salary empty-state check with an impossible-keyword one (same
+  number of checks: 83).
+
+## Task 2 — Documentation sync
+
+Docs only, no further `src/` change. Updated
+`docs/project-execution/MASTER_EXECUTION_STATUS.md`,
+`docs/project-execution/NEXT_SESSION_HANDOFF.md`, `docs/AI_CONTEXT.md` and the
+current-state banner/notes in `PROJECT_STATUS.md` with: 26 live jobs (Batch 26 =
+15 records `8ac2b1f`; Batch 27 = 11 records `6f441ac`, review due 2026-12-17),
+B-06 closed (GA4 `G-MH19HFP8FF`, Realtime verified), S-1 done (referrer
+restriction), B-05 closed / Android resolved (missing OAuth redirect URI), the
+Firebase authorized domains, the basic-fixes batch, the duplicate "Batch 26"
+label (annotated, not rewritten) and the still-open owner items.
+
+## Gates (this tree)
+
+`npm run check` 150 files 0/0/0 · `npm test` 256/256 (247 tracked + 9 untracked
+collector) · `npm run build` 317 pages · `npm run check:links` 317 HTML / 74,570
+links, 0 problems · `qa:a11y` 0 findings · `qa:budget` 7/7.
+
+`qa:interaction` 82/83: the single failure is **unrelated to this batch** —
+`publishedCounts()` in the QA helper splits frontmatter on `---`, and the Maersk
+Workday application URL contains `---`, so it counts 25 of the 26 visible cards.
+Reported, not fixed here.
+
+---
+
+# PROGRESS — Batch 26 (basic fixes: Apply CTA + job detail core facts)
 
 **Status:** COMPLETE · committed and pushed · commit `a0f78de`
 
@@ -14,8 +75,8 @@ Three owner-requested changes to the FIWFH jobs UI:
 
 | # | Change | Status | Files changed | Evidence from diff |
 |---|--------|--------|---------------|-------------------|
-| 1 | Jobs page filters reduced to 4 (country, sector, min salary, experience) | ✅ DONE | `src/components/JobFilters.astro`, `src/views/JobsIndex.astro`, `scripts/qa-interaction.mjs`, `src/i18n/ui.ts` | `JobFilters.astro` now renders only `f-q`, `f-country`, `f-sector`, `f-min`, `f-experience` (language stays as hidden state). Removed: region, job type, verification, qualification, verified-only, international applicants, Bangladesh eligibility, visa support, currency, pay period, max salary. `JobsIndex.astro` passes only `experienceValues` to `JobFilters`. QA test `scripts/qa-interaction.mjs` asserts exactly 4 filter controls and that removed controls are absent from DOM. |
-| 2 | Apply button label clear ("Apply Now" style, truthful by destination) | ⚠️ PARTLY DONE | `src/views/JobDetail.astro`, `src/utils/application-destinations.ts`, `src/i18n/ui.ts` | `JobDetail.astro` now computes `applyLabel` via new `applyCtaKind()`: direct vacancy → "Apply Now", employer career page → "Apply on the employer site", aggregator/article → "Apply at original source". Translation strings added in `src/i18n/ui.ts`. **NOT YET DONE:** `src/components/JobCard.astro` still uses the old hard-coded label — no change in its diff. |
+| 1 | Jobs page filters reduced to 4 (country, sector, min salary, experience) — **superseded by Batch 28: min salary removed, now 3 filters** | ✅ DONE | `src/components/JobFilters.astro`, `src/views/JobsIndex.astro`, `scripts/qa-interaction.mjs`, `src/i18n/ui.ts` | `JobFilters.astro` now renders only `f-q`, `f-country`, `f-sector`, `f-min`, `f-experience` (language stays as hidden state). Removed: region, job type, verification, qualification, verified-only, international applicants, Bangladesh eligibility, visa support, currency, pay period, max salary. `JobsIndex.astro` passes only `experienceValues` to `JobFilters`. QA test `scripts/qa-interaction.mjs` asserts exactly 4 filter controls and that removed controls are absent from DOM. |
+| 2 | Apply button label clear ("Apply Now" style, truthful by destination) | ✅ DONE | `src/views/JobDetail.astro`, `src/components/JobCard.astro`, `src/utils/application-destinations.ts`, `src/i18n/ui.ts` | `JobDetail.astro` and `JobCard.astro` compute `applyLabel` via `applyCtaKind()`: direct vacancy → "Apply Now", employer career page → "Apply on the employer site", aggregator/article → "Apply at original source". Translation strings added in `src/i18n/ui.ts`. |
 | 3 | Job detail page: core facts + Apply button first, full details below | ✅ DONE | `src/views/JobDetail.astro`, `src/i18n/ui.ts` | `JobDetail.astro` now renders a `coreFacts` section (salary, apply-by deadline, country & location, experience & education, language) before the rest of the page. New CSS `.core-facts`, `.core-facts-grid`, `.core-facts-cta` styles added. Apply button block appears after core facts. Translation strings `job.coreFacts`, `job.coreFactsHint`, `job.coreSalary`, `job.coreDeadline`, `job.coreLocation`, `job.coreRequirement`, `job.coreLanguage` added. |
 
 ## QA gate results (all pass)

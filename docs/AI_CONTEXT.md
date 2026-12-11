@@ -7,7 +7,9 @@
 > **Primary audience:** Bangladeshi people exploring overseas work opportunities
 > **Historical baseline:** 14 November 2026, against `main` after PR #7 (merge `5554816`). Older counts and deployment details below are historical and were true for that release only.
 >
-> **Historical state (2026-11-21):** the account/Firestore/GA4/community release was committed as `08879c8` and deployed to `https://fiwfh.vercel.app` (Ready); its report is `docs/RELEASE_2026_11_21_FINAL_REPORT.md`. The local pass described in that report is no longer uncommitted. **Current project state is maintained in `docs/project-execution/MASTER_EXECUTION_STATUS.md` and the dated checkpoint in `docs/project-execution/NEXT_SESSION_HANDOFF.md`** (Batch 25 live proof commit `109b19a`; code `ba443f1`). Do not treat the historical dark-mode notes or old QA counts below as current.
+> **Historical state (2026-11-21):** the account/Firestore/GA4/community release was committed as `08879c8` and deployed to `https://fiwfh.vercel.app` (Ready); its report is `docs/RELEASE_2026_11_21_FINAL_REPORT.md`. The local pass described in that report is no longer uncommitted. **Current project state is maintained in `docs/project-execution/MASTER_EXECUTION_STATUS.md` and the dated checkpoint in `docs/project-execution/NEXT_SESSION_HANDOFF.md`.**
+>
+> **Current state (2026-12-11):** **26 real jobs are live** (Batch 26 `8ac2b1f` = 15 records, Batch 27 `6f441ac` = 11), review due **2026-12-17**. The jobs filter panel is **Country, Sector, Experience level** (the Min salary filter was removed in `a6443d8` because cross-currency comparison without conversion is misleading; old `?min=` URLs are ignored). Apply CTA labels are destination-truthful on detail pages and cards, and the job detail page leads with core facts (`a0f78de`, `77797de`). Google sign-in, logout and re-login were owner-verified on desktop and Android after the missing OAuth redirect URI `https://fiwfh.vercel.app/__/auth/handler` was registered (B-05 closed; Android resolved). GA4 is `G-MH19HFP8FF` with Realtime verified (B-06 closed), and the Firebase browser API key is referrer-restricted to `fiwfh.vercel.app/*` + `localhost` (S-1 done; Vercel preview URLs are not included). Open: B-03/B-04 cross-device sync, B-07 automation (deferred), Google Search Console, job re-verification before 2026-12-17 and the public broadcast. Do not treat the historical dark-mode notes or old QA counts below as current.
 
 ---
 
@@ -185,14 +187,15 @@ America, Oceania, Africa, Latin America) · Countries (61) · Sectors · Guides 
 Guide details · Resources · Community · My Profile · About · Disclaimer ·
 Privacy · Terms · Help · Contact · Report · Verified · custom 404.
 
-**279** static pages in total (255 before 3.0.0 added the route pages). Confirm
+**317** static pages in total on 2026-12-11 (26 live jobs add their EN+BN detail pages; the count moves with deadlines and the 7-day review window). Confirm
 the current route list from `src/pages/` and `dist/` before changing routing.
 
 **3.0.0 adds the work-route layer.** Every country page now links to
 `/{lang}/countries/{country}/routes/{route}/` for each route in
 `src/data/work-routes.ts`, and to `.../routes/{route}/{category}/` only when a
-verified vacancy is mapped to that category. 279 pages are built: 9 routes × 2
-languages + 3 category pages × 2 languages added to the 255 above. Nine routes
+verified vacancy is mapped to that category. In 3.0.0, 279 pages were built: 9 routes × 2
+languages + 3 category pages × 2 languages added to the 255 above. The current
+build is **317 pages** on 2026-12-11 (the job detail pages follow the live set). Nine routes
 exist in five countries — Japan SSW and TITP, Germany Ausbildung, Skilled Worker,
 FSJ and BFD, South Korea EPS, Canada TFWP, United Kingdom Skilled Worker. The
 other 56 countries render a "work routes not verified yet" panel that names no
@@ -242,9 +245,9 @@ does not make a listing publishable.
 - Expired listings are removed from listings and from the sitemap.
 - Preview mode uses `noindex, nofollow` and generates no sitemap.
 - Never expose private contact details, internal review notes or draft content.
-- `JobPosting` JSON-LD is emitted only for complete, real, eligible jobs. Three
-  Canada Job Bank listings are published and carry it; the 12 demo records never
-  do.
+- `JobPosting` JSON-LD is emitted only for complete, real, eligible jobs. Demo
+  records never emit it. On 2026-12-11, 26 real records are live; the count is a
+  publication-gate result, not a fixed number.
 - A job may only be published when its `eligibility` is evidenced:
   `explicitly-open` or `unclear` with recorded `eligibilityEvidence`, never
   `restricted`. `qualificationLevel` likewise needs `qualificationEvidence`.
@@ -524,15 +527,15 @@ browser and stores nothing.
 
 Still unverified or unfinished:
 
-- **Live deployment is verified for 3.1.0.** `npm run qa:live` passed 32/32
-  checks after the merge (PR #7, `5554816`): routes, the `/en/*` 308 redirects,
-  English/Bengali `lang`, canonical/OG/hreflang/RSS host, security headers,
-  noindex coherence, `/profile/` noindex, `/community/` indexable, 252-URL
-  sitemap excluding `/profile/`, 115 crawled links, renders at 390 and 1440 px,
-  dark toggle, job-language filter and the two-language header menu. Fifteen
-  production captures (home 1920/1440/390/375/360, Bengali, dark, country, route,
-  category, real job, jobs, guides, community) showed no overflow, no broken
-  image, no missing alt and no console error.
+- **Live deployment was last verified for 3.1.0 in this file's historical
+  snapshot.** `npm run qa:live` passed 32/32 checks after that merge (PR #7,
+  `5554816`): routes, the `/en/*` 308 redirects, English/Bengali `lang`,
+  canonical/OG/hreflang/RSS host, security headers, noindex coherence,
+  `/profile/` noindex, `/community/` indexable, sitemap excluding `/profile/`,
+  crawled links, renders at 390 and 1440 px, dark toggle, job-language filter and
+  the two-language header menu. Current live state is recorded in
+  `docs/project-execution/MASTER_EXECUTION_STATUS.md`; run `qa:live` only after a
+  real deploy.
 - **Five countries have verified work routes; 56 do not.** Japan, Germany, South
   Korea, Canada and the United Kingdom were written from official portals opened
   on 2026-11-14. The other country pages say "work routes not verified yet" and
@@ -545,12 +548,13 @@ Still unverified or unfinished:
 - **Only three vacancies are mapped to a route** (the real Canada jobs, on
   `canada-tfwp`). The Japan, Germany, Korea and UK route pages show eligibility,
   permit, steps and sources but an honest "no verified vacancy is open" panel.
-- **Historical limitation (written before Firebase was configured):** the earlier
-  popup round trip had not run against Google. Current auth deployment and
-  owner-reported Batch 25 desktop/Android results are recorded in
-  `docs/project-execution/MASTER_EXECUTION_STATUS.md`; Android still reports
-  `redirect-result-null`, the owner is handling that fix separately, and B-05
-  current-build logout retest remains open. Setup details: `docs/AUTH_SETUP.md`.
+- **Sign-in is owner-verified on the current build (desktop and Android).** The
+  earlier popup/redirect notes are historical. The remaining failure was the
+  unregistered OAuth redirect URI `https://fiwfh.vercel.app/__/auth/handler`, not
+  code; after registering it the owner verified sign-in, logout and re-login on
+  both platforms (B-05 closed). Firebase authorized domains: `localhost`,
+  `fiwfh-e4486.firebaseapp.com`, `fiwfh-e4486.web.app`, `fiwfh.vercel.app`.
+  Setup details: `docs/AUTH_SETUP.md`.
 - **The hero shows one traveller, not two.** Image generation was unavailable (no
   credits), so the owner-supplied AI composite is reused. This is the one known
   visual-fidelity gap against the reference design.
@@ -562,8 +566,9 @@ Still unverified or unfinished:
 - All 11 guides have a Bengali and an English body (`src/content/guides-en/`
   mirrors `src/content/guides/`). A missing English body falls back to the Bengali
   article with an explicit notice, and the "Bengali only" badge only appears then.
-- 3 real Canada jobs and 12 demo records are public. Demo records carry a visible
-  demo label and never emit `JobPosting`.
+- **26 real jobs are live on 2026-12-11** (review due 2026-12-17); the older
+  "3 real Canada jobs" note is historical. No demo record is public while
+  `PUBLIC_DEMO_MODE=false`, and a demo record never emits `JobPosting`.
 - **All 7 regions now have a photograph** (2.0.0 added North America, Oceania,
   Africa and Latin America). **11 of 61 country pages** have one (Ottawa and
   Oxford joined in 3.0.0); the other 50 render the fallback panel, because no

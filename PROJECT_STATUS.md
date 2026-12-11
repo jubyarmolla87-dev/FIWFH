@@ -3,9 +3,11 @@
 > **HISTORICAL SNAPSHOT — do not read the numbers below as current.**
 > This file records the 2026-11-20 pre-owner completion pass (HEAD `ee75607`,
 > 397 pages, 145 tests, 68 job records). The current measured state lives in
-> `docs/project-execution/MASTER_EXECUTION_STATUS.md`: **28 publishable jobs out
-> of 82 records**, **321 pages**, **236 tests** (227 in tracked suites + 9 in the
-> untracked collector suite), **75,954 internal links**, 0 a11y findings. Where
+> `docs/project-execution/MASTER_EXECUTION_STATUS.md`: **26 live jobs** on
+> 2026-12-11 (review due 2026-12-17), **317 pages**, **256 tests** in this
+> working tree (247 in tracked suites + 9 in the untracked collector suite),
+> **74,570 internal links**, 0 a11y findings. The jobs filter panel is now
+> Country, Sector and Experience level (Min salary removed in `a6443d8`). Where
 > this file and the status doc disagree, the status doc and a fresh command win.
 >
 > The Google sign-in statement below is **intentionally unchanged** as the
@@ -331,12 +333,14 @@ src/content/guides/ 10 published guides
     breaking major (Astro 7, sharp 0.35). None of them ships to the browser and
     the Astro `define:vars` XSS advisory is not reachable — the codebase never uses
     `define:vars`. Upgrading is a separate, testable task, not a pre-merge fix.
-15. **Community channels do not exist yet, and the page says so.** `/community/`
+15. **(Historical 2026-11-20 note — superseded.) Community channels do not exist yet, and the page says so.** `/community/`
     describes the planned WhatsApp channel, Telegram channel and Telegram
     discussion group with "coming soon" cards, no Join button and no invented
     link; `src/data/community.ts` holds all three URLs as `null` and a test
     rejects any host other than `wa.me`, `chat.whatsapp.com` and `t.me`.
-    Genuine invite links are owner-dependent.
+    Genuine invite links are owner-dependent. **Current:** four owner-supplied
+    invites are live on `/community/` (owner decision B-08, explicitly
+    unmoderated) — see `MASTER_EXECUTION_STATUS.md`.
 16. **(Historical 1.8.0 note.) Three real jobs were published then.** The
     directory now holds 68 real records; 66 are public because two have past
     deadlines. No job record was modified by the Phase 1–5 work.
@@ -350,12 +354,15 @@ src/content/guides/ 10 published guides
     `/en/*` to their unprefixed URLs with a 301, but no static stub is emitted,
     so `astro preview` returns 404 for those paths locally. Production is
     correct; a local check of the redirect needs the deployed host.
-19. **Google sign-in is owner-verified in production, but the newer local code is
+19. **(Historical 2026-11-20 note — superseded.) Google sign-in is owner-verified in production, but the newer local code is
     not deployed.** The owner configured Firebase project `fiwfh-e4486`, added the
     four `PUBLIC_FIREBASE_*` Vercel variables, redeployed and personally tested
     sign-in and logout on 2026-11-20. Display-name editing and the account pages
     described in this status exist only in the local, uncommitted working tree.
-    `docs/AUTH_SETUP.md` remains the checklist for any future Firebase change.
+    **Current (2026-12-11):** the account code is deployed; sign-in, logout and
+    re-login are owner-verified on desktop and Android after the missing OAuth
+    redirect URI was registered (B-05 closed). `docs/AUTH_SETUP.md` remains the
+    checklist for any future Firebase change.
 20. **50 of 61 country pages still use the fallback panel.** Only the eleven
     promoted destinations have licence-clear photographs. Adding images for the
     rest needs either a CC0/public-domain source per country or an owner-supplied

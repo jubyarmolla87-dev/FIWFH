@@ -1,15 +1,45 @@
 # FIWFH — Master Execution Status
 
-**Updated:** 2026-12-10
+**Updated:** 2026-12-11
 **Repository:** `D:\OC Ai agent all file\FIWFH all files`
-**Branch:** `main` · **Last audited HEAD:** `ba443f1` (Batch 25 same-origin auth handler, deployed and verified live after this audit) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
+**Branch:** `main` · **Last audited code HEAD:** `a6443d8` (3-filter jobs panel) · `origin/main` in sync (docs-only commits land after this audit and do not invalidate the recorded state; this file does not chase its own docs-commit hashes)
 
-## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21) + `tar` DEFERRAL ACCEPTED & AGENT-SIDE WORK CLOSED (Batch 22) + FALSE REDIRECT BANNER FIXED (Batch 23) + REDIRECT-PRIMARY SIGN-IN ON EVERY DEVICE (Batch 24) + SAME-ORIGIN AUTH HANDLER + STATE-RESTORE FALLBACK DEPLOYED AND VERIFIED LIVE (Batch 25)
-All 82 job records re-verified across 5 evidence-backed batches (oldest-first). **0 jobs are live on 2026-12-10**: every published record (latest `lastVerifiedAt` 2026-11-30) is outside the 7-day review window, so the honest publication gate hides all of them until the owner re-verifies. The remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
+## Current phase — PHASE 2 COMPLETE; PHASE 1/5 + GUIDES/SEARCH + COMMUNITY + SECURITY + AUTOMATION-ARCHITECTURE + DEPENDENCY REMEDIATION COMPLETE (Batch 19) + POST-REMEDIATION GATES RE-RUN (Batch 20) + P5 CRITICAL ADVISORY CLEARED (Batch 21) + `tar` DEFERRAL ACCEPTED & AGENT-SIDE WORK CLOSED (Batch 22) + FALSE REDIRECT BANNER FIXED (Batch 23) + REDIRECT-PRIMARY SIGN-IN ON EVERY DEVICE (Batch 24) + SAME-ORIGIN AUTH HANDLER + STATE-RESTORE FALLBACK DEPLOYED AND VERIFIED LIVE (Batch 25) + JOBS REPUBLISHED (Batches 26/27) + BASIC FIXES LIVE (2026-12-11)
+**26 real jobs are live on 2026-12-11** (Batch 26 `8ac2b1f` = 15 records, Batch 27 `6f441ac` = 11 records), review due **2026-12-17**. Statements that say "0 jobs live on 2026-12-10" describe the Batch 25 tree and are **historical**. The remaining records are EXPIRED or NEEDS_REVIEW and intentionally hidden by the publication gate. Phase 1 registry audit (`PHASE1_REGISTRY_AUDIT.md`), Guides/Search audit (`PHASE_GUIDES_SEARCH_AUDIT.md`), per-route accessibility/SEO audit (`PHASE5_ACCESSIBILITY_AUDIT.md`), community readiness audit (`COMMUNITY_MODERATION_OWNER_REVIEW.md`) and the security/dependency audit (`SECURITY_AUDIT_2026_12.md`) are complete: remaining gaps are evidence-blocked, no fabricated data added. Batch 09 fixed the only real defect found (h1→h3 heading skips on the Guides/Regions/Sectors index cards) and added `npm run qa:a11y`. Batch 10 verified all four owner-supplied community links read-only, removed stale "not open yet" copy, tightened link validation from host-only to host+invite-path, and replaced implied moderation with honest reporting wording. Batch 11 adds the security audit, the rollback/architecture reference and an enforced static page-weight budget (`npm run qa:budget`) — no application behaviour changed. Batch 12 syncs `AGENTS.md` with the real gates. Batch 13 adds the dependency triage, the automation architecture proposal and the final completion report — all read-only, no upgrade, no activation. Job-to-occupation mapping remains `PROPOSAL ONLY` (`JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`) — no writes.
+
+## Current checkpoint — 2026-12-11 (jobs, basic fixes, auth/GA4 close-out)
+
+Gates measured on the `a6443d8` tree: `npm run check` **150 files 0/0/0** · `npm test` **256/256** (247 tracked + 9 untracked collector) · `npm run build` **317 pages** · `npm run check:links` **317 HTML / 74,570 links, 0 problems** · `qa:a11y` **0 findings** · `qa:budget` **7/7**. `qa:interaction` **82/83**: the only failure is an unrelated helper bug in `publishedCounts()` (it splits frontmatter on `---`, and the Maersk Workday URL contains `---`, so 25 of 26 cards are counted). No code path for the filter change is affected.
+
+### Job republication (supersedes every "0 live jobs" statement)
+- **Batch 26 — `8ac2b1f`** re-verified and republished **15 real job records**.
+- **Batch 27 — `6f441ac`** re-verified and republished **11 real job records**.
+- Total **26 live** on 2026-12-11; `reviewDueAt` **2026-12-17**. Re-verification is required before that date or the publication gate hides them again. Nothing was fabricated; each record carries its opened source.
+
+### Basic-fixes batch (live)
+- **Jobs filters: 15 → 4 → 3.** The final panel is **Country, Sector, Experience level**. Keyword search, sort, result count, clear/reset, empty state and URL state keep working. The Min salary filter was removed in the 3-filter step (`a6443d8`) because comparing listings in different currencies without conversion is misleading; an old `?min=` URL is ignored, not broken. Salary display on cards and detail pages is unchanged.
+- **Truthful Apply CTA labels** (`a0f78de`, `77797de`): direct vacancy → **Apply Now**, employer career page → **Apply on the employer site**, aggregator/article → **Apply at original source**, each with its Bengali equivalent, on the job detail page **and** job cards.
+- **Job detail core facts first** (`a0f78de`): salary, apply-by date, country/location, experience/education and language, plus the Apply action, appear before the full detail sections.
+
+### Batch-numbering clash (annotated, history not rewritten)
+"Batch 26" was used twice. **`8ac2b1f` = job-republication batch (15 records)** and **`a0f78de` = basic-fixes batch**. They are different commits with different scope and both keep their original messages. **`6f441ac` = Batch 27 (11 records).**
+
+### Auth, GA4 and API-key close-out (owner-verified)
+- **B-05 CLOSED; Android `redirect-result-null` RESOLVED.** Root cause was the missing OAuth redirect URI, not a code defect: `https://fiwfh.vercel.app/__/auth/handler` was not registered in Firebase. After registering it the owner verified **sign-in, logout and re-login on desktop and Android**.
+- **Firebase authorized domains confirmed:** `localhost`, `fiwfh-e4486.firebaseapp.com`, `fiwfh-e4486.web.app`, `fiwfh.vercel.app`.
+- **B-06 CLOSED.** The GA4 measurement ID was corrected to `G-MH19HFP8FF` (`1d1e425`); the owner verified **Realtime is receiving events**.
+- **S-1 done.** The Firebase browser API key is HTTP-referrer restricted to `fiwfh.vercel.app/*` and `localhost`. **Vercel preview deployment URLs are not included** in the restriction.
+
+### Still open (owner)
+- **B-03 / B-04** — cross-device Firestore sync and cross-device account persistence remain **unverified**.
+- **B-07** — automation activation stays **DEFERRED** and needs explicit owner approval.
+- **Google Search Console** — not set up.
+- **Job re-verification** — required before **2026-12-17** for the 26 live records.
+- **Public broadcast** — pending the owner; the announcement copy is ready.
 
 See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
 
-## Verified facts (re-checked 2026-12-10, Batch 25; no dependency change since Batch 22)
+## Verified facts — HISTORICAL (re-checked 2026-12-10, Batch 25; superseded by the 2026-12-11 checkpoint above)
 - `npm test`: **250/250** (241 tracked + 9 in the untracked collector suite) · `npm run check`: 149 files, 0 errors/warnings/hints. The 9 collector tests remain intentionally untracked by owner decision B-02.
 - `npm run build`: **261 pages and 0 live job pages**. This is a date-driven gate state, not code: on 2026-12-10 every published record is past its 7-day review window (`lastVerifiedAt` ≤ 2026-11-30 → review due ≤ 2026-12-07), so `isPubliclyEligible()` hides them. Re-verification is the owner's deferred task and was **not** performed.
 - Batch 25 gates: `check:links` 261 HTML / 60,904 links · `qa:a11y` 0 findings · `qa:budget` 7/7. The wider visual/interaction/account/cross-browser/welcome suites were last measured on the Batch 24 tree: visual 190/0, interaction 68/68, account 242/242, cross 66 renders + 33 homepage checks (0 problems), welcome 47/47. Zero-job listing checks skip by design; the Batch 24 filter fix restored the three `?language=` checks (65 → 68).
@@ -171,7 +201,7 @@ See `JOB_REVERIFICATION_BATCH_01.md` … `JOB_REVERIFICATION_BATCH_05.md`.
   Android-specific fix separately. These are owner reports, not agent-run OAuth
   tests. The current-build logout retest (B-05) remains open.
 - Real Android G26 (Android 13, Chrome): Google sign-in verified 2026-11-29 (SIGNED IN, identity visible, refresh persists, drawer shows My Profile)
-- Content: 82 job files, 68 historically published + 14 demo; 28 currently publishable after evidence review
+- Content: 82 job files, 68 historically published + 14 demo; **26 live on 2026-12-11** (Batches 26/27), review due 2026-12-17. The older "28 currently publishable" and "0 live on 2026-12-10" figures are historical.
 
 ## Open security/performance items (not defects fixed here)
 - `SECURITY_AUDIT_2026_12.md` §6: API-key referrer restriction (owner), CSP nonce/hash pipeline (design change), Firestore emulator tests (no Java here). Major dependency upgrades were resolved in Batch 19 (B-10); the 14 remaining moderate advisories are upstream `firebase-tools` chain items with no fixed release. Phase P5 (Batch 21) cleared the critical `websocket-driver` advisory; the high `tar` advisory (`GHSA-25mm-r35j-6hgm`) is **deferred by owner decision B-10 / OPTION A and recorded as an owner-accepted residual risk** (Batch 22) — not fixed, not hidden. Both `tar` consumers cap at `tar` 7.x, so the fixed 8.x needs a separate breaking-major decision, and the package is absent from `dist/`. Evidence: `DEPENDENCY_TRIAGE.md` §10–§11.
@@ -206,14 +236,19 @@ This is **not** a project-completion claim; what remains is listed under
 - **Sign-in redirect banner**: fixed in Batch 23, hardened in Batch 24 and
   deployed same-origin in Batch 25. Redirect is now the primary path on every
   device, the handler is proxied on `fiwfh.vercel.app/__/auth/*`, and a restored
-  session is no longer reported as a missing redirect result. A genuinely empty
-  result and a real Firebase error still surface honestly. The real desktop and
-  Android Google round trips must still be confirmed by the owner.
+  session is no longer reported as a missing redirect result. **Resolved
+  2026-12-11:** the remaining failure was the unregistered OAuth redirect URI
+  (`https://fiwfh.vercel.app/__/auth/handler`), not the code. After registering
+  it the owner verified sign-in, logout and re-login on desktop and Android.
 - **Job → occupation mapping**: **PROPOSAL ONLY** — `JOB_TO_OCCUPATION_MAPPING_PROPOSAL.md`;
   no bulk mapping applied.
 
 ## Pending — WAITING_FOR_USER
-- Cross-device Firestore sync (B-03), display-name/Saved/Favorites/Preferences persistence (B-04), GA4 realtime (B-06) and the **current-build logout re-test (B-05)**: require owner-authenticated sessions. No real owner account was touched in code-level work.
+- Cross-device Firestore sync (B-03) and display-name/Saved/Favorites/Preferences persistence on another device (B-04) remain **unverified**; they require owner-authenticated sessions. No real owner account was touched in code-level work.
+- **B-05 is CLOSED and the Android issue is RESOLVED** (owner verified sign-in, logout and re-login on desktop and Android after the missing redirect URI `https://fiwfh.vercel.app/__/auth/handler` was registered). **B-06 is CLOSED** (`G-MH19HFP8FF`, Realtime verified by the owner). **S-1 is done** (browser API key referrer-restricted to `fiwfh.vercel.app/*` and `localhost`; Vercel preview URLs are not included).
+- **Google Search Console** — not set up.
+- **Job re-verification** — required before **2026-12-17** for the 26 live records.
+- **Public broadcast** — pending the owner; the announcement copy is ready.
 - Automation activation (B-07): `DEFERRED`; needs an explicit owner approval before any schedule, write or publish path exists.
 
 ## Deferred
@@ -225,26 +260,24 @@ This is **not** a project-completion claim; what remains is listed under
 **Nothing on the site needs building.** Phase 1 (second occupation identity, subsectors, extra country profiles, aliases), the Phase 3/4 coverage gaps (skills on live jobs, aliases/local titles) and any new guide content are **EVIDENCE-BLOCKED**, not unfinished work: `PHASE1_REGISTRY_AUDIT.md` §"Missing / evidence-blocked" records that the repo holds no verified evidence for them, and `PHASE_GUIDES_SEARCH_AUDIT.md` marks new guide content and occupation aliases `EVIDENCE-BLOCKED`. Filling them would mean inventing a fact (golden rule 2). Do **not** generate pages for those gaps.
 
 The next action is an **owner decision**, in this order:
-1. **B-03 / B-04 / B-06** — account persistence and GA4, each requiring an authenticated or console session.
-2. **B-05** — whenever you next sign out and back in, report the current-build logout outcome.
+1. **Job re-verification before 2026-12-17** — the 26 live records are inside their 7-day window until then.
+2. **B-03 / B-04** — cross-device account persistence, requiring a real authenticated session on a second device.
 3. **B-07** — automation stays `DEFERRED`; activating it needs an explicit approval.
+4. **Google Search Console** setup and the **public broadcast** (announcement copy ready).
 
-**All agent-side work is complete as of Batch 24.** Nothing else is waiting on an
-agent. (B-02, B-08, B-10 and B-11 are resolved; the dependency P0–P5 work is done.
-The 14 moderate `firebase-tools` advisories are upstream-only and are re-checked
-when that CLI publishes a release, not by an owner decision. Phase P5 closed the
-critical `websocket-driver` advisory on 2026-12-02. The remaining high `tar`
-advisory (`GHSA-25mm-r35j-6hgm`) is an **owner-accepted residual risk** by
-decision B-10 / OPTION A: both consumers cap at `tar` 7.x, so clearing it needs a
-separate breaking-major decision, and the package never reaches `dist/`.)
+**All agent-side work is complete as of 2026-12-11.** Nothing else is waiting on an
+agent. (B-02, B-05, B-06, B-08, B-10, B-11 and S-1 are resolved; the dependency
+P0–P5 work is done. The 14 moderate `firebase-tools` advisories are upstream-only
+and are re-checked when that CLI publishes a release, not by an owner decision.
+Phase P5 closed the critical `websocket-driver` advisory on 2026-12-02. The
+remaining high `tar` advisory (`GHSA-25mm-r35j-6hgm`) is an **owner-accepted
+residual risk** by decision B-10 / OPTION A: both consumers cap at `tar` 7.x, so
+clearing it needs a separate breaking-major decision, and the package never
+reaches `dist/`.)
 
-**Owner live checks still owed:**
-1. **One desktop Google sign-in (Chrome and/or Firefox)** after the Batch 24
-   deploy — the returning page must show **My Profile**, keep the session after a
-   refresh, and show **no** "sign-in result was not found" banner. The agent did
-   not run a real desktop OAuth round trip.
-2. **Job re-verification** — 0 jobs are publishable on 2026-12-10 because every
-   published record is outside the 7-day review window. This is the deferred
-   owner task and was not performed.
+**Owner checks still owed:**
+1. **Job re-verification before 2026-12-17** — 26 records are live today; the
+   publication gate hides them once the 7-day window closes.
+2. **Google Search Console** — not configured.
 
 One-page summary: `FINAL_OWNER_DECISION_SUMMARY.md`; steps, URLs and share/secret rules: `OWNER_ACTION_RUNBOOK.md`. After any approved change, run the gates and update this file. No question unless an irreversible, paid or externally visible action is required. For any revert or job restore, follow `ROLLBACK_AND_ARCHITECTURE.md`; for weight, run `npm run qa:budget` against `PERFORMANCE_BUDGET.md`.
