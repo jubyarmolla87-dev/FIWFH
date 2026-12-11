@@ -25,16 +25,16 @@ visaSupport: not-stated
 experienceLevel: entry
 sourceKind: recognized-platform
 summary:
-  en: "Junior Doctor in Tbilisi. The source does not name the employer. International applicant eligibility and visa support are not stated. Verified against the original source on 2026-12-10. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "তিবিলিসিতে জুনিয়র ডাক্তারের বিজ্ঞপ্তি। সোর্সে নিয়োগকর্তার নাম উল্লেখ নেই। আন্তর্জাতিক আবেদনযোগ্যতা বা ভিসা সহায়তার তথ্যও নেই। ২০২৬-১২-১০ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  en: "Junior Doctor in Tbilisi. The source does not name the employer. International applicant eligibility and visa support are not stated. Verified against the original source on 2026-12-11. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
+  bn: "তিবিলিসিতে জুনিয়র ডাক্তারের বিজ্ঞপ্তি। সোর্সে নিয়োগকর্তার নাম উল্লেখ নেই। আন্তর্জাতিক আবেদনযোগ্যতা বা ভিসা সহায়তার তথ্যও নেই। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "findjobs.ge — Junior Doctor"
     url: "https://findjobs.ge/en/vacancy/5SXFZVM3-umtsrosi-ekimi"
     type: other
-    accessedAt: 2026-12-10
-    claims: "Title, location, vacancy status and application route were visible on the source on 2026-12-10; the employer field is blank."
-lastVerifiedAt: 2026-12-10
-reviewDueAt: 2026-12-17
+    accessedAt: 2026-12-11
+    claims: "Title, location, vacancy status and application route were visible on the source on 2026-12-11; the employer field is blank."
+lastVerifiedAt: 2026-12-11
+reviewDueAt: 2026-12-18
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
