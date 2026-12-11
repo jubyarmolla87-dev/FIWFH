@@ -1,3 +1,76 @@
+# PROGRESS — Batch 31 (owner admin panel /admin/)
+
+**Status:** COMPLETE and deployed (2026-12-11) · code commit `eccc841`
+
+## Task
+
+Build a complete owner-only admin panel: dashboard, full-schema job
+management, review queue, site settings and audit trail — without breaking
+the static architecture or any golden rule.
+
+## Architecture chosen
+
+**GitHub-commit writes through one Vercel serverless function** (`api/admin.js`),
+not Firestore. Jobs remain Markdown in `src/content/jobs/`; each save commits
+the file to `main` via the GitHub Contents API, Vercel rebuilds, and the commit
+message (`admin: … by jubyarmolla87@gmail.com`) is the audit trail. Firestore was
+rejected: the static site publishes from Markdown at build time, so a second
+store would need a build trigger and would fork the source of truth.
+
+- **Server-side lock:** every API call verifies the Firebase ID token against
+  Google's JWKS (Node crypto, no new dependency) and requires the hard-coded
+  owner email in `api/_lib/auth.mjs` *before* the GitHub client exists. Any
+  other account gets 403 on read and write; the UI “Access denied” screen only
+  mirrors that.
+- **Credential:** one fine-grained GitHub PAT (`ADMIN_GITHUB_TOKEN`, Contents
+  read/write on this repo only) held only in Vercel Production env vars — never
+  `PUBLIC_`, never in the repo, never in the browser. Missing ⇒ honest 503 /
+  “server setup needed” panel. Owner steps: `docs/ADMIN_PANEL_SETUP.md`.
+- **One rule set:** `src/lib/admin/job-validation.mjs` mirrors the Zod schema +
+  superRefine gates (level C never published; published needs approval +
+  applicationUrl; restricted keeps `restrictionNote`; evidence quotations) plus
+  https-only URLs and registry-backed country/sector/language/route checks —
+  enforced in the form *and* again on the server.
+  `src/lib/admin/job-markdown.mjs` round-trips all 218 real job files in tests.
+- **Settings without code:** `src/data/admin-settings.ts` holds the homepage
+  announcement (EN+BN; empty hides the banner in `Home.astro`) and the four
+  community URLs now read by `community.ts` (defaults unchanged).
+- `/admin/` is standalone (no Bengali twin), `noindex`, unlinked, excluded from
+  the sitemap; drafts are fetched only after owner verification, never embedded
+  in HTML. Deleting `api/` + the admin page leaves the public site untouched.
+
+## Gates (this tree)
+
+`npm run check` 168 files, 0 errors (1 hint from the pre-existing untracked
+`tmp-batch31-audit.mjs`) · `npm test` **283/283** (256 baseline + 27 new in
+`tests/admin.test.mjs`, including self-signed-token denial proofs) ·
+`npm run build` **584 pages** (includes `/admin/`) · `npm run check:links`
+584 HTML / 140,637 links, 0 problems · `qa:a11y` 584 pages, 0 findings ·
+mobile smoke (Playwright, 390px): login panel renders, no horizontal overflow,
+no console errors. `qa:budget` reports 2 pre-existing overages not caused by
+this batch (total dist 70.59 MB > 45 MB and largest HTML `/bn/jobs/` 737 KB >
+250 KB — both from the HEAD 136-record batch, 305 → 584 pages; `/admin/` itself
+is 46 KB). Limits left unchanged for an owner decision.
+
+## Deploy proof
+
+`eccc841` pushed to `main`; Vercel served the new build and:
+`/admin/` → 200 with `noindex, nofollow`; unauthenticated
+`/api/admin?resource=status` → **401** `{"error":"unauthorized"}` (function
+deployed). `npm run qa:live` **37/37** (34 previous + admin noindex + API 401 +
+sitemap-excludes-admin).
+
+## Remaining (owner only)
+
+1. Create the fine-grained GitHub token and set `ADMIN_GITHUB_TOKEN` +
+   `FIREBASE_PROJECT_ID` in Vercel Production, then redeploy
+   (`docs/ADMIN_PANEL_SETUP.md` Steps 1–2). Until then the panel shows the
+   honest setup panel and can change nothing.
+2. Sign in at `/admin/` with `jubyarmolla87@gmail.com`; confirm the denied
+   screen with a second Google account.
+
+---
+
 # PROGRESS — Batch 30 (expire 6 closed postings, re-verify 19 live records)
 
 **Status:** COMPLETE (2026-12-11) · content commit `a03af70`
