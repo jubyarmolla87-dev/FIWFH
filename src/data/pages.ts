@@ -398,7 +398,7 @@ export const STATIC_PAGES: StaticPage[] = [
 </ul>
 
 <h2>ইমেইল</h2>
-<p><a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+<p><a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a></p>
 
 <h2>আমরা যা করতে পারি না</h2>
 <p>আমরা কোনো চাকরি পাইয়ে দিতে, ভিসার ব্যবস্থা করতে বা এজেন্সির সাথে কথা বলতে পারি না। আমরা শুধু তথ্য দিতে ও পথ দেখাতে পারি।</p>
@@ -423,7 +423,7 @@ export const STATIC_PAGES: StaticPage[] = [
 </ul>
 
 <h2>Email</h2>
-<p><a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+<p><a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a></p>
 
 <h2>What we cannot do</h2>
 <p>We cannot get you a job, arrange a visa or speak to an agency on your behalf. We can only provide information and guidance.</p>
@@ -451,7 +451,7 @@ export const STATIC_PAGES: StaticPage[] = [
 </ul>
 
 <h2>কীভাবে পাঠাবেন</h2>
-<p>চাকরির পেজের লিংকসহ আমাদের ইমেইলে লিখুন: <a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+<p>চাকরির পেজের লিংকসহ আমাদের ইমেইলে লিখুন: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a></p>
 <p>বিষয় (subject) লাইনে লিখুন: <strong>Report</strong></p>
 
 <div class="alert alert-info">
@@ -472,7 +472,7 @@ export const STATIC_PAGES: StaticPage[] = [
 </ul>
 
 <h2>How to send it</h2>
-<p>Email us with the job page link: <a href="mailto:tanjilamim904@gmail.com">tanjilamim904@gmail.com</a></p>
+<p>Email us with the job page link: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a></p>
 <p>Use <strong>Report</strong> as the subject line.</p>
 
 <div class="alert alert-info">

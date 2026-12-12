@@ -64,6 +64,6 @@ test('salary evidence coverage is complete for all figures shown in public UI', 
     if (/^salaryMin:/m.test(c)) withSalary++;
     if (/^salaryEvidence:\s*\S/m.test(c)) evidenced++;
   }
-  assert.equal(withSalary, 103);
-  assert.equal(evidenced, 100);
+  assert.equal(withSalary, 104);
+  assert.equal(evidenced, 101);
 });

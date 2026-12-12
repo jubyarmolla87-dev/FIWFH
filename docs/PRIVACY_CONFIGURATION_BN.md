@@ -6,7 +6,7 @@
 
 `src/data/site.ts` এবং `.env`-এ `PUBLIC_CONTACT_EMAIL` দিয়ে নিয়ন্ত্রিত।
 
-বর্তমান মান: `tanjilamim904@gmail.com`
+বর্তমান মান: `fiwfhly@gmail.com`
 
 **পরামর্শ:** Gmail-এ একটি ফিল্টার বানান —
 `to:(+fiwfh@gmail.com)` বা subject-এ `FIWFH` — যাতে সাইটের মেইল আলাদা ফোল্ডারে

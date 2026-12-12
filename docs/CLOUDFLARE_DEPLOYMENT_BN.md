@@ -41,7 +41,7 @@
 | `PUBLIC_DEMO_MODE` | `true` |
 | `PUBLIC_INDEXING_ENABLED` | `false` |
 | `PUBLIC_SITE_URL` | `https://fiwfh.pages.dev` |
-| `PUBLIC_CONTACT_EMAIL` | `tanjilamim904@gmail.com` |
+| `PUBLIC_CONTACT_EMAIL` | `fiwfhly@gmail.com` |
 | `PUBLIC_CONTACT_FORM_URL` | *(খালি)* |
 | `PUBLIC_REPORT_FORM_URL` | *(খালি)* |
 

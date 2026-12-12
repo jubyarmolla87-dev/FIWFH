@@ -77,7 +77,7 @@ npm run preview
 2. কোন তথ্য খুঁজতে সমস্যা হয়েছে?
 3. মোবাইলে কোথাও কি ভাঙছে?
 
-মতামত পাঠান: **tanjilamim904@gmail.com**
+মতামত পাঠান: **fiwfhly@gmail.com**
 
 ---
 

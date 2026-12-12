@@ -32,7 +32,7 @@ export const SITE = {
   descriptionEn:
     'Find overseas job details, salaries, requirements, application procedures and verification evidence in one place.',
 
-  email: env.PUBLIC_CONTACT_EMAIL ?? 'tanjilamim904@gmail.com',
+  email: env.PUBLIC_CONTACT_EMAIL ?? 'fiwfhly@gmail.com',
   contactFormUrl: env.PUBLIC_CONTACT_FORM_URL ?? '',
   reportFormUrl: env.PUBLIC_REPORT_FORM_URL ?? '',
   analyticsToken: env.PUBLIC_CF_ANALYTICS_TOKEN ?? '',
