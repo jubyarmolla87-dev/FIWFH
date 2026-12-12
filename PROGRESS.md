@@ -1,3 +1,28 @@
+# PROGRESS — Batch 34 (per-batch sticky publish button layout)
+
+**Status:** COMPLETE and deployed (2026-12-12) · code commit `c416506`
+(rebased over the owner's panel commits `3cec960`/`134e73f`/`06a8d66`).
+
+- Each pending batch card now renders: batch title + date/count, then the big
+  orange “সব Approve করে Publish করো (Nটা)” button **inside the card, sticky**
+  (`position: sticky; top: 8px`), then the job list. Clicking a batch button
+  opens the confirm dialog for that batch only; untick/re-tick updates that
+  batch's count live; zero ticked disables its button. The old single global
+  button is gone. Approve/validation/one-commit logic unchanged.
+- Root-cause fix found during mobile verification: Admin styles are now
+  `is:global` because Astro-scoped styles missed JS-created elements (the
+  sticky rule computed `position: static` on runtime-created buttons).
+- The evening pending batch (12 jobs, `06a8d66`) was **not** approved or
+  published by this work — it remains pending exactly as imported. Owner's
+  own publish of `first-batch-remaining-10` (`134e73f`) during this session
+  updated the salary-count snapshot test (104→114 / 101→111, measured).
+- Gates: check 170 files 0 errors · test **303/303** · build **602 pages** ·
+  check:links 602 HTML / 145,053 links, 0 problems · qa:a11y 0 findings ·
+  mobile 390px: orderOK, button pinned at top:8px after 500px scroll, no
+  overflow, no console errors. Live: admin bundle contains per-batch button.
+
+---
+
 # PROGRESS — Batch 33 (admin one-click batch approve/publish) — IN PROGRESS
 
 **Status:** COMPLETE and deployed (2026-12-12) · code commit `f2195d2`
