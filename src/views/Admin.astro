@@ -140,9 +140,6 @@ import { SITE_URL } from '../data/site';
           <p class="adm-empty" id="adm-batches-empty" hidden>
             এখন কোনো pending batch নেই। Muse নতুন batch দিলে এখানে দেখা যাবে।
           </p>
-          <button class="btn btn-accent adm-approve-btn" type="button" id="adm-approve-all" disabled>
-            সব Approve করে Publish করো (0টা)
-          </button>
 
           <details class="adm-advanced">
             <summary>Advanced / Muse-এর জন্য</summary>
@@ -557,6 +554,7 @@ import { SITE_URL } from '../data/site';
       let controller: any = null;
       let jobs: JobEntry[] = [];
       let batchesData: any[] = [];
+      let pendingApproveSelections: { batchId: string; jobIds: string[] }[] | null = null;
       let pendingImport: { batchId: string; title: string; jobs: any[] } | null = null;
       let auditCommits: any[] = [];
       let editingId: string | null = null;
@@ -855,12 +853,13 @@ import { SITE_URL } from '../data/site';
         return entry?.data?.title?.en ?? entry?.id ?? 'job';
       }
 
-      function updateApproveButton(): void {
-        const btn = $('adm-approve-all') as HTMLButtonElement | null;
-        if (!btn) return;
-        const count = document.querySelectorAll<HTMLInputElement>('[data-approve-check]:checked').length;
-        btn.textContent = `সব Approve করে Publish করো (${count}টা)`;
-        btn.disabled = count === 0;
+      function updateBatchButtons(): void {
+        for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-batch-approve]')) {
+          const group = btn.closest('.adm-batch');
+          const count = group?.querySelectorAll<HTMLInputElement>('[data-approve-check]:checked').length ?? 0;
+          btn.textContent = `সব Approve করে Publish করো (${count}টা)`;
+          btn.disabled = count === 0;
+        }
       }
 
       function renderBatches(): void {
@@ -873,6 +872,11 @@ import { SITE_URL } from '../data/site';
           head.append(el('h3', 'adm-batch-title', `${batch.title ?? batch.id}`));
           head.append(el('p', 'adm-job-sub', `তারিখ: ${batch.submittedAt ?? ''} · ${batch.jobs?.length ?? 0}টা চাকরি`));
           group.append(head);
+          const approveBtn = el('button', 'btn btn-accent adm-approve-btn adm-batch-approve', `সব Approve করে Publish করো (${batch.jobs?.length ?? 0}টা)`) as HTMLButtonElement;
+          approveBtn.type = 'button';
+          approveBtn.dataset.batchApprove = batch.id;
+          approveBtn.addEventListener('click', () => openApproveDialog(batch.id));
+          group.append(approveBtn);
           for (const entry of batch.jobs ?? []) {
             const d = entry.data ?? {};
             const card = el('div', 'adm-batch-job');
@@ -884,7 +888,7 @@ import { SITE_URL } from '../data/site';
             check.dataset.batch = batch.id;
             check.dataset.job = entry.id;
             check.setAttribute('aria-label', `Publish ${batchJobTitle(entry)}`);
-            check.addEventListener('change', updateApproveButton);
+            check.addEventListener('change', updateBatchButtons);
             card.append(check);
 
             const body = el('div', 'adm-batch-job-body');
@@ -921,13 +925,14 @@ import { SITE_URL } from '../data/site';
         }
         const empty = $('adm-batches-empty');
         if (empty) empty.hidden = batchesData.length > 0;
-        updateApproveButton();
+        updateBatchButtons();
       }
 
-      function collectSelections(): { selections: { batchId: string; jobIds: string[] }[]; skipped: string[] } {
+      function collectSelections(onlyBatchId?: string): { selections: { batchId: string; jobIds: string[] }[]; skipped: string[] } {
         const selections: { batchId: string; jobIds: string[] }[] = [];
         const skipped: string[] = [];
         for (const batch of batchesData) {
+          if (onlyBatchId && batch.id !== onlyBatchId) continue;
           const ids: string[] = [];
           for (const entry of batch.jobs ?? []) {
             const box = document.querySelector<HTMLInputElement>(`[data-approve-check][data-batch="${CSS.escape(batch.id)}"][data-job="${CSS.escape(entry.id)}"]`);
@@ -947,9 +952,28 @@ import { SITE_URL } from '../data/site';
         for (const line of lines) list.append(el('li', undefined, line));
       }
 
+      function openApproveDialog(batchId: string): void {
+        const { selections, skipped } = collectSelections(batchId);
+        const total = selections.reduce((n, s) => n + s.jobIds.length, 0);
+        if (total === 0) return;
+        pendingApproveSelections = selections;
+        const publishing: string[] = [];
+        for (const sel of selections) {
+          const batch = batchesData.find((b) => b.id === sel.batchId);
+          for (const id of sel.jobIds) {
+            const entry = (batch?.jobs ?? []).find((j: any) => j.id === id);
+            publishing.push(batchJobTitle(entry));
+          }
+        }
+        const summary = $('adm-dialog-summary');
+        if (summary) summary.textContent = `${total}টা চাকরি এখনই পাবলিশ হবে।`;
+        fillDialogList('adm-dialog-publish', publishing);
+        fillDialogList('adm-dialog-skip', skipped);
+        ($('adm-approve-dialog') as HTMLDialogElement | null)?.showModal();
+      }
+
       async function doApprovePublish(selections: { batchId: string; jobIds: string[] }[]): Promise<void> {
-        const btn = $('adm-approve-all') as HTMLButtonElement | null;
-        if (btn) btn.disabled = true;
+        for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-batch-approve]')) btn.disabled = true;
         try {
           const res = await apiCall('batches', { method: 'POST', body: JSON.stringify({ action: 'approve', selections }) });
           showErrors($('adm-approve-errors'), []);
@@ -962,7 +986,8 @@ import { SITE_URL } from '../data/site';
             : describeError(error);
           showErrors($('adm-approve-errors'), errs);
         } finally {
-          updateApproveButton();
+          pendingApproveSelections = null;
+          updateBatchButtons();
         }
       }
 
@@ -1658,38 +1683,19 @@ import { SITE_URL } from '../data/site';
         const doSignOut = async () => {
           jobs = [];
           batchesData = [];
+          pendingApproveSelections = null;
           try { await controller?.signOut(); } catch { /* state handled below */ }
           showOnly('adm-login');
         };
         $('adm-signout')?.addEventListener('click', doSignOut);
         $('adm-denied-signout')?.addEventListener('click', doSignOut);
         $('adm-new')?.addEventListener('click', () => openForm());
-        $('adm-approve-all')?.addEventListener('click', () => {
-          const { selections, skipped } = collectSelections();
-          const total = selections.reduce((n, s) => n + s.jobIds.length, 0);
-          if (total === 0) return;
-          const publishing: string[] = [];
-          for (const sel of selections) {
-            const batch = batchesData.find((b) => b.id === sel.batchId);
-            for (const id of sel.jobIds) {
-              const entry = (batch?.jobs ?? []).find((j: any) => j.id === id);
-              publishing.push(batchJobTitle(entry));
-            }
-          }
-          const summary = $('adm-dialog-summary');
-          if (summary) summary.textContent = `${total}টা চাকরি এখনই পাবলিশ হবে।`;
-          fillDialogList('adm-dialog-publish', publishing);
-          fillDialogList('adm-dialog-skip', skipped);
-          const dialog = $('adm-approve-dialog') as HTMLDialogElement | null;
-          dialog?.showModal();
-        });
         $('adm-dialog-cancel')?.addEventListener('click', () => {
           ($('adm-approve-dialog') as HTMLDialogElement | null)?.close();
         });
         $('adm-dialog-confirm')?.addEventListener('click', () => {
           ($('adm-approve-dialog') as HTMLDialogElement | null)?.close();
-          const { selections } = collectSelections();
-          void doApprovePublish(selections);
+          void doApprovePublish(pendingApproveSelections ?? collectSelections().selections);
         });
         $('imp-preview')?.addEventListener('click', previewImport);
         $('imp-save')?.addEventListener('click', () => { void saveImport(); });
@@ -1743,7 +1749,11 @@ import { SITE_URL } from '../data/site';
   </body>
 </html>
 
-<style>
+<style is:global>
+  /* is:global on purpose: most admin cards/buttons are created by JS at
+     runtime and would miss Astro's scoped cid attribute (sticky button,
+     batch cards). All selectors are adm- prefixed and this CSS ships only
+     with the standalone admin page. */
   .adm-bn-sub { color: var(--muted); font-size: 0.85em; }
   .adm-top { background: var(--navy, #082b50); color: #fff; }
   .adm-top-inner {
@@ -1818,6 +1828,9 @@ import { SITE_URL } from '../data/site';
   .adm-list { line-height: 1.8; }
   .adm-foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 16px 20px; }
   .adm-approve-btn { width: 100%; min-height: 56px; font-size: 1.05rem; font-weight: 750; margin: 6px 0 16px; }
+  /* Per-batch publish button sticks at the top of its card while the owner
+     scrolls the job list; it releases when the card ends. */
+  .adm-batch-approve { position: sticky; top: 8px; z-index: 6; box-shadow: var(--shadow-md, 0 6px 18px rgba(8, 43, 80, 0.22)); }
   .adm-batch { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; background: var(--surface-sunken, var(--surface)); }
   .adm-batch-head h3 { margin: 0 0 2px; }
   .adm-batch-job { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--line); padding: 10px 0; }

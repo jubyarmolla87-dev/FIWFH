@@ -441,6 +441,9 @@ test('admin UI exposes the Approve section, big button, dialog and import contro
   assert.ok(view.includes('id="adm-tab-approve"'));
   assert.ok(view.includes('Approve jobs'));
   assert.ok(view.includes('সব Approve করে Publish করো'));
+  assert.ok(view.includes('adm-batch-approve'));
+  assert.ok(view.includes('position: sticky'));
+  assert.ok(!view.includes('id="adm-approve-all"'), 'button must be per-batch, inside each batch card');
   assert.ok(view.includes('id="adm-approve-dialog"'));
   assert.ok(view.includes('id="imp-file"'));
   assert.ok(view.includes('id="imp-text"'));
