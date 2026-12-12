@@ -1,7 +1,8 @@
 # Cloudflare Pages ডিপ্লয় (বাংলা)
 
-> **নোট (১১ নভেম্বর ২০২৬):** প্রকল্পটি আপাতত **Vercel**-এ লাইভ
-> (`https://fiwfh.vercel.app`)। এই ডকটি Cloudflare-এ ফিরতে চাইলে বা বিকল্প
+> **নোট (১২ ডিসেম্বর ২০২৬):** প্রকল্পটি আপাতত **Vercel**-এ লাইভ
+> — প্রাইমারি ডোমেইন `https://fiwfhly.cv`, সেকেন্ডারি `https://fiwfh.vercel.app`।
+> এই ডকটি Cloudflare-এ ফিরতে চাইলে বা বিকল্প
 > হিসেবে ব্যবহারের জন্য রাখা হলো — ধাপগুলো এখনো বৈধ। Vercel-এর নির্দেশনা:
 > [`VERCEL_DEPLOYMENT_BN.md`](VERCEL_DEPLOYMENT_BN.md)।
 >

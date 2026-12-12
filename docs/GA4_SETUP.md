@@ -85,13 +85,13 @@ build**. It does **not** prove production Realtime reporting.
 1. Review and deploy this code (deployment is not performed by this work).
    `PUBLIC_GA4_MEASUREMENT_ID` is optional: the repository default is already
    `G-MH19HFP8FF`. No new Vercel variable is required.
-2. Open `https://fiwfh.vercel.app/` and `/bn/` in a browser with the Network
+2. Open `https://fiwfhly.cv/` and `/bn/` in a browser with the Network
    panel open; confirm one request to
    `https://www.googletagmanager.com/gtag/js?id=G-MH19HFP8FF` and a request to
    `www.google-analytics.com` (or a regional endpoint).
 3. Confirm no GA4 request on `/profile/`, `/dashboard/`, `/saved-jobs/` etc.
    while signed in.
-4. In GA4 Admin → Data Streams → web stream `fiwfh.vercel.app`, use
+4. In GA4 Admin → Data Streams → web stream (created for `fiwfh.vercel.app`; renamed properties keep the same stream — events from `fiwfhly.cv` land in the same property), use
    **DebugView** or **Realtime** to confirm incoming `page_view` events. Realtime
    may take minutes; absence of an event at first is not proof of failure.
 5. Check for duplicate `page_view` counts: one page load should produce one

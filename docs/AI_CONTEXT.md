@@ -9,7 +9,7 @@
 >
 > **Historical state (2026-11-21):** the account/Firestore/GA4/community release was committed as `08879c8` and deployed to `https://fiwfh.vercel.app` (Ready); its report is `docs/RELEASE_2026_11_21_FINAL_REPORT.md`. The local pass described in that report is no longer uncommitted. **Current project state is maintained in `docs/project-execution/MASTER_EXECUTION_STATUS.md` and the dated checkpoint in `docs/project-execution/NEXT_SESSION_HANDOFF.md`.**
 >
-> **Current state (2026-12-11):** **26 real jobs are live** (Batch 26 `8ac2b1f` = 15 records, Batch 27 `6f441ac` = 11), review due **2026-12-17**. The jobs filter panel is **Country, Sector, Experience level** (the Min salary filter was removed in `a6443d8` because cross-currency comparison without conversion is misleading; old `?min=` URLs are ignored). Apply CTA labels are destination-truthful on detail pages and cards, and the job detail page leads with core facts (`a0f78de`, `77797de`). Google sign-in, logout and re-login were owner-verified on desktop and Android after the missing OAuth redirect URI `https://fiwfh.vercel.app/__/auth/handler` was registered (B-05 closed; Android resolved). GA4 is `G-MH19HFP8FF` with Realtime verified (B-06 closed), and the Firebase browser API key is referrer-restricted to `fiwfh.vercel.app/*` + `localhost` (S-1 done; Vercel preview URLs are not included). Open: B-03/B-04 cross-device sync, B-07 automation (deferred), Google Search Console, job re-verification before 2026-12-17 and the public broadcast. Do not treat the historical dark-mode notes or old QA counts below as current.
+> **Current state (2026-12-11):** **26 real jobs are live** (Batch 26 `8ac2b1f` = 15 records, Batch 27 `6f441ac` = 11), review due **2026-12-17**. The jobs filter panel is **Country, Sector, Experience level** (the Min salary filter was removed in `a6443d8` because cross-currency comparison without conversion is misleading; old `?min=` URLs are ignored). Apply CTA labels are destination-truthful on detail pages and cards, and the job detail page leads with core facts (`a0f78de`, `77797de`). Google sign-in, logout and re-login were owner-verified on desktop and Android after the missing OAuth redirect URI `https://fiwfh.vercel.app/__/auth/handler` was registered (B-05 closed; Android resolved). GA4 is `G-MH19HFP8FF` with Realtime verified (B-06 closed), and the Firebase browser API key is referrer-restricted to `fiwfh.vercel.app/*` + `localhost` (S-1 done; Vercel preview URLs are not included). Open: B-03/B-04 cross-device sync, B-07 automation (deferred), Google Search Console, job re-verification before 2026-12-17 and the public broadcast. **Primary domain (2026-12-12): `https://fiwfhly.cv`** is canonical everywhere (code defaults); `https://fiwfh.vercel.app` remains a working secondary domain. Production builds must set `PUBLIC_SITE_URL=https://fiwfhly.cv` on Vercel, and the owner must point registrar DNS at Vercel and register the new domain in Firebase authorized domains / OAuth redirect URIs / API-key referrer restrictions. Do not treat the historical dark-mode notes or old QA counts below as current.
 
 ---
 
@@ -104,9 +104,10 @@ them after any change.
 
 ## 4. Hosting and deployment
 
-The site is **live on Vercel** at `https://fiwfh.vercel.app` (static output, free
-plan) and is rebuilt automatically when `main` is pushed. `node scripts/qa-live.mjs`
-audits the real URL after every deploy.
+The site is **live on Vercel** at `https://fiwfhly.cv` (primary custom domain;
+`https://fiwfh.vercel.app` remains a working secondary domain on the same
+project) (static output, free plan) and is rebuilt automatically when `main`
+is pushed. `node scripts/qa-live.mjs` audits the real URL after every deploy.
 
 Vercel project settings:
 
@@ -137,7 +138,7 @@ the site between preview and launch.
 | `PUBLIC_SITE_STAGE` | `preview` | Stage label shown on the site |
 | `PUBLIC_DEMO_MODE` | `false` | Safe default as of 2026-11-19: demo records are never public unless explicitly enabled for local testing |
 | `PUBLIC_INDEXING_ENABLED` | `false` | `noindex` + no sitemap while `false` |
-| `PUBLIC_SITE_URL` | `https://fiwfh.vercel.app` | Canonical URLs, hreflang, Open Graph, RSS, `robots.txt` |
+| `PUBLIC_SITE_URL` | `https://fiwfhly.cv` | Canonical URLs, hreflang, Open Graph, RSS, `robots.txt` (must be set to this on Vercel Production; the secondary `fiwfh.vercel.app` host serves the same build) |
 | `PUBLIC_CONTACT_EMAIL` | owner address | Footer/contact fallback |
 | `PUBLIC_CONTACT_FORM_URL` | empty | Enables the hosted contact form |
 | `PUBLIC_REPORT_FORM_URL` | empty | Enables the hosted report form |
@@ -554,6 +555,8 @@ Still unverified or unfinished:
   code; after registering it the owner verified sign-in, logout and re-login on
   both platforms (B-05 closed). Firebase authorized domains: `localhost`,
   `fiwfh-e4486.firebaseapp.com`, `fiwfh-e4486.web.app`, `fiwfh.vercel.app`.
+  `fiwfhly.cv` (primary since 2026-12-12) must still be added by the owner,
+  together with its `https://fiwfhly.cv/__/auth/handler` OAuth redirect URI.
   Setup details: `docs/AUTH_SETUP.md`.
 - **The hero shows one traveller, not two.** Image generation was unavailable (no
   credits), so the owner-supplied AI composite is reused. This is the one known

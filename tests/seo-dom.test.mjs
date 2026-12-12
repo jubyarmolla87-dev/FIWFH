@@ -13,13 +13,13 @@ test('BreadcrumbList mirrors visible items with absolute canonical URLs', () => 
     { label: 'Jobs', href: '/jobs/' },
     { label: 'Baker' },
   ];
-  const list = buildBreadcrumbList(items, 'https://fiwfh.vercel.app/jobs/baker/', 'https://fiwfh.vercel.app');
+  const list = buildBreadcrumbList(items, 'https://fiwfhly.cv/jobs/baker/', 'https://fiwfhly.cv');
   assert.equal(list['@type'], 'BreadcrumbList');
   assert.equal(list.itemListElement.length, 3);
   assert.deepEqual(list.itemListElement.map((i) => i.position), [1, 2, 3]);
-  assert.equal(list.itemListElement[0].item, 'https://fiwfh.vercel.app/');
-  assert.equal(list.itemListElement[1].item, 'https://fiwfh.vercel.app/jobs/');
-  assert.equal(list.itemListElement[2].item, 'https://fiwfh.vercel.app/jobs/baker/');
+  assert.equal(list.itemListElement[0].item, 'https://fiwfhly.cv/');
+  assert.equal(list.itemListElement[1].item, 'https://fiwfhly.cv/jobs/');
+  assert.equal(list.itemListElement[2].item, 'https://fiwfhly.cv/jobs/baker/');
   assert.equal(buildBreadcrumbList(undefined, 'https://x/', 'https://x'), undefined);
   assert.equal(buildBreadcrumbList([], 'https://x/', 'https://x'), undefined);
 });

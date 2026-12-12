@@ -7,7 +7,9 @@ external setup, to be followed only when you choose to activate these features.
 ## Already configured — no action needed
 
 Google sign-in: Firebase project `fiwfh-e4486`, Web App, Google provider,
-authorised `fiwfh.vercel.app`, four `PUBLIC_FIREBASE_*` Vercel variables and a
+authorised domains `fiwfh.vercel.app` (registered) and `fiwfhly.cv`
+(primary since 2026-12-12 — add it in Firebase Authentication → Settings →
+Authorized domains if not yet done), four `PUBLIC_FIREBASE_*` Vercel variables and a
 redeploy. You personally tested sign-in and logout. Do not repeat this.
 
 ## Step 1 — Optional cross-device persistence

@@ -63,9 +63,11 @@ export const INDEXING_ENABLED =
  * Public base URL. It must match the host the site is actually served from,
  * because it feeds canonical URLs, hreflang, Open Graph and the RSS feed.
  * The live deployment is on Vercel; set PUBLIC_SITE_URL when that changes
- * (for example when a custom domain is connected).
+ * (for example when a custom domain is connected). Primary host is
+ * fiwfhly.cv; fiwfh.vercel.app remains a working secondary domain serving
+ * the same build (its pages canonicalise to the primary).
  */
-export const SITE_URL = (env.PUBLIC_SITE_URL ?? 'https://fiwfh.vercel.app').replace(/\/$/, '');
+export const SITE_URL = (env.PUBLIC_SITE_URL ?? 'https://fiwfhly.cv').replace(/\/$/, '');
 
 /** Internal policy constants. */
 export const POLICY = {

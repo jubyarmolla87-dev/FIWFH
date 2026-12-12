@@ -6,15 +6,18 @@
  * correct deployment: headers can be lost, canonical URLs can point at the wrong
  * host, and an old build can be serving the old code.
  *
- * Usage:  node scripts/qa-live.mjs [https://fiwfh.vercel.app]
+ * Usage:  node scripts/qa-live.mjs [https://fiwfhly.cv]
  * Output: console report; exit code 1 if any check fails.
  */
 
 import { chromium, request } from 'playwright';
 import { LANGUAGES } from '../src/data/languages.ts';
 
-const BASE = (process.argv[2] ?? 'https://fiwfh.vercel.app').replace(/\/$/, '');
+const BASE = (process.argv[2] ?? 'https://fiwfhly.cv').replace(/\/$/, '');
 const HOST = new URL(BASE).host;
+/* Canonical/OG/hreflang/RSS always point at the primary domain, even when
+   the audit runs against the secondary fiwfh.vercel.app host. */
+const PRIMARY_HOST = 'fiwfhly.cv';
 
 const results = [];
 const check = (name, ok, detail = '') => results.push({ name, ok, detail });
@@ -117,13 +120,13 @@ async function metadataChecks() {
     const hreflangs = [...body.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)];
 
     const wrong = [];
-    if (new URL(canonical || BASE).host !== HOST) wrong.push(`canonical → ${canonical}`);
-    if (ogUrl && new URL(ogUrl).host !== HOST) wrong.push(`og:url → ${ogUrl}`);
+    if (new URL(canonical || BASE).host !== PRIMARY_HOST) wrong.push(`canonical → ${canonical}`);
+    if (ogUrl && new URL(ogUrl).host !== PRIMARY_HOST) wrong.push(`og:url → ${ogUrl}`);
     for (const [, code, href] of hreflangs) {
-      if (new URL(href).host !== HOST) wrong.push(`hreflang ${code} → ${href}`);
+      if (new URL(href).host !== PRIMARY_HOST) wrong.push(`hreflang ${code} → ${href}`);
     }
     check(
-      `canonical/OG/hreflang point at ${HOST} (${path})`,
+      `canonical/OG/hreflang point at ${PRIMARY_HOST} (${path})`,
       wrong.length === 0,
       wrong.join('; '),
     );
@@ -149,7 +152,7 @@ async function metadataChecks() {
   }))].filter((h) => h && h !== 'www.w3.org');
   check(
     'RSS item links point at the live host',
-    rssHosts.every((h) => h === HOST),
+    rssHosts.every((h) => h === PRIMARY_HOST),
     rssHosts.join(', '),
   );
 }

@@ -11,6 +11,11 @@
 
 Gates measured on the `a6443d8` tree: `npm run check` **150 files 0/0/0** · `npm test` **256/256** (247 tracked + 9 untracked collector) · `npm run build` **317 pages** · `npm run check:links` **317 HTML / 74,570 links, 0 problems** · `qa:a11y` **0 findings** · `qa:budget` **7/7**. `qa:interaction` **82/83**: the only failure is an unrelated helper bug in `publishedCounts()` (it splits frontmatter on `---`, and the Maersk Workday URL contains `---`, so 25 of 26 cards are counted). No code path for the filter change is affected.
 
+### Domain change (2026-12-12)
+- **Primary domain is now `https://fiwfhly.cv`** — canonical/OG/hreflang/RSS/sitemap defaults in code (`astro.config.mjs`, `src/data/site.ts`, scripts, tests). **`https://fiwfh.vercel.app` remains a working secondary domain** on the same Vercel project and serves the same build (with canonicals pointing at the primary).
+- **Auth is domain-agnostic:** `createAuthController` derives `authDomain` from `window.location.hostname` at runtime, so the same-origin `/__/auth` handler flow works on either host.
+- **Owner steps still required:** point registrar DNS for `fiwfhly.cv` at Vercel (public DNS returned NXDOMAIN when checked on 2026-12-12), set `PUBLIC_SITE_URL=https://fiwfhly.cv` in Vercel Production env and redeploy (build-time canonicals), add `fiwfhly.cv` to Firebase authorized domains, register `https://fiwfhly.cv/__/auth/handler` as an OAuth redirect URI, and add `fiwfhly.cv/*` to the browser API-key referrer restriction.
+
 ### Job republication (supersedes every "0 live jobs" statement)
 - **Batch 26 — `8ac2b1f`** re-verified and republished **15 real job records**.
 - **Batch 27 — `6f441ac`** re-verified and republished **11 real job records**.
@@ -26,9 +31,9 @@ Gates measured on the `a6443d8` tree: `npm run check` **150 files 0/0/0** · `np
 
 ### Auth, GA4 and API-key close-out (owner-verified)
 - **B-05 CLOSED; Android `redirect-result-null` RESOLVED.** Root cause was the missing OAuth redirect URI, not a code defect: `https://fiwfh.vercel.app/__/auth/handler` was not registered in Firebase. After registering it the owner verified **sign-in, logout and re-login on desktop and Android**.
-- **Firebase authorized domains confirmed:** `localhost`, `fiwfh-e4486.firebaseapp.com`, `fiwfh-e4486.web.app`, `fiwfh.vercel.app`.
+- **Firebase authorized domains confirmed:** `localhost`, `fiwfh-e4486.firebaseapp.com`, `fiwfh-e4486.web.app`, `fiwfh.vercel.app`. (`fiwfhly.cv` must be added by the owner for the new primary domain — see Domain change above.)
 - **B-06 CLOSED.** The GA4 measurement ID was corrected to `G-MH19HFP8FF` (`1d1e425`); the owner verified **Realtime is receiving events**.
-- **S-1 done.** The Firebase browser API key is HTTP-referrer restricted to `fiwfh.vercel.app/*` and `localhost`. **Vercel preview deployment URLs are not included** in the restriction.
+- **S-1 done.** The Firebase browser API key is HTTP-referrer restricted to `fiwfh.vercel.app/*` and `localhost`. **Vercel preview deployment URLs are not included** in the restriction. (`fiwfhly.cv/*` must be added by the owner, or Firebase calls from the primary domain will be rejected.)
 
 ### Still open (owner)
 - **B-03 / B-04** — cross-device Firestore sync and cross-device account persistence remain **unverified**.

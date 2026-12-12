@@ -182,7 +182,16 @@ function mapError(error: unknown): AuthErrorCode {
 }
 
 export function createAuthController(config: FirebaseWebConfig): AuthController {
-  const app = getApps()[0] ?? initializeApp(config);
+  /* Domain-agnostic auth: the redirect handler is served same-origin via the
+     /__/auth rewrite on whichever host the visitor is on (primary fiwfhly.cv
+     or secondary fiwfh.vercel.app), so the authDomain must follow the actual
+     page host, not only the build-time PUBLIC_SITE_URL. Server-side/prerender
+     contexts (no window) keep the configured value. */
+  const runtimeConfig: FirebaseWebConfig =
+    typeof window !== 'undefined' && window.location.hostname
+      ? { ...config, authDomain: window.location.hostname }
+      : config;
+  const app = getApps()[0] ?? initializeApp(runtimeConfig);
   const auth: Auth = getAuth(app);
   /* Match Google's consent screen to the page the reader is on. */
   auth.languageCode = document.documentElement.lang === 'bn' ? 'bn' : 'en';

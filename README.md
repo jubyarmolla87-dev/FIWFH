@@ -194,7 +194,7 @@ tests/              ইউনিট টেস্ট
 
 ## ডিপ্লয়
 
-লাইভ: `https://fiwfh.vercel.app` — ধাপ, env ভেরিয়েবল ও যাচাইয়ের চেকলিস্ট:
+লাইভ: `https://fiwfhly.cv` (প্রাইমারি ডোমেইন; `https://fiwfh.vercel.app` সেকেন্ডারি হিসেবেও কাজ করে) — ধাপ, env ভেরিয়েবল ও যাচাইয়ের চেকলিস্ট:
 [`docs/VERCEL_DEPLOYMENT_BN.md`](docs/VERCEL_DEPLOYMENT_BN.md)।
 Cloudflare Pages-এ ফিরতে চাইলে:
 [`docs/CLOUDFLARE_DEPLOYMENT_BN.md`](docs/CLOUDFLARE_DEPLOYMENT_BN.md)।

@@ -1,6 +1,11 @@
 # Vercel ডিপ্লয় (বাংলা)
 
-> **বর্তমান অবস্থা (১৪ নভেম্বর ২০২৬, v1.8.0):** সাইট লাইভ — `https://fiwfh.vercel.app`।
+> **বর্তমান অবস্থা (১২ ডিসেম্বর ২০২৬):** সাইট লাইভ — প্রাইমারি ডোমেইন
+> `https://fiwfhly.cv`; `https://fiwfh.vercel.app` একই Vercel প্রজেক্টে
+> সেকেন্ডারি ডোমেইন হিসেবেও কাজ করে (সব canonical/OG/hreflang/RSS লিংক
+> প্রাইমারি ডোমেইনের দিকে)। Vercel Production env-এ
+> `PUBLIC_SITE_URL=https://fiwfhly.cv` সেট করে redeploy করতে হবে, আর
+> রেজিস্ট্রারের DNS Vercel-এর দিকে পয়েন্ট করতে হবে।
 > লাইভ অডিট `node scripts/qa-live.mjs` → **২৮/২৮ পাস** (canonical, হেডার,
 > noindex, ডার্ক মোড, হেডারের ভাষা মেনু — ৩টি UI মোড + ৪৬টি চাকরির ভাষা সহ,
 > `/profile/` noindex, `/community/` indexable, ৩৪২-URL sitemap)। বর্তমানে Vercel
@@ -43,7 +48,7 @@ Vercel → **Settings → Environment Variables**। Production ও Preview — 
 
 | নাম | এখনকার মান | নোট |
 |---|---|---|
-| `PUBLIC_SITE_URL` | `https://fiwfh.vercel.app` | **সবচেয়ে গুরুত্বপূর্ণ** — canonical, hreflang, OG, RSS সব এখান থেকেই |
+| `PUBLIC_SITE_URL` | `https://fiwfhly.cv` | **সবচেয়ে গুরুত্বপূর্ণ** — canonical, hreflang, OG, RSS সব এখান থেকেই |
 | `PUBLIC_SITE_STAGE` | *(খালি)* | খালি থাকলে `VERCEL_ENV` থেকে ঠিক হয়; জোর করে `preview` রাখতে চাইলে এটি দিন |
 | `PUBLIC_DEMO_MODE` | `false` (code default) | ২০২৬-১১-১৯ থেকে নিরাপদ ডিফল্ট `false`; ডেমো রেকর্ড প্রকাশের জন্য শুধু লোকাল টেস্টে সেট করুন |
 | `PUBLIC_INDEXING_ENABLED` | *(খালি)* | খালি থাকলে launch-এ `true`, preview-তে `false`; জোর করে বন্ধ করতে `false` দিন |
@@ -104,7 +109,7 @@ vercel --prod
 ### যাচাই
 
 ```bash
-curl -sI https://fiwfh.vercel.app/en/ | findstr /i "x-content-type x-frame referrer permissions"
+curl -sI https://fiwfhly.cv/en/ | findstr /i "x-content-type x-frame referrer permissions"
 ```
 
 CSP ইচ্ছাকৃতভাবে দেওয়া হয়নি: সাইটে ইনলাইন স্ক্রিপ্ট (থিম no-flash, JSON-LD) আছে,
@@ -115,10 +120,10 @@ CSP ইচ্ছাকৃতভাবে দেওয়া হয়নি: স
 ## ৫. ডিপ্লয়ের পরে যা যাচাই করবেন
 
 1. **ক্যানোনিক্যাল** — `/en/` পেজের সোর্সে
-   `<link rel="canonical" href="https://fiwfh.vercel.app/en/">` থাকতে হবে
+   `<link rel="canonical" href="https://fiwfhly.cv/en/">` থাকতে হবে
    (`pages.dev` নয়)।
-2. **hreflang** — তিনটি (`x-default`, `bn-BD`, `en`) এবং সবই `vercel.app`।
-3. **RSS** — `https://fiwfh.vercel.app/rss.xml`-এ লিংক `vercel.app` হতে হবে।
+2. **hreflang** — তিনটি (`x-default`, `bn-BD`, `en`) এবং সবই `fiwfhly.cv`।
+3. **RSS** — `https://fiwfhly.cv/rss.xml`-এ লিংক `fiwfhly.cv` হতে হবে।
 4. **নতুন ফিচার** — হোমপেজে "জনপ্রিয় ভাষা" বিভাগ, হেডারে ডার্ক-মোড বাটন,
    `/jobs/?language=ja` ফিল্টার।
 5. **হেডার** — উপরের `curl` কমান্ডে security হেডারগুলো দেখা যাবে।
@@ -196,7 +201,7 @@ npx vercel inspect <deployment-url>
 | কমিট | `bfcb1e71ddee043a185cd2aca94ddbf9dabec55a` |
 | ডিপ্লয়মেন্ট ID | `dpl_DvizV8cREtSKkZbhtE29LsPid7U8` |
 | ডিপ্লয় URL | `https://fiwfh-uu6vlngqg-jubayer15.vercel.app` |
-| প্রোডাকশন URL | `https://fiwfh.vercel.app` |
+| প্রোডাকশন URL | `https://fiwfhly.cv` |
 | সময় | ২০২৬-১১-১৭ ০০:০৮ BST (২০২৬-১১-১৬ ১৮:০৮ UTC) |
 | অবস্থা | READY, target `production` |
 | Live QA | `npm run qa:live` — **33 / 33** |

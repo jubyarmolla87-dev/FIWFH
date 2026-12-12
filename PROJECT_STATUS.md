@@ -53,6 +53,7 @@
 | Interaction QA | ✅ 70 / 70 |
 | Cross-browser testing | ✅ 66 renders + 33 homepage checks in Chromium, Firefox and WebKit, 0 problems |
 | Live deployment | Owner-managed: production alias `fiwfh.vercel.app` → `fiwfh-gmf22d6d3-jubayer15.vercel.app` (Ready 2026-11-20 16:10:51 BST); owner confirmed Google sign-in/logout. **This implementation batch performed no deploy, commit, push or env change.** |
+| Primary domain (2026-12-12) | `https://fiwfhly.cv` is the canonical production host (code defaults + `PUBLIC_SITE_URL`); `https://fiwfh.vercel.app` remains a working secondary domain on the same Vercel project. Owner steps still required: point the registrar DNS at Vercel, set `PUBLIC_SITE_URL=https://fiwfhly.cv` in Vercel Production env and redeploy, register the `fiwfhly.cv` Firebase authorized domain + its `/__/auth/handler` redirect URI, and add `fiwfhly.cv/*` to the browser API-key referrer restriction. |
 | Deferred to owner's future plan | 4 hidden salary records (no new evidence collected); re-verification of all 68 job sources (no bulk reopening or date extensions) |
 
 ### Historical milestones (older figures below were true for earlier releases, not for the current build)
@@ -434,7 +435,7 @@ src/content/guides/ 10 published guides
 30. **Vercel production has no automatic daily refresh.** The scheduled
     `.github/workflows/daily-rebuild.yml` calls a **Cloudflare Pages** deploy
     hook; production is hosted on Vercel, where Git auto-deploy is disabled.
-    An expired job can therefore stay visible on `https://fiwfh.vercel.app`
+    An expired job can therefore stay visible on `https://fiwfhly.cv`
     until someone runs `npx.cmd --yes vercel deploy --prod`. Do not describe the
     daily workflow as a Vercel rebuild or claim automatic production expiry.
 

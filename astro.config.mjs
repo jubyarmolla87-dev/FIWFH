@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const siteUrl = process.env.PUBLIC_SITE_URL || 'https://fiwfh.vercel.app';
+const siteUrl = process.env.PUBLIC_SITE_URL || 'https://fiwfhly.cv';
 
 /**
  * Launch flags, resolved once and shared with the app through `vite.define`.

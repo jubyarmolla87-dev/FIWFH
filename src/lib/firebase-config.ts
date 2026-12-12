@@ -36,9 +36,12 @@ const env = (import.meta.env as unknown as Record<string, string | undefined> | 
 const read = (name: string): string => (env[name] ?? '').trim();
 
 /* Firebase's redirect handler must be served on the same site origin to avoid
-   cross-domain storage partitioning. Derive its host from the public site URL;
-   the Firebase project remains the upstream behind Vercel's /__/auth rewrites. */
-const siteUrl = read('PUBLIC_SITE_URL') || 'https://fiwfh.vercel.app';
+   cross-domain storage partitioning. The build-time value below derives its
+   host from the public site URL, and `createAuthController` re-derives it from
+   the visitor's actual host at runtime, so sign-in works on both the primary
+   domain (fiwfhly.cv) and the secondary fiwfh.vercel.app origin. The Firebase
+   project remains the upstream behind Vercel's /__/auth rewrites. */
+const siteUrl = read('PUBLIC_SITE_URL') || 'https://fiwfhly.cv';
 const siteAuthDomain = new URL(siteUrl).hostname;
 
 const config: FirebaseWebConfig = {

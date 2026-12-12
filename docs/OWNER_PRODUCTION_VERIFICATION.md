@@ -13,7 +13,7 @@ renders + 33 checks / 0 problems · `qa:analytics` 40/40.
 
 ## Manual steps
 
-1. **Google sign-in** — open `https://fiwfh.vercel.app/profile/`, choose
+1. **Google sign-in** — open `https://fiwfhly.cv/profile/`, choose
    *Continue with Google*, complete the Google consent, and confirm the card
    shows your name, email and picture with no error.
 2. **Edit display name** — change the name in the form and save. Reload and
@@ -41,7 +41,8 @@ renders + 33 checks / 0 problems · `qa:analytics` 40/40.
     fields `uid`, `savedJobs`, `favoriteJobs`, `preferences`, `career`,
     `notifications`, `updatedAt`, and that no other UID's data is visible.
 11. **GA4 Realtime** — GA4 property for `G-MH19HFP8FF` → **Admin → Data Streams**
-    (web stream `fiwfh.vercel.app`), then **Realtime/DebugView**. Open a few
+    (web stream created for `fiwfh.vercel.app`; events from the primary
+    `fiwfhly.cv` land in the same property), then **Realtime/DebugView**. Open a few
     public pages and confirm `page_view` events arrive. Allow several minutes.
     Confirm **no** GA4 request on signed-in private account pages.
 12. **Community links** — open `/community/` and `/bn/community/`. Confirm all

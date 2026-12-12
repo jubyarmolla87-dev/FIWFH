@@ -506,6 +506,21 @@ route and has no Bengali twin.
   API only after owner verification, so removing `api/` + the admin page
   leaves the public static site working unchanged (documented rollback).
 
+## Primary domain (2026-12-12)
+
+`https://fiwfhly.cv` is the canonical production host everywhere (code
+defaults in `astro.config.mjs` / `src/data/site.ts`, `PUBLIC_SITE_URL`);
+`https://fiwfh.vercel.app` remains a working **secondary** domain on the same
+Vercel project and serves the same build with canonicals pointing at the
+primary. Auth is domain-agnostic: `createAuthController` derives
+`authDomain` from `window.location.hostname` at runtime, so the same-origin
+`/__/auth` handler works on either host — but the owner must still (a) point
+registrar DNS at Vercel, (b) set `PUBLIC_SITE_URL=https://fiwfhly.cv` in
+Vercel Production env and redeploy, (c) add `fiwfhly.cv` to Firebase
+authorized domains + register its `/__/auth/handler` OAuth redirect URI, and
+(d) add `fiwfhly.cv/*` to the browser API-key referrer restriction. Dated
+deployment records in historical docs keep the host that was live at the time.
+
 ## Where the detail lives
 
 - `docs/AI_CONTEXT.md` — verified current-state context for a new session.

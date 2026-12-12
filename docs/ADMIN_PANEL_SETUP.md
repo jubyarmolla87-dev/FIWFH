@@ -1,6 +1,6 @@
 # FIWFH Admin Panel — Owner Setup Guide
 
-The admin panel lives at **https://fiwfh.vercel.app/admin/** (owner-only,
+The admin panel lives at **https://fiwfhly.cv/admin/** (owner-only,
 `noindex`, never linked from the public site). This guide is the exact list of
 things only the owner can configure. Everything else is already in the code.
 
@@ -28,8 +28,11 @@ things only the owner can configure. Everything else is already in the code.
   repository and never sent to the browser. Never rename it with a
   `PUBLIC_` prefix.
 
-No Firebase settings change is needed: the existing Google provider and the
-already-registered authorised domain `fiwfh.vercel.app` are reused.
+No Firebase settings change is needed for the panel itself: the existing
+Google provider is reused, and the sign-in code follows the visitor's host,
+so it works on both `fiwfhly.cv` (primary) and `fiwfh.vercel.app`
+(secondary) — provided `fiwfhly.cv` is added to Firebase authorized domains
+(owner step, see `docs/AUTH_SETUP.md`).
 
 ## Step 1 — Create the GitHub token (5 minutes)
 
@@ -66,7 +69,7 @@ change or remove them.
 
 ## Step 3 — First sign-in and a safe test
 
-1. On your phone open <https://fiwfh.vercel.app/admin/> and sign in with
+1. On your phone open <https://fiwfhly.cv/admin/> and sign in with
    **jubyarmolla87@gmail.com** (use “Switch account” if the phone offers a
    different Google account).
 2. You should see the Dashboard (published count, expiring in 7 days, past

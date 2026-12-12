@@ -89,7 +89,7 @@ build.
 | `AGENTS.md` line 145 (Community/Profile bullet) | **Updated under decision A** to: sign-in implemented and owner-tested (2026-11-29, current auth code); cross-device persistence and a current-build logout retest remain unverified |
 | `BLOCKERS_AND_USER_INPUT.md` B-05 | `WAITING_FOR_USER` — only **logout on the current build** is unverified. The 2026-11-20 logout test predates `c9ee934` |
 
-**Where.** The live site `https://fiwfh.vercel.app/profile/`.
+**Where.** The live site `https://fiwfhly.cv/profile/`.
 
 **Steps**
 
@@ -130,7 +130,7 @@ the groups, and no admin action was taken.
   requirements for **any** future "actively moderated" wording. This decision does
   not satisfy or waive them.
 
-**Where.** `https://fiwfh.vercel.app/community/` — nothing to click.
+**Where.** `https://fiwfhly.cv/community/` — nothing to click.
 
 **If you ever change it** (this needs a **new** decision, not a default):
 
@@ -261,7 +261,7 @@ the tag fires and that private routes stay out. Until then the analytics claim i
 **Steps**
 
 1. Open Realtime in one tab.
-2. In a private window, visit `https://fiwfh.vercel.app/`, then `/jobs/`.
+2. In a private window, visit `https://fiwfhly.cv/`, then `/jobs/`.
 3. Confirm events appear with page paths `/` and `/jobs/`.
 4. Visit `/profile/` while signed out and confirm **no** event for that path.
 5. Check Admin → Data settings → Data collection for the retention/consent
@@ -287,7 +287,7 @@ exported audience containing personal data.
   Google Cloud → APIs & Services → Credentials:
   `https://console.cloud.google.com/apis/credentials?project=fiwfh-e4486`.
   Select the browser key, add HTTP referrer restrictions for
-  `fiwfh.vercel.app/*` (and any custom domain), keep only the Identity Toolkit /
+  `fiwfhly.cv/*` and `fiwfh.vercel.app/*` (both production hosts), keep only the Identity Toolkit /
   Token Service APIs enabled. Share only "restricted, saved"; never the key value.
 
 ---

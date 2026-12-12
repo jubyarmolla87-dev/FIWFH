@@ -16,7 +16,7 @@ import { parse } from 'parse5';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const ORIGIN = 'https://fiwfh.vercel.app';
+const ORIGIN = 'https://fiwfhly.cv';
 const JSON_OUT = process.argv.includes('--json');
 
 /** Account routes + the owner admin panel: noindex, nofollow, never in the sitemap. */

@@ -163,12 +163,16 @@ test('Vercel serves Firebase auth handlers on the site domain and preserves exis
   assert.ok(vercel.headers.some((rule) => rule.source === '/(.*)'));
 });
 
-test("Firebase authDomain is derived from the site's public host", () => {
+test("Firebase authDomain follows the visitor's actual host (both site domains work)", () => {
   const config = read('src/lib/firebase-config.ts');
-  assert.match(config, /const siteUrl = read\('PUBLIC_SITE_URL'\) \|\| 'https:\/\/fiwfh\.vercel\.app'/);
+  assert.match(config, /const siteUrl = read\('PUBLIC_SITE_URL'\) \|\| 'https:\/\/fiwfhly\.cv'/);
   assert.match(config, /const siteAuthDomain = new URL\(siteUrl\)\.hostname/);
   assert.match(config, /authDomain: siteAuthDomain/);
   assert.doesNotMatch(config, /authDomain: read\('PUBLIC_FIREBASE_AUTH_DOMAIN'\)/);
+  // Runtime override: whichever origin serves the page (primary or secondary)
+  // is the authDomain, so the /__/auth handler stays same-origin on both.
+  const client = read('src/lib/auth-client.ts');
+  assert.match(client, /\{\s*\.\.\.config,\s*authDomain: window\.location\.hostname\s*\}/);
 });
 
 test('COOP retains the existing same-origin-allow-popups policy', () => {

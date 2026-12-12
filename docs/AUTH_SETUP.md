@@ -53,7 +53,7 @@ no other page pays for it. The emitted chunk is about 158 kB (32.5 kB gzip).
 
 ```
 apiKey            → PUBLIC_FIREBASE_API_KEY
-authDomain        → site host (`fiwfh.vercel.app` in production)
+authDomain        → visitor's actual host at runtime (`fiwfhly.cv` primary, `fiwfh.vercel.app` secondary — derived in `createAuthController`, so both origins work)
 projectId         → PUBLIC_FIREBASE_PROJECT_ID
 appId             → PUBLIC_FIREBASE_APP_ID
 ```
@@ -72,8 +72,19 @@ present.
 **Authentication → Settings → Authorized domains** must list:
 
 - `localhost` — present by default; needed for local development.
-- `fiwfh.vercel.app` — production and the same-domain Firebase auth handler (`/__/auth/*` is proxied to the Firebase project).
-- Any custom domain, once it is connected.
+- `fiwfhly.cv` — primary production domain and the same-domain Firebase auth handler (`/__/auth/*` is proxied to the Firebase project by Vercel rewrites on either host).
+- `fiwfh.vercel.app` — secondary production domain (still working; keep it listed so sign-in works there too).
+- Any other custom domain, once it is connected.
+
+**Domain-change owner steps (2026-12-12):** when a new primary domain is
+connected, the owner must (1) add it above in Firebase Authentication →
+Settings → Authorized domains, (2) register
+`https://fiwfhly.cv/__/auth/handler`
+as an OAuth redirect URI in Google Cloud Console → APIs & Services →
+Credentials, and (3) add `https://fiwfhly.cv/*` to the HTTP-referrer
+restriction of the browser API key, otherwise Firebase Auth calls from the
+new domain are rejected. No code change is needed: the runtime
+`authDomain` follows the visitor's host.
 - Every Vercel **preview** domain you intend to test on. Preview URLs change per
   deployment (`fiwfh-<hash>-<team>.vercel.app`), so either add the specific ones
   or skip preview testing.
@@ -127,7 +138,7 @@ Select-String -Path dist\profile\index.html -Pattern 'auth-config'
 
 Do this on the deployed site, in a private window, signed out of Google first.
 
-1. Open `https://fiwfh.vercel.app/profile/`.
+1. Open `https://fiwfhly.cv/profile/`.
 2. The button must read **Continue with Google** and be enabled.
 3. Click it. A Google account chooser opens (in a popup; if the browser blocks
    it, the code retries with a full-page redirect).
