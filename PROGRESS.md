@@ -1,3 +1,67 @@
+# PROGRESS — Batch 32 (primary domain fiwfhly.cv)
+
+**Status:** CODE COMPLETE and deployed (2026-12-12) · code commit `b3fcc9b` ·
+**DNS pending (owner)** — see below.
+
+## Task
+
+Make `https://fiwfhly.cv` the canonical host everywhere (custom domain on
+Vercel; `fiwfh.vercel.app` stays a working secondary), keep Auth working on
+both origins, update living docs, and re-run every gate. No job content,
+filter or design change.
+
+## What changed
+
+- Site URL defaults: `astro.config.mjs`, `src/data/site.ts`, `src/lib/firebase-config.ts`,
+  `.env.example`, `scripts/qa-live.mjs`, `scripts/audit-a11y-seo.mjs` and the
+  seo-dom/auth test fixtures now use `https://fiwfhly.cv`. Built output verified:
+  canonical/hreflang/OG/RSS all on the primary host, zero `fiwfh.vercel.app`
+  anywhere in `dist/`.
+- **Auth is domain-agnostic:** `createAuthController` now derives `authDomain`
+  from `window.location.hostname` at runtime (build-time value remains the
+  fallback), so the same-origin `/__/auth` handler flow works on fiwfhly.cv and
+  fiwfh.vercel.app alike. Pinned by `tests/auth.test.mjs`.
+- `qa-live` canonical/OG/hreflang/RSS assertions now target the primary host
+  constant, so auditing the secondary host proves canonical consolidation
+  instead of failing by design.
+- Living docs updated (README, AI_CONTEXT current-state/hosting/env, AGENTS
+  Primary-domain section, PROJECT_STATUS, MASTER_EXECUTION_STATUS current
+  checkpoint, NEXT_SESSION_HANDOFF, AUTH_SETUP, VERCEL_DEPLOYMENT_BN,
+  ADMIN_PANEL_SETUP, GA4/owner guides). Dated historical records (CHANGELOG,
+  version final reports, QA/deployment snapshots, past PROGRESS batches) keep
+  the host that was live at the time — intentionally.
+
+## Gates (this tree)
+
+`npm run check` 168 files, 0 errors (1 pre-existing untracked hint) ·
+`npm test` **283/283** · `npm run build` **580 pages** ·
+`npm run check:links` 580 HTML / 139,661 links, 0 problems ·
+`qa:a11y` 580 pages, 0 findings.
+
+## Deploy proof / DNS state
+
+`b3fcc9b` pushed to `main`; deployed build on the secondary host already
+canonicalises to `https://fiwfhly.cv/`. `qa:live` against
+`https://fiwfh.vercel.app`: **37/37 passed** (canonical checks now assert the
+primary host). Against the primary host it currently fails with
+`getaddrinfo ENOTFOUND fiwfhly.cv`: public DNS (Cloudflare DoH) returns
+NXDOMAIN — no A/CNAME records exist yet.
+
+## Remaining (owner only)
+
+1. At the registrar, add the DNS records Vercel shows for `fiwfhly.cv`
+   (apex + `www`), then re-run `npm run qa:live` (default host) — expected
+   37/37 on the same deployment.
+2. Confirm `PUBLIC_SITE_URL=https://fiwfhly.cv` in Vercel Production env
+   (deployed canonicals already show the primary host, so the code default
+   is in effect; set it explicitly to be safe against future env edits).
+3. Firebase: add `fiwfhly.cv` to Authorized domains, register
+   `https://fiwfhly.cv/__/auth/handler` as an OAuth redirect URI, and add
+   `fiwfhly.cv/*` to the browser API-key referrer restriction — otherwise
+   sign-in/API calls from the primary domain will be rejected.
+
+---
+
 # PROGRESS — Batch 31 (owner admin panel /admin/)
 
 **Status:** COMPLETE and deployed (2026-12-11) · code commit `eccc841`
