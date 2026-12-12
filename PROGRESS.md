@@ -1,3 +1,70 @@
+# PROGRESS — Batch 33 (admin one-click batch approve/publish) — IN PROGRESS
+
+**Status:** IN PROGRESS (started 2026-12-12) · this entry is the resume
+record; update it with gates/commit/live proof when done.
+
+## Task
+
+One-click batch job approval in `/admin/`: Muse hands over a batch of
+10–12 verified jobs as pending; the owner clicks one prominent
+“সব Approve করে Publish করো (Nটা)” button in the admin panel and **that click
+is the final approval + publish** — no second approval in chat. All selected
+jobs publish in **exactly one GitHub commit** (Git Data API), or none do.
+
+## Current state (verified at start)
+
+- Admin UI `src/views/Admin.astro`; API `api/admin.js` + `api/_lib/handler.mjs`;
+  GitHub client `api/_lib/github.mjs`; shared rules
+  `src/lib/admin/job-validation.mjs` + `job-markdown.mjs`.
+- Review queue today only re-verifies old *published* jobs. Jobs are saved one
+  at a time; no batch approve/publish exists.
+- Owner already uses the panel (remote commit `77d1b74` created a job via the
+  panel) — `ADMIN_GITHUB_TOKEN` is configured on Vercel. Local HEAD `8e452aa`.
+
+## Plan (what will change)
+
+1. **Batch intake** (`src/lib/admin/batch.mjs`, shared client+server):
+   JSON paste/file import → preview with per-job validation errors →
+   save as **draft** job files + a pending-batch manifest
+   (`src/data/pending-batches.json`, not imported by the public site, so
+   pending jobs can never appear publicly). Duplicate checks by job id,
+   applicationUrl and title+company (within batch, against existing jobs and
+   other pending batches) block the **whole** import — no partial save.
+2. **Approve section** at the top of `/admin/`: pending batches grouped, each
+   job card shows title/company/country/deadline/salary/source/Apply link/
+   verification/eligibility+visa caveat; all default-selected; big mobile
+   button with live count; confirmation `<dialog>` listing publishing vs
+   excluded jobs; per-job Reject (draft file deleted + removed from batch,
+   never public).
+3. **Batch approve API** (`POST ?resource=batches`): existing owner-only
+   server auth unchanged; re-validate every selected job from its stored
+   file (Level C, expired deadline, overdue review, closed, demo, missing
+   applicationUrl, invalid EN/BN all block with per-job errors); on success
+   set `status=published, ownerApproved=true, publishedAt/lastUpdatedAt=today
+   (Asia/Dhaka)` and publish **all files + manifest update in one Git Trees/
+   Blobs/Commits commit**; ref update is compare-and-swap (`force:false`) so a
+   moved `main` aborts safely with 409 — partial publish is impossible.
+4. **No regressions:** individual save/unpublish/re-verify/settings/audit and
+   owner-only security untouched; no secret in repo/browser; no demo/fixture
+   job published by tests (fakes only); the first real batch's remaining jobs
+   are **not** re-added here — feature only.
+5. **Tests** (`tests/admin-batch.test.mjs`): import formats, duplicate
+   rejection, C/expired blocks, non-owner 403 with zero GitHub calls,
+   selected/unselected, reject, one-commit publish, conflict handling,
+   no-partial-on-failure. Then check/test/build/check:links/a11y, mobile
+   smoke, commit+push, live-verify the Approve section.
+
+## Remaining
+
+- [ ] `batch.mjs` + publish-readiness validation
+- [ ] GitHub `commitFiles` (one-commit) in `api/_lib/github.mjs`
+- [ ] Batch routes in handler (import / list / approve / reject)
+- [ ] Approve UI + import UI in `Admin.astro`
+- [ ] `tests/admin-batch.test.mjs`
+- [ ] Gates, mobile smoke, commit/push, live verification, this entry updated
+
+---
+
 # PROGRESS — Batch 32 (primary domain fiwfhly.cv)
 
 **Status:** CODE COMPLETE and deployed (2026-12-12) · code commit `b3fcc9b` ·

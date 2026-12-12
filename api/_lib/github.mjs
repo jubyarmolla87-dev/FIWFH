@@ -76,6 +76,58 @@ export function createGitHubClient({ token, repo, branch = 'main', fetchImpl = f
       };
     },
 
+    /**
+     * Commit many files atomically via the Git Data API: blobs → one tree
+     * based on the current branch head → one commit → ref update with
+     * `force: false`. The ref update is a compare-and-swap: if `main` moved
+     * since the head was read, GitHub rejects it (422 → callers map to 409)
+     * and **no** file change becomes visible — partial publish is impossible.
+     * `changes`: [{path, content}] to write, [{path, content: null}] to delete.
+     */
+    async commitFiles(changes, message) {
+      if (!Array.isArray(changes) || changes.length === 0) {
+        throw new GitHubError(422, 'commitFiles requires at least one change');
+      }
+      const ref = await request(`/repos/${repo}/git/ref/heads/${encodeURIComponent(branch)}`);
+      const headSha = ref.object.sha;
+      const headCommit = await request(`/repos/${repo}/git/commits/${headSha}`);
+      const baseTree = headCommit.tree.sha;
+
+      const tree = [];
+      for (const change of changes) {
+        if (change.content === null) {
+          tree.push({ path: change.path, mode: '100644', type: 'blob', sha: null });
+          continue;
+        }
+        const blob = await request(`/repos/${repo}/git/blobs`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            content: Buffer.from(change.content, 'utf8').toString('base64'),
+            encoding: 'base64',
+          }),
+        });
+        tree.push({ path: change.path, mode: '100644', type: 'blob', sha: blob.sha });
+      }
+
+      const newTree = await request(`/repos/${repo}/git/trees`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ base_tree: baseTree, tree }),
+      });
+      const newCommit = await request(`/repos/${repo}/git/commits`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ message, tree: newTree.sha, parents: [headSha] }),
+      });
+      await request(`/repos/${repo}/git/refs/heads/${encodeURIComponent(branch)}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ sha: newCommit.sha, force: false }),
+      });
+      return { commitSha: newCommit.sha, commitUrl: newCommit.html_url ?? null };
+    },
+
     /** Every job file via one tree listing + blob reads (12 at a time). */
     async listJobFiles() {
       const tree = await request(`/repos/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`);

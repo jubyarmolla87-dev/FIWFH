@@ -501,3 +501,36 @@ export function validateJob(job, registries = null) {
 
   return errors;
 }
+
+/** Effective review-due date: explicit `reviewDueAt`, else verification + 7d. */
+export function reviewDueDateOf(job) {
+  if (job && isValidDateString(job.reviewDueAt)) return job.reviewDueAt;
+  if (job && isValidDateString(job.lastVerifiedAt)) return addDays(job.lastVerifiedAt, 7);
+  return null;
+}
+
+/**
+ * Publish-readiness gate for batch approval: the full schema validation of
+ * the *transformed* (published) record, plus the freshness rules the public
+ * gate applies — a job whose deadline or review window has passed would be
+ * committed but instantly hidden, so approval must refuse it instead.
+ * `today` is a YYYY-MM-DD string (Asia/Dhaka).
+ */
+export function validateJobForPublish(job, registries, today) {
+  const errors = validateJob(job, registries);
+  const err = (field, message) => errors.push({ field, message });
+  if (job?.demo === true) {
+    err('demo', 'Demo records can never be published from a batch');
+  }
+  if (job?.closedAt !== undefined) {
+    err('closedAt', 'Closed jobs cannot be published');
+  }
+  if (typeof job?.deadline === 'string' && isValidDateString(job.deadline) && job.deadline < today) {
+    err('deadline', `Deadline ${job.deadline} has passed — re-check the original posting before publishing`);
+  }
+  const due = reviewDueDateOf(job);
+  if (due && due < today) {
+    err('reviewDueAt', `Review date ${due} has passed — re-verify the original posting first`);
+  }
+  return errors;
+}

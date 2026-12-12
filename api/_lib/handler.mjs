@@ -8,13 +8,20 @@
  *   3. Require the server-side GitHub credential; without it, 503.
  *   4. Validate the payload with the shared admin rules, then commit.
  *
- * Resources: ?resource=status | jobs | settings | audit
+ * Resources: ?resource=status | jobs | settings | audit | batches
  * Writes:    POST jobs    {action: save|unpublish|reverify, id, job?, sha?}
  *            POST settings {settings}
+ *            POST batches {action: import|approve|reject, …} — batch writes
+ *            commit every file in ONE Git commit (see batch.mjs/github.mjs).
  */
 import { ADMIN_EMAIL, verifyFirebaseIdToken, isAdminEmail } from './auth.mjs';
 import { createGitHubClient, GitHubError, JOBS_DIR, SETTINGS_PATH } from './github.mjs';
-import { normalizeJobInput, validateJob, JOB_ID_RE, todayInDhaka, addDays } from '../../src/lib/admin/job-validation.mjs';
+import { normalizeJobInput, validateJob, validateJobForPublish, reviewDueDateOf, JOB_ID_RE, todayInDhaka, addDays } from '../../src/lib/admin/job-validation.mjs';
+import {
+  MANIFEST_PATH, MAX_BATCH_JOBS, parseManifest, serializeManifest, makeBatchRecord,
+  applyApprovalToManifest, applyRejectToManifest, slugifyBatchId, parseBatchImport,
+  prepareBatchJobs, findBatchDuplicates,
+} from '../../src/lib/admin/batch.mjs';
 import { parseJobMarkdown, serializeJobMarkdown } from '../../src/lib/admin/job-markdown.mjs';
 import { validateAdminSettings, serializeAdminSettings, parseAdminSettings } from '../../src/lib/admin/settings-validation.mjs';
 import { REGISTRIES } from '../../src/lib/admin/registries.mjs';
@@ -207,6 +214,228 @@ export function createAdminHandler(deps = {}) {
     return { ok: true, settings, sha: saved.sha, commitSha: saved.commitSha, commitUrl: saved.commitUrl };
   }
 
+  /* ---------------------------------------------------------- batches -- */
+
+  async function loadManifest(github) {
+    const file = await github.getFile(MANIFEST_PATH);
+    try {
+      return parseManifest(file?.content ?? '');
+    } catch {
+      throw new HttpError(500, {
+        error: 'manifest-invalid',
+        message: 'The pending-batches manifest in the repo is not valid. Nothing was changed.',
+      });
+    }
+  }
+
+  function jobSummary(data) {
+    const firstSource = Array.isArray(data.sources) ? data.sources[0] : undefined;
+    return {
+      title: data.title, employerName: data.employerName, country: data.country,
+      sector: data.sector, city: data.city, deadline: data.deadline,
+      salaryMin: data.salaryMin, salaryMax: data.salaryMax, currency: data.currency,
+      salaryPeriod: data.salaryPeriod, verification: data.verification,
+      applicationUrl: data.applicationUrl,
+      source: firstSource ? { title: firstSource.title, url: firstSource.url } : null,
+      internationalApplicants: data.internationalApplicants,
+      bangladeshEligible: data.bangladeshEligible, visaSupport: data.visaSupport,
+      eligibility: data.eligibility, restrictionNote: data.restrictionNote,
+      status: data.status, demo: data.demo, closedAt: data.closedAt,
+      lastVerifiedAt: data.lastVerifiedAt, reviewDueAt: reviewDueDateOf(data),
+    };
+  }
+
+  async function handleGetBatches(github) {
+    let manifest;
+    try {
+      manifest = await loadManifest(github);
+    } catch {
+      return { batches: [], history: [], warnings: [{ id: 'manifest', message: 'Pending-batches manifest could not be read.' }] };
+    }
+    const warnings = [];
+    const batches = [];
+    for (const batch of manifest.batches.filter((b) => b.status === 'pending')) {
+      const jobs = [];
+      for (const entry of batch.jobs) {
+        const file = await github.getFile(`${JOBS_DIR}/${entry.id}.md`);
+        if (!file) { warnings.push({ id: entry.id, message: 'job file missing from repo' }); jobs.push({ id: entry.id, submittedAt: entry.submittedAt, missing: true }); continue; }
+        try {
+          const { data } = parseJobMarkdown(file.content);
+          jobs.push({ id: entry.id, submittedAt: entry.submittedAt, data: jobSummary(data) });
+        } catch {
+          warnings.push({ id: entry.id, message: 'could not parse this job file' });
+          jobs.push({ id: entry.id, submittedAt: entry.submittedAt, missing: true });
+        }
+      }
+      batches.push({ id: batch.id, title: batch.title, submittedAt: batch.submittedAt, status: batch.status, jobs });
+    }
+    const history = manifest.batches
+      .filter((b) => b.status !== 'pending')
+      .map((b) => ({ id: b.id, title: b.title, status: b.status, submittedAt: b.submittedAt, approvedAt: b.approvedAt ?? null, jobIds: (b.publishedJobIds ?? []).concat(b.jobs.map((j) => j.id)) }));
+    return { batches, history, warnings };
+  }
+
+  async function handleImportBatch(github, body, email) {
+    const today = todayInDhaka();
+    let parsed;
+    try {
+      parsed = parseBatchImport(body?.batch ?? { id: body?.batchId, title: body?.title, jobs: body?.jobs });
+    } catch {
+      throw new HttpError(400, { error: 'bad-json', message: 'Batch JSON could not be parsed.' });
+    }
+    const errors = [];
+    const batchId = parsed.batchId ? String(parsed.batchId).trim().toLowerCase() : slugifyBatchId(parsed.title, today);
+    const title = String(parsed.title ?? '').trim() || batchId;
+    if (!JOB_ID_RE.test(batchId) || batchId.length > 90) errors.push({ field: 'batchId', message: 'Batch id must be lowercase letters, numbers and hyphens' });
+    if (title.length > 120) errors.push({ field: 'title', message: 'Batch title is too long' });
+    if (!Array.isArray(parsed.entries) || parsed.entries.length === 0) errors.push({ field: 'jobs', message: 'Batch contains no jobs' });
+    if (Array.isArray(parsed.entries) && parsed.entries.length > MAX_BATCH_JOBS) {
+      errors.push({ field: 'jobs', message: `Batch has more than ${MAX_BATCH_JOBS} jobs` });
+    }
+
+    const prepared = prepareBatchJobs(Array.isArray(parsed.entries) ? parsed.entries : [], REGISTRIES, today);
+    errors.push(...prepared.errors);
+
+    const manifest = await loadManifest(github);
+    const existing = [];
+    for (const file of await github.listJobFiles()) {
+      try {
+        const { data } = parseJobMarkdown(file.content);
+        existing.push({ id: file.id, applicationUrl: data.applicationUrl, titleEn: data.title?.en, employerName: data.employerName });
+      } catch {
+        existing.push({ id: file.id });
+      }
+    }
+    const existingIds = new Set(existing.map((e) => e.id));
+    for (const batch of manifest.batches) {
+      for (const entry of batch.jobs) if (!existingIds.has(entry.id)) existing.push({ id: entry.id });
+    }
+    errors.push(...findBatchDuplicates(prepared.jobs, existing));
+    if (errors.length > 0) throw new HttpError(422, { error: 'validation', errors });
+    if (manifest.batches.some((b) => b.id === batchId)) {
+      throw new HttpError(409, { error: 'batch-exists', message: `Batch ${batchId} already exists` });
+    }
+
+    manifest.batches.push(makeBatchRecord({ id: batchId, title, submittedAt: today, jobIds: prepared.jobs.map((j) => j.id) }));
+    const changes = prepared.jobs.map(({ id, job }) => ({
+      path: `${JOBS_DIR}/${id}.md`,
+      content: serializeJobMarkdown(job, ''),
+    }));
+    changes.push({ path: MANIFEST_PATH, content: serializeManifest(manifest) });
+    const saved = await github.commitFiles(changes, `admin: import batch ${batchId} (${prepared.jobs.length} jobs) by ${email}`);
+    return { ok: true, batchId, count: prepared.jobs.length, commitSha: saved.commitSha, commitUrl: saved.commitUrl };
+  }
+
+  function readSelections(body) {
+    const raw = body?.selections;
+    if (!Array.isArray(raw) || raw.length === 0) {
+      throw new HttpError(400, { error: 'bad-selections', message: 'No jobs were selected to publish.' });
+    }
+    return raw.map((sel) => ({
+      batchId: typeof sel?.batchId === 'string' ? sel.batchId.trim() : '',
+      jobIds: Array.isArray(sel?.jobIds) ? [...new Set(sel.jobIds.filter((v) => typeof v === 'string'))] : [],
+    }));
+  }
+
+  async function handleApproveBatches(github, body, email) {
+    const today = todayInDhaka();
+    const selections = readSelections(body);
+    const manifest = await loadManifest(github);
+    const errors = [];
+    const plan = [];
+
+    for (const sel of selections) {
+      const batch = manifest.batches.find((b) => b.id === sel.batchId);
+      if (!sel.batchId || sel.jobIds.length === 0) {
+        errors.push({ batchId: sel.batchId || undefined, field: 'jobIds', message: 'Select at least one job in this batch' });
+        continue;
+      }
+      if (!batch) { errors.push({ batchId: sel.batchId, field: 'batchId', message: 'Batch not found' }); continue; }
+      if (batch.status !== 'pending') { errors.push({ batchId: sel.batchId, field: 'batchId', message: `Batch is already ${batch.status}` }); continue; }
+      const inBatch = new Set(batch.jobs.map((j) => j.id));
+      for (const id of sel.jobIds) {
+        if (!JOB_ID_RE.test(id)) { errors.push({ batchId: sel.batchId, id, field: 'id', message: 'Invalid job id' }); continue; }
+        if (!inBatch.has(id)) { errors.push({ batchId: sel.batchId, id, field: 'id', message: 'Job is not in this pending batch' }); continue; }
+        const file = await github.getFile(`${JOBS_DIR}/${id}.md`);
+        if (!file) { errors.push({ batchId: sel.batchId, id, field: 'id', message: 'Job file is missing from the repo' }); continue; }
+        let parsedFile;
+        try {
+          parsedFile = parseJobMarkdown(file.content);
+        } catch {
+          errors.push({ batchId: sel.batchId, id, field: 'id', message: 'Job file could not be parsed' });
+          continue;
+        }
+        const job = normalizeJobInput(parsedFile.data);
+        job.status = 'published';
+        job.ownerApproved = true;
+        job.publishedAt = today;
+        job.lastUpdatedAt = today;
+        for (const e of validateJobForPublish(job, REGISTRIES, today)) {
+          errors.push({ batchId: sel.batchId, id, field: e.field, message: e.message });
+        }
+        plan.push({ batchId: sel.batchId, id, path: `${JOBS_DIR}/${id}.md`, content: serializeJobMarkdown(job, parsedFile.body) });
+      }
+    }
+    if (errors.length > 0) throw new HttpError(422, { error: 'validation', errors });
+    if (plan.length === 0) throw new HttpError(400, { error: 'bad-selections', message: 'No jobs were selected to publish.' });
+
+    const validSelections = selections.filter((s) => s.jobIds.length > 0);
+    const updated = applyApprovalToManifest(manifest, validSelections, today);
+    const changes = [
+      ...plan.map(({ path, content }) => ({ path, content })),
+      { path: MANIFEST_PATH, content: serializeManifest(updated) },
+    ];
+    const batchIds = [...new Set(validSelections.map((s) => s.batchId))].join(', ');
+    const saved = await github.commitFiles(changes, `admin: publish batch ${batchIds} (${plan.length} jobs) by ${email}`);
+    return {
+      ok: true,
+      published: plan.map(({ batchId, id }) => ({ batchId, id })),
+      count: plan.length,
+      commitSha: saved.commitSha,
+      commitUrl: saved.commitUrl,
+    };
+  }
+
+  async function handleRejectBatch(github, body, email) {
+    const batchId = typeof body?.batchId === 'string' ? body.batchId.trim() : '';
+    const jobIds = Array.isArray(body?.jobIds) ? [...new Set(body.jobIds.filter((v) => typeof v === 'string'))] : [];
+    if (!batchId || jobIds.length === 0) {
+      throw new HttpError(400, { error: 'bad-selections', message: 'Select at least one job to reject.' });
+    }
+    const manifest = await loadManifest(github);
+    const batch = manifest.batches.find((b) => b.id === batchId);
+    const errors = [];
+    if (!batch) errors.push({ batchId, field: 'batchId', message: 'Batch not found' });
+    else if (batch.status !== 'pending') errors.push({ batchId, field: 'batchId', message: `Batch is already ${batch.status}` });
+
+    const inBatch = new Set((batch?.jobs ?? []).map((j) => j.id));
+    for (const id of jobIds) {
+      if (!inBatch.has(id)) { errors.push({ batchId, id, field: 'id', message: 'Job is not in this pending batch' }); continue; }
+      const file = await github.getFile(`${JOBS_DIR}/${id}.md`);
+      if (!file) continue; // already gone — manifest cleanup below still applies
+      let data;
+      try {
+        data = parseJobMarkdown(file.content).data;
+      } catch {
+        errors.push({ batchId, id, field: 'id', message: 'Job file could not be parsed' });
+        continue;
+      }
+      const job = normalizeJobInput(data);
+      if (job.status === 'published' || job.ownerApproved === true) {
+        errors.push({ batchId, id, field: 'status', message: 'Job is already approved/published — unpublish it from Jobs first instead of rejecting' });
+      }
+    }
+    if (errors.length > 0) throw new HttpError(422, { error: 'validation', errors });
+
+    const updated = applyRejectToManifest(manifest, batchId, jobIds);
+    const changes = [
+      ...jobIds.map((id) => ({ path: `${JOBS_DIR}/${id}.md`, content: null })),
+      { path: MANIFEST_PATH, content: serializeManifest(updated) },
+    ];
+    const saved = await github.commitFiles(changes, `admin: reject ${jobIds.length} job(s) from batch ${batchId} by ${email}`);
+    return { ok: true, batchId, rejected: jobIds, commitSha: saved.commitSha, commitUrl: saved.commitUrl };
+  }
+
   return async function adminHandler(req, res) {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
@@ -245,6 +474,7 @@ export function createAdminHandler(deps = {}) {
       if (method === 'GET' && resource === 'jobs') return sendJson(res, 200, await handleGetJobs());
       if (method === 'GET' && resource === 'settings') return sendJson(res, 200, await handleGetSettings());
       if (method === 'GET' && resource === 'audit') return sendJson(res, 200, await handleGetAudit());
+      if (method === 'GET' && resource === 'batches') return sendJson(res, 200, await handleGetBatches(requireGitHub()));
 
       if (method === 'POST' && resource === 'jobs') {
         const body = await readJsonBody(req);
@@ -258,6 +488,14 @@ export function createAdminHandler(deps = {}) {
         const body = await readJsonBody(req);
         const github = requireGitHub();
         return sendJson(res, 200, await handleSaveSettings(github, body, email));
+      }
+      if (method === 'POST' && resource === 'batches') {
+        const body = await readJsonBody(req);
+        const github = requireGitHub();
+        if (body.action === 'import') return sendJson(res, 200, await handleImportBatch(github, body, email));
+        if (body.action === 'approve') return sendJson(res, 200, await handleApproveBatches(github, body, email));
+        if (body.action === 'reject') return sendJson(res, 200, await handleRejectBatch(github, body, email));
+        return sendJson(res, 400, { error: 'bad-action' });
       }
 
       return sendJson(res, 404, { error: 'unknown-resource' });

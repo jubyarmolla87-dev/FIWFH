@@ -505,6 +505,20 @@ route and has no Bengali twin.
 - **Drafts are never embedded in the page.** Job data is fetched from the
   API only after owner verification, so removing `api/` + the admin page
   leaves the public static site working unchanged (documented rollback).
+- **Batch approve/publish (Batch 33):** pending batches live as draft job
+  files plus `src/data/pending-batches.json` (imported by nothing public, so
+  pending jobs can never leak into listings/sitemap/RSS/counts). Intake
+  (`src/lib/admin/batch.mjs`) forces drafts, refuses demo/Level-C records,
+  and blocks the whole batch on any duplicate (id, applicationUrl,
+  title+company) or validation error. Approve re-validates every selected
+  job from its stored file (`validateJobForPublish`: expired deadline,
+  overdue review, closed, demo all block), then commits all files +
+  manifest in **one** Git Data commit (`commitFiles` in `github.mjs`, ref
+  update `force: false` = compare-and-swap; a moved `main` aborts 409 with
+  zero files changed). Reject deletes the never-published draft + manifest
+  entry in one commit, and refuses published jobs. The big top-of-panel
+  “Approve & Publish” button + confirmation dialog is the owner's final
+  approval — no second approval elsewhere. Tests: `tests/admin-batch.test.mjs`.
 
 ## Primary domain (2026-12-12)
 

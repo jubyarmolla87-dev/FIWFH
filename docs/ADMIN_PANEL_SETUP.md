@@ -106,6 +106,33 @@ change or remove them.
 Saving takes effect when Vercel finishes rebuilding from the new commit —
 about a minute. The panel says so after every save.
 
+## Batch approve — one-click publish
+
+For batches of verified jobs (10–12 at a time) the **Approve jobs** section
+at the top of the panel is the whole flow — the admin click is the final
+approval, no second approval elsewhere is needed:
+
+1. **Import:** paste JSON or choose a `.json` file, then **Preview +
+   validate**. Format: an array of `{"id": "…", "job": { …full job fields… }}`
+   entries (or `{"id": "batch-…", "title": "…", "jobs": […]}`). Set the
+   batch title/id, preview per-job errors, then **Save as pending batch**.
+   Any invalid or duplicate job (same job id, applicationUrl, or
+   title+company as another batch job or an existing job) refuses the
+   **whole** batch — nothing is saved partially.
+2. Pending jobs are saved as **drafts** (never on the public site) and are
+   grouped by batch in the Approve section. Every job starts ticked;
+   untick to keep one pending, or **Reject** it to delete its draft.
+3. Tap the big **“সব Approve করে Publish করো (Nটা)”** button and confirm the
+   dialog (it lists what will publish and what stays pending). All ticked
+   jobs publish together in **one GitHub commit**; partial publish is
+   impossible. A job that is Level C, past its deadline or review date,
+   closed, a demo record, or missing/invalid data blocks the whole publish
+   with a per-job error — fix or untick it, then retry.
+4. Success shows the commit link. The public site goes live when Vercel
+   finishes rebuilding from that commit (~1 minute). A batch closes as
+   `approved` once its last pending job publishes; unticked jobs stay
+   pending for a later click.
+
 ## Troubleshooting
 
 | Symptom | Meaning / fix |

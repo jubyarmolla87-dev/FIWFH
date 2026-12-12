@@ -119,6 +119,7 @@ import { SITE_URL } from '../data/site';
       <!-- Owner app -->
       <div id="adm-app" hidden>
         <nav class="adm-tabs" aria-label="Admin sections">
+          <a href="#adm-tab-approve">Approve jobs · Job approve</a>
           <a href="#adm-tab-dashboard">Dashboard</a>
           <a href="#adm-tab-jobs">Jobs · চাকরি</a>
           <a href="#adm-tab-queue">Review queue · যাচাই বাকি</a>
@@ -127,6 +128,61 @@ import { SITE_URL } from '../data/site';
         </nav>
 
         <p class="adm-alert" id="adm-data-warnings" role="alert" hidden></p>
+
+        <section class="adm-section adm-approve" id="adm-tab-approve" aria-labelledby="adm-approve-title">
+          <h2 id="adm-approve-title">Approve jobs <span class="adm-bn-sub">Job approve — ব্যাচ পাবলিশ</span></h2>
+          <p class="adm-note">
+            Pending batch jobs below are unpublished drafts — they are not on the public site.
+            Tick the jobs to publish (all are ticked by default), tap the big button, and confirm:
+            every ticked job publishes together in <strong>one</strong> commit. Untick or reject any job to keep it out.
+            <span class="adm-bn-sub">টিক দেওয়া সব চাকরি একসাথে পাবলিশ হবে।</span>
+          </p>
+          <button class="btn btn-accent adm-approve-btn" type="button" id="adm-approve-all" disabled>
+            সব Approve করে Publish করো (0টা)
+          </button>
+          <ul class="adm-errors" id="adm-approve-errors" role="alert" hidden></ul>
+          <div id="adm-batches"></div>
+          <p class="adm-empty" id="adm-batches-empty" hidden>
+            No pending batch. Paste or choose a JSON batch below to add one.
+            <span class="adm-bn-sub">কোনো pending ব্যাচ নেই।</span>
+          </p>
+
+          <h3 class="adm-import-title">Import a batch · ব্যাচ ইমপোর্ট</h3>
+          <div class="adm-fields">
+            <label>Batch title <input class="adm-input" id="imp-title" placeholder="e.g. Canada welder batch" /></label>
+            <label>Batch id <input class="adm-input" id="imp-id" placeholder="auto from title" /></label>
+          </div>
+          <div class="adm-fields" style="margin-top:10px">
+            <label>JSON file <input class="adm-input" type="file" id="imp-file" accept=".json,application/json" /></label>
+            <label class="adm-wide">…or paste JSON
+              <textarea class="adm-input" id="imp-text" rows="7" placeholder='[{"id":"canada-baker-example","job":{ …full job fields… }}]'></textarea>
+            </label>
+          </div>
+          <p class="adm-note">
+            Format: a JSON array of {"{id}"}: {"{…job fields…}"} entries (or {"{id, title, jobs}"}).
+            Jobs save as drafts only — publishing is the big button above. A batch with any invalid
+            or duplicate job is refused as a whole; nothing is saved.
+          </p>
+          <div class="adm-form-actions">
+            <button class="btn btn-outline" type="button" id="imp-preview">Preview + validate</button>
+            <button class="btn btn-accent" type="button" id="imp-save" disabled>Save as pending batch</button>
+          </div>
+          <ul class="adm-errors" id="imp-errors" role="alert" hidden></ul>
+          <div id="imp-preview-list"></div>
+
+          <dialog id="adm-approve-dialog" class="adm-dialog" aria-labelledby="adm-dialog-title">
+            <h2 id="adm-dialog-title">Confirm publish</h2>
+            <p id="adm-dialog-summary"></p>
+            <h3>Will publish</h3>
+            <ul id="adm-dialog-publish" class="adm-dialog-list"></ul>
+            <h3>Will NOT publish (stays pending)</h3>
+            <ul id="adm-dialog-skip" class="adm-dialog-list"></ul>
+            <div class="adm-form-actions">
+              <button class="btn btn-accent" type="button" id="adm-dialog-confirm">Publish now · এখনই পাবলিশ করো</button>
+              <button class="btn btn-outline" type="button" id="adm-dialog-cancel">Cancel · বাতিল</button>
+            </div>
+          </dialog>
+        </section>
 
         <section class="adm-section" id="adm-tab-dashboard" aria-labelledby="adm-dash-title">
           <h2 id="adm-dash-title">Dashboard <span class="adm-bn-sub">সারসংক্ষেপ</span></h2>
@@ -473,6 +529,12 @@ import { SITE_URL } from '../data/site';
         isValidDateString,
       } from '../lib/admin/job-validation.mjs';
       import { validateAdminSettings } from '../lib/admin/settings-validation.mjs';
+      import {
+        parseBatchImport,
+        prepareBatchJobs,
+        findBatchDuplicates,
+        slugifyBatchId,
+      } from '../lib/admin/batch.mjs';
 
       const ADMIN_EMAIL = 'jubyarmolla87@gmail.com';
       const configuredBuild = document.body?.dataset.configured === 'true';
@@ -494,6 +556,8 @@ import { SITE_URL } from '../data/site';
 
       let controller: any = null;
       let jobs: JobEntry[] = [];
+      let batchesData: any[] = [];
+      let pendingImport: { batchId: string; title: string; jobs: any[] } | null = null;
       let auditCommits: any[] = [];
       let editingId: string | null = null;
       let editingSha: string | null = null;
@@ -743,15 +807,18 @@ import { SITE_URL } from '../data/site';
         if (loadingData) return;
         loadingData = true;
         try {
-          const [jobsRes, settingsRes, auditRes] = await Promise.all([
+          const [jobsRes, settingsRes, auditRes, batchesRes] = await Promise.all([
             apiCall('jobs'),
             apiCall('settings'),
             apiCall('audit').catch(() => ({ commits: [] })),
+            apiCall('batches').catch(() => ({ batches: [] })),
           ]);
           jobs = Array.isArray(jobsRes.jobs) ? jobsRes.jobs : [];
+          batchesData = Array.isArray(batchesRes.batches) ? batchesRes.batches : [];
           auditCommits = Array.isArray(auditRes.commits) ? auditRes.commits : [];
           renderWarnings(jobsRes.warnings ?? []);
           renderDashboard();
+          renderBatches();
           renderJobs();
           renderQueue();
           renderAudit();
@@ -761,6 +828,248 @@ import { SITE_URL } from '../data/site';
           showErrors($('adm-data-warnings'), describeError(error));
         } finally {
           loadingData = false;
+        }
+      }
+
+      /* --------------------------------------------------- batch approve */
+      const salaryText = (d: any): string => {
+        if (d?.salaryMin === undefined || d?.salaryMin === null) return 'Salary not stated';
+        const cur = d.currency ?? '';
+        const range = d.salaryMax !== undefined && d.salaryMax !== d.salaryMin ? `${d.salaryMin}–${d.salaryMax}` : `${d.salaryMin}`;
+        return `${cur} ${range} / ${d.salaryPeriod ?? 'month'}`.trim();
+      };
+      const caveatText = (d: any): string => {
+        const parts: string[] = [];
+        if (d?.internationalApplicants === 'restricted') parts.push(d.restrictionNote?.en ? `Restricted: ${d.restrictionNote.en}` : 'Restricted for international applicants');
+        else if (d?.internationalApplicants === 'open') parts.push('Open to international applicants (per source)');
+        else parts.push('International eligibility not stated');
+        if (d?.visaSupport === 'employer-assisted') parts.push('Employer visa assistance stated');
+        if (d?.bangladeshEligible === 'yes') parts.push('Bangladesh-eligible stated');
+        return parts.join(' · ');
+      };
+
+      function batchJobTitle(entry: any): string {
+        return entry?.data?.title?.en ?? entry?.id ?? 'job';
+      }
+
+      function updateApproveButton(): void {
+        const btn = $('adm-approve-all') as HTMLButtonElement | null;
+        if (!btn) return;
+        const count = document.querySelectorAll<HTMLInputElement>('[data-approve-check]:checked').length;
+        btn.textContent = `সব Approve করে Publish করো (${count}টা)`;
+        btn.disabled = count === 0;
+      }
+
+      function renderBatches(): void {
+        const wrap = $('adm-batches');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        for (const batch of batchesData) {
+          const group = el('div', 'adm-batch');
+          const head = el('div', 'adm-batch-head');
+          head.append(el('h3', 'adm-batch-title', `${batch.title ?? batch.id}`));
+          head.append(el('p', 'adm-job-sub', `${batch.id} · submitted ${batch.submittedAt ?? ''} · ${batch.jobs?.length ?? 0} jobs`));
+          group.append(head);
+          for (const entry of batch.jobs ?? []) {
+            const d = entry.data ?? {};
+            const card = el('div', 'adm-batch-job');
+            const check = document.createElement('input');
+            check.type = 'checkbox';
+            check.checked = true;
+            check.className = 'adm-approve-check';
+            check.setAttribute('data-approve-check', '');
+            check.dataset.batch = batch.id;
+            check.dataset.job = entry.id;
+            check.setAttribute('aria-label', `Publish ${batchJobTitle(entry)}`);
+            check.addEventListener('change', updateApproveButton);
+            card.append(check);
+
+            const body = el('div', 'adm-batch-job-body');
+            body.append(el('p', 'adm-job-title', `${d.title?.en ?? entry.id}${d.title?.bn ? ` · ${d.title.bn}` : ''}`));
+            if (entry.missing) {
+              body.append(el('p', 'adm-job-sub', 'File missing or unreadable — reject this job or check the repo.'));
+            } else {
+              body.append(el('p', 'adm-job-sub', `${d.employerName ?? ''} · ${countryName(d.country ?? '')} · ${sectorName(d.sector ?? '')}`));
+              body.append(el('p', 'adm-job-sub', `Deadline: ${d.deadline ?? 'not stated'} · Salary: ${salaryText(d)} · Level ${d.verification ?? '?'}`));
+              body.append(el('p', 'adm-job-sub', caveatText(d)));
+              const links = el('div', 'adm-job-actions');
+              if (typeof d.source?.url === 'string' && d.source.url.startsWith('https://')) {
+                const a = el('a', 'btn btn-outline btn-sm', `Source: ${d.source.title ?? 'source'}`) as HTMLAnchorElement;
+                a.href = d.source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                links.append(a);
+              }
+              if (typeof d.applicationUrl === 'string' && d.applicationUrl.startsWith('https://')) {
+                const a = el('a', 'btn btn-primary btn-sm', 'Original Apply link ↗') as HTMLAnchorElement;
+                a.href = d.applicationUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                links.append(a);
+              }
+              if (d.deadline && d.deadline < today()) links.append(el('span', 'adm-chip is-bad', 'Deadline passed'));
+              if (d.reviewDueAt && d.reviewDueAt < today()) links.append(el('span', 'adm-chip is-warn', 'Review overdue'));
+              body.append(links);
+            }
+            const rejectBtn = el('button', 'btn btn-outline btn-sm', 'Reject') as HTMLButtonElement;
+            rejectBtn.type = 'button';
+            rejectBtn.addEventListener('click', () => rejectBatchJob(batch.id, entry.id, batchJobTitle(entry)));
+            body.append(rejectBtn);
+            card.append(body);
+            group.append(card);
+          }
+          wrap.append(group);
+        }
+        const empty = $('adm-batches-empty');
+        if (empty) empty.hidden = batchesData.length > 0;
+        updateApproveButton();
+      }
+
+      function collectSelections(): { selections: { batchId: string; jobIds: string[] }[]; skipped: string[] } {
+        const selections: { batchId: string; jobIds: string[] }[] = [];
+        const skipped: string[] = [];
+        for (const batch of batchesData) {
+          const ids: string[] = [];
+          for (const entry of batch.jobs ?? []) {
+            const box = document.querySelector<HTMLInputElement>(`[data-approve-check][data-batch="${CSS.escape(batch.id)}"][data-job="${CSS.escape(entry.id)}"]`);
+            if (box?.checked) ids.push(entry.id);
+            else skipped.push(`${batchJobTitle(entry)} (${entry.id})`);
+          }
+          if (ids.length > 0) selections.push({ batchId: batch.id, jobIds: ids });
+        }
+        return { selections, skipped };
+      }
+
+      function fillDialogList(id: string, lines: string[]): void {
+        const list = $(id);
+        if (!list) return;
+        list.innerHTML = '';
+        if (lines.length === 0) list.append(el('li', 'adm-note', 'None'));
+        for (const line of lines) list.append(el('li', undefined, line));
+      }
+
+      async function doApprovePublish(selections: { batchId: string; jobIds: string[] }[]): Promise<void> {
+        const btn = $('adm-approve-all') as HTMLButtonElement | null;
+        if (btn) btn.disabled = true;
+        try {
+          const res = await apiCall('batches', { method: 'POST', body: JSON.stringify({ action: 'approve', selections }) });
+          showErrors($('adm-approve-errors'), []);
+          const link = res.commitUrl ? ` Commit: ${res.commitUrl}` : '';
+          toast(`Published ${res.count ?? ''} jobs in one commit.${link} The site goes live after the Vercel rebuild (~1 minute).`);
+          await loadAll();
+        } catch (error: any) {
+          const errs = Array.isArray(error?.payload?.errors)
+            ? error.payload.errors.map((e: any) => ({ field: e.id ?? e.batchId ?? 'batch', message: `${e.field}: ${e.message}` }))
+            : describeError(error);
+          showErrors($('adm-approve-errors'), errs);
+        } finally {
+          updateApproveButton();
+        }
+      }
+
+      async function rejectBatchJob(batchId: string, jobId: string, title: string): Promise<void> {
+        if (!window.confirm(`Reject "${title}" (${jobId})?\n\nIts draft will be deleted and it will never be published from this batch.`)) return;
+        try {
+          await apiCall('batches', { method: 'POST', body: JSON.stringify({ action: 'reject', batchId, jobIds: [jobId] }) });
+          toast('Rejected and removed from the batch. It was never published.');
+          await loadAll();
+        } catch (error) {
+          showErrors($('adm-approve-errors'), describeError(error));
+        }
+      }
+
+      /* ------------------------------------------------------- batch import */
+      function existingEntriesForDupCheck(): any[] {
+        const out: any[] = jobs.map((j) => ({
+          id: j.id,
+          applicationUrl: j.data.applicationUrl,
+          titleEn: j.data.title?.en,
+          employerName: j.data.employerName,
+        }));
+        const known = new Set(out.map((e) => e.id));
+        for (const batch of batchesData) {
+          for (const entry of batch.jobs ?? []) {
+            if (known.has(entry.id)) continue;
+            known.add(entry.id);
+            out.push({
+              id: entry.id,
+              applicationUrl: entry.data?.applicationUrl,
+              titleEn: entry.data?.title?.en,
+              employerName: entry.data?.employerName,
+            });
+          }
+        }
+        return out;
+      }
+
+      function previewImport(): void {
+        pendingImport = null;
+        const saveBtn = $('imp-save') as HTMLButtonElement | null;
+        if (saveBtn) saveBtn.disabled = true;
+        const list = $('imp-preview-list');
+        if (list) list.innerHTML = '';
+        let parsed: any;
+        try {
+          parsed = parseBatchImport((area('imp-text')?.value ?? '').trim());
+        } catch {
+          showErrors($('imp-errors'), [{ field: 'json', message: 'JSON could not be parsed. Check for trailing commas or incomplete paste/file.' }]);
+          return;
+        }
+        const t = today();
+        const titleInput = (input('imp-title')?.value ?? '').trim();
+        const title = titleInput || String(parsed.title ?? '').trim();
+        const batchIdInput = (input('imp-id')?.value ?? '').trim().toLowerCase();
+        const batchId = batchIdInput || (parsed.batchId ? String(parsed.batchId).trim().toLowerCase() : slugifyBatchId(title, t));
+        const batchTitle = title || batchId;
+        const errors: { field: string; message: string }[] = [];
+        if (!JOB_ID_RE.test(batchId)) errors.push({ field: 'batchId', message: `Invalid batch id "${batchId}"` });
+        if (!Array.isArray(parsed.entries) || parsed.entries.length === 0) errors.push({ field: 'jobs', message: 'No jobs found in the JSON' });
+
+        const prepared = prepareBatchJobs(parsed.entries ?? [], registries as any, t);
+        const allErrors = [
+          ...errors,
+          ...prepared.errors.map((e: any) => ({ field: `${e.id ?? `job ${e.index + 1}`}`, message: `${e.field}: ${e.message}` })),
+          ...findBatchDuplicates(prepared.jobs, existingEntriesForDupCheck()).map((e: any) => ({ field: `${e.id ?? `job ${e.index + 1}`}`, message: `${e.field}: ${e.message}` })),
+        ];
+        showErrors($('imp-errors'), allErrors);
+
+        if (list) {
+          for (const { id, job } of prepared.jobs) {
+            const card = el('div', 'adm-batch-job');
+            const body = el('div', 'adm-batch-job-body');
+            body.append(el('p', 'adm-job-title', `${job.title?.en ?? id}`));
+            body.append(el('p', 'adm-job-sub', `${id} · ${job.employerName ?? ''} · ${countryName(job.country ?? '')} · Level ${job.verification ?? '?'}`));
+            card.append(body);
+            list.append(card);
+          }
+        }
+        if (allErrors.length === 0 && prepared.jobs.length > 0) {
+          pendingImport = { batchId, title: batchTitle, jobs: prepared.jobs };
+          if (saveBtn) saveBtn.disabled = false;
+          toast(`Preview clean: ${prepared.jobs.length} jobs ready to save as pending batch "${batchTitle}".`);
+        }
+      }
+
+      async function saveImport(): Promise<void> {
+        if (!pendingImport) return;
+        const btn = $('imp-save') as HTMLButtonElement | null;
+        if (btn) btn.disabled = true;
+        try {
+          const res = await apiCall('batches', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'import', batchId: pendingImport.batchId, title: pendingImport.title, jobs: pendingImport.jobs }),
+          });
+          const link = res.commitUrl ? ` Commit: ${res.commitUrl}` : '';
+          toast(`Saved pending batch "${pendingImport.title}" (${res.count ?? ''} drafts).${link} Now tick jobs above and publish when ready.`);
+          pendingImport = null;
+          const txt = area('imp-text'); if (txt) txt.value = '';
+          const f = input('imp-file'); if (f) f.value = '';
+          const pl = $('imp-preview-list'); if (pl) pl.innerHTML = '';
+          showErrors($('imp-errors'), []);
+          await loadAll();
+          document.getElementById('adm-tab-approve')?.scrollIntoView({ behavior: 'smooth' });
+        } catch (error: any) {
+          const errs = Array.isArray(error?.payload?.errors)
+            ? error.payload.errors.map((e: any) => ({ field: e.id ?? e.batchId ?? 'batch', message: `${e.field}: ${e.message}` }))
+            : describeError(error);
+          showErrors($('imp-errors'), errs);
+          if (btn) btn.disabled = false;
         }
       }
 
@@ -1345,12 +1654,49 @@ import { SITE_URL } from '../data/site';
         });
         const doSignOut = async () => {
           jobs = [];
+          batchesData = [];
           try { await controller?.signOut(); } catch { /* state handled below */ }
           showOnly('adm-login');
         };
         $('adm-signout')?.addEventListener('click', doSignOut);
         $('adm-denied-signout')?.addEventListener('click', doSignOut);
         $('adm-new')?.addEventListener('click', () => openForm());
+        $('adm-approve-all')?.addEventListener('click', () => {
+          const { selections, skipped } = collectSelections();
+          const total = selections.reduce((n, s) => n + s.jobIds.length, 0);
+          if (total === 0) return;
+          const publishing: string[] = [];
+          for (const sel of selections) {
+            const batch = batchesData.find((b) => b.id === sel.batchId);
+            for (const id of sel.jobIds) {
+              const entry = (batch?.jobs ?? []).find((j: any) => j.id === id);
+              publishing.push(`${batchJobTitle(entry)} (${id})`);
+            }
+          }
+          const summary = $('adm-dialog-summary');
+          if (summary) summary.textContent = `${total} job(s) will be published now in one commit. Untick any job first if you want to keep it pending.`;
+          fillDialogList('adm-dialog-publish', publishing);
+          fillDialogList('adm-dialog-skip', skipped);
+          const dialog = $('adm-approve-dialog') as HTMLDialogElement | null;
+          dialog?.showModal();
+        });
+        $('adm-dialog-cancel')?.addEventListener('click', () => {
+          ($('adm-approve-dialog') as HTMLDialogElement | null)?.close();
+        });
+        $('adm-dialog-confirm')?.addEventListener('click', () => {
+          ($('adm-approve-dialog') as HTMLDialogElement | null)?.close();
+          const { selections } = collectSelections();
+          void doApprovePublish(selections);
+        });
+        $('imp-preview')?.addEventListener('click', previewImport);
+        $('imp-save')?.addEventListener('click', () => { void saveImport(); });
+        input('imp-file')?.addEventListener('change', async () => {
+          const file = input('imp-file')?.files?.[0];
+          if (!file) return;
+          const text = await file.text();
+          const txt = area('imp-text');
+          if (txt) txt.value = text;
+        });
         $('adm-cancel-form')?.addEventListener('click', () => {
           const section = $('adm-jobform-section');
           if (section) section.hidden = true;
@@ -1468,6 +1814,20 @@ import { SITE_URL } from '../data/site';
   }
   .adm-list { line-height: 1.8; }
   .adm-foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 16px 20px; }
+  .adm-approve-btn { width: 100%; min-height: 56px; font-size: 1.05rem; font-weight: 750; margin: 6px 0 16px; }
+  .adm-batch { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; background: var(--surface-sunken, var(--surface)); }
+  .adm-batch-head h3 { margin: 0 0 2px; }
+  .adm-batch-job { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--line); padding: 10px 0; }
+  .adm-batch-job:first-of-type { border-top: 0; }
+  .adm-approve-check { width: 26px; height: 26px; flex: 0 0 auto; margin-top: 2px; accent-color: var(--d2-blue); }
+  .adm-batch-job-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .adm-batch-job-body p { margin: 0; }
+  .adm-batch-job-body .btn { align-self: flex-start; min-height: 42px; }
+  .adm-import-title { margin: 22px 0 10px; }
+  .adm-dialog { border: 1px solid var(--line-strong, var(--line)); border-radius: 16px; padding: 20px; max-width: min(560px, 92vw); background: var(--surface); color: var(--ink); }
+  .adm-dialog::backdrop { background: rgba(8, 43, 80, 0.55); }
+  .adm-dialog h2 { margin-top: 0; }
+  .adm-dialog-list { line-height: 1.7; padding-left: 20px; }
   @media (max-width: 560px) {
     .adm-main { padding: 14px 10px 48px; }
     .adm-panel, .adm-card, .adm-section { padding: 14px; }
