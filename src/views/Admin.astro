@@ -130,23 +130,22 @@ import { SITE_URL } from '../data/site';
         <p class="adm-alert" id="adm-data-warnings" role="alert" hidden></p>
 
         <section class="adm-section adm-approve" id="adm-tab-approve" aria-labelledby="adm-approve-title">
-          <h2 id="adm-approve-title">Approve jobs <span class="adm-bn-sub">Job approve — ব্যাচ পাবলিশ</span></h2>
+          <h2 id="adm-approve-title">Approve করুন — নতুন চাকরি পাবলিশ করুন</h2>
           <p class="adm-note">
-            Pending batch jobs below are unpublished drafts — they are not on the public site.
-            Tick the jobs to publish (all are ticked by default), tap the big button, and confirm:
-            every ticked job publishes together in <strong>one</strong> commit. Untick or reject any job to keep it out.
-            <span class="adm-bn-sub">টিক দেওয়া সব চাকরি একসাথে পাবলিশ হবে।</span>
+            নিচের চাকরিগুলোতে টিক দেওয়া আছে। যেটা পাবলিশ করতে চান না, তার টিক সরিয়ে দিন
+            অথবা «বাদ দিন» বোতাম চাপুন। তারপর বড় বোতামে চাপ দিয়ে নিশ্চিত করুন।
+          </p>
+          <ul class="adm-errors" id="adm-approve-errors" role="alert" hidden></ul>
+          <div id="adm-batches"></div>
+          <p class="adm-empty" id="adm-batches-empty" hidden>
+            এখন কোনো pending batch নেই। Muse নতুন batch দিলে এখানে দেখা যাবে।
           </p>
           <button class="btn btn-accent adm-approve-btn" type="button" id="adm-approve-all" disabled>
             সব Approve করে Publish করো (0টা)
           </button>
-          <ul class="adm-errors" id="adm-approve-errors" role="alert" hidden></ul>
-          <div id="adm-batches"></div>
-          <p class="adm-empty" id="adm-batches-empty" hidden>
-            No pending batch. Paste or choose a JSON batch below to add one.
-            <span class="adm-bn-sub">কোনো pending ব্যাচ নেই।</span>
-          </p>
 
+          <details class="adm-advanced">
+            <summary>Advanced / Muse-এর জন্য</summary>
           <h3 class="adm-import-title">Import a batch · ব্যাচ ইমপোর্ট</h3>
           <div class="adm-fields">
             <label>Batch title <input class="adm-input" id="imp-title" placeholder="e.g. Canada welder batch" /></label>
@@ -169,17 +168,18 @@ import { SITE_URL } from '../data/site';
           </div>
           <ul class="adm-errors" id="imp-errors" role="alert" hidden></ul>
           <div id="imp-preview-list"></div>
+          </details>
 
           <dialog id="adm-approve-dialog" class="adm-dialog" aria-labelledby="adm-dialog-title">
-            <h2 id="adm-dialog-title">Confirm publish</h2>
+            <h2 id="adm-dialog-title">পাবলিশ নিশ্চিত করুন</h2>
             <p id="adm-dialog-summary"></p>
-            <h3>Will publish</h3>
+            <h3>পাবলিশ হবে</h3>
             <ul id="adm-dialog-publish" class="adm-dialog-list"></ul>
-            <h3>Will NOT publish (stays pending)</h3>
+            <h3>পাবলিশ হবে না — পরে অপেক্ষায় থাকবে</h3>
             <ul id="adm-dialog-skip" class="adm-dialog-list"></ul>
             <div class="adm-form-actions">
-              <button class="btn btn-accent" type="button" id="adm-dialog-confirm">Publish now · এখনই পাবলিশ করো</button>
-              <button class="btn btn-outline" type="button" id="adm-dialog-cancel">Cancel · বাতিল</button>
+              <button class="btn btn-accent" type="button" id="adm-dialog-confirm">হ্যাঁ, পাবলিশ করো</button>
+              <button class="btn btn-outline" type="button" id="adm-dialog-cancel">বাতিল</button>
             </div>
           </dialog>
         </section>
@@ -833,18 +833,21 @@ import { SITE_URL } from '../data/site';
 
       /* --------------------------------------------------- batch approve */
       const salaryText = (d: any): string => {
-        if (d?.salaryMin === undefined || d?.salaryMin === null) return 'Salary not stated';
+        if (d?.salaryMin === undefined || d?.salaryMin === null) return 'বেতন লেখা নেই';
         const cur = d.currency ?? '';
         const range = d.salaryMax !== undefined && d.salaryMax !== d.salaryMin ? `${d.salaryMin}–${d.salaryMax}` : `${d.salaryMin}`;
         return `${cur} ${range} / ${d.salaryPeriod ?? 'month'}`.trim();
       };
       const caveatText = (d: any): string => {
         const parts: string[] = [];
-        if (d?.internationalApplicants === 'restricted') parts.push(d.restrictionNote?.en ? `Restricted: ${d.restrictionNote.en}` : 'Restricted for international applicants');
-        else if (d?.internationalApplicants === 'open') parts.push('Open to international applicants (per source)');
-        else parts.push('International eligibility not stated');
-        if (d?.visaSupport === 'employer-assisted') parts.push('Employer visa assistance stated');
-        if (d?.bangladeshEligible === 'yes') parts.push('Bangladesh-eligible stated');
+        if (d?.internationalApplicants === 'restricted') {
+          const note = d.restrictionNote?.bn ?? d.restrictionNote?.en;
+          parts.push(note ? `শুধু নির্দিষ্ট জনের জন্য: ${note}` : 'শুধু নির্দিষ্ট জনের জন্য');
+        }
+        else if (d?.internationalApplicants === 'open') parts.push('বিদেশি আবেদনকারী নিতে পারে বলে সোর্সে লেখা আছে');
+        else parts.push('বিদেশি আবেদনকারীর কথা সোর্সে লেখা নেই');
+        if (d?.visaSupport === 'employer-assisted') parts.push('ভিসায় সাহায্যের কথা সোর্সে লেখা আছে');
+        if (d?.bangladeshEligible === 'yes') parts.push('বাংলাদেশি আবেদনকারী আবেদন করতে পারবে বলে সোর্সে লেখা আছে');
         return parts.join(' · ');
       };
 
@@ -868,7 +871,7 @@ import { SITE_URL } from '../data/site';
           const group = el('div', 'adm-batch');
           const head = el('div', 'adm-batch-head');
           head.append(el('h3', 'adm-batch-title', `${batch.title ?? batch.id}`));
-          head.append(el('p', 'adm-job-sub', `${batch.id} · submitted ${batch.submittedAt ?? ''} · ${batch.jobs?.length ?? 0} jobs`));
+          head.append(el('p', 'adm-job-sub', `তারিখ: ${batch.submittedAt ?? ''} · ${batch.jobs?.length ?? 0}টা চাকরি`));
           group.append(head);
           for (const entry of batch.jobs ?? []) {
             const d = entry.data ?? {};
@@ -887,27 +890,27 @@ import { SITE_URL } from '../data/site';
             const body = el('div', 'adm-batch-job-body');
             body.append(el('p', 'adm-job-title', `${d.title?.en ?? entry.id}${d.title?.bn ? ` · ${d.title.bn}` : ''}`));
             if (entry.missing) {
-              body.append(el('p', 'adm-job-sub', 'File missing or unreadable — reject this job or check the repo.'));
+              body.append(el('p', 'adm-job-sub', 'এই চাকরির তথ্য পড়া যাচ্ছে না।'));
             } else {
-              body.append(el('p', 'adm-job-sub', `${d.employerName ?? ''} · ${countryName(d.country ?? '')} · ${sectorName(d.sector ?? '')}`));
-              body.append(el('p', 'adm-job-sub', `Deadline: ${d.deadline ?? 'not stated'} · Salary: ${salaryText(d)} · Level ${d.verification ?? '?'}`));
+              body.append(el('p', 'adm-job-sub', `${d.employerName ?? ''} · দেশ: ${countryName(d.country ?? '')} · ${sectorName(d.sector ?? '')}`));
+              body.append(el('p', 'adm-job-sub', `শেষ তারিখ: ${d.deadline ?? 'লেখা নেই'} · বেতন: ${salaryText(d)} · যাচাই: ${d.verification ?? '?'}`));
               body.append(el('p', 'adm-job-sub', caveatText(d)));
               const links = el('div', 'adm-job-actions');
               if (typeof d.source?.url === 'string' && d.source.url.startsWith('https://')) {
-                const a = el('a', 'btn btn-outline btn-sm', `Source: ${d.source.title ?? 'source'}`) as HTMLAnchorElement;
+                const a = el('a', 'btn btn-outline btn-sm', `আসল বিজ্ঞপ্তি: ${d.source.title ?? 'সোর্স'}`) as HTMLAnchorElement;
                 a.href = d.source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
                 links.append(a);
               }
               if (typeof d.applicationUrl === 'string' && d.applicationUrl.startsWith('https://')) {
-                const a = el('a', 'btn btn-primary btn-sm', 'Original Apply link ↗') as HTMLAnchorElement;
+                const a = el('a', 'btn btn-primary btn-sm', 'আবেদনের লিংক ↗') as HTMLAnchorElement;
                 a.href = d.applicationUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
                 links.append(a);
               }
-              if (d.deadline && d.deadline < today()) links.append(el('span', 'adm-chip is-bad', 'Deadline passed'));
-              if (d.reviewDueAt && d.reviewDueAt < today()) links.append(el('span', 'adm-chip is-warn', 'Review overdue'));
+              if (d.deadline && d.deadline < today()) links.append(el('span', 'adm-chip is-bad', 'মেয়াদ শেষ হয়ে গেছে'));
+              if (d.reviewDueAt && d.reviewDueAt < today()) links.append(el('span', 'adm-chip is-warn', 'আবার যাচাই করতে হবে'));
               body.append(links);
             }
-            const rejectBtn = el('button', 'btn btn-outline btn-sm', 'Reject') as HTMLButtonElement;
+            const rejectBtn = el('button', 'btn btn-outline btn-sm', 'বাদ দিন') as HTMLButtonElement;
             rejectBtn.type = 'button';
             rejectBtn.addEventListener('click', () => rejectBatchJob(batch.id, entry.id, batchJobTitle(entry)));
             body.append(rejectBtn);
@@ -929,7 +932,7 @@ import { SITE_URL } from '../data/site';
           for (const entry of batch.jobs ?? []) {
             const box = document.querySelector<HTMLInputElement>(`[data-approve-check][data-batch="${CSS.escape(batch.id)}"][data-job="${CSS.escape(entry.id)}"]`);
             if (box?.checked) ids.push(entry.id);
-            else skipped.push(`${batchJobTitle(entry)} (${entry.id})`);
+            else skipped.push(batchJobTitle(entry));
           }
           if (ids.length > 0) selections.push({ batchId: batch.id, jobIds: ids });
         }
@@ -950,8 +953,8 @@ import { SITE_URL } from '../data/site';
         try {
           const res = await apiCall('batches', { method: 'POST', body: JSON.stringify({ action: 'approve', selections }) });
           showErrors($('adm-approve-errors'), []);
-          const link = res.commitUrl ? ` Commit: ${res.commitUrl}` : '';
-          toast(`Published ${res.count ?? ''} jobs in one commit.${link} The site goes live after the Vercel rebuild (~1 minute).`);
+          const link = res.commitUrl ? ` ${res.commitUrl}` : '';
+          toast(`হয়ে গেছে! ${res.count ?? ''}টা চাকরি পাবলিশ করা হয়েছে। এক মিনিটের মধ্যে ওয়েবসাইটে দেখা যাবে।${link}`);
           await loadAll();
         } catch (error: any) {
           const errs = Array.isArray(error?.payload?.errors)
@@ -964,10 +967,10 @@ import { SITE_URL } from '../data/site';
       }
 
       async function rejectBatchJob(batchId: string, jobId: string, title: string): Promise<void> {
-        if (!window.confirm(`Reject "${title}" (${jobId})?\n\nIts draft will be deleted and it will never be published from this batch.`)) return;
+        if (!window.confirm(`বাদ দেবেন? "${title}" আর পাবলিশ হবে না।`)) return;
         try {
           await apiCall('batches', { method: 'POST', body: JSON.stringify({ action: 'reject', batchId, jobIds: [jobId] }) });
-          toast('Rejected and removed from the batch. It was never published.');
+          toast('বাদ দেওয়া হয়েছে। এই চাকরি পাবলিশ হয়নি।');
           await loadAll();
         } catch (error) {
           showErrors($('adm-approve-errors'), describeError(error));
@@ -1042,7 +1045,7 @@ import { SITE_URL } from '../data/site';
         if (allErrors.length === 0 && prepared.jobs.length > 0) {
           pendingImport = { batchId, title: batchTitle, jobs: prepared.jobs };
           if (saveBtn) saveBtn.disabled = false;
-          toast(`Preview clean: ${prepared.jobs.length} jobs ready to save as pending batch "${batchTitle}".`);
+          toast(`সব ঠিক আছে। ${prepared.jobs.length}টা চাকরি সেভ করা যাবে।`);
         }
       }
 
@@ -1055,8 +1058,8 @@ import { SITE_URL } from '../data/site';
             method: 'POST',
             body: JSON.stringify({ action: 'import', batchId: pendingImport.batchId, title: pendingImport.title, jobs: pendingImport.jobs }),
           });
-          const link = res.commitUrl ? ` Commit: ${res.commitUrl}` : '';
-          toast(`Saved pending batch "${pendingImport.title}" (${res.count ?? ''} drafts).${link} Now tick jobs above and publish when ready.`);
+          const link = res.commitUrl ? ` ${res.commitUrl}` : '';
+          toast(`সেভ করা হয়েছে (${res.count ?? ''}টা চাকরি)। এখন উপরের তালিকা থেকে Approve করুন।${link}`);
           pendingImport = null;
           const txt = area('imp-text'); if (txt) txt.value = '';
           const f = input('imp-file'); if (f) f.value = '';
@@ -1670,11 +1673,11 @@ import { SITE_URL } from '../data/site';
             const batch = batchesData.find((b) => b.id === sel.batchId);
             for (const id of sel.jobIds) {
               const entry = (batch?.jobs ?? []).find((j: any) => j.id === id);
-              publishing.push(`${batchJobTitle(entry)} (${id})`);
+              publishing.push(batchJobTitle(entry));
             }
           }
           const summary = $('adm-dialog-summary');
-          if (summary) summary.textContent = `${total} job(s) will be published now in one commit. Untick any job first if you want to keep it pending.`;
+          if (summary) summary.textContent = `${total}টা চাকরি এখনই পাবলিশ হবে।`;
           fillDialogList('adm-dialog-publish', publishing);
           fillDialogList('adm-dialog-skip', skipped);
           const dialog = $('adm-approve-dialog') as HTMLDialogElement | null;
@@ -1823,7 +1826,9 @@ import { SITE_URL } from '../data/site';
   .adm-batch-job-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .adm-batch-job-body p { margin: 0; }
   .adm-batch-job-body .btn { align-self: flex-start; min-height: 42px; }
-  .adm-import-title { margin: 22px 0 10px; }
+  .adm-import-title { margin: 14px 0 10px; }
+  .adm-advanced { border: 1px solid var(--line); border-radius: 14px; padding: 6px 14px 14px; margin-top: 18px; background: var(--surface-sunken, var(--surface)); }
+  .adm-advanced summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--muted); }
   .adm-dialog { border: 1px solid var(--line-strong, var(--line)); border-radius: 16px; padding: 20px; max-width: min(560px, 92vw); background: var(--surface); color: var(--ink); }
   .adm-dialog::backdrop { background: rgba(8, 43, 80, 0.55); }
   .adm-dialog h2 { margin-top: 0; }
