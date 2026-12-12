@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -65,7 +65,7 @@ sources:
     claims: "Active H-2A order, 3 workers, wage, season dates and experience requirement."
 lastVerifiedAt: 2026-12-12
 reviewDueAt: 2026-12-19
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-12
 lastUpdatedAt: 2026-12-12
 sponsored: false
