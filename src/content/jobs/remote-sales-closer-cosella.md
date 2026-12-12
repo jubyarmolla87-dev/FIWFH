@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -65,7 +65,7 @@ sources:
     claims: "Worldwide remote eligibility, commission terms, US hours and senior experience requirement."
 lastVerifiedAt: 2026-12-12
 reviewDueAt: 2026-12-19
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-12
 lastUpdatedAt: 2026-12-12
 sponsored: false

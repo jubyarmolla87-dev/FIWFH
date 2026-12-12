@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -63,7 +63,7 @@ sources:
     claims: "Three doctoral positions, eligibility criteria, mobility clause and submission deadline."
 lastVerifiedAt: 2026-12-12
 reviewDueAt: 2026-12-19
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-12
 lastUpdatedAt: 2026-12-12
 sponsored: false
