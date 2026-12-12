@@ -1,3 +1,52 @@
 {
-  "batches": []
+  "batches": [
+    {
+      "id": "first-batch-remaining-10-2026-12-12",
+      "title": "প্রথম batch — বাকি ১০টা job (১২ ডিসেম্বর ২০২৬)",
+      "submittedAt": "2026-12-12",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "germany-phd-train-fast-tu-dortmund",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "finland-postdoctoral-researcher-university-of-turku",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "remote-paid-media-specialist-noventra",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "uae-electrician-watt-electromechanical",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "uae-hotel-cleanliness-expert-sheraton-the-walk",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "qatar-barista-ritz-carlton-doha",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "singapore-software-engineer-quori",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "remote-android-engineer-sme-careers",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "remote-sales-rep-sellfire",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "remote-sales-closer-cosella",
+          "submittedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
 }
