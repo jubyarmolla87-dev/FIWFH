@@ -19,6 +19,62 @@
         "remote-sales-closer-cosella"
       ],
       "approvedAt": "2026-12-12"
+    },
+    {
+      "id": "evening-batch-2026-12-12",
+      "title": "সন্ধ্যার batch — ১২টা job (১২ ডিসেম্বর ২০২৬)",
+      "submittedAt": "2026-12-12",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "canada-cook-olberta-didsbury",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "canada-kitchen-helper-boston-pizza-saskatoon",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "canada-construction-electrician-vancan-aldergrove",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "united-states-citrus-workers-fresh-harvest",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "germany-platform-engineer-augustus-berlin",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "germany-security-architect-anthropic-munich",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "netherlands-phd-edge-ai-tu-eindhoven",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "belgium-phd-intellase-ku-leuven-dc14",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "uae-waiter-waitress-sofitel-dubai-downtown",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "qatar-assistant-housekeeping-manager-element-west-bay",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "remote-senior-platform-engineer-finn",
+          "submittedAt": "2026-12-12"
+        },
+        {
+          "id": "remote-support-specialist-tensorpass",
+          "submittedAt": "2026-12-12"
+        }
+      ]
     }
   ]
 }
