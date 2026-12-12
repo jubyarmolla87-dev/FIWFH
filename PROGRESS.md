@@ -1,7 +1,6 @@
 # PROGRESS — Batch 33 (admin one-click batch approve/publish) — IN PROGRESS
 
-**Status:** IN PROGRESS (started 2026-12-12) · this entry is the resume
-record; update it with gates/commit/live proof when done.
+**Status:** COMPLETE and deployed (2026-12-12) · code commit `f2195d2`
 
 ## Task
 
@@ -54,14 +53,33 @@ jobs publish in **exactly one GitHub commit** (Git Data API), or none do.
    no-partial-on-failure. Then check/test/build/check:links/a11y, mobile
    smoke, commit+push, live-verify the Approve section.
 
+## Result (2026-12-12)
+
+- `src/lib/admin/batch.mjs` (intake/manifest/duplicates), `validateJobForPublish`
+  in `job-validation.mjs`, `commitFiles` (Git Data API, CAS ref update) in
+  `api/_lib/github.mjs`, batch routes in `handler.mjs`, Approve + import UI in
+  `Admin.astro`, initial `src/data/pending-batches.json`, docs in
+  `docs/ADMIN_PANEL_SETUP.md` + AGENTS.md.
+- Gates: `check` 170 files 0 errors · `npm test` **303/303** (283 + 20 batch) ·
+  `build` **582 pages** · `check:links` 582 HTML / 140,151 links, 0 problems ·
+  `qa:a11y` 0 findings. Mobile smoke at 390px: Approve section renders, big
+  button 340×66px, no horizontal overflow, no console errors.
+- Deploy proof: `f2195d2` pushed; live `/admin/` (secondary host) contains the
+  Approve section; unauthenticated `GET ?resource=batches` → 401;
+  `qa:live` **37/37** against the secondary host. Primary-host `qa:live` still
+  blocked only by the Batch 32 DNS item (NXDOMAIN, owner registrar step).
+- No real/demo job was published by this work; tests use fakes. The first real
+  batch's remaining jobs were not touched — import them via the panel's
+  JSON/file import when ready.
+
 ## Remaining
 
-- [ ] `batch.mjs` + publish-readiness validation
-- [ ] GitHub `commitFiles` (one-commit) in `api/_lib/github.mjs`
-- [ ] Batch routes in handler (import / list / approve / reject)
-- [ ] Approve UI + import UI in `Admin.astro`
-- [ ] `tests/admin-batch.test.mjs`
-- [ ] Gates, mobile smoke, commit/push, live verification, this entry updated
+- [x] `batch.mjs` + publish-readiness validation
+- [x] GitHub `commitFiles` (one-commit) in `api/_lib/github.mjs`
+- [x] Batch routes in handler (import / list / approve / reject)
+- [x] Approve UI + import UI in `Admin.astro`
+- [x] `tests/admin-batch.test.mjs`
+- [x] Gates, mobile smoke, commit/push, live verification, this entry updated
 
 ---
 
