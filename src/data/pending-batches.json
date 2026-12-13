@@ -110,57 +110,23 @@
       "id": "batch-2026-12-13-malaysia",
       "title": "মালয়েশিয়া batch — ১২টি job (১৩ ডিসেম্বর ২০২৬)",
       "submittedAt": "2026-12-13",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "malaysia-software-engineer-dotnet-snappymob",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-production-operator-smiths-detection",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-senior-manufacturing-technician-comet-penang",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-welder-celestica-johor-bahru",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-construction-foreign-worker-mlt-sungai-buloh",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-site-supervisor-gamuda",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-waiter-waitress-mandarin-oriental-kuala-lumpur",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-chef-de-partie-courtyard-marriott-subang",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-pastry-chef-marriott",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-hotel-cleanliness-expert-laundry-marriott-kuala-lumpur",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-warehouse-assistant-dhl-johor",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "malaysia-sales-associate-crocs-kota-bharu",
-          "submittedAt": "2026-12-13"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "malaysia-software-engineer-dotnet-snappymob",
+        "malaysia-production-operator-smiths-detection",
+        "malaysia-senior-manufacturing-technician-comet-penang",
+        "malaysia-welder-celestica-johor-bahru",
+        "malaysia-construction-foreign-worker-mlt-sungai-buloh",
+        "malaysia-site-supervisor-gamuda",
+        "malaysia-waiter-waitress-mandarin-oriental-kuala-lumpur",
+        "malaysia-chef-de-partie-courtyard-marriott-subang",
+        "malaysia-pastry-chef-marriott",
+        "malaysia-hotel-cleanliness-expert-laundry-marriott-kuala-lumpur",
+        "malaysia-warehouse-assistant-dhl-johor",
+        "malaysia-sales-associate-crocs-kota-bharu"
+      ],
+      "approvedAt": "2026-12-13"
     }
   ]
 }
