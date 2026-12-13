@@ -68,49 +68,21 @@
       "id": "batch-2026-12-13-morning",
       "title": "সকালের batch — ১০টা job (১৩ ডিসেম্বর ২০২৬)",
       "submittedAt": "2026-12-13",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "canada-carpenter-helper-gmk-framing-surrey",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "canada-welder-gn-borg-brampton",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "canada-carpenter-save-on-top-drywall-surrey",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "united-states-farmworkers-double-a-harvesting",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "united-states-vegetable-harvest-fresh-harvest-holtville",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "germany-front-end-engineer-superhuman-berlin",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "netherlands-phd-nanomedicines-university-of-groningen",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "denmark-phd-fellowships-university-of-copenhagen",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "singapore-room-attendant-holiday-inn-express-clarke-quay",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "remote-sql-engineer-sme-careers",
-          "submittedAt": "2026-12-13"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "canada-carpenter-helper-gmk-framing-surrey",
+        "canada-welder-gn-borg-brampton",
+        "canada-carpenter-save-on-top-drywall-surrey",
+        "united-states-farmworkers-double-a-harvesting",
+        "united-states-vegetable-harvest-fresh-harvest-holtville",
+        "germany-front-end-engineer-superhuman-berlin",
+        "netherlands-phd-nanomedicines-university-of-groningen",
+        "denmark-phd-fellowships-university-of-copenhagen",
+        "singapore-room-attendant-holiday-inn-express-clarke-quay",
+        "remote-sql-engineer-sme-careers"
+      ],
+      "approvedAt": "2026-12-13"
     }
   ]
 }

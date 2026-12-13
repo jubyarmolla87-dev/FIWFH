@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -62,7 +62,7 @@ sources:
     claims: "Hotel, location, requirements; no salary, deadline or sponsorship wording on the listing."
 lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-13
 lastUpdatedAt: 2026-12-13
 sponsored: false

@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -70,7 +70,7 @@ sources:
     claims: "Vacancies, deadline, nationality, MSCA mobility, education and start dates; verified against the university's own listing."
 lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-13
 lastUpdatedAt: 2026-12-13
 sponsored: false

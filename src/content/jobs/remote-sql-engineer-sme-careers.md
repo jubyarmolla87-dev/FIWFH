@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -66,7 +66,7 @@ sources:
     claims: "Bangladesh timezone eligibility, 7+ years, C1 English, no-immediate-project wording and deadline."
 lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-13
 lastUpdatedAt: 2026-12-13
 sponsored: false
