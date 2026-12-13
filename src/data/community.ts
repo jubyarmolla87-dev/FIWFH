@@ -228,3 +228,41 @@ export const COMMUNITY_CONFIG_ISSUES = validateCommunityChannels();
 export function communityJoinUrl(channel: CommunityChannel): string | null {
   return isAllowedCommunityUrl(channel.url) ? channel.url : null;
 }
+
+/**
+ * Official Facebook Page (owner-supplied 2026-12-12). This is a public Page,
+ * not a community invite, so it is deliberately NOT part of
+ * COMMUNITY_CHANNELS or the invite allowlist above — it renders as its own
+ * card on the Community page and only through `facebookPageUrlOrNull()`.
+ */
+export const FACEBOOK_PAGE = {
+  url: 'https://www.facebook.com/fiwfhly',
+  nameEn: 'Fiwfhly — Overseas Job News',
+  nameBn: 'Fiwfhly বিদেশে চাকরির খবর',
+  descriptionEn:
+    'Official FIWFH Facebook Page for overseas job news, guide updates and scam warnings.',
+  descriptionBn:
+    'বিদেশে চাকরির খবর, গাইডের আপডেট ও প্রতারণার সতর্কতার জন্য FIWFH-এর অফিসিয়াল Facebook পেজ।',
+  joinLabelEn: 'Open Facebook Page',
+  joinLabelBn: 'Facebook পেজ খুলুন',
+} as const;
+
+/** True only for a real Facebook Page URL (`/<username>` on facebook.com). */
+export function isAllowedFacebookPageUrl(value: string | null): boolean {
+  if (!value) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  const host = parsed.hostname.toLowerCase();
+  if (host !== 'facebook.com' && host !== 'www.facebook.com') return false;
+  return /^\/[A-Za-z0-9.]{5,}$/.test(parsed.pathname);
+}
+
+/** The only URL the Facebook Page button may use. */
+export function facebookPageUrlOrNull(): string | null {
+  return isAllowedFacebookPageUrl(FACEBOOK_PAGE.url) ? FACEBOOK_PAGE.url : null;
+}

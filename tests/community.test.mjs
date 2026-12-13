@@ -16,6 +16,9 @@ import {
   COMMUNITY_CHANNELS,
   ACTIVE_COMMUNITY_CHANNELS,
   isAllowedCommunityUrl,
+  FACEBOOK_PAGE,
+  isAllowedFacebookPageUrl,
+  facebookPageUrlOrNull,
 } from '../src/data/community.ts';
 import { t } from '../src/i18n/ui.ts';
 
@@ -192,6 +195,23 @@ test('no community string claims moderation, vetting or a reply inside the group
       text,
     );
   }
+});
+
+test('the Facebook Page is the owner-supplied fiwfhly page, in both languages', () => {
+  assert.equal(FACEBOOK_PAGE.url, 'https://www.facebook.com/fiwfhly');
+  assert.equal(facebookPageUrlOrNull(), 'https://www.facebook.com/fiwfhly');
+  assert.ok(BENGALI.test(FACEBOOK_PAGE.nameBn));
+  assert.ok(!BENGALI.test(FACEBOOK_PAGE.nameEn));
+  assert.ok(!BENGALI.test(FACEBOOK_PAGE.descriptionEn));
+  assert.ok(BENGALI.test(FACEBOOK_PAGE.descriptionBn));
+  assert.equal(isAllowedFacebookPageUrl('https://www.facebook.com/fiwfhly'), true);
+  assert.equal(isAllowedFacebookPageUrl('https://facebook.com/fiwfhly'), true);
+  for (const url of ['http://www.facebook.com/fiwfhly', 'https://www.facebook.com/', 'https://facebook.com.evil.example/fiwfhly', null]) {
+    assert.equal(isAllowedFacebookPageUrl(url), false, String(url));
+  }
+  // It is a public Page, not an invite channel: the four-channel allowlist is unchanged.
+  assert.deepEqual([...ALLOWED_COMMUNITY_HOSTS].sort(), ['chat.whatsapp.com', 't.me', 'wa.me', 'whatsapp.com']);
+  assert.equal(COMMUNITY_CHANNELS.length, 4);
 });
 
 test('community view has no stale "before the group opens" copy', () => {
