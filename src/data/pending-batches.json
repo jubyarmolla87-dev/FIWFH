@@ -46,57 +46,23 @@
       "id": "batch-2026-12-13",
       "title": "১৩ ডিসেম্বরের batch — ১২টা job (১৩ ডিসেম্বর ২০২৬)",
       "submittedAt": "2026-12-13",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "canada-ethnic-food-cook-cha-baa-thai-halifax",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "canada-kitchen-helper-sushiman-whitehorse",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "canada-cook-freddies-pizza-memramcook",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "united-states-farmworkers-central-arizona-farming",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "united-states-vineyard-worker-redwood-empire",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "uae-waiter-waitress-swissotel-al-ghurair",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "uae-av-technician-sofitel-dubai-the-palm",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "uae-commis-2-ibis-dubai-al-rigga",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "qatar-make-ready-technician-jw-marriott-marquis-doha",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "qatar-bell-host-qatar-airways-al-maha",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "remote-bilingual-analyst-bengali-mercor",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "remote-python-ml-engineer-turing",
-          "submittedAt": "2026-12-13"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "canada-ethnic-food-cook-cha-baa-thai-halifax",
+        "canada-kitchen-helper-sushiman-whitehorse",
+        "canada-cook-freddies-pizza-memramcook",
+        "united-states-farmworkers-central-arizona-farming",
+        "united-states-vineyard-worker-redwood-empire",
+        "uae-waiter-waitress-swissotel-al-ghurair",
+        "uae-av-technician-sofitel-dubai-the-palm",
+        "uae-commis-2-ibis-dubai-al-rigga",
+        "qatar-make-ready-technician-jw-marriott-marquis-doha",
+        "qatar-bell-host-qatar-airways-al-maha",
+        "remote-bilingual-analyst-bengali-mercor",
+        "remote-python-ml-engineer-turing"
+      ],
+      "approvedAt": "2026-12-13"
     }
   ]
 }

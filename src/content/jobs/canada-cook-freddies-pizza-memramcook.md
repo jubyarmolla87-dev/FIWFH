@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -68,7 +68,7 @@ sources:
     claims: "Location, salary, vacancies, experience, eligibility and deadline; employer name cross-checked against matching listing for the same posting/address."
 lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-15
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-13
 lastUpdatedAt: 2026-12-13
 sponsored: false
