@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -62,7 +62,7 @@ sources:
     claims: "Worldwide restriction, experience, full-time remote terms; published 10 December 2026; no salary amount or deadline."
 lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-13
 lastUpdatedAt: 2026-12-13
 sponsored: false

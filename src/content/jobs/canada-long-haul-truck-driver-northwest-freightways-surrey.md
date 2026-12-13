@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -68,7 +68,7 @@ sources:
     claims: "Location, salary, vacancies, experience, eligibility, LMIA requested/under review wording and deadline; employer name cross-checked against matching secondary listing for the same address (Surrey, BC V3V 3Y5), salary, vacancies and closing date."
 lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-13
 lastUpdatedAt: 2026-12-13
 sponsored: false

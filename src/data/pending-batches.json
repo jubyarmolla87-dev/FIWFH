@@ -88,57 +88,23 @@
       "id": "batch-2026-12-13-evening",
       "title": "সন্ধ্যার batch — ১২টা job (১৩ ডিসেম্বর ২০২৬)",
       "submittedAt": "2026-12-13",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "canada-long-haul-truck-driver-northwest-freightways-surrey",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "canada-mechanic-helper-rig-logistics-rosser",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "united-states-houseperson-tojv-omni-atlanta",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "united-states-livestock-farm-worker-ss-ranch-kentucky",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "netherlands-phd-photopharmacology-university-of-groningen",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "portugal-postdoc-mri-neuroscience-champalimaud",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "germany-development-director-crytek-frankfurt",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "uae-waiter-waitress-grand-mercure-dubai-city",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "uae-waiter-waitress-st-regis-downtown-dubai",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "remote-on-page-seo-strategist-limitless-agency",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "remote-sdk-engineer-python-supabase",
-          "submittedAt": "2026-12-13"
-        },
-        {
-          "id": "remote-customer-operations-representative-alpha-staffing",
-          "submittedAt": "2026-12-13"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "canada-long-haul-truck-driver-northwest-freightways-surrey",
+        "canada-mechanic-helper-rig-logistics-rosser",
+        "united-states-houseperson-tojv-omni-atlanta",
+        "united-states-livestock-farm-worker-ss-ranch-kentucky",
+        "netherlands-phd-photopharmacology-university-of-groningen",
+        "portugal-postdoc-mri-neuroscience-champalimaud",
+        "germany-development-director-crytek-frankfurt",
+        "uae-waiter-waitress-grand-mercure-dubai-city",
+        "uae-waiter-waitress-st-regis-downtown-dubai",
+        "remote-on-page-seo-strategist-limitless-agency",
+        "remote-sdk-engineer-python-supabase",
+        "remote-customer-operations-representative-alpha-staffing"
+      ],
+      "approvedAt": "2026-12-13"
     }
   ]
 }
