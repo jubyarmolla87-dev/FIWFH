@@ -1,0 +1,69 @@
+---
+status: "draft"
+verification: "B"
+demo: false
+title:
+  bn: "Technician – Renaissance Johor Bahru (টেকনিশিয়ান)"
+  en: "Technician – Renaissance Johor Bahru"
+originalTitle: "Technician – Renaissance Johor Bahru"
+occupation:
+  bn: "হোটেল maintenance টেকনিশিয়ান"
+  en: "Hotel maintenance technician"
+sector: "hospitality"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Johor Bahru, Johor"
+  en: "Johor Bahru, Johor"
+jobType: "full-time"
+employerName: "Marriott International (Renaissance Johor Bahru)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "High school diploma বা G.E.D. সমমান"
+  en: "High school diploma or G.E.D. equivalent"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+  en: "No related work experience required"
+languages:
+  - code: "en"
+    level: "conversational"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি আবেদন বা work-permit sponsorship-এর কথা বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS (দক্ষ পদের ক্ষেত্রে Employment Pass) লাগে। আগে employer-এর কাছ থেকে sponsorship লিখিতভাবে নিশ্চিত করুন; agent/dalal-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না।"
+  en: "IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS (or Employment Pass for skilled roles) approved before travel. Confirm sponsorship in writing with the employer first; never pay an agent/dalal, and never travel on a visit visa to work."
+sourceKind: "recognized-platform"
+applicationUrl: "https://my.hiredly.com/jobs/jobs-malaysia-marriott-international-job-technician-renaissance-johor-bahru-4"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-14
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
+  en: "No application deadline stated in the listing; verified open on 14 December 2026."
+summary:
+  bn: "Renaissance Johor Bahru (Marriott International) ছোট plumbing, মেরামত ও preventive maintenance-এর জন্য Technician নিচ্ছে। High school diploma/GED লাগবে; সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Renaissance Johor Bahru (Marriott International) is hiring a Technician for minor plumbing, repairs and preventive maintenance. High school diploma/GED; no related experience required. Salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hiredly Malaysia — Technician, Renaissance Johor Bahru (Marriott)"
+    url: "https://my.hiredly.com/jobs/jobs-malaysia-marriott-international-job-technician-renaissance-johor-bahru-4"
+    type: "other"
+    accessedAt: 2026-12-14
+    claims: "Employer, title, location, requirements and eligibility/sponsorship wording as stated in the listing; salary/deadline recorded only where the listing states them."
+lastVerifiedAt: 2026-12-14
+reviewDueAt: 2026-12-21
+ownerApproved: false
+publishedAt: 2026-12-14
+lastUpdatedAt: 2026-12-14
+sponsored: false
+---

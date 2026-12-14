@@ -149,6 +149,62 @@
         "remote-customer-support-agent-autods"
       ],
       "approvedAt": "2026-12-14"
+    },
+    {
+      "id": "batch-2026-12-14-morning",
+      "title": "নতুন batch — ১২টি job (১৪ ডিসেম্বর ২০২৬, সকাল)",
+      "submittedAt": "2026-12-14",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "canada-construction-labourer-helper-cutting-bros-port-carling",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-general-labourer-manufacturing-vossloh-monte-lake",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-laborer-h2b-djgd-gp-texas",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-crew-member-landscaping-h2b-landmark-norcross",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-farmworker-h2a-davis-brothers-winfield",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-technician-renaissance-johor-bahru",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-general-worker-warehouse-assistant-baba-eco-ipoh",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-general-worker-cleaning-packing-ins-tech-selangor",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-warehouse-operator-allnex-melaka",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "europe-discovernet-doctoral-candidates-msca-antwerp",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-waiter-waitress-rixos-the-palm-dubai",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "remote-support-engineer-bonusly-bangladesh",
+          "submittedAt": "2026-12-14"
+        }
+      ]
     }
   ]
 }
