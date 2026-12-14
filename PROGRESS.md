@@ -1,3 +1,24 @@
+# PROGRESS — Batch 36 (job card/detail visual polish)
+
+**Status:** COMPLETE and deployed (2026-12-14) · code commit `a4b3740`
+
+- Visual polish only (no data/schema/logic): bigger 52px section icons with
+  soft tinted gradient backgrounds (each section its own color + matching
+  5px top accent), amber gradient salary pill, green/red gradient deadline
+  pills, prominent flag (34px) + country pill on cards, 20px rounded cards
+  with soft shadows, gentle hover/tap motion (reduced-motion respected),
+  and a green gradient Apply button. Big Bangla type, short sections and
+  the “তথ্য দেওয়া হয়নি” placeholder unchanged; EN mirrors BN.
+- Gates: check 170 files 0 errors · test **304/304** · build **760 pages** ·
+  check:links 760 HTML / 183,833 links, 0 problems · qa:a11y 0 findings.
+  (Salary-count snapshot unchanged at 145/142 on this tree.)
+- Mobile 390px screenshots (BN card list, detail head, deadline+apply):
+  icons 52px, salary/apply gradients computed live in browser, no overflow,
+  no console errors. Live: polished markup confirmed on
+  `https://fiwfhly.cv/bn/jobs/canada-welder-quality-assured-manufacturing/`.
+
+---
+
 # PROGRESS — Batch 35 (job card + detail plain-language redesign)
 
 **Status:** COMPLETE and deployed (2026-12-14) · code commit `8be44fa`
