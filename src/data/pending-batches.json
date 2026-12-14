@@ -192,6 +192,62 @@
         "europe-ideas-doctoral-candidates-msca-spain-poland"
       ],
       "approvedAt": "2026-12-14"
+    },
+    {
+      "id": "batch-2026-12-14-night1",
+      "title": "নতুন batch — ১২টি job (১৪ ডিসেম্বর ২০২৬, রাত ১)",
+      "submittedAt": "2026-12-14",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "malaysia-general-worker-greif-petaling-jaya",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-fb-attendant-conrad-kuala-lumpur",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-colleague-outlet-attendant-rotana-abu-dhabi",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-waiter-waitress-tea-room-rotana-dubai",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-housekeeping-attendant-jumeirah-living-wtc-dubai",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-waiter-olivine-jumeirah-living-wtc-dubai",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "saudi-arabia-waiter-sihamco-riyadh-season",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-guestroom-attendant-four-seasons-dubai",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "saudi-arabia-waiter-four-seasons-amaala",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-waiter-azadea-abu-dhabi",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-kitchen-helper-apparel-group-dubai",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "qatar-steward-hyatt-regency-oryx-doha",
+          "submittedAt": "2026-12-14"
+        }
+      ]
     }
   ]
 }
