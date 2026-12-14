@@ -1,12 +1,10 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t, jobTypeLabel, daysLeftLabel } from '../i18n/ui';
+import { t, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { getCountry } from '../data/countries';
-import { getSector } from '../data/sectors';
-import { getRouteCategory, getWorkRoute } from '../data/work-routes';
-import { REGIONS } from '../data/regions';
+import { getWorkRoute } from '../data/work-routes';
 import { formatDate, daysLeft } from '../utils/dates';
 import { formatSalary, formatBdtEstimate, hasPublishedSalaryEvidence } from '../utils/salary';
 import { isDirectApplication, applyCtaKind } from '../utils/application-destinations.ts';
@@ -17,7 +15,6 @@ import { externalHost, isSafeExternalUrl, withUtm } from '../utils/urls';
 import { flagSrc } from '../data/images';
 import { languageChipText, sortedLanguages } from '../utils/languages';
 import VerificationBadge from '../components/VerificationBadge.astro';
-import WarningBox from '../components/WarningBox.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import JobCard from '../components/JobCard.astro';
 
@@ -29,52 +26,34 @@ interface Props {
 const { job, lang, related } = Astro.props;
 const d = job.data;
 
-const country = getCountry(d.country);
-const sector = getSector(d.sector);
-const region = REGIONS.find((r) => r.id === d.region);
+/* Short, plain-language detail page for a first-time reader on a phone:
+   seven short sections in a fixed order. Every value comes from the record;
+   anything the source does not state reads "তথ্য দেওয়া হয়নি" / "Not stated"
+   and is never invented. The schema has no structured working-hours or
+   weekly-days-off field, so hours are read only from an explicit
+   hours-per-week statement in the contract note (never derived). */
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+const NOT_STATED = L('তথ্য দেওয়া হয়নি', 'Not stated');
 
+const country = getCountry(d.country);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
-const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
-const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : d.region;
+const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const title = lang === 'en' ? d.title.en : d.title.bn;
-/* Distinguish near-identical vacancies in search results without stuffing the
-   visible heading. This affects only the document title. */
 const pageTitle = `${title} — ${d.employerName}, ${countryName}`;
 const summary = lang === 'en' ? d.summary.en : d.summary.bn;
-const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
 const langs = sortedLanguages(d.languages);
 
-/* The route mapping is optional: a vacancy whose visa path has not been checked
-   stays unmapped. When it is mapped, the page links back to the route and its
-   category instead of restating the visa rules in a second place. */
 const workRoute = d.workRoute ? getWorkRoute(d.workRoute) : undefined;
-const workCategory =
-  workRoute && d.workCategory ? getRouteCategory(workRoute, d.workCategory) : undefined;
-const workRouteName = workRoute ? (lang === 'en' ? workRoute.name.en : workRoute.name.bn) : '';
 const workRouteShort = workRoute
   ? lang === 'en'
     ? workRoute.shortName.en
     : workRoute.shortName.bn
   : '';
-const workCategoryName = workCategory
-  ? lang === 'en'
-    ? workCategory.name.en
-    : workCategory.name.bn
-  : '';
 const routeHref =
   workRoute && country
     ? localePath(lang, `countries/${country.slug}/routes/${workRoute.slug}`)
     : null;
-
-/* Eligibility and qualification are shown only as the source states them. The
-   badges are deliberately plain: "open" is a fact about the advertisement, not
-   a promise about the visa. */
-const eligibilityText = t(lang, `eligibility.${d.eligibility}` as Parameters<typeof t>[1]);
-const qualificationText = d.qualificationLevel
-  ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1])
-  : null;
-const eligibilityTone = d.eligibility === 'explicitly-open' ? 'badge-a' : d.eligibility === 'restricted' ? 'badge-c' : 'badge-demo';
 
 const today = dateInZone(OPERATIONAL_TIMEZONE);
 const expired = isExpired(d, today);
@@ -82,9 +61,8 @@ const overdue = needsReview(d, today);
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
 const bdt = salary ? formatBdtEstimate(d, lang) : null;
+const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 
-// Built here, not in the template, so that no stray whitespace ends up between
-// the parts when Astro joins the expressions.
 const rateNote =
   d.exchangeRate && d.exchangeRateSource
     ? [
@@ -95,47 +73,85 @@ const rateNote =
         .filter(Boolean)
         .join(' · ')
     : null;
-const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 
-const notSpecified = t(lang, 'common.notSpecified');
+/* 1 — What the job is: the opening sentence of the record's own summary
+   (the role/employer/place sentence), never a rewritten claim. */
+const shortSummary = (() => {
+  const sentences = summary.split(/(?<=[.!?।])\s+/).map((s) => s.trim()).filter(Boolean);
+  const first = sentences.find(
+    (s) => s.length > 25 && !/FIWFH|Deadline:|Important:|গুরুত্বপূর্ণ|শেষ তারিখ:/.test(s),
+  ) ?? sentences[0] ?? summary;
+  return first.length > 240 ? `${first.slice(0, 237).trimEnd()}…` : first;
+})();
 
+/* 2 — Working hours / weekly day off: only an explicit stated pattern in the
+   contract note counts. Nothing is derived from hours (e.g. 40h/week does
+   not invent a days-off count). */
+const contractText = `${d.contractNote?.en ?? ''} ${d.contractNote?.bn ?? ''}`;
+const hoursMatch =
+  contractText.match(/(\d+(?:\.\d+)?)\s*(?:–|-|to)\s*(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ঘণ্টা)[^.]{0,30}?(?:per week|a week|weekly|সপ্তাহে|প্রতি সপ্তাহে)/i) ??
+  contractText.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ঘণ্টা)[^.]{0,30}?(?:per week|a week|weekly|সপ্তাহে|প্রতি সপ্তাহে)/i);
+const workingHoursText = hoursMatch
+  ? hoursMatch[2]
+    ? L(`সপ্তাহে ${hoursMatch[1]}–${hoursMatch[2]} ঘণ্টা`, `${hoursMatch[1]}–${hoursMatch[2]} hours per week`)
+    : L(`সপ্তাহে ${hoursMatch[1]} ঘণ্টা`, `${hoursMatch[1]} hours per week`)
+  : NOT_STATED;
+const daysOffMatch = contractText.match(/(\d+)\s*(?:days?\s*off|দিন ছুটি)/i);
+const daysOffText = daysOffMatch
+  ? L(`সপ্তাহে ${daysOffMatch[1]} দিন ছুটি`, `${daysOffMatch[1]} day(s) off per week`)
+  : /weekly off|সাপ্তাহিক ছুটি/i.test(contractText)
+    ? L('সাপ্তাহিক ছুটি আছে (সোর্সে লেখা)', 'Weekly day off (as stated)')
+    : NOT_STATED;
+
+/* 3 — Who can apply: exactly what the source asks for. */
+const educationText = d.education
+  ? lang === 'en' ? d.education.en : d.education.bn
+  : d.qualificationLevel
+    ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1])
+    : NOT_STATED;
+const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.experience.bn) : NOT_STATED;
+const languageText = d.languageRequirement
+  ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
+  : null;
+const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'} ${L('বছর', 'years')}` : NOT_STATED;
+const genderText =
+  d.gender === 'male' ? L('শুধু পুরুষ (সোর্সে উল্লেখ আছে)', 'Male only (as stated in the source)')
+  : d.gender === 'female' ? L('শুধু মহিলা (সোর্সে উল্লেখ আছে)', 'Female only (as stated in the source)')
+  : null;
+
+/* 4 — Benefits: only rows the source actually states. */
+const benefitRow = (value: { label: string; value: string } | null) => value;
 const accommodationLabel: Record<string, string> =
   lang === 'en'
     ? { provided: 'Provided by employer', allowance: 'Allowance', 'not-provided': 'Not provided', unknown: 'Not stated' }
-    : { provided: 'নিয়োগকর্তা দেবেন', allowance: 'ভাতা', 'not-provided': 'দেওয়া হয় না', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
-
+    : { provided: 'নিয়োগকর্তা দেবেন', allowance: 'ভাতা দেওয়া হয়', 'not-provided': 'দেওয়া হয় না', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
 const airfareLabel: Record<string, string> =
   lang === 'en'
     ? { employer: 'Employer pays', employee: 'Worker pays', shared: 'Shared', unknown: 'Not stated' }
-    : { employer: 'নিয়োগকর্তা দেবেন', employee: 'কর্মীকে দিতে হবে', shared: 'ভাগ করা', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
+    : { employer: 'নিয়োগকর্তা দেবেন', employee: 'কর্মীকে দিতে হবে', shared: 'ভাগ করা হয়', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
+const benefits = [
+  benefitRow(d.accommodation !== 'unknown' ? { label: L('থাকা', 'Housing'), value: accommodationLabel[d.accommodation] } : null),
+  benefitRow(d.meals !== 'unknown' ? { label: L('খাবার', 'Food'), value: accommodationLabel[d.meals] } : null),
+  benefitRow(d.transport !== 'unknown' ? { label: L('যাতায়াত', 'Transport'), value: accommodationLabel[d.transport] } : null),
+  benefitRow(d.airfare !== 'unknown' ? { label: L('বিমানের ভাড়া', 'Airfare'), value: airfareLabel[d.airfare] } : null),
+  benefitRow(d.visaType ? { label: L('ভিসা', 'Visa'), value: lang === 'en' ? d.visaType.en : d.visaType.bn } : null),
+  benefitRow(
+    d.visaSupport === 'employer-assisted'
+      ? { label: L('ভিসায় সাহায্য', 'Visa help'), value: L('সাহায্য করবে বলে সোর্সে লেখা আছে', 'Stated in the source: employer will help') }
+      : d.visaSupport === 'not-available'
+        ? { label: L('ভিসায় সাহায্য', 'Visa help'), value: L('সাহায্য করবে না বলে সোর্সে লেখা আছে', 'Stated in the source: no visa help') }
+        : null,
+  ),
+].filter(Boolean) as { label: string; value: string }[];
 
-const genderLabel: Record<string, string> =
-  lang === 'en'
-    ? { any: 'Any', male: 'Male only (as stated in source)', female: 'Female only (as stated in source)' }
-    : { any: 'যে কেউ', male: 'শুধু পুরুষ (সোর্সে উল্লেখ আছে)', female: 'শুধু মহিলা (সোর্সে উল্লেখ আছে)' };
-
+/* 6 — Apply: destination-truthful wording (direct vacancy vs employer career
+   page vs original source), chosen once here. */
 const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
-/*
- * `applicationDestinationType` defaults to `source-only` in the schema, and no
- * record declares a type yet. That default is a placeholder, not a source
- * review, so it must not be allowed to hide a genuine employer vacancy: before
- * this change it classified every published job as non-apply, which is why the
- * CTA read "View original source" on every page (the owner's complaint).
- *
- * A declared non-apply type is still respected. When the value is the schema
- * default, classification falls back to the evidence-based host deny-list,
- * which was built from the source audit and keeps aggregators and article pages
- * from ever being presented as direct applications.
- */
 const declaredType =
   d.applicationDestinationType === 'source-only' ? undefined : d.applicationDestinationType;
 const directApply = isDirectApplication(d.applicationUrl, declaredType);
 const canApply = Boolean(applyUrl) && !expired && !d.demo && directApply;
 const viewSourceOnly = Boolean(applyUrl) && !expired && !d.demo && !directApply;
-
-/* The CTA copy is chosen by destination type, so "Apply Now" only ever appears
-   on a real vacancy. The URL itself, its UTM tags and every source link are
-   untouched — this is wording only. */
 const ctaKind = applyCtaKind(d.applicationUrl, declaredType);
 const applyLabel =
   ctaKind === 'apply'
@@ -143,56 +159,11 @@ const applyLabel =
     : ctaKind === 'career'
       ? t(lang, 'job.applyCareerPage')
       : t(lang, 'job.applyAtSource');
-
-/* ------------------------------------------------------------------ core facts
- * The owner asked for the essentials first: five facts, only the fields that
- * actually exist. Anything the source does not state is labelled honestly and
- * is never filled with a guess.
- */
-const coreFacts = [
-  {
-    key: 'salary',
-    label: t(lang, 'job.coreSalary'),
-    value: salary,
-    hint: bdt,
-  },
-  {
-    key: 'deadline',
-    label: t(lang, 'job.coreDeadline'),
-    value: d.deadline
-      ? `${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` · ${daysLeftLabel(lang, left)}` : ''}`
-      : null,
-    hint: null,
-  },
-  {
-    key: 'location',
-    label: t(lang, 'job.coreLocation'),
-    value: `${countryName}${city ? `, ${city}` : ''}`,
-    hint: null,
-  },
-  {
-    key: 'requirement',
-    label: t(lang, 'job.coreRequirement'),
-    value: d.experience
-      ? lang === 'en'
-        ? d.experience.en
-        : d.experience.bn
-      : d.qualificationLevel
-        ? qualificationText
-        : null,
-    hint: d.education ? (lang === 'en' ? d.education.en : d.education.bn) : null,
-  },
-  {
-    key: 'language',
-    label: t(lang, 'job.coreLanguage'),
-    value: d.languageRequirement
-      ? lang === 'en'
-        ? d.languageRequirement.en
-        : d.languageRequirement.bn
-      : null,
-    hint: null,
-  },
-].map((fact) => ({ ...fact, value: fact.value ?? notSpecified }));
+const applySteps = [
+  L('নিচের সবুজ বোতামে চাপ দিন।', 'Tap the big green button below.'),
+  L('আসল বিজ্ঞপ্তিটি খুলে আবার পড়ুন — চাকরিটি এখনো আছে কি না দেখুন।', 'Open the original posting and read it again — check the job is still open.'),
+  L('সেখান থেকে আবেদন করুন।', 'Apply from there.'),
+];
 
 const pageUrl = `${Astro.site?.toString().replace(/\/$/, '') ?? ''}${localePath(lang, `jobs/${job.id}`)}`;
 
@@ -244,7 +215,6 @@ const jsonLd = structuredDataEligible
             },
           }
         : {}),
-      /* FIWFH never applies on the reader's behalf — do not claim directApply. */
       inLanguage: lang === 'bn' ? 'bn-BD' : 'en',
       url: pageUrl,
     }
@@ -267,16 +237,8 @@ const breadcrumbItems = [
   jsonLd={jsonLd}
   breadcrumbItems={breadcrumbItems}
 >
-  <div class="container">
+  <div class="container jd-wrap" class:list={lang === 'bn' ? ['is-bn'] : []}>
     <Breadcrumbs items={breadcrumbItems} />
-
-    {d.occupationId && (
-      <p class="small">
-        <a href={localePath(lang, `occupations/${d.occupationId}`)}>
-          {t(lang, 'job.viewOccupation')}
-        </a>
-      </p>
-    )}
 
     {expired && (
       <div class="alert alert-danger" role="alert">
@@ -295,387 +257,239 @@ const breadcrumbItems = [
       </div>
     )}
 
-    <div class="job-hero">
-      <div class="job-hero-main">
-        <div class="job-hero-badges">
-          {d.demo ? (
-            <span class="badge badge-demo">DEMO</span>
-          ) : (
-            <VerificationBadge level={d.verification} lang={lang} withLabel />
-          )}
-          <span class="badge badge-type">{jobTypeLabel(lang, d.jobType)}</span>
-          {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
-        </div>
-
-        <h1>{title}</h1>
-
-        <p class="job-hero-employer">
-          <strong>{employer}</strong>
-          {d.originalTitle && <span class="small"> · {d.originalTitle}</span>}
-        </p>
-
-        <div class="page-facts">
-          <span class="chip">
-            {country && <img class="job-flag" src={flagSrc(country.code)} alt="" width="18" height="13" loading="lazy" />}
-            {countryName}{city ? `, ${city}` : ''}
-          </span>
-          <span class="chip">{sectorName}</span>
-          <span class="chip">{regionName}</span>
-          {workRoute && routeHref && (
-            <a class="chip" href={routeHref}>
-              {t(lang, 'job.workRoute')}: {workRouteShort}
-            </a>
-          )}
-          {workCategory && routeHref && !expired && (
-            <a class="chip" href={`${routeHref}/${workCategory.id}`}>{workCategoryName}</a>
-          )}
-        </div>
-      </div>
-
-      <div class="job-hero-side">
-        {rateNote && <span class="rate-note">{rateNote}</span>}
-        {d.restrictionNote && (
-          <p class="job-hero-restricted">
-            <strong>{lang === 'en' ? 'Restricted:' : 'সীমিত:'}</strong>{' '}
-            {lang === 'en' ? d.restrictionNote.en : d.restrictionNote.bn}
-          </p>
-        )}
-        {d.visaSupport === 'employer-assisted' && d.visaEvidence && (
-          <p class="job-hero-visa">
-            {lang === 'en' ? 'Visa support stated in the source:' : 'মূল সোর্সে ভিসা সহায়তার উল্লেখ:'}{' '}
-            {d.visaEvidence}
-          </p>
-        )}
-      </div>
-    </div>
-
-    {/*
-      Core facts first: the five things a reader needs before scrolling. Every
-      value comes from the record; a field the source does not state is labelled
-      "not specified" rather than invented or hidden.
-    */}
-    <section class="core-facts" aria-labelledby="core-facts-title">
-      <div class="core-facts-head">
-        <h2 id="core-facts-title">{t(lang, 'job.coreFacts')}</h2>
-        <p class="core-facts-hint small muted">{t(lang, 'job.coreFactsHint')}</p>
-      </div>
-
-      <dl class="core-facts-grid">
-        {coreFacts.map((fact) => (
-          <div class="core-fact" data-core-fact={fact.key}>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}{fact.hint ? <span class="core-fact-hint">{fact.hint}</span> : null}</dd>
-          </div>
-        ))}
-      </dl>
-
-      {/* The CTA sits directly below the facts, so it is visible without
-          scrolling on a phone. Wording follows the destination type. */}
-      <div class="core-facts-cta">
-        {canApply ? (
-          <a class="btn btn-accent btn-lg btn-block job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-            {applyLabel}
-          </a>
-        ) : viewSourceOnly ? (
-          <a class="btn btn-outline btn-lg btn-block" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-            {applyLabel}
-          </a>
+    <header class="jd-head">
+      <div class="jd-head-badges">
+        {d.demo ? (
+          <span class="badge badge-demo">DEMO</span>
         ) : (
-          <span class="btn btn-lg btn-block btn-disabled" aria-disabled="true">
-            {expired ? t(lang, 'job.closed') : applyLabel}
-          </span>
+          <VerificationBadge level={d.verification} lang={lang} withLabel />
         )}
-        <p class="job-hero-domain">
-          {applyUrl
-            ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
-            : d.demo
-              ? t(lang, 'job.demoNoLink')
-              : t(lang, 'job.noLink')}
-        </p>
-        {ctaKind === 'career' && !expired && !d.demo && (
-          <p class="small muted">{t(lang, 'job.applyCareerPageNote')}</p>
-        )}
-        {viewSourceOnly && <p class="small muted">{t(lang, 'job.applyUnverified')}</p>}
-        <p class="job-hero-nofee">{t(lang, 'job.noFee')}</p>
+        {d.sponsored && <span class="badge badge-demo">{d.sponsorshipLabel ?? 'Sponsored'}</span>}
       </div>
+      <h1>{title}</h1>
+      <p class="jd-employer"><strong>{employer}</strong>{d.originalTitle && <span class="small"> · {d.originalTitle}</span>}</p>
+      <p class="jd-country-chip">
+        {country && <img class="job-flag jd-flag" src={flagSrc(country.code)} alt="" width="24" height="18" loading="lazy" />}
+        <strong>{countryName}</strong>{city ? `, ${city}` : ''}
+        {workRoute && routeHref && (
+          <a class="jd-route-link" href={routeHref}>{L('ভিসার পথ', 'Visa route')}: {workRouteShort}</a>
+        )}
+      </p>
+    </header>
+
+    <!-- 1 · What the job is -->
+    <section class="jd-sec jd-s1" aria-labelledby="jd-what-title">
+      <h2 id="jd-what-title">
+        <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="7.5" width="18" height="12.5" rx="2" stroke="currentColor" stroke-width="1.9" /><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18" stroke="currentColor" stroke-width="1.9" /></svg></span>
+        {L('কাজটা কী', 'What is the job')}
+      </h2>
+      <p class="jd-lede">{shortSummary}</p>
     </section>
 
-    <div class:list={['job-layout', related.length === 0 && 'is-single']}>
-      <div class="job-main">
-        <!-- summary -->
-        <section class="panel">
-          <h2>{t(lang, 'job.overview')}</h2>
-          <p style="margin-bottom:0">{summary}</p>
-          {d.skills.length > 0 && (
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
-              {d.skills.map((s) => <span class="chip">{lang === 'en' ? s.en : s.bn}</span>)}
-            </div>
-          )}
-        </section>
-
-        <!-- overview -->
-        <section class="panel">
-          <h2>{t(lang, 'job.detailsTitle')}</h2>
-          <dl class="dl">
-            <div><dt>{t(lang, 'job.country')}</dt><dd>{countryName}</dd></div>
-            {d.city && <div><dt>{t(lang, 'job.city')}</dt><dd>{city}</dd></div>}
-            <div><dt>{t(lang, 'job.region')}</dt><dd>{regionName}</dd></div>
-            <div><dt>{t(lang, 'job.sector')}</dt><dd>{sectorName}</dd></div>
-            {workRoute && routeHref && (
-              <div>
-                <dt>{t(lang, 'job.workRoute')}</dt>
-                <dd>
-                  <a href={routeHref}>{workRouteName}</a>
-                  {workCategoryName ? ` · ${workCategoryName}` : ''}
-                </dd>
-              </div>
-            )}
-            <div><dt>{t(lang, 'job.jobType')}</dt><dd>{jobTypeLabel(lang, d.jobType)}</dd></div>
-            <div><dt>{t(lang, 'job.vacancies')}</dt><dd>{d.vacancies ?? notSpecified}</dd></div>
-            <div>
-              <dt>{t(lang, 'job.contract')}</dt>
-              <dd>{d.contractMonths ? `${d.contractMonths} ${lang === 'en' ? 'months' : 'মাস'}` : d.contractNote ? (lang === 'en' ? d.contractNote.en : d.contractNote.bn) : notSpecified}</dd>
-            </div>
-            {d.visaType && <div><dt>{t(lang, 'job.visaType')}</dt><dd>{lang === 'en' ? d.visaType.en : d.visaType.bn}</dd></div>}
-          </dl>
-        </section>
-
-        <!-- requirements -->
-        <section class="panel">
-          <h2>{t(lang, 'job.requirements')}</h2>
-          <dl class="dl">
-            <div>
-              <dt>{t(lang, 'job.age')}</dt>
-              <dd>{d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'}` : notSpecified}</dd>
-            </div>
-            <div><dt>{t(lang, 'job.education')}</dt><dd>{d.education ? (lang === 'en' ? d.education.en : d.education.bn) : notSpecified}</dd></div>
-            <div><dt>{t(lang, 'job.experience')}</dt><dd>{d.experience ? (lang === 'en' ? d.experience.en : d.experience.bn) : notSpecified}</dd></div>
-            <div>
-              <dt>{t(lang, 'job.language')}</dt>
-              <dd>
-                {d.languageRequirement ? (lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn) : notSpecified}
-                {
-                  langs.length > 0 && (
-                    <ul class="lang-list">
-                      {langs.map((l) => (
-                        <li class="lang-chip">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
-                            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" stroke="currentColor" stroke-width="1.5" />
-                          </svg>
-                          {languageChipText(l, lang)}
-                        </li>
-                      ))}
-                    </ul>
-                  )
-                }
-              </dd>
-            </div>
-            <div><dt>{t(lang, 'job.gender')}</dt><dd>{genderLabel[d.gender]}</dd></div>
-            <div>
-              <dt>{t(lang, 'job.eligibility')}</dt>
-              <dd>
-                <span class:list={['badge', 'badge-wrap', eligibilityTone]}>{eligibilityText}</span>
-                {d.eligibilityEvidence && (
-                  <p class="small muted" style="margin:6px 0 0">
-                    “{d.eligibilityEvidence}”
-                  </p>
-                )}
-              </dd>
-            </div>
-            {qualificationText && (
-              <div>
-                <dt>{t(lang, 'job.qualification')}</dt>
-                <dd>
-                  {qualificationText}
-                  {d.qualificationEvidence && (
-                    <p class="small muted" style="margin:6px 0 0">
-                      “{d.qualificationEvidence}”
-                    </p>
-                  )}
-                </dd>
-              </div>
-            )}
-          </dl>
-        </section>
-
-        <!-- benefits -->
-        <section class="panel">
-          <h2>{t(lang, 'job.benefits')}</h2>
-          <dl class="dl">
-            <div><dt>{t(lang, 'job.overtime')}</dt><dd>{d.overtime ? (lang === 'en' ? d.overtime.en : d.overtime.bn) : notSpecified}</dd></div>
-            <div><dt>{t(lang, 'job.accommodation')}</dt><dd>{accommodationLabel[d.accommodation]}</dd></div>
-            <div><dt>{t(lang, 'job.meals')}</dt><dd>{accommodationLabel[d.meals]}</dd></div>
-            <div><dt>{t(lang, 'job.transport')}</dt><dd>{accommodationLabel[d.transport]}</dd></div>
-            <div><dt>{t(lang, 'job.airfare')}</dt><dd>{airfareLabel[d.airfare]}</dd></div>
-          </dl>
-        </section>
-
-        <!-- application -->
-        <section class="panel">
-          <h2>{t(lang, 'job.application')}</h2>
-
-          <dl class="dl" style="margin-bottom:14px">
-            <div>
-              <dt>{t(lang, 'job.deadline')}</dt>
-              <dd>
-                {d.deadline
-                  ? `${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` · ${daysLeftLabel(lang, left)}` : ''}`
-                  : notSpecified}
-              </dd>
-            </div>
-            {d.deadlineNote && (
-              <div><dt>{t(lang, 'job.note')}</dt><dd>{lang === 'en' ? d.deadlineNote.en : d.deadlineNote.bn}</dd></div>
-            )}
-            <div><dt>{t(lang, 'job.bmet')}</dt><dd>{d.bmetNote ? (lang === 'en' ? d.bmetNote.en : d.bmetNote.bn) : notSpecified}</dd></div>
-            <div><dt>{t(lang, 'job.govtCost')}</dt><dd>{d.govtCostNote ? (lang === 'en' ? d.govtCostNote.en : d.govtCostNote.bn) : notSpecified}</dd></div>
-          </dl>
-
-          {d.documents.length > 0 && (
-            <>
-              <h3>{t(lang, 'job.documents')}</h3>
-              <ul class="small">
-                {d.documents.map((doc) => <li>{lang === 'en' ? doc.en : doc.bn}</li>)}
-              </ul>
-            </>
-          )}
-
-          <h3>{t(lang, 'job.applicationSteps')}</h3>
-          <ol class="small">
-            <li>{t(lang, 'job.applyStep1')}</li>
-            <li>{t(lang, 'job.applyStep2')}</li>
-            <li>{t(lang, 'job.applyStep3')}</li>
-            <li>{t(lang, 'job.applyStep4')}</li>
-          </ol>
-
-          <div class="not-agency">
-            <p class="not-agency-title">{t(lang, 'job.notAgencyTitle')}</p>
-            <p class="not-agency-text">{t(lang, 'job.notAgencyText')}</p>
-          </div>
-
-          {d.applicationNote && (
-            <p class="small muted">{lang === 'en' ? d.applicationNote.en : d.applicationNote.bn}</p>
-          )}
-          <p class="small muted mb-0">{t(lang, 'job.sourceNote')}</p>
-
-          {/* A second, in-context application action: readers who arrive at the
-              instructions should not have to scroll back to the top. The link
-              opens the official destination in a new tab; when no verified link
-              exists (demo, closed, unverified) it is a disabled control with an
-              honest explanation, never a dead button. */}
-          <div class="job-apply-block">
-            {canApply ? (
-              <a class="btn btn-accent btn-lg job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-                {applyLabel}
-              </a>
-            ) : viewSourceOnly ? (
-              <a class="btn btn-outline btn-lg" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
-                {applyLabel}
-              </a>
-            ) : (
-              <span class="btn btn-lg btn-disabled" aria-disabled="true">
-                {expired ? t(lang, 'job.closed') : applyLabel}
-              </span>
-            )}
-            <p class="small muted">
-              {applyUrl
-                ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
-                : d.demo
-                  ? t(lang, 'job.demoNoLink')
-                  : t(lang, 'job.noLink')}
-            </p>
-            {ctaKind === 'career' && !expired && !d.demo && (
-              <p class="small muted">{t(lang, 'job.applyCareerPageNote')}</p>
-            )}
-            {viewSourceOnly && <p class="small muted">{t(lang, 'job.applyUnverified')}</p>}
-          </div>
-        </section>
-
-        <!-- verification -->
-        <section class="verify-card">
-          <h2>{t(lang, 'verify.title')}</h2>
-          <div class="verify-meta">
-            {d.demo ? (
-              <span class="badge badge-demo">DEMO</span>
-            ) : (
-              <VerificationBadge level={d.verification} lang={lang} withLabel />
-            )}
-            <span>{t(lang, 'verify.lastVerified')}: {formatDate(d.lastVerifiedAt, lang)}</span>
-            <span>{t(lang, 'verify.reviewDue')}: {formatDate(d.reviewDueAt ?? d.lastVerifiedAt, lang)}</span>
-          </div>
-          <p class="small">{t(lang, 'verify.disclaimer')}</p>
-          <h3 style="font-size:.86rem;margin-bottom:6px">{t(lang, 'verify.sources')}</h3>
-          <ul class="source-list">
-            {d.sources.map((s) => (
-              <li>
-                <span class="source-type">{s.type}</span>
-                {isSafeExternalUrl(s.url) ? (
-                  <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a>
-                ) : (
-                  s.title
-                )}
-                {s.claims && <div class="small muted">{s.claims}</div>}
-                <div class="small muted">{externalHost(s.url)} · {formatDate(s.accessedAt, lang)}</div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <WarningBox lang={lang} />
-
-        <!-- share -->
-        <div class="share-row no-print">
-          <button class="btn btn-outline btn-sm job-user-btn" type="button" data-save-job={job.id} aria-pressed="false">
-            <span>{t(lang, 'user.save')}</span>
-          </button>
-          <button class="btn btn-outline btn-sm job-user-btn" type="button" data-favorite-job={job.id} aria-pressed="false">
-            <span>{t(lang, 'user.favorite')}</span>
-          </button>
-          <a
-            class="btn btn-outline btn-sm"
-            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Facebook
-          </a>
-          <a
-            class="btn btn-outline btn-sm"
-            href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${pageUrl}`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </a>
-          <a
-            class="btn btn-outline btn-sm"
-            href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Telegram
-          </a>
-          <button class="btn btn-outline btn-sm" type="button" data-copy={pageUrl} data-copy-label={t(lang, 'job.copyPrompt')}>
-            {t(lang, 'common.copyLink')}
-          </button>
-          <a class="btn btn-outline btn-sm" href={localePath(lang, 'report')}>
-            {t(lang, 'common.reportJob')}
-          </a>
+    <!-- 2 · At a glance -->
+    <section class="jd-sec jd-s2" aria-labelledby="jd-glance-title">
+      <h2 id="jd-glance-title">
+        <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9" /></svg></span>
+        {L('এক নজরে', 'At a glance')}
+      </h2>
+      <dl class="jd-dl">
+        <div><dt>{L('দেশ', 'Country')}</dt><dd><strong>{countryName}</strong></dd></div>
+        <div><dt>{L('শহর', 'City')}</dt><dd>{city || NOT_STATED}</dd></div>
+        <div>
+          <dt>{t(lang, 'job.coreSalary')}</dt>
+          <dd>
+            {salary ? <><strong>{salary}</strong>{bdt && <span class="jd-hint">{bdt}</span>}{rateNote && <span class="jd-hint">{rateNote}</span>}</> : NOT_STATED}
+          </dd>
         </div>
-      </div>
+        <div><dt>{L('কাজের সময়', 'Working hours')}</dt><dd>{workingHoursText}</dd></div>
+        <div><dt>{L('সপ্তাহে ছুটির দিন', 'Weekly day off')}</dt><dd>{daysOffText}</dd></div>
+      </dl>
+    </section>
 
-      <!-- ------------------------------------------------------------ side -->
-      <aside class="job-side">
-        {related.length > 0 && (
-          <section class="panel">
-            <h2>{t(lang, 'common.relatedJobs')}</h2>
-            <div class="grid" style="gap:10px">
-              {related.map((r) => <JobCard job={r} lang={lang} />)}
-            </div>
-          </section>
+    <!-- 3 · Who can apply -->
+    <section class="jd-sec jd-s3" aria-labelledby="jd-who-title">
+      <h2 id="jd-who-title">
+        <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.9" /><path d="M3.5 19.5c.8-2.8 2.9-4.2 5.5-4.2s4.7 1.4 5.5 4.2M16 5.6a3.2 3.2 0 0 1 0 5.9M17.5 15.5c1.5.7 2.6 2 3 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /></svg></span>
+        {L('কারা আবেদন করতে পারবে', 'Who can apply')}
+      </h2>
+      <dl class="jd-dl">
+        <div><dt>{t(lang, 'job.education')}</dt><dd>{educationText}</dd></div>
+        <div><dt>{t(lang, 'job.experience')}</dt><dd>{experienceText}</dd></div>
+        <div>
+          <dt>{t(lang, 'job.language')}</dt>
+          <dd>
+            {languageText ?? (langs.length === 0 ? NOT_STATED : '')}
+            {langs.length > 0 && (
+              <ul class="lang-list">
+                {langs.map((l) => <li class="lang-chip">{languageChipText(l, lang)}</li>)}
+              </ul>
+            )}
+          </dd>
+        </div>
+        <div><dt>{t(lang, 'job.age')}</dt><dd>{ageText}</dd></div>
+        {genderText && <div><dt>{L('কার জন্য', 'Who for')}</dt><dd>{genderText}</dd></div>}
+        {d.documents.length > 0 && (
+          <div>
+            <dt>{L('লাগবে এমন কাগজ', 'Documents needed')}</dt>
+            <dd>{d.documents.map((doc) => (lang === 'en' ? doc.en : doc.bn)).join(' · ')}</dd>
+          </div>
         )}
-      </aside>
+      </dl>
+      {d.restrictionNote && (
+        <p class="jd-restricted" role="note">
+          <strong>{L('মনোযোগ দিন:', 'Please note:')}</strong> {lang === 'en' ? d.restrictionNote.en : d.restrictionNote.bn}
+        </p>
+      )}
+    </section>
+
+    <!-- 4 · Benefits (only what is stated) -->
+    <section class="jd-sec jd-s4" aria-labelledby="jd-benefits-title">
+      <h2 id="jd-benefits-title">
+        <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3.5 10.5h17V20a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 20v-9.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /><path d="M12 10.5v11M3.5 10.5v-2A2.5 2.5 0 0 1 6 6h12a2.5 2.5 0 0 1 2.5 2.5v2M12 10.5c-2.7 0-4.5-1.2-4.5-2.9 0-1.2 1-2.1 2.1-2.1 1.5 0 2.4 1.7 2.4 5Zm0 0c2.7 0 4.5-1.2 4.5-2.9 0-1.2-1-2.1-2.1-2.1-1.5 0-2.4 1.7-2.4 5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /></svg></span>
+        {L('সুবিধা', 'Benefits')}
+      </h2>
+      {benefits.length > 0 ? (
+        <dl class="jd-dl">
+          {benefits.map((b) => (
+            <div><dt>{b.label}</dt><dd>{b.value}</dd></div>
+          ))}
+        </dl>
+      ) : (
+        <p>{NOT_STATED}।</p>
+      )}
+      {d.visaSupport === 'employer-assisted' && d.visaEvidence && (
+        <p class="jd-hint">“{d.visaEvidence}”</p>
+      )}
+    </section>
+
+    <!-- 5 · Deadline -->
+    <section class="jd-sec jd-s5" aria-labelledby="jd-deadline-title">
+      <h2 id="jd-deadline-title">
+        <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9" /><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /></svg></span>
+        {L('শেষ তারিখ', 'Application deadline')}
+      </h2>
+      {d.deadline ? (
+        <p class="jd-deadline-big">
+          <strong>{formatDate(d.deadline, lang)}</strong>
+          {left !== null && left >= 0 && <span class="jd-days-pill">{daysLeftLabel(lang, left)}</span>}
+          {left !== null && left < 0 && <span class="jd-days-pill is-bad">{L('মেয়াদ শেষ', 'Deadline passed')}</span>}
+        </p>
+      ) : (
+        <p class="jd-deadline-big">{NOT_STATED}</p>
+      )}
+      {d.deadlineNote && <p class="jd-hint">{lang === 'en' ? d.deadlineNote.en : d.deadlineNote.bn}</p>}
+    </section>
+
+    <!-- 6 · How to apply -->
+    <section class="jd-sec jd-s6 jd-apply" aria-labelledby="jd-apply-title">
+      <h2 id="jd-apply-title">
+        <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        {L('কীভাবে আবেদন করবে', 'How to apply')}
+      </h2>
+      <ol class="jd-steps">
+        {applySteps.map((step) => <li>{step}</li>)}
+      </ol>
+      {canApply ? (
+        <a class="jd-apply-btn job-apply-btn" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+          {applyLabel}
+        </a>
+      ) : viewSourceOnly ? (
+        <a class="jd-apply-btn jd-apply-btn-outline" href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
+          {applyLabel}
+        </a>
+      ) : (
+        <span class="jd-apply-btn jd-apply-btn-disabled" aria-disabled="true">
+          {expired ? t(lang, 'job.closed') : applyLabel}
+        </span>
+      )}
+      <p class="jd-apply-host">
+        {applyUrl
+          ? `${t(lang, 'job.opensAt')}: ${externalHost(applyUrl)}`
+          : d.demo
+            ? t(lang, 'job.demoNoLink')
+            : t(lang, 'job.noLink')}
+      </p>
+      {ctaKind === 'career' && !expired && !d.demo && (
+        <p class="jd-hint">{t(lang, 'job.applyCareerPageNote')}</p>
+      )}
+      {viewSourceOnly && <p class="jd-hint">{t(lang, 'job.applyUnverified')}</p>}
+      {d.sources.length > 0 && (
+        <p class="jd-source">
+          {L('আসল বিজ্ঞপ্তি:', 'Original posting:')}{' '}
+          {d.sources.map((s, i) => (
+            <>
+              {i > 0 ? ' · ' : ''}
+              {isSafeExternalUrl(s.url) ? (
+                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a>
+              ) : (
+                s.title
+              )}
+            </>
+          ))}
+        </p>
+      )}
+    </section>
+
+    <!-- 7 · Warnings -->
+    <section class="jd-sec jd-s7" aria-labelledby="jd-warn-title">
+      <h2 id="jd-warn-title">
+        <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.8 20h18.4L12 4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /><path d="M12 10v4.2M12 17.2h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+        {L('সতর্কতা', 'Please note')}
+      </h2>
+      <ul class="jd-warn-list">
+        <li>{t(lang, 'job.noFee')}</li>
+        <li>{L('কাউকে টাকা বা পাসপোর্টের কপি দেবেন না।', 'Do not pay anyone or send passport copies.')}</li>
+        <li>{L('আবেদনের আগে আসল বিজ্ঞপ্তিটি আবার পড়ুন।', 'Read the original posting again before applying.')}</li>
+      </ul>
+    </section>
+
+    <div class="share-row no-print">
+      <button class="btn btn-outline btn-sm job-user-btn" type="button" data-save-job={job.id} aria-pressed="false">
+        <span>{t(lang, 'user.save')}</span>
+      </button>
+      <button class="btn btn-outline btn-sm job-user-btn" type="button" data-favorite-job={job.id} aria-pressed="false">
+        <span>{t(lang, 'user.favorite')}</span>
+      </button>
+      <a
+        class="btn btn-outline btn-sm"
+        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Facebook
+      </a>
+      <a
+        class="btn btn-outline btn-sm"
+        href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${pageUrl}`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp
+      </a>
+      <a
+        class="btn btn-outline btn-sm"
+        href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Telegram
+      </a>
+      <button class="btn btn-outline btn-sm" type="button" data-copy={pageUrl} data-copy-label={t(lang, 'job.copyPrompt')}>
+        {t(lang, 'common.copyLink')}
+      </button>
+      <a class="btn btn-outline btn-sm" href={localePath(lang, 'report')}>
+        {t(lang, 'common.reportJob')}
+      </a>
     </div>
+
+    {related.length > 0 && (
+      <section class="jd-related" aria-labelledby="jd-related-title">
+        <h2 id="jd-related-title">{t(lang, 'common.relatedJobs')}</h2>
+        <div class="grid" style="gap:12px">
+          {related.map((r) => <JobCard job={r} lang={lang} />)}
+        </div>
+      </section>
+    )}
   </div>
   <script>
     import '../scripts/job-actions.ts';
@@ -683,119 +497,81 @@ const breadcrumbItems = [
 </MainLayout>
 
 <style>
-  /* ---------------------------------------------------------- core facts
-     The essentials sit above everything else so a reader on a phone sees the
-     facts and the Apply button before scrolling. Two columns on wide screens,
-     one column on a phone. */
-  .core-facts {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg, 16px);
-    background: var(--surface, #fff);
-    padding: 18px 18px 20px;
-    margin: 18px 0 22px;
-    box-shadow: 0 10px 26px -22px rgba(8, 43, 80, 0.55);
+  /* Short-section detail layout: colorful icon cards, big readable text,
+     one column on a phone (the design target). */
+  .jd-wrap { font-size: 1.08rem; }
+  .jd-wrap.is-bn p,
+  .jd-wrap.is-bn dd,
+  .jd-wrap.is-bn li { font-size: 1.18rem; line-height: 1.75; }
+  .jd-head { margin: 14px 0 18px; }
+  .jd-head h1 { font-size: clamp(1.5rem, 6vw, 2.1rem); margin: 8px 0 6px; }
+  .jd-head-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .jd-employer { margin: 0 0 10px; font-size: 1.1rem; }
+  .jd-country-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 1.08rem; }
+  .jd-flag { width: 26px; height: 19px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+  .jd-route-link { font-weight: 700; }
+  .jd-sec {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; margin: 0 0 14px; box-shadow: 0 6px 18px -14px rgba(8, 43, 80, 0.5);
   }
-
-  .core-facts-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 12px;
-    margin-bottom: 12px;
+  .jd-sec h2 {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 10px; font-size: 1.25rem;
   }
-
-  .core-facts-head h2 {
-    margin: 0;
-    font-size: 1.05rem;
+  .jd-ico {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 38px; height: 38px; border-radius: 12px; background: var(--d2-blue-50); color: var(--d2-blue-700);
   }
-
-  .core-facts-hint {
-    margin: 0;
+  .jd-s2 .jd-ico { background: #e0f5f7; color: #087f91; }
+  .jd-s3 .jd-ico { background: #e8eef7; color: var(--d2-navy-700, #103b65); }
+  .jd-s4 .jd-ico { background: #fff1e5; color: #c24e00; }
+  .jd-s5 .jd-ico { background: #fdecec; color: #b42318; }
+  .jd-s6 .jd-ico { background: #e6f6ec; color: #15803d; }
+  .jd-s7 .jd-ico { background: #fff6d9; color: #8a6d00; }
+  .jd-lede { margin: 0; font-size: 1.22rem; line-height: 1.7; }
+  .jd-wrap.is-bn .jd-lede { font-size: 1.28rem; }
+  .jd-dl { margin: 0; display: flex; flex-direction: column; }
+  .jd-dl > div {
+    display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 10px;
+    padding: 8px 0; border-top: 1px solid var(--line); align-items: baseline;
   }
-
-  .core-facts-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 20px;
-    margin: 0;
+  .jd-dl > div:first-child { border-top: 0; }
+  .jd-dl dt { font-weight: 700; color: var(--muted-strong, var(--muted)); }
+  .jd-dl dd { margin: 0; overflow-wrap: anywhere; }
+  .jd-hint { display: block; margin-top: 4px; font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+  .jd-wrap.is-bn .jd-hint { font-size: 1.02rem; }
+  .jd-restricted {
+    margin: 12px 0 0; padding: 10px 12px; border-radius: 12px;
+    background: #fdecec; border: 1px solid #f5b5b0; color: #7a271a;
   }
-
-  .core-fact dt {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 2px;
+  .jd-deadline-big { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 0; font-size: 1.7rem; line-height: 1.3; }
+  .jd-days-pill {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px;
+    border-radius: 999px; background: #e6f6ec; color: #14532d; font-size: 1rem; font-weight: 750;
   }
-
-  .core-fact dd {
-    margin: 0;
-    font-weight: 600;
-    line-height: 1.35;
+  .jd-days-pill.is-bad { background: #fdecec; color: #b42318; }
+  .jd-steps { margin: 0 0 16px; padding-left: 30px; line-height: 1.8; }
+  .jd-steps li { margin-bottom: 6px; font-size: 1.1rem; }
+  .jd-wrap.is-bn .jd-steps li { font-size: 1.2rem; }
+  .jd-steps li::marker { font-weight: 800; color: #15803d; }
+  .jd-apply-btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    width: 100%; min-height: 62px; padding: 14px 18px; border-radius: 14px;
+    background: #15803d; color: #fff !important; font-size: 1.25rem; font-weight: 800; text-decoration: none;
+    box-shadow: 0 10px 20px -10px rgba(21, 128, 61, 0.7);
   }
-
-  .core-fact-hint {
-    display: block;
-    font-weight: 400;
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .core-facts-cta {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-
-  .core-facts-cta .job-hero-domain,
-  .core-facts-cta .job-hero-nofee {
-    margin: 8px 0 0;
-    font-size: 0.86rem;
-    color: var(--muted);
-  }
-
+  .jd-apply-btn:hover { background: #166534; }
+  .jd-apply-btn-outline { background: var(--surface); color: #15803d !important; border: 2px solid #15803d; box-shadow: none; }
+  .jd-apply-btn-disabled { background: var(--surface-sunken, #eef2f6); color: var(--muted) !important; box-shadow: none; cursor: not-allowed; }
+  .jd-apply-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .jd-apply-host { margin: 10px 0 0; text-align: center; color: var(--muted); font-weight: 600; }
+  .jd-source { margin: 10px 0 0; font-size: 1rem; line-height: 1.65; }
+  .jd-warn-list { margin: 0; padding-left: 22px; line-height: 1.8; }
+  .jd-warn-list li { margin-bottom: 4px; }
+  .jd-related { margin-top: 26px; }
   @media (max-width: 560px) {
-    .core-facts {
-      padding: 14px 14px 16px;
-      margin: 14px 0 18px;
-    }
-
-    .core-facts-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
-  }
-
-  /* The approved primary action colour is blue. Only the two Apply Now actions
-     on this page take it; the share actions stay outline so the application path
-     remains the single obvious primary action. Destinations and query strings
-     are untouched — this is a colour change only. */
-  .job-apply-btn {
-    background: var(--spec-blue);
-    border-color: var(--spec-blue);
-    color: #ffffff;
-    box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.9);
-  }
-
-  .job-apply-btn:hover {
-    background: var(--spec-blue-600);
-    border-color: var(--spec-blue-600);
-    color: #ffffff;
-    box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 1);
-  }
-
-  .job-apply-btn:active {
-    background: var(--spec-blue-600);
-    border-color: var(--spec-blue-600);
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.6);
-    transform: translateY(0);
-  }
-
-  .job-apply-btn:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
+    .jd-dl > div { grid-template-columns: 108px minmax(0, 1fr); }
+    .jd-sec { padding: 14px; }
   }
 </style>
 

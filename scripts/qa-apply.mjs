@@ -76,16 +76,15 @@ async function jobPages() {
     .sort();
 }
 
-/** Reads the apply affordances on one job page. */
+/** Reads the apply affordances on one job page (single big button in the
+ *  "How to apply" section, class jd-apply). */
 async function applyState(page, slug) {
   await page.goto(`${BASE}/jobs/${slug}/`, { waitUntil: 'load' });
   return page.evaluate(() => {
-    const hero = document.querySelector('.job-hero-side');
-    const inBody = document.querySelector('.job-apply-block');
     const links = Array.from(document.querySelectorAll('a[href^="http"]'));
     const applyLinks = links.filter((a) => {
-      const box = a.closest('.job-hero-side, .job-apply-block');
-      return Boolean(box);
+      const box = a.closest('.jd-apply');
+      return Boolean(box) && a.classList.contains('jd-apply-btn');
     });
     const describe = (a) =>
       a
@@ -97,13 +96,13 @@ async function applyState(page, slug) {
           }
         : null;
     return {
-      heroApply: describe(applyLinks.find((a) => hero?.contains(a)) ?? null),
-      bodyApply: describe(applyLinks.find((a) => inBody?.contains(a)) ?? null),
-      disabled: Array.from(document.querySelectorAll('.job-hero-side .btn-disabled, .job-apply-block .btn-disabled')).length,
-      disabledText: (document.querySelector('.job-hero-side .btn-disabled, .job-apply-block .btn-disabled')?.textContent ?? '')
+      heroApply: describe(applyLinks[0] ?? null),
+      bodyApply: describe(applyLinks[0] ?? null),
+      disabled: Array.from(document.querySelectorAll('.jd-apply .jd-apply-btn-disabled')).length,
+      disabledText: (document.querySelector('.jd-apply .jd-apply-btn-disabled')?.textContent ?? '')
         .replace(/\s+/g, ' ')
         .trim(),
-      notice: (document.querySelector('.job-apply-block p, .job-hero-domain')?.textContent ?? '')
+      notice: (document.querySelector('.jd-apply-host')?.textContent ?? '')
         .replace(/\s+/g, ' ')
         .trim(),
       demoBadge: Boolean(document.querySelector('.badge-demo')),
@@ -142,7 +141,7 @@ for (const slug of real) {
     }
   })();
   check(
-    `${slug}: hero Apply Now opens the verified destination`,
+    `${slug}: the big Apply button opens the verified destination`,
     Boolean(state.heroApply) &&
       state.heroApply.target === '_blank' &&
       state.heroApply.rel.includes('noopener') &&

@@ -6,8 +6,9 @@
  *      removed (including the minimum-salary box).
  *   2. The job detail call-to-action is worded by destination type, so
  *      "Apply Now" never appears on a page that is not a real vacancy.
- *   3. The job detail page leads with a core-facts box and the CTA, while every
- *      detailed section is still present further down.
+ *   3. The job detail page is seven short sections in a fixed order (what the
+ *      job is → at a glance → who can apply → benefits → deadline → how to
+ *      apply → warnings), with every unknown value labelled honestly.
  *
  * These are source-level assertions: they run in milliseconds and do not need
  * a browser. The click-level behaviour lives in `scripts/qa-interaction.mjs`.
@@ -139,13 +140,13 @@ test('the apply CTA is worded by destination type', () => {
     'Apply Now must be selected in exactly one place (the direct-vacancy branch)',
   );
   assert.match(DETAIL, /const applyLabel =/, 'applyLabel must be derived from the destination type');
-  // Two placements (hero + "How to apply"), each with an enabled and a
-  // disabled branch, so the resolved label is rendered four times.
+  // One placement (the "How to apply" section), rendered in both the direct
+  // and source-only enabled branches.
   const ctaUses = DETAIL.match(/\{applyLabel\}/g) ?? [];
   assert.equal(
     ctaUses.length,
-    4,
-    `both CTA placements must render applyLabel in both branches (found ${ctaUses.length})`,
+    2,
+    `the single CTA placement must render applyLabel in both enabled branches (found ${ctaUses.length})`,
   );
   // No visible text still prints the raw "Apply Now" phrase directly.
   assert.equal(
@@ -155,32 +156,18 @@ test('the apply CTA is worded by destination type', () => {
   );
 });
 
-test('the detail page leads with core facts and keeps every detailed section', () => {
-  // The five core facts, in the order the owner asked for.
-  const facts = ['salary', 'deadline', 'location', 'requirement', 'language'];
-  for (const key of facts) {
-    assert.match(DETAIL, new RegExp(`key: '${key}'`), `missing core fact: ${key}`);
+test('the detail page is seven short sections in the owner-ordered sequence', () => {
+  const sections = ['jd-s1', 'jd-s2', 'jd-s3', 'jd-s4', 'jd-s5', 'jd-s6', 'jd-s7'];
+  let lastAt = -1;
+  for (const cls of sections) {
+    const at = DETAIL.indexOf(`jd-sec ${cls}`);
+    assert.ok(at > lastAt, `missing or misordered detail section: ${cls}`);
+    lastAt = at;
   }
-  assert.match(DETAIL, /class="core-facts"/);
-  assert.match(DETAIL, /data-core-fact=/);
-
-  // The box must come before the detailed sections in the document.
-  const boxAt = DETAIL.indexOf('class="core-facts"');
-  const detailsAt = DETAIL.indexOf("t(lang, 'job.detailsTitle')");
-  assert.ok(boxAt > 0 && detailsAt > 0 && boxAt < detailsAt, 'core facts must precede job details');
-
-  // Nothing was deleted: every section is still rendered.
-  for (const section of [
-    'job.overview',
-    'job.detailsTitle',
-    'job.requirements',
-    'job.benefits',
-    'job.application',
-    'verify.title',
-    'common.relatedJobs',
-  ]) {
-    assert.ok(DETAIL.includes(section), `section removed: ${section}`);
-  }
+  // Related jobs and the share/save row survive below the seven sections.
+  assert.ok(DETAIL.includes('common.relatedJobs'), 'related jobs removed');
+  assert.ok(DETAIL.includes('jd-apply-btn'), 'big apply button removed');
+  assert.ok(DETAIL.includes('restrictionNote'), 'restriction note removed');
 
   // Structured data, breadcrumbs and the verification badge survive.
   assert.match(DETAIL, /'@type': 'JobPosting'/);
@@ -188,8 +175,13 @@ test('the detail page leads with core facts and keeps every detailed section', (
   assert.match(DETAIL, /VerificationBadge/);
 });
 
-test('the core-facts box is honest about unknown values', () => {
-  // Every fact falls back to the shared "not specified" label, never a guess.
-  assert.match(DETAIL, /value: fact\.value \?\? notSpecified/);
+test('card and detail are honest about unknown values', () => {
+  // Anything the source did not state reads "তথ্য দেওয়া হয়নি" / "Not stated".
+  assert.match(CARD, /তথ্য দেওয়া হয়নি/);
+  assert.match(DETAIL, /তথ্য দেওয়া হয়নি/);
   assert.match(UI, /'common\.notSpecified'/);
+  // No structured hours/days-off field exists in the schema: hours may only
+  // come from an explicit hours-per-week statement, days off is never derived.
+  assert.match(DETAIL, /per week\|a week\|weekly/);
+  assert.match(DETAIL, /NOT_STATED/);
 });
