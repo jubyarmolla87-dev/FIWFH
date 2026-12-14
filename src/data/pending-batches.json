@@ -214,6 +214,58 @@
         "qatar-steward-hyatt-regency-oryx-doha"
       ],
       "approvedAt": "2026-12-14"
+    },
+    {
+      "id": "batch-2026-12-14-night2",
+      "title": "নতুন batch — ১১টি job (১৪ ডিসেম্বর ২০২৬, রাত ২)",
+      "submittedAt": "2026-12-14",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "uae-cabin-crew-emirates-dubai",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-greenhouse-worker-growco-kingsville",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-nursery-labourer-canadian-valley-growers-aldergrove",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-dairy-farm-worker-newland-farms-mayfield",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-housekeeper-omni-rancho-las-palmas-h2b",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-crew-member-landscaping-phoenix-ocean-isle-beach-h2b",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "finland-doctoral-researcher-intellase-dc11-turku",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "germany-automotive-technician-hello-jobs-hamburg",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-kingdom-community-childrens-nurse-barts-health-london",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "remote-content-operations-audiobooks-elevenlabs",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "remote-legal-operations-specialist-supabase",
+          "submittedAt": "2026-12-14"
+        }
+      ]
     }
   ]
 }
