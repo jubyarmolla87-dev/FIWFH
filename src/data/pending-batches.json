@@ -127,6 +127,62 @@
         "malaysia-sales-associate-crocs-kota-bharu"
       ],
       "approvedAt": "2026-12-13"
+    },
+    {
+      "id": "batch-2026-12-14",
+      "title": "নতুন batch — ১২টি job (১৪ ডিসেম্বর ২০২৬)",
+      "submittedAt": "2026-12-14",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "canada-food-service-supervisor-share-a-tea-red-deer",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-general-construction-labourer-proper-construction-calgary",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-general-labourer-farm-malhi-produce-oliver",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-material-handler-stairhopper-movers-everett",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-nursery-worker-moon-valley-escondido",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-head-of-mobile-engineering-next-ventures-kuala-lumpur",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-technician-engineering-western-digital-bayan-lepas",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-civil-technician-cbre-kuala-lumpur",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-fb-support-expert-courtyard-marriott-subang",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-housekeeping-supervisor-grand-mercure-kuala-lumpur",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "europe-chronobridge-doctoral-candidates-msca",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "remote-customer-support-agent-autods",
+          "submittedAt": "2026-12-14"
+        }
+      ]
     }
   ]
 }
