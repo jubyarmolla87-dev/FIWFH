@@ -28,7 +28,7 @@ const sector = getSector(d.sector);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
 const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
 const title = lang === 'en' ? d.title.en : d.title.bn;
-const NOT_STATED = lang === 'en' ? 'Not stated' : 'তথ্য দেওয়া হয়নি';
+const NOT_STATED = lang === 'en' ? 'Not mentioned —' : 'উল্লেখ নেই —';
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
 const bdt = salary ? formatBdtEstimate(d, lang) : null;

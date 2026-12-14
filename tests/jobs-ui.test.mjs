@@ -176,9 +176,11 @@ test('the detail page is seven short sections in the owner-ordered sequence', ()
 });
 
 test('card and detail are honest about unknown values', () => {
-  // Anything the source did not state reads "তথ্য দেওয়া হয়নি" / "Not stated".
-  assert.match(CARD, /তথ্য দেওয়া হয়নি/);
-  assert.match(DETAIL, /তথ্য দেওয়া হয়নি/);
+  // Anything the source did not state reads "উল্লেখ নেই —" / "Not mentioned —".
+  assert.match(CARD, /উল্লেখ নেই —/);
+  assert.match(DETAIL, /উল্লেখ নেই —/);
+  assert.match(CARD, /Not mentioned —/);
+  assert.match(DETAIL, /Not mentioned —/);
   assert.match(UI, /'common\.notSpecified'/);
   // No structured hours/days-off field exists in the schema: hours may only
   // come from an explicit hours-per-week statement, days off is never derived.

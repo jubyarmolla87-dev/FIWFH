@@ -28,12 +28,12 @@ const d = job.data;
 
 /* Short, plain-language detail page for a first-time reader on a phone:
    seven short sections in a fixed order. Every value comes from the record;
-   anything the source does not state reads "তথ্য দেওয়া হয়নি" / "Not stated"
+   anything the source does not state reads "উল্লেখ নেই —" / "Not mentioned —"
    and is never invented. The schema has no structured working-hours or
    weekly-days-off field, so hours are read only from an explicit
    hours-per-week statement in the contract note (never derived). */
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
-const NOT_STATED = L('তথ্য দেওয়া হয়নি', 'Not stated');
+const NOT_STATED = L('উল্লেখ নেই —', 'Not mentioned —');
 
 const country = getCountry(d.country);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
@@ -123,12 +123,12 @@ const genderText =
 const benefitRow = (value: { label: string; value: string } | null) => value;
 const accommodationLabel: Record<string, string> =
   lang === 'en'
-    ? { provided: 'Provided by employer', allowance: 'Allowance', 'not-provided': 'Not provided', unknown: 'Not stated' }
-    : { provided: 'নিয়োগকর্তা দেবেন', allowance: 'ভাতা দেওয়া হয়', 'not-provided': 'দেওয়া হয় না', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
+    ? { provided: 'Provided by employer', allowance: 'Allowance', 'not-provided': 'Not provided', unknown: 'Not mentioned —' }
+    : { provided: 'নিয়োগকর্তা দেবেন', allowance: 'ভাতা দেওয়া হয়', 'not-provided': 'দেওয়া হয় না', unknown: 'উল্লেখ নেই —' };
 const airfareLabel: Record<string, string> =
   lang === 'en'
-    ? { employer: 'Employer pays', employee: 'Worker pays', shared: 'Shared', unknown: 'Not stated' }
-    : { employer: 'নিয়োগকর্তা দেবেন', employee: 'কর্মীকে দিতে হবে', shared: 'ভাগ করা হয়', unknown: 'বিজ্ঞপ্তিতে উল্লেখ নেই' };
+    ? { employer: 'Employer pays', employee: 'Worker pays', shared: 'Shared', unknown: 'Not mentioned —' }
+    : { employer: 'নিয়োগকর্তা দেবেন', employee: 'কর্মীকে দিতে হবে', shared: 'ভাগ করা হয়', unknown: 'উল্লেখ নেই —' };
 const benefits = [
   benefitRow(d.accommodation !== 'unknown' ? { label: L('থাকা', 'Housing'), value: accommodationLabel[d.accommodation] } : null),
   benefitRow(d.meals !== 'unknown' ? { label: L('খাবার', 'Food'), value: accommodationLabel[d.meals] } : null),
