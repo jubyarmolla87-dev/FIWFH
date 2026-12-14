@@ -1,3 +1,40 @@
+# PROGRESS — Batch 35 (job card + detail plain-language redesign)
+
+**Status:** COMPLETE and deployed (2026-12-14) · code commit `8be44fa`
+(rebased over the owner's panel batch publishes through `0ae838a`).
+
+- **Job card** (`src/components/JobCard.astro`): only flag + country name,
+  localized title, salary (original currency + approx BDT when evidenced),
+  exact education, exact experience, deadline (+ days left). Unstated fields
+  read “তথ্য দেওয়া হয়নি” / “Not stated”. Filter/search data attributes
+  unchanged; Save/Favorite remain as small icon-only buttons so the account
+  feature keeps working (no text clutter).
+- **Detail page** (`src/views/JobDetail.astro`): seven short colorful icon
+  sections in order — কাজটা কী (summary's opening sentence), এক নজরে (country,
+  city, salary, working hours, weekly day off), কারা আবেদন করতে পারবে (exact
+  education/experience/language/age, documents, restriction note kept),
+  সুবিধা (only stated benefits), শেষ তারিখ (big + days left), কীভাবে আবেদন
+  করবে (3 steps + one big green button to the original posting, destination-
+  truthful wording kept), সতর্কতা (free / never pay). Big readable Bangla,
+  mobile-first; EN mirrors the same structure. Header keeps verification
+  badge; related jobs + save/share row kept below.
+- **Missing structured fields (reported, not invented):** the schema has no
+  working-hours or weekly-days-off field. Hours are shown only when the
+  contract note explicitly states hours-per-week; weekly day off is shown
+  only on an explicit statement (currently no record states one → “তথ্য
+  দেওয়া হয়নি”). No schema/job-data change was made.
+- Salary-count snapshot test updated for the owner's intervening batch
+  publishes (measured 145 salary / 142 evidenced). `qa-apply` selectors
+  updated to the single-button structure (equivalent checks: 878/878).
+- Gates: check 170 files 0 errors · test **304/304** · build **760 pages** ·
+  check:links 760 HTML / 183,833 links, 0 problems · qa:a11y 0 findings ·
+  qa:apply **878/878** · mobile 390px screenshots (list card + BN detail +
+  apply section) clean, no overflow/console errors.
+- Live: redesign confirmed on the secondary host; primary `fiwfhly.cv` DNS
+  now resolves and default `qa:live` passes **37/37**.
+
+---
+
 # PROGRESS — Batch 34 (per-batch sticky publish button layout)
 
 **Status:** COMPLETE and deployed (2026-12-12) · code commit `c416506`
