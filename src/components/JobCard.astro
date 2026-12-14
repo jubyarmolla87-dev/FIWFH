@@ -116,7 +116,7 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
         {t(lang, 'job.coreSalary')}
       </dt>
       <dd>
-        {salary ? <><strong>{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</> : NOT_STATED}
+        {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</> : NOT_STATED}
       </dd>
     </div>
     <div class="jc-row">
@@ -140,7 +140,7 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
       </dt>
       <dd>
         {d.deadline
-          ? <><strong>{formatDate(d.deadline, lang)}</strong>{left !== null && left >= 0 && <span class="jc-bdt">{daysLeftLabel(lang, left)}</span>}</>
+          ? <><strong class={left !== null && left >= 0 && left <= 7 ? 'jc-deadline-pill is-urgent' : 'jc-deadline-pill'}>{formatDate(d.deadline, lang)}</strong>{left !== null && left >= 0 && <span class="jc-bdt">{daysLeftLabel(lang, left)}</span>}</>
           : NOT_STATED}
       </dd>
     </div>
@@ -148,10 +148,22 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
 </article>
 
 <style>
-  .jc-card { padding: 16px; }
+  .jc-card {
+    padding: 16px; border-radius: 20px; border: 1px solid var(--line);
+    box-shadow: 0 12px 28px -20px rgba(8, 43, 80, 0.45);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  @media (hover: hover) {
+    .jc-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -18px rgba(8, 43, 80, 0.45); }
+  }
+  .jc-card:active { transform: scale(0.99); }
   .jc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .jc-country { display: inline-flex; align-items: center; gap: 8px; font-size: 1.05rem; }
-  .jc-flag { width: 26px; height: 19px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+  .jc-country {
+    display: inline-flex; align-items: center; gap: 9px; font-size: 1.18rem;
+    background: linear-gradient(90deg, var(--d2-blue-50, #e8f2fb), #e6f6f8);
+    padding: 6px 14px 6px 8px; border-radius: 999px;
+  }
+  .jc-flag { width: 34px; height: 25px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(8, 43, 80, 0.25); }
   .jc-actions { display: inline-flex; align-items: center; gap: 6px; }
   .jc-icon-btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -174,6 +186,24 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
   .jc-row dt svg { flex: none; color: var(--d2-blue); }
   .jc-row dd { margin: 0; font-size: 1.05rem; line-height: 1.55; overflow-wrap: anywhere; }
   .jc-bdt { display: block; font-size: 0.95rem; color: var(--d2-teal, var(--muted)); font-weight: 600; }
+  .jc-salary-pill {
+    display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-weight: 800;
+  }
+  .jc-deadline-pill {
+    display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px;
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #14532d; font-weight: 800;
+  }
+  .jc-deadline-pill.is-urgent { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b; }
+  .jc-icon-btn { transition: background-color 0.15s ease, transform 0.15s ease; }
+  @media (hover: hover) { .jc-icon-btn:hover { background: var(--d2-blue-50); } }
+  .jc-icon-btn:active { transform: scale(0.92); }
+  .jc-title a { transition: color 0.15s ease; }
+  @media (hover: hover) { .jc-title a:hover { color: var(--d2-blue-700, var(--d2-blue)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .jc-card, .jc-icon-btn, .jc-title a { transition: none; }
+    .jc-card:hover, .jc-card:active { transform: none; }
+  }
   .jc-clamp {
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
