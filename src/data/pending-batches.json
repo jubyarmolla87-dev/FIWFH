@@ -171,6 +171,58 @@
         "remote-support-engineer-bonusly-bangladesh"
       ],
       "approvedAt": "2026-12-14"
+    },
+    {
+      "id": "batch-2026-12-14-evening",
+      "title": "নতুন batch — ১১টি job (১৪ ডিসেম্বর ২০২৬, বিকেল)",
+      "submittedAt": "2026-12-14",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "malaysia-general-worker-ecopanel-simpang-ampat",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-general-worker-contract-sika-port-klang",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-fb-service-expert-fairfield-marriott",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-operator-1-manufacturing-western-digital-bayan-lepas",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "malaysia-senior-application-support-engineer-adecco-kuala-lumpur",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-general-construction-labourer-active-homes-edmonton",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "canada-personal-care-aide-home-care-burnaby",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "united-states-farmworker-scotts-orchard-hazel-green",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "qatar-hotel-cleanliness-expert-element-west-bay-doha",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "uae-housekeeping-attendant-abu-dhabi-edition",
+          "submittedAt": "2026-12-14"
+        },
+        {
+          "id": "europe-ideas-doctoral-candidates-msca-spain-poland",
+          "submittedAt": "2026-12-14"
+        }
+      ]
     }
   ]
 }
