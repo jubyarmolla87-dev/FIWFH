@@ -301,6 +301,62 @@
         "oman-commis-2-st-regis-muscat"
       ],
       "approvedAt": "2026-12-15"
+    },
+    {
+      "id": "batch-2026-12-14-allcountries3",
+      "title": "সব দেশ batch 3 — ১২টি job (১৪ ডিসেম্বর ২০২৬, রাত)",
+      "submittedAt": "2026-12-15",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "canada-general-labourer-farm-mucci-pac-kingsville",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "canada-general-labourer-farm-simpson-orchard-leamington",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "canada-nursery-labourer-clearview-langley",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "canada-nursery-labourer-manderley-morinville",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "united-states-farm-laborer-kaleca-mesa-h2a",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "united-states-farmworker-land-steward-lagrangeville-h2a",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "united-states-hotel-housekeeper-solnrus-perrysburg-h2b",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "united-states-landscaper-fertilawn-quogue-h2b",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "australia-chef-wan-da-apollo-bay",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "australia-senior-automotive-mechanic-sss-brisbane",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "new-zealand-heavy-diesel-mechanic-tradestaff",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "remote-tele-supporter-noora-health-bangladesh",
+          "submittedAt": "2026-12-15"
+        }
+      ]
     }
   ]
 }
