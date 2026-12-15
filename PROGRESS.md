@@ -1,3 +1,28 @@
+# PROGRESS — Batch 42 (cross-device sync via Firestore)
+
+**Status:** COMPLETE and deployed (2026-12-15) · code commit `a48148d`
+
+- **Sync on by default:** `resolveUseFirestore()` in
+  `src/lib/firebase-config.ts` — signed-in user records (saved jobs,
+  favorites, alert preferences, career-readiness inputs) live in Firestore
+  `/users/{uid}` whenever Firebase is configured; `PUBLIC_FIREBASE_USE_FIRESTORE=false`
+  is now only an emergency kill-switch back to browser-local. Unconfigured
+  builds and signed-out visitors are unchanged. One-way once-only migration
+  (`loadWithMigration`) copies an existing local record up when no cloud
+  document exists; cloud always wins afterwards.
+- Rules were already published; header comment updated (comment-only, no
+  redeploy needed). CSP already allows firestore.googleapis.com (Batch 40).
+- Gates: check 0 errors · test **346/346** (3 new sync-selection tests) ·
+  build **1012 pages** · check:links 0 problems · qa:a11y 0 findings.
+- Live verified: deployed pages carry `data-firestore="true"` (Vercel does
+  not set the kill-switch); the profile page shows "সংরক্ষণ: ক্লাউড
+  (Firestore)". In the owner's signed-in browser: saved a job, localStorage
+  held no `fiwfh_user_*` record, and Saved Jobs loaded the job from
+  Firestore after navigation — then unsaved it as cleanup.
+  Unauthenticated REST read/write to `/users/*` returns 403.
+
+---
+
 # PROGRESS — Batch 41 (career matching + scholarships)
 
 **Status:** COMPLETE and deployed (2026-12-15) · code commit `818ae9e`
