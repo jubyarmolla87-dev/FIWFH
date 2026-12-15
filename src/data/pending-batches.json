@@ -414,57 +414,23 @@
       "id": "batch-2026-12-15-1753",
       "title": "নতুন batch — ১২টি job (১৫ ডিসেম্বর ২০২৬, বিকেল ৫:৫৩ check)",
       "submittedAt": "2026-12-15",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "malaysia-general-worker-rockroads-kuala-lumpur",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malaysia-general-worker-kentzu-steel-kuala-lumpur",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malaysia-general-worker-tben-enterprise-gelang-patah",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "canada-kitchen-helper-pho-minh-strathmore-50901153",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-states-housekeeper-hilton-grand-vacations-myrtle-beach-h2b",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-states-landscape-laborer-groundspro-tipp-city-h2b",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "uae-waiter-waitress-raffles-dubai",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "uae-housekeeping-attendant-qe2-dubai",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malta-kitchen-helper-grech-rueben-marsaskala",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malta-kitchen-porter-sp-p-company-zebbug",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-kingdom-lcsp-specialist-nurse-band-6-county-durham-darlington",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "remote-customer-support-specialist-mira",
-          "submittedAt": "2026-12-15"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "malaysia-general-worker-rockroads-kuala-lumpur",
+        "malaysia-general-worker-kentzu-steel-kuala-lumpur",
+        "malaysia-general-worker-tben-enterprise-gelang-patah",
+        "canada-kitchen-helper-pho-minh-strathmore-50901153",
+        "united-states-housekeeper-hilton-grand-vacations-myrtle-beach-h2b",
+        "united-states-landscape-laborer-groundspro-tipp-city-h2b",
+        "uae-waiter-waitress-raffles-dubai",
+        "uae-housekeeping-attendant-qe2-dubai",
+        "malta-kitchen-helper-grech-rueben-marsaskala",
+        "malta-kitchen-porter-sp-p-company-zebbug",
+        "united-kingdom-lcsp-specialist-nurse-band-6-county-durham-darlington",
+        "remote-customer-support-specialist-mira"
+      ],
+      "approvedAt": "2026-12-15"
     }
   ]
 }

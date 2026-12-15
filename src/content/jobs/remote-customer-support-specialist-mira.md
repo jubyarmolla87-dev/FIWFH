@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -62,7 +62,7 @@ sources:
     claims: "Worldwide remote, experience and language requirements; published 2026-11-26; no salary amount or deadline stated."
 lastVerifiedAt: 2026-12-15
 reviewDueAt: 2026-12-22
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-15
 lastUpdatedAt: 2026-12-15
 sponsored: false
