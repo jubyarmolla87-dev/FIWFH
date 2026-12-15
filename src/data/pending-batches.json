@@ -262,57 +262,23 @@
       "id": "batch-2026-12-15-night3",
       "title": "নতুন batch — ১২টি job (১৫ ডিসেম্বর ২০২৬, রাত ৩)",
       "submittedAt": "2026-12-15",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "canada-general-labourer-farm-staples-50216795",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "canada-greenhouse-labourer-abbotsford-50453624",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "canada-live-in-caregiver-seniors-markham-50252568",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-states-farmworkers-crop-martinez-belle-glade-h2a",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-states-landscape-laborer-southern-landscape-evington-h2b",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-states-crew-member-landscaping-yard-nique-morrisville-h2b",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "australia-cook-busy-bee-kitchen-moss-vale",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "australia-chef-manpuku-sydney",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "new-zealand-carpenter-tradestaff-canterbury",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "remote-customer-success-representative-alia-services",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "remote-customer-service-specialist-yo-ai-labs",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "remote-sales-development-representative-interdependence",
-          "submittedAt": "2026-12-15"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "canada-general-labourer-farm-staples-50216795",
+        "canada-greenhouse-labourer-abbotsford-50453624",
+        "canada-live-in-caregiver-seniors-markham-50252568",
+        "united-states-farmworkers-crop-martinez-belle-glade-h2a",
+        "united-states-landscape-laborer-southern-landscape-evington-h2b",
+        "united-states-crew-member-landscaping-yard-nique-morrisville-h2b",
+        "australia-cook-busy-bee-kitchen-moss-vale",
+        "australia-chef-manpuku-sydney",
+        "new-zealand-carpenter-tradestaff-canterbury",
+        "remote-customer-success-representative-alia-services",
+        "remote-customer-service-specialist-yo-ai-labs",
+        "remote-sales-development-representative-interdependence"
+      ],
+      "approvedAt": "2026-12-15"
     }
   ]
 }
