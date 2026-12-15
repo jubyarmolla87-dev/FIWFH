@@ -284,57 +284,23 @@
       "id": "batch-2026-12-14-allcountries1",
       "title": "সব দেশ batch 1 — ১২টি job (১৪ ডিসেম্বর ২০২৬, রাত)",
       "submittedAt": "2026-12-15",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "saudi-arabia-heart-of-house-cafeteria-attendant-marriott",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "kuwait-hotel-cleanliness-expert-marriott-kuwait-city",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "oman-hotel-cleanliness-expert-marriott",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "bahrain-housekeeping-attendant-sofitel-zallaq",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "uae-housekeeping-attendant-jumeirah-marsa-al-arab",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "qatar-steward-hub-lounges-qatar-airways-doha",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "qatar-fb-attendant-lounge-qatar-airways-doha",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "singapore-housekeeping-room-attendant-shangri-la",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "brunei-fb-attendant-radisson-bandar-seri-begawan",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "maldives-room-attendant-olee-hulhumale",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "japan-ssw-nursing-care-staff-mintoku-tokyo",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "oman-commis-2-st-regis-muscat",
-          "submittedAt": "2026-12-15"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "saudi-arabia-heart-of-house-cafeteria-attendant-marriott",
+        "kuwait-hotel-cleanliness-expert-marriott-kuwait-city",
+        "oman-hotel-cleanliness-expert-marriott",
+        "bahrain-housekeeping-attendant-sofitel-zallaq",
+        "uae-housekeeping-attendant-jumeirah-marsa-al-arab",
+        "qatar-steward-hub-lounges-qatar-airways-doha",
+        "qatar-fb-attendant-lounge-qatar-airways-doha",
+        "singapore-housekeeping-room-attendant-shangri-la",
+        "brunei-fb-attendant-radisson-bandar-seri-begawan",
+        "maldives-room-attendant-olee-hulhumale",
+        "japan-ssw-nursing-care-staff-mintoku-tokyo",
+        "oman-commis-2-st-regis-muscat"
+      ],
+      "approvedAt": "2026-12-15"
     }
   ]
 }
