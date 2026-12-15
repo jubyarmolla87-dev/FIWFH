@@ -323,6 +323,62 @@
         "remote-tele-supporter-noora-health-bangladesh"
       ],
       "approvedAt": "2026-12-15"
+    },
+    {
+      "id": "batch-2026-12-15-night1",
+      "title": "নতুন batch — ১২টি job (১৫ ডিসেম্বর ২০২৬, রাত ১)",
+      "submittedAt": "2026-12-15",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "malaysia-general-worker-firstcont-ipoh",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malaysia-general-worker-cm-glass-kajang",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malaysia-general-worker-restaurant-thoulath-maju-sepang",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malaysia-general-worker-foong-productions-shah-alam",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malaysia-general-worker-kalvac-alor-setar",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "qatar-house-attendant-four-seasons-pearl-doha",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "qatar-public-area-attendant-raffles-fairmont-doha",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "bahrain-waiter-global-corporation-manama",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "uae-kitchen-steward-intercontinental-ras-al-khaimah",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "oman-waiter-apparel-group-muscat",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "japan-ssw-retort-food-processing-mintoku-matsusaka",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "singapore-housekeeping-runner-moxy-clarke-quay",
+          "submittedAt": "2026-12-15"
+        }
+      ]
     }
   ]
 }
