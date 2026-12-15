@@ -111,6 +111,7 @@ const rows = ordered.map((language) => {
                 hreflang={code === 'bn' ? 'bn-BD' : 'en'}
                 aria-current={code === lang ? 'true' : undefined}
                 data-lang-option={code}
+                data-lang-switch={code}
               >
                 <span class="lang-mode-name">
                   <span data-native-name={code === 'en' ? undefined : ''}>{NATIVE[code]}</span>

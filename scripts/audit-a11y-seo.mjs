@@ -253,7 +253,8 @@ for (const file of htmlFiles(DIST)) {
       const map = Object.fromEntries(page.hreflang.map((x) => x.split('=')));
       const en = p.startsWith('/bn/') ? p.slice(3) : p;
       const bn = p.startsWith('/bn/') ? p : `/bn${p}`;
-      const alts = { en: `${ORIGIN}${en}`, 'bn-BD': `${ORIGIN}${bn}`, 'x-default': `${ORIGIN}${en}` };
+      // Bengali is the default language (Batch 43), so x-default is the /bn/ URL.
+      const alts = { en: `${ORIGIN}${en}`, 'bn-BD': `${ORIGIN}${bn}`, 'x-default': `${ORIGIN}${bn}` };
       for (const [code, href] of Object.entries(alts)) {
         if (map[code] !== href) add(p, 'hreflang', `${code}: ${map[code] ?? '(missing)'} != ${href}`);
       }

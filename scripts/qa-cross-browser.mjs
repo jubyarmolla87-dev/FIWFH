@@ -204,6 +204,17 @@ for (const [engineName, engine] of ENGINES) {
   let browser;
   try {
     browser = await engine.launch();
+    /* Bengali is the default (Batch 43): keep each addressed page's language. */
+    const originalNewContext = browser.newContext.bind(browser);
+    browser.newContext = async (...args) => {
+      const context = await originalNewContext(...args);
+      await context.addInitScript(() => {
+        try {
+          localStorage.setItem('fiwfh_lang', location.pathname.startsWith('/bn/') ? 'bn' : 'en');
+        } catch {}
+      });
+      return context;
+    };
   } catch (error) {
     console.log(`SKIP ${engineName}: ${error.message.split('\n')[0]}`);
     failures += 1;

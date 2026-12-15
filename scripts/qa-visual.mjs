@@ -285,13 +285,16 @@ for (const theme of THEMES) {
           colorScheme: theme.scheme,
           locale: lang.id === 'en' ? 'en-US' : 'bn-BD',
         });
-        await context.addInitScript((themeId) => {
+        await context.addInitScript(({ themeId, langId }) => {
           try {
             localStorage.setItem('fiwfh_theme', themeId);
+            /* Bengali is the default (Batch 43): seed the preference for the
+               language being captured so EN captures stay English. */
+            localStorage.setItem('fiwfh_lang', langId);
           } catch {
             /* private mode */
           }
-        }, theme.id);
+        }, { themeId: theme.id, langId: lang.id });
         const page = await context.newPage();
 
       const consoleErrors = [];

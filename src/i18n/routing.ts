@@ -3,14 +3,36 @@ import type { Lang } from '../data/site';
 /**
  * Site languages.
  *
- * English is the default and lives at the site root, so `/jobs/` is the English
- * jobs page. Bengali keeps its prefix: `/bn/jobs/`. There is no third
- * "bilingual" mode any more — v1.9.0 retired it so that no page can render two
- * interface languages at once.
+ * Bengali is the default (Batch 43, 2026-12-15, owner decision): a visitor
+ * with no stored preference who opens any English URL is taken to its
+ * Bengali twin under `/bn/`. English URLs stay live at the root prefix
+ * (`/jobs/` is the English jobs page) for readers who chose English — that
+ * choice is remembered in localStorage (`fiwfh_lang`) and honoured on every
+ * page. There is no third "bilingual" mode — v1.9.0 retired it so that no
+ * page can render two interface languages at once.
  */
 export const LANGS: Lang[] = ['en', 'bn'];
 
-export const DEFAULT_LANG: Lang = 'en';
+export const DEFAULT_LANG: Lang = 'bn';
+
+/**
+ * Where (if anywhere) a page load should redirect for language preference.
+ * Pure mirror of the inline head script in MainLayout — keep both in sync
+ * (tests/language-default.test.mjs pins the script markers).
+ * `preferred` is the stored choice ('en' | 'bn' | null); unset means the
+ * Bengali default. Returns the redirect target path or null to stay.
+ */
+export function defaultLanguageRedirect(pathname: string, preferred: string | null): string | null {
+  if (/\/404\/?$/.test(pathname)) return null;
+  const onBn = pathname === '/bn' || pathname.startsWith('/bn/');
+  const target: Lang = preferred === 'en' ? 'en' : 'bn';
+  if (target === 'bn' && !onBn) return `/bn${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
+  if (target === 'en' && onBn) {
+    const rest = pathname.slice(3);
+    return rest === '' ? '/' : rest;
+  }
+  return null;
+}
 
 export const LANG_LABELS: Record<Lang, { short: string; long: string }> = {
   en: { short: 'English', long: 'English' },

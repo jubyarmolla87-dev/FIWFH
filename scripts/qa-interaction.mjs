@@ -351,7 +351,7 @@ async function menuChecks(browser) {
 
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
-  const switches = await page.$$eval('[data-lang-switch]', (els) =>
+  const switches = await page.$$eval('.lang-toggle [data-lang-switch]', (els) =>
     els.map((el) => ({
       code: el.dataset.langSwitch,
       text: (el.textContent ?? '').trim(),
@@ -365,7 +365,7 @@ async function menuChecks(browser) {
     switches.map((s) => `${s.code}:${s.text}`).join(' '),
   );
   check(
-    'English is the default and is marked as the current language',
+    'the addressed language is marked as the current language',
     switches.find((s) => s.code === 'en')?.current === 'true' &&
       switches.find((s) => s.code === 'bn')?.current === null,
     switches.map((s) => `${s.code}=${s.current ?? '-'}`).join(' '),
@@ -861,6 +861,24 @@ async function guideSearchChecks(browser) {
 
 const server = await startServer();
 const browser = await chromium.launch();
+
+/* Bengali is the default language (Batch 43): the inline head script sends
+   unset-preference readers from English URLs to their /bn/ twin. These
+   checks address pages in both languages deliberately, so seed the stored
+   preference from the addressed path on every navigation — the page under
+   test is then always the page that was addressed. */
+{
+  const originalNewContext = browser.newContext.bind(browser);
+  browser.newContext = async (...args) => {
+    const context = await originalNewContext(...args);
+    await context.addInitScript(() => {
+      try {
+        localStorage.setItem('fiwfh_lang', location.pathname.startsWith('/bn/') ? 'bn' : 'en');
+      } catch {}
+    });
+    return context;
+  };
+}
 try {
   await themeChecks(browser);
   await filterChecks(browser);

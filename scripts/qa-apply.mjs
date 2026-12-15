@@ -118,6 +118,12 @@ async function applyState(page, slug) {
 const server = await startServer();
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+/* Bengali is the default (Batch 43): keep each addressed page's language. */
+await page.addInitScript(() => {
+  try {
+    localStorage.setItem('fiwfh_lang', location.pathname.startsWith('/bn/') ? 'bn' : 'en');
+  } catch {}
+});
 
 const slugs = await jobPages();
 const real = [];

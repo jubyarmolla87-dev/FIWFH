@@ -22,6 +22,7 @@ const alts = alternates(target);
         aria-current={l === lang ? 'true' : undefined}
         hreflang={l === 'bn' ? 'bn-BD' : 'en'}
         title={LANG_LABELS[l].long}
+        data-lang-switch={l}
         data-native-name={l === 'en' ? undefined : ''}
       >
         {l === 'bn' ? 'BN' : 'ENG'}

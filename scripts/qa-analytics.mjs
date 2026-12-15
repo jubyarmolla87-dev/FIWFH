@@ -59,6 +59,12 @@ const server = await startServer();
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
+  /* Bengali is the default (Batch 43): keep each addressed page's language. */
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('fiwfh_lang', location.pathname.startsWith('/bn/') ? 'bn' : 'en');
+    } catch {}
+  });
   const collectionRequests = [];
   page.on('request', (request) => {
     if (/google-analytics\.com|analytics\.google\.com/.test(request.url())) {

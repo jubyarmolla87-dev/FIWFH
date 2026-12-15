@@ -48,6 +48,12 @@ const seen = () => results.filter((r) => !r.ok).length;
 
 async function freshPage(browser, width = 1280) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
+  /* Bengali is the default (Batch 43): address pages in their own language. */
+  await context.addInitScript(() => {
+    try {
+      localStorage.setItem('fiwfh_lang', location.pathname.startsWith('/bn/') ? 'bn' : 'en');
+    } catch {}
+  });
   const page = await context.newPage();
   return { context, page };
 }

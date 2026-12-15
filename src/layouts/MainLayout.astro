@@ -87,9 +87,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
         <link rel="alternate" hreflang={hreflang(l as Lang)} href={`${SITE_URL}${href}`} />
       ))}
 
-    {/* English is the default for a reader with no language preference, so the
-        x-default entry points at the unprefixed URL rather than Bengali. */}
-    {path !== '404' && <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${alts.en}`} />}
+    {/* Bengali is the default for a reader with no stored preference
+        (Batch 43), so x-default points at the /bn/ URL. */}
+    {path !== '404' && <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${alts.bn}`} />}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.brand} />
@@ -104,6 +104,30 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     <meta name="twitter:image" content={ogImage} />
 
     <Analytics path={path} />
+
+    {/* Bengali is the default language (Batch 43): with no stored choice a
+        reader opening an English URL is taken to its /bn/ twin; an explicit
+        earlier choice ('fiwfh_lang' = 'en' | 'bn', set by the ENG/BN switch)
+        is honoured on every page. Mirrors defaultLanguageRedirect() in
+        src/i18n/routing.ts — keep the two in sync. Runs before first paint
+        so the wrong-language page never flashes. */}
+    <script is:inline>
+      (() => {
+        try {
+          var pref = localStorage.getItem('fiwfh_lang');
+          var pathname = location.pathname;
+          if (/\/404\/?$/.test(pathname)) return;
+          var onBn = pathname === '/bn' || pathname.indexOf('/bn/') === 0;
+          var target = pref === 'en' ? 'en' : 'bn';
+          if (target === 'bn' && !onBn) {
+            location.replace('/bn' + (pathname.charAt(0) === '/' ? pathname : '/' + pathname) + location.search + location.hash);
+          } else if (target === 'en' && onBn) {
+            var rest = pathname.slice(3);
+            location.replace((rest === '' ? '/' : rest) + location.search + location.hash);
+          }
+        } catch {}
+      })();
+    </script>
 
     {/* Apply the saved theme before first paint. Light is the default; the OS
         preference is never used, and an explicit choice always wins. */}
@@ -154,6 +178,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     <WelcomeModal lang={lang} page={path} />
     <script>
       import '../scripts/theme-toggle.ts';
+    </script>
+    <script>
+      import '../scripts/language-preference.ts';
     </script>
     <script>
       import '../scripts/auth-bootstrap.ts';

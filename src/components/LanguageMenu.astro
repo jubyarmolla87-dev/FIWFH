@@ -6,8 +6,9 @@
  * anything.
  *
  * Each link points at the same page in the other language (`alternates(path)`),
- * so switching keeps the route the reader is on. English is the default and
- * lives at the unprefixed URL; Bengali lives under `/bn/`.
+ * so switching keeps the route the reader is on. Bengali is the default
+ * (Batch 43): readers with no stored choice are taken to `/bn/` from any
+ * English URL, and clicking ENG/BN here stores the choice for every page.
  *
  * The full job-language list still exists in `LanguageMenuDrawer`; it is opened
  * from the footer's "All languages" button, because this header control now

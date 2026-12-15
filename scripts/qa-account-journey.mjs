@@ -68,17 +68,23 @@ const ACCOUNT_DESTINATIONS = ['dashboard', 'saved-jobs', 'favorites', 'preferenc
 
 async function journeyForLanguage(browser, prefix, lang) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  /* Bengali is the default (Batch 43): keep the addressed language. */
+  await context.addInitScript((langId) => {
+    try { localStorage.setItem('fiwfh_lang', langId); } catch {}
+  }, lang);
   const page = await context.newPage();
 
   for (const route of ACCOUNT_ROUTES) {
     const response = await page.goto(`${BASE}/${prefix}${route}/`, { waitUntil: 'load' });
     check(`${lang}: ${route} is served`, response.status() === 200, String(response.status()));
     const state = await page.evaluate(() => {
+      /* The visitor email-alert form works signed-out by design, so it is
+         not a private control and stays out of the disabled assertion. */
       const controls = Array.from(
         document.querySelectorAll(
           '[data-account-page] input, [data-account-page] button, [data-account-page] textarea, [data-account-page] select',
         ),
-      );
+      ).filter((el) => !el.closest('[data-alerts-subscribe-form]'));
       return {
         robots: document.querySelector('meta[name="robots"]')?.content ?? '',
         status: document.querySelector('[data-account-status]')?.textContent?.trim() ?? '',

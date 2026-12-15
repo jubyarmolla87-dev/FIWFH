@@ -5,8 +5,11 @@ Persistent instructions for any future OpenCode session working on this project.
 ## What this project is
 
 A **static** Astro website that lists verified overseas job information for
-Bangladeshi job seekers. English is the default language (`/`); Bengali lives at
-`/bn/`. It is not a recruitment agency, it never takes money from job seekers,
+Bangladeshi job seekers. Bengali is the default language since Batch 43
+(2026-12-15, owner decision): visitors with no stored choice opening an
+English URL are taken to its `/bn/` twin; English lives at `/` and an
+explicit ENG choice is remembered in `localStorage` (`fiwfh_lang`). It is
+not a recruitment agency, it never takes money from job seekers,
 and it has no accounts, no database and no backend.
 
 ## Golden rules — never break these
@@ -26,9 +29,10 @@ and it has no accounts, no database and no backend.
 4. **Preview mode is the default.** `PUBLIC_INDEXING_ENABLED=false` keeps
    `noindex, nofollow` on every page and suppresses the sitemap. Only the owner
    may turn indexing on.
-5. **English is the default, Bengali is equal.** `/` is English and `/bn/` is
-   Bengali; every page is fully in one language (the old "mixed" mode was retired
-   in 1.9.0). New public strings need both languages. Keep technical terms in
+5. **Bengali is the default, English is equal.** Since Batch 43 (2026-12-15)
+   a reader with no stored preference lands on `/bn/` from any English URL;
+   `/` is English and `/bn/` is Bengali; every page is fully in one language
+   (the old "mixed" mode was retired in 1.9.0). New public strings need both languages. Keep technical terms in
    English where that is clearer, and keep the Bengali copy idiomatic rather than
    a literal translation.
 
@@ -93,8 +97,9 @@ required" panel and names no visa.
 - **The header language control is a two-link ENG / BN switch (v3.3.1).** It
   renders `ENG` and `BN` side by side, marks the current one with
   `aria-current="true"` (filled blue pill) and links each to the same page in its
-  language via `alternates(path)`. English is the default at `/`; Bengali is
-  `/bn/`. Do not reintroduce a dropdown trigger or hide either link on phones.
+  language via `alternates(path)`. Bengali is the default (Batch 43);
+  clicking ENG/BN stores `fiwfh_lang` and that choice is honoured on every
+  page. Do not reintroduce a dropdown trigger or hide either link on phones.
   `tests/auth.test.mjs` pins this, and the widths to re-check by hand are 390,
   375 and 360 px. The 46 job languages stay reachable from the footer's
   "All languages" button, which opens `LanguageMenuDrawer`.
