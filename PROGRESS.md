@@ -1,3 +1,42 @@
+# PROGRESS — Batch 37 (estimates, numeral/sort fixes, feedback + support pages)
+
+**Status:** COMPLETE and deployed (2026-12-14) · code commit `28b7ff9`
+
+- **No bare placeholder on cards/detail:** missing salary → labelled estimate
+  from evidenced siblings (`src/utils/estimates.ts`: country+sector → country →
+  sector, ≥3 samples; BDT range only from reviewed `bdtEstimate` — currently
+  **zero** published records carry one, so estimates render in the dominant
+  original currency and say “সোর্সে নির্দিষ্ট নেই”); missing deadline →
+  “খোলা আছে — তাড়াতাড়ি আবেদন করো”; missing education/experience → labelled
+  “সাধারণত:” typicals (sector mode text / mode experience level, generic
+  fallback). Authored record text is display-cleaned only (leading
+  missing-info prefixes stripped; no job data edited). **Schema has no
+  working-hours/weekly-day-off fields** — hours only from an explicit
+  per-week contract-note statement, day-off never derived (reported).
+- **Card polish:** region-tinted card gradient + country pill, BN title first
+  with EN subtitle on BN pages, salary/deadline pills (deadline red when
+  ≤7 days; today reads “আজই শেষ দিন”).
+- **Fixes:** newest-first sort now uses real activity date
+  (`lastUpdatedAt ?? publishedAt`) server + client; homepage baker chip →
+  “বেকারি কর্মী (রুটি বানানো)”; salary ranges that round to one figure
+  collapse (“16–16” → “16”) and symbol currencies prefix ($16, €16–18);
+  Bengali digits consistent on BN pages (dates, salary, counts, days left,
+  jobs-index result count).
+- **Feedback page** `/feedback/` (+`/bn/feedback/`, linked from Contact):
+  optional name + message, submits via the visitor's email app to
+  `fiwfhly@gmail.com` (no backend). **Support page** `/support/`
+  (+`/bn/support/`, home card now links there; “donation নিই না” copy
+  replaced): free-service text, experience form (benefit / country / applied),
+  payment-method box deliberately empty (“শীঘ্রই আসছে”).
+- Gates: check 176 files 0 errors · test **310/310** (incl. new
+  estimates/salary-format coverage; salary snapshot re-measured 182/179 after
+  owner's Dec 13–15 batch publishes) · build **916 pages** · check:links
+  916 HTML / 222,123 links, 0 problems · qa:a11y 0 findings.
+- Live: new pages + estimates confirmed on `https://fiwfhly.cv`; old
+  placeholder text absent from BN job pages.
+
+---
+
 # PROGRESS — Batch 36 (job card/detail visual polish)
 
 **Status:** COMPLETE and deployed (2026-12-14) · code commit `a4b3740`
