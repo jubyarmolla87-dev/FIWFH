@@ -392,6 +392,517 @@ export const PHOTOS: Record<string, Photo> = {
       en: 'The Bridge of Sighs at Hertford College, Oxford',
     },
   },
+  /* --- country pages (Wikimedia Commons, added 2026-12-15) --- */
+  'country-kuwait': {
+    id: 'country-kuwait',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "কুয়েত টাওয়ার ও আকাশরেখা — কুয়েত",
+      en: "Kuwait Towers skyline — Kuwait",
+    },
+  },
+  'country-bahrain': {
+    id: 'country-bahrain',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "মানামা আকাশরেখা — বাহরাইন",
+      en: "Manama skyline — Bahrain",
+    },
+  },
+  'country-poland': {
+    id: 'country-poland',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ওয়ারশ পুরনো শহর — পোল্যান্ড",
+      en: "Warsaw Old Town — Poland",
+    },
+  },
+  'country-romania': {
+    id: 'country-romania',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "বুখারেস্ট আকাশরেখা — রোমানিয়া",
+      en: "Bucharest skyline — Romania",
+    },
+  },
+  'country-croatia': {
+    id: 'country-croatia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "দুব্রোভনিক পুরনো শহর — ক্রোয়েশিয়া",
+      en: "Dubrovnik old town — Croatia",
+    },
+  },
+  'country-italy': {
+    id: 'country-italy',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "রোমের কলোসিয়াম — ইতালি",
+      en: "Colosseum, Rome — Italy",
+    },
+  },
+  'country-greece': {
+    id: 'country-greece',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "এথেন্সের পার্থেনন — গ্রিস",
+      en: "Parthenon, Athens — Greece",
+    },
+  },
+  'country-netherlands': {
+    id: 'country-netherlands',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "আমস্টারডামের খাল — নেদারল্যান্ডস",
+      en: "Amsterdam canals — Netherlands",
+    },
+  },
+  'country-belgium': {
+    id: 'country-belgium',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ব্রাসেলসের গ্র্যান্ড প্লেস — বেলজিয়াম",
+      en: "Grand-Place, Brussels — Belgium",
+    },
+  },
+  'country-france': {
+    id: 'country-france',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "প্যারিসের আইফেল টাওয়ার — ফ্রান্স",
+      en: "Eiffel Tower, Paris — France",
+    },
+  },
+  'country-austria': {
+    id: 'country-austria',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ভিয়েনার শোনব্রুন প্রাসাদ — অস্ট্রিয়া",
+      en: "Schönbrunn Palace, Vienna — Austria",
+    },
+  },
+  'country-hungary': {
+    id: 'country-hungary',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "বুদাপেস্টের পার্লামেন্ট ভবন — হাঙ্গেরি",
+      en: "Hungarian Parliament, Budapest — Hungary",
+    },
+  },
+  'country-czechia': {
+    id: 'country-czechia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ভোরে প্রাগের আকাশরেখা — চেক প্রজাতন্ত্র",
+      en: "Prague skyline at dawn — Czechia",
+    },
+  },
+  'country-sweden': {
+    id: 'country-sweden',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "স্টকহোম ওয়াটারফ্রন্ট — সুইডেন",
+      en: "Stockholm waterfront — Sweden",
+    },
+  },
+  'country-norway': {
+    id: 'country-norway',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "অসলো আকাশরেখা — নরওয়ে",
+      en: "Oslo skyline — Norway",
+    },
+  },
+  'country-denmark': {
+    id: 'country-denmark',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "কোপেনহেগেনের নিহাভন — ডেনমার্ক",
+      en: "Nyhavn, Copenhagen — Denmark",
+    },
+  },
+  'country-finland': {
+    id: 'country-finland',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "হেলসিঙ্কি ক্যাথেড্রাল — ফিনল্যান্ড",
+      en: "Helsinki Cathedral — Finland",
+    },
+  },
+  'country-switzerland': {
+    id: 'country-switzerland',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "জার্মাট থেকে ম্যাটারহর্ন — সুইজারল্যান্ড",
+      en: "Matterhorn from Zermatt — Switzerland",
+    },
+  },
+  'country-ireland': {
+    id: 'country-ireland',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "স্পায়ারের সাথে ডাবলিন — আয়ারল্যান্ড",
+      en: "Dublin with the Spire — Ireland",
+    },
+  },
+  'country-lithuania': {
+    id: 'country-lithuania',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ভিলনিউস পুরনো শহরের রাস্তা — লিথুয়ানিয়া",
+      en: "Vilnius old town street — Lithuania",
+    },
+  },
+  'country-latvia': {
+    id: 'country-latvia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "রিগা আকাশরেখা — লাটভিয়া",
+      en: "Riga skyline — Latvia",
+    },
+  },
+  'country-turkey': {
+    id: 'country-turkey',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "সূর্যাস্তে ইস্তাম্বুল আকাশরেখা — তুরস্ক",
+      en: "Istanbul skyline at sunset — Türkiye",
+    },
+  },
+  'country-vietnam': {
+    id: 'country-vietnam',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "হা লং উপসাগর — ভিয়েতনাম",
+      en: "Ha Long Bay — Vietnam",
+    },
+  },
+  'country-indonesia': {
+    id: 'country-indonesia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "বোরোবুদুর মন্দির — ইন্দোনেশিয়া",
+      en: "Borobudur Temple — Indonesia",
+    },
+  },
+  'country-thailand': {
+    id: 'country-thailand',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ব্যাংককের ওয়াট অরুণ মন্দির — থাইল্যান্ড",
+      en: "Wat Arun, Bangkok — Thailand",
+    },
+  },
+  'country-china': {
+    id: 'country-china',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "মুতিয়ানিউয়ে মহাপ্রাচীর — চীন",
+      en: "Great Wall at Mutianyu — China",
+    },
+  },
+  'country-georgia': {
+    id: 'country-georgia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "তিবিলিসির নারিকালা দুর্গ — জর্জিয়া",
+      en: "Narikala Fortress, Tbilisi — Georgia",
+    },
+  },
+  'country-maldives': {
+    id: 'country-maldives',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "উপর থেকে মালদ্বীপের দ্বীপ — মালদ্বীপ",
+      en: "Maldives island from above — Maldives",
+    },
+  },
+  'country-spain': {
+    id: 'country-spain',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "বার্সেলোনার সাগ্রাদা ফ্যামিলিয়া — স্পেন",
+      en: "Sagrada Familia, Barcelona — Spain",
+    },
+  },
+  'country-portugal': {
+    id: 'country-portugal',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "লিসবনের সাও ভিসেন্তে মঠ — পর্তুগাল",
+      en: "São Vicente de Fora Monastery, Lisbon — Portugal",
+    },
+  },
+  'country-slovakia': {
+    id: 'country-slovakia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ব্রাটিস্লাভা ক্যাসল — স্লোভাকিয়া",
+      en: "Bratislava Castle — Slovakia",
+    },
+  },
+  'country-slovenia': {
+    id: 'country-slovenia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ব্লেড হ্রদ — স্লোভেনিয়া",
+      en: "Lake Bled — Slovenia",
+    },
+  },
+  'country-malta': {
+    id: 'country-malta',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "গ্র্যান্ড হারবার ও ভ্যালেটা — মাল্টা",
+      en: "Grand Harbour and Valletta — Malta",
+    },
+  },
+  'country-luxembourg': {
+    id: 'country-luxembourg',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "লুক্সেমবার্গ সিটি হল — লুক্সেমবার্গ",
+      en: "Luxembourg City Hall — Luxembourg",
+    },
+  },
+  'country-iceland': {
+    id: 'country-iceland',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "রেইকিয়াভিকের হালগ্রিমস্কির্কা — আইসল্যান্ড",
+      en: "Hallgrímskirkja, Reykjavik — Iceland",
+    },
+  },
+  'country-estonia': {
+    id: 'country-estonia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "টালিন পুরনো শহর — এস্তোনিয়া",
+      en: "Tallinn old town — Estonia",
+    },
+  },
+  'country-bulgaria': {
+    id: 'country-bulgaria',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "সোফিয়ার আলেকজান্ডার নেভস্কি ক্যাথেড্রাল — বুলগেরিয়া",
+      en: "Alexander Nevsky Cathedral, Sofia — Bulgaria",
+    },
+  },
+  'country-cyprus': {
+    id: 'country-cyprus',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "লিমাসল মেরিনা প্রমিনেড — সাইপ্রাস",
+      en: "Limassol marina promenade — Cyprus",
+    },
+  },
+  'country-united-states': {
+    id: 'country-united-states',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "স্ট্যাচু অব লিবার্টি ও ম্যানহাটন আকাশরেখা — যুক্তরাষ্ট্র",
+      en: "Statue of Liberty and Manhattan skyline — United States",
+    },
+  },
+  'country-brunei': {
+    id: 'country-brunei',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "সুলতান ওমর আলি সাইফুদ্দিন মসজিদ — ব্রুনাই",
+      en: "Sultan Omar Ali Saifuddien Mosque — Brunei",
+    },
+  },
+  'country-hong-kong': {
+    id: 'country-hong-kong',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "হংকং আকাশরেখা — হংকং",
+      en: "Hong Kong skyline — Hong Kong",
+    },
+  },
+  'country-taiwan': {
+    id: 'country-taiwan',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "তাইপে ১০১ — তাইওয়ান",
+      en: "Taipei 101 — Taiwan",
+    },
+  },
+  'country-kazakhstan': {
+    id: 'country-kazakhstan',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "আস্তানায় বায়টেরেক টাওয়ার থেকে দৃশ্য — কাজাখস্তান",
+      en: "View from Bayterek Tower, Astana — Kazakhstan",
+    },
+  },
+  'country-philippines': {
+    id: 'country-philippines',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "বানাউয়ে ধানক্ষেতের সিঁড়ি — ফিলিপাইন",
+      en: "Banaue Rice Terraces — Philippines",
+    },
+  },
+  'country-australia': {
+    id: 'country-australia',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "সিডনি অপেরা হাউস — অস্ট্রেলিয়া",
+      en: "Sydney Opera House — Australia",
+    },
+  },
+  'country-new-zealand': {
+    id: 'country-new-zealand',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "ওয়েলিংটন ওয়াটারফ্রন্ট — নিউজিল্যান্ড",
+      en: "Wellington waterfront — New Zealand",
+    },
+  },
+  'country-mauritius': {
+    id: 'country-mauritius',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "লে মর্ন ব্রাবান্ট — মরিশাস",
+      en: "Le Morne Brabant — Mauritius",
+    },
+  },
+  'country-seychelles': {
+    id: 'country-seychelles',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "সেশেলসের ইল কোকো দ্বীপ — সেশেলস",
+      en: "Île Coco, Seychelles — Seychelles",
+    },
+  },
+  'country-south-africa': {
+    id: 'country-south-africa',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "কেপ টাউনের টেবিল মাউন্টেন — দক্ষিণ আফ্রিকা",
+      en: "Table Mountain, Cape Town — South Africa",
+    },
+  },
+  'country-chile': {
+    id: 'country-chile',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "সান্তিয়াগো আকাশরেখা — চিলি",
+      en: "Santiago skyline — Chile",
+    },
+  },
+  'country-panama': {
+    id: 'country-panama',
+    group: 'countries',
+    widths: [320, 640],
+    ratio: 16 / 10,
+    alt: {
+      bn: "পানামা খালের প্রবেশপথ — পানামা",
+      en: "Panama Canal entrance — Panama",
+    },
+  },
 };
 
 /** Photograph used by each sector card, by sector id. */
@@ -429,10 +940,11 @@ const REGION_PHOTOS: Record<string, string> = {
 /**
  * Destination cards on the homepage, by country id.
  *
- * Only the eleven promoted destinations have a photograph. Every other country
- * simply has no card on the homepage, so there is no fallback: a card is only
- * rendered for a country that is listed here, which keeps eleven different
- * photographs from being replaced by one repeated stock image.
+ * Every real country in the registry now has its own licence-clear
+ * photograph (the eleven promoted destinations on the homepage plus a
+ * country-page header for every other country; the pseudo-country `remote`
+ * uses the region photograph instead). A country with no entry still
+ * returns undefined rather than borrowing another country's picture.
  */
 const COUNTRY_PHOTOS: Record<string, string> = {
   'saudi-arabia': 'country-saudi-arabia',
@@ -446,6 +958,57 @@ const COUNTRY_PHOTOS: Record<string, string> = {
   'south-korea': 'country-south-korea',
   canada: 'country-canada',
   'united-kingdom': 'country-united-kingdom',
+  'kuwait': 'country-kuwait',
+  'bahrain': 'country-bahrain',
+  'poland': 'country-poland',
+  'romania': 'country-romania',
+  'croatia': 'country-croatia',
+  'italy': 'country-italy',
+  'greece': 'country-greece',
+  'netherlands': 'country-netherlands',
+  'belgium': 'country-belgium',
+  'france': 'country-france',
+  'austria': 'country-austria',
+  'hungary': 'country-hungary',
+  'czechia': 'country-czechia',
+  'sweden': 'country-sweden',
+  'norway': 'country-norway',
+  'denmark': 'country-denmark',
+  'finland': 'country-finland',
+  'switzerland': 'country-switzerland',
+  'ireland': 'country-ireland',
+  'lithuania': 'country-lithuania',
+  'latvia': 'country-latvia',
+  'turkey': 'country-turkey',
+  'vietnam': 'country-vietnam',
+  'indonesia': 'country-indonesia',
+  'thailand': 'country-thailand',
+  'china': 'country-china',
+  'georgia': 'country-georgia',
+  'maldives': 'country-maldives',
+  'spain': 'country-spain',
+  'portugal': 'country-portugal',
+  'slovakia': 'country-slovakia',
+  'slovenia': 'country-slovenia',
+  'malta': 'country-malta',
+  'luxembourg': 'country-luxembourg',
+  'iceland': 'country-iceland',
+  'estonia': 'country-estonia',
+  'bulgaria': 'country-bulgaria',
+  'cyprus': 'country-cyprus',
+  'united-states': 'country-united-states',
+  'brunei': 'country-brunei',
+  'hong-kong': 'country-hong-kong',
+  'taiwan': 'country-taiwan',
+  'kazakhstan': 'country-kazakhstan',
+  'philippines': 'country-philippines',
+  'australia': 'country-australia',
+  'new-zealand': 'country-new-zealand',
+  'mauritius': 'country-mauritius',
+  'seychelles': 'country-seychelles',
+  'south-africa': 'country-south-africa',
+  'chile': 'country-chile',
+  'panama': 'country-panama',
 };
 
 /** Guide illustrations, by guide slug. */

@@ -119,6 +119,49 @@ const GUIDES = [
       <circle cx="12" cy="14" r="3.4" />
       <path d="M8.6 14h6.8M12 10.6v6.8" />`,
   },
+  {
+    /* Malaysia work rules: a globe with meridians. Added 2026-12-15. */
+    slug: "12-malaysia-work-rules",
+    accent: C.teal,
+    icon: `
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z" />`,
+  },
+  {
+    /* BOESL application: a government building with columns. Added 2026-12-15. */
+    slug: "13-boesl-application",
+    accent: C.navy,
+    icon: `
+      <path d="M4 20h16M5 20v-7M9.5 20v-7M14.5 20v-7M19 20v-7M3 13l9-6 9 6H3z" />`,
+  },
+  {
+    /* Spotting a broker: a shield with a warning mark. Added 2026-12-15. */
+    slug: "14-dalal-chena",
+    accent: C.red,
+    icon: `
+      <path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6l8-3z" />
+      <path d="M12 8.5v4.5" />
+      <circle cx="12" cy="16" r="0.9" fill="currentColor" stroke="none" />`,
+  },
+  {
+    /* Making a CV: a document with a person. Added 2026-12-15. */
+    slug: "15-cv-banano",
+    accent: C.blue,
+    icon: `
+      <path d="M14 3H6v18h12V7l-4-4z" />
+      <path d="M14 3v4h4" />
+      <circle cx="11" cy="11" r="1.8" />
+      <path d="M8.2 16.5c.5-1.5 1.5-2.2 2.8-2.2s2.3.7 2.8 2.2M8 19h8" />`,
+  },
+  {
+    /* Pre-departure cost notebook: a calculator. Added 2026-12-15. */
+    slug: "16-predeparture-cost",
+    accent: C.amber,
+    icon: `
+      <rect x="6" y="3" width="12" height="18" rx="2" />
+      <path d="M9 7.5h6" />
+      <path d="M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01" stroke-width="2.4" />`,
+  },
 ];
 
 function svg({ slug, accent, icon }) {
