@@ -3,6 +3,8 @@ rules_version = '2';
 // Owner-review material for the optional per-user FIWFH data store.
 // STATUS: PUBLISHED 2026-11-21 to cloud.firestore for fiwfh-e4486 (default DB).
 // PUBLIC_FIREBASE_USE_FIRESTORE is still off in the deployed application.
+// 2026-12-15: alertSubscriptions match block added and published (visitor
+// job-alert subscribe/unsubscribe; see docs/JOB_ALERTS_SETUP.md).
 //
 // Scope rule: a function may only read variables that are in scope WHERE IT IS
 // DEFINED. Wildcards such as `userId` are bound in the nested `match /users/{userId}`
@@ -114,6 +116,72 @@ service cloud.firestore {
       allow list: if false;
       allow delete: if signedInAs(userId);
       allow create, update: if signedInAs(userId) && validUser(userId);
+    }
+
+    // --- Visitor job-alert subscriptions (added 2026-12-15) -----------------
+    // Anyone may CREATE a subscription (no account needed); nobody may read
+    // or list them through the client SDK — the digest sender reads them
+    // server-side with a service account, which bypasses these rules.
+    // The only client update allowed is deactivation by the token holder:
+    // every digest email links here with ?unsub=<id>&t=<token>, and the rule
+    // below requires the token and every other field to stay identical
+    // while `active` flips to false. Per-element list checks are enforced
+    // client-side (validateAlertSubscription in src/lib/alert-subscriptions.ts)
+    // plus size bounds here, following the /users precedent above.
+    function validSubscriptionCreate() {
+      return request.resource.data.keys().hasOnly([
+               'email', 'countries', 'sectors', 'lang', 'token',
+               'active', 'createdAt', 'updatedAt', 'sentJobIds'
+             ])
+        && request.resource.data.keys().hasAll([
+             'email', 'countries', 'sectors', 'lang', 'token',
+             'active', 'createdAt', 'updatedAt', 'sentJobIds'
+           ])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('^\\S+@\\S+\\.\\S+$')
+        && request.resource.data.countries is list
+        && request.resource.data.countries.size() <= 65
+        && request.resource.data.sectors is list
+        && request.resource.data.sectors.size() <= 40
+        && (request.resource.data.lang == 'bn' || request.resource.data.lang == 'en')
+        && request.resource.data.token is string
+        && request.resource.data.token.size() >= 32
+        && request.resource.data.token.size() <= 128
+        && request.resource.data.token.matches('^[0-9a-f]+$')
+        && request.resource.data.active == true
+        && request.resource.data.sentJobIds is list
+        && request.resource.data.sentJobIds.size() == 0
+        && isIsoDate(request.resource.data.createdAt)
+        && isIsoDate(request.resource.data.updatedAt);
+    }
+
+    function validDeactivation() {
+      return request.resource.data.keys().hasOnly([
+               'email', 'countries', 'sectors', 'lang', 'token',
+               'active', 'createdAt', 'updatedAt', 'sentJobIds'
+             ])
+        && request.resource.data.keys().hasAll([
+             'email', 'countries', 'sectors', 'lang', 'token',
+             'active', 'createdAt', 'updatedAt', 'sentJobIds'
+           ])
+        && request.resource.data.token == resource.data.token
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.countries == resource.data.countries
+        && request.resource.data.sectors == resource.data.sectors
+        && request.resource.data.lang == resource.data.lang
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.sentJobIds == resource.data.sentJobIds
+        && request.resource.data.active == false
+        && isIsoDate(request.resource.data.updatedAt);
+    }
+
+    match /alertSubscriptions/{subscriptionId} {
+      allow get, list: if false;
+      allow create: if validSubscriptionCreate();
+      allow update: if validDeactivation();
+      allow delete: if false;
     }
 
     match /{document=**} {

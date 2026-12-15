@@ -11,6 +11,49 @@ const title = t(lang, 'user.alerts');
 const description = t(lang, 'user.alertsHelp');
 ---
 <AccountPageShell lang={lang} pageKey="alerts" title={title} description={description} logicalPath="alerts">
+  <section class="panel" aria-labelledby="alert-visitor-title">
+    <h2 id="alert-visitor-title">{t(lang, 'user.alertVisitorTitle')}</h2>
+    <p class="muted">{t(lang, 'user.alertVisitorHelp')}</p>
+    <p class="muted small" data-alerts-delivery-status role="status"></p>
+    <form data-alerts-subscribe-form novalidate>
+      <label class="alert-email-label" for="alert-visitor-email">{t(lang, 'user.alertEmail')}</label>
+      <input
+        id="alert-visitor-email"
+        class="alert-email-input"
+        type="email"
+        data-alert-email
+        autocomplete="email"
+        inputmode="email"
+        required
+      />
+      <fieldset class="pref-group">
+        <legend>{t(lang, 'user.prefCountries')}</legend>
+        <div class="pref-options">
+          {COUNTRIES.map((c) => (
+            <label class="check-row">
+              <input type="checkbox" name="visitor-country" value={c.id} />
+              <span>{lang === 'en' ? c.nameEn : c.nameBn}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="pref-group">
+        <legend>{t(lang, 'user.prefCategories')}</legend>
+        <div class="pref-options">
+          {SECTORS.map((s) => (
+            <label class="check-row">
+              <input type="checkbox" name="visitor-sector" value={s.id} />
+              <span>{lang === 'en' ? s.nameEn : s.nameBn}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <button class="btn btn-primary" type="submit" data-alert-subscribe-btn>{t(lang, 'user.alertSubscribe')}</button>
+      <button class="btn" type="button" data-alert-unsubscribe-own hidden>{t(lang, 'user.alertsOff')}</button>
+      <p class="inline-status" data-alert-subscribe-status role="status"></p>
+    </form>
+  </section>
+
   <section class="panel">
     <h2>{t(lang, 'user.settings')}</h2>
     <label class="check-row">
@@ -66,10 +109,20 @@ const description = t(lang, 'user.alertsHelp');
   </section>
 </AccountPageShell>
 
+<script>
+  import '../scripts/alert-subscribe.ts';
+</script>
+
 <style>
   .pref-group { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 14px 0; }
   .pref-group legend { font-weight: 700; padding: 0 6px; }
   .pref-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; max-height: 260px; overflow: auto; }
   .check-row { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
   .inline-status { min-height: 1.2em; color: var(--brand-blue-700); font-weight: 700; }
+  .alert-email-label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .alert-email-input {
+    width: min(100%, 420px); min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .alert-email-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
