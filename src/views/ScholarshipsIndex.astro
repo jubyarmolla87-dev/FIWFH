@@ -1,0 +1,42 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ScholarshipCard from '../components/ScholarshipCard.astro';
+import { SCHOLARSHIPS } from '../data/scholarships';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<MainLayout
+  lang={lang}
+  path="scholarships"
+  title={t(lang, 'scholarships.title')}
+  description={t(lang, 'scholarships.intro')}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+        { label: t(lang, 'scholarships.title') },
+      ]}
+    />
+    <div class="page-head">
+      <span class="section-kicker">{lang === 'en' ? 'Study abroad' : 'বিদেশে পড়াশোনা'}</span>
+      <h1>{t(lang, 'scholarships.title')}</h1>
+      <p class="page-lede">{t(lang, 'scholarships.intro')}</p>
+      <p class="muted">{t(lang, 'scholarships.disclaimer')}</p>
+    </div>
+
+    <div class="sp-grid">
+      {SCHOLARSHIPS.map((s) => <ScholarshipCard scholarship={s} lang={lang} />)}
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 18px; margin: 8px 0 32px; }
+</style>

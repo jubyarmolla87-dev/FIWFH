@@ -1,0 +1,97 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { getCountry } from '../data/countries';
+import { flagSrc } from '../data/images';
+import { formatDate } from '../utils/dates';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import type { Scholarship } from '../data/scholarships';
+
+interface Props {
+  lang: Lang;
+  scholarship: Scholarship;
+}
+const { lang, scholarship: s } = Astro.props;
+const country = s.countryId ? getCountry(s.countryId) : undefined;
+const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : s.countriesLabel[lang];
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+---
+
+<MainLayout
+  lang={lang}
+  path={`scholarships/${s.id}`}
+  title={`${s.name} — ${countryName}`}
+  description={s.eligibility[lang]}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+        { label: t(lang, 'scholarships.title'), href: localePath(lang, 'scholarships') },
+        { label: s.name },
+      ]}
+    />
+
+    <article>
+      <header class="article-head">
+        <span class="section-kicker">{countryName}</span>
+        <h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          {country && <img class="page-flag" src={flagSrc(country.code)} alt="" width="34" height="24" />}
+          {s.name}
+        </h1>
+        <p class="page-lede">{s.eligibility[lang]}</p>
+        <div class="page-facts">
+          <span class="chip">{s.levelsLabel[lang]}</span>
+          <span class="chip">{countryName}</span>
+          <span class="chip">{L('শেষ যাচাই', 'Last checked')}: {formatDate(s.lastCheckedAt, lang)}</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>{t(lang, 'scholarships.deadline')}</h2>
+        <p>
+          {s.deadline
+            ? <strong>{formatDate(s.deadline, lang)}</strong>
+            : <span>{L('এই মুহূর্তে নির্দিষ্ট তারিখ নেই', 'No fixed date right now')}</span>}
+          <span class="muted"> — {s.deadlineNote[lang]}</span>
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>{t(lang, 'scholarships.eligibility')}</h2>
+        <p>{s.eligibility[lang]}</p>
+      </section>
+
+      <section class="panel">
+        <h2>{t(lang, 'scholarships.covers')}</h2>
+        <p>{s.covers[lang]}</p>
+      </section>
+
+      <section class="panel">
+        <h2>{t(lang, 'scholarships.levels')}</h2>
+        <p>{s.levelsLabel[lang]}</p>
+        <p style="margin-top:14px">
+          <a class="btn btn-accent" href={s.applyUrl} target="_blank" rel="noopener noreferrer">
+            {t(lang, 'scholarships.apply')}
+          </a>
+        </p>
+        <p class="muted small">{s.applyUrl}</p>
+      </section>
+
+      <p class="muted">{t(lang, 'scholarships.disclaimer')}</p>
+      <p>
+        <a href={localePath(lang, 'scholarships')}>← {t(lang, 'scholarships.backAll')}</a>
+        {country && (
+          <>
+            {' · '}
+            <a href={localePath(lang, `countries/${country.slug}`)}>
+              {L(`${countryName}-এর চাকরি ও তথ্য`, `Jobs and information for ${countryName}`)}
+            </a>
+          </>
+        )}
+      </p>
+    </article>
+  </div>
+</MainLayout>

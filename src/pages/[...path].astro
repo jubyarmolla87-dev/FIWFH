@@ -37,6 +37,10 @@ import CareerReadiness from '../views/CareerReadiness.astro';
 import Preferences from '../views/Preferences.astro';
 import Feedback from '../views/Feedback.astro';
 import Support from '../views/Support.astro';
+import ScholarshipsIndex from '../views/ScholarshipsIndex.astro';
+import ScholarshipDetail from '../views/ScholarshipDetail.astro';
+import CareerMatching from '../views/CareerMatching.astro';
+import { SCHOLARSHIPS } from '../data/scholarships';
 
 export const getStaticPaths = (async () => {
   const { jobs } = await loadSite();
@@ -157,6 +161,14 @@ export const getStaticPaths = (async () => {
     add(lang, 'community', { page: 'community' });
     add(lang, 'feedback', { page: 'feedback' });
     add(lang, 'support', { page: 'support' });
+    /* Scholarships: verified data module (official sources only), list +
+       one detail page per programme. Career matching: public tool that
+       compares a visitor's stated qualifications with published jobs. */
+    add(lang, 'scholarships', { page: 'scholarships' });
+    for (const scholarship of SCHOLARSHIPS) {
+      add(lang, `scholarships/${scholarship.id}`, { page: 'scholarship', scholarship });
+    }
+    add(lang, 'career-matching', { page: 'career-matching', jobs });
     add(lang, 'profile', { page: 'profile' });
     /* Private account areas: noindex and excluded from the sitemap. */
     add(lang, 'dashboard', { page: 'dashboard' });
@@ -225,6 +237,9 @@ const VIEWS: Record<string, any> = {
   community: Community,
   feedback: Feedback,
   support: Support,
+  scholarships: ScholarshipsIndex,
+  scholarship: ScholarshipDetail,
+  'career-matching': CareerMatching,
   profile: Profile,
   occupations: OccupationIndex,
   occupation: OccupationDetail,

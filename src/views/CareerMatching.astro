@@ -1,0 +1,191 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { COUNTRIES, getCountry } from '../data/countries';
+import { LANGUAGES } from '../data/languages';
+import { QUALIFICATION_LABEL, CAREER_MATCH_DISCLAIMER, type MatchJob } from '../lib/career-matching';
+import type { JobRecord } from '../utils/jobs';
+
+interface Props {
+  lang: Lang;
+  jobs: JobRecord[];
+}
+const { lang, jobs } = Astro.props;
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+
+/* Client-side catalog: only the fields matching is allowed to compare.
+   Nothing private is involved — every field here is already public. */
+const catalog: MatchJob[] = jobs.map((job) => {
+  const d = job.data;
+  const country = getCountry(d.country);
+  return {
+    id: job.id,
+    title: lang === 'en' ? d.title.en : d.title.bn,
+    employer: d.employerName,
+    countryId: d.country,
+    countryName: country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country,
+    sector: d.sector,
+    qualificationLevel: d.qualificationLevel ?? null,
+    experienceLevel: d.experienceLevel ?? null,
+    languages: (d.languages ?? []).map((l) => ({ code: l.code, level: l.level })),
+    skills: (d.skills ?? []).slice(0, 10).map((s) => (lang === 'en' ? s.en : s.bn)),
+    deadline: d.deadline ?? null,
+  };
+});
+
+/* Languages actually asked for by current jobs, most frequent first. */
+const langCounts = new Map<string, number>();
+for (const job of catalog) for (const l of job.languages) langCounts.set(l.code, (langCounts.get(l.code) ?? 0) + 1);
+const languageOptions = [...langCounts.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .map(([code]) => {
+    const meta = LANGUAGES.find((x) => x.code === code);
+    return { code, label: meta ? (lang === 'en' ? meta.nameEn : meta.nameBn) : code };
+  });
+
+const levelOptions = [
+  { value: 'basic', key: 'language.level.basic' },
+  { value: 'conversational', key: 'language.level.conversational' },
+  { value: 'fluent', key: 'language.level.fluent' },
+  { value: 'native', key: 'language.level.native' },
+  { value: 'certified', key: 'language.level.certified' },
+] as const;
+
+const strings = {
+  strongTitle: t(lang, 'careerMatch.strongTitle'),
+  partialTitle: t(lang, 'careerMatch.partialTitle'),
+  adviceTitle: t(lang, 'careerMatch.adviceTitle'),
+  deadline: t(lang, 'careerMatch.deadline'),
+  viewJob: t(lang, 'careerMatch.viewJob'),
+  noResults: t(lang, 'careerMatch.noResults'),
+  seeAllJobs: t(lang, 'careerMatch.seeAllJobs'),
+  eduAligned: t(lang, 'careerMatch.eduAligned'),
+  expAligned: t(lang, 'careerMatch.expAligned'),
+  langAligned: t(lang, 'careerMatch.langAligned'),
+  eduBelow: t(lang, 'careerMatch.eduBelow'),
+  expBelow: t(lang, 'careerMatch.expBelow'),
+  langMissing: t(lang, 'careerMatch.langMissing'),
+  langWeaker: t(lang, 'careerMatch.langWeaker'),
+  skillsMatched: t(lang, 'careerMatch.skillsMatched'),
+  disclaimer: CAREER_MATCH_DISCLAIMER[lang],
+};
+---
+
+<MainLayout
+  lang={lang}
+  path="career-matching"
+  title={t(lang, 'careerMatch.title')}
+  description={t(lang, 'careerMatch.intro')}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
+        { label: t(lang, 'careerMatch.title') },
+      ]}
+    />
+
+    <div class="page-head">
+      <span class="section-kicker">{L('নিজের যোগ্যতা যাচাই', 'Check your fit')}</span>
+      <h1>{t(lang, 'careerMatch.title')}</h1>
+      <p class="page-lede">{t(lang, 'careerMatch.intro')}</p>
+      <p class="muted">{CAREER_MATCH_DISCLAIMER[lang]}</p>
+    </div>
+
+    <section class="panel" aria-labelledby="cm-form-title">
+      <h2 id="cm-form-title" class="visually-hidden">{t(lang, 'careerMatch.submit')}</h2>
+      <form data-career-form novalidate>
+        <div class="cm-grid">
+          <div>
+            <label class="cm-label" for="cm-education">{t(lang, 'careerMatch.education')}</label>
+            <select id="cm-education" class="cm-input" data-cm-education>
+              {(Object.keys(QUALIFICATION_LABEL) as (keyof typeof QUALIFICATION_LABEL)[]).map((key) => (
+                <option value={key} selected={key === 'secondary'}>{QUALIFICATION_LABEL[key][lang]}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label class="cm-label" for="cm-years">{t(lang, 'careerMatch.years')}</label>
+            <input id="cm-years" class="cm-input" type="number" min="0" max="60" step="1" value="0" data-cm-years inputmode="numeric" />
+          </div>
+          <div>
+            <label class="cm-label" for="cm-level">{t(lang, 'careerMatch.level')}</label>
+            <select id="cm-level" class="cm-input" data-cm-level>
+              {levelOptions.map((o) => (
+                <option value={o.value} selected={o.value === 'conversational'}>{t(lang, o.key)}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="cm-group">
+          <legend>{t(lang, 'careerMatch.languages')}</legend>
+          <div class="cm-options">
+            {languageOptions.map((o) => (
+              <label class="check-row">
+                <input type="checkbox" name="cm-language" value={o.code} checked={o.code === 'en'} />
+                <span>{o.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label class="cm-label" for="cm-skills">{t(lang, 'careerMatch.skills')}</label>
+          <textarea id="cm-skills" class="cm-input" rows="3" data-cm-skills placeholder={L('যেমন: welding, রাজমিস্ত্রি, রান্না', 'e.g. welding, masonry, cooking')}></textarea>
+        </div>
+
+        <fieldset class="cm-group">
+          <legend>{t(lang, 'careerMatch.countries')}</legend>
+          <div class="cm-options">
+            {COUNTRIES.map((c) => (
+              <label class="check-row">
+                <input type="checkbox" name="cm-country" value={c.id} />
+                <span>{lang === 'en' ? c.nameEn : c.nameBn}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <button class="btn btn-accent" type="submit">{t(lang, 'careerMatch.submit')}</button>
+      </form>
+      <noscript><p class="muted">{L('ফল দেখতে JavaScript চালু করুন।', 'Enable JavaScript to see results.')}</p></noscript>
+    </section>
+
+    <section data-career-results hidden aria-live="polite">
+      <div data-cm-strong></div>
+      <div data-cm-partial></div>
+      <div data-cm-advice></div>
+      <p class="muted">{CAREER_MATCH_DISCLAIMER[lang]}</p>
+    </section>
+
+    <p>
+      <a href={localePath(lang, 'jobs')}>{t(lang, 'careerMatch.seeAllJobs')}</a>
+      {' · '}
+      <a href={localePath(lang, 'scholarships')}>{t(lang, 'scholarships.title')}</a>
+    </p>
+  </div>
+
+  <script type="application/json" id="career-catalog" set:html={JSON.stringify(catalog).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="career-strings" set:html={JSON.stringify(strings).replace(/</g, '\\u003c')} />
+  <script>
+    import '../scripts/career-matching.ts';
+  </script>
+</MainLayout>
+
+<style>
+  .cm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 6px; }
+  .cm-label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .cm-input {
+    width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .cm-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .cm-group { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 14px 0; }
+  .cm-group legend { font-weight: 700; padding: 0 6px; }
+  .cm-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 14px; max-height: 240px; overflow: auto; }
+  .check-row { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+</style>

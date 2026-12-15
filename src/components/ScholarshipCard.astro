@@ -1,0 +1,75 @@
+---
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import { getCountry } from '../data/countries';
+import { flagSrc } from '../data/images';
+import { formatDate } from '../utils/dates';
+import type { Scholarship } from '../data/scholarships';
+
+interface Props {
+  scholarship: Scholarship;
+  lang: Lang;
+}
+const { scholarship: s, lang } = Astro.props;
+const country = s.countryId ? getCountry(s.countryId) : undefined;
+const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : s.countriesLabel[lang];
+const detailUrl = localePath(lang, `scholarships/${s.id}`);
+const deadlineText = s.deadline ? formatDate(s.deadline, lang) : s.deadlineNote[lang];
+---
+
+<article class="sp-card">
+  <div class="sp-top">
+    <span class="sp-country">
+      {country && <img class="sp-flag" src={flagSrc(country.code)} alt="" width="24" height="18" loading="lazy" decoding="async" />}
+      <strong>{countryName}</strong>
+    </span>
+    <span class="sp-levels">{s.levelsLabel[lang]}</span>
+  </div>
+  <h2 class="sp-title"><a href={detailUrl}>{s.name}</a></h2>
+  <dl class="sp-rows">
+    <div class="sp-row">
+      <dt>{t(lang, 'scholarships.deadline')}</dt>
+      <dd>
+        <strong class:list={['sp-deadline-pill', !s.deadline && 'sp-deadline-pill-note']}>{deadlineText}</strong>
+      </dd>
+    </div>
+    <div class="sp-row">
+      <dt>{t(lang, 'scholarships.eligibility')}</dt>
+      <dd class="sp-clamp">{s.eligibility[lang]}</dd>
+    </div>
+    <div class="sp-row">
+      <dt>{t(lang, 'scholarships.checked')}</dt>
+      <dd>{formatDate(s.lastCheckedAt, lang)}</dd>
+    </div>
+  </dl>
+  <div class="sp-actions">
+    <a class="btn btn-primary" href={s.applyUrl} target="_blank" rel="noopener noreferrer">{t(lang, 'scholarships.apply')}</a>
+  </div>
+</article>
+
+<style>
+  .sp-card {
+    padding: 16px; border-radius: 20px; border: 1px solid var(--line);
+    background: linear-gradient(180deg, #eef2ff, var(--surface) 58%);
+    box-shadow: 0 12px 28px -20px rgba(8, 43, 80, 0.45);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .sp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .sp-country { display: inline-flex; align-items: center; gap: 9px; font-size: 1.1rem; }
+  .sp-flag { width: 34px; height: 25px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+  .sp-levels { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+  .sp-title { margin: 6px 0 2px; font-size: 1.25rem; }
+  .sp-title a { text-decoration: none; }
+  .sp-rows { margin: 4px 0 0; display: flex; flex-direction: column; flex: 1; }
+  .sp-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .sp-row dt { font-size: 0.95rem; font-weight: 700; color: var(--muted-strong, var(--muted)); }
+  .sp-row dd { margin: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .sp-deadline-pill {
+    display: inline-flex; padding: 4px 14px; border-radius: 999px;
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #14532d; font-weight: 800;
+  }
+  .sp-deadline-pill-note { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-size: 0.9rem; }
+  .sp-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .sp-actions { margin-top: 10px; }
+</style>
