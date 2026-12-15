@@ -389,6 +389,54 @@
         "remote-customer-support-specialist-bonusly-dhaka"
       ],
       "approvedAt": "2026-12-15"
+    },
+    {
+      "id": "batch-2026-12-15-0953",
+      "title": "নতুন batch — ১০টি job (১৫ ডিসেম্বর ২০২৬, সকাল ৯:৫৩ check)",
+      "submittedAt": "2026-12-15",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "malaysia-packer-sincere-service-centre-kuala-lumpur",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malaysia-storekeeper-ban-hin-bee",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malaysia-store-assistant-one-dental-supply",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "canada-kitchen-helper-imperial-china-lethbridge-50919825",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "canada-kitchen-helper-bahay-kubo-lloydminster-50901013",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "united-states-landscape-laborer-foret-thibodaux-h2b",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "united-states-landscape-laborer-designscapes-centennial-h2b",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malta-kitchen-assistant-bebirgu-birgu",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "belgium-phd-train-fast-siemens-leuven",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "remote-inbound-outbound-caller-sterry",
+          "submittedAt": "2026-12-15"
+        }
+      ]
     }
   ]
 }
