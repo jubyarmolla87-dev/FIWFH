@@ -1,8 +1,10 @@
 ---
 /**
- * Support page — voluntary support information only. No payment method is
- * connected yet (the dashed box below is intentionally empty). The form
- * opens the visitor's email app with a prefilled message to SITE.email.
+ * Support page — voluntary support information. Payment numbers below are
+ * the owner's own mobile-banking numbers (owner-supplied 2026-12-15) for
+ * website-maintenance support only; the copy makes that explicit wherever
+ * a number appears. The form opens the visitor's email app with a
+ * prefilled message to SITE.email.
  */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
@@ -17,6 +19,12 @@ interface Props {
 const { lang } = Astro.props;
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const title = L('সাপোর্ট করুন', 'Support us');
+
+/* Owner-supplied numbers for voluntary maintenance support (2026-12-15). */
+const PAYMENT_METHODS = [
+  { id: 'bkash', label: L('bKash (বিকাশ)', 'bKash'), number: '01995533516' },
+  { id: 'nagad', label: L('Nagad (নগদ)', 'Nagad'), number: '01942320952' },
+] as const;
 ---
 
 <MainLayout
@@ -90,15 +98,25 @@ const title = L('সাপোর্ট করুন', 'Support us');
 
     <section class="panel sup-pay" aria-labelledby="sup-pay-title">
       <h2 id="sup-pay-title">{L('টাকা পাঠানোর মাধ্যম', 'How to send money')}</h2>
-      <div class="sup-pay-empty" aria-hidden="true">
-        <span>{L('শীঘ্রই আসছে', 'Coming soon')}</span>
-      </div>
-      <p class="muted small">
-        {L(
-          'এখনো কোনো মাধ্যম চালু হয়নি। মাধ্যম চালু হলে এখানে দেখা যাবে। সাপোর্ট সম্পূর্ণ স্বেচ্ছায় — চাকরির জন্য কোনো টাকা লাগবে না।',
-          'No method is live yet. It will appear here when available. Support is completely voluntary — you never need to pay for a job.',
-        )}
-      </p>
+      <p class="sup-pay-note" role="note">{t(lang, 'support.payNote')}</p>
+      <ul class="sup-pay-list">
+        {PAYMENT_METHODS.map((m) => (
+          <li class="sup-pay-row">
+            <span class="sup-pay-method">{m.label}</span>
+            <output class="sup-pay-number" dir="ltr" aria-label={`${m.label}: ${m.number}`}>{m.number}</output>
+            <button
+              class="btn sup-copy-btn"
+              type="button"
+              data-copy-number={m.number}
+              data-copied-label={t(lang, 'support.copied')}
+              aria-label={`${t(lang, 'support.copyNumber')} — ${m.label}`}
+            >
+              {t(lang, 'support.copyNumber')}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="muted small" data-copy-status data-copied-status={t(lang, 'support.numberCopied')} role="status" aria-live="polite"></p>
     </section>
   </div>
 </MainLayout>
@@ -116,12 +134,22 @@ const title = L('সাপোর্ট করুন', 'Support us');
   .fb-field input:focus-visible,
   .fb-field textarea:focus-visible,
   .fb-field select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .sup-pay-empty {
-    display: flex; align-items: center; justify-content: center;
-    min-height: 110px; margin: 12px 0;
-    border: 2px dashed var(--line-strong, var(--line)); border-radius: 16px;
-    color: var(--muted); font-weight: 700; background: var(--surface-sunken, transparent);
+  .sup-pay-note {
+    margin: 12px 0; padding: 12px 14px; border-radius: 12px; font-weight: 600;
+    border: 1px solid var(--line-strong, var(--line)); background: var(--surface-sunken, transparent);
   }
+  .sup-pay-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .sup-pay-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+  }
+  .sup-pay-method { font-weight: 800; min-width: 110px; }
+  .sup-pay-number {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; overflow-wrap: anywhere;
+  }
+  .sup-copy-btn { margin-left: auto; min-height: 44px; }
+  .sup-copy-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
 
 <script define:vars={{ email: SITE.email, lang }}>
@@ -143,5 +171,40 @@ const title = L('সাপোর্ট করুন', 'Support us');
     ];
     const subject = pick(form.dataset.subjectBn, form.dataset.subjectEn);
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;
+  });
+
+  /* Copy a payment number (Clipboard API with a textarea fallback). */
+  const copyStatus = document.querySelector('[data-copy-status]');
+  document.querySelectorAll('[data-copy-number]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const number = button.getAttribute('data-copy-number') ?? '';
+      if (!number) return;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(number);
+          copied = true;
+        }
+      } catch { /* fall through to the textarea path */ }
+      if (!copied) {
+        const area = document.createElement('textarea');
+        area.value = number;
+        area.setAttribute('readonly', '');
+        area.style.position = 'absolute';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        try { copied = document.execCommand('copy'); } catch { copied = false; }
+        area.remove();
+      }
+      if (!copied) return;
+      const original = button.textContent;
+      const doneLabel = button.getAttribute('data-copied-label') ?? original;
+      button.textContent = doneLabel;
+      if (copyStatus instanceof HTMLElement) {
+        copyStatus.textContent = copyStatus.getAttribute('data-copied-status') ?? '';
+      }
+      window.setTimeout(() => { button.textContent = original; }, 2000);
+    });
   });
 </script>
