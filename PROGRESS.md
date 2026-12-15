@@ -1,3 +1,34 @@
+# PROGRESS — Batch 39 (monthly BDT salary conversion)
+
+**Status:** COMPLETE and deployed (2026-12-15) · code commit `9fdffcf`
+
+- **Exchange-rate config:** `src/data/exchange-rates.ts` — dated snapshot
+  (15 Dec 2026, ExchangeRate-API open endpoint) with BDT-per-unit for every
+  currency used by published jobs, `EXCHANGE_RATES_AS_OF`, monthly-conversion
+  assumptions and `isExchangeRateStale()` (>30 days). Refresh = re-fetch,
+  recompute, update values + date together.
+- **Conversion:** `formatMonthlyBdt()` in `src/utils/salary.ts` renders
+  `≈ ৳X–Y/মাস (আনুমানিক)` / `≈ ৳X–Y/month (approximate)` next to the stated
+  salary on every job card and detail page — always labelled, fresh or stale.
+  Periods: month ×1, year ÷12, week ×52/12, day ×26, hour × stated
+  hours/week from the contract note (`hoursPerWeekFromContractNote()`) else
+  the documented 40h/week default. Per-record `exchangeRate` wins over the
+  snapshot; reviewed monthly `bdtEstimate` is the fallback for unknown
+  currencies; already-BDT monthly salaries show no duplicate. Estimate
+  salaries (`salaryEstimateText`) carry the same conversion appended.
+- **Detail rate note:** when a record has no own rate, the detail page shows
+  `Rate: 1 CAD = ৳86.5083 · 15 December 2026 · approximate` from the snapshot.
+- Gates: check 0 errors (1 pre-existing hint from an untracked tmp file) ·
+  test **316/316** (4 new conversion tests) · build **998 pages** ·
+  check:links 0 problems · qa:a11y 0 findings. Salary-count snapshot in
+  `tests/seo-dom.test.mjs` re-measured from files after owner batch publishes
+  (205 with salary / 202 evidenced at commit time; owner batches move this).
+- Live: BN detail shows `৩৯ CAD ঘণ্টাপ্রতি ≈ ৳৫৮৪,৭৯৬/মাস (আনুমানিক)`; EN shows
+  `39 CAD per hour ≈ ৳584,796/month (approximate)` plus the dated rate note;
+  jobs listing carries the conversion on cards.
+
+---
+
 # PROGRESS — Batch 38 (country photos for all + five new guides)
 
 **Status:** COMPLETE and deployed (2026-12-15) · code commit `9797de8`
