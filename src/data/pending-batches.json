@@ -240,57 +240,23 @@
       "id": "batch-2026-12-14-allcountries2",
       "title": "সব দেশ batch 2 — ১২টি job (১৪ ডিসেম্বর ২০২৬, রাত)",
       "submittedAt": "2026-12-15",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "croatia-kitchen-assistant-valamar",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malta-kitchen-helper-nomad-caterers-sliema",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malta-kitchen-hand-veladrians-rabat",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "ireland-healthcare-assistant-hse-limerick",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "italy-entertainers-animators-yf-group",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "greece-housekeeper-sani-ikos",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "finland-doctoral-researcher-influence-helsinki",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "spain-doctoral-researcher-terra-med-balears",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "czechia-phd-structural-biology-ceitec-brno",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "germany-research-associate-ai-thws-wurzburg",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-kingdom-staff-nurse-mental-health-tewv-durham",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "netherlands-data-visualization-engineer-optiver-amsterdam",
-          "submittedAt": "2026-12-15"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "croatia-kitchen-assistant-valamar",
+        "malta-kitchen-helper-nomad-caterers-sliema",
+        "malta-kitchen-hand-veladrians-rabat",
+        "ireland-healthcare-assistant-hse-limerick",
+        "italy-entertainers-animators-yf-group",
+        "greece-housekeeper-sani-ikos",
+        "finland-doctoral-researcher-influence-helsinki",
+        "spain-doctoral-researcher-terra-med-balears",
+        "czechia-phd-structural-biology-ceitec-brno",
+        "germany-research-associate-ai-thws-wurzburg",
+        "united-kingdom-staff-nurse-mental-health-tewv-durham",
+        "netherlands-data-visualization-engineer-optiver-amsterdam"
+      ],
+      "approvedAt": "2026-12-15"
     }
   ]
 }
