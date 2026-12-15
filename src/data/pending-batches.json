@@ -372,57 +372,23 @@
       "id": "batch-2026-12-15-0153",
       "title": "নতুন batch — ১২টি job (১৫ ডিসেম্বর ২০২৬, রাত ১:৫৩ check)",
       "submittedAt": "2026-12-15",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "malaysia-general-worker-leekim-pendang",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malaysia-general-worker-farm-fresh-johor-bahru",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malaysia-general-construction-worker-llh-golden-ampang",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "japan-ssw-fresh-vegetable-cutting-mintoku-kawagoe",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "uae-hotel-cleanliness-expert-delta-marriott-dubai",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "uae-housing-attendant-jw-marriott-marquis-dubai",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "qatar-waiter-waitress-centro-capital-rotana-doha",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "malta-kitchen-helper-d-caterers-santa-venera",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "germany-phd-powder-injection-moulding-kit-karlsruhe",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "canada-production-labourer-ganong-st-stephen",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "united-states-construction-concrete-laborer-mcgill-omaha-h2b",
-          "submittedAt": "2026-12-15"
-        },
-        {
-          "id": "remote-customer-support-specialist-bonusly-dhaka",
-          "submittedAt": "2026-12-15"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "malaysia-general-worker-leekim-pendang",
+        "malaysia-general-worker-farm-fresh-johor-bahru",
+        "malaysia-general-construction-worker-llh-golden-ampang",
+        "japan-ssw-fresh-vegetable-cutting-mintoku-kawagoe",
+        "uae-hotel-cleanliness-expert-delta-marriott-dubai",
+        "uae-housing-attendant-jw-marriott-marquis-dubai",
+        "qatar-waiter-waitress-centro-capital-rotana-doha",
+        "malta-kitchen-helper-d-caterers-santa-venera",
+        "germany-phd-powder-injection-moulding-kit-karlsruhe",
+        "canada-production-labourer-ganong-st-stephen",
+        "united-states-construction-concrete-laborer-mcgill-omaha-h2b",
+        "remote-customer-support-specialist-bonusly-dhaka"
+      ],
+      "approvedAt": "2026-12-15"
     }
   ]
 }
