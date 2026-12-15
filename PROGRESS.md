@@ -1,3 +1,39 @@
+# PROGRESS — Batch 43/44 (support payments + Bengali default language)
+
+**Status:** COMPLETE and deployed (2026-12-15) · code commits `e789857`
+(support), `5352efb` (language)
+
+- **Support payments (Batch 43):** `/support/` + `/bn/support/` now list the
+  owner's bKash 01995533516 and Nagad 01942320952 for voluntary website-
+  maintenance support, each with a copy button (Clipboard API + textarea
+  fallback, copied feedback). The "শীঘ্রই আসছে / Coming soon" box is
+  removed; the panel states in both languages that this is voluntary
+  maintenance support, not a job fee, with no guarantee, and everything
+  stays free regardless.
+- **Bengali default language (Batch 44):** owner decision superseding the
+  earlier English-default rule. URL architecture unchanged (EN at `/`,
+  BN at `/bn/`, canonicals/hreflang intact, x-default now `/bn/`), but a
+  pre-paint inline redirect in `MainLayout` (mirrored by the pure
+  `defaultLanguageRedirect()` in `src/i18n/routing.ts`, `DEFAULT_LANG='bn'`)
+  sends readers with no stored choice from any English URL to its `/bn/`
+  twin — homepage, jobs and every other page. ENG/BN clicks (header,
+  footer, drawer) store `fiwfh_lang=en|bn` via
+  `src/scripts/language-preference.ts` and that choice is honoured on
+  every later load. QA harnesses seed the addressed language per
+  navigation so page-addressed checks stay deterministic.
+- Gates: check 0 errors · test **357/357** (11 new) · build **1056 pages** ·
+  check:links 0 problems · qa:a11y 0 findings · qa:account **256/256** ·
+  qa:visual **190 renders, 0 problems** · qa:interaction 79/83 (same four
+  pre-existing job-count expectations from owner batch drift as before;
+  salary snapshot re-measured 209/206 after rebase).
+- Live verified in a real browser: `/` → `/bn/` (Bengali home),
+  `/jobs/` → `/bn/jobs/`; clicking ENG stores `en` and a later `/bn/jobs/`
+  visit returns to English; BN click restores Bengali default behaviour.
+  Support page shows both numbers + copy buttons (copied status confirmed),
+  disclaimer present, coming-soon text absent.
+
+---
+
 # PROGRESS — Batch 42 (cross-device sync via Firestore)
 
 **Status:** COMPLETE and deployed (2026-12-15) · code commit `a48148d`
