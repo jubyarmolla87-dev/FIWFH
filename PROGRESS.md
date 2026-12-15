@@ -1,3 +1,40 @@
+# PROGRESS — Batch 40 (visitor email job alerts)
+
+**Status:** COMPLETE and deployed (2026-12-15) · code commits `1beff71`,
+`04544e7`, `4b9dc51` · **owner email-service setup still required** (below)
+
+- **Subscribe (works now):** visitor form on `/alerts/` + `/bn/alerts/`
+  (email + country/sector picks, no account) writes to Firestore
+  `alertSubscriptions` under create-only public rules; reads are denied to
+  every client. Token-based unsubscribe works from the email link
+  (`?unsub=&t=`) and from the same browser. Verified end-to-end in a real
+  browser on the live site (subscribe → success text → unsubscribe →
+  confirmation text), then test docs were deleted and tight rules restored.
+- **Digest sender (built, dormant until env set):** `api/alerts-cron`
+  (daily Vercel Cron 03:00 UTC) fetches `/alerts-feed.json`, matches new
+  jobs per subscriber (country OR sector; empty = everything; never before
+  the subscription date; never twice via `sentJobIds`), and sends one
+  digest per subscriber through the Resend REST API with an unsubscribe
+  link in every message. Needs `RESEND_API_KEY`, `ALERTS_FROM_EMAIL`,
+  `FIREBASE_SERVICE_ACCOUNT_JSON` (+ optional `CRON_SECRET`) — all free
+  tier (Resend 3k/mo·100/day, Firestore Spark, Vercel Hobby cron).
+  `GET /api/alerts-cron?status=1` honestly reports
+  `{armed:false, missing:[...]}` until then; steps in
+  `docs/JOB_ALERTS_SETUP.md`. The alerts page shows the same state.
+- **Rules published** to `fiwfh-e4486` (2026-12-15, firebase CLI).
+  Live debugging found and fixed a latent bug: Firestore `matches()`
+  requires full-string match, so `isIsoDate`'s prefix-only regex rejected
+  every ISO datetime — this also affected the pre-existing `/users` rule.
+- CSP: `firestore.googleapis.com` added to connect-src in `vercel.json`
+  and `public/_headers` (the client SDK needs it; previously absent).
+- Gates: check 0 errors · test **328/328** (12 new alert tests) · build
+  **998 pages** · check:links 0 problems · qa:a11y 0 findings.
+- Known limitation: no double opt-in (anyone can subscribe any email; the
+  sender only sends FIWFH digests and unsubscribe is one click). Account
+  alert preferences remain separate, preference-only records as before.
+
+---
+
 # PROGRESS — Batch 39 (monthly BDT salary conversion)
 
 **Status:** COMPLETE and deployed (2026-12-15) · code commit `9fdffcf`
