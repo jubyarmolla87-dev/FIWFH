@@ -1,3 +1,39 @@
+# PROGRESS — Batch 41 (career matching + scholarships)
+
+**Status:** COMPLETE and deployed (2026-12-15) · code commit `818ae9e`
+
+- **Career matching** (`/career-matching/`, `/bn/career-matching/`): public
+  BN/EN tool. The visitor states education level, years of experience,
+  languages (+level), skills and preferred countries; `src/lib/career-matching.ts`
+  compares each dimension against published jobs' *stated* requirements only
+  (unstated stays unstated, never invented). Results group jobs into
+  "stronger matches" (no stated-requirement gaps) and "with some gaps",
+  each with per-job reasons, plus aggregate advice computed from current
+  published jobs in the preferred countries (commonly asked languages,
+  education levels, experience, skills). No eligibility verdict, no score,
+  no visa inference; disclaimer on the page and in the results. Verified in
+  a real browser on the live site (degree + 3 yrs + welding produced both
+  groups and the advice section).
+- **Scholarships** (`/scholarships/`, `/bn/scholarships/`, detail per
+  programme): verified registry in `src/data/scholarships.ts` — Chevening,
+  Türkiye Scholarships, Stipendium Hungaricum, Erasmus Mundus Joint
+  Masters, MEXT — checked against official pages on 2026-12-15. ISO
+  deadlines only where the official calendar publishes one (Hungary
+  2027-01-15, Türkiye cycle 10 Jan–20 Feb); otherwise null + an honest
+  note. Official apply links only (host allowlist pinned in tests);
+  GKS/CSC/Australia Awards were excluded because their official pages
+  could not be verified this round. Job-style cards (`ScholarshipCard`)
+  link to detail pages with deadline, eligibility, coverage and the
+  official apply button. Header Tools panel links both new routes.
+- Gates: check 0 errors · test **343/343** (15 new) · build **1012 pages** ·
+  check:links 0 problems · qa:a11y 0 findings. `qa:interaction` 79/83 —
+  the 4 failures are pre-existing job-count expectations in
+  `scripts/qa-interaction.mjs` drifting from owner batch publishes
+  (files untouched by this batch; a quoted-frontmatter regex gap in that
+  script's counter was identified but left for a separate fix).
+
+---
+
 # PROGRESS — Batch 40 (visitor email job alerts)
 
 **Status:** COMPLETE and deployed (2026-12-15) · code commits `1beff71`,
