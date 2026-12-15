@@ -174,13 +174,18 @@ if (root) {
     return section;
   }
 
+  /* The visitor email-alert form on the alerts page works signed-out, so
+     the signed-out lockout must never disable its controls. */
+  const isVisitorAlertControl = (el: HTMLElement) =>
+    el.closest('[data-alerts-subscribe-form]') !== null;
+
   function showSignedOut(): void {
     renderedUid = null;
     setStatus(strings['need-sign-in'] ?? 'Sign in first');
     signInPrompt(status, strings['no-access'] ?? 'Sign in to view this information');
     showStorageMode(false);
     pageRoot.querySelectorAll<HTMLElement>('input, select, textarea, button').forEach((el) => {
-      el.setAttribute('disabled', '');
+      if (!isVisitorAlertControl(el)) el.setAttribute('disabled', '');
     });
     for (const container of pageRoot.querySelectorAll<HTMLElement>('[data-account-list], [data-dashboard-profile], [data-dashboard-saved], [data-dashboard-favorites], [data-dashboard-prefs], [data-notification-history], [data-career-report]')) {
       container.textContent = strings['no-access'] ?? 'Sign in to view this information';

@@ -140,7 +140,7 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() >= 5
         && request.resource.data.email.size() <= 254
-        && request.resource.data.email.matches('^\\S+@\\S+\\.\\S+$')
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
         && request.resource.data.countries is list
         && request.resource.data.countries.size() <= 65
         && request.resource.data.sectors is list

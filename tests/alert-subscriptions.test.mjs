@@ -233,6 +233,15 @@ test('sender requires the cron secret and emails only new matches once', async (
   assert.ok(patches.find((p) => p.id === 's1').fields.sentJobIds.includes('old-my'));
 });
 
+test('signed-out account lockout never disables the visitor alert form', () => {
+  const accountPages = readFileSync('src/scripts/account-pages.ts', 'utf8');
+  assert.match(accountPages, /isVisitorAlertControl/);
+  assert.match(accountPages, /closest\('\[data-alerts-subscribe-form\]'\)/);
+  const alertsView = readFileSync('src/views/Alerts.astro', 'utf8');
+  assert.match(alertsView, /data-alerts-subscribe-form/);
+  assert.match(alertsView, /alert-subscribe\.ts/);
+});
+
 test('rules and CSP pin the subscription surface', () => {
   const rules = readFileSync('firestore.rules', 'utf8');
   assert.match(rules, /match \/alertSubscriptions\/\{subscriptionId\}/);
