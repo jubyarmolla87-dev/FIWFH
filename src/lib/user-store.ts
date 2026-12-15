@@ -426,8 +426,9 @@ export class LocalUserStore implements UserDataStore {
 }
 
 /**
- * Firestore adapter. It is only constructed when PUBLIC_FIREBASE_USE_FIRESTORE
- * is true, so an unconfigured project never loads or bills the service.
+ * Firestore adapter (cross-device sync). Constructed when USE_FIRESTORE is
+ * on — i.e. a Firebase project is configured and the kill-switch env var is
+ * not 'false' — so an unconfigured build never loads or bills the service.
  */
 export class FirestoreUserStore implements UserDataStore {
   async load(uid: string): Promise<UserDataLoad> {

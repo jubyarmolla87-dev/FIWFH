@@ -2,7 +2,9 @@ rules_version = '2';
 
 // Owner-review material for the optional per-user FIWFH data store.
 // STATUS: PUBLISHED 2026-11-21 to cloud.firestore for fiwfh-e4486 (default DB).
-// PUBLIC_FIREBASE_USE_FIRESTORE is still off in the deployed application.
+// Cross-device sync enabled 2026-12-15 (Batch 42): the app uses Firestore for
+// signed-in user records whenever Firebase is configured; the env var
+// PUBLIC_FIREBASE_USE_FIRESTORE=false is now only an emergency kill-switch.
 // 2026-12-15: alertSubscriptions match block added and published (visitor
 // job-alert subscribe/unsubscribe; see docs/JOB_ALERTS_SETUP.md).
 //

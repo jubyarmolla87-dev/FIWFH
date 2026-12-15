@@ -64,7 +64,19 @@ export const MISSING_FIREBASE_KEYS: string[] = REQUIRED.filter((key) => !config[
 
 export const FIREBASE_CONFIGURED = MISSING_FIREBASE_KEYS.length === 0;
 
-/** Optional persistent store. False unless the owner enables it in Firebase. */
-export const USE_FIRESTORE = read('PUBLIC_FIREBASE_USE_FIRESTORE') === 'true';
+/**
+ * Cross-device persistence decision (Batch 42, 2026-12-15): when a Firebase
+ * project is configured, signed-in user records live in Firestore so saved
+ * jobs, alert preferences and career inputs follow the user across devices.
+ * `PUBLIC_FIREBASE_USE_FIRESTORE=false` remains an emergency kill-switch
+ * back to browser-local storage; every other value (including unset) means
+ * "on when configured". Unconfigured builds stay local exactly as before.
+ */
+export function resolveUseFirestore(flagValue: string, configured: boolean): boolean {
+  if (flagValue.trim().toLowerCase() === 'false') return false;
+  return configured;
+}
+
+export const USE_FIRESTORE = resolveUseFirestore(read('PUBLIC_FIREBASE_USE_FIRESTORE'), FIREBASE_CONFIGURED);
 
 export const FIREBASE_CONFIG: FirebaseWebConfig | null = FIREBASE_CONFIGURED ? config : null;

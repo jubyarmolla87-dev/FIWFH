@@ -387,25 +387,29 @@ architecture, the public URLs or the Google-only sign-in policy.
   proxies `/__/auth/*` to the Firebase project. No service-account key or private
   secret belongs in `src/`.
 - **Per-user data interface.** `src/lib/user-store.ts` is the only place that
-  reads or writes user records. `LocalUserStore` is active by default
-  (`fiwfh_user_<uid>`, browser-local, no cross-device claim); `FirestoreUserStore`
-  is constructed only when `PUBLIC_FIREBASE_USE_FIRESTORE=true`. Callers must pass
+  reads or writes user records. Since Batch 42 (2026-12-15, owner-requested
+  cross-device sync) `FirestoreUserStore` is active whenever Firebase is
+  configured (`resolveUseFirestore` in `src/lib/firebase-config.ts`);
+  `PUBLIC_FIREBASE_USE_FIRESTORE=false` is only an emergency kill-switch back
+  to `LocalUserStore` (browser-local, `fiwfh_user_<uid>`), which remains the
+  fallback for unconfigured builds. Callers must pass
   a real Firebase UID — a cached UID only triggers verification, never grants
   access, and stored JSON can never override the authenticated UID. `load()`
   returns `{ record, warning }`: a corrupt payload is backed up once under
   `fiwfh_user_<uid>_corrupt` and reported, never silently replaced; failed writes
   throw typed `UserDataError`s and leave the previous value intact. Client-side
   `validateUserRecordForFirestore()` mirrors `firestore.rules`.
-- **No automatic storage migration.** Browser-local data is not copied to
-  Firestore when the flag is enabled; that could overwrite newer data on another
-  device. Re-saving preferences is the safe reconciliation path.
-- **Firestore rules are not published.** `firestore.rules` is owner-review
-  material: a user may touch only `/users/{their own uid}`, collection listing
-  and every other path are denied, document IDs and allowed fields are checked.
-  Do not publish rules, create a database or enable the flag yourself. Emulator
-  rules tests are **not** included: the repo has no firebase-tools or Java, and
-  adding either is out of scope. Static validation lives in
-  `tests/user-features.test.mjs`.
+- **Migration is one-way, once-only.** `loadWithMigration()` copies a
+  non-empty browser-local record up when no cloud document exists yet; an
+  existing cloud record always wins and is never merged over or overwritten
+  by local data.
+- **Firestore rules are published** (2026-11-21; alertSubscriptions +
+  isIsoDate full-match fix added 2026-12-15) to project `fiwfh-e4486`:
+  a user may touch only `/users/{their own uid}`, collection listing and
+  every other path are denied, document IDs and allowed fields are checked.
+  Emulator rules tests are **not** included (no Java in this environment).
+  Static validation lives in `tests/user-features.test.mjs` and
+  `tests/firestore-rules.test.mjs`.
 - **Alerts have a provider-neutral seam.** `src/lib/notifications.ts` defines
   `NotificationProvider`, a payload with a UID-scoped idempotency key,
   preference matching, bounded retries, status tracking and a no-provider skip.
