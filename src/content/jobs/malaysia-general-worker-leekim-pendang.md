@@ -1,0 +1,64 @@
+---
+status: "draft"
+verification: "B"
+demo: false
+title:
+  bn: "General Worker (সাধারণ শ্রমিক, খামার)"
+  en: "General Worker"
+originalTitle: "General Worker"
+occupation:
+  bn: "সাধারণ শ্রমিক"
+  en: "General worker"
+sector: "agriculture"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Pendang"
+  en: "Pendang"
+jobType: "full-time"
+employerName: "LEEKIM ENTERPRISE"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "Listing-এ উল্লেখ নেই —"
+  en: "Not stated in the listing"
+experience:
+  bn: "Listing-এ উল্লেখ নেই —"
+  en: "Not stated in the listing"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না।"
+  en: "IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work."
+sourceKind: "recognized-platform"
+applicationUrl: "https://kerja0.my/listing/9470911250-general-worker/"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-15
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-07
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "Pendang-তে LEEKIM ENTERPRISE General Worker (সাধারণ শ্রমিক, খামার) পদে লোক নিচ্ছে। কাজ: durian, tropical ফল ও coffee চাষ; জমি তৈরি, চারা লাগানো, সার/পানি, ফল তোলা, sort/clean/pack, loading-unloading। শিক্ষা: Listing-এ উল্লেখ নেই —। অভিজ্ঞতা: Listing-এ উল্লেখ নেই —। ভাষা: listing-এ উল্লেখ নেই —। বেতন: উল্লেখ নেই —। শেষ তারিখ: 2027-01-07। গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "LEEKIM ENTERPRISE is hiring for General Worker in Pendang. Work: durian, tropical fruit and coffee planting; land preparation, planting, fertilising/watering, harvesting, sorting/cleaning/packing fruit, loading/unloading. Education: Not stated in the listing. Experience: Not stated in the listing. Language: not stated in the listing. Salary: not stated —. Deadline: 2027-01-07. IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "kerja0.my — General Worker, LEEKIM ENTERPRISE, Pendang"
+    url: "https://kerja0.my/listing/9470911250-general-worker/"
+    type: "other"
+    accessedAt: 2026-12-15
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-15
+reviewDueAt: 2026-12-22
+ownerApproved: false
+publishedAt: 2026-12-15
+lastUpdatedAt: 2026-12-15
+sponsored: false
+---

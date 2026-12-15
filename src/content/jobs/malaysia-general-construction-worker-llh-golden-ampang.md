@@ -1,0 +1,64 @@
+---
+status: "draft"
+verification: "B"
+demo: false
+title:
+  bn: "General Construction Worker (নির্মাণ শ্রমিক)"
+  en: "General Construction Worker"
+originalTitle: "General Construction Worker"
+occupation:
+  bn: "নির্মাণ শ্রমিক"
+  en: "Construction worker"
+sector: "construction"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Ampang"
+  en: "Ampang"
+jobType: "full-time"
+employerName: "LLH GOLDEN SDN BHD"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "Listing-এ উল্লেখ নেই —"
+  en: "Not stated in the listing"
+experience:
+  bn: "Listing-এ উল্লেখ নেই —"
+  en: "Not stated in the listing"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না।"
+  en: "IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work."
+sourceKind: "recognized-platform"
+applicationUrl: "https://kerja0.my/listing/6082850017-general-construction-worker/"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-15
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-06
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "Ampang-তে LLH GOLDEN SDN BHD General Construction Worker (নির্মাণ শ্রমিক) পদে লোক নিচ্ছে। কাজ: সাধারণ নির্মাণ কাজে সহায়তা, material বহন/loading-unloading, site পরিষ্কার, দক্ষ কর্মীদের সহায়তা, tools তৈরি। শিক্ষা: Listing-এ উল্লেখ নেই —। অভিজ্ঞতা: Listing-এ উল্লেখ নেই —। ভাষা: listing-এ উল্লেখ নেই —। বেতন: উল্লেখ নেই —। শেষ তারিখ: 2027-01-06। গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "LLH GOLDEN SDN BHD is hiring for General Construction Worker in Ampang. Work: general construction assistance, carrying/loading/unloading materials, site cleaning, assisting skilled workers, preparing tools. Education: Not stated in the listing. Experience: Not stated in the listing. Language: not stated in the listing. Salary: not stated —. Deadline: 2027-01-06. IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "kerja0.my — General Construction Worker, LLH GOLDEN SDN BHD, Ampang"
+    url: "https://kerja0.my/listing/6082850017-general-construction-worker/"
+    type: "other"
+    accessedAt: 2026-12-15
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-15
+reviewDueAt: 2026-12-22
+ownerApproved: false
+publishedAt: 2026-12-15
+lastUpdatedAt: 2026-12-15
+sponsored: false
+---
