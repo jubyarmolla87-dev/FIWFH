@@ -32,10 +32,10 @@ const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) 
 const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
 const title = lang === 'en' ? d.title.en : d.title.bn;
 const OPEN_TEXT = lang === 'en' ? 'Open — apply soon' : 'খোলা আছে — তাড়াতাড়ি আবেদন করো';
-const SEE_SOURCE = lang === 'en' ? 'See source' : 'সোর্সে দেখুন';
+const SALARY_FALLBACK = lang === 'en' ? 'See source for salary' : 'বেতন সোর্সে দেখুন';
 const EMPTY_ESTIMATES: JobEstimates = {
   bdtByCountrySector: new Map(), salaryByCountrySector: new Map(), salaryByCountry: new Map(),
-  salaryBySector: new Map(), educationBySector: new Map(), experienceLevelBySector: new Map(),
+  educationBySector: new Map(), experienceLevelBySector: new Map(),
 };
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
@@ -133,7 +133,7 @@ const experienceText = experienceRaw || typicalExperienceText(job, estimates ?? 
       <dd>
         {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</>
           : salaryEstimate ? <strong class="jc-salary-pill jc-estimate-pill">{salaryEstimate}</strong>
-          : SEE_SOURCE}
+          : SALARY_FALLBACK}
       </dd>
     </div>
     <div class="jc-row">

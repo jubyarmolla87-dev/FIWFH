@@ -91,6 +91,36 @@ test('typical education uses the sector mode text, experience uses the mode leve
   assert.equal(typicalExperienceText(pool[3], estimates, 'en'), 'Usually: entry-level work');
 });
 
+test('typical education never surfaces a missing-info prefix', () => {
+  const pool = [
+    rec('a', { education: { bn: 'উল্লেখ নেই —; ভালো যোগাযোগ', en: 'Not mentioned —; good communication' } }),
+    rec('b', { education: { bn: 'উল্লেখ নেই —; ভালো যোগাযোগ', en: 'Not mentioned —; good communication' } }),
+    rec('c', { education: { bn: 'উল্লেখ নেই —; ভালো যোগাযোগ', en: 'Not mentioned —; good communication' } }),
+    rec('d', { education: { bn: 'উল্লেখ নেই —', en: 'Not mentioned —' } }),
+    rec('target', {}),
+  ];
+  const estimates = buildJobEstimates(pool);
+  const bn = typicalEducationText(pool[4], estimates, 'bn');
+  assert.ok(!bn.includes('উল্লেখ নেই'), bn);
+  assert.equal(bn, 'সাধারণত: ভালো যোগাযোগ');
+  // A job whose own education is only the prefix falls back to the generic.
+  const onlyPrefix = rec('t2', {});
+  const est2 = buildJobEstimates([rec('x', { education: { bn: 'উল্লেখ নেই —', en: 'Not mentioned —' } })]);
+  assert.equal(typicalEducationText(onlyPrefix, est2, 'bn'), 'সাধারণত: নির্দিষ্ট শিক্ষা লাগে না');
+});
+
+test('salary estimate never borrows another country', () => {
+  const pool = [
+    evidenced('x1', 20, 25, { country: 'germany', region: 'europe' }),
+    evidenced('x2', 22, 30, { country: 'germany', region: 'europe' }),
+    evidenced('x3', 18, 24, { country: 'germany', region: 'europe' }),
+    rec('target', {}),
+  ];
+  const estimates = buildJobEstimates(pool);
+  assert.equal(salaryEstimateText(pool[3], estimates, 'bn'), null);
+  assert.equal(salaryEstimateText(pool[3], estimates, 'en'), null);
+});
+
 test('fallbacks are labelled typicals, never specific claims', () => {
   const estimates = buildJobEstimates([rec('only', {})]);
   assert.match(typicalEducationText(rec('t', {}), estimates, 'bn'), /^সাধারণত:/);

@@ -256,12 +256,16 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
           (a.dataset.deadline || '9999-12-31').localeCompare(b.dataset.deadline || '9999-12-31'),
         );
       } else {
-        // Newest first by real activity date (last updated, then published).
+        // Newest first by real activity date (last updated, then published);
+        // within one date, soonest deadline first — never alphabetical.
         filtered.sort((a, b) => {
           const au = a.dataset.updated || a.dataset.published || '';
           const bu = b.dataset.updated || b.dataset.published || '';
           if (au !== bu) return bu.localeCompare(au);
-          return (b.dataset.published || '').localeCompare(a.dataset.published || '');
+          if (a.dataset.published !== b.dataset.published) {
+            return (b.dataset.published || '').localeCompare(a.dataset.published || '');
+          }
+          return (a.dataset.deadline || '9999-12-31').localeCompare(b.dataset.deadline || '9999-12-31');
         });
       }
 

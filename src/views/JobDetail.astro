@@ -36,6 +36,7 @@ const d = job.data;
    hours-per-week statement in the contract note (never derived). */
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const SEE_SOURCE = L('সোর্সে দেখুন', 'See source');
+const SALARY_FALLBACK = L('বেতন সোর্সে দেখুন', 'See source for salary');
 const OPEN_TEXT = L('খোলা আছে — তাড়াতাড়ি আবেদন করো', 'Open — apply soon');
 const { jobs: allPublicJobs } = await loadSite();
 const estimates = buildJobEstimates(allPublicJobs);
@@ -308,7 +309,7 @@ const breadcrumbItems = [
           <dd>
             {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint">{bdt}</span>}{rateNote && <span class="jd-hint">{rateNote}</span>}</>
               : salaryEstimate ? <strong class="jd-salary-pill jd-estimate-pill">{salaryEstimate}</strong>
-              : SEE_SOURCE}
+              : SALARY_FALLBACK}
           </dd>
         </div>
         <div><dt>{L('কাজের সময়', 'Working hours')}</dt><dd>{workingHoursText}</dd></div>
