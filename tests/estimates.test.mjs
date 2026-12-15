@@ -45,9 +45,11 @@ test('salary estimate comes from same country+sector evidenced siblings, labelle
   ];
   const estimates = buildJobEstimates(pool);
   const text = salaryEstimateText(pool[3], estimates, 'bn');
-  assert.equal(text, 'আনুমানিক: ১৮–৩০ CAD/ঘণ্টা (সোর্সে নির্দিষ্ট নেই)');
+  // Hourly estimate also carries the monthly BDT conversion (dated snapshot,
+  // default 40h/week): 18–30 CAD/h → 3,120–5,200 CAD/month → ≈ ৳269,906–449,843.
+  assert.equal(text, 'আনুমানিক: ১৮–৩০ CAD/ঘণ্টা (সোর্সে নির্দিষ্ট নেই) · ≈ ৳২৬৯,৯০৬–৪৪৯,৮৪৩/মাস (আনুমানিক)');
   const en = salaryEstimateText(pool[3], estimates, 'en');
-  assert.equal(en, 'Estimated: 18–30 CAD per hour (not specified in this job)');
+  assert.equal(en, 'Estimated: 18–30 CAD per hour (not specified in this job) · ≈ ৳269,906–449,843/month (approximate)');
 });
 
 test('salary estimate prefers reviewed BDT estimates when ≥3 siblings carry them', () => {
@@ -58,7 +60,7 @@ test('salary estimate prefers reviewed BDT estimates when ≥3 siblings carry th
     rec('target', {}),
   ];
   const estimates = buildJobEstimates(pool);
-  assert.equal(salaryEstimateText(pool[3], estimates, 'bn'), 'আনুমানিক: ৳২৭০,০০০–৩৬০,০০০ (সোর্সে নির্দিষ্ট নেই)');
+  assert.equal(salaryEstimateText(pool[3], estimates, 'bn'), 'আনুমানিক: ৳২৭০,০০০–৩৬০,০০০/মাস (সোর্সে নির্দিষ্ট নেই)');
 });
 
 test('no estimate is invented below three evidenced siblings', () => {

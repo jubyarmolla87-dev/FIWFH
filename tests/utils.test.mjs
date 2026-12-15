@@ -1,7 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { formatSalary, formatAmount, currencySymbol } from '../src/utils/salary.ts';
+import {
+  formatSalary,
+  formatAmount,
+  currencySymbol,
+  formatMonthlyBdt,
+  monthlyMultiplier,
+  hoursPerWeekFromContractNote,
+} from '../src/utils/salary.ts';
+import { EXCHANGE_RATES_AS_OF, isExchangeRateStale } from '../src/data/exchange-rates.ts';
 import { normalize, matchesAll } from '../src/utils/search.ts';
 import { localePath, alternates, logicalPath } from '../src/i18n/routing.ts';
 import { isSafeExternalUrl, externalHost, withUtm } from '../src/utils/urls.ts';
@@ -54,6 +62,76 @@ test('symbol currencies come first and a range that rounds to one figure collaps
     formatSalary({ salaryMin: 16, salaryMax: 18, currency: 'EUR', salaryPeriod: 'hour' }, 'en'),
     '€16–18 per hour',
   );
+});
+
+test('monthly BDT conversion covers month, year, day, week and hour', () => {
+  // SAR snapshot: 33.2742 BDT/SAR (15 Dec 2026). 1,200–1,500 SAR/month → ৳39,929–49,911.
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 1200, salaryMax: 1500, currency: 'SAR', salaryPeriod: 'month' }, 'en'),
+    '≈ ৳39,929–49,911/month (approximate)',
+  );
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 1200, salaryMax: 1500, currency: 'SAR', salaryPeriod: 'month' }, 'bn'),
+    '≈ ৳৩৯,৯২৯–৪৯,৯১১/মাস (আনুমানিক)',
+  );
+  // Year ÷12: 3,600,000 JPY/year → 300,000 JPY/month × 0.7714 = ৳231,420.
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 3600000, currency: 'JPY', salaryPeriod: 'year' }, 'en'),
+    '≈ ৳231,420/month (approximate)',
+  );
+  // Day ×26: 50,000 KRW/day → 1,300,000 KRW/month × 0.0942 = ৳122,460.
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 50000, currency: 'KRW', salaryPeriod: 'day' }, 'en'),
+    '≈ ৳122,460/month (approximate)',
+  );
+  // Week ×52/12: 520 EUR/week → 2,253 EUR/month (rounded) × 134.185.
+  assert.equal(monthlyMultiplier('week'), 52 / 12);
+  assert.match(
+    formatMonthlyBdt({ salaryMin: 520, currency: 'EUR', salaryPeriod: 'week' }, 'en') ?? '',
+    /^≈ ৳302/,
+  );
+  // Hour with stated hours/week: 20 CAD × 37.5h × 52/12 = 3,250 CAD/month × 86.5083 = ৳281,152.
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 20, currency: 'CAD', salaryPeriod: 'hour' }, 'en', 37.5),
+    '≈ ৳281,152/month (approximate)',
+  );
+  // Hour default 40h/week: 20 × 40 × 52/12 = 3,466.67 CAD/month → ৳299,895.
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 20, currency: 'CAD', salaryPeriod: 'hour' }, 'en'),
+    '≈ ৳299,895/month (approximate)',
+  );
+});
+
+test('BDT conversion is skipped when no conversion is needed or possible', () => {
+  // Already-BDT monthly: no duplicate line.
+  assert.equal(formatMonthlyBdt({ salaryMin: 50000, currency: 'BDT', salaryPeriod: 'month' }, 'bn'), null);
+  // Unknown currency and no reviewed estimate: null, never a guess.
+  assert.equal(formatMonthlyBdt({ salaryMin: 100, currency: 'XXX', salaryPeriod: 'month' }, 'en'), null);
+  assert.equal(formatMonthlyBdt({ salaryPeriod: 'month' }, 'en'), null);
+  // Reviewed monthly bdtEstimate is the fallback for an unknown currency.
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 100, currency: 'XXX', salaryPeriod: 'month', bdtEstimate: 25000 }, 'en'),
+    '≈ ৳25,000/month (approximate)',
+  );
+  // Per-record exchangeRate takes precedence over the snapshot.
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 1000, currency: 'XXX', salaryPeriod: 'month', exchangeRate: 30 }, 'en'),
+    '≈ ৳30,000/month (approximate)',
+  );
+});
+
+test('stated hours/week are read from the contract note', () => {
+  assert.equal(hoursPerWeekFromContractNote({ en: '40 hours per week', bn: '' }), 40);
+  assert.equal(hoursPerWeekFromContractNote({ en: '37.5–40 hours per week', bn: '' }), 40);
+  assert.equal(hoursPerWeekFromContractNote({ en: '', bn: '40 ঘণ্টা প্রতি সপ্তাহে' }), 40);
+  assert.equal(hoursPerWeekFromContractNote({ en: 'Contract role', bn: '' }), undefined);
+  assert.equal(hoursPerWeekFromContractNote(null), undefined);
+});
+
+test('exchange-rate snapshot is dated and staleness is detectable', () => {
+  assert.match(EXCHANGE_RATES_AS_OF, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(isExchangeRateStale(EXCHANGE_RATES_AS_OF, EXCHANGE_RATES_AS_OF), false);
+  assert.equal(isExchangeRateStale('2026-01-01', '2026-12-15'), true);
 });
 
 test('missing salary returns null instead of a guess', () => {

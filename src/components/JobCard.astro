@@ -4,7 +4,7 @@ import { getCountry } from '../data/countries';
 import { t, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { formatDate, daysLeft } from '../utils/dates';
-import { formatSalary, formatBdtEstimate, hasPublishedSalaryEvidence } from '../utils/salary';
+import { formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote, hasPublishedSalaryEvidence } from '../utils/salary';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import type { JobRecord } from '../utils/jobs';
 import { normalize } from '../utils/search';
@@ -39,7 +39,7 @@ const EMPTY_ESTIMATES: JobEstimates = {
 };
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
-const bdt = salary ? formatBdtEstimate(d, lang) : null;
+const bdt = salary ? formatMonthlyBdt(d, lang, hoursPerWeekFromContractNote(d.contractNote)) : null;
 const salaryEstimate = !salary && estimates ? salaryEstimateText(job, estimates, lang) : null;
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 const langs = sortedLanguages(d.languages);

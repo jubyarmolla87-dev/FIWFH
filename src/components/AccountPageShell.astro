@@ -7,7 +7,7 @@ import { t, type UIKey } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { loadSite } from '../utils/content';
 import { getCountry } from '../data/countries';
-import { hasPublishedSalaryEvidence, formatSalary } from '../utils/salary';
+import { hasPublishedSalaryEvidence, formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote } from '../utils/salary';
 
 interface Props {
   lang: Lang;
@@ -29,7 +29,12 @@ const catalog = jobs.map((job) => {
     countryName: country ? (lang === 'en' ? country.nameEn : country.nameBn) : job.data.country,
     sector: job.data.sector,
     deadline: job.data.deadline ?? null,
-    salary: hasPublishedSalaryEvidence(job.data) ? formatSalary(job.data, lang) : null,
+    salary: (() => {
+      if (!hasPublishedSalaryEvidence(job.data)) return null;
+      const text = formatSalary(job.data, lang);
+      const bdt = text ? formatMonthlyBdt(job.data, lang, hoursPerWeekFromContractNote(job.data.contractNote)) : null;
+      return bdt && text ? `${text} · ${bdt}` : text;
+    })(),
     url: localePath(lang, `jobs/${job.id}`),
   };
 });

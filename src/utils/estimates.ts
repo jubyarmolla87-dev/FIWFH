@@ -1,5 +1,5 @@
 import type { JobRecord } from './jobs.ts';
-import { hasPublishedSalaryEvidence, formatAmount, currencySymbol, PREFIX_CURRENCIES } from './salary.ts';
+import { hasPublishedSalaryEvidence, formatAmount, currencySymbol, PREFIX_CURRENCIES, formatMonthlyBdt } from './salary.ts';
 import { toBnDigits } from './dates.ts';
 
 /**
@@ -12,8 +12,9 @@ import { toBnDigits } from './dates.ts';
  * Salary estimates prefer the reviewed BDT estimates when records carry
  * them (country+sector, ≥3 samples); otherwise they fall back to the
  * dominant currency+period group at country+sector, then country, then
- * sector level. No exchange rate is invented: a BDT figure appears only
- * when sibling records carry a reviewed `bdtEstimate`.
+ * sector level. The fallback figure also carries the monthly BDT
+ * conversion from the dated snapshot in src/data/exchange-rates.ts,
+ * always labelled আনুমানিক / approximate.
  */
 export interface SalaryGroup {
   currency: string;
@@ -182,10 +183,11 @@ export function salaryEstimateText(job: JobRecord, estimates: JobEstimates, lang
   const key = `${d.country}|${d.sector}`;
   const bdt = estimates.bdtByCountrySector.get(key);
   if (bdt) {
+    // Reviewed sibling `bdtEstimate` values are monthly BDT equivalents.
     const range = bdt.min === bdt.max ? num(bdt.min, lang) : `${num(bdt.min, lang)}–${num(bdt.max, lang)}`;
     return lang === 'bn'
-      ? `আনুমানিক: ৳${range} (সোর্সে নির্দিষ্ট নেই)`
-      : `Estimated: ৳${range} (not specified in this job)`;
+      ? `আনুমানিক: ৳${range}/মাস (সোর্সে নির্দিষ্ট নেই)`
+      : `Estimated: ৳${range}/month (not specified in this job)`;
   }
   const group =
     estimates.salaryByCountrySector.get(key) ??
@@ -195,9 +197,14 @@ export function salaryEstimateText(job: JobRecord, estimates: JobEstimates, lang
   const rangeText = group.min === group.max ? num(group.min, lang) : `${num(group.min, lang)}–${num(group.max, lang)}`;
   const amount = PREFIX_CURRENCIES.has(group.currency.toUpperCase()) ? `${sym}${rangeText}` : `${rangeText} ${sym}`;
   const periodWord = PERIOD_WORD[lang][group.period as keyof (typeof PERIOD_WORD)['en']] ?? group.period;
-  return lang === 'bn'
+  const monthlyBdt = formatMonthlyBdt(
+    { salaryMin: group.min, salaryMax: group.max, currency: group.currency, salaryPeriod: group.period as 'month' | 'year' | 'day' | 'hour' },
+    lang,
+  );
+  const base = lang === 'bn'
     ? `আনুমানিক: ${amount}/${periodWord} (সোর্সে নির্দিষ্ট নেই)`
     : `Estimated: ${amount} per ${periodWord} (not specified in this job)`;
+  return monthlyBdt ? `${base} · ${monthlyBdt}` : base;
 }
 
 const EXPERIENCE_LEVEL_LABEL = {

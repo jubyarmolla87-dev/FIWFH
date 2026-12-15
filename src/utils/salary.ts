@@ -1,5 +1,6 @@
 import type { JobData } from '../content.config';
 import { toBnDigits } from './dates.ts';
+import { bdtPerUnit, MONTHLY_CONVERSION } from '../data/exchange-rates.ts';
 
 const SYMBOLS: Record<string, string> = {
   SAR: 'SAR',
@@ -21,6 +22,7 @@ const SYMBOLS: Record<string, string> = {
 const PERIOD_LABEL: Record<string, { bn: string; en: string }> = {
   month: { bn: 'মাসিক', en: 'per month' },
   year: { bn: 'বাৎসরিক', en: 'per year' },
+  week: { bn: 'সাপ্তাহিক', en: 'per week' },
   day: { bn: 'দৈনিক', en: 'per day' },
   hour: { bn: 'ঘণ্টাপ্রতি', en: 'per hour' },
 };
@@ -71,12 +73,134 @@ export function formatSalary(
   return lang === 'en' ? `${amount} ${period.en}` : `${amount} ${period.bn}`;
 }
 
-/** Approximate BDT line, only when the record carries a reviewed estimate. */
+export type MonthlyBdtData = Pick<
+  JobData,
+  'salaryMin' | 'salaryMax' | 'currency' | 'salaryPeriod' | 'bdtEstimate' | 'exchangeRate'
+>;
+
+/**
+ * Multiplier from a stated salary period to a monthly amount.
+ * Hourly uses the job's stated hours/week when known, else the documented
+ * default in exchange-rates.ts (40h/week × 52/12). Daily uses 26 working
+ * days/month. Yearly is ÷12. Weekly is ×52/12 (no published record uses it
+ * yet, but conversion is supported).
+ */
+export function monthlyMultiplier(period: string | undefined, hoursPerWeek?: number): number {
+  switch ((period ?? 'month').toLowerCase()) {
+    case 'year':
+      return 1 / 12;
+    case 'week':
+      return MONTHLY_CONVERSION.weeksPerMonth;
+    case 'day':
+      return MONTHLY_CONVERSION.daysPerMonth;
+    case 'hour': {
+      const valid =
+        typeof hoursPerWeek === 'number' && Number.isFinite(hoursPerWeek) && hoursPerWeek > 0 && hoursPerWeek <= 168
+          ? hoursPerWeek
+          : MONTHLY_CONVERSION.defaultHoursPerWeek;
+      return valid * MONTHLY_CONVERSION.weeksPerMonth;
+    }
+    default:
+      return 1;
+  }
+}
+
+/**
+ * Hours/week stated in a contract note ("40 hours per week", "সপ্তাহে 40
+ * ঘণ্টা"), upper end of a stated range. Returns undefined when nothing is
+ * stated, so hourly→monthly conversion falls back to the documented default.
+ */
+export function hoursPerWeekFromContractNote(
+  note: { bn: string; en: string } | null | undefined,
+): number | undefined {
+  if (!note) return undefined;
+  const text = `${note.en ?? ''} ${note.bn ?? ''}`;
+  const match =
+    text.match(/(\d+(?:\.\d+)?)\s*(?:–|-|to)\s*(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ঘণ্টা)[^.]{0,30}?(?:per week|a week|weekly|সপ্তাহে|প্রতি সপ্তাহে)/i) ??
+    text.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ঘণ্টা)[^.]{0,30}?(?:per week|a week|weekly|সপ্তাহে|প্রতি সপ্তাহে)/i);
+  if (!match) return undefined;
+  const value = Number(match[2] ?? match[1]);
+  return Number.isFinite(value) && value > 0 && value <= 168 ? value : undefined;
+}
+
+export interface MonthlyBdtFigures {
+  min?: number;
+  max?: number;
+}
+
+/**
+ * Monthly BDT amount(s) for a salary, converted with the dated snapshot in
+ * src/data/exchange-rates.ts (a per-record reviewed `exchangeRate`, when the
+ * record carries one, takes precedence). A reviewed monthly `bdtEstimate` is
+ * the fallback when the currency is not in the snapshot. Returns null when
+ * the salary currency/period cannot be converted — never a guess.
+ * A BDT monthly salary needs no conversion and returns null (no duplicate).
+ */
+export function monthlyBdtFigures(data: MonthlyBdtData, hoursPerWeek?: number): MonthlyBdtFigures | null {
+  const period = (data.salaryPeriod ?? 'month').toLowerCase();
+  const currency = data.currency?.toUpperCase();
+  if (currency === 'BDT' && period === 'month') return null;
+
+  const rate =
+    typeof data.exchangeRate === 'number' && data.exchangeRate > 0
+      ? data.exchangeRate
+      : bdtPerUnit(currency);
+  if (rate === null) {
+    if (data.bdtEstimate && data.bdtEstimate > 0) return { min: data.bdtEstimate, max: data.bdtEstimate };
+    return null;
+  }
+  if (data.salaryMin === undefined && data.salaryMax === undefined) {
+    if (data.bdtEstimate && data.bdtEstimate > 0) return { min: data.bdtEstimate, max: data.bdtEstimate };
+    return null;
+  }
+  const multiplier = monthlyMultiplier(period, hoursPerWeek);
+  const convert = (amount: number) => Math.round(amount * multiplier * rate);
+  return {
+    min: data.salaryMin !== undefined ? convert(data.salaryMin) : undefined,
+    max: data.salaryMax !== undefined ? convert(data.salaryMax) : undefined,
+  };
+}
+
+/**
+ * "≈ ৳X–Y/মাস (আনুমানিক)" / "≈ ৳X–Y/month (approximate)".
+ * Always labelled approximate/আনুমানিক — also when the snapshot in
+ * exchange-rates.ts is fresh — because a snapshot rate and any
+ * period→monthly assumption are never exact.
+ */
+export function formatMonthlyBdt(
+  data: MonthlyBdtData,
+  lang: 'bn' | 'en',
+  hoursPerWeek?: number,
+): string | null {
+  const figures = monthlyBdtFigures(data, hoursPerWeek);
+  if (!figures || (figures.min === undefined && figures.max === undefined)) return null;
+  const num = (n: number) => {
+    const text = formatAmount(n);
+    return lang === 'bn' ? toBnDigits(text) : text;
+  };
+  let range: string;
+  if (figures.min !== undefined && figures.max !== undefined) {
+    const minText = formatAmount(figures.min);
+    const maxText = formatAmount(figures.max);
+    range = minText === maxText ? num(figures.min) : `${num(figures.min)}–${num(figures.max)}`;
+  } else {
+    range = num((figures.min ?? figures.max) as number);
+  }
+  return lang === 'en' ? `≈ ৳${range}/month (approximate)` : `≈ ৳${range}/মাস (আনুমানিক)`;
+}
+
+/**
+ * Approximate BDT line, only when the record carries a reviewed estimate.
+ * Kept for compatibility; new UI uses formatMonthlyBdt, which always shows
+ * a monthly figure.
+ */
 export function formatBdtEstimate(
   data: Pick<JobData, 'bdtEstimate'>,
   lang: 'bn' | 'en',
 ): string | null {
   if (!data.bdtEstimate) return null;
+  const converted = formatMonthlyBdt({ bdtEstimate: data.bdtEstimate } as MonthlyBdtData, lang);
+  if (converted) return converted;
   const value = `≈ ৳${lang === 'bn' ? toBnDigits(formatAmount(data.bdtEstimate)) : formatAmount(data.bdtEstimate)}`;
   return lang === 'en' ? `${value} (approximate)` : `${value} (আনুমানিক)`;
 }

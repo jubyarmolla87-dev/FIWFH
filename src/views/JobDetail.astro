@@ -6,13 +6,14 @@ import { localePath } from '../i18n/routing';
 import { getCountry } from '../data/countries';
 import { getWorkRoute } from '../data/work-routes';
 import { formatDate, daysLeft } from '../utils/dates';
-import { formatSalary, formatBdtEstimate, hasPublishedSalaryEvidence } from '../utils/salary';
+import { formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote, hasPublishedSalaryEvidence } from '../utils/salary';
 import { isDirectApplication, applyCtaKind } from '../utils/application-destinations.ts';
 import { isExpired, needsReview, type JobRecord } from '../utils/jobs';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import { dateInZone } from '../utils/dates';
 import { externalHost, isSafeExternalUrl, withUtm } from '../utils/urls';
 import { flagSrc } from '../data/images';
+import { bdtPerUnit, EXCHANGE_RATES_AS_OF } from '../data/exchange-rates';
 import { languageChipText, sortedLanguages } from '../utils/languages';
 import VerificationBadge from '../components/VerificationBadge.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -67,9 +68,10 @@ const expired = isExpired(d, today);
 const overdue = needsReview(d, today);
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
-const bdt = salary ? formatBdtEstimate(d, lang) : null;
+const bdt = salary ? formatMonthlyBdt(d, lang, hoursPerWeekFromContractNote(d.contractNote)) : null;
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 
+const configRate = !d.exchangeRate && d.currency ? bdtPerUnit(d.currency) : null;
 const rateNote =
   d.exchangeRate && d.exchangeRateSource
     ? [
@@ -79,7 +81,9 @@ const rateNote =
       ]
         .filter(Boolean)
         .join(' · ')
-    : null;
+    : salary && configRate
+      ? `${t(lang, 'job.exchangeRate')}: 1 ${d.currency?.toUpperCase()} = ৳${configRate} · ${formatDate(EXCHANGE_RATES_AS_OF, lang)} · ${L('আনুমানিক', 'approximate')}`
+      : null;
 
 /* 1 — What the job is: the opening sentence of the record's own summary
    (the role/employer/place sentence), never a rewritten claim. */
