@@ -1,4 +1,5 @@
 import type { Lang } from '../data/site';
+import { toBnDigits } from '../utils/dates.ts';
 
 /**
  * All user-facing interface strings, in the two site languages.
@@ -597,10 +598,10 @@ const D = {
   ],
   'home.featureSupport': ['FIWFH-কে সহায়তা করুন', 'Support FIWFH'],
   'home.featureSupportText': [
-    'সাইটটি ফ্রি এবং কোনো ডোনেশন নেওয়া হয় না। ভুল তথ্য রিপোর্ট করা বা যাচাই করা বিজ্ঞপ্তি শেয়ার করাই সবচেয়ে বড় সহায়তা।',
-    'The site is free and takes no donations. Reporting wrong information or sharing a verified listing is the best help.',
+    'আমরা সম্পূর্ণ free service দিই। ভালো লাগলে support করতে পারো — website চালাতে খরচ হয়।',
+    'We provide a completely free service. If it helps you, you can support us — running the website costs money.',
   ],
-  'home.supportTag': ['ডোনেশন নেই', 'No donations'],
+  'home.supportTag': ['স্বেচ্ছায় সাপোর্ট', 'Voluntary support'],
   'home.stepFind': ['সুযোগ খুঁজুন', 'Find Opportunities'],
   'home.stepFindText': [
     'দেশ, পেশা বা ভাষা দিয়ে যাচাই করা বিজ্ঞপ্তি খুঁজুন।',
@@ -1126,22 +1127,22 @@ const COUNT_NOUNS: Record<CountKind, { bn: string; en: [string, string] }> = {
 
 /**
  * "1 job" / "12 jobs" in English, "১টি চাকরি" style in Bengali.
- * Latin digits are used in both modes because they read better for numbers.
+ * Bengali pages use Bengali digits consistently.
  */
 export function countLabel(lang: Lang, n: number, kind: CountKind): string {
   const noun = COUNT_NOUNS[kind];
   if (lang === 'en') return `${n} ${n === 1 ? noun.en[0] : noun.en[1]}`;
-  return `${n}টি ${noun.bn}`;
+  return `${toBnDigits(n)}টি ${noun.bn}`;
 }
 
 /** "5 days left" / "1 day left" / "৫ দিন বাকি". */
 export function daysLeftLabel(lang: Lang, n: number): string {
   if (lang === 'en') return `${n} ${n === 1 ? 'day' : 'days'} left`;
-  return `${n} দিন বাকি`;
+  return `${toBnDigits(n)} দিন বাকি`;
 }
 
 /** Reading time for a guide body, rounded up and never below one minute. */
 export function readingTimeLabel(lang: Lang, words: number): string {
   const minutes = Math.max(1, Math.round(words / 180));
-  return `${minutes} ${t(lang, 'guide.minRead')}`;
+  return `${lang === 'bn' ? toBnDigits(minutes) : minutes} ${t(lang, 'guide.minRead')}`;
 }

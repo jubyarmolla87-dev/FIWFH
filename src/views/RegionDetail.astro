@@ -8,6 +8,7 @@ import { COUNTRIES } from '../data/countries';
 import type { JobRecord } from '../utils/jobs';
 import { photoSrc, photoSrcset, photoAlt, regionPhoto, flagSrc } from '../data/images';
 import JobCard from '../components/JobCard.astro';
+import { buildJobEstimates } from '../utils/estimates';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
   jobs: JobRecord[];
 }
 const { region, lang, jobs } = Astro.props;
+const estimates = buildJobEstimates(jobs);
 
 const name = lang === 'en' ? region.nameEn : region.nameBn;
 const countries = COUNTRIES.filter((c) => c.region === region.id);
@@ -101,7 +103,7 @@ const photo = regionPhoto(region.id);
       {
         jobs.length > 0 ? (
           <div class="grid grid-3">
-            {jobs.map((job) => <JobCard job={job} lang={lang} />)}
+            {jobs.map((job) => <JobCard job={job} lang={lang} estimates={estimates} />)}
           </div>
         ) : (
           <p class="empty-state">{t(lang, 'notice.emptySection')}</p>

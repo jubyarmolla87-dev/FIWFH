@@ -79,13 +79,15 @@ export function publicJobs(records: JobRecord[], opts: EligibilityOptions): JobR
   return records.filter((r) => isPubliclyEligible(r.data, opts));
 }
 
-/** Newest published first. */
+/** Newest activity first: last updated (or published) date, newest first. */
 export function sortByNewest(records: JobRecord[]): JobRecord[] {
+  const activity = (r: JobRecord) => r.data.lastUpdatedAt ?? r.data.publishedAt;
   return [...records].sort((a, b) => {
-    const ap = a.data.publishedAt;
-    const bp = b.data.publishedAt;
-    if (ap === bp) return a.data.title.en.localeCompare(b.data.title.en);
-    return bp.localeCompare(ap);
+    const aa = activity(a);
+    const ba = activity(b);
+    if (aa !== ba) return ba.localeCompare(aa);
+    if (a.data.publishedAt !== b.data.publishedAt) return b.data.publishedAt.localeCompare(a.data.publishedAt);
+    return a.data.title.en.localeCompare(b.data.title.en);
   });
 }
 

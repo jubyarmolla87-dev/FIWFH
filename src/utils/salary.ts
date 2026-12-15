@@ -1,4 +1,5 @@
 import type { JobData } from '../content.config';
+import { toBnDigits } from './dates.ts';
 
 const SYMBOLS: Record<string, string> = {
   SAR: 'SAR',
@@ -36,6 +37,9 @@ export function currencySymbol(code: string): string {
  * Render a salary range. Returns null when the advertisement did not state a
  * salary - we never invent numbers.
  */
+/** Currency symbols written before the amount ($16, €16, ¥5000…). */
+export const PREFIX_CURRENCIES = new Set(['USD', 'EUR', 'JPY', 'KRW', 'MYR', 'SGD']);
+
 export function formatSalary(
   data: Pick<JobData, 'salaryMin' | 'salaryMax' | 'currency' | 'salaryPeriod'>,
   lang: 'bn' | 'en',
@@ -45,11 +49,22 @@ export function formatSalary(
   if (!currency) return null;
 
   const sym = currencySymbol(currency);
+  const num = (n: number) => {
+    const text = formatAmount(n);
+    return lang === 'bn' ? toBnDigits(text) : text;
+  };
+  const place = (amountText: string) =>
+    PREFIX_CURRENCIES.has(currency.toUpperCase()) ? `${sym}${amountText}` : `${amountText} ${sym}`;
+
   let amount: string;
-  if (salaryMin !== undefined && salaryMax !== undefined && salaryMax !== salaryMin) {
-    amount = `${formatAmount(salaryMin)}–${formatAmount(salaryMax)} ${sym}`;
+  const minText = salaryMin !== undefined ? formatAmount(salaryMin) : null;
+  const maxText = salaryMax !== undefined ? formatAmount(salaryMax) : null;
+  if (minText !== null && maxText !== null && minText !== maxText) {
+    // A range whose formatted ends coincide (e.g. 16–16.17 → "16–16") reads
+    // as one figure, never as a broken range.
+    amount = place(`${num(salaryMin as number)}–${num(salaryMax as number)}`);
   } else {
-    amount = `${formatAmount((salaryMin ?? salaryMax) as number)} ${sym}`;
+    amount = place(num((salaryMin ?? salaryMax) as number));
   }
 
   const period = PERIOD_LABEL[salaryPeriod] ?? PERIOD_LABEL.month!;
@@ -62,7 +77,7 @@ export function formatBdtEstimate(
   lang: 'bn' | 'en',
 ): string | null {
   if (!data.bdtEstimate) return null;
-  const value = `≈ ৳${formatAmount(data.bdtEstimate)}`;
+  const value = `≈ ৳${lang === 'bn' ? toBnDigits(formatAmount(data.bdtEstimate)) : formatAmount(data.bdtEstimate)}`;
   return lang === 'en' ? `${value} (approximate)` : `${value} (আনুমানিক)`;
 }
 

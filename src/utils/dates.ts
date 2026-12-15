@@ -5,6 +5,11 @@
 
 const DAY_MS = 86_400_000;
 
+/** Western digits → Bengali digits (০১২৩৪৫৬৭৮৯); other characters unchanged. */
+export function toBnDigits(value: string | number): string {
+  return String(value).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d);
+}
+
 /** Returns YYYY-MM-DD for the given instant in the given IANA timezone. */
 export function dateInZone(timeZone: string, date: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
@@ -87,14 +92,15 @@ const MONTHS_EN = [
 ];
 
 /**
- * Human readable date. Latin digits are used in every mode because they are
- * clearer for salaries, deadlines and phone-free reading on small screens.
+ * Human readable date. Bengali pages use Bengali digits consistently;
+ * English pages keep Latin digits.
  */
 export function formatDate(dateStr: string, lang: 'bn' | 'en'): string {
   if (!isValidDateString(dateStr)) return dateStr;
   const [y, m, d] = dateStr.split('-').map(Number) as [number, number, number];
   const month = lang === 'en' ? MONTHS_EN[m - 1] : MONTHS_BN[m - 1];
-  return `${d} ${month} ${y}`;
+  const text = `${d} ${month} ${y}`;
+  return lang === 'bn' ? toBnDigits(text) : text;
 }
 
 /** Latest of the given dates, ignoring undefined values. */

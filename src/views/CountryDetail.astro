@@ -12,6 +12,7 @@ import { routesForCountry } from '../data/work-routes';
 import { flagSrc, countryPhoto, photoSrc, photoSrcset, photoAlt } from '../data/images';
 import { languageName } from '../utils/languages';
 import JobCard from '../components/JobCard.astro';
+import { buildJobEstimates } from '../utils/estimates';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
   guides: { slug: string; title: string }[];
 }
 const { country, lang, jobs, guides } = Astro.props;
+const estimates = buildJobEstimates(jobs);
 
 const name = lang === 'en' ? country.nameEn : country.nameBn;
 const region = REGIONS.find((r) => r.id === country.region);
@@ -187,7 +189,7 @@ const breadcrumbItems = [
       {
         jobs.length > 0 ? (
           <div class="grid grid-3">
-            {jobs.map((job) => <JobCard job={job} lang={lang} />)}
+            {jobs.map((job) => <JobCard job={job} lang={lang} estimates={estimates} />)}
           </div>
         ) : (
           <p class="empty-state">{t(lang, 'notice.emptySection')}</p>

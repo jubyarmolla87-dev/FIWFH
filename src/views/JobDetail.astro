@@ -17,6 +17,8 @@ import { languageChipText, sortedLanguages } from '../utils/languages';
 import VerificationBadge from '../components/VerificationBadge.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import JobCard from '../components/JobCard.astro';
+import { loadSite } from '../utils/content';
+import { buildJobEstimates, salaryEstimateText, typicalEducationText, typicalExperienceText, cleanStatedText } from '../utils/estimates';
 
 interface Props {
   job: JobRecord;
@@ -28,16 +30,20 @@ const d = job.data;
 
 /* Short, plain-language detail page for a first-time reader on a phone:
    seven short sections in a fixed order. Every value comes from the record;
-   anything the source does not state reads "উল্লেখ নেই —" / "Not mentioned —"
+   anything not stated falls back to a labelled estimate or "সোর্সে দেখুন"
    and is never invented. The schema has no structured working-hours or
    weekly-days-off field, so hours are read only from an explicit
    hours-per-week statement in the contract note (never derived). */
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
-const NOT_STATED = L('উল্লেখ নেই —', 'Not mentioned —');
+const SEE_SOURCE = L('সোর্সে দেখুন', 'See source');
+const OPEN_TEXT = L('খোলা আছে — তাড়াতাড়ি আবেদন করো', 'Open — apply soon');
+const { jobs: allPublicJobs } = await loadSite();
+const estimates = buildJobEstimates(allPublicJobs);
 
 const country = getCountry(d.country);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
-const city = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
+const cityRaw = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
+const city = /উল্লেখ নেই|not mentioned/i.test(cityRaw) ? '' : cityRaw;
 const title = lang === 'en' ? d.title.en : d.title.bn;
 const pageTitle = `${title} — ${d.employerName}, ${countryName}`;
 const summary = lang === 'en' ? d.summary.en : d.summary.bn;
@@ -79,7 +85,7 @@ const rateNote =
 const shortSummary = (() => {
   const sentences = summary.split(/(?<=[.!?।])\s+/).map((s) => s.trim()).filter(Boolean);
   const first = sentences.find(
-    (s) => s.length > 25 && !/FIWFH|Deadline:|Important:|গুরুত্বপূর্ণ|শেষ তারিখ:/.test(s),
+    (s) => s.length > 25 && !/FIWFH|Deadline:|Important:|গুরুত্বপূর্ণ|শেষ তারিখ:|উল্লেখ নেই|Not mentioned/.test(s),
   ) ?? sentences[0] ?? summary;
   return first.length > 240 ? `${first.slice(0, 237).trimEnd()}…` : first;
 })();
@@ -95,25 +101,27 @@ const workingHoursText = hoursMatch
   ? hoursMatch[2]
     ? L(`সপ্তাহে ${hoursMatch[1]}–${hoursMatch[2]} ঘণ্টা`, `${hoursMatch[1]}–${hoursMatch[2]} hours per week`)
     : L(`সপ্তাহে ${hoursMatch[1]} ঘণ্টা`, `${hoursMatch[1]} hours per week`)
-  : NOT_STATED;
+  : SEE_SOURCE;
 const daysOffMatch = contractText.match(/(\d+)\s*(?:days?\s*off|দিন ছুটি)/i);
 const daysOffText = daysOffMatch
   ? L(`সপ্তাহে ${daysOffMatch[1]} দিন ছুটি`, `${daysOffMatch[1]} day(s) off per week`)
   : /weekly off|সাপ্তাহিক ছুটি/i.test(contractText)
     ? L('সাপ্তাহিক ছুটি আছে (সোর্সে লেখা)', 'Weekly day off (as stated)')
-    : NOT_STATED;
+    : SEE_SOURCE;
 
 /* 3 — Who can apply: exactly what the source asks for. */
-const educationText = d.education
-  ? lang === 'en' ? d.education.en : d.education.bn
-  : d.qualificationLevel
+const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
+const educationText = educationRaw
+  || (d.qualificationLevel
     ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1])
-    : NOT_STATED;
-const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.experience.bn) : NOT_STATED;
+    : typicalEducationText(job, estimates, lang));
+const experienceRaw = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
+const experienceText = experienceRaw || typicalExperienceText(job, estimates, lang);
+const salaryEstimate = !salary && !hasPublishedSalaryEvidence(d) ? salaryEstimateText(job, estimates, lang) : null;
 const languageText = d.languageRequirement
   ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
   : null;
-const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'} ${L('বছর', 'years')}` : NOT_STATED;
+const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'} ${L('বছর', 'years')}` : SEE_SOURCE;
 const genderText =
   d.gender === 'male' ? L('শুধু পুরুষ (সোর্সে উল্লেখ আছে)', 'Male only (as stated in the source)')
   : d.gender === 'female' ? L('শুধু মহিলা (সোর্সে উল্লেখ আছে)', 'Female only (as stated in the source)')
@@ -123,12 +131,12 @@ const genderText =
 const benefitRow = (value: { label: string; value: string } | null) => value;
 const accommodationLabel: Record<string, string> =
   lang === 'en'
-    ? { provided: 'Provided by employer', allowance: 'Allowance', 'not-provided': 'Not provided', unknown: 'Not mentioned —' }
-    : { provided: 'নিয়োগকর্তা দেবেন', allowance: 'ভাতা দেওয়া হয়', 'not-provided': 'দেওয়া হয় না', unknown: 'উল্লেখ নেই —' };
+    ? { provided: 'Provided by employer', allowance: 'Allowance', 'not-provided': 'Not provided', unknown: 'See source' }
+    : { provided: 'নিয়োগকর্তা দেবেন', allowance: 'ভাতা দেওয়া হয়', 'not-provided': 'দেওয়া হয় না', unknown: 'সোর্সে দেখুন' };
 const airfareLabel: Record<string, string> =
   lang === 'en'
-    ? { employer: 'Employer pays', employee: 'Worker pays', shared: 'Shared', unknown: 'Not mentioned —' }
-    : { employer: 'নিয়োগকর্তা দেবেন', employee: 'কর্মীকে দিতে হবে', shared: 'ভাগ করা হয়', unknown: 'উল্লেখ নেই —' };
+    ? { employer: 'Employer pays', employee: 'Worker pays', shared: 'Shared', unknown: 'See source' }
+    : { employer: 'নিয়োগকর্তা দেবেন', employee: 'কর্মীকে দিতে হবে', shared: 'ভাগ করা হয়', unknown: 'সোর্সে দেখুন' };
 const benefits = [
   benefitRow(d.accommodation !== 'unknown' ? { label: L('থাকা', 'Housing'), value: accommodationLabel[d.accommodation] } : null),
   benefitRow(d.meals !== 'unknown' ? { label: L('খাবার', 'Food'), value: accommodationLabel[d.meals] } : null),
@@ -294,11 +302,13 @@ const breadcrumbItems = [
       </h2>
       <dl class="jd-dl">
         <div><dt>{L('দেশ', 'Country')}</dt><dd><strong>{countryName}</strong></dd></div>
-        <div><dt>{L('শহর', 'City')}</dt><dd>{city || NOT_STATED}</dd></div>
+        <div><dt>{L('শহর', 'City')}</dt><dd>{city || SEE_SOURCE}</dd></div>
         <div>
           <dt>{t(lang, 'job.coreSalary')}</dt>
           <dd>
-            {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint">{bdt}</span>}{rateNote && <span class="jd-hint">{rateNote}</span>}</> : NOT_STATED}
+            {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint">{bdt}</span>}{rateNote && <span class="jd-hint">{rateNote}</span>}</>
+              : salaryEstimate ? <strong class="jd-salary-pill jd-estimate-pill">{salaryEstimate}</strong>
+              : SEE_SOURCE}
           </dd>
         </div>
         <div><dt>{L('কাজের সময়', 'Working hours')}</dt><dd>{workingHoursText}</dd></div>
@@ -318,7 +328,7 @@ const breadcrumbItems = [
         <div>
           <dt>{t(lang, 'job.language')}</dt>
           <dd>
-            {languageText ?? (langs.length === 0 ? NOT_STATED : '')}
+            {languageText ?? (langs.length === 0 ? SEE_SOURCE : '')}
             {langs.length > 0 && (
               <ul class="lang-list">
                 {langs.map((l) => <li class="lang-chip">{languageChipText(l, lang)}</li>)}
@@ -355,7 +365,7 @@ const breadcrumbItems = [
           ))}
         </dl>
       ) : (
-        <p>{NOT_STATED}।</p>
+        <p>{L('সোর্সে দেখুন।', 'See the source.')}</p>
       )}
       {d.visaSupport === 'employer-assisted' && d.visaEvidence && (
         <p class="jd-hint">“{d.visaEvidence}”</p>
@@ -371,11 +381,15 @@ const breadcrumbItems = [
       {d.deadline ? (
         <p class="jd-deadline-big">
           <strong>{formatDate(d.deadline, lang)}</strong>
-          {left !== null && left >= 0 && <span class="jd-days-pill">{daysLeftLabel(lang, left)}</span>}
+          {left !== null && left >= 0 && (
+            <span class:list={['jd-days-pill', left === 0 ? 'is-bad' : '']}>
+              {left === 0 ? L('আজই শেষ দিন', 'Last day today') : daysLeftLabel(lang, left)}
+            </span>
+          )}
           {left !== null && left < 0 && <span class="jd-days-pill is-bad">{L('মেয়াদ শেষ', 'Deadline passed')}</span>}
         </p>
       ) : (
-        <p class="jd-deadline-big">{NOT_STATED}</p>
+        <p class="jd-deadline-big jd-open-big">{OPEN_TEXT}</p>
       )}
       {d.deadlineNote && <p class="jd-hint">{lang === 'en' ? d.deadlineNote.en : d.deadlineNote.bn}</p>}
     </section>
@@ -486,7 +500,7 @@ const breadcrumbItems = [
       <section class="jd-related" aria-labelledby="jd-related-title">
         <h2 id="jd-related-title">{t(lang, 'common.relatedJobs')}</h2>
         <div class="grid" style="gap:12px">
-          {related.map((r) => <JobCard job={r} lang={lang} />)}
+          {related.map((r) => <JobCard job={r} lang={lang} estimates={estimates} />)}
         </div>
       </section>
     )}
@@ -566,6 +580,8 @@ const breadcrumbItems = [
     font-size: 1.05rem; font-weight: 800;
   }
   .jd-days-pill.is-bad { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b; }
+  .jd-estimate-pill { border: 2px dashed #d97706; }
+  .jd-open-big { color: #9a3412; }
   .jd-salary-pill {
     display: inline-flex; align-items: center; padding: 5px 16px; border-radius: 999px;
     background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-weight: 800;

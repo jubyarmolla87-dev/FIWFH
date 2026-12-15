@@ -11,12 +11,15 @@ import { normalize } from '../utils/search';
 import { languageSearchText, sortedLanguages } from '../utils/languages';
 import { getSector } from '../data/sectors';
 import { flagSrc } from '../data/images';
+import { salaryEstimateText, typicalEducationText, typicalExperienceText, cleanStatedText, type JobEstimates } from '../utils/estimates';
 
 interface Props {
   job: JobRecord;
   lang: Lang;
+  /** Sibling-derived typical values for fields this job does not state. */
+  estimates?: JobEstimates;
 }
-const { job, lang } = Astro.props;
+const { job, lang, estimates } = Astro.props;
 const d = job.data;
 
 /* Card redesign for the least-committed reader on a phone: flag + country,
@@ -28,10 +31,16 @@ const sector = getSector(d.sector);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
 const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
 const title = lang === 'en' ? d.title.en : d.title.bn;
-const NOT_STATED = lang === 'en' ? 'Not mentioned —' : 'উল্লেখ নেই —';
+const OPEN_TEXT = lang === 'en' ? 'Open — apply soon' : 'খোলা আছে — তাড়াতাড়ি আবেদন করো';
+const SEE_SOURCE = lang === 'en' ? 'See source' : 'সোর্সে দেখুন';
+const EMPTY_ESTIMATES: JobEstimates = {
+  bdtByCountrySector: new Map(), salaryByCountrySector: new Map(), salaryByCountry: new Map(),
+  salaryBySector: new Map(), educationBySector: new Map(), experienceLevelBySector: new Map(),
+};
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
 const bdt = salary ? formatBdtEstimate(d, lang) : null;
+const salaryEstimate = !salary && estimates ? salaryEstimateText(job, estimates, lang) : null;
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 const langs = sortedLanguages(d.languages);
 
@@ -58,12 +67,14 @@ const searchBlob = normalize(
 );
 
 const jobUrl = localePath(lang, `jobs/${job.id}`);
-const educationText = d.education ? (lang === 'en' ? d.education.en : d.education.bn) : NOT_STATED;
-const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.experience.bn) : NOT_STATED;
+const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
+const educationText = educationRaw || typicalEducationText(job, estimates ?? EMPTY_ESTIMATES, lang);
+const experienceRaw = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
+const experienceText = experienceRaw || typicalExperienceText(job, estimates ?? EMPTY_ESTIMATES, lang);
 ---
 
 <article
-  class:list={['job-card', 'jc-card', d.demo ? 'is-demo' : '']}
+  class:list={['job-card', 'jc-card', `jc-region-${d.region}`, d.demo ? 'is-demo' : '']}
   data-job-card
   data-search={searchBlob}
   data-country={d.country}
@@ -73,6 +84,7 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
   data-demo={d.demo ? '1' : '0'}
   data-deadline={d.deadline ?? ''}
   data-published={d.publishedAt}
+  data-updated={d.lastUpdatedAt ?? d.publishedAt}
   data-experience={d.experienceLevel ?? ''}
 >
   <div class="jc-top">
@@ -107,7 +119,10 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
     </span>
   </div>
 
-  <h3 class="jc-title"><a href={jobUrl}>{title}</a></h3>
+  <h3 class="jc-title">
+    <a href={jobUrl}>{title}</a>
+    {lang === 'bn' && d.title.en !== d.title.bn && <span class="jc-title-en">{d.title.en}</span>}
+  </h3>
 
   <dl class="jc-rows">
     <div class="jc-row">
@@ -116,7 +131,9 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
         {t(lang, 'job.coreSalary')}
       </dt>
       <dd>
-        {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</> : NOT_STATED}
+        {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</>
+          : salaryEstimate ? <strong class="jc-salary-pill jc-estimate-pill">{salaryEstimate}</strong>
+          : SEE_SOURCE}
       </dd>
     </div>
     <div class="jc-row">
@@ -140,8 +157,8 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
       </dt>
       <dd>
         {d.deadline
-          ? <><strong class={left !== null && left >= 0 && left <= 7 ? 'jc-deadline-pill is-urgent' : 'jc-deadline-pill'}>{formatDate(d.deadline, lang)}</strong>{left !== null && left >= 0 && <span class="jc-bdt">{daysLeftLabel(lang, left)}</span>}</>
-          : NOT_STATED}
+          ? <><strong class={left !== null && left >= 0 && left <= 7 ? 'jc-deadline-pill is-urgent' : 'jc-deadline-pill'}>{formatDate(d.deadline, lang)}</strong>{left !== null && left >= 0 && <span class="jc-bdt">{left === 0 ? (lang === 'en' ? 'Last day today' : 'আজই শেষ দিন') : daysLeftLabel(lang, left)}</span>}</>
+          : <strong class="jc-open-pill">{OPEN_TEXT}</strong>}
       </dd>
     </div>
   </dl>
@@ -149,18 +166,28 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
 
 <style>
   .jc-card {
+    --jc-tint: #eff6ff;
     padding: 16px; border-radius: 20px; border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--jc-tint), var(--surface) 58%);
     box-shadow: 0 12px 28px -20px rgba(8, 43, 80, 0.45);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
+  .jc-region-middle-east { --jc-tint: #e6f7f0; }
+  .jc-region-europe { --jc-tint: #eff6ff; }
+  .jc-region-asia { --jc-tint: #fff6ea; }
+  .jc-region-north-america { --jc-tint: #eef2ff; }
+  .jc-region-oceania { --jc-tint: #ecfeff; }
+  .jc-region-africa { --jc-tint: #fefce8; }
+  .jc-region-latin-america { --jc-tint: #fdf2f8; }
+  .jc-region-remote { --jc-tint: #f8fafc; }
   @media (hover: hover) {
     .jc-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -18px rgba(8, 43, 80, 0.45); }
   }
   .jc-card:active { transform: scale(0.99); }
   .jc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .jc-country {
-    display: inline-flex; align-items: center; gap: 9px; font-size: 1.18rem;
-    background: linear-gradient(90deg, var(--d2-blue-50, #e8f2fb), #e6f6f8);
+    display: inline-flex; align-items: center; gap: 9px; font-size: 1.22rem;
+    background: linear-gradient(90deg, var(--jc-tint), rgba(255, 255, 255, 0.65));
     padding: 6px 14px 6px 8px; border-radius: 999px;
   }
   .jc-flag { width: 34px; height: 25px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(8, 43, 80, 0.25); }
@@ -173,6 +200,7 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
   }
   .jc-icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .jc-title { margin: 8px 0 4px; font-size: 1.3rem; line-height: 1.35; }
+  .jc-title-en { display: block; font-size: 0.95rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
   .jc-title a { text-decoration: none; }
   .jc-rows { margin: 6px 0 0; display: flex; flex-direction: column; }
   .jc-row {
@@ -195,6 +223,11 @@ const experienceText = d.experience ? (lang === 'en' ? d.experience.en : d.exper
     background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #14532d; font-weight: 800;
   }
   .jc-deadline-pill.is-urgent { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b; }
+  .jc-estimate-pill { border: 2px dashed #d97706; }
+  .jc-open-pill {
+    display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px;
+    background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #9a3412; font-weight: 800;
+  }
   .jc-icon-btn { transition: background-color 0.15s ease, transform 0.15s ease; }
   @media (hover: hover) { .jc-icon-btn:hover { background: var(--d2-blue-50); } }
   .jc-icon-btn:active { transform: scale(0.92); }

@@ -6,6 +6,7 @@ import { localePath } from '../i18n/routing';
 import { loadSite } from '../utils/content';
 import { JOBS_PAGE_SIZE } from '../utils/policy';
 import JobCard from '../components/JobCard.astro';
+import { buildJobEstimates } from '../utils/estimates';
 import JobFilters from '../components/JobFilters.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
@@ -15,6 +16,7 @@ interface Props {
 const { lang } = Astro.props;
 
 const { jobs } = await loadSite();
+const estimates = buildJobEstimates(jobs);
 /* A filter only offers values that at least one published job actually has,
    so the UI never implies data we do not hold.
    Only the experience list is still needed: country and sector come from their
@@ -98,7 +100,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         <>
           <div class="grid grid-3" id="jobs-grid" data-page-size={JOBS_PAGE_SIZE}>
             {jobs.map((job) => (
-              <JobCard job={job} lang={lang} />
+              <JobCard job={job} lang={lang} estimates={estimates} />
             ))}
           </div>
           {/* An empty result is a dead end unless it offers a way out, so the
@@ -148,6 +150,10 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const clearAllEmptyBtn = document.querySelector<HTMLButtonElement>('[data-clear-all-empty]');
 
     const labelResults = countEl?.textContent?.split(':')[0] ?? 'Results';
+    const bnDigits = (v: number | string): string =>
+      document.documentElement.lang === 'bn'
+        ? String(v).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d)
+        : String(v);
     const clearLabel = activeBox?.dataset.clearLabel ?? '';
 
     let filtered: HTMLElement[] = [];
@@ -250,14 +256,20 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
           (a.dataset.deadline || '9999-12-31').localeCompare(b.dataset.deadline || '9999-12-31'),
         );
       } else {
-        filtered.sort((a, b) => (b.dataset.published || '').localeCompare(a.dataset.published || ''));
+        // Newest first by real activity date (last updated, then published).
+        filtered.sort((a, b) => {
+          const au = a.dataset.updated || a.dataset.published || '';
+          const bu = b.dataset.updated || b.dataset.published || '';
+          if (au !== bu) return bu.localeCompare(au);
+          return (b.dataset.published || '').localeCompare(a.dataset.published || '');
+        });
       }
 
       for (const card of cards) card.hidden = true;
       shown = 0;
       renderMore();
 
-      if (countEl) countEl.textContent = `${labelResults}: ${filtered.length}`;
+      if (countEl) countEl.textContent = `${labelResults}: ${bnDigits(filtered.length)}`;
       if (emptyEl) emptyEl.hidden = filtered.length > 0;
 
       if (languageChip) {

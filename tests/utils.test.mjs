@@ -34,7 +34,7 @@ test('salary is formatted with currency and period', () => {
     { salaryMin: 1200, salaryMax: 1500, currency: 'SAR', salaryPeriod: 'month' },
     'bn',
   );
-  assert.equal(out, '1,200–1,500 SAR মাসিক');
+  assert.equal(out, '১,২০০–১,৫০০ SAR মাসিক');
 });
 
 test('a single salary value is not shown as a range', () => {
@@ -43,6 +43,17 @@ test('a single salary value is not shown as a range', () => {
     'en',
   );
   assert.equal(out, '1,200 AED per month');
+});
+
+test('symbol currencies come first and a range that rounds to one figure collapses', () => {
+  assert.equal(
+    formatSalary({ salaryMin: 16, salaryMax: 16.17, currency: 'USD', salaryPeriod: 'hour' }, 'en'),
+    '$16 per hour',
+  );
+  assert.equal(
+    formatSalary({ salaryMin: 16, salaryMax: 18, currency: 'EUR', salaryPeriod: 'hour' }, 'en'),
+    '€16–18 per hour',
+  );
 });
 
 test('missing salary returns null instead of a guess', () => {

@@ -26,6 +26,7 @@ import { formatDate } from '../utils/dates';
 import { externalHost, isSafeExternalUrl } from '../utils/urls';
 import { flagSrc } from '../data/images';
 import JobCard from '../components/JobCard.astro';
+import { buildJobEstimates } from '../utils/estimates';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -38,6 +39,7 @@ interface Props {
   category?: RouteCategory;
 }
 const { route, country, lang, jobs, category } = Astro.props;
+const estimates = buildJobEstimates(jobs);
 
 const L = (value: { bn: string; en: string }) => (lang === 'en' ? value.en : value.bn);
 
@@ -228,7 +230,7 @@ const description = category ? `${L(category.note)} ${L(route.summary)}` : L(rou
       {shownJobs.length > 0 ? (
         <div class="grid grid-3">
           {shownJobs.map((job) => (
-            <JobCard job={job} lang={lang} />
+            <JobCard job={job} lang={lang} estimates={estimates} />
           ))}
         </div>
       ) : (

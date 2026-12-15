@@ -47,7 +47,8 @@ test('Bengali counts never use an English plural', () => {
   for (const kind of ['job', 'country', 'sector', 'guide', 'region']) {
     for (const n of [0, 1, 2, 10]) {
       const label = countLabel('bn', n, kind);
-      assert.ok(label.startsWith(`${n}টি `), `${kind}/${n} → ${label}`);
+      const bnDigit = String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d);
+      assert.ok(label.startsWith(`${bnDigit}টি `), `${kind}/${n} → ${label}`);
       assert.ok(!/jobs?|countries|sectors|guides|regions/.test(label), label);
     }
   }
@@ -57,12 +58,12 @@ test('days-left never says "1 days left"', () => {
   assert.equal(daysLeftLabel('en', 1), '1 day left');
   assert.equal(daysLeftLabel('en', 0), '0 days left');
   assert.equal(daysLeftLabel('en', 9), '9 days left');
-  assert.equal(daysLeftLabel('bn', 9), '9 দিন বাকি');
+  assert.equal(daysLeftLabel('bn', 9), '৯ দিন বাকি');
 });
 
 test('reading time is at least one minute', () => {
   assert.match(readingTimeLabel('en', 5), /^1 min read$/);
-  assert.match(readingTimeLabel('bn', 5), /^1 মিনিট পড়া$/);
+  assert.match(readingTimeLabel('bn', 5), /^১ মিনিট পড়া$/);
   assert.match(readingTimeLabel('en', 900), /^5 min read$/);
 });
 

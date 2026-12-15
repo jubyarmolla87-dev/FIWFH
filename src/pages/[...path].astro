@@ -35,6 +35,8 @@ import Favorites from '../views/Favorites.astro';
 import Alerts from '../views/Alerts.astro';
 import CareerReadiness from '../views/CareerReadiness.astro';
 import Preferences from '../views/Preferences.astro';
+import Feedback from '../views/Feedback.astro';
+import Support from '../views/Support.astro';
 
 export const getStaticPaths = (async () => {
   const { jobs } = await loadSite();
@@ -153,6 +155,8 @@ export const getStaticPaths = (async () => {
     /* Permanent destinations: the owner requires both, and neither is a
        placeholder route that redirects somewhere else. */
     add(lang, 'community', { page: 'community' });
+    add(lang, 'feedback', { page: 'feedback' });
+    add(lang, 'support', { page: 'support' });
     add(lang, 'profile', { page: 'profile' });
     /* Private account areas: noindex and excluded from the sitemap. */
     add(lang, 'dashboard', { page: 'dashboard' });
@@ -219,6 +223,8 @@ const VIEWS: Record<string, any> = {
   guide: GuideDetail,
   static: StaticPageView,
   community: Community,
+  feedback: Feedback,
+  support: Support,
   profile: Profile,
   occupations: OccupationIndex,
   occupation: OccupationDetail,

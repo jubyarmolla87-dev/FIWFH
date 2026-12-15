@@ -399,6 +399,7 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <h2>ইমেইল</h2>
 <p><a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a></p>
+<p>আরও কী করলে ভালো হবে জানাতে <a href="/bn/feedback/">মতামত ফর্ম</a> ব্যবহার করতে পারেন।</p>
 
 <h2>আমরা যা করতে পারি না</h2>
 <p>আমরা কোনো চাকরি পাইয়ে দিতে, ভিসার ব্যবস্থা করতে বা এজেন্সির সাথে কথা বলতে পারি না। আমরা শুধু তথ্য দিতে ও পথ দেখাতে পারি।</p>
@@ -424,6 +425,7 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <h2>Email</h2>
 <p><a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a></p>
+<p>You can also use the <a href="/feedback/">feedback form</a> to tell us what would make FIWFH better.</p>
 
 <h2>What we cannot do</h2>
 <p>We cannot get you a job, arrange a visa or speak to an agency on your behalf. We can only provide information and guidance.</p>

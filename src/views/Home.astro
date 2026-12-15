@@ -42,6 +42,7 @@ import {
 } from '../data/images';
 import { ADMIN_SETTINGS } from '../data/admin-settings';
 import JobCard from '../components/JobCard.astro';
+import { buildJobEstimates } from '../utils/estimates';
 import WarningBox from '../components/WarningBox.astro';
 
 interface Props {
@@ -54,6 +55,7 @@ const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const link = (path: string) => localePath(lang, path);
 
 const { jobs } = await loadSite();
+const estimates = buildJobEstimates(jobs);
 const latest = jobs.slice(0, HOME_LATEST_COUNT);
 const updated = latestUpdateDate(jobs);
 
@@ -157,7 +159,7 @@ const ICONS: Record<string, string> = {
 /* Popular searches are real links into the existing jobs filters and country
    pages — no decorative chip ever leads nowhere. */
 const chips = [
-  { label: L('বেকার (Bakery)', 'Bäcker (Bakery)'), href: `${link('jobs')}?q=baker` },
+  { label: L('বেকারি কর্মী (রুটি বানানো)', 'Bakery worker (bread making)'), href: `${link('jobs')}?q=baker` },
   { label: L('অ্যুসবিল্ডুং', 'Ausbildung'), href: `${link('jobs')}?q=ausbildung` },
   { label: L('নার্সিং', 'Nursing'), href: `${link('jobs')}?q=nursing` },
   { label: L('কেয়ারগিভার', 'Caregiver'), href: `${link('jobs')}?q=caregiver` },
@@ -172,9 +174,9 @@ const chips = [
 /* ---------------------------------------------------------- feature cards */
 
 /**
- * Five cards, in the order the reference layout uses. Four are links; the fifth
- * ("Support FIWFH") is deliberately not a link, because there is no donation
- * page and no payment system — a button here would imply money is accepted.
+ * Five cards, in the order the reference layout uses. All five are links;
+ * "Support FIWFH" opens the support page (no payment method is connected
+ * yet — the page says so honestly and takes no money for jobs).
  */
 const features = [
   {
@@ -208,7 +210,7 @@ const features = [
   {
     title: t(lang, 'home.featureSupport'),
     text: t(lang, 'home.featureSupportText'),
-    href: null,
+    href: link('support'),
     tone: 'pink',
     icon: 'heart',
   },
@@ -783,7 +785,7 @@ const languageCards =
 
       {latest.length > 0 ? (
         <div class="grid grid-3">
-          {latest.map((job) => <JobCard job={job} lang={lang} />)}
+          {latest.map((job) => <JobCard job={job} lang={lang} estimates={estimates} />)}
         </div>
       ) : (
         <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
@@ -1488,8 +1490,8 @@ const languageCards =
     --tone-bg: #e6f2fd;
   }
 
-  /* The Support card is not a link: there is no donation page to open. It keeps
-     the card shape but drops the link affordances. */
+  /* Retained for any future static feature card: keeps the card shape
+     without link affordances. (The Support card now links to /support/.) */
   .hp-feature.is-static {
     cursor: default;
   }

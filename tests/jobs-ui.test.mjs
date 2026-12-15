@@ -175,15 +175,21 @@ test('the detail page is seven short sections in the owner-ordered sequence', ()
   assert.match(DETAIL, /VerificationBadge/);
 });
 
-test('card and detail are honest about unknown values', () => {
-  // Anything the source did not state reads "উল্লেখ নেই —" / "Not mentioned —".
-  assert.match(CARD, /উল্লেখ নেই —/);
-  assert.match(DETAIL, /উল্লেখ নেই —/);
-  assert.match(CARD, /Not mentioned —/);
-  assert.match(DETAIL, /Not mentioned —/);
-  assert.match(UI, /'common\.notSpecified'/);
+test('card and detail estimate honestly instead of a bare placeholder', () => {
+  // The old placeholder assignments are gone from both surfaces (the phrase
+  // may still appear inside a cleanup regex, never as rendered text).
+  for (const source of [CARD, DETAIL]) {
+    assert.equal(source.includes("'উল্লেখ নেই —'"), false);
+    assert.equal(source.includes('তথ্য দেওয়া হয়নি'), false);
+    assert.equal(source.includes('NOT_STATED'), false);
+  }
+  // Missing salary → labelled estimate from sibling jobs; missing deadline →
+  // the open/apply-soon line; estimates are always marked আনুমানিক/Estimated.
+  assert.match(CARD, /salaryEstimateText/);
+  assert.match(DETAIL, /salaryEstimateText/);
+  assert.match(CARD, /খোলা আছে — তাড়াতাড়ি আবেদন করো/);
+  assert.match(DETAIL, /খোলা আছে — তাড়াতাড়ি আবেদন করো/);
   // No structured hours/days-off field exists in the schema: hours may only
   // come from an explicit hours-per-week statement, days off is never derived.
   assert.match(DETAIL, /per week\|a week\|weekly/);
-  assert.match(DETAIL, /NOT_STATED/);
 });

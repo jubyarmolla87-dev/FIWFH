@@ -1,0 +1,110 @@
+---
+/**
+ * Feedback page — "আরও কী করলে ভালো হবে?"
+ *
+ * Static site, no backend: submitting opens the visitor's own email app
+ * with a prefilled message to the site's public address (SITE.email).
+ * Nothing is stored anywhere else.
+ */
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { SITE } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+const title = L('মতামত', 'Feedback');
+---
+
+<MainLayout
+  lang={lang}
+  path="feedback"
+  title={title}
+  description={L(
+    'FIWFH সম্পর্কে আপনার মতামত দিন — আরও কী করলে ভালো হবে?',
+    'Tell us what would make FIWFH better.',
+  )}
+>
+  <div class="container">
+    <Breadcrumbs
+      items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
+    />
+
+    <div class="page-head">
+      <h1>{title}</h1>
+      <p class="page-lede">
+        {L(
+          'আরও কী করলে ভালো হবে? আপনার সত্যিকারের মতামত লিখুন।',
+          'What could we do better? Tell us honestly.',
+        )}
+      </p>
+    </div>
+
+    <section class="panel" aria-labelledby="fb-form-title">
+      <form
+        id="fb-form"
+        data-subject-bn="FIWFH মতামত"
+        data-subject-en="FIWFH Feedback"
+        data-name-bn="নাম"
+        data-name-en="Name"
+      >
+        <div class="fb-field">
+          <label for="fb-name">{L('আপনার নাম (ঐচ্ছিক)', 'Your name (optional)')}</label>
+          <input id="fb-name" name="name" type="text" autocomplete="name" maxlength="120" />
+        </div>
+        <div class="fb-field">
+          <label for="fb-message">{L('আপনার মতামত', 'Your feedback')}</label>
+          <textarea id="fb-message" name="message" rows="6" required maxlength="4000"></textarea>
+        </div>
+        <button class="btn btn-accent" type="submit">
+          {L('মতামত পাঠান', 'Send feedback')}
+        </button>
+        <p class="muted small" style="margin-top:12px">
+          {L(
+            'পাঠালে আপনার ইমেইল অ্যাপ খুলবে — সেখান থেকে পাঠিয়ে দিন। সরাসরি লিখতে পারেন:',
+            'Sending opens your email app — send it from there. Or write directly to:',
+          )}
+          {` ${SITE.email}`}
+        </p>
+      </form>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .fb-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .fb-field label { font-weight: 700; }
+  .fb-field input,
+  .fb-field textarea,
+  .fb-field select {
+    min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-strong, var(--line));
+    border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1.08rem;
+  }
+  .fb-field textarea { min-height: 140px; }
+  .fb-field input:focus-visible,
+  .fb-field textarea:focus-visible,
+  .fb-field select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .fb-field input,
+  .fb-field textarea { line-height: 1.65; }
+</style>
+
+<script define:vars={{ email: SITE.email, lang }}>
+  const form = document.getElementById('fb-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const nameEl = document.getElementById('fb-name');
+    const messageEl = document.getElementById('fb-message');
+    const name = nameEl instanceof HTMLInputElement ? nameEl.value.trim() : '';
+    const message = messageEl instanceof HTMLTextAreaElement ? messageEl.value.trim() : '';
+    if (!message) return;
+    const subject = lang === 'bn' ? (form.dataset.subjectBn ?? '') : (form.dataset.subjectEn ?? '');
+    const nameLabel = lang === 'bn' ? (form.dataset.nameBn ?? '') : (form.dataset.nameEn ?? '');
+    const body = name ? `${nameLabel}: ${name}\n\n${message}` : message;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
