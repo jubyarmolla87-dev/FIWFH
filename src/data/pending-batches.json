@@ -345,6 +345,62 @@
         "singapore-housekeeping-runner-moxy-clarke-quay"
       ],
       "approvedAt": "2026-12-15"
+    },
+    {
+      "id": "batch-2026-12-15-night2",
+      "title": "নতুন batch — ১২টি job (১৫ ডিসেম্বর ২০২৬, রাত ২)",
+      "submittedAt": "2026-12-15",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "malta-kitchen-helper-basmati-birkirkara",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malta-house-keeper-helper-privitera-swieqi",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "malta-kitchen-helper-adam-spiteri-bugibba",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "croatia-assistant-waiter-valamar",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "croatia-warehouse-worker-housekeeping-valamar",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "ireland-health-care-assistant-mental-health-hse-mid-west",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "united-kingdom-registered-nurse-south-tyneside-sunderland",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "germany-senior-software-system-engineer-exploration-company-munich",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "netherlands-phd-soil-phosphorus-wageningen",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "netherlands-phd-super-resolution-microscopy-tu-eindhoven",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "spain-postdoctoral-nanotune-universitat-pompeu-fabra",
+          "submittedAt": "2026-12-15"
+        },
+        {
+          "id": "portugal-postdoctoral-neuroimaging-university-of-coimbra",
+          "submittedAt": "2026-12-15"
+        }
+      ]
     }
   ]
 }
