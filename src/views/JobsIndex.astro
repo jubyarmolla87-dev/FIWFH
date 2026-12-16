@@ -76,7 +76,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     <div class="active-filters" data-active-filters data-clear-label={t(lang, 'jobs.removeFilter')} hidden>
       <span class="active-filters-label">{t(lang, 'jobs.activeFilters')}:</span>
       <div class="active-filters-list" data-active-filters-list></div>
-      <button class="filter-clear" type="button" data-clear-all>{t(lang, 'jobs.clearAll')}</button>
+      <button class="filter-clear" type="button" data-clear-all data-core="jobs.clearAll">{t(lang, 'jobs.clearAll')}</button>
     </div>
 
     <div class="results-bar">
@@ -88,18 +88,18 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
             sign on the page that a `?language=` filter is active, and the way to
             drop it without clearing every other filter. */}
         <button class="chip chip-language" type="button" data-language-chip hidden>
-          <span class="chip-language-label">{t(lang, 'common.language')}</span>
+          <span class="chip-language-label" data-core="common.language">{t(lang, 'common.language')}</span>
           <strong data-language-chip-text></strong>
           <span aria-hidden="true">✕</span>
           <span class="visually-hidden">{t(lang, 'jobs.clearLanguage')}</span>
         </button>
       </div>
       <div class="field sort-field">
-        <label for="f-sort" class="mb-0">{t(lang, 'common.sort')}</label>
+        <label for="f-sort" class="mb-0" data-core="common.sort">{t(lang, 'common.sort')}</label>
         <select id="f-sort" name="sort" form="job-filters">
-          <option value="newest">{t(lang, 'common.sortNewest')}</option>
-          <option value="deadline">{t(lang, 'common.sortDeadline')}</option>
-          <option value="salary">{t(lang, 'jobs.sortSalary')}</option>
+          <option value="newest" data-core="common.sortNewest">{t(lang, 'common.sortNewest')}</option>
+          <option value="deadline" data-core="common.sortDeadline">{t(lang, 'common.sortDeadline')}</option>
+          <option value="salary" data-core="jobs.sortSalary">{t(lang, 'jobs.sortSalary')}</option>
         </select>
       </div>
     </div>
@@ -115,17 +115,17 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
           {/* An empty result is a dead end unless it offers a way out, so the
               message carries the same clear-all action as the filter bar. */}
           <div class="empty-state" data-empty hidden>
-            <strong>{t(lang, 'common.noResults')}</strong>
-            <p class="empty-state-help">{t(lang, 'common.noResultsHelp')}</p>
-            <button class="btn btn-outline" type="button" data-clear-all-empty>
+            <strong data-core="common.noResults">{t(lang, 'common.noResults')}</strong>
+            <p class="empty-state-help" data-core="common.noResultsHelp">{t(lang, 'common.noResultsHelp')}</p>
+            <button class="btn btn-outline" type="button" data-clear-all-empty data-core="jobs.clearAll">
               {t(lang, 'jobs.clearAll')}
             </button>
-            <a class="btn btn-primary" href={localePath(lang, 'alerts')}>
+            <a class="btn btn-primary" href={localePath(lang, 'alerts')} data-core="jobs.alertCta">
               {t(lang, 'jobs.alertCta')}
             </a>
           </div>
           <div class="pagination">
-            <button class="btn btn-outline" type="button" data-load-more data-load-more-label={t(lang, 'jobs.loadMoreCount')} hidden>
+            <button class="btn btn-outline" type="button" data-load-more data-load-more-label={t(lang, 'jobs.loadMoreCount')} data-core="jobs.loadMoreCount" hidden>
               {t(lang, 'jobs.loadMoreCount')}
             </button>
           </div>

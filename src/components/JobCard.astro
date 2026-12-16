@@ -109,7 +109,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
       <strong>{countryName}</strong>
     </span>
     <span class="jc-badges">
-      {isNew && !d.demo && <span class="jc-new-badge">{t(lang, 'job.newBadge')}</span>}
+      {isNew && !d.demo && <span class="jc-new-badge" data-core="job.newBadge">{t(lang, 'job.newBadge')}</span>}
       {d.demo ? <span class="badge badge-demo">DEMO</span> : <VerificationBadge level={d.verification} lang={lang} />}
     </span>
   </div>
@@ -121,7 +121,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
 
   <dl class="jc-rows">
     <div class="jc-row">
-      <dt>{t(lang, 'job.coreSalary')}</dt>
+      <dt data-core="job.coreSalary">{t(lang, 'job.coreSalary')}</dt>
       <dd>
         {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</>
           : salaryEstimate ? <><strong class="jc-salary-pill jc-estimate-pill">{salaryEstimate}</strong></>
@@ -130,20 +130,20 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
     </div>
     <div class="jc-row jc-req-row">
       <div class="jc-req">
-        <dt>{t(lang, 'job.education')}</dt>
+        <dt data-core="job.education">{t(lang, 'job.education')}</dt>
         <dd>{educationText}</dd>
       </div>
       <div class="jc-req">
-        <dt>{t(lang, 'job.experience')}</dt>
+        <dt data-core="job.experience">{t(lang, 'job.experience')}</dt>
         <dd>{experienceText}</dd>
       </div>
       <div class="jc-req">
-        <dt>{t(lang, 'job.language')}</dt>
+        <dt data-core="job.language">{t(lang, 'job.language')}</dt>
         <dd>{languageRowText}</dd>
       </div>
     </div>
     <div class="jc-row">
-      <dt>{t(lang, 'job.deadline')}</dt>
+      <dt data-core="job.deadline">{t(lang, 'job.deadline')}</dt>
       <dd>
         {d.deadline
           ? <><strong class={left !== null && left >= 0 && left <= 7 ? 'jc-deadline-pill is-urgent' : 'jc-deadline-pill'}>{formatDate(d.deadline, lang)}</strong>{left !== null && left >= 0 && <span class="jc-bdt">{left === 0 ? (lang === 'en' ? 'Last day today' : 'আজই শেষ দিন') : daysLeftLabel(lang, left)}</span>}</>

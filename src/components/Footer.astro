@@ -48,8 +48,8 @@ const policyLinks = [
   { key: 'home.featScholarships', href: 'scholarships' },
   { key: 'home.featMatching', href: 'career-matching' },
   { key: 'home.featAlert', href: 'alerts' },
-  { label: lang === 'en' ? 'Support' : 'সাপোর্ট', href: 'support' },
-  { label: lang === 'en' ? 'Feedback' : 'মতামত দিন', href: 'feedback' },
+  { key: 'footer.support', href: 'support' },
+  { key: 'footer.feedback', href: 'feedback' },
 ] as const;
 
 const legalLinks = [
@@ -118,14 +118,14 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
       </div>
 
       <div>
-        <h2>{navLabel(lang, 'footer.explore')}</h2>
+        <h2 data-core="footer.explore">{navLabel(lang, 'footer.explore')}</h2>
         <ul class="footer-list">
-          {exploreLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
+          {exploreLinks.map((l) => <li><a href={localePath(lang, l.href)} data-core={l.key}>{t(lang, l.key)}</a></li>)}
         </ul>
       </div>
 
       <div>
-        <h2>{navLabel(lang, 'footer.destinations')}</h2>
+        <h2 data-core="footer.destinations">{navLabel(lang, 'footer.destinations')}</h2>
         <ul class="footer-list">
           {
             footerCountries.map((c) => (
@@ -137,7 +137,7 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
       </div>
 
       <div>
-        <h2>{navLabel(lang, 'footer.categories')}</h2>
+        <h2 data-core="footer.categories">{navLabel(lang, 'footer.categories')}</h2>
         <ul class="footer-list">
           {
             footerSectors.map((s) => (
@@ -149,11 +149,11 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
       </div>
 
       <div>
-        <h2>{navLabel(lang, 'footer.policies')}</h2>
+        <h2 data-core="footer.policies">{navLabel(lang, 'footer.policies')}</h2>
         <ul class="footer-list">
           {policyLinks.map((l) => (
             <li>
-              <a href={localePath(lang, l.href)}>
+              <a href={localePath(lang, l.href)} data-core={'key' in l && l.key ? (l.key as string) : undefined}>
                 {'key' in l && l.key ? t(lang, l.key as UIKey) : (l as { label: string }).label}
               </a>
             </li>
@@ -164,12 +164,12 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
     </div>
 
     <p class="footer-warning" role="note">
-      <strong>{t(lang, 'footer.noAgency')}</strong>{' '}
-      {t(lang, 'footer.noDalal')}
+      <strong data-core="footer.noAgency">{t(lang, 'footer.noAgency')}</strong>{' '}
+      <span data-core="footer.noDalal">{t(lang, 'footer.noDalal')}</span>
     </p>
 
     <div class="footer-bottom">
-      <p>{new Date().getFullYear()} · {SITE.brand} — {t(lang, 'footer.rights')}</p>
+      <p>{new Date().getFullYear()} · {SITE.brand} — <span data-core="footer.rights">{t(lang, 'footer.rights')}</span></p>
       <div class="footer-lang-row">
         <LanguageSwitcher lang={lang} path={path} />
         {/* The header now carries a plain ENG/BN switch. The full language list

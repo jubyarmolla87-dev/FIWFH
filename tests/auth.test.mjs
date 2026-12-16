@@ -194,7 +194,9 @@ test('the header language control is a 🌐 pill that opens বাংলা / En
   assert.match(menu, /alternates\(/);
   assert.match(menu, /aria-current=\{code === lang \? 'true' : undefined\}/);
   assert.match(menu, /'✓ '/, 'the active language is marked ✓ in the pill menu');
-  assert.match(menu, /const ORDER: Lang\[\] = \['bn', 'en'\]/, 'Bengali first (the default)');
+  assert.match(menu, /const PAGE_ORDER: Lang\[\] = \['en', 'bn'\]/, 'English first, then বাংলা (the default)');
+  assert.match(menu, /data-ui-lang=\{l\.code\}/, 'extra core-interface languages are offered as buttons');
+  assert.match(menu, /UI_LANGS\.map/, 'extra languages come from the pinned registry');
 });
 
 test('the phone breakpoint uses the compact logo and keeps search visible', () => {

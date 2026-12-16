@@ -85,6 +85,12 @@ const D = {
   'job.newBadge': ['নতুন', 'New'],
   'job.shareWa': ['WhatsApp-এ শেয়ার', 'Share on WhatsApp'],
   'job.shareFb': ['Facebook-এ শেয়ার', 'Share on Facebook'],
+  'footer.support': ['সাপোর্ট', 'Support'],
+  'footer.feedback': ['মতামত দিন', 'Feedback'],
+  'home.heroLedeShort': [
+    'সাইন ইন ছাড়াই সব চাকরি দেখা ও পড়া যাবে — সেভ করতে চাইলে Google দিয়ে অ্যাকাউন্ট খুলুন।',
+    'You can browse and read every job without signing in — open a Google account only if you want to save jobs.',
+  ],
 
   /* The one-line description the reference layout prints beside the brand
      divider. `\n` renders as a line break (white-space: pre-line). */

@@ -128,10 +128,11 @@ test('every account navigation destination is a generated route', () => {
   assert.match(profile, /data-edit-link/, 'Edit Profile must target the real form');
 });
 
-test('the header auth label is driven by Firebase state, not a cached UID', () => {
+test('the header profile icon is driven by Firebase state, not a cached UID', () => {
   const header = readFileSync('src/components/Header.astro', 'utf8');
-  assert.match(header, /data-auth-profile/);
-  assert.match(header, /data-auth-profile-label/);
+  assert.match(header, /profile-menu-btn/, 'the round profile icon button is present');
+  // Owner correction: no "সাইন ইন" text beside the round icon on any screen.
+  assert.equal(/data-auth-profile-label/.test(header), false, 'profile label text must not sit beside the icon');
   assert.equal(/data-theme-toggle/.test(header), false, 'the theme toggle must be gone');
   assert.match(header, /data-auth-avatar-slot/, 'avatar image is created only when a real photo exists');
   assert.equal(/<img[^>]*data-auth-profile-avatar/.test(header), false);
@@ -155,7 +156,7 @@ test('phones use the fixed bottom navigation; the header has no search, bell or 
   assert.match(header, /data-auth-signout-header/);
   assert.match(header, /data-welcome-open/, 'sign-in reuses the shared explicit opener');
   const bottom = readFileSync('src/components/BottomNav.astro', 'utf8');
-  for (const key of ['nav.home', 'nav.jobs', 'nav.saved', 'nav.guides', 'bottomNav.more']) {
+  for (const key of ['nav.home', 'nav.jobs', 'nav.saved', 'nav.guides', 'nav.more']) {
     assert.match(bottom, new RegExp(`'${key.replace('.', '\\.')}'`), `bottom nav missing ${key}`);
   }
   assert.match(bottom, /aria-current=\{isHome \? 'page' : undefined\}/);

@@ -435,7 +435,7 @@ main {
 
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: 0;
   background: var(--navy);
   color: #fff;
@@ -445,7 +445,7 @@ main {
 }
 
 .skip-link:focus {
-  left: 8px;
+  inset-inline-start: 8px;
   top: 8px;
   color: #fff;
 }

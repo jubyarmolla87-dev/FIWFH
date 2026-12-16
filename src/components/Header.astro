@@ -20,16 +20,16 @@ interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const link = (p: string) => localePath(lang, p);
 
-const NAV_LINKS: [string, string][] = [
-  [t(lang, 'nav.home'), link('')],
-  [t(lang, 'nav.jobs'), link('jobs')],
-  [t(lang, 'nav.countries'), link('countries')],
-  [t(lang, 'nav.guides'), link('guides')],
-  [t(lang, 'home.featScholarships'), link('scholarships')],
-  [t(lang, 'home.featMatching'), link('career-matching')],
-  [t(lang, 'home.featAlert'), link('alerts')],
-  [t(lang, 'nav.community'), link('community')],
-  [t(lang, 'nav.about'), link('about')],
+const NAV_LINKS: [Parameters<typeof t>[1], string][] = [
+  ['nav.home', link('')],
+  ['nav.jobs', link('jobs')],
+  ['nav.countries', link('countries')],
+  ['nav.guides', link('guides')],
+  ['home.featScholarships', link('scholarships')],
+  ['home.featMatching', link('career-matching')],
+  ['home.featAlert', link('alerts')],
+  ['nav.community', link('community')],
+  ['nav.about', link('about')],
 ];
 const isActiveHref = (href: string) => {
   const logical = href.replace(/^\/bn/, '').replace(/^\//, '').replace(/\/$/, '');
@@ -51,32 +51,32 @@ const isActiveHref = (href: string) => {
           <summary
             class="profile-menu-btn"
             aria-label={navLabel(lang, 'nav.profile')}
+            data-core-aria="nav.profile"
           >
             <span class="header-profile-avatar-slot" data-auth-avatar-slot></span>
             <svg class="header-profile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.8" />
               <path d="M4.8 20c.7-3.7 3.6-5.6 7.2-5.6s6.5 1.9 7.2 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
-            <span data-auth-profile-label>{navLabel(lang, 'nav.profile')}</span>
           </summary>
           <div class="profile-menu-panel">
             <div data-auth-signed-out>
               <button class="profile-menu-item" type="button" data-welcome-open data-header-google>
-                <span>{t(lang, 'nav.signInGoogle')}</span>
+                <span data-core="nav.signInGoogle">{t(lang, 'nav.signInGoogle')}</span>
               </button>
               <a class="profile-menu-item" href={link('saved-jobs')}>
-                <span>{t(lang, 'nav.saved')}</span>
+                <span data-core="nav.saved">{t(lang, 'nav.saved')}</span>
               </a>
             </div>
             <div data-auth-signed-in hidden>
               <a class="profile-menu-item" href={link('profile')}>
-                <span>{t(lang, 'nav.myProfile')}</span>
+                <span data-core="nav.myProfile">{t(lang, 'nav.myProfile')}</span>
               </a>
               <a class="profile-menu-item" href={link('saved-jobs')}>
-                <span>{t(lang, 'nav.saved')}</span>
+                <span data-core="nav.saved">{t(lang, 'nav.saved')}</span>
               </a>
               <button class="profile-menu-item" type="button" data-auth-signout-header>
-                <span>{t(lang, 'nav.signOut')}</span>
+                <span data-core="nav.signOut">{t(lang, 'nav.signOut')}</span>
               </button>
             </div>
           </div>
@@ -88,13 +88,14 @@ const isActiveHref = (href: string) => {
   <nav class="simple-nav" aria-label={t(lang, 'nav.menu')}>
     <div class="container simple-nav-inner">
       {
-        NAV_LINKS.map(([label, href]) => (
+        NAV_LINKS.map(([key, href]) => (
           <a
             class:list={['simple-nav-link', isActiveHref(href) && 'is-active']}
             href={href}
             aria-current={isActiveHref(href) ? 'page' : undefined}
+            data-core={key}
           >
-            {label}
+            {t(lang, key)}
           </a>
         ))
       }
@@ -120,10 +121,6 @@ const isActiveHref = (href: string) => {
   }
   .profile-menu-btn::-webkit-details-marker { display: none; }
   .profile-menu-btn .header-profile-icon { flex: none; }
-  .profile-menu-btn [data-auth-profile-label] { display: none; }
-  @media (min-width: 768px) {
-    .profile-menu-btn [data-auth-profile-label] { display: inline; }
-  }
   .profile-menu-panel {
     position: absolute; right: 0; top: calc(100% + 8px);
     min-width: 230px;
@@ -142,6 +139,7 @@ const isActiveHref = (href: string) => {
     text-decoration: none; cursor: pointer;
   }
   .profile-menu-item:hover, .profile-menu-item:focus-visible { background: var(--blue-bg); }
+  :global([dir="rtl"]) .profile-menu-panel { right: auto; left: 0; }
   .simple-nav { background: var(--navy); }
   .simple-nav-inner {
     display: flex; align-items: center; gap: 4px;

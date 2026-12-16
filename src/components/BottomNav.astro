@@ -12,16 +12,16 @@ const isSaved = path === 'saved-jobs' || path === 'favorites';
 const isGuides = path.startsWith('guides');
 const moreActive = !isHome && !isJobs && !isSaved && !isGuides;
 
-const moreLinks: [string, string][] = [
-  [t(lang, 'nav.countries'), link('countries')],
-  [t(lang, 'home.featScholarships'), link('scholarships')],
-  [t(lang, 'home.featMatching'), link('career-matching')],
-  [t(lang, 'home.featAlert'), link('alerts')],
-  [t(lang, 'nav.community'), link('community')],
-  [lang === 'en' ? 'Support' : 'সাপোর্ট', link('support')],
-  [lang === 'en' ? 'Feedback' : 'মতামত দিন', link('feedback')],
-  [t(lang, 'nav.contact'), link('contact')],
-  [t(lang, 'nav.about'), link('about')],
+const moreLinks: [Parameters<typeof t>[1], string][] = [
+  ['nav.countries', link('countries')],
+  ['home.featScholarships', link('scholarships')],
+  ['home.featMatching', link('career-matching')],
+  ['home.featAlert', link('alerts')],
+  ['nav.community', link('community')],
+  ['footer.support', link('support')],
+  ['footer.feedback', link('feedback')],
+  ['nav.contact', link('contact')],
+  ['nav.about', link('about')],
 ];
 const icon = (inner: string) =>
   `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">${inner}</svg>`;
@@ -37,28 +37,28 @@ const ICONS = {
 
   <a class:list={['bottom-nav-item', isHome && 'is-active']} href={link('')} aria-current={isHome ? 'page' : undefined}>
     <span set:html={ICONS.home} />
-    <span>{t(lang, 'nav.home')}</span>
+    <span data-core="nav.home">{t(lang, 'nav.home')}</span>
   </a>
   <a class:list={['bottom-nav-item', isJobs && 'is-active']} href={link('jobs')} aria-current={isJobs ? 'page' : undefined}>
     <span set:html={ICONS.jobs} />
-    <span>{t(lang, 'nav.jobs')}</span>
+    <span data-core="nav.jobs">{t(lang, 'nav.jobs')}</span>
   </a>
   <a class:list={['bottom-nav-item', isSaved && 'is-active']} href={link('saved-jobs')} aria-current={isSaved ? 'page' : undefined}>
     <span set:html={ICONS.saved} />
-    <span>{t(lang, 'nav.saved')}</span>
+    <span data-core="nav.saved">{t(lang, 'nav.saved')}</span>
   </a>
   <a class:list={['bottom-nav-item', isGuides && 'is-active']} href={link('guides')} aria-current={isGuides ? 'page' : undefined}>
     <span set:html={ICONS.guides} />
-    <span>{t(lang, 'nav.guides')}</span>
+    <span data-core="nav.guides">{t(lang, 'nav.guides')}</span>
   </a>
   <details class="bottom-nav-more">
     <summary class:list={['bottom-nav-item', moreActive && 'is-active']} aria-current={moreActive ? 'page' : undefined}>
       <span set:html={ICONS.more} />
-      <span>{t(lang, 'bottomNav.more')}</span>
+      <span data-core="nav.more">{t(lang, 'nav.more')}</span>
     </summary>
     <div class="bottom-nav-more-panel">
-      {moreLinks.map(([label, href]) => (
-        <a href={href}>{label}</a>
+      {moreLinks.map(([key, href]) => (
+        <a href={href} data-core={key}>{t(lang, key)}</a>
       ))}
     </div>
   </details>

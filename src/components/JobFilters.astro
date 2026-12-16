@@ -40,22 +40,23 @@ const expLabel: Record<string, string> = {
      links keep working. Salary has no filter (cross-currency comparison
      would mislead); sorting by salary is on the results bar instead. -->
 <form class="filters jf" id="job-filters" aria-label={t(lang, 'common.filters')}>
-  <h2 class="visually-hidden">{t(lang, 'common.filters')}</h2>
+  <h2 class="visually-hidden" data-core="common.filters">{t(lang, 'common.filters')}</h2>
   {/* Sticky compact bar: search + clear-all stay pinned while the pill
       groups below scroll away (a fully sticky panel would cover a phone). */}
   <div class="jf-sticky">
   <div class="jf-search-row">
     <div class="field jf-q">
-      <label for="f-q">{t(lang, 'common.search')}</label>
+      <label for="f-q" data-core="common.search">{t(lang, 'common.search')}</label>
       <div class="jf-q-wrap">
         <input
           id="f-q"
           name="q"
           type="search"
           placeholder={t(lang, 'common.searchPlaceholder')}
+          data-core-ph="common.searchPlaceholder"
           autocomplete="off"
         />
-        <button class="jf-mic" type="button" data-voice-search hidden aria-label={t(lang, 'jobs.voice')} title={t(lang, 'jobs.voice')}>
+        <button class="jf-mic" type="button" data-voice-search hidden aria-label={t(lang, 'jobs.voice')} data-core-aria="jobs.voice" title={t(lang, 'jobs.voice')}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="9" y="2.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8" />
             <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -63,7 +64,7 @@ const expLabel: Record<string, string> = {
         </button>
       </div>
     </div>
-    <button class="btn btn-primary jf-search-btn" type="submit">{t(lang, 'common.search')}</button>
+    <button class="btn btn-primary jf-search-btn" type="submit" data-core="common.search">{t(lang, 'common.search')}</button>
   </div>
 
   <p class="jf-suggest" data-suggest hidden>
@@ -72,20 +73,22 @@ const expLabel: Record<string, string> = {
   </p>
 
   <div class="jf-actions">
-    <button class="btn btn-outline jf-clear" type="reset" data-reset-filters>
+    <button class="btn btn-outline jf-clear" type="reset" data-reset-filters data-core="jobs.clearAllShort">
       {t(lang, 'jobs.clearAllShort')}
     </button>
   </div>
   </div>
 
   <fieldset class="jf-group">
-    <legend>{t(lang, 'filter.country')}</legend>
+    <legend data-core="filter.country">{t(lang, 'filter.country')}</legend>
     <input
       class="jf-country-search"
       type="search"
       data-country-search
       placeholder={t(lang, 'jobs.countrySearch')}
+      data-core-ph="jobs.countrySearch"
       aria-label={t(lang, 'jobs.countrySearch')}
+      data-core-aria="jobs.countrySearch"
       autocomplete="off"
     />
     <div class="jf-pills" data-country-pills>
@@ -104,7 +107,7 @@ const expLabel: Record<string, string> = {
 
   {withJobsSectors.length > 0 && (
     <fieldset class="jf-group">
-      <legend>{t(lang, 'filter.sector')}</legend>
+      <legend data-core="filter.sector">{t(lang, 'filter.sector')}</legend>
       <div class="jf-pills">
         {
           withJobsSectors.map((s) => (
@@ -121,13 +124,13 @@ const expLabel: Record<string, string> = {
 
   {experienceValues.length > 0 && (
     <fieldset class="jf-group">
-      <legend>{t(lang, 'filter.experience')}</legend>
+      <legend data-core="filter.experience">{t(lang, 'filter.experience')}</legend>
       <div class="jf-pills">
         {
           experienceValues.filter((v) => expLabel[v]).map((v) => (
             <label class="jf-pill">
               <input type="checkbox" name="experience" value={v} data-label={expLabel[v]} />
-              <span>{expLabel[v]}</span>
+              <span data-core={v === 'entry' ? 'jobs.expNone' : v === 'mid' ? 'filter.mid' : 'filter.senior'}>{expLabel[v]}</span>
               <strong>{experienceCounts[v] ?? 0}</strong>
             </label>
           ))

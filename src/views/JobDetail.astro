@@ -302,7 +302,7 @@ const breadcrumbItems = [
 
     <!-- Summary up top: job, country, salary, requirements, deadline. -->
     <section class="jd-sec jd-summary" aria-labelledby="jd-summary-title">
-      <h2 id="jd-summary-title">{t(lang, 'job.summaryTitle')}</h2>
+      <h2 id="jd-summary-title" data-core="job.summaryTitle">{t(lang, 'job.summaryTitle')}</h2>
       <dl class="jd-dl">
         <div><dt>{L('কাজ', 'Job')}</dt><dd><strong>{title}</strong> — {employer}</dd></div>
         <div><dt>{L('দেশ', 'Country')}</dt><dd><strong>{countryName}</strong>{city ? `, ${city}` : ''}</dd></div>
@@ -438,7 +438,7 @@ const breadcrumbItems = [
 
     <!-- Checklist: what you need before applying (stated items only) -->
     <section class="jd-sec jd-checklist" aria-labelledby="jd-checklist-title">
-      <h2 id="jd-checklist-title">{t(lang, 'job.checklistTitle')}</h2>
+      <h2 id="jd-checklist-title" data-core="job.checklistTitle">{t(lang, 'job.checklistTitle')}</h2>
       {checklistItems.length > 0 ? (
         <ul class="jd-check-list">
           {checklistItems.map((item) => <li>{item}</li>)}

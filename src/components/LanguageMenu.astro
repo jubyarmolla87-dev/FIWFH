@@ -1,40 +1,57 @@
 ---
 /**
- * Header language pill: "🌐 বাং ▾" / "🌐 EN ▾". Tapping opens a small menu
- * with বাংলা (✓ when active, the default) and English; the choice is stored
- * in localStorage by language-preference.ts (data-lang-switch).
+ * Header language pill: "🌐 বাং ▾" / "🌐 EN ▾" on bn/en pages. The menu
+ * lists, in the owner's order: English, বাংলা (default, ✓ when active),
+ * then العربية, Bahasa Melayu, Deutsch, Italiano, 한국어, 日本語, हिन्दी,
+ * اردو — each in its own script. English/বাংলা are real page links
+ * (data-lang-switch stores the choice); the other eight switch the core
+ * interface language client-side via src/scripts/ui-language.ts, and are
+ * listed only because CORE_TRANSLATIONS covers every core key (test-pinned).
  */
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { alternates } from '../i18n/routing';
+import { UI_LANGS } from '../lib/ui-languages.ts';
 
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const alts = alternates(path === '404' ? '' : path);
 const SHORT: Record<Lang, string> = { en: 'EN', bn: 'বাং' };
-/* Native names in both menus, so either reader recognises their language. */
+const PAGE_ORDER: Lang[] = ['en', 'bn'];
 const NATIVE: Record<Lang, string> = { bn: 'বাংলা', en: 'English' };
-const ORDER: Lang[] = ['bn', 'en'];
 ---
 <details class="lang-pill" data-lang-pill>
   <summary class="lang-pill-btn" aria-label={t(lang, 'common.language')}>
     <span aria-hidden="true">🌐</span>
-    <span>{SHORT[lang]}</span>
+    <span data-ui-lang-current data-default-short={SHORT[lang]}>{SHORT[lang]}</span>
     <span aria-hidden="true">▾</span>
   </summary>
   <div class="lang-pill-menu" role="menu">
     {
-      ORDER.map((code) => (
+      PAGE_ORDER.map((code) => (
         <a
           href={alts[code]}
           hreflang={code === 'bn' ? 'bn-BD' : 'en'}
           aria-current={code === lang ? 'true' : undefined}
           data-lang-switch={code}
-          data-native-name={code === 'bn' ? '' : undefined}
+          data-native-name=""
           role="menuitem"
         >
-          <span>{code === lang ? '✓ ' : ''}{NATIVE[code]}</span>
+          <span data-native-text>{code === lang ? '✓ ' : ''}{NATIVE[code]}</span>
         </a>
+      ))
+    }
+    {
+      UI_LANGS.map((l) => (
+        <button
+          type="button"
+          class="lang-pill-item"
+          data-ui-lang={l.code}
+          data-native-name=""
+          role="menuitem"
+        >
+          <span data-native-text>{l.nativeName}</span>
+        </button>
       ))
     }
   </div>
@@ -52,18 +69,24 @@ const ORDER: Lang[] = ['bn', 'en'];
   .lang-pill-btn::-webkit-details-marker { display: none; }
   .lang-pill-menu {
     position: absolute; right: 0; top: calc(100% + 8px);
-    min-width: 180px;
+    min-width: 200px; max-height: 70vh; overflow-y: auto;
     background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
     box-shadow: var(--shadow-md); padding: 6px; z-index: 70;
     display: flex; flex-direction: column;
   }
-  .lang-pill-menu a {
+  .lang-pill-menu a,
+  .lang-pill-item {
     display: flex; align-items: center; min-height: 48px;
-    padding: 10px 12px; border-radius: 10px;
-    color: var(--text); font-weight: 700; text-decoration: none;
+    padding: 10px 12px; border-radius: 10px; border: 0;
+    background: transparent; font: inherit;
+    color: var(--text); font-weight: 700; text-decoration: none; text-align: start;
+    cursor: pointer; width: 100%;
   }
-  .lang-pill-menu a:hover, .lang-pill-menu a:focus-visible { background: var(--blue-bg); }
-  .lang-pill-menu a[aria-current="true"] { color: var(--d2-blue-700, var(--link)); }
+  .lang-pill-menu a:hover, .lang-pill-menu a:focus-visible,
+  .lang-pill-item:hover, .lang-pill-item:focus-visible { background: var(--blue-bg); }
+  .lang-pill-menu a[aria-current="true"],
+  .lang-pill-item[aria-current="true"] { color: var(--d2-blue-700, var(--link)); }
+  :global([dir="rtl"]) .lang-pill-menu { right: auto; left: 0; }
 </style>
 <script>
   // Close on outside click / Escape; details gives keyboard open for free.

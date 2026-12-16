@@ -76,19 +76,20 @@ const chips = [
 
 const flagCountries = COUNTRIES.filter((c) => jobCountryIds.includes(c.id)).slice(0, 10);
 
-const paths = [
-  { emoji: '💼', title: t(lang, 'home.pathJobs'), text: t(lang, 'home.pathJobsText'), href: link('jobs'), tone: 'green' },
-  { emoji: '🎓', title: t(lang, 'home.pathStudy'), text: t(lang, 'home.pathStudyText'), href: link('scholarships'), tone: 'blue' },
-  { emoji: '📖', title: t(lang, 'home.pathRules'), text: t(lang, 'home.pathRulesText'), href: link('guides'), tone: 'orange' },
+type CardKey = Parameters<typeof t>[1];
+const paths: { emoji: string; titleKey: CardKey; textKey: CardKey; href: string; tone: string }[] = [
+  { emoji: '💼', titleKey: 'home.pathJobs', textKey: 'home.pathJobsText', href: link('jobs'), tone: 'green' },
+  { emoji: '🎓', titleKey: 'home.pathStudy', textKey: 'home.pathStudyText', href: link('scholarships'), tone: 'blue' },
+  { emoji: '📖', titleKey: 'home.pathRules', textKey: 'home.pathRulesText', href: link('guides'), tone: 'orange' },
 ];
 
-const features = [
-  { emoji: '🎓', title: t(lang, 'home.featScholarships'), text: t(lang, 'home.featScholarshipsText'), href: link('scholarships'), tone: 'blue' },
-  { emoji: '🎯', title: t(lang, 'home.featMatching'), text: t(lang, 'home.featMatchingText'), href: link('career-matching'), tone: 'purple' },
-  { emoji: '🔔', title: t(lang, 'home.featAlert'), text: t(lang, 'home.featAlertText'), href: link('alerts'), tone: 'orange' },
-  { emoji: '📖', title: t(lang, 'home.featGuides'), text: t(lang, 'home.featGuidesText'), href: link('guides'), tone: 'green' },
-  { emoji: '🌍', title: t(lang, 'home.featCountries'), text: t(lang, 'home.featCountriesText'), href: link('countries'), tone: 'teal' },
-  { emoji: '💬', title: t(lang, 'home.featCommunity'), text: t(lang, 'home.featCommunityText'), href: link('community'), tone: 'pink' },
+const features: { emoji: string; titleKey: CardKey; textKey: CardKey; href: string; tone: string }[] = [
+  { emoji: '🎓', titleKey: 'home.featScholarships', textKey: 'home.featScholarshipsText', href: link('scholarships'), tone: 'blue' },
+  { emoji: '🎯', titleKey: 'home.featMatching', textKey: 'home.featMatchingText', href: link('career-matching'), tone: 'purple' },
+  { emoji: '🔔', titleKey: 'home.featAlert', textKey: 'home.featAlertText', href: link('alerts'), tone: 'orange' },
+  { emoji: '📖', titleKey: 'home.featGuides', textKey: 'home.featGuidesText', href: link('guides'), tone: 'green' },
+  { emoji: '🌍', titleKey: 'home.featCountries', textKey: 'home.featCountriesText', href: link('countries'), tone: 'teal' },
+  { emoji: '💬', titleKey: 'home.featCommunity', textKey: 'home.featCommunityText', href: link('community'), tone: 'pink' },
 ];
 ---
 
@@ -154,22 +155,17 @@ const features = [
       ))}
     </div>
     <div class="container hp-hero-inner">
-      <h1>{t(lang, 'home.heroShort')}</h1>
-      <p class="hp-lede">
-        {L(
-          'সাইন ইন ছাড়াই সব চাকরি দেখা ও পড়া যাবে — সেভ করতে চাইলে Google দিয়ে অ্যাকাউন্ট খুলুন।',
-          'You can browse and read every job without signing in — open a Google account only if you want to save jobs.',
-        )}
-      </p>
+      <h1 data-core="home.heroShort">{t(lang, 'home.heroShort')}</h1>
+      <p class="hp-lede" data-core="home.heroLedeShort">{t(lang, 'home.heroLedeShort')}</p>
 
       <form class="hp-search" action={searchAction} method="get" role="search">
-        <label class="visually-hidden" for="hero-q">{t(lang, 'home.searchLabel')}</label>
-        <input id="hero-q" type="search" name="q" placeholder={t(lang, 'home.heroSearchPlaceholder')} autocomplete="off" />
-        <button class="hp-search-btn" type="submit">{t(lang, 'common.search')}</button>
+        <label class="visually-hidden" for="hero-q" data-core="home.searchLabel">{t(lang, 'home.searchLabel')}</label>
+        <input id="hero-q" type="search" name="q" placeholder={t(lang, 'home.heroSearchPlaceholder')} data-core-ph="common.searchPlaceholder" autocomplete="off" />
+        <button class="hp-search-btn" type="submit" data-core="common.search">{t(lang, 'common.search')}</button>
       </form>
 
       <div class="hp-chips">
-        <span>{t(lang, 'home.heroChips')}:</span>
+        <span><span data-core="home.heroChips">{t(lang, 'home.heroChips')}</span>:</span>
         {chips.map((chip) => <a class="chip hp-chip" href={chip.href}>{chip.label}</a>)}
       </div>
 
@@ -180,9 +176,9 @@ const features = [
           ))}
         </span>
         <span>
-          <strong>{num(officialJobs.length)}</strong> {t(lang, 'home.heroJobsCount')}
+          <strong>{num(officialJobs.length)}</strong> <span data-core="home.heroJobsCount">{t(lang, 'home.heroJobsCount')}</span>
           {' · '}
-          <strong>{num(jobCountryIds.length)}</strong> {t(lang, 'home.heroCountriesCount')}
+          <strong>{num(jobCountryIds.length)}</strong> <span data-core="home.heroCountriesCount">{t(lang, 'home.heroCountriesCount')}</span>
         </span>
       </div>
     </div>
@@ -190,14 +186,14 @@ const features = [
 
   <div class="container">
     <section class="hp-section" aria-labelledby="hp-path-title">
-      <h2 id="hp-path-title" class="hp-h2">{t(lang, 'home.pathTitle')}</h2>
+      <h2 id="hp-path-title" class="hp-h2" data-core="home.pathTitle">{t(lang, 'home.pathTitle')}</h2>
       <div class="hp-path-grid">
         {
           paths.map((p) => (
             <a class:list={['hp-path-card', `is-${p.tone}`]} href={p.href}>
               <span class="hp-card-emoji" aria-hidden="true">{p.emoji}</span>
-              <strong>{p.title}</strong>
-              <span>{p.text}</span>
+              <strong data-core={p.titleKey}>{t(lang, p.titleKey)}</strong>
+              <span data-core={p.textKey}>{t(lang, p.textKey)}</span>
             </a>
           ))
         }
@@ -205,14 +201,14 @@ const features = [
     </section>
 
     <section class="hp-section" aria-labelledby="hp-more-title">
-      <h2 id="hp-more-title" class="hp-h2">{t(lang, 'home.moreTitle')}</h2>
+      <h2 id="hp-more-title" class="hp-h2" data-core="home.moreTitle">{t(lang, 'home.moreTitle')}</h2>
       <div class="hp-feature-grid">
         {
           features.map((f) => (
             <a class:list={['hp-feature-card', `is-${f.tone}`]} href={f.href}>
               <span class="hp-card-emoji" aria-hidden="true">{f.emoji}</span>
-              <strong>{f.title}</strong>
-              <span>{f.text}</span>
+              <strong data-core={f.titleKey}>{t(lang, f.titleKey)}</strong>
+              <span data-core={f.textKey}>{t(lang, f.textKey)}</span>
             </a>
           ))
         }
@@ -221,8 +217,8 @@ const features = [
 
     <section class="hp-section" aria-labelledby="hp-latest-title">
       <div class="hp-section-head">
-        <h2 id="hp-latest-title" class="hp-h2">{t(lang, 'common.latestJobs')}</h2>
-        <a class="hp-more" href={link('jobs')}>{t(lang, 'home.viewAllJobs') ?? `${t(lang, 'common.viewAll')} →`}</a>
+        <h2 id="hp-latest-title" class="hp-h2" data-core="common.latestJobs">{t(lang, 'common.latestJobs')}</h2>
+        <a class="hp-more" href={link('jobs')} data-core="home.viewAllJobs">{t(lang, 'home.viewAllJobs')}</a>
       </div>
       {latest.length > 0 ? (
         <div class="grid grid-3">

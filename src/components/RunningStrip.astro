@@ -7,8 +7,8 @@ const text = t(lang, 'strip.text');
 ---
 <div class="running-strip" role="note" aria-label={text}>
   <div class="running-strip-track">
-    <span class="running-strip-item">{text}</span>
-    <span class="running-strip-item" aria-hidden="true">{text}</span>
+    <span class="running-strip-item" data-core="strip.text">{text}</span>
+    <span class="running-strip-item" data-core="strip.text" aria-hidden="true">{text}</span>
   </div>
 </div>
 <style>
