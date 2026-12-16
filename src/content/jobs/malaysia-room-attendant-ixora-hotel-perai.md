@@ -1,0 +1,64 @@
+---
+status: "draft"
+verification: "B"
+demo: false
+title:
+  bn: "Room Attendant (রুম পরিচর্যাকারী)"
+  en: "Room Attendant"
+originalTitle: "Room Attendant"
+occupation:
+  bn: "রুম পরিচর্যাকারী"
+  en: "Room attendant"
+sector: "hotel-restaurant"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Perai"
+  en: "Perai"
+jobType: "full-time"
+employerName: "IXORA HOTEL SDN BHD"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উল্লেখ নেই —"
+  en: "Not stated —"
+experience:
+  bn: "উল্লেখ নেই —"
+  en: "Not stated —"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না।"
+  en: "IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work."
+sourceKind: "recognized-platform"
+applicationUrl: "https://kerja0.my/listing/8236181247-room-attendant/"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-15
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-06
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "Perai-তে IXORA HOTEL SDN BHD নিয়োগ দিচ্ছে: Room Attendant (রুম পরিচর্যাকারী)। Guest room/bathroom পরিষ্কার, linen বদল, amenities পূরণ। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: উল্লেখ নেই —। ভাষা: উল্লেখ নেই —। বেতন: উল্লেখ নেই —। শেষ তারিখ: 2027-01-06। গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "IXORA HOTEL SDN BHD is hiring: Room Attendant in Perai. Clean guest rooms/bathrooms, change linen, replenish amenities. Education: Not stated —. Experience: Not stated —. Language: Not stated —. Salary: Not stated —. Deadline: 2027-01-06. IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "kerja0.my — Room Attendant, IXORA HOTEL SDN BHD"
+    url: "https://kerja0.my/listing/8236181247-room-attendant/"
+    type: "other"
+    accessedAt: 2026-12-15
+    claims: "Employer, title, location, requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-15
+reviewDueAt: 2026-12-22
+ownerApproved: false
+publishedAt: 2026-12-15
+lastUpdatedAt: 2026-12-15
+sponsored: false
+---

@@ -1,0 +1,70 @@
+---
+status: "draft"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter/Kitchen Helper (ওয়েটার/রান্নাঘর সহকারী)"
+  en: "Waiter/Waitress, Kitchen Helper, Concierge"
+originalTitle: "Waiter/Waitress, Kitchen Helper, Concierge"
+occupation:
+  bn: "ওয়েটার / রান্নাঘর সহকারী"
+  en: "Waiter / kitchen helper"
+sector: "hotel-restaurant"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Kuala Lumpur–Putrajaya"
+  en: "Kuala Lumpur–Putrajaya"
+jobType: "full-time"
+employerName: "BARBEQUE NATION MALAYSIA"
+salaryMin: 2200
+salaryMax: 2200
+currency: "MYR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উল্লেখ নেই —"
+  en: "Not stated —"
+experience:
+  bn: "উল্লেখ নেই —"
+  en: "Not stated —"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না।"
+  en: "IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work."
+sourceKind: "recognized-platform"
+applicationUrl: "https://kerja0.my/listing/5054976448-waiter-waitress-kitchen-helper-concierge/"
+salaryEvidence: "RM2,200 + OT"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-15
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "Kuala Lumpur–Putrajaya-তে BARBEQUE NATION MALAYSIA নিয়োগ দিচ্ছে: Waiter/Kitchen Helper (ওয়েটার/রান্নাঘর সহকারী)। একাধিক পদ: waiter/waitress, service crew, kitchen helper, front office, kitchen trainee। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: উল্লেখ নেই —। ভাষা: উল্লেখ নেই —। বেতন: RM2,200 + OT; ফ্রি খাবার ও medical সুবিধা। শেষ তারিখ: উল্লেখ নেই —। গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "BARBEQUE NATION MALAYSIA is hiring: Waiter/Waitress, Kitchen Helper, Concierge in Kuala Lumpur–Putrajaya. Multiple openings: waiter/waitress, service crew, kitchen helper, front office, kitchen trainee. Education: Not stated —. Experience: Not stated —. Language: Not stated —. Salary: RM2,200 + OT; free meals and medical benefits. Deadline: not stated —. IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "kerja0.my — Waiter/Waitress, Kitchen Helper, Concierge, BARBEQUE NATION MALAYSIA"
+    url: "https://kerja0.my/listing/5054976448-waiter-waitress-kitchen-helper-concierge/"
+    type: "other"
+    accessedAt: 2026-12-15
+    claims: "Employer, title, location, requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-15
+reviewDueAt: 2026-12-22
+ownerApproved: false
+publishedAt: 2026-12-15
+lastUpdatedAt: 2026-12-15
+sponsored: false
+---

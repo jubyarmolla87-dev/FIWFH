@@ -431,6 +431,62 @@
         "remote-customer-support-specialist-mira"
       ],
       "approvedAt": "2026-12-15"
+    },
+    {
+      "id": "batch-2026-12-15-night-a",
+      "title": "batch-2026-12-15-night-a",
+      "submittedAt": "2026-12-16",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "malaysia-production-operator-choon-fatt-sauce-simpang-ampat",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "malaysia-production-operator-peri-dent-star-nilai",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "malaysia-room-attendant-ixora-hotel-perai",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "malaysia-waiter-kitchen-helper-barbecue-nation-kuala-lumpur",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "uae-steward-st-regis-downtown-dubai",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "uae-hotel-cleanliness-expert-four-points-bur-dubai",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "qatar-room-attendant-raffles-doha",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "kuwait-laundry-attendant-four-seasons-kuwait-city",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "japan-ssw-electrical-equipment-assembly-mintoku-ota",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "japan-ssw-welding-mintoku-hanno",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "japan-ssw-nursing-care-mintoku-hino",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "maldives-room-attendant-meeru-resort",
+          "submittedAt": "2026-12-16"
+        }
+      ]
     }
   ]
 }
