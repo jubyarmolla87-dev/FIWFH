@@ -123,7 +123,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
     <div class="jc-row">
       <dt data-core="job.coreSalary">{t(lang, 'job.coreSalary')}</dt>
       <dd>
-        {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</>
+        {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt" data-bdt-salary="" data-bdt-min={salarySortFigures?.min} data-bdt-max={salarySortFigures?.max}>{bdt}</span>}</>
           : salaryEstimate ? <><strong class="jc-salary-pill jc-estimate-pill">{salaryEstimate}</strong></>
           : SALARY_FALLBACK}
       </dd>

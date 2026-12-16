@@ -12,6 +12,7 @@
  */
 import {
   CORE_TRANSLATIONS,
+  formatBdtApprox,
   isUiLang,
   uiLangInfo,
   type UiLang,
@@ -56,6 +57,20 @@ function apply(code: UiLang | null): void {
     root.removeAttribute('dir');
     root.lang = SERVER_LANG;
   }
+
+  // Approximate BDT salary lines: re-format the same rounded figures in
+  // the chosen language; restore the server bn/en text when cleared.
+  document.querySelectorAll<HTMLElement>('[data-bdt-salary]').forEach((el) => {
+    if (!el.dataset.origBdt) el.dataset.origBdt = el.textContent ?? '';
+    if (code) {
+      const min = el.dataset.bdtMin ? Number(el.dataset.bdtMin) : undefined;
+      const max = el.dataset.bdtMax ? Number(el.dataset.bdtMax) : undefined;
+      const formatted = formatBdtApprox(code, min, max);
+      if (formatted) el.textContent = formatted;
+    } else {
+      el.textContent = el.dataset.origBdt;
+    }
+  });
 
   // Pill button label + menu check marks follow the active choice.
   const current = document.querySelector<HTMLElement>('[data-ui-lang-current]');

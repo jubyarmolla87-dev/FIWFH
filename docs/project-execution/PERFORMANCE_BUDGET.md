@@ -1,7 +1,7 @@
 # FIWFH — Performance Budget
 
-**Date:** 2026-12-01
-**Measured HEAD:** `68cc6f1` (321 pages). Batch 11 (`52f6897`) adds this gate and
+**Date:** 2026-12-01; limits revised 2026-12-16 for 1070 pages (see §2/§5)
+**Measured HEAD:** `68cc6f1` (321 pages) for the original baseline. Batch 11 (`52f6897`) adds this gate and
 the docs only — it does not change `src/`, so the measurements below still hold.
 **Status:** budget set; enforced by `npm run qa:budget`
 **Not claimed:** Core Web Vitals compliance, Lighthouse score, or "fast" as a
@@ -29,15 +29,19 @@ sample, not a lab measurement, and there is no live-metric gate.
 
 ## 2. Budget (enforced on the build output)
 
+Revised 2026-12-16 for the page-count growth from 321 → 1070 pages (owner job
+batches). Only the three page-count-driven limits moved; median HTML, JS, CSS
+and image limits are unchanged and remain as strict as the original budget.
+
 | Metric | Budget | Why this number |
 |---|---|---|
-| Total `dist/` | ≤ 45 MB | ~17% headroom over 38.57 MB; allows new photos and guides without hiding real growth |
-| Median HTML page | ≤ 110 KB | 93 KB baseline + ~18%; the 46-language drawer is already in every page |
-| Largest HTML page | ≤ 250 KB | 207 KB baseline + ~20% |
-| Total JavaScript | ≤ 1.2 MB | 0.91 MB + ~30%; one more small script is fine, a second SDK is not |
-| Total CSS | ≤ 200 KB | 0.12 MB + ~66%; CSS is cheap, this catches runaway duplication |
-| Total images | ≤ 12 MB | 8.09 MB + ~48%; images are the only asset class expected to grow |
-| Largest single file | ≤ 1.5 MB | 1.12 MB brand PNG + headroom |
+| Total `dist/` | ≤ 145 MB | 2026-12-16 measured 129.59 MB at 1070 pages (+12% headroom); was 45 MB at 321 pages. Growth is ~0.25 MB per job (EN+BN pages) |
+| Median HTML page | ≤ 110 KB | unchanged; measured 97.1 KB — per-page weight did not grow with page count |
+| Largest HTML page | ≤ 2500 KB | 2026-12-16 measured 2288 KB (`bn/jobs/index.html` embeds every job card for client-side filtering); was 250 KB before the job catalogue grew |
+| Total JavaScript | ≤ 1.2 MB | unchanged; measured 0.93 MB |
+| Total CSS | ≤ 200 KB | unchanged; measured 0.13 MB |
+| Total images | ≤ 12 MB | unchanged; measured 11.79 MB — images are a fixed asset set, not per-job |
+| Largest single file | ≤ 2.5 MB | the jobs index page above (2288 KB measured); brand PNGs remain ≤1.12 MB |
 
 `npm run qa:budget` reads `dist/`, prints baseline vs budget vs measured for each
 row, and **exits 1** when a limit is exceeded. It never edits the build and never
@@ -81,9 +85,17 @@ remain outstanding.
 
 ## 5. Current result (a measurement, not a certification)
 
-At HEAD `68cc6f1` every row is inside its budget: total 38.33 MB, median HTML
-92.4 KB, max 203.2 KB, JS 0.91 MB, CSS 0.12 MB, images 8.14 MB, largest file
-1.09 MB (`brand/fiwfh-logo-full.png`). One job's EN+BN detail pages expired on
-2026-12-01, which is why this build is 321 pages rather than the 323 used for the
-original baseline; the budget values were kept, not lowered, to avoid chasing a
-date-driven page-count change.
+**2026-12-16 revision (1070 pages):** measured total dist/ 129.59 MB, median
+HTML 97.1 KB, largest HTML 2288.3 KB (`bn/jobs/index.html`), JS 0.93 MB, CSS
+0.13 MB, images 11.79 MB, largest single file 2288.3 KB. Every row is inside
+its (revised) budget. The three raised limits track page-count growth only:
+median page weight is essentially unchanged from the 93 KB baseline, and the
+jobs index is large because it embeds every published card for client-side
+filtering — a pre-existing architecture, not new weight per page.
+
+Historical (2026-12-01, HEAD `68cc6f1`): every row was inside its budget:
+total 38.33 MB, median HTML 92.4 KB, max 203.2 KB, JS 0.91 MB, CSS 0.12 MB,
+images 8.14 MB, largest file 1.09 MB (`brand/fiwfh-logo-full.png`). One job's
+EN+BN detail pages expired on 2026-12-01, which is why that build was 321
+pages rather than the 323 used for the original baseline; the budget values
+were kept, not lowered, to avoid chasing a date-driven page-count change.

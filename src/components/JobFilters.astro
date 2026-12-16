@@ -6,6 +6,7 @@ import { SECTORS } from '../data/sectors';
 import { LANGUAGES } from '../data/languages';
 import { languageName } from '../utils/languages';
 import { flagSrc } from '../data/images';
+import { toBnDigits } from '../utils/dates';
 
 interface Props {
   lang: Lang;
@@ -18,6 +19,7 @@ interface Props {
 const { lang, experienceValues, countryCounts, sectorCounts, experienceCounts } = Astro.props;
 
 const countryName = (c: (typeof COUNTRIES)[number]) => (lang === 'en' ? c.nameEn : c.nameBn);
+const num = (n: number) => (lang === 'bn' ? toBnDigits(String(n)) : String(n));
 const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : s.nameBn);
 
 const withJobsCountries = COUNTRIES
@@ -98,7 +100,7 @@ const expLabel: Record<string, string> = {
             <input type="checkbox" name="country" value={c.id} data-label={countryName(c)} />
             <img src={flagSrc(c.code)} alt="" width="22" height="16" loading="lazy" decoding="async" />
             <span>{countryName(c)}</span>
-            <strong>{countryCounts[c.id] ?? 0}</strong>
+            <strong>{num(countryCounts[c.id] ?? 0)}</strong>
           </label>
         ))
       }
@@ -114,7 +116,7 @@ const expLabel: Record<string, string> = {
             <label class="jf-pill">
               <input type="checkbox" name="sector" value={s.id} data-label={sectorName(s)} />
               <span>{sectorName(s)}</span>
-              <strong>{sectorCounts[s.id] ?? 0}</strong>
+              <strong>{num(sectorCounts[s.id] ?? 0)}</strong>
             </label>
           ))
         }
@@ -131,7 +133,7 @@ const expLabel: Record<string, string> = {
             <label class="jf-pill">
               <input type="checkbox" name="experience" value={v} data-label={expLabel[v]} />
               <span data-core={v === 'entry' ? 'jobs.expNone' : v === 'mid' ? 'filter.mid' : 'filter.senior'}>{expLabel[v]}</span>
-              <strong>{experienceCounts[v] ?? 0}</strong>
+              <strong>{num(experienceCounts[v] ?? 0)}</strong>
             </label>
           ))
         }

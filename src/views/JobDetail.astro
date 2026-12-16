@@ -6,7 +6,7 @@ import { localePath } from '../i18n/routing';
 import { getCountry } from '../data/countries';
 import { getWorkRoute } from '../data/work-routes';
 import { formatDate, daysLeft } from '../utils/dates';
-import { formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote, hasPublishedSalaryEvidence } from '../utils/salary';
+import { formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote, hasPublishedSalaryEvidence, monthlyBdtFigures } from '../utils/salary';
 import { isDirectApplication, applyCtaKind } from '../utils/application-destinations.ts';
 import { isExpired, needsReview, type JobRecord } from '../utils/jobs';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
@@ -69,6 +69,7 @@ const overdue = needsReview(d, today);
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
 const bdt = salary ? formatMonthlyBdt(d, lang, hoursPerWeekFromContractNote(d.contractNote)) : null;
+const bdtFigures = salary ? monthlyBdtFigures(d, hoursPerWeekFromContractNote(d.contractNote)) : null;
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 
 const configRate = !d.exchangeRate && d.currency ? bdtPerUnit(d.currency) : null;
@@ -309,7 +310,7 @@ const breadcrumbItems = [
         <div>
           <dt>{t(lang, 'job.coreSalary')}</dt>
           <dd>
-            {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint">{bdt}</span>}</>
+            {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint" data-bdt-salary="" data-bdt-min={bdtFigures?.min} data-bdt-max={bdtFigures?.max}>{bdt}</span>}</>
               : salaryEstimate ? <strong class="jd-salary-pill jd-estimate-pill">{salaryEstimate}</strong>
               : SALARY_FALLBACK}
           </dd>
@@ -348,7 +349,7 @@ const breadcrumbItems = [
         <div>
           <dt>{t(lang, 'job.coreSalary')}</dt>
           <dd>
-            {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint">{bdt}</span>}{rateNote && <span class="jd-hint">{rateNote}</span>}</>
+            {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint" data-bdt-salary="" data-bdt-min={bdtFigures?.min} data-bdt-max={bdtFigures?.max}>{bdt}</span>}{rateNote && <span class="jd-hint">{rateNote}</span>}</>
               : salaryEstimate ? <strong class="jd-salary-pill jd-estimate-pill">{salaryEstimate}</strong>
               : SALARY_FALLBACK}
           </dd>

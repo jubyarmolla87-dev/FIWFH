@@ -74,31 +74,36 @@ test('monthly BDT conversion covers month, year, day, week and hour', () => {
     formatMonthlyBdt({ salaryMin: 1200, salaryMax: 1500, currency: 'SAR', salaryPeriod: 'month' }, 'bn'),
     '≈ ৳৩৯,৯২৯–৪৯,৯১১/মাস (আনুমানিক)',
   );
-  // Year ÷12: 3,600,000 JPY/year → 300,000 JPY/month × 0.7714 = ৳231,420.
+  // Year ÷12: 3,600,000 JPY/year → 300,000 JPY/month × 0.7714 = ৳231,420 → lakh.
   assert.equal(
     formatMonthlyBdt({ salaryMin: 3600000, currency: 'JPY', salaryPeriod: 'year' }, 'en'),
-    '≈ ৳231,420/month (approximate)',
+    '≈ ৳2.31 lakh/month (approximate)',
   );
-  // Day ×26: 50,000 KRW/day → 1,300,000 KRW/month × 0.0942 = ৳122,460.
+  // Day ×26: 50,000 KRW/day → 1,300,000 KRW/month × 0.0942 = ৳122,460 → lakh.
   assert.equal(
     formatMonthlyBdt({ salaryMin: 50000, currency: 'KRW', salaryPeriod: 'day' }, 'en'),
-    '≈ ৳122,460/month (approximate)',
+    '≈ ৳1.22 lakh/month (approximate)',
   );
-  // Week ×52/12: 520 EUR/week → 2,253 EUR/month (rounded) × 134.185.
+  // Week ×52/12: 520 EUR/week → 2,253 EUR/month (rounded) × 134.185 ≈ ৳302,273 → lakh.
   assert.equal(monthlyMultiplier('week'), 52 / 12);
   assert.match(
     formatMonthlyBdt({ salaryMin: 520, currency: 'EUR', salaryPeriod: 'week' }, 'en') ?? '',
-    /^≈ ৳302/,
+    /^≈ ৳3\.02 lakh/,
   );
-  // Hour with stated hours/week: 20 CAD × 37.5h × 52/12 = 3,250 CAD/month × 86.5083 = ৳281,152.
+  // Hour with stated hours/week: 20 CAD × 37.5h × 52/12 = 3,250 CAD/month × 86.5083 = ৳281,152 → lakh.
   assert.equal(
     formatMonthlyBdt({ salaryMin: 20, currency: 'CAD', salaryPeriod: 'hour' }, 'en', 37.5),
-    '≈ ৳281,152/month (approximate)',
+    '≈ ৳2.81 lakh/month (approximate)',
   );
-  // Hour default 40h/week: 20 × 40 × 52/12 = 3,466.67 CAD/month → ৳299,895.
+  // Hour default 40h/week: 20 × 40 × 52/12 = 3,466.67 CAD/month → ৳299,895 → 3 lakh.
   assert.equal(
     formatMonthlyBdt({ salaryMin: 20, currency: 'CAD', salaryPeriod: 'hour' }, 'en'),
-    '≈ ৳299,895/month (approximate)',
+    '≈ ৳3 lakh/month (approximate)',
+  );
+  // Bengali lakh form (owner spec example shape).
+  assert.equal(
+    formatMonthlyBdt({ salaryMin: 20, currency: 'CAD', salaryPeriod: 'hour' }, 'bn', 37.5),
+    '≈ ৳২.৮১ লাখ/মাস (আনুমানিক)',
   );
 });
 

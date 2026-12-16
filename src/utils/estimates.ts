@@ -1,5 +1,5 @@
 import type { JobRecord } from './jobs.ts';
-import { hasPublishedSalaryEvidence, formatAmount, currencySymbol, PREFIX_CURRENCIES, formatMonthlyBdt } from './salary.ts';
+import { hasPublishedSalaryEvidence, formatAmount, currencySymbol, PREFIX_CURRENCIES, formatMonthlyBdt, bdtRangeText } from './salary.ts';
 import { toBnDigits } from './dates.ts';
 
 /**
@@ -184,7 +184,8 @@ export function salaryEstimateText(job: JobRecord, estimates: JobEstimates, lang
   const bdt = estimates.bdtByCountrySector.get(key);
   if (bdt) {
     // Reviewed sibling `bdtEstimate` values are monthly BDT equivalents.
-    const range = bdt.min === bdt.max ? num(bdt.min, lang) : `${num(bdt.min, lang)}–${num(bdt.max, lang)}`;
+    const r = bdtRangeText({ min: bdt.min, max: bdt.max }, lang);
+    const range = r ? (r.lakh ? `${r.text} ${lang === 'bn' ? 'লাখ' : 'lakh'}` : r.text) : '';
     return lang === 'bn'
       ? `আনুমানিক: ৳${range}/মাস (সোর্সে নির্দিষ্ট নেই)`
       : `Estimated: ৳${range}/month (not specified in this job)`;

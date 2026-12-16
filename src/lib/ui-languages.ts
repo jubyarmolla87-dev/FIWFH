@@ -81,6 +81,44 @@ export const CORE_KEYS = [
 
 export type CoreKey = (typeof CORE_KEYS)[number];
 
+/* ------------------------------------------------------------------ BDT line
+ * The approximate monthly BDT salary is server-rendered in bn/en (lakh form
+ * at/above ৳1,00,000). For an extra interface language the client script
+ * re-formats the same raw min/max figures with these templates, so the
+ * rounded lakh amount reads natively in every listed language. */
+export interface BdtTemplate { lakh: string; perMonth: string; approx: string }
+
+export const BDT_TEMPLATES: Record<UiLang, BdtTemplate> = {
+  ar: { lakh: 'لاك', perMonth: 'شهر', approx: 'تقريبي' },
+  ms: { lakh: 'lakh', perMonth: 'bulan', approx: 'anggaran' },
+  de: { lakh: 'Lakh', perMonth: 'Monat', approx: 'ungefähr' },
+  it: { lakh: 'lakh', perMonth: 'mese', approx: 'approssimativo' },
+  ko: { lakh: '라크', perMonth: '월', approx: '추정' },
+  ja: { lakh: 'ラーク', perMonth: '月', approx: '推定' },
+  hi: { lakh: 'लाख', perMonth: 'माह', approx: 'अनुमानित' },
+  ur: { lakh: 'لاکھ', perMonth: 'ماہ', approx: 'تخمینی' },
+};
+
+function lakhOf(amount: number): string {
+  const v = Math.round((amount / 100000) * 100) / 100;
+  return v.toFixed(2).replace(/\.?0+$/, '');
+}
+
+export function formatBdtApprox(code: UiLang, min: number | undefined, max: number | undefined): string | null {
+  if (min === undefined && max === undefined) return null;
+  const hi = max ?? min ?? 0;
+  const t = BDT_TEMPLATES[code];
+  const comma = (n: number) => new Intl.NumberFormat('en-US').format(n);
+  if (hi >= 100000) {
+    const parts = [...new Set([min, max].filter((v) => v !== undefined).map((v) => lakhOf(v as number)))];
+    return `≈ ৳${parts.join('–')} ${t.lakh}/${t.perMonth} (${t.approx})`;
+  }
+  const text = min !== undefined && max !== undefined && min !== max
+    ? `${comma(min)}–${comma(max)}`
+    : comma((min ?? max) as number);
+  return `≈ ৳${text}/${t.perMonth} (${t.approx})`;
+}
+
 export const CORE_TRANSLATIONS: Record<UiLang, Record<CoreKey, string>> = {
   ar: {
     'nav.home': 'الرئيسية', 'nav.jobs': 'الوظائف', 'nav.countries': 'الدول',
@@ -405,7 +443,7 @@ export const CORE_TRANSLATIONS: Record<UiLang, Record<CoreKey, string>> = {
     'footer.noDalal': 'No Dalal — 応募前に自分で確認してください。',
     'footer.rights': 'すべての人への情報。', 'footer.support': 'サポート',
     'footer.feedback': 'フィードバック',
-    'home.heroShort': '確認済みの海外求人 — バングラデシュ人のために完全無料です。当社はエージェントではなく、お金は取りません。',
+    'home.heroShort': '確認済みの海外求人 — バングラデシュ人のために 完全無料です。 当社はエージェントではなく、 お金は取りません。',
     'home.heroLedeShort': 'サインインなしで全求人を見て読むことができます。保存したい場合のみGoogleアカウントを作成してください。',
     'home.heroJobsCount': '件の確認済み求人', 'home.heroCountriesCount': 'か国の求人',
     'home.heroChips': '人気の検索', 'home.searchLabel': 'キーワード',

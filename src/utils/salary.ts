@@ -161,8 +161,40 @@ export function monthlyBdtFigures(data: MonthlyBdtData, hoursPerWeek?: number): 
   };
 }
 
+/** 247414 → "2.47" (lakh, 2dp, trailing zeros trimmed). */
+export function lakhText(amount: number): string {
+  const v = Math.round((amount / 100000) * 100) / 100;
+  return v.toFixed(2).replace(/\.?0+$/, '');
+}
+
 /**
- * "≈ ৳X–Y/মাস (আনুমানিক)" / "≈ ৳X–Y/month (approximate)".
+ * Range text for a monthly BDT figure pair. At or above one lakh the amount
+ * is rounded and shown in lakh ("২.৪৭ লাখ" / "2.47 lakh") — the owner spec
+ * forbids the full-digit form there. Below one lakh the exact grouped
+ * figure stays. Returns { text, lakh } so callers add the unit word once.
+ */
+export function bdtRangeText(
+  figures: MonthlyBdtFigures,
+  lang: 'bn' | 'en',
+): { text: string; lakh: boolean } | null {
+  if (figures.min === undefined && figures.max === undefined) return null;
+  const max = figures.max ?? figures.min ?? 0;
+  const loc = (s: string) => (lang === 'bn' ? toBnDigits(s) : s);
+  if (max >= 100000) {
+    const parts = [figures.min, figures.max].filter((v) => v !== undefined) as number[];
+    const uniq = [...new Set(parts.map((p) => lakhText(p)))];
+    return { text: loc(uniq.join('–')), lakh: true };
+  }
+  const num = (n: number) => loc(formatAmount(n));
+  if (figures.min !== undefined && figures.max !== undefined) {
+    const t = formatAmount(figures.min) === formatAmount(figures.max) ? num(figures.min) : `${num(figures.min)}–${num(figures.max)}`;
+    return { text: t, lakh: false };
+  }
+  return { text: num((figures.min ?? figures.max) as number), lakh: false };
+}
+
+/**
+ * "≈ ৳২.৪৭ লাখ/মাস (আনুমানিক)" / "≈ ৳2.47 lakh/month (approximate)".
  * Always labelled approximate/আনুমানিক — also when the snapshot in
  * exchange-rates.ts is fresh — because a snapshot rate and any
  * period→monthly assumption are never exact.
@@ -173,20 +205,10 @@ export function formatMonthlyBdt(
   hoursPerWeek?: number,
 ): string | null {
   const figures = monthlyBdtFigures(data, hoursPerWeek);
-  if (!figures || (figures.min === undefined && figures.max === undefined)) return null;
-  const num = (n: number) => {
-    const text = formatAmount(n);
-    return lang === 'bn' ? toBnDigits(text) : text;
-  };
-  let range: string;
-  if (figures.min !== undefined && figures.max !== undefined) {
-    const minText = formatAmount(figures.min);
-    const maxText = formatAmount(figures.max);
-    range = minText === maxText ? num(figures.min) : `${num(figures.min)}–${num(figures.max)}`;
-  } else {
-    range = num((figures.min ?? figures.max) as number);
-  }
-  return lang === 'en' ? `≈ ৳${range}/month (approximate)` : `≈ ৳${range}/মাস (আনুমানিক)`;
+  const r = figures ? bdtRangeText(figures, lang) : null;
+  if (!r) return null;
+  if (lang === 'en') return r.lakh ? `≈ ৳${r.text} lakh/month (approximate)` : `≈ ৳${r.text}/month (approximate)`;
+  return r.lakh ? `≈ ৳${r.text} লাখ/মাস (আনুমানিক)` : `≈ ৳${r.text}/মাস (আনুমানিক)`;
 }
 
 /**

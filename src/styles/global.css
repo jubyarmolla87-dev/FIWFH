@@ -4067,8 +4067,8 @@ body.drawer-open {
 .site-footer {
   background: var(--navy);
   color: #c3d3e0;
-  padding: 44px 0 22px;
-  margin-top: 56px;
+  padding: 34px 0 16px;
+  margin-top: 40px;
   font-size: 0.88rem;
 }
 
@@ -4171,8 +4171,8 @@ body.drawer-open {
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  margin-top: 30px;
-  padding-top: 16px;
+  margin-top: 18px;
+  padding-top: 12px;
   font-size: 0.78rem;
   color: #9db4c7;
   display: flex;
@@ -5408,7 +5408,7 @@ select:focus-visible {
 }
 
 .footer-warning {
-  margin: 28px 0 0;
+  margin: 18px 0 0;
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 14px;

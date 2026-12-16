@@ -314,6 +314,10 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     function apply(pushState = true) {
       if (!form) return;
+      // Owner fix: tapping a filter must not jump the page. Filtering hides/
+      // shows cards and toggles the active-filters bar, which shifts layout;
+      // remember the reader's place and restore it after the re-render.
+      const scrollYBefore = pushState ? window.scrollY : null;
       const s = collect();
       const groups = queryGroups(s.q);
 
@@ -375,6 +379,14 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       }
 
       renderActiveFilters();
+
+      if (scrollYBefore !== null && Math.abs(window.scrollY - scrollYBefore) > 2) {
+        const root = document.documentElement;
+        const prevBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, scrollYBefore);
+        root.style.scrollBehavior = prevBehavior;
+      }
 
       if (pushState) {
         const params = new URLSearchParams();
