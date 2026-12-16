@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -62,7 +62,7 @@ sources:
     claims: "Fully remote global role, experience/language requirements; salary location-based, no deadline stated."
 lastVerifiedAt: 2026-12-16
 reviewDueAt: 2026-12-23
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-16
 lastUpdatedAt: 2026-12-16
 sponsored: false

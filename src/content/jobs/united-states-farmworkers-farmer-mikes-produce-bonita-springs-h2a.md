@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -68,7 +68,7 @@ sources:
     claims: "Active H-2A order, workers requested, season dates and requirements."
 lastVerifiedAt: 2026-12-16
 reviewDueAt: 2026-12-23
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-16
 lastUpdatedAt: 2026-12-16
 sponsored: false

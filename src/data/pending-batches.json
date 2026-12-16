@@ -502,53 +502,22 @@
       "id": "batch-2026-12-16-0953",
       "title": "নতুন batch — ১২টি job (১৬ ডিসেম্বর ২০২৬, সকাল ৯:৫৩ check)",
       "submittedAt": "2026-12-16",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "malaysia-production-worker-cgl-foundry-nibong-tebal",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "malaysia-general-worker-era-kinimaju-kota-kinabalu",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "malaysia-general-worker-fine-home-design-sungai-buloh",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "malaysia-general-worker-fish-water-products-ipoh",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "kuwait-busser-alshaya-group",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "ireland-senior-healthcare-assistant-virtue-integrated-dublin",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "canada-cook-bedford-50881415",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "united-states-farmworkers-farmer-mikes-produce-bonita-springs-h2a",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "new-zealand-senior-chef-de-partie-greymouth",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "maldives-kitchen-helper-cook-coffee-shrub-male",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "remote-senior-customer-success-enablement-partner-camunda",
-          "submittedAt": "2026-12-16"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "malaysia-production-worker-cgl-foundry-nibong-tebal",
+        "malaysia-general-worker-era-kinimaju-kota-kinabalu",
+        "malaysia-general-worker-fine-home-design-sungai-buloh",
+        "malaysia-general-worker-fish-water-products-ipoh",
+        "kuwait-busser-alshaya-group",
+        "ireland-senior-healthcare-assistant-virtue-integrated-dublin",
+        "canada-cook-bedford-50881415",
+        "united-states-farmworkers-farmer-mikes-produce-bonita-springs-h2a",
+        "new-zealand-senior-chef-de-partie-greymouth",
+        "maldives-kitchen-helper-cook-coffee-shrub-male",
+        "remote-senior-customer-success-enablement-partner-camunda"
+      ],
+      "approvedAt": "2026-12-16"
     }
   ]
 }
