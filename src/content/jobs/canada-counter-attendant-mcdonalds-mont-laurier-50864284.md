@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -61,8 +61,8 @@ sources:
     claims: "Employer, title, location, requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
 lastVerifiedAt: 2026-12-15
 reviewDueAt: 2026-12-22
-ownerApproved: false
-publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+ownerApproved: true
+publishedAt: 2026-12-16
+lastUpdatedAt: 2026-12-16
 sponsored: false
 ---
