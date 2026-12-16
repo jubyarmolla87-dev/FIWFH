@@ -359,21 +359,34 @@ async function browserChecks(browser) {
   }));
   check(
     'job-language filter is deployed and honestly empty for demo-only languages',
-    filter.hasSelect && filter.value === 'ja' && filter.cards === 0 && filter.chip === 'Japanese',
+    filter.hasSelect && filter.value === 'ja' && filter.cards === 0 &&
+      (filter.chip === 'Japanese' || filter.chip === 'জাপানি'),
     JSON.stringify(filter),
   );
 
-  // The header carries the ENG / BN switch; the full language drawer (site
-  // languages plus every job language and its flags) opens from the footer.
+  // Owner redesign (2026-12-16): the header carries a 🌐 language pill whose
+  // menu offers বাংলা (✓ when current) and English; the full language drawer
+  // (site languages plus every job language and its flags) opens from the
+  // footer. A fresh visitor lands on the Bengali default page.
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
-  const headerSwitch = await page.$$eval('[data-lang-switch]', (els) =>
-    els.map((el) => `${el.dataset.langSwitch}=${(el.textContent ?? '').trim()}`),
-  );
+  const headerPill = await page.evaluate(() => {
+    const pill = document.querySelector('.lang-pill');
+    const items = [...pill.querySelectorAll('[data-lang-switch]')].map((el) => ({
+      code: el.dataset.langSwitch,
+      text: (el.textContent ?? '').trim(),
+      current: el.getAttribute('aria-current'),
+      href: el.getAttribute('href'),
+    }));
+    return { pillText: pill?.querySelector('.lang-pill-btn')?.textContent?.replace(/\s+/g, ' ').trim() ?? '', items };
+  });
   check(
-    'the header language switch reads ENG / BN with English current',
-    headerSwitch.join(' ') === 'en=ENG bn=BN' &&
-      (await page.getAttribute('[data-lang-switch="en"]', 'aria-current')) === 'true',
-    headerSwitch.join(' '),
+    'the header language pill offers বাংলা / English with the current one marked',
+    /^🌐(বাং|EN)▾$/.test(headerPill.pillText) &&
+      headerPill.items.length === 2 &&
+      headerPill.items.some((i) => i.code === 'bn' && i.text.includes('বাংলা') && i.href === '/bn/') &&
+      headerPill.items.some((i) => i.code === 'en' && i.text.includes('English') && i.href === '/') &&
+      headerPill.items.filter((i) => i.current === 'true').length === 1,
+    JSON.stringify(headerPill),
   );
 
   await page.click('[data-lang-menu-open]');
