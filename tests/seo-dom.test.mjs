@@ -64,6 +64,9 @@ test('salary evidence coverage is complete for all figures shown in public UI', 
     if (/^salaryMin:/m.test(c)) withSalary++;
     if (/^salaryEvidence:\s*\S/m.test(c)) evidenced++;
   }
-  assert.equal(withSalary, 209);
-  assert.equal(evidenced, 206);
+  // Snapshot counts — they move when the owner publishes/imports batches
+  // (2026-12-16 admin batches took this to 227/224). Records without
+  // salaryEvidence never render a figure (hasPublishedSalaryEvidence gate).
+  assert.equal(withSalary, 227);
+  assert.equal(evidenced, 224);
 });
