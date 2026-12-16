@@ -25,13 +25,12 @@ export const DEFAULT_LANG: Lang = 'bn';
 export function defaultLanguageRedirect(pathname: string, preferred: string | null): string | null {
   if (/\/404\/?$/.test(pathname)) return null;
   const onBn = pathname === '/bn' || pathname.startsWith('/bn/');
-  const target: Lang = preferred === 'en' ? 'en' : 'bn';
-  if (target === 'bn' && !onBn) return `/bn${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
-  if (target === 'en' && onBn) {
-    const rest = pathname.slice(3);
-    return rest === '' ? '/' : rest;
-  }
-  return null;
+  // Owner correction: an explicit /bn/ URL always opens Bengali — a stored
+  // English preference never bounces a /bn/ link back to English. The
+  // stored choice only decides where plain (non-/bn/) URLs land.
+  if (onBn) return null;
+  if (preferred === 'en') return null;
+  return `/bn${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
 }
 
 export const LANG_LABELS: Record<Lang, { short: string; long: string }> = {

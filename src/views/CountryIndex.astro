@@ -28,7 +28,7 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
       <h1>{title}</h1>
       <p class="page-lede">{t(lang, 'page.countriesIntro')}</p>
       <div class="page-facts">
-        <span class="chip">{countLabel(lang, COUNTRIES.length, 'country')}</span>
+        <span class="chip">{countLabel(lang, COUNTRIES.length, 'country')} · {lang === 'en' ? 'with country info' : 'দেশের তথ্য আছে'}</span>
         <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
       </div>
     </div>

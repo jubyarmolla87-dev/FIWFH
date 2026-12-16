@@ -20,22 +20,52 @@ interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const link = (p: string) => localePath(lang, p);
 
-const NAV_LINKS: [Parameters<typeof t>[1], string][] = [
-  ['nav.home', link('')],
-  ['nav.jobs', link('jobs')],
-  ['nav.countries', link('countries')],
-  ['nav.guides', link('guides')],
-  ['home.featScholarships', link('scholarships')],
-  ['home.featMatching', link('career-matching')],
-  ['home.featAlert', link('alerts')],
-  ['nav.community', link('community')],
-  ['nav.about', link('about')],
+type NavKey = Parameters<typeof t>[1];
+interface NavEntry {
+  key: NavKey;
+  href: string;
+  children?: { key: NavKey; href: string }[];
+}
+/* Few top-level items, grouped where they belong (owner spec):
+   চাকরি ▸ সব চাকরি / দেশ অনুযায়ী চাকরি / Job Alert;
+   পড়াশোনা ▸ Scholarship / গাইড;
+   আমার জন্য চাকরি stays top-level so it is easy to find;
+   সাহায্য ▸ Community / Support / Feedback. Everything else lives in the
+   footer and the phone "আরো" panel. */
+const NAV_LINKS: NavEntry[] = [
+  { key: 'nav.home', href: link('') },
+  {
+    key: 'nav.jobs', href: link('jobs'),
+    children: [
+      { key: 'nav.jobs', href: link('jobs') },
+      { key: 'nav.countries', href: link('countries') },
+      { key: 'home.featAlert', href: link('alerts') },
+    ],
+  },
+  {
+    key: 'nav.study', href: link('scholarships'),
+    children: [
+      { key: 'home.featScholarships', href: link('scholarships') },
+      { key: 'nav.guides', href: link('guides') },
+    ],
+  },
+  { key: 'nav.careerShort', href: link('career-matching') },
+  {
+    key: 'nav.help', href: link('community'),
+    children: [
+      { key: 'nav.community', href: link('community') },
+      { key: 'footer.support', href: link('support') },
+      { key: 'footer.feedback', href: link('feedback') },
+    ],
+  },
 ];
 const isActiveHref = (href: string) => {
   const logical = href.replace(/^\/bn/, '').replace(/^\//, '').replace(/\/$/, '');
   if (logical === '') return path === '';
   return path === logical || path.startsWith(`${logical}/`);
 };
+const isEntryActive = (entry: NavEntry) =>
+  isActiveHref(entry.href) || (entry.children?.some((c) => isActiveHref(c.href)) ?? false);
 ---
 <header class="site-header" data-site-header>
   <div class="header-top">
@@ -88,16 +118,42 @@ const isActiveHref = (href: string) => {
   <nav class="simple-nav" aria-label={t(lang, 'nav.menu')}>
     <div class="container simple-nav-inner">
       {
-        NAV_LINKS.map(([key, href]) => (
-          <a
-            class:list={['simple-nav-link', isActiveHref(href) && 'is-active']}
-            href={href}
-            aria-current={isActiveHref(href) ? 'page' : undefined}
-            data-core={key}
-          >
-            {t(lang, key)}
-          </a>
-        ))
+        NAV_LINKS.map((entry) =>
+          entry.children ? (
+            <details class:list={['simple-nav-item', isEntryActive(entry) && 'is-active']} data-nav-drop>
+              <summary
+                class="simple-nav-link simple-nav-summary"
+                aria-current={isActiveHref(entry.href) ? 'page' : undefined}
+              >
+                <span data-core={entry.key}>{t(lang, entry.key)}</span>
+                <svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="simple-nav-panel">
+                {entry.children.map((child) => (
+                  <a
+                    class:list={['simple-nav-panel-link', isActiveHref(child.href) && 'is-active']}
+                    href={child.href}
+                    aria-current={path === child.href.replace(/^\/bn/, '').replace(/^\//, '').replace(/\/$/, '') ? 'page' : undefined}
+                    data-core={child.key}
+                  >
+                    {t(lang, child.key)}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <a
+              class:list={['simple-nav-link', isActiveHref(entry.href) && 'is-active']}
+              href={entry.href}
+              aria-current={isActiveHref(entry.href) ? 'page' : undefined}
+              data-core={entry.key}
+            >
+              {t(lang, entry.key)}
+            </a>
+          ),
+        )
       }
     </div>
   </nav>
@@ -142,10 +198,8 @@ const isActiveHref = (href: string) => {
   :global([dir="rtl"]) .profile-menu-panel { right: auto; left: 0; }
   .simple-nav { background: var(--navy); }
   .simple-nav-inner {
-    display: flex; align-items: center; gap: 4px;
-    overflow-x: auto; scrollbar-width: none;
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
   }
-  .simple-nav-inner::-webkit-scrollbar { display: none; }
   .simple-nav-link {
     display: inline-flex; align-items: center;
     min-height: 48px;
@@ -156,6 +210,27 @@ const isActiveHref = (href: string) => {
     text-decoration: none; white-space: nowrap;
   }
   .simple-nav-link.is-active { background: var(--d2-blue); color: #ffffff; }
+  .simple-nav-item { position: relative; flex: none; }
+  .simple-nav-summary { list-style: none; cursor: pointer; }
+  .simple-nav-summary::-webkit-details-marker { display: none; }
+  .simple-nav-summary .nav-caret { transition: transform 0.15s ease; margin-inline-start: 5px; }
+  .simple-nav-item[open] .nav-caret { transform: rotate(180deg); }
+  .simple-nav-panel {
+    position: absolute; top: calc(100% + 6px); inset-inline-start: 0;
+    min-width: 230px; z-index: 75;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow-md); padding: 6px;
+    display: flex; flex-direction: column;
+  }
+  .simple-nav-panel-link {
+    display: flex; align-items: center;
+    min-height: 48px; padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text); font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .simple-nav-panel-link:hover, .simple-nav-panel-link:focus-visible { background: var(--blue-bg); }
+  .simple-nav-panel-link.is-active { color: var(--d2-blue-700, var(--link)); }
   @media (max-width: 767px) {
     .simple-nav { display: none; }
   }
@@ -174,5 +249,27 @@ const isActiveHref = (href: string) => {
       }
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  }
+
+  // Top-nav dropdown groups: one open at a time, close on outside/Escape.
+  const drops = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-nav-drop]'));
+  if (drops.length) {
+    const closeAll = (except?: HTMLDetailsElement) => {
+      for (const d of drops) if (d !== except) d.open = false;
+    };
+    for (const drop of drops) {
+      drop.addEventListener('toggle', () => { if (drop.open) closeAll(drop); });
+      drop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (drop.open = false)));
+    }
+    document.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('[data-nav-drop]')) closeAll();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = drops.find((d) => d.open);
+      if (!open) return;
+      open.open = false;
+      open.querySelector('summary')?.focus();
+    });
   }
 </script>

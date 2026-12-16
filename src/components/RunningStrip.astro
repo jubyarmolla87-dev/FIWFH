@@ -6,10 +6,7 @@ const { lang } = Astro.props;
 const text = t(lang, 'strip.text');
 ---
 <div class="running-strip" role="note" aria-label={text}>
-  <div class="running-strip-track">
-    <span class="running-strip-item" data-core="strip.text">{text}</span>
-    <span class="running-strip-item" data-core="strip.text" aria-hidden="true">{text}</span>
-  </div>
+  <span class="running-strip-item" data-core="strip.text">{text}</span>
 </div>
 <style>
   .running-strip {
@@ -17,26 +14,29 @@ const text = t(lang, 'strip.text');
     color: #ffffff;
     overflow: hidden;
     max-width: 100vw;
-  }
-  .running-strip-track {
-    display: flex;
-    width: max-content;
-    animation: fiwfh-strip-move 28s linear infinite;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 700;
   }
   .running-strip-item {
-    flex: none;
-    padding: 7px 8px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    line-height: 1.4;
+    display: inline-block;
+    padding: 9px 0;
     white-space: nowrap;
+    will-change: transform;
   }
-  @keyframes fiwfh-strip-move {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  /* Enters from beyond the right edge, travels left, leaves, then repeats.
+     One single line of text — never a pre-filled repeating strip. */
+  @media (prefers-reduced-motion: no-preference) {
+    .running-strip-item {
+      animation: fiwfh-strip-move 28s linear infinite;
+    }
+    @keyframes fiwfh-strip-move {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .running-strip-track { animation: none; transform: none; }
-    .running-strip-item[aria-hidden="true"] { display: none; }
+    .running-strip-item { animation: none; }
   }
 </style>

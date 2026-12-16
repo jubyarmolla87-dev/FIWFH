@@ -3408,8 +3408,8 @@ body.drawer-open {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 22px;
-  margin-bottom: 24px;
+  padding: 16px;
+  margin-bottom: 18px;
   overflow: hidden;
 }
 
@@ -4696,7 +4696,7 @@ body.drawer-open {
   }
 
   .page-head {
-    padding: 28px;
+    padding: 20px;
   }
 
   .job-hero {
@@ -5406,6 +5406,11 @@ select:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* Bengali word separation: at small sizes the spaces can visually vanish
+   ("১৬টিগাইড", "রিপোর্টকরুন" look merged). Widen word spacing on bn pages. */
+html[lang="bn"] body { word-spacing: 0.05em; }
+html[lang="bn"] .chip { font-size: 0.92rem; }
 
 .footer-warning {
   margin: 18px 0 0;

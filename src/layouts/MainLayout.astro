@@ -120,13 +120,11 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
           var pathname = location.pathname;
           if (/\/404\/?$/.test(pathname)) return;
           var onBn = pathname === '/bn' || pathname.indexOf('/bn/') === 0;
-          var target = pref === 'en' ? 'en' : 'bn';
-          if (target === 'bn' && !onBn) {
-            location.replace('/bn' + (pathname.charAt(0) === '/' ? pathname : '/' + pathname) + location.search + location.hash);
-          } else if (target === 'en' && onBn) {
-            var rest = pathname.slice(3);
-            location.replace((rest === '' ? '/' : rest) + location.search + location.hash);
-          }
+          // An explicit /bn/ URL always opens Bengali (owner correction):
+          // a stored English preference never bounces /bn/ to English.
+          if (onBn) return;
+          if (pref === 'en') return;
+          location.replace('/bn' + (pathname.charAt(0) === '/' ? pathname : '/' + pathname) + location.search + location.hash);
         } catch {}
       })();
     </script>

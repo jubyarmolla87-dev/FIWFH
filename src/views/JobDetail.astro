@@ -5,7 +5,7 @@ import { t, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { getCountry } from '../data/countries';
 import { getWorkRoute } from '../data/work-routes';
-import { formatDate, daysLeft } from '../utils/dates';
+import { formatDate, daysLeft, toBnDigits } from '../utils/dates';
 import { formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote, hasPublishedSalaryEvidence, monthlyBdtFigures } from '../utils/salary';
 import { isDirectApplication, applyCtaKind } from '../utils/application-destinations.ts';
 import { isExpired, needsReview, type JobRecord } from '../utils/jobs';
@@ -306,7 +306,9 @@ const breadcrumbItems = [
       <h2 id="jd-summary-title" data-core="job.summaryTitle">{t(lang, 'job.summaryTitle')}</h2>
       <dl class="jd-dl">
         <div><dt>{L('কাজ', 'Job')}</dt><dd><strong>{title}</strong> — {employer}</dd></div>
-        <div><dt>{L('দেশ', 'Country')}</dt><dd><strong>{countryName}</strong>{city ? `, ${city}` : ''}</dd></div>
+        <div><dt>{L('দেশ', 'Country')}</dt><dd><strong>{countryName}</strong></dd></div>
+        <div><dt>{L('শহর', 'City')}</dt><dd>{city || NOT_STATED}</dd></div>
+        <div><dt>{t(lang, 'job.vacancies')}</dt><dd>{d.vacancies ? (lang === 'bn' ? toBnDigits(String(d.vacancies)) : String(d.vacancies)) : NOT_STATED}</dd></div>
         <div>
           <dt>{t(lang, 'job.coreSalary')}</dt>
           <dd>

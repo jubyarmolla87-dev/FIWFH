@@ -22,12 +22,18 @@ test('no stored choice redirects English URLs to their Bengali twin', () => {
   assert.equal(defaultLanguageRedirect('/bn/jobs/', null), null);
 });
 
-test('an explicit English choice is honoured everywhere', () => {
+test('an explicit English choice is honoured on English URLs', () => {
   assert.equal(defaultLanguageRedirect('/', 'en'), null);
   assert.equal(defaultLanguageRedirect('/jobs/', 'en'), null);
-  assert.equal(defaultLanguageRedirect('/bn/jobs/', 'en'), '/jobs/');
-  assert.equal(defaultLanguageRedirect('/bn/', 'en'), '/');
-  assert.equal(defaultLanguageRedirect('/bn', 'en'), '/');
+});
+
+test('an explicit /bn/ URL always opens Bengali, whatever was stored before', () => {
+  // Owner correction: a stored English preference must never bounce a
+  // /bn/ link back to English.
+  assert.equal(defaultLanguageRedirect('/bn/jobs/', 'en'), null);
+  assert.equal(defaultLanguageRedirect('/bn/', 'en'), null);
+  assert.equal(defaultLanguageRedirect('/bn', 'en'), null);
+  assert.equal(defaultLanguageRedirect('/bn/jobs/', 'bn'), null);
 });
 
 test('an explicit Bengali choice is honoured everywhere', () => {
@@ -44,8 +50,8 @@ test('the inline head script mirrors the pure redirect rule', () => {
   const layout = readFileSync('src/layouts/MainLayout.astro', 'utf8');
   assert.match(layout, /localStorage\.getItem\('fiwfh_lang'\)/);
   assert.match(layout, /location\.replace\('\/bn' \+/);
-  assert.match(layout, /target === 'bn' && !onBn/);
-  assert.match(layout, /target === 'en' && onBn/);
+  assert.match(layout, /if \(onBn\) return;/, 'explicit /bn/ URLs stay Bengali');
+  assert.equal(/target === 'en' && onBn/.test(layout), false, 'stored English must not bounce /bn/ away');
   assert.match(layout, /x-default" href=\{[\s\S]{0,40}alts\.bn/);
 });
 
