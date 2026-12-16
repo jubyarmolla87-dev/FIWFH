@@ -480,57 +480,23 @@
       "id": "batch-2026-12-16-0153",
       "title": "batch-2026-12-16-0153",
       "submittedAt": "2026-12-16",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "malaysia-general-worker-au-business-group-kuala-lumpur",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "malaysia-store-keeper-store-hand-dxn-holdings",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "malaysia-hotel-housekeeping-assistant-adenland-rawang",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "canada-kitchen-helper-master-caterers-bonnyville-50846743",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "united-states-landscape-laborer-cold-hardy-palms-johns-island-h2b",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "united-states-landscape-laborer-elite-lawn-services-defiance-h2b",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "qatar-housekeeping-attendant-la-cigale-doha",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "uae-housekeeping-attendant-accor-dubai",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "malta-kitchen-helper-good-earth-distributors-naxxar",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "malta-kitchen-helper-naranjas-1905-hal-lija",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "japan-ssw-meat-cutting-processing-mintoku-ishikawa",
-          "submittedAt": "2026-12-16"
-        },
-        {
-          "id": "united-kingdom-specialist-nurse-band-6-humber-teaching-hull",
-          "submittedAt": "2026-12-16"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "malaysia-general-worker-au-business-group-kuala-lumpur",
+        "malaysia-store-keeper-store-hand-dxn-holdings",
+        "malaysia-hotel-housekeeping-assistant-adenland-rawang",
+        "canada-kitchen-helper-master-caterers-bonnyville-50846743",
+        "united-states-landscape-laborer-cold-hardy-palms-johns-island-h2b",
+        "united-states-landscape-laborer-elite-lawn-services-defiance-h2b",
+        "qatar-housekeeping-attendant-la-cigale-doha",
+        "uae-housekeeping-attendant-accor-dubai",
+        "malta-kitchen-helper-good-earth-distributors-naxxar",
+        "malta-kitchen-helper-naranjas-1905-hal-lija",
+        "japan-ssw-meat-cutting-processing-mintoku-ishikawa",
+        "united-kingdom-specialist-nurse-band-6-humber-teaching-hull"
+      ],
+      "approvedAt": "2026-12-16"
     }
   ]
 }
