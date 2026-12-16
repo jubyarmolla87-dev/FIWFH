@@ -453,6 +453,62 @@
         "maldives-room-attendant-meeru-resort"
       ],
       "approvedAt": "2026-12-16"
+    },
+    {
+      "id": "batch-2026-12-15-night-b",
+      "title": "batch-2026-12-15-night-b",
+      "submittedAt": "2026-12-16",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "malaysia-general-worker-nikom-industries-kapar",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "malaysia-mining-general-worker-andang-raya-slim-river",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "malaysia-material-handler-celestica-johor-bahru",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "malta-kitchen-helper-lofrapasta-st-julians",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "croatia-server-valamar",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "germany-nursing-assistant-glueck-global",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "ireland-healthcare-assistant-home-support-hse-limerick",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "canada-kitchen-helper-gestion-traversy-la-tuque-50886503",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "canada-counter-attendant-mcdonalds-mont-laurier-50864284",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "united-states-farmworker-spruill-farms-mansura-h2a",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "new-zealand-carpenter-tradestaff-dunedin-invercargill",
+          "submittedAt": "2026-12-16"
+        },
+        {
+          "id": "remote-zoho-support-specialist-mason-co",
+          "submittedAt": "2026-12-16"
+        }
+      ]
     }
   ]
 }
