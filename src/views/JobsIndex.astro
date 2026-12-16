@@ -24,6 +24,14 @@ const estimates = buildJobEstimates(jobs);
 const present = (values: (string | undefined)[]) =>
   [...new Set(values.filter(Boolean))] as string[];
 const experienceValues = present(jobs.map((j) => j.data.experienceLevel));
+const countBy = (fn: (j: (typeof jobs)[number]) => string) => {
+  const counts: Record<string, number> = {};
+  for (const j of jobs) { const k = fn(j); counts[k] = (counts[k] ?? 0) + 1; }
+  return counts;
+};
+const countryCounts = countBy((j) => j.data.country);
+const sectorCounts = countBy((j) => j.data.sector);
+const experienceCounts = countBy((j) => j.data.experienceLevel ?? '');
 const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 ---
 
@@ -61,7 +69,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       </div>
     </div>
 
-    <JobFilters lang={lang} experienceValues={experienceValues} />
+    <JobFilters lang={lang} experienceValues={experienceValues} countryCounts={countryCounts} sectorCounts={sectorCounts} experienceCounts={experienceCounts} />
 
     {/* Built by the filter script from the current form state, so it always
         matches the selects and never drifts from them. */}
@@ -91,6 +99,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         <select id="f-sort" name="sort" form="job-filters">
           <option value="newest">{t(lang, 'common.sortNewest')}</option>
           <option value="deadline">{t(lang, 'common.sortDeadline')}</option>
+          <option value="salary">{t(lang, 'jobs.sortSalary')}</option>
         </select>
       </div>
     </div>
@@ -111,10 +120,13 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
             <button class="btn btn-outline" type="button" data-clear-all-empty>
               {t(lang, 'jobs.clearAll')}
             </button>
+            <a class="btn btn-primary" href={localePath(lang, 'alerts')}>
+              {t(lang, 'jobs.alertCta')}
+            </a>
           </div>
           <div class="pagination">
-            <button class="btn btn-outline" type="button" data-load-more hidden>
-              {t(lang, 'common.loadMore')}
+            <button class="btn btn-outline" type="button" data-load-more data-load-more-label={t(lang, 'jobs.loadMoreCount')} hidden>
+              {t(lang, 'jobs.loadMoreCount')}
             </button>
           </div>
         </>
@@ -127,12 +139,9 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
 <script>
   import '../scripts/job-actions.ts';
-  import { matchesAll, normalize } from '../utils/search.ts';
+  import { normalize } from '../utils/search.ts';
 
   const grid = document.getElementById('jobs-grid');
-  /* The filter state lives in the URL, so it must still restore when nothing is
-     publishable: `?language=ja` keeps its select value and its chip even when
-     the honest zero-job state renders no grid. */
   if (grid || document.getElementById('job-filters')) {
     const PAGE_SIZE = Number(grid?.dataset.pageSize ?? 12);
     const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]')) : [];
@@ -148,6 +157,9 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const activeList = document.querySelector<HTMLElement>('[data-active-filters-list]');
     const clearAllBtn = document.querySelector<HTMLButtonElement>('[data-clear-all]');
     const clearAllEmptyBtn = document.querySelector<HTMLButtonElement>('[data-clear-all-empty]');
+    const suggestBox = document.querySelector<HTMLElement>('[data-suggest]');
+    const suggestBtn = document.querySelector<HTMLButtonElement>('[data-suggest-word]');
+    const countrySearch = document.querySelector<HTMLInputElement>('[data-country-search]');
 
     const labelResults = countEl?.textContent?.split(':')[0] ?? 'Results';
     const bnDigits = (v: number | string): string =>
@@ -155,99 +167,170 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         ? String(v).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d)
         : String(v);
     const clearLabel = activeBox?.dataset.clearLabel ?? '';
+    const loadMoreLabel = moreBtn?.dataset.loadMoreLabel ?? moreBtn?.textContent?.trim() ?? '';
+
+    /* Banglish (romanised Bengali) spellings a phone visitor may type →
+       the English/Bengali job words those cards actually carry. Extra terms
+       only ever widen matches; they never invent a job. */
+    const BANGLISH: Record<string, string[]> = {
+      bekari: ['baker', 'bakery', 'বেকারি'], bekary: ['baker', 'bakery'],
+      narsing: ['nursing', 'nurse', 'নার্স'], nars: ['nurse', 'nursing'],
+      keargivar: ['caregiver', 'কেয়ারগিভার'], caregiver: ['caregiver'],
+      karegivar: ['caregiver'], driver: ['driver', 'ড্রাইভার'], draivar: ['driver'],
+      welder: ['welder', 'ওয়েল্ডার'], oelder: ['welder'], mistri: ['technician', 'মিস্ত্রি', 'construction'],
+      electrician: ['electrician', 'ইলেকট্রিশিয়ান'], electrisian: ['electrician'],
+      cleaner: ['cleaner', 'ক্লিনার'], klinar: ['cleaner'],
+      factory: ['factory', 'manufacturing', 'ফ্যাক্টরি'], fectory: ['factory'],
+      beton: ['salary', 'বেতন'], salary: ['salary'], chakri: ['job', 'চাকরি'],
+      hotel: ['hotel', 'hospitality', 'হোটেল'], helper: ['helper', 'হেলপার'],
+      mechanic: ['mechanic', 'মেকানিক'], plumber: ['plumber', 'প্লাম্বার'],
+      construction: ['construction', 'কনস্ট্রাকশন'], kormi: ['worker', 'কর্মী'],
+      germany: ['germany', 'জার্মানি'], japan: ['japan', 'জাপান'], kanada: ['canada'],
+      malaysia: ['malaysia', 'মালয়েশিয়া'], saudi: ['saudi', 'সৌদি'],
+      ausbildung: ['ausbildung', 'অ্যুসবিল্ডুং'], nursing: ['nursing', 'nurse'],
+      baker: ['baker', 'bakery'], cook: ['cook', 'chef', 'কুক'], shef: ['chef', 'cook'],
+    };
+    /* One alternative group per typed token: a card matches when every
+       group has at least one alternative present (OR inside a group, AND
+       across groups) — so "bekari" can match via "baker" alone. */
+    const queryGroups = (raw: string): string[][] =>
+      normalize(raw).split(' ').filter(Boolean).map((tok) => [
+        tok,
+        ...((BANGLISH[tok] ?? []).map((e) => normalize(e)).filter(Boolean)),
+      ]);
+    const matchesGroups = (haystack: string, groups: string[][]): boolean => {
+      const h = normalize(haystack);
+      return groups.every((group) => group.some((alt) => h.includes(alt)));
+    };
 
     let filtered: HTMLElement[] = [];
     let shown = 0;
 
-    /** Label of the option currently selected in a filter select. */
-    function selectedLabel(id: string): string {
-      const el = document.getElementById(id) as HTMLSelectElement | null;
-      return el?.selectedOptions[0]?.textContent?.trim() ?? '';
-    }
-
-    /** Field label, so a chip can say "Country: Germany" not just "Germany". */
-    function fieldLabel(id: string): string {
-      const label = document.querySelector<HTMLLabelElement>(`label[for="${id}"]`);
-      return label?.textContent?.trim().replace(/\s*\|.*$/, '') ?? '';
+    function pillLabel(name: string, value: string): string {
+      const input = form?.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+      return input?.dataset.label || value;
     }
 
     function renderActiveFilters() {
       if (!activeBox || !activeList) return;
       const s = collect();
       activeList.replaceChildren();
-
-      const add = (name: string, text: string) => {
+      const add = (name: string, value: string, text: string) => {
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'filter-chip';
         chip.dataset.clearFilter = name;
+        chip.dataset.clearValue = value;
         chip.title = clearLabel;
-        const value = document.createElement('span');
-        value.textContent = text;
+        const span = document.createElement('span');
+        span.textContent = text;
         const cross = document.createElement('span');
         cross.className = 'filter-chip-x';
         cross.setAttribute('aria-hidden', 'true');
         cross.textContent = '✕';
-        chip.append(value, cross);
+        chip.append(span, cross);
         activeList.append(chip);
       };
-
-      if (s.q) add('q', `“${s.q}”`);
-      if (s.country) add('country', `${fieldLabel('f-country')}: ${selectedLabel('f-country')}`);
-      if (s.sector) add('sector', `${fieldLabel('f-sector')}: ${selectedLabel('f-sector')}`);
-      if (s.experience) {
-        add('experience', `${fieldLabel('f-experience')}: ${selectedLabel('f-experience')}`);
-      }
-
+      if (s.q) add('q', s.q, `“${s.q}”`);
+      for (const v of s.country) add('country', v, pillLabel('country', v));
+      for (const v of s.sector) add('sector', v, pillLabel('sector', v));
+      for (const v of s.experience) add('experience', v, pillLabel('experience', v));
       activeBox.hidden = activeList.childElementCount === 0;
     }
 
-    function clearField(name: string) {
+    function clearField(name: string, value?: string) {
       if (!form) return;
       if (name === 'q') {
         const q = document.getElementById('f-q') as HTMLInputElement | null;
         if (q) q.value = '';
+      } else if (value) {
+        const box = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+        if (box) box.checked = false;
+        else {
+          const sel = form.querySelector<HTMLSelectElement>(`select[name="${name}"]`);
+          if (sel) sel.value = '';
+        }
       } else {
-        const el = form.querySelector<HTMLSelectElement>(`[name="${name}"]`);
-        if (el) el.value = '';
+        form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach((b) => (b.checked = false));
       }
       apply();
     }
 
-    /*
-     * Only three filters are read from the form: q (keyword), country, sector
-     * and experience (plus the hidden language select and sort).
-     *
-     * Removed filters (region, type, verify, qualification, verified,
-     * international, bangladesh, visa, currency, period, max, min) are
-     * deliberately absent. An old link such as `?region=europe&visa=not-stated`
-     * or `?min=50000` still loads: the unknown keys simply match no input, so
-     * they are ignored and the page renders normally instead of breaking.
-     */
+    /* Group values are arrays (OR inside a group, AND across groups).
+       Old single-value URLs (?country=ca) restore identically, and unknown
+       legacy keys (?min=, ?region=) are still simply ignored. */
     function collect() {
       const fd = new FormData(form!);
       return {
         q: String(fd.get('q') ?? '').trim(),
-        country: String(fd.get('country') ?? ''),
-        sector: String(fd.get('sector') ?? ''),
+        country: fd.getAll('country').map(String).filter(Boolean),
+        sector: fd.getAll('sector').map(String).filter(Boolean),
         language: String(fd.get('language') ?? ''),
-        experience: String(fd.get('experience') ?? ''),
+        experience: fd.getAll('experience').map(String).filter(Boolean),
         sort: sortSel?.value ?? 'newest',
       };
+    }
+
+    /* Spelling suggestion: closest real word in the cards' own searchable
+       text (edit distance ≤ 2), offered only when nothing matched. */
+    const SUGGEST_STOPWORDS = new Set([
+      'with', 'from', 'that', 'this', 'very', 'will', 'have', 'your', 'their', 'they',
+      'them', 'then', 'than', 'into', 'over', 'under', 'about', 'after', 'before',
+    ]);
+    const vocab = (() => {
+      const set = new Set<string>();
+      for (const card of cards) for (const tok of (card.dataset.search ?? '').split(' ')) {
+        if (tok.length >= 4 && !SUGGEST_STOPWORDS.has(tok)) set.add(tok);
+      }
+      return [...set];
+    })();
+    function editDistance(a: string, b: string): number {
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      return dp[a.length][b.length];
+    }
+    function renderSuggestion(query: string) {
+      if (!suggestBox || !suggestBtn) return;
+      suggestBox.hidden = true;
+      if (filtered.length > 0 || !query) return;
+      const token = normalize(query).split(' ').find((t) => t.length >= 4);
+      if (!token) return;
+      let best: string | null = null;
+      let bestDist = 3;
+      for (const word of vocab) {
+        if (Math.abs(word.length - token.length) > 2) continue;
+        const dist = editDistance(token, word);
+        if (dist < bestDist) { bestDist = dist; best = word; }
+      }
+      if (best) {
+        suggestBtn.textContent = best;
+        suggestBtn.dataset.word = best;
+        suggestBox.hidden = false;
+      }
     }
 
     function apply(pushState = true) {
       if (!form) return;
       const s = collect();
-      const q = normalize(s.q);
+      const groups = queryGroups(s.q);
 
       filtered = cards.filter((card) => {
         const d = card.dataset;
-        if (q && !matchesAll(d.search ?? '', q)) return false;
-        if (s.country && d.country !== s.country) return false;
-        if (s.sector && d.sector !== s.sector) return false;
+        if (groups.length && !matchesGroups(d.search ?? '', groups)) return false;
+        if (s.country.length && !s.country.includes(d.country ?? '')) return false;
+        if (s.sector.length && !s.sector.includes(d.sector ?? '')) return false;
         if (s.language && !(d.languages ?? '').split(' ').includes(s.language)) return false;
-        if (s.experience && d.experience !== s.experience) return false;
+        if (s.experience.length) {
+          const ok = s.experience.some((v) =>
+            v === 'entry'
+              ? d.experience === 'entry' || d.noexp === '1'
+              : d.experience === v,
+          );
+          if (!ok) return false;
+        }
         return true;
       });
 
@@ -255,9 +338,15 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         filtered.sort((a, b) =>
           (a.dataset.deadline || '9999-12-31').localeCompare(b.dataset.deadline || '9999-12-31'),
         );
+      } else if (s.sort === 'salary') {
+        filtered.sort((a, b) => {
+          const av = Number(a.dataset.salary || '');
+          const bv = Number(b.dataset.salary || '');
+          const aKey = Number.isFinite(av) && a.dataset.salary ? av : -1;
+          const bKey = Number.isFinite(bv) && b.dataset.salary ? bv : -1;
+          return bKey - aKey;
+        });
       } else {
-        // Newest first by real activity date (last updated, then published);
-        // within one date, soonest deadline first — never alphabetical.
         filtered.sort((a, b) => {
           const au = a.dataset.updated || a.dataset.published || '';
           const bu = b.dataset.updated || b.dataset.published || '';
@@ -275,6 +364,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
       if (countEl) countEl.textContent = `${labelResults}: ${bnDigits(filtered.length)}`;
       if (emptyEl) emptyEl.hidden = filtered.length > 0;
+      renderSuggestion(s.q);
 
       if (languageChip) {
         languageChip.hidden = !s.language;
@@ -288,9 +378,12 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
       if (pushState) {
         const params = new URLSearchParams();
-        for (const [k, v] of Object.entries(s)) {
-          if (v && !(k === 'sort' && v === 'newest')) params.set(k, v);
-        }
+        if (s.q) params.set('q', s.q);
+        for (const v of s.country) params.append('country', v);
+        for (const v of s.sector) params.append('sector', v);
+        for (const v of s.experience) params.append('experience', v);
+        if (s.language) params.set('language', s.language);
+        if (s.sort && s.sort !== 'newest') params.set('sort', s.sort);
         const qs = params.toString();
         history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
       }
@@ -303,12 +396,19 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         grid!.appendChild(card);
       }
       shown += next.length;
-      if (moreBtn) moreBtn.hidden = shown >= filtered.length;
+      if (moreBtn) {
+        const remaining = filtered.length - shown;
+        moreBtn.hidden = remaining <= 0;
+        if (!moreBtn.hidden) moreBtn.textContent = `${loadMoreLabel} (${bnDigits(remaining)})`;
+      }
     }
 
-    // Restore state from the URL.
+    // Restore state from the URL (repeated keys = several pills on).
     const params = new URLSearchParams(location.search);
     for (const [key, value] of params.entries()) {
+      if (key === 'sort') continue;
+      const boxes = form?.querySelectorAll<HTMLInputElement>(`input[name="${key}"][value="${CSS.escape(value)}"]`);
+      if (boxes && boxes.length) { boxes.forEach((b) => (b.checked = true)); continue; }
       const el = form?.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${key}"]`);
       if (el) el.value = value;
     }
@@ -316,24 +416,72 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     apply(false);
 
+    /* Instant filtering: pill taps and typing apply on the spot. */
+    let typeTimer: number | undefined;
+    form?.addEventListener('input', (e) => {
+      if ((e.target as HTMLElement).id === 'f-q') {
+        window.clearTimeout(typeTimer);
+        typeTimer = window.setTimeout(() => apply(), 250);
+      }
+    });
+    form?.addEventListener('change', () => apply());
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       apply();
     });
-    form?.addEventListener('change', () => apply());
     form?.addEventListener('reset', () => {
       setTimeout(() => apply(), 0);
     });
-    // Dropping the language chip clears only the language, not every filter.
+
+    countrySearch?.addEventListener('input', () => {
+      const needle = normalize(countrySearch.value);
+      document.querySelectorAll<HTMLElement>('[data-pill-search]').forEach((pill) => {
+        pill.classList.toggle('is-hidden-by-search', !!needle && !normalize(pill.dataset.pillSearch ?? '').includes(needle));
+      });
+    });
+
+    // Voice search where the browser supports it; the button stays hidden
+    // everywhere else instead of pretending to work.
+    const voiceBtn = document.querySelector<HTMLButtonElement>('[data-voice-search]');
+    const SpeechRecognition = (window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown }).SpeechRecognition
+      ?? (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
+    if (voiceBtn && typeof SpeechRecognition === 'function') {
+      voiceBtn.hidden = false;
+      voiceBtn.addEventListener('click', () => {
+        try {
+          const rec = new (SpeechRecognition as new () => {
+            lang: string; interimResults: boolean; maxAlternatives: number;
+            start(): void; onresult: ((e: { results: unknown }) => void) | null; onerror: (() => void) | null;
+          })();
+          rec.lang = document.documentElement.lang === 'bn' ? 'bn-BD' : 'en-US';
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          rec.onerror = () => {};
+          rec.onresult = (e) => {
+            const results = e.results as ArrayLike<ArrayLike<{ transcript: string }>>;
+            const text = results?.[0]?.[0]?.transcript?.trim() ?? '';
+            const input = document.getElementById('f-q') as HTMLInputElement | null;
+            if (input && text) { input.value = text; apply(); }
+          };
+          rec.start();
+        } catch { /* unsupported: button simply does nothing */ }
+      });
+    }
+
+    suggestBtn?.addEventListener('click', () => {
+      const word = suggestBtn.dataset.word;
+      const input = document.getElementById('f-q') as HTMLInputElement | null;
+      if (input && word) { input.value = word; apply(); }
+    });
+
     languageChip?.addEventListener('click', () => {
       if (languageSel) languageSel.value = '';
       apply();
     });
 
-    // Active-filter chips: one condition each, cleared by its own button.
     activeList?.addEventListener('click', (event) => {
       const chip = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-clear-filter]');
-      if (chip?.dataset.clearFilter) clearField(chip.dataset.clearFilter);
+      if (chip?.dataset.clearFilter) clearField(chip.dataset.clearFilter, chip.dataset.clearValue || undefined);
     });
 
     clearAllBtn?.addEventListener('click', () => {
@@ -341,8 +489,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       apply();
     });
 
-    /* The same reset from the empty state, so a reader who filtered themselves
-       into no results does not have to hunt for the filter bar. */
     clearAllEmptyBtn?.addEventListener('click', () => {
       form?.reset();
       apply();
@@ -351,5 +497,13 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     sortSel?.addEventListener('change', () => apply());
     moreBtn?.addEventListener('click', renderMore);
+
+    /* Tapping a card while the search box still has focus can swallow the
+       tap on mobile browsers (the focus change eats the click). Blur the
+       search field on grid pointerdown so the tap lands as a navigation. */
+    grid?.addEventListener('pointerdown', () => {
+      const qInput = document.getElementById('f-q');
+      if (qInput && document.activeElement === qInput) qInput.blur();
+    });
   }
 </script>

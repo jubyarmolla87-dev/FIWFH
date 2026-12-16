@@ -1,512 +1,180 @@
 ---
 /**
- * Site header, v3.2.0.
- *
- * Two rows, the way the reference design is built:
- *  - a white utility row: the owner's PNG brand lockup with its divider and
- *    one-line description, the search icon (opens the same `#site-search`
- *    dialog phones use), language, a decorative bell and the auth-aware profile
- *    entry;
- *  - a navy navigation bar: seven primary destinations, each with an icon, an
- *    active indicator, and — where there is more than one real page behind it —
- *    a keyboard-accessible disclosure panel.
- *
- * Nothing here is decorative-except-the-bell: every interactive element points
- * at something real (the bell is an honest non-interactive span), and the
- * search dialog is a GET form that lands on the real `/jobs/` filter. The
- * panels use `<details>`, so they work with JavaScript disabled; the script
- * only adds "close the others" and Escape.
- *
- * Below 1024px the navy row is hidden and the same destinations appear in the
- * mobile panel, so no route is unreachable on a phone.
+ * Simplified header (owner-approved redesign):
+ *  - Logo (links home) on the left.
+ *  - Right side only: language pill (🌐 বাং ▾) and a round profile icon.
+ *    No search box, no bell anywhere in the header.
+ *  - Profile tap opens: signed out → "Google দিয়ে সাইন ইন করুন" + saved jobs;
+ *    signed in → My Profile, Saved jobs, Sign out. `header-auth.ts` toggles
+ *    the two groups from the real Firebase state.
+ *  - Laptop gets one clean nav row of plain links (no hidden "Tools" drawer);
+ *    phones use the fixed bottom navigation instead.
  */
-import { getCollection } from 'astro:content';
 import type { Lang } from '../data/site';
-import { t, navLabel, type UIKey } from '../i18n/ui';
+import { t, navLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
-import { COUNTRIES } from '../data/countries';
-import { SECTORS } from '../data/sectors';
 import Logo from './Logo.astro';
 import LanguageMenu from './LanguageMenu.astro';
 
-interface Props {
-  lang: Lang;
-  /** Logical path without language prefix, used to highlight the active link. */
-  path: string;
-}
+interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
+const link = (p: string) => localePath(lang, p);
 
-/* ------------------------------------------------------------------- icons */
-
-const ICONS: Record<string, string> = {
-  home: '<path d="M3.5 10.5L12 3.5l8.5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h13V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-5.5h4V20" stroke="currentColor" stroke-width="1.6"/>',
-  jobs: '<rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V4.8h6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 12.5h18" stroke="currentColor" stroke-width="1.6"/>',
-  countries:
-    '<circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.8" ry="8.6" stroke="currentColor" stroke-width="1.4"/><path d="M3.6 9.2h16.8M3.6 14.8h16.8" stroke="currentColor" stroke-width="1.4"/>',
-  guides:
-    '<path d="M4 5.4A2.4 2.4 0 016.4 3H20v15.6H6.4A2.4 2.4 0 004 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 18.6A2.4 2.4 0 016.4 16H20" stroke="currentColor" stroke-width="1.6"/><path d="M8 7.5h8M8 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-  tools:
-    '<rect x="3" y="3" width="7.6" height="7.6" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.6" stroke="currentColor" stroke-width="1.7"/>',
-  bell:
-    '<path d="M18 8.4a6 6 0 10-12 0c0 6.6-2.6 7.6-2.6 7.6h17.2S18 15 18 8.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7 20a2 2 0 01-3.4 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
-  visa: '<rect x="4" y="2.8" width="16" height="18.4" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-  resources:
-    '<path d="M4 5.6C4 4.2 5.1 3.2 6.5 3.2H19v14.4H6.5A2.5 2.5 0 004 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 7.6h7M7.5 11h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="16.4" r="2.2" stroke="currentColor" stroke-width="1.6"/>',
-  community:
-    '<circle cx="9" cy="9" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.2 20c.6-3.3 3-5.2 5.8-5.2s5.2 1.9 5.8 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.2" cy="9.8" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M15.6 14.6c2.5.1 4.3 1.8 4.9 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-  about:
-    '<circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.6V17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor"/>',
-  search:
-    '<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-  chevron:
-    '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
-};
-
-/* ---------------------------------------------------------------- nav data */
-
-interface NavChild {
-  label: string;
-  /** Logical path (no language prefix); the URL is built from it. */
-  logical: string;
-  text?: string;
-}
-interface NavItem {
-  key: UIKey;
-  href: string;
-  icon: string;
-  children?: NavChild[];
-}
-
-const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item.nameEn : item.nameBn);
-const link = (logical: string) => localePath(lang, logical);
-
-/* Real guide titles, so the disclosure panels are navigable content rather
-   than invented menu text. */
-const guides = (await getCollection('guides'))
-  .filter((g) => g.data.status === 'published')
-  .sort((a, b) => a.data.order - b.data.order);
-const guideTitle = (slug: string) => {
-  const guide = guides.find((g) => g.id === slug);
-  if (!guide) return slug;
-  return lang === 'en' ? guide.data.title.en : guide.data.title.bn;
-};
-const guideChild = (slug: string): NavChild[] => {
-  if (!guides.some((g) => g.id === slug)) return [];
-  return [{ label: guideTitle(slug), logical: `guides/${slug}` }];
-};
-
-const popularCountryIds = ['saudi-arabia', 'uae', 'qatar', 'germany', 'japan'] as const;
-
-const NAV: NavItem[] = [
-  { key: 'nav.home', href: '', icon: 'home' },
-  {
-    key: 'nav.jobs',
-    href: 'jobs',
-    icon: 'jobs',
-    children: [
-      { label: t(lang, 'nav.jobs'), logical: 'jobs', text: t(lang, 'home.quickJobsText') },
-      { label: t(lang, 'nav.sectors'), logical: 'sectors' },
-      { label: t(lang, 'nav.regions'), logical: 'regions' },
-    ],
-  },
-  {
-    key: 'nav.countries',
-    href: 'countries',
-    icon: 'countries',
-    children: [
-      {
-        label: t(lang, 'nav.countries'),
-        logical: 'countries',
-        text: t(lang, 'home.quickCountriesText').replace('{n}', String(COUNTRIES.length)),
-      },
-      { label: t(lang, 'nav.regions'), logical: 'regions' },
-      ...popularCountryIds.flatMap((id) => {
-        const country = COUNTRIES.find((c) => c.id === id);
-        return country ? [{ label: name(country), logical: `countries/${country.slug}` }] : [];
-      }),
-    ],
-  },
-  {
-    key: 'nav.guides',
-    href: 'guides',
-    icon: 'guides',
-    children: [
-      { label: t(lang, 'nav.guides'), logical: 'guides', text: t(lang, 'home.quickGuidesText') },
-      ...guides.slice(0, 3).map((g) => ({
-        label: lang === 'en' ? g.data.title.en : g.data.title.bn,
-        logical: `guides/${g.id}`,
-      })),
-    ],
-  },
-  {
-    /* "Tools" is the reference layout's sixth destination. There is no tools
-       page of its own, so the panel lists the real working pages behind it:
-       the visa guides, the resources directory and the safety pages. It is a
-       disclosure, never a dead link. */
-    key: 'nav.tools',
-    href: 'guides/05-visa-types',
-    icon: 'tools',
-    children: [
-      {
-        label: t(lang, 'home.quickVisa'),
-        logical: 'guides/05-visa-types',
-        text: t(lang, 'home.quickVisaText'),
-      },
-      ...guideChild('06-documents-checklist'),
-      ...guideChild('08-legal-pathways'),
-      ...guideChild('09-predeparture-process'),
-      { label: t(lang, 'nav.resources'), logical: 'resources' },
-      { label: t(lang, 'nav.careerMatching'), logical: 'career-matching' },
-      { label: t(lang, 'nav.scholarships'), logical: 'scholarships' },
-      { label: t(lang, 'nav.verified'), logical: 'verified' },
-      { label: t(lang, 'nav.help'), logical: 'help' },
-      { label: t(lang, 'nav.report'), logical: 'report' },
-    ],
-  },
-  { key: 'nav.community', href: 'community', icon: 'community' },
-  {
-    key: 'nav.about',
-    href: 'about',
-    icon: 'about',
-    children: [
-      { label: t(lang, 'nav.about'), logical: 'about' },
-      { label: t(lang, 'nav.contact'), logical: 'contact' },
-      { label: lang === 'en' ? 'Privacy' : 'প্রাইভেসি', logical: 'privacy' },
-      { label: lang === 'en' ? 'Terms' : 'শর্তাবলি', logical: 'terms' },
-    ],
-  },
+const NAV_LINKS: [string, string][] = [
+  [t(lang, 'nav.home'), link('')],
+  [t(lang, 'nav.jobs'), link('jobs')],
+  [t(lang, 'nav.countries'), link('countries')],
+  [t(lang, 'nav.guides'), link('guides')],
+  [t(lang, 'home.featScholarships'), link('scholarships')],
+  [t(lang, 'home.featMatching'), link('career-matching')],
+  [t(lang, 'home.featAlert'), link('alerts')],
+  [t(lang, 'nav.community'), link('community')],
+  [t(lang, 'nav.about'), link('about')],
 ];
-
-/* Exactly one nav item is highlighted: the most specific route that matches.
-   On a visa guide that is "Visa & Migration", not the broader "Guides". */
-const matches = (item: NavItem) =>
-  item.href === '' ? path === '' : path === item.href || path.startsWith(`${item.href}/`);
-const activeHref = NAV.filter(matches)
-  .map((item) => item.href)
-  .sort((a, b) => b.length - a.length)[0];
-const isActive = (href: string) => href === activeHref;
-
-const searchAction = link('jobs');
-const quickCountries = COUNTRIES.filter((c) =>
-  ['saudi-arabia', 'uae', 'qatar', 'malaysia', 'japan', 'germany', 'canada', 'united-kingdom'].includes(c.id),
-);
+const isActiveHref = (href: string) => {
+  const logical = href.replace(/^\/bn/, '').replace(/^\//, '').replace(/\/$/, '');
+  if (logical === '') return path === '';
+  return path === logical || path.startsWith(`${logical}/`);
+};
 ---
-
 <header class="site-header" data-site-header>
   <div class="header-top">
-    <div class="container header-top-inner">
-      <a class="brand" href={localePath(lang, '')} aria-label="FIWFH - Free International Work Finding Helper">
+    <div class="container header-top-inner simple-header-inner">
+      <a class="brand" href={link('')} aria-label="FIWFH — Free International Work Finding Helper">
         <Logo />
       </a>
 
-      <div class="header-actions">
-        <button
-          class="header-icon-btn header-search-btn"
-          type="button"
-          data-search-open
-          aria-label={t(lang, 'nav.openSearch')}
-          title={t(lang, 'nav.openSearch')}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.search} />
-        </button>
-
-        {/* Decorative alert bell from the reference layout. It is a span, not a
-            button: no alert system exists behind it, so it must not present
-            itself as clickable to keyboard or assistive users. */}
-        <span class="header-bell" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" set:html={ICONS.bell} />
-          <span class="header-bell-dot"></span>
-        </span>
-
+      <div class="header-actions simple-header-actions">
         <LanguageMenu lang={lang} path={path} />
 
-        <a
-          class:list={['header-profile', isActive('profile') && 'is-active']}
-          href={link('profile')}
-          data-auth-profile
-          data-state="signed-out"
-          aria-label={navLabel(lang, 'nav.profile')}
-        >
-          <span class="header-profile-avatar-slot" data-auth-avatar-slot></span>
-          <svg class="header-profile-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.7" />
-            <path d="M4.8 20c.7-3.7 3.6-5.6 7.2-5.6s6.5 1.9 7.2 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-          </svg>
-          <span data-auth-profile-label>{navLabel(lang, 'nav.profile')}</span>
-        </a>
-
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          data-menu-toggle
-        >
-          <span class="visually-hidden">{t(lang, 'nav.menu')}</span>
-          <svg class="menu-icon menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-          <svg class="menu-icon menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
+        <details class="profile-menu" data-profile-menu>
+          <summary
+            class="profile-menu-btn"
+            aria-label={navLabel(lang, 'nav.profile')}
+          >
+            <span class="header-profile-avatar-slot" data-auth-avatar-slot></span>
+            <svg class="header-profile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.8" />
+              <path d="M4.8 20c.7-3.7 3.6-5.6 7.2-5.6s6.5 1.9 7.2 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span data-auth-profile-label>{navLabel(lang, 'nav.profile')}</span>
+          </summary>
+          <div class="profile-menu-panel">
+            <div data-auth-signed-out>
+              <button class="profile-menu-item" type="button" data-welcome-open data-header-google>
+                <span>{t(lang, 'nav.signInGoogle')}</span>
+              </button>
+              <a class="profile-menu-item" href={link('saved-jobs')}>
+                <span>{t(lang, 'nav.saved')}</span>
+              </a>
+            </div>
+            <div data-auth-signed-in hidden>
+              <a class="profile-menu-item" href={link('profile')}>
+                <span>{t(lang, 'nav.myProfile')}</span>
+              </a>
+              <a class="profile-menu-item" href={link('saved-jobs')}>
+                <span>{t(lang, 'nav.saved')}</span>
+              </a>
+              <button class="profile-menu-item" type="button" data-auth-signout-header>
+                <span>{t(lang, 'nav.signOut')}</span>
+              </button>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </div>
 
-  <div class="header-nav">
-    <div class="container header-nav-inner">
-      <nav class="nav-bar" aria-label={t(lang, 'nav.menu')}>
-        {
-          NAV.map((item) =>
-            item.children ? (
-              <details class:list={['nav-item', 'has-menu', isActive(item.href) && 'is-active']} data-nav-drop>
-                <summary class="nav-link">
-                  <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
-                  <span class="nav-label">{navLabel(lang, item.key)}</span>
-                  <svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.chevron} />
-                </summary>
-                <div class="nav-panel">
-                  {item.children.map((child) => (
-                    <a
-                      class="nav-panel-link"
-                      href={link(child.logical)}
-                      aria-current={path === child.logical ? 'page' : undefined}
-                    >
-                      <span class="nav-panel-label">{child.label}</span>
-                      {child.text && <span class="nav-panel-text">{child.text}</span>}
-                    </a>
-                  ))}
-                </div>
-              </details>
-            ) : (
-              <a
-                class:list={['nav-item', 'nav-link', isActive(item.href) && 'is-active']}
-                href={link(item.href)}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-              >
-                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
-                <span class="nav-label">{navLabel(lang, item.key)}</span>
-              </a>
-            ),
-          )
-        }
-      </nav>
-    </div>
-  </div>
-
-  <nav id="mobile-nav" class="nav-mobile" aria-label={t(lang, 'nav.menu')} hidden>
-    <ul class="nav-list">
+  <nav class="simple-nav" aria-label={t(lang, 'nav.menu')}>
+    <div class="container simple-nav-inner">
       {
-        NAV.map((item) => {
-          const children = item.children ?? [];
-          const active = isActive(item.href);
-          return (
-            <li class:list={['nav-row', children.length > 0 && 'has-children', active && 'is-active']}>
-              {children.length > 0 ? (
-                <details class="nav-group" data-nav-group open={active}>
-                  <summary class="nav-group-summary">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
-                    <span>{navLabel(lang, item.key)}</span>
-                    <svg class="nav-group-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS.chevron} />
-                  </summary>
-                  <ul class="nav-sub">
-                    {children.map((child) => (
-                      <li>
-                        <a
-                          href={link(child.logical)}
-                          aria-current={path === child.logical ? 'page' : undefined}
-                          data-menu-link
-                        >
-                          {child.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ) : (
-                <a
-                  href={link(item.href)}
-                  aria-current={active ? 'page' : undefined}
-                  data-menu-link
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
-                  <span>{navLabel(lang, item.key)}</span>
-                </a>
-              )}
-            </li>
-          );
-        })
+        NAV_LINKS.map(([label, href]) => (
+          <a
+            class:list={['simple-nav-link', isActiveHref(href) && 'is-active']}
+            href={href}
+            aria-current={isActiveHref(href) ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))
       }
-    </ul>
-    {/* Pinned action: reachable on one phone screen without scrolling. When
-        signed out it opens the shared Welcome Modal; when signed in it is a
-        normal link to the Account Hub. */}
-    <div class="nav-mobile-foot">
-      <a
-        class="btn btn-primary nav-signin"
-        href={link('profile')}
-        data-auth-profile
-        data-state="signed-out"
-        data-menu-link
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.7" />
-          <path d="M4.8 20c.7-3.7 3.6-5.6 7.2-5.6s6.5 1.9 7.2 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-        </svg>
-        <span data-auth-profile-label>{navLabel(lang, 'nav.profile')}</span>
-      </a>
     </div>
   </nav>
 </header>
 
-<dialog id="site-search" class="search-dialog" aria-labelledby="site-search-title">
-  <form class="search-dialog-form" action={searchAction} method="get" role="search">
-    <div class="search-dialog-head">
-      <h2 id="site-search-title">{t(lang, 'nav.openSearch')}</h2>
-      <button class="search-dialog-close" type="button" data-search-close aria-label={t(lang, 'nav.close')}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
-      </button>
-    </div>
-
-    <label class="search-dialog-label" for="site-search-q">{t(lang, 'home.searchLabel')}</label>
-    <input id="site-search-q" type="search" name="q" placeholder={t(lang, 'common.searchPlaceholder')} autocomplete="off" />
-
-    <div class="search-dialog-row">
-      <div>
-        <label for="site-search-country">{t(lang, 'filter.country')}</label>
-        <select id="site-search-country" name="country">
-          <option value="">{t(lang, 'filter.anyShort')}</option>
-          {COUNTRIES.map((c) => <option value={c.id}>{name(c)}</option>)}
-        </select>
-      </div>
-      <div>
-        <label for="site-search-sector">{t(lang, 'filter.sector')}</label>
-        <select id="site-search-sector" name="sector">
-          <option value="">{t(lang, 'filter.anyShort')}</option>
-          {SECTORS.map((s) => <option value={s.id}>{name(s)}</option>)}
-        </select>
-      </div>
-    </div>
-
-    <button class="btn btn-primary btn-lg search-dialog-submit" type="submit">
-      {t(lang, 'common.search')}
-    </button>
-
-    <div class="search-dialog-quick">
-      <span>{t(lang, 'home.searchHint')}:</span>
-      {quickCountries.map((c) => (
-        <a class="chip" href={localePath(lang, `countries/${c.slug}`)}>{name(c)}</a>
-      ))}
-    </div>
-  </form>
-</dialog>
-
-<script>
-  // ------------------------------------------------------------- mobile menu
-  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-  const menu = document.getElementById('mobile-nav');
-  if (toggle && menu) {
-    const setOpen = (open: boolean) => {
-      if (open) menu.removeAttribute('hidden');
-      else menu.setAttribute('hidden', '');
-      toggle.setAttribute('aria-expanded', String(open));
-    };
-
-    toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')));
-
-    // Following a link inside the panel closes it, so the next page is not
-    // covered by a stale menu when the browser restores the view.
-    for (const link of menu.querySelectorAll('[data-menu-link]')) {
-      link.addEventListener('click', () => setOpen(false));
-    }
-
-    // Escape closes the panel and returns focus to the button.
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-
-    // A resize to desktop hides the panel; leaving it open would strand it
-    // behind the desktop navigation.
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
-      if (event.matches) setOpen(false);
-    });
+<style>
+  .simple-header-inner { min-height: 64px; }
+  .simple-header-actions {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-left: auto;
   }
-
-  // --------------------------------------------------------- nav disclosures
-  const drops = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-nav-drop]'));
-  if (drops.length) {
-    const closeAll = (except?: HTMLDetailsElement) => {
-      for (const drop of drops) if (drop !== except) drop.open = false;
-    };
-
-    for (const drop of drops) {
-      // Opening one closes the others: two open panels would overlap.
-      drop.addEventListener('toggle', () => {
-        if (drop.open) closeAll(drop);
-      });
-
-      // A click on a panel link navigates; the panel must not stay open when
-      // the reader comes back with the browser's Back button.
-      drop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (drop.open = false)));
-    }
-
-    document.addEventListener('click', (event) => {
-      if (!(event.target as Element).closest('[data-nav-drop]')) closeAll();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      const open = drops.find((drop) => drop.open);
-      if (!open) return;
-      open.open = false;
-      open.querySelector('summary')?.focus();
-    });
+  .profile-menu { position: relative; flex: none; }
+  .profile-menu-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-width: 44px; min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--line-strong); border-radius: 999px;
+    background: var(--surface); color: var(--ink);
+    font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; list-style: none;
   }
-
-  // ------------------------------------------------------------ search dialog
-  const searchDialog = document.getElementById('site-search') as HTMLDialogElement | null;
-  const searchOpen = document.querySelector<HTMLButtonElement>('[data-search-open]');
-  if (searchDialog && searchOpen) {
-    const input = searchDialog.querySelector<HTMLInputElement>('input[name="q"]');
-    searchOpen.addEventListener('click', () => {
-      if (typeof searchDialog.showModal === 'function') searchDialog.showModal();
-      else searchDialog.setAttribute('open', '');
-      // Re-enable any selects disabled by a previous submit, so a returning
-      // visitor can change the filters they left empty last time.
-      searchDialog.querySelectorAll('select').forEach((sel) => (sel.disabled = false));
-      input?.focus();
-    });
-
-    /* Empty "Any country"/"Any sector" selects must not reach the URL as
-       `country=&sector=` — the same result a phone user gets from the jobs
-       page's own form, which omits empty fields. Disabling a control removes
-       it from the submission. */
-    searchDialog.addEventListener('submit', () => {
-      searchDialog.querySelectorAll('select').forEach((sel) => {
-        if (!sel.value) sel.disabled = true;
-      });
-    });
-
-    const close = () => {
-      if (typeof searchDialog.close === 'function') searchDialog.close();
-      else searchDialog.removeAttribute('open');
-      searchOpen.focus();
-    };
-    searchDialog.querySelector('[data-search-close]')?.addEventListener('click', close);
-
-    // Clicking the backdrop closes the dialog; clicking inside it must not.
-    searchDialog.addEventListener('click', (event) => {
-      if (event.target === searchDialog) close();
-    });
+  .profile-menu-btn::-webkit-details-marker { display: none; }
+  .profile-menu-btn .header-profile-icon { flex: none; }
+  .profile-menu-btn [data-auth-profile-label] { display: none; }
+  @media (min-width: 768px) {
+    .profile-menu-btn [data-auth-profile-label] { display: inline; }
   }
-</script>
+  .profile-menu-panel {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    min-width: 230px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow-md); padding: 6px; z-index: 70;
+    display: flex; flex-direction: column;
+  }
+  .profile-menu-panel [hidden] { display: none !important; }
+  .profile-menu-item {
+    display: flex; align-items: center;
+    width: 100%; min-height: 48px;
+    padding: 10px 12px;
+    border: 0; border-radius: 10px;
+    background: transparent; color: var(--text);
+    font: inherit; font-weight: 700; text-align: left;
+    text-decoration: none; cursor: pointer;
+  }
+  .profile-menu-item:hover, .profile-menu-item:focus-visible { background: var(--blue-bg); }
+  .simple-nav { background: var(--navy); }
+  .simple-nav-inner {
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .simple-nav-inner::-webkit-scrollbar { display: none; }
+  .simple-nav-link {
+    display: inline-flex; align-items: center;
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #eaf2fb;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; white-space: nowrap;
+  }
+  .simple-nav-link.is-active { background: var(--d2-blue); color: #ffffff; }
+  @media (max-width: 767px) {
+    .simple-nav { display: none; }
+  }
+</style>
 
 <script>
   import '../scripts/header-auth.ts';
+  for (const menu of Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-profile-menu]'))) {
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  }
 </script>

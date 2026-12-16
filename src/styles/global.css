@@ -60,7 +60,7 @@
      The owner's selected visual reference. These are the raw values; the
      semantic tokens below map onto them so a single change here retints the
      whole site. */
-  --d2-bg: #f4f8fc;
+  --d2-bg: #ffffff;
   --d2-surface: #ffffff;
   --d2-navy: #082b50;
   --d2-navy-700: #103b65;
@@ -131,7 +131,7 @@
   /* surfaces ------------------------------------------------------- */
   --white: #ffffff;
   --bg: var(--d2-bg);
-  --bg-alt: #eaf2fa;
+  --bg-alt: #eef4fb;
   --surface: var(--d2-surface);
   --surface-sunken: #f2f7fc;
 
@@ -5379,6 +5379,44 @@ body.drawer-open {
   --hp-teal: #38bdf8;
   --hp-turquoise: #38bdf8;
   --hp-bg: var(--d2-bg);
+}
+
+/* ==========================================================================
+   25. Owner-approved simple redesign (2026-12-16)
+   Light warm page, ≥44px tap targets, room for the fixed phone bottom nav,
+   and the job-detail sticky Apply bar replacing that nav on detail pages.
+   ========================================================================== */
+@media (max-width: 767px) {
+  body { padding-bottom: 64px; }
+  body:has(.jd-sticky-bar) { padding-bottom: 84px; }
+  body:has(.jd-sticky-bar) .bottom-nav { display: none; }
+}
+
+.footer-list a,
+.footer-email {
+  min-height: 44px;
+  align-items: center;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.footer-warning {
+  margin: 28px 0 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
 }
 
 

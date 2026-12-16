@@ -1,53 +1,81 @@
 ---
 /**
- * The header's interface-language control: two always-visible links, `ENG` and
- * `BN`, instead of a dropdown. The current language is marked with
- * `aria-current`, so a reader can see which one is active without opening
- * anything.
- *
- * Each link points at the same page in the other language (`alternates(path)`),
- * so switching keeps the route the reader is on. Bengali is the default
- * (Batch 43): readers with no stored choice are taken to `/bn/` from any
- * English URL, and clicking ENG/BN here stores the choice for every page.
- *
- * The full job-language list still exists in `LanguageMenuDrawer`; it is opened
- * from the footer's "All languages" button, because this header control now
- * only switches the interface language.
+ * Header language pill: "🌐 বাং ▾" / "🌐 EN ▾". Tapping opens a small menu
+ * with বাংলা (✓ when active, the default) and English; the choice is stored
+ * in localStorage by language-preference.ts (data-lang-switch).
  */
 import type { Lang } from '../data/site';
-import { t, type UIKey } from '../i18n/ui';
-import { alternates, LANGS } from '../i18n/routing';
+import { t } from '../i18n/ui';
+import { alternates } from '../i18n/routing';
 
-interface Props {
-  lang: Lang;
-  path: string;
-}
+interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
-
-// The 404 page has no per-language variants, so point at each language's home.
 const alts = alternates(path === '404' ? '' : path);
-
-const SHORT: Record<Lang, string> = { en: 'ENG', bn: 'BN' };
-const NAME_KEY: Record<Lang, UIKey> = {
-  bn: 'langMenu.bnName',
-  en: 'langMenu.enName',
-};
+const SHORT: Record<Lang, string> = { en: 'EN', bn: 'বাং' };
+/* Native names in both menus, so either reader recognises their language. */
+const NATIVE: Record<Lang, string> = { bn: 'বাংলা', en: 'English' };
+const ORDER: Lang[] = ['bn', 'en'];
 ---
-
-<div class="lang-toggle" role="group" aria-label={t(lang, 'common.language')}>
-  {
-    LANGS.map((code) => (
-      <a
-        href={alts[code]}
-        hreflang={code === 'bn' ? 'bn-BD' : 'en'}
-        aria-current={code === lang ? 'true' : undefined}
-        aria-label={`${SHORT[code]} — ${t(lang, NAME_KEY[code])}`}
-        title={t(lang, NAME_KEY[code])}
-        data-lang-switch={code}
-        data-native-name={code === 'en' ? undefined : ''}
-      >
-        {SHORT[code]}
-      </a>
-    ))
+<details class="lang-pill" data-lang-pill>
+  <summary class="lang-pill-btn" aria-label={t(lang, 'common.language')}>
+    <span aria-hidden="true">🌐</span>
+    <span>{SHORT[lang]}</span>
+    <span aria-hidden="true">▾</span>
+  </summary>
+  <div class="lang-pill-menu" role="menu">
+    {
+      ORDER.map((code) => (
+        <a
+          href={alts[code]}
+          hreflang={code === 'bn' ? 'bn-BD' : 'en'}
+          aria-current={code === lang ? 'true' : undefined}
+          data-lang-switch={code}
+          data-native-name={code === 'bn' ? '' : undefined}
+          role="menuitem"
+        >
+          <span>{code === lang ? '✓ ' : ''}{NATIVE[code]}</span>
+        </a>
+      ))
+    }
+  </div>
+</details>
+<style>
+  .lang-pill { position: relative; flex: none; }
+  .lang-pill-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 8px 14px;
+    border: 1px solid var(--line-strong); border-radius: 999px;
+    background: var(--surface); color: var(--ink);
+    font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; list-style: none;
   }
-</div>
+  .lang-pill-btn::-webkit-details-marker { display: none; }
+  .lang-pill-menu {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    min-width: 180px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow-md); padding: 6px; z-index: 70;
+    display: flex; flex-direction: column;
+  }
+  .lang-pill-menu a {
+    display: flex; align-items: center; min-height: 48px;
+    padding: 10px 12px; border-radius: 10px;
+    color: var(--text); font-weight: 700; text-decoration: none;
+  }
+  .lang-pill-menu a:hover, .lang-pill-menu a:focus-visible { background: var(--blue-bg); }
+  .lang-pill-menu a[aria-current="true"] { color: var(--d2-blue-700, var(--link)); }
+</style>
+<script>
+  // Close on outside click / Escape; details gives keyboard open for free.
+  for (const pill of Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-lang-pill]'))) {
+    document.addEventListener('click', (e) => {
+      if (!pill.contains(e.target as Node)) pill.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pill.open) {
+        pill.open = false;
+        pill.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

@@ -69,13 +69,12 @@ export const getStaticPaths = (async () => {
     add(lang, 'jobs', { page: 'jobs' });
 
     for (const job of jobs) {
-      const related = jobs
-        .filter(
-          (j) =>
-            j.id !== job.id &&
-            (j.data.country === job.data.country || j.data.sector === job.data.sector),
-        )
-        .slice(0, 3);
+      /* Same-country jobs first (owner redesign); same-sector only fills. */
+      const sameCountry = jobs.filter((j) => j.id !== job.id && j.data.country === job.data.country);
+      const sameSector = jobs.filter(
+        (j) => j.id !== job.id && j.data.country !== job.data.country && j.data.sector === job.data.sector,
+      );
+      const related = [...sameCountry, ...sameSector].slice(0, 3);
       add(lang, `jobs/${job.id}`, { page: 'job', job, related });
     }
 

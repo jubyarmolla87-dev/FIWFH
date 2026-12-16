@@ -19,7 +19,7 @@ import VerificationBadge from '../components/VerificationBadge.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import JobCard from '../components/JobCard.astro';
 import { loadSite } from '../utils/content';
-import { buildJobEstimates, salaryEstimateText, typicalEducationText, typicalExperienceText, cleanStatedText } from '../utils/estimates';
+import { buildJobEstimates, salaryEstimateText, cleanStatedText } from '../utils/estimates';
 
 interface Props {
   job: JobRecord;
@@ -85,15 +85,7 @@ const rateNote =
       ? `${t(lang, 'job.exchangeRate')}: 1 ${d.currency?.toUpperCase()} = ৳${configRate} · ${formatDate(EXCHANGE_RATES_AS_OF, lang)} · ${L('আনুমানিক', 'approximate')}`
       : null;
 
-/* 1 — What the job is: the opening sentence of the record's own summary
-   (the role/employer/place sentence), never a rewritten claim. */
-const shortSummary = (() => {
-  const sentences = summary.split(/(?<=[.!?।])\s+/).map((s) => s.trim()).filter(Boolean);
-  const first = sentences.find(
-    (s) => s.length > 25 && !/FIWFH|Deadline:|Important:|গুরুত্বপূর্ণ|শেষ তারিখ:|উল্লেখ নেই|Not mentioned/.test(s),
-  ) ?? sentences[0] ?? summary;
-  return first.length > 240 ? `${first.slice(0, 237).trimEnd()}…` : first;
-})();
+/* 1 — What the job is: the record's own summary, in full. */
 
 /* 2 — Working hours / weekly day off: only an explicit stated pattern in the
    contract note counts. Nothing is derived from hours (e.g. 40h/week does
@@ -115,13 +107,22 @@ const daysOffText = daysOffMatch
     : SEE_SOURCE;
 
 /* 3 — Who can apply: exactly what the source asks for. */
+/* Stated-only (owner redesign): exactly what the source asks for, or
+   "বিজ্ঞপ্তিতে উল্লেখ নেই" — never a sibling-derived "usually". */
+const NOT_STATED = t(lang, 'common.notSpecified');
 const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
 const educationText = educationRaw
   || (d.qualificationLevel
     ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1])
-    : typicalEducationText(job, estimates, lang));
+    : NOT_STATED);
 const experienceRaw = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
-const experienceText = experienceRaw || typicalExperienceText(job, estimates, lang);
+const experienceLevelLabel: Record<string, string> = {
+  entry: t(lang, 'jobs.expNone'),
+  mid: t(lang, 'filter.mid'),
+  senior: t(lang, 'filter.senior'),
+};
+const experienceText = experienceRaw
+  || (d.experienceLevel ? experienceLevelLabel[d.experienceLevel] ?? NOT_STATED : NOT_STATED);
 const salaryEstimate = !salary && !hasPublishedSalaryEvidence(d) ? salaryEstimateText(job, estimates, lang) : null;
 const languageText = d.languageRequirement
   ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
@@ -176,6 +177,15 @@ const applySteps = [
   L('নিচের সবুজ বোতামে চাপ দিন।', 'Tap the big green button below.'),
   L('আসল বিজ্ঞপ্তিটি খুলে আবার পড়ুন — চাকরিটি এখনো আছে কি না দেখুন।', 'Open the original posting and read it again — check the job is still open.'),
   L('সেখান থেকে আবেদন করুন।', 'Apply from there.'),
+];
+
+/* "What you need before applying" — only stated items, never invented. */
+const checklistItems: string[] = [
+  ...d.documents.map((doc) => (lang === 'en' ? doc.en : doc.bn)),
+  ...(educationRaw || d.qualificationLevel ? [`${t(lang, 'job.education')}: ${educationText}`] : []),
+  ...(experienceRaw || d.experienceLevel ? [`${t(lang, 'job.experience')}: ${experienceText}`] : []),
+  ...(languageText ? [`${t(lang, 'job.language')}: ${languageText}`] : langs.length > 0 ? [`${t(lang, 'job.language')}: ${langs.map((l) => languageChipText(l, lang)).join(', ')}`] : []),
+  ...(d.ageMin || d.ageMax ? [`${t(lang, 'job.age')}: ${ageText}`] : []),
 ];
 
 const pageUrl = `${Astro.site?.toString().replace(/\/$/, '') ?? ''}${localePath(lang, `jobs/${job.id}`)}`;
@@ -290,13 +300,40 @@ const breadcrumbItems = [
       </p>
     </header>
 
+    <!-- Summary up top: job, country, salary, requirements, deadline. -->
+    <section class="jd-sec jd-summary" aria-labelledby="jd-summary-title">
+      <h2 id="jd-summary-title">{t(lang, 'job.summaryTitle')}</h2>
+      <dl class="jd-dl">
+        <div><dt>{L('কাজ', 'Job')}</dt><dd><strong>{title}</strong> — {employer}</dd></div>
+        <div><dt>{L('দেশ', 'Country')}</dt><dd><strong>{countryName}</strong>{city ? `, ${city}` : ''}</dd></div>
+        <div>
+          <dt>{t(lang, 'job.coreSalary')}</dt>
+          <dd>
+            {salary ? <><strong class="jd-salary-pill">{salary}</strong>{bdt && <span class="jd-hint">{bdt}</span>}</>
+              : salaryEstimate ? <strong class="jd-salary-pill jd-estimate-pill">{salaryEstimate}</strong>
+              : SALARY_FALLBACK}
+          </dd>
+        </div>
+        <div><dt>{t(lang, 'job.education')}</dt><dd>{educationText}</dd></div>
+        <div><dt>{t(lang, 'job.experience')}</dt><dd>{experienceText}</dd></div>
+        <div><dt>{t(lang, 'job.language')}</dt><dd>{languageText ?? (langs.length > 0 ? langs.map((l) => languageChipText(l, lang)).join(', ') : NOT_STATED)}</dd></div>
+        <div>
+          <dt>{t(lang, 'job.deadline')}</dt>
+          <dd>
+            {d.deadline ? <><strong>{formatDate(d.deadline, lang)}</strong>{left !== null && left >= 0 && <span class="jd-hint">{left === 0 ? L('আজই শেষ দিন', 'Last day today') : daysLeftLabel(lang, left)}</span>}</>
+              : <strong>{OPEN_TEXT}</strong>}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
     <!-- 1 · What the job is -->
     <section class="jd-sec jd-s1" aria-labelledby="jd-what-title">
       <h2 id="jd-what-title">
         <span class="jd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="7.5" width="18" height="12.5" rx="2" stroke="currentColor" stroke-width="1.9" /><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18" stroke="currentColor" stroke-width="1.9" /></svg></span>
         {L('কাজটা কী', 'What is the job')}
       </h2>
-      <p class="jd-lede">{shortSummary}</p>
+      <p class="jd-lede">{summary}</p>
     </section>
 
     <!-- 2 · At a glance -->
@@ -399,6 +436,36 @@ const breadcrumbItems = [
       {d.deadlineNote && <p class="jd-hint">{lang === 'en' ? d.deadlineNote.en : d.deadlineNote.bn}</p>}
     </section>
 
+    <!-- Checklist: what you need before applying (stated items only) -->
+    <section class="jd-sec jd-checklist" aria-labelledby="jd-checklist-title">
+      <h2 id="jd-checklist-title">{t(lang, 'job.checklistTitle')}</h2>
+      {checklistItems.length > 0 ? (
+        <ul class="jd-check-list">
+          {checklistItems.map((item) => <li>{item}</li>)}
+        </ul>
+      ) : (
+        <p>{NOT_STATED} — {L('আবেদনের আগে মূল বিজ্ঞপ্তিটি পড়ুন।', 'Read the original posting before applying.')}</p>
+      )}
+      <p class="jd-hint">
+        {t(lang, 'verify.lastVerified')}: {formatDate(d.lastVerifiedAt, lang)}
+      </p>
+      {d.sources.length > 0 && (
+        <p class="jd-hint">
+          {L('মূল source:', 'Original source:')}{' '}
+          {d.sources.map((s, i) => (
+            <>
+              {i > 0 ? ' · ' : ''}
+              {isSafeExternalUrl(s.url) ? (
+                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a>
+              ) : (
+                s.title
+              )}
+            </>
+          ))}
+        </p>
+      )}
+    </section>
+
     <!-- 6 · How to apply -->
     <section class="jd-sec jd-s6 jd-apply" aria-labelledby="jd-apply-title">
       <h2 id="jd-apply-title">
@@ -456,6 +523,10 @@ const breadcrumbItems = [
         {L('সতর্কতা', 'Please note')}
       </h2>
       <ul class="jd-warn-list">
+        <li>
+          BMET = {L('জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো (সরকারি সংস্থা)', 'Bureau of Manpower, Employment and Training (government body)')};
+          BOESL = {L('বাংলাদেশ ওভারসিজ এমপ্লয়মেন্ট অ্যান্ড সার্ভিসেস লিমিটেড (সরকারি চ্যানেল)', 'Bangladesh Overseas Employment and Services Limited (government channel)')}.
+        </li>
         <li>{t(lang, 'job.noFee')}</li>
         <li>{L('কাউকে টাকা বা পাসপোর্টের কপি দেবেন না।', 'Do not pay anyone or send passport copies.')}</li>
         <li>{L('আবেদনের আগে আসল বিজ্ঞপ্তিটি আবার পড়ুন।', 'Read the original posting again before applying.')}</li>
@@ -510,6 +581,31 @@ const breadcrumbItems = [
       </section>
     )}
   </div>
+
+  {/* Sticky bottom bar (owner redesign): big green Apply + Save. On phones
+      this replaces the bottom navigation on detail pages (global.css). */}
+  <div class="jd-sticky-bar no-print">
+    <button class="jd-sticky-save" type="button" data-save-job={job.id} aria-pressed="false">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6.5 3.5h11V21L12 16.8 6.5 21v-17.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+      <span>{t(lang, 'user.save')}</span>
+    </button>
+    {canApply || viewSourceOnly ? (
+      <a
+        class:list={['jd-sticky-apply', viewSourceOnly && 'is-outline']}
+        href={applyUrl!}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+      >
+        {applyLabel}
+      </a>
+    ) : (
+      <span class="jd-sticky-apply is-disabled" aria-disabled="true">
+        {expired ? t(lang, 'job.closed') : applyLabel}
+      </span>
+    )}
+  </div>
   <script>
     import '../scripts/job-actions.ts';
   </script>
@@ -543,7 +639,7 @@ const breadcrumbItems = [
   .jd-s3 { border-top-color: var(--d2-navy-700, #103b65); }
   .jd-s4 { border-top-color: var(--d2-orange); }
   .jd-s5 { border-top-color: #dc2626; }
-  .jd-s6 { border-top-color: #16a34a; }
+  .jd-s6 { border-top-color: #2563eb; }
   .jd-s7 { border-top-color: #eab308; }
   .jd-sec h2 {
     display: flex; align-items: center; gap: 10px;
@@ -560,7 +656,7 @@ const breadcrumbItems = [
   .jd-s3 .jd-ico { background: linear-gradient(145deg, #dbeafe, #bfdbfe); color: #103b65; }
   .jd-s4 .jd-ico { background: linear-gradient(145deg, #ffedd5, #fed7aa); color: #c2410c; box-shadow: inset 0 0 0 1px rgba(194, 65, 12, 0.16); }
   .jd-s5 .jd-ico { background: linear-gradient(145deg, #fee2e2, #fecaca); color: #b91c1c; box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.16); }
-  .jd-s6 .jd-ico { background: linear-gradient(145deg, #dcfce7, #bbf7d0); color: #15803d; box-shadow: inset 0 0 0 1px rgba(21, 128, 61, 0.16); }
+  .jd-s6 .jd-ico { background: linear-gradient(145deg, #dbeafe, #bfdbfe); color: #1d4ed8; box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.16); }
   .jd-s7 .jd-ico { background: linear-gradient(145deg, #fef9c3, #fde68a); color: #a16207; box-shadow: inset 0 0 0 1px rgba(161, 98, 7, 0.18); }
   .jd-lede { margin: 0; font-size: 1.22rem; line-height: 1.7; }
   .jd-wrap.is-bn .jd-lede { font-size: 1.28rem; }
@@ -594,7 +690,7 @@ const breadcrumbItems = [
   .jd-steps { margin: 0 0 16px; padding-left: 30px; line-height: 1.8; }
   .jd-steps li { margin-bottom: 6px; font-size: 1.1rem; }
   .jd-wrap.is-bn .jd-steps li { font-size: 1.2rem; }
-  .jd-steps li::marker { font-weight: 800; color: #15803d; }
+  .jd-steps li::marker { font-weight: 800; color: #2563eb; }
   .jd-apply-btn {
     display: flex; align-items: center; justify-content: center; text-align: center;
     width: 100%; min-height: 64px; padding: 14px 18px; border-radius: 16px;
@@ -619,6 +715,45 @@ const breadcrumbItems = [
   .jd-warn-list { margin: 0; padding-left: 22px; line-height: 1.8; }
   .jd-warn-list li { margin-bottom: 4px; }
   .jd-related { margin-top: 26px; }
+  .jd-summary { border-top-color: #0878d1; }
+  .jd-checklist { border-top-color: #2563eb; }
+  .jd-check-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .jd-check-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 1.08rem; line-height: 1.6; }
+  .jd-check-list li::before { content: "☑"; flex: none; color: #2563eb; font-size: 1.15rem; line-height: 1.5; }
+  .jd-sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    z-index: 65;
+    display: flex; gap: 10px; align-items: stretch;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px -14px rgba(8, 43, 80, 0.45);
+  }
+  .jd-sticky-apply {
+    flex: 1 1 auto;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 60px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #15803d, #166534);
+    color: #ffffff !important;
+    font-size: 1.25rem; font-weight: 800;
+    text-decoration: none;
+  }
+  .jd-sticky-apply.is-outline { background: var(--surface); color: #15803d !important; border: 2px solid #15803d; }
+  .jd-sticky-apply.is-disabled { background: var(--surface-sunken, #eef2f6); color: var(--muted) !important; }
+  .jd-sticky-save {
+    flex: none;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-width: 76px; min-height: 60px;
+    padding: 8px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--d2-blue-700, var(--ink));
+    font: inherit; font-size: 0.85rem; font-weight: 800;
+    cursor: pointer;
+  }
+  .jd-sticky-save[aria-pressed="true"] { background: var(--d2-blue); color: #ffffff; border-color: var(--d2-blue); }
   @media (max-width: 560px) {
     .jd-dl > div { grid-template-columns: 108px minmax(0, 1fr); }
     .jd-sec { padding: 14px; }

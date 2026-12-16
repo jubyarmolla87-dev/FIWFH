@@ -142,18 +142,24 @@ test('the header auth label is driven by Firebase state, not a cached UID', () =
   assert.equal(/hasCachedAccount/.test(script), false);
 });
 
-test('the mobile drawer stays compact and pins a prominent sign-in action', () => {
+test('phones use the fixed bottom navigation; the header has no search, bell or drawer', () => {
+  // Owner redesign (2026-12-16): header = logo + language pill + profile
+  // only. The old mobile drawer, header search dialog and bell are gone;
+  // phones navigate with BottomNav and laptops with the plain nav row.
   const header = readFileSync('src/components/Header.astro', 'utf8');
-  const css = readFileSync('src/styles/global.css', 'utf8');
-  assert.match(header, /id="mobile-nav"/);
-  assert.match(header, /<details class="nav-group" data-nav-group/);
-  assert.match(header, /nav-group-summary/);
-  assert.match(header, /class="nav-mobile-foot"/);
-  assert.match(header, /class="btn btn-primary nav-signin"/);
-  // The pinned action reuses the shared auth opener, not a second auth flow.
-  assert.match(header, /nav-signin[\s\S]*?data-auth-profile/);
-  assert.match(css, /\.nav-mobile-foot \{[\s\S]*?position: sticky/);
-  assert.match(css, /\.nav-mobile-foot \.nav-signin \{/);
+  assert.equal(/id="mobile-nav"/.test(header), false, 'old mobile drawer must not return');
+  assert.equal(/data-search-open|site-search|header-bell/.test(header), false, 'no header search or bell');
+  assert.equal(/nav\.tools|টুলস/.test(header), false, 'no hidden Tools menu');
+  assert.match(header, /data-auth-signed-out/);
+  assert.match(header, /data-auth-signed-in/);
+  assert.match(header, /data-auth-signout-header/);
+  assert.match(header, /data-welcome-open/, 'sign-in reuses the shared explicit opener');
+  const bottom = readFileSync('src/components/BottomNav.astro', 'utf8');
+  for (const key of ['nav.home', 'nav.jobs', 'nav.saved', 'nav.guides', 'bottomNav.more']) {
+    assert.match(bottom, new RegExp(`'${key.replace('.', '\\.')}'`), `bottom nav missing ${key}`);
+  }
+  assert.match(bottom, /aria-current=\{isHome \? 'page' : undefined\}/);
+  assert.match(bottom, /position: fixed/);
 });
 
 test('theme is one global controller with a no-flash bootstrap', () => {

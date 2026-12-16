@@ -184,13 +184,17 @@ test('COOP retains the existing same-origin-allow-popups policy', () => {
 
 // ------------------------------------------------------------------ language
 
-test('the header language control renders ENG and BN as visible links', () => {
+test('the header language control is a 🌐 pill that opens বাংলা / English', () => {
+  // Owner redesign (2026-12-16): one pill ("🌐 বাং ▾" / "🌐 EN ▾") whose menu
+  // holds both languages; the choice is still stored via data-lang-switch.
   const menu = read('src/components/LanguageMenu.astro');
-  assert.match(menu, /en: 'ENG', bn: 'BN'/);
+  assert.match(menu, /en: 'EN', bn: 'বাং'/);
+  assert.match(menu, /data-lang-pill/);
   assert.match(menu, /data-lang-switch=\{code\}/);
-  // Each link has to point at the same page in its own language.
   assert.match(menu, /alternates\(/);
   assert.match(menu, /aria-current=\{code === lang \? 'true' : undefined\}/);
+  assert.match(menu, /'✓ '/, 'the active language is marked ✓ in the pill menu');
+  assert.match(menu, /const ORDER: Lang\[\] = \['bn', 'en'\]/, 'Bengali first (the default)');
 });
 
 test('the phone breakpoint uses the compact logo and keeps search visible', () => {

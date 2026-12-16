@@ -1,0 +1,119 @@
+---
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { localePath } from '../i18n/routing';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const link = (p: string) => localePath(lang, p);
+const isHome = path === '';
+const isJobs = path === 'jobs' || path.startsWith('jobs/');
+const isSaved = path === 'saved-jobs' || path === 'favorites';
+const isGuides = path.startsWith('guides');
+const moreActive = !isHome && !isJobs && !isSaved && !isGuides;
+
+const moreLinks: [string, string][] = [
+  [t(lang, 'nav.countries'), link('countries')],
+  [t(lang, 'home.featScholarships'), link('scholarships')],
+  [t(lang, 'home.featMatching'), link('career-matching')],
+  [t(lang, 'home.featAlert'), link('alerts')],
+  [t(lang, 'nav.community'), link('community')],
+  [lang === 'en' ? 'Support' : 'সাপোর্ট', link('support')],
+  [lang === 'en' ? 'Feedback' : 'মতামত দিন', link('feedback')],
+  [t(lang, 'nav.contact'), link('contact')],
+  [t(lang, 'nav.about'), link('about')],
+];
+const icon = (inner: string) =>
+  `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">${inner}</svg>`;
+const ICONS = {
+  home: icon('<path d="M3.5 10.5L12 3.5l8.5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h13V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
+  jobs: icon('<rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V4.8h6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 12.5h18" stroke="currentColor" stroke-width="1.6"/>'),
+  saved: icon('<path d="M7 3.5h10a1 1 0 011 1V20l-6-3.8L6 20V4.5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'),
+  guides: icon('<path d="M4 5.4A2.4 2.4 0 016.4 3H20v15.6H6.4A2.4 2.4 0 004 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 18.6A2.4 2.4 0 016.4 16H20" stroke="currentColor" stroke-width="1.6"/><path d="M8 7.5h8M8 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
+  more: icon('<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+};
+---
+<nav class="bottom-nav" aria-label={t(lang, 'nav.menu')}>
+
+  <a class:list={['bottom-nav-item', isHome && 'is-active']} href={link('')} aria-current={isHome ? 'page' : undefined}>
+    <span set:html={ICONS.home} />
+    <span>{t(lang, 'nav.home')}</span>
+  </a>
+  <a class:list={['bottom-nav-item', isJobs && 'is-active']} href={link('jobs')} aria-current={isJobs ? 'page' : undefined}>
+    <span set:html={ICONS.jobs} />
+    <span>{t(lang, 'nav.jobs')}</span>
+  </a>
+  <a class:list={['bottom-nav-item', isSaved && 'is-active']} href={link('saved-jobs')} aria-current={isSaved ? 'page' : undefined}>
+    <span set:html={ICONS.saved} />
+    <span>{t(lang, 'nav.saved')}</span>
+  </a>
+  <a class:list={['bottom-nav-item', isGuides && 'is-active']} href={link('guides')} aria-current={isGuides ? 'page' : undefined}>
+    <span set:html={ICONS.guides} />
+    <span>{t(lang, 'nav.guides')}</span>
+  </a>
+  <details class="bottom-nav-more">
+    <summary class:list={['bottom-nav-item', moreActive && 'is-active']} aria-current={moreActive ? 'page' : undefined}>
+      <span set:html={ICONS.more} />
+      <span>{t(lang, 'bottomNav.more')}</span>
+    </summary>
+    <div class="bottom-nav-more-panel">
+      {moreLinks.map(([label, href]) => (
+        <a href={href}>{label}</a>
+      ))}
+    </div>
+  </details>
+</nav>
+<style>
+  .bottom-nav { display: none; }
+  @media (max-width: 767px) {
+    .bottom-nav {
+      display: flex;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 20px -12px rgba(8, 43, 80, 0.4);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .bottom-nav-item {
+      flex: 1 1 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px;
+      min-height: 56px;
+      padding: 6px 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted-strong);
+      text-decoration: none;
+      list-style: none;
+      cursor: pointer;
+    }
+    .bottom-nav-item::-webkit-details-marker { display: none; }
+    .bottom-nav-item.is-active { color: var(--d2-blue-700, var(--link)); }
+    .bottom-nav-item.is-active span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .bottom-nav-more { flex: 1 1 0; position: relative; display: flex; }
+    .bottom-nav-more .bottom-nav-item { flex: 1; width: 100%; }
+    .bottom-nav-more-panel {
+      position: absolute;
+      right: 8px; bottom: calc(100% + 8px);
+      min-width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      display: flex; flex-direction: column;
+    }
+    .bottom-nav-more-panel a {
+      display: flex; align-items: center;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .bottom-nav-more-panel a:hover, .bottom-nav-more-panel a:focus-visible { background: var(--blue-bg); }
+  }
+</style>

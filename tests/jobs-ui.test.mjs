@@ -26,12 +26,19 @@ const UI = read('src/i18n/ui.ts');
 const CARD = read('src/components/JobCard.astro');
 const DESTINATIONS = read('src/utils/application-destinations.ts');
 
-test('the filter panel offers exactly the three approved filters', () => {
-  // Present controls (the hidden language state-holder is not a filter).
-  for (const id of ['f-country', 'f-sector', 'f-experience']) {
-    assert.match(FILTERS, new RegExp(`id="${id}"`), `missing filter ${id}`);
+test('the filter panel offers exactly the three approved filter groups (as pills)', () => {
+  // Owner redesign (2026-12-16): country / sector / experience are pill
+  // checkbox groups with real counts; the keyword box, voice search and a
+  // country search box sit above them. The hidden language state-holder is
+  // not a filter. No removed filter may come back.
+  for (const name of ['country', 'sector', 'experience']) {
+    assert.match(FILTERS, new RegExp(`name="${name}"`), `missing filter group ${name}`);
   }
-  // Nothing may reintroduce a removed filter control.
+  assert.match(FILTERS, /jf-pill/, 'filters render as pills');
+  assert.match(FILTERS, /countryCounts\[c\.id\]/, 'country pills carry real job counts');
+  assert.match(FILTERS, /data-country-search/, 'the country list is searchable');
+  assert.match(FILTERS, /data-voice-search/, 'voice search control is present (shown only where supported)');
+  assert.match(FILTERS, /data-suggest/, 'misspelling suggestion slot is present');
   for (const id of [
     'f-region',
     'f-type',
@@ -52,10 +59,16 @@ test('the filter panel offers exactly the three approved filters', () => {
       `removed filter control came back: ${id}`,
     );
   }
-  // The keyword box and both actions survive.
+  assert.equal(
+    /name="(min|max|region|visa|currency)"/.test(FILTERS),
+    false,
+    'a removed filter input name came back',
+  );
+  // The keyword box and both actions survive ("সব মুছুন" stays visible).
   assert.match(FILTERS, /id="f-q"/);
   assert.match(FILTERS, /type="submit"/);
   assert.match(FILTERS, /data-reset-filters/);
+  assert.match(FILTERS, /jobs\.clearAllShort/);
 });
 
 test('the filter script only collects and applies the remaining filters', () => {
@@ -81,12 +94,15 @@ test('the filter script only collects and applies the remaining filters', () => 
       `collect() still reads the removed parameter: ${removed}`,
     );
   }
-  // The three kept filters are read.
+  // The three kept filter groups are read (multi-value: OR within a group).
   for (const kept of ['country', 'sector', 'experience']) {
-    assert.ok(collect.includes(`fd.get('${kept}')`), `collect() no longer reads ${kept}`);
+    assert.ok(collect.includes(`fd.getAll('${kept}')`), `collect() no longer reads ${kept}`);
   }
+  // Values never mix across groups: country ORs with country only.
+  assert.match(INDEX, /s\.country\.includes\(d\.country/);
+  assert.match(INDEX, /s\.experience\.some/);
   // Keyword search, sort, result count, empty state and URL state stay wired.
-  assert.match(INDEX, /matchesAll/);
+  assert.match(INDEX, /matchesGroups/, 'keyword search matches per-token alternative groups (Banglish included)');
   assert.match(INDEX, /history\.replaceState/);
   assert.match(INDEX, /data-result-count/);
   assert.match(INDEX, /data-empty/);
@@ -140,14 +156,14 @@ test('the apply CTA is worded by destination type', () => {
     'Apply Now must be selected in exactly one place (the direct-vacancy branch)',
   );
   assert.match(DETAIL, /const applyLabel =/, 'applyLabel must be derived from the destination type');
-  // One placement (the "How to apply" section), rendered in both the direct
-  // and source-only enabled branches.
+  // Both apply placements (the "How to apply" section and the sticky bottom
+  // bar) render the resolved label in their direct and source-only branches.
   const ctaUses = DETAIL.match(/\{applyLabel\}/g) ?? [];
-  assert.equal(
-    ctaUses.length,
-    2,
-    `the single CTA placement must render applyLabel in both enabled branches (found ${ctaUses.length})`,
+  assert.ok(
+    ctaUses.length >= 2,
+    `every CTA placement must render applyLabel (found ${ctaUses.length})`,
   );
+  assert.match(DETAIL, /jd-sticky-apply/, 'the sticky Apply bar renders the same resolved label');
   // No visible text still prints the raw "Apply Now" phrase directly.
   assert.equal(
     />\s*Apply Now\s*</.test(DETAIL),
@@ -175,13 +191,17 @@ test('the detail page is seven short sections in the owner-ordered sequence', ()
   assert.match(DETAIL, /VerificationBadge/);
 });
 
-test('card and detail estimate honestly instead of a bare placeholder', () => {
-  // The old placeholder assignments are gone from both surfaces (the phrase
-  // may still appear inside a cleanup regex, never as rendered text).
+test('card and detail stay stated-only and estimate honestly', () => {
+  // Owner redesign (2026-12-16): education / experience / language show
+  // exactly what the source stated, or the honest "not stated" string —
+  // never a sibling-derived "usually" softening. Salary estimates stay
+  // allowed only when labelled আনুমানিক / Estimated.
   for (const source of [CARD, DETAIL]) {
     assert.equal(source.includes("'উল্লেখ নেই —'"), false);
     assert.equal(source.includes('তথ্য দেওয়া হয়নি'), false);
-    assert.equal(source.includes('NOT_STATED'), false);
+    assert.equal(source.includes('typicalEducationText'), false);
+    assert.equal(source.includes('typicalExperienceText'), false);
+    assert.match(source, /notSpecified/, 'unstated fields use the honest not-stated string');
   }
   // Missing salary → labelled estimate from sibling jobs; missing deadline →
   // the open/apply-soon line; estimates are always marked আনুমানিক/Estimated.

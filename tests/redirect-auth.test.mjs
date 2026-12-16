@@ -161,7 +161,10 @@ test('a successful redirect is not overwritten by an initial signed-out state', 
   assert.match(welcome, /if \(outcome\.user\) currentUser = outcome\.user/);
   assert.match(welcome, /if \(user\) currentUser = user/);
   assert.match(header, /if \(user\) render\(user\)/);
-  assert.equal(/render\(null\)/.test(header), false);
+  // render(null) may appear only after an explicit header sign-out, never as
+  // the initial/timeout state that could clobber a redirect success.
+  assert.match(header, /data-auth-signout-header[\s\S]*?render\(null\)/);
+  assert.equal(/currentUserWithTimeout\(\)\.then\(\(user\) => \{\s*\n\s*if \(user\) render\(user\);/.test(header), true);
   assert.match(profile, /if \(outcome\.user\) render\(outcome\.user\)/);
 });
 

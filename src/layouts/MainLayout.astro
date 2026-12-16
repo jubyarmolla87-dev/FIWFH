@@ -8,6 +8,8 @@ import { t } from '../i18n/ui';
 import { loadSite } from '../utils/content';
 import { buildBreadcrumbList } from '../utils/breadcrumbs.ts';
 import Header from '../components/Header.astro';
+import RunningStrip from '../components/RunningStrip.astro';
+import BottomNav from '../components/BottomNav.astro';
 import LanguageMenuDrawer from '../components/LanguageMenuDrawer.astro';
 import Footer from '../components/Footer.astro';
 import PreviewNotice from '../components/PreviewNotice.astro';
@@ -167,6 +169,8 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
         the shared auth error state; never contains account data. */}
     <div class="auth-banner" data-auth-banner role="alert" hidden></div>
     <PreviewNotice lang={lang} />
+    {/* Owner-approved running strip: above the header, on every page. */}
+    <RunningStrip lang={lang} />
     <Header lang={lang} path={path} />
     {/* Outside `.site-header` on purpose: its backdrop-filter would clip a
         fixed-position drawer to the header box. */}
@@ -175,6 +179,9 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
       <slot />
     </main>
     <Footer lang={lang} path={path} />
+    <BottomNav lang={lang} path={path} />
+    {/* Rendered but never auto-opened (owner redesign): closed on load,
+        opens only on an explicit sign-in click. */}
     <WelcomeModal lang={lang} page={path} />
     <script>
       import '../scripts/theme-toggle.ts';

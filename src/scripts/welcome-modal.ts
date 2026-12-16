@@ -126,17 +126,14 @@ if (dialog && typeof dialog.showModal === 'function') {
     if (dialog.open) dialog.close();
   };
 
+  // Owner-approved redesign: the welcome dialog NEVER auto-opens on page
+  // load. It opens only on an explicit click ([data-welcome-open] /
+  // [data-auth-profile]) via open(true) below. `decide` therefore never
+  // schedules a timer; it only records that the automatic path is closed.
   const decide = () => {
     if (!authResolved || decided) return;
-    if (eligible()) {
-      openTimer = window.setTimeout(() => {
-        openTimer = null;
-        open();
-      }, 400);
-    } else {
-      decided = true;
-      cancelScheduledOpen();
-    }
+    decided = true;
+    cancelScheduledOpen();
   };
 
   const boot = async () => {

@@ -15,7 +15,7 @@
  */
 import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
-import { t, navLabel } from '../i18n/ui';
+import { t, navLabel, type UIKey } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { COUNTRIES } from '../data/countries';
 import { SECTORS } from '../data/sectors';
@@ -45,6 +45,11 @@ const policyLinks = [
   { key: 'nav.report', href: 'report' },
   { key: 'nav.help', href: 'help' },
   { key: 'nav.contact', href: 'contact' },
+  { key: 'home.featScholarships', href: 'scholarships' },
+  { key: 'home.featMatching', href: 'career-matching' },
+  { key: 'home.featAlert', href: 'alerts' },
+  { label: lang === 'en' ? 'Support' : 'সাপোর্ট', href: 'support' },
+  { label: lang === 'en' ? 'Feedback' : 'মতামত দিন', href: 'feedback' },
 ] as const;
 
 const legalLinks = [
@@ -146,11 +151,22 @@ const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item
       <div>
         <h2>{navLabel(lang, 'footer.policies')}</h2>
         <ul class="footer-list">
-          {policyLinks.map((l) => <li><a href={localePath(lang, l.href)}>{t(lang, l.key)}</a></li>)}
+          {policyLinks.map((l) => (
+            <li>
+              <a href={localePath(lang, l.href)}>
+                {'key' in l && l.key ? t(lang, l.key as UIKey) : (l as { label: string }).label}
+              </a>
+            </li>
+          ))}
           {legalLinks.map((l) => <li><a href={localePath(lang, l.href)}>{l.label}</a></li>)}
         </ul>
       </div>
     </div>
+
+    <p class="footer-warning" role="note">
+      <strong>{t(lang, 'footer.noAgency')}</strong>{' '}
+      {t(lang, 'footer.noDalal')}
+    </p>
 
     <div class="footer-bottom">
       <p>{new Date().getFullYear()} · {SITE.brand} — {t(lang, 'footer.rights')}</p>

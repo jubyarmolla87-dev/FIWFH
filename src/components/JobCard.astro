@@ -3,40 +3,39 @@ import type { Lang } from '../data/site';
 import { getCountry } from '../data/countries';
 import { t, daysLeftLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
-import { formatDate, daysLeft } from '../utils/dates';
-import { formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote, hasPublishedSalaryEvidence } from '../utils/salary';
+import { formatDate, daysLeft, dateInZone } from '../utils/dates';
+import { formatSalary, formatMonthlyBdt, hoursPerWeekFromContractNote, hasPublishedSalaryEvidence, monthlyBdtFigures } from '../utils/salary';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 import type { JobRecord } from '../utils/jobs';
 import { normalize } from '../utils/search';
-import { languageSearchText, sortedLanguages } from '../utils/languages';
+import { languageSearchText, sortedLanguages, languageChipText } from '../utils/languages';
 import { getSector } from '../data/sectors';
 import { flagSrc } from '../data/images';
-import { salaryEstimateText, typicalEducationText, typicalExperienceText, cleanStatedText, type JobEstimates } from '../utils/estimates';
+import { salaryEstimateText, cleanStatedText, type JobEstimates } from '../utils/estimates';
+import VerificationBadge from './VerificationBadge.astro';
 
 interface Props {
   job: JobRecord;
   lang: Lang;
-  /** Sibling-derived typical values for fields this job does not state. */
   estimates?: JobEstimates;
 }
 const { job, lang, estimates } = Astro.props;
 const d = job.data;
 
-/* Card redesign for the least-committed reader on a phone: flag + country,
-   the job title, salary, the exact education and experience asked for, and
-   the deadline — nothing else. Search/filter data attributes are unchanged,
-   so listing filters keep working exactly as before. */
+/* Owner redesign: title once, employer name, verification badge, flag image,
+   salary (original + labelled approximate BDT), then education / experience /
+   language in one row each — exactly what the source stated, or
+   "বিজ্ঞপ্তিতে উল্লেখ নেই" / "Not stated". Nothing softened with sibling
+   estimates. A visible Save label and WhatsApp/Facebook share sit on the
+   card; the whole card (via the stretched title link) opens the detail. */
 const country = getCountry(d.country);
 const sector = getSector(d.sector);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
 const sectorName = sector ? (lang === 'en' ? sector.nameEn : sector.nameBn) : d.sector;
 const title = lang === 'en' ? d.title.en : d.title.bn;
+const NOT_STATED = t(lang, 'common.notSpecified');
 const OPEN_TEXT = lang === 'en' ? 'Open — apply soon' : 'খোলা আছে — তাড়াতাড়ি আবেদন করো';
 const SALARY_FALLBACK = lang === 'en' ? 'See source for salary' : 'বেতন সোর্সে দেখুন';
-const EMPTY_ESTIMATES: JobEstimates = {
-  bdtByCountrySector: new Map(), salaryByCountrySector: new Map(), salaryByCountry: new Map(),
-  educationBySector: new Map(), experienceLevelBySector: new Map(),
-};
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
 const bdt = salary ? formatMonthlyBdt(d, lang, hoursPerWeekFromContractNote(d.contractNote)) : null;
@@ -44,33 +43,46 @@ const salaryEstimate = !salary && estimates ? salaryEstimateText(job, estimates,
 const left = d.deadline ? daysLeft(d.deadline, d.deadlineTimezone || OPERATIONAL_TIMEZONE) : null;
 const langs = sortedLanguages(d.languages);
 
+const levelLabel: Record<string, string> = {
+  entry: t(lang, 'jobs.expNone'),
+  mid: t(lang, 'filter.mid'),
+  senior: t(lang, 'filter.senior'),
+};
+const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
+const educationText = educationRaw
+  || (d.qualificationLevel ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1]) : '')
+  || NOT_STATED;
+const experienceRaw = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
+const experienceText = experienceRaw
+  || (d.experienceLevel ? levelLabel[d.experienceLevel] ?? NOT_STATED : NOT_STATED);
+const languageRowText = d.languageRequirement
+  ? (lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn)
+  : langs.length > 0
+    ? langs.map((l) => languageChipText(l, lang)).join(', ')
+    : NOT_STATED;
+
+// "New" = published within the last 14 days (real record date, build-time).
+const today = dateInZone(OPERATIONAL_TIMEZONE);
+const ageDays = Math.round((Date.parse(today) - Date.parse(d.publishedAt)) / 86400000);
+const isNew = Number.isFinite(ageDays) && ageDays >= 0 && ageDays <= 14;
+const noExperience = d.experienceLevel === 'entry'
+  || /no experience|not required|experience not needed|fresh(er|s)?\b|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(লাগবে না|দরকার নেই)|নতুনদের জন্য/i.test(experienceRaw);
+
+const salarySortFigures = salary ? monthlyBdtFigures(d, hoursPerWeekFromContractNote(d.contractNote)) : null;
+const salarySortValue = salarySortFigures?.max ?? salarySortFigures?.min ?? null;
+
 const searchBlob = normalize(
   [
-    d.title.bn,
-    d.title.en,
-    d.employerName,
-    countryName,
-    country?.nameEn ?? '',
-    sectorName,
-    sector?.nameEn ?? '',
-    d.occupation.bn,
-    d.occupation.en,
-    d.city?.bn ?? '',
-    d.city?.en ?? '',
-    languageSearchText(d.languages),
-    ...d.skills.flatMap((s) => [s.bn, s.en]),
-    d.summary.bn,
-    d.summary.en,
-    ...d.documents.flatMap((doc) => [doc.bn, doc.en]),
-    ...d.searchAliases,
+    d.title.bn, d.title.en, d.employerName, countryName, country?.nameEn ?? '',
+    sectorName, sector?.nameEn ?? '', d.occupation.bn, d.occupation.en,
+    d.city?.bn ?? '', d.city?.en ?? '', languageSearchText(d.languages),
+    ...d.skills.flatMap((s) => [s.bn, s.en]), d.summary.bn, d.summary.en,
+    ...d.documents.flatMap((doc) => [doc.bn, doc.en]), ...d.searchAliases,
   ].join(' '),
 );
 
 const jobUrl = localePath(lang, `jobs/${job.id}`);
-const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
-const educationText = educationRaw || typicalEducationText(job, estimates ?? EMPTY_ESTIMATES, lang);
-const experienceRaw = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
-const experienceText = experienceRaw || typicalExperienceText(job, estimates ?? EMPTY_ESTIMATES, lang);
+const shareText = encodeURIComponent(`${title} — ${countryName}`);
 ---
 
 <article
@@ -86,75 +98,52 @@ const experienceText = experienceRaw || typicalExperienceText(job, estimates ?? 
   data-published={d.publishedAt}
   data-updated={d.lastUpdatedAt ?? d.publishedAt}
   data-experience={d.experienceLevel ?? ''}
+  data-noexp={noExperience ? '1' : '0'}
+  data-salary={salarySortValue ?? ''}
 >
   <div class="jc-top">
     <span class="jc-country">
       {country && (
-        <img
-          class="job-flag jc-flag"
-          src={flagSrc(country.code)}
-          alt=""
-          width="24"
-          height="18"
-          loading="lazy"
-          decoding="async"
-        />
+        <img class="job-flag jc-flag" src={flagSrc(country.code)} alt="" width="24" height="18" loading="lazy" decoding="async" />
       )}
       <strong>{countryName}</strong>
     </span>
-    <span class="jc-actions">
-      {d.demo && <span class="badge badge-demo">DEMO</span>}
-      <button class="jc-icon-btn" type="button" data-save-job={job.id} aria-pressed="false" aria-label={t(lang, 'user.save')}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M6.5 3.5h11V21L12 16.8 6.5 21v-17.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-        </svg>
-        <span class="visually-hidden">{t(lang, 'user.save')}</span>
-      </button>
-      <button class="jc-icon-btn" type="button" data-favorite-job={job.id} aria-pressed="false" aria-label={t(lang, 'user.favorite')}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 7 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7 21 9.6c0 3.7-3 6.9-9 10.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-        </svg>
-        <span class="visually-hidden">{t(lang, 'user.favorite')}</span>
-      </button>
+    <span class="jc-badges">
+      {isNew && !d.demo && <span class="jc-new-badge">{t(lang, 'job.newBadge')}</span>}
+      {d.demo ? <span class="badge badge-demo">DEMO</span> : <VerificationBadge level={d.verification} lang={lang} />}
     </span>
   </div>
 
   <h3 class="jc-title">
     <a href={jobUrl}>{title}</a>
-    {lang === 'bn' && d.title.en !== d.title.bn && <span class="jc-title-en">{d.title.en}</span>}
   </h3>
+  <p class="jc-employer">{d.employerName}</p>
 
   <dl class="jc-rows">
     <div class="jc-row">
-      <dt>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" stroke="currentColor" stroke-width="1.8" /><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.8" /><path d="M6 9.5h.01M18 14.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
-        {t(lang, 'job.coreSalary')}
-      </dt>
+      <dt>{t(lang, 'job.coreSalary')}</dt>
       <dd>
         {salary ? <><strong class="jc-salary-pill">{salary}</strong>{bdt && <span class="jc-bdt">{bdt}</span>}</>
-          : salaryEstimate ? <strong class="jc-salary-pill jc-estimate-pill">{salaryEstimate}</strong>
+          : salaryEstimate ? <><strong class="jc-salary-pill jc-estimate-pill">{salaryEstimate}</strong></>
           : SALARY_FALLBACK}
       </dd>
     </div>
-    <div class="jc-row">
-      <dt>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" stroke="currentColor" stroke-width="1.8" /></svg>
-        {t(lang, 'job.education')}
-      </dt>
-      <dd class="jc-clamp">{educationText}</dd>
+    <div class="jc-row jc-req-row">
+      <div class="jc-req">
+        <dt>{t(lang, 'job.education')}</dt>
+        <dd>{educationText}</dd>
+      </div>
+      <div class="jc-req">
+        <dt>{t(lang, 'job.experience')}</dt>
+        <dd>{experienceText}</dd>
+      </div>
+      <div class="jc-req">
+        <dt>{t(lang, 'job.language')}</dt>
+        <dd>{languageRowText}</dd>
+      </div>
     </div>
     <div class="jc-row">
-      <dt>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2" stroke="currentColor" stroke-width="1.8" /><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18" stroke="currentColor" stroke-width="1.8" /></svg>
-        {t(lang, 'job.experience')}
-      </dt>
-      <dd class="jc-clamp">{experienceText}</dd>
-    </div>
-    <div class="jc-row">
-      <dt>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" /><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-        {t(lang, 'job.deadline')}
-      </dt>
+      <dt>{t(lang, 'job.deadline')}</dt>
       <dd>
         {d.deadline
           ? <><strong class={left !== null && left >= 0 && left <= 7 ? 'jc-deadline-pill is-urgent' : 'jc-deadline-pill'}>{formatDate(d.deadline, lang)}</strong>{left !== null && left >= 0 && <span class="jc-bdt">{left === 0 ? (lang === 'en' ? 'Last day today' : 'আজই শেষ দিন') : daysLeftLabel(lang, left)}</span>}</>
@@ -162,15 +151,42 @@ const experienceText = experienceRaw || typicalExperienceText(job, estimates ?? 
       </dd>
     </div>
   </dl>
+
+  <div class="jc-actions">
+    <button class="jc-save-btn" type="button" data-save-job={job.id} aria-pressed="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6.5 3.5h11V21L12 16.8 6.5 21v-17.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+      <span>{t(lang, 'user.save')}</span>
+    </button>
+    <a
+      class="jc-share-btn"
+      href={`https://wa.me/?text=${shareText}%20${encodeURIComponent(jobUrl)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t(lang, 'job.shareWa')}
+    >
+      WhatsApp
+    </a>
+    <a
+      class="jc-share-btn"
+      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(jobUrl)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t(lang, 'job.shareFb')}
+    >
+      Facebook
+    </a>
+  </div>
 </article>
 
 <style>
   .jc-card {
     --jc-tint: #eff6ff;
+    position: relative;
     padding: 16px; border-radius: 20px; border: 1px solid var(--line);
     background: linear-gradient(180deg, var(--jc-tint), var(--surface) 58%);
     box-shadow: 0 12px 28px -20px rgba(8, 43, 80, 0.45);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
   .jc-region-middle-east { --jc-tint: #e6f7f0; }
   .jc-region-europe { --jc-tint: #eff6ff; }
@@ -180,40 +196,41 @@ const experienceText = experienceRaw || typicalExperienceText(job, estimates ?? 
   .jc-region-africa { --jc-tint: #fefce8; }
   .jc-region-latin-america { --jc-tint: #fdf2f8; }
   .jc-region-remote { --jc-tint: #f8fafc; }
-  @media (hover: hover) {
-    .jc-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -18px rgba(8, 43, 80, 0.45); }
-  }
-  .jc-card:active { transform: scale(0.99); }
-  .jc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .jc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .jc-country {
-    display: inline-flex; align-items: center; gap: 9px; font-size: 1.22rem;
+    display: inline-flex; align-items: center; gap: 9px; font-size: 1.15rem;
     background: linear-gradient(90deg, var(--jc-tint), rgba(255, 255, 255, 0.65));
     padding: 6px 14px 6px 8px; border-radius: 999px;
   }
   .jc-flag { width: 34px; height: 25px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(8, 43, 80, 0.25); }
-  .jc-actions { display: inline-flex; align-items: center; gap: 6px; }
-  .jc-icon-btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; border-radius: 10px;
-    border: 1px solid var(--line); background: var(--surface); color: var(--d2-blue-700, var(--ink));
-    cursor: pointer;
+  .jc-badges { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .jc-new-badge {
+    display: inline-flex; align-items: center;
+    padding: 3px 12px; border-radius: 999px;
+    background: #dc2626; color: #ffffff;
+    font-size: 0.8rem; font-weight: 800;
   }
-  .jc-icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .jc-title { margin: 8px 0 4px; font-size: 1.3rem; line-height: 1.35; }
-  .jc-title-en { display: block; font-size: 0.95rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
-  .jc-title a { text-decoration: none; }
+  .jc-title { margin: 10px 0 2px; font-size: 1.3rem; line-height: 1.35; }
+  .jc-title a { text-decoration: none; color: var(--ink); }
+  /* Stretched link: the whole card opens the detail page; the action row
+     sits above it (position + z-index) so its buttons stay clickable. */
+  .jc-title a::after { content: ""; position: absolute; inset: 0; }
+  .jc-employer { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; color: var(--muted-strong); }
   .jc-rows { margin: 6px 0 0; display: flex; flex-direction: column; }
   .jc-row {
     display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px;
     padding: 9px 0; border-top: 1px solid var(--line); align-items: baseline;
   }
-  .jc-row dt {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 0.95rem; font-weight: 700; color: var(--muted-strong, var(--muted));
-  }
-  .jc-row dt svg { flex: none; color: var(--d2-blue); }
+  .jc-row dt { font-size: 0.95rem; font-weight: 800; color: var(--muted-strong, var(--muted)); }
   .jc-row dd { margin: 0; font-size: 1.05rem; line-height: 1.55; overflow-wrap: anywhere; }
-  .jc-bdt { display: block; font-size: 0.95rem; color: var(--d2-teal, var(--muted)); font-weight: 600; }
+  /* Education / experience / language: one row, three stated values. */
+  .jc-req-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .jc-req dt { margin-bottom: 3px; }
+  .jc-req dd { font-size: 0.98rem; }
+  @media (max-width: 560px) {
+    .jc-req-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+  .jc-bdt { display: block; font-size: 0.95rem; color: var(--d2-teal, var(--muted)); font-weight: 700; margin-top: 3px; }
   .jc-salary-pill {
     display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px;
     background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-weight: 800;
@@ -228,16 +245,23 @@ const experienceText = experienceRaw || typicalExperienceText(job, estimates ?? 
     display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px;
     background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #9a3412; font-weight: 800;
   }
-  .jc-icon-btn { transition: background-color 0.15s ease, transform 0.15s ease; }
-  @media (hover: hover) { .jc-icon-btn:hover { background: var(--d2-blue-50); } }
-  .jc-icon-btn:active { transform: scale(0.92); }
-  .jc-title a { transition: color 0.15s ease; }
-  @media (hover: hover) { .jc-title a:hover { color: var(--d2-blue-700, var(--d2-blue)); } }
-  @media (prefers-reduced-motion: reduce) {
-    .jc-card, .jc-icon-btn, .jc-title a { transition: none; }
-    .jc-card:hover, .jc-card:active { transform: none; }
+  .jc-actions {
+    position: relative; z-index: 2;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px;
   }
-  .jc-clamp {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  .jc-save-btn,
+  .jc-share-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--d2-blue-700, var(--ink));
+    font: inherit; font-size: 0.98rem; font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
   }
+  .jc-save-btn[aria-pressed="true"] { background: var(--d2-blue); color: #ffffff; border-color: var(--d2-blue); }
 </style>

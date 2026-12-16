@@ -5,19 +5,24 @@
  * the label. One shared listener per page updates the desktop and mobile entries
  * on sign-in/sign-out, and is removed on pagehide to avoid duplicate listeners.
  */
-import { currentUserWithTimeout, pageStrings, subscribeAuth } from '../lib/account-session.ts';
+import { authController, currentUserWithTimeout, pageStrings, subscribeAuth } from '../lib/account-session.ts';
 import type { AuthProfile } from '../lib/auth-client.ts';
 
 const strings = pageStrings();
 const links = Array.from(
   document.querySelectorAll<HTMLAnchorElement>('[data-auth-profile]'),
 );
-if (links.length) {
+// New simplified header: its profile dropdown groups follow the same state.
+const signedOutGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-auth-signed-out]'));
+const signedInGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-auth-signed-in]'));
+if (links.length || signedOutGroups.length || signedInGroups.length) {
   const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-auth-profile-label]'));
   const avatarSlots = Array.from(document.querySelectorAll<HTMLElement>('[data-auth-avatar-slot]'));
 
   const render = (user: AuthProfile | null) => {
     const signedIn = Boolean(user);
+    for (const group of signedOutGroups) group.hidden = signedIn;
+    for (const group of signedInGroups) group.hidden = !signedIn;
     for (const link of links) {
       link.dataset.state = signedIn ? 'signed-in' : 'signed-out';
       link.setAttribute('aria-label', signedIn
@@ -57,4 +62,21 @@ if (links.length) {
 
   const stop = subscribeAuth(render);
   window.addEventListener('pagehide', () => stop(), { once: true });
+
+  // Header sign-out: same single Firebase controller as every other surface.
+  for (const btn of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-auth-signout-header]'))) {
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        const controller = await authController();
+        await controller?.signOut();
+      } catch {
+        /* state re-renders from the auth listener below */
+      }
+      btn.disabled = false;
+      render(null);
+      const menu = btn.closest<HTMLDetailsElement>('[data-profile-menu]');
+      if (menu) menu.open = false;
+    });
+  }
 }
