@@ -497,6 +497,93 @@
         "united-kingdom-specialist-nurse-band-6-humber-teaching-hull"
       ],
       "approvedAt": "2026-12-16"
+    },
+    {
+      "id": "batch-2026-12-16-0953",
+      "title": "নতুন batch — ১২টি job (১৬ ডিসেম্বর ২০২৬, সকাল ৯:৫৩ check)",
+      "submittedAt": "2026-12-16",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "malaysia-production-worker-cgl-foundry-nibong-tebal",
+        "malaysia-general-worker-era-kinimaju-kota-kinabalu",
+        "malaysia-general-worker-fine-home-design-sungai-buloh",
+        "malaysia-general-worker-fish-water-products-ipoh",
+        "kuwait-busser-alshaya-group",
+        "ireland-senior-healthcare-assistant-virtue-integrated-dublin",
+        "canada-cook-bedford-50881415",
+        "united-states-farmworkers-farmer-mikes-produce-bonita-springs-h2a",
+        "new-zealand-senior-chef-de-partie-greymouth",
+        "maldives-kitchen-helper-cook-coffee-shrub-male",
+        "remote-senior-customer-success-enablement-partner-camunda"
+      ],
+      "approvedAt": "2026-12-16"
+    },
+    {
+      "id": "batch-2026-12-17-0953",
+      "title": "batch-2026-12-17-0953 নতুন batch — ১২টি job (১৭ ডিসেম্বর ২০২৬, সকাল ৯:৫৩ check)",
+      "submittedAt": "2026-12-17",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "saudi-arabia-dry-cleaning-attendant-fairmont-riyadh",
+        "uae-washing-attendant-rotana-dubai",
+        "bahrain-commis-2-marriott-manama",
+        "oman-commis-i-marriott-muscat",
+        "malta-steward-maypole-qormi",
+        "denmark-cleaning-kitchen-assistant-mclean-copenhagen",
+        "germany-helper-geriatric-care-domicil-berlin",
+        "united-kingdom-community-mental-health-nurse-somerset",
+        "canada-food-counter-attendant-cbh-banff-50905884",
+        "united-states-landscape-laborer-united-land-services-fort-pierce-h2b",
+        "australia-chef-indian-cuisine-southall-hampton",
+        "remote-detection-response-lead-supabase"
+      ],
+      "approvedAt": "2026-12-17"
+    },
+    {
+      "id": "batch-2026-12-16-1753",
+      "title": "নতুন batch — ১২টি job (১৬ ডিসেম্বর ২০২৬, বিকেল ৫:৫৩ check)",
+      "submittedAt": "2026-12-17",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "canada-food-counter-attendant-mcdonalds-edmonton-50921540",
+        "canada-kitchen-helper-dosa-curry-regina",
+        "united-states-room-attendants-omni-atlanta-h2b",
+        "oman-laundry-attendant-marriott",
+        "oman-pool-attendant-marriott-muscat",
+        "bahrain-bell-attendant-global-corporation-manama",
+        "bahrain-waiter-rotana-manama",
+        "croatia-waiter-valamar",
+        "japan-ssw-meat-food-manufacturing-mintoku-hatsukaichi",
+        "malaysia-general-worker-everyday-food-beverage-johor-bahru",
+        "united-kingdom-newly-qualified-nurse-north-staffordshire-stoke",
+        "remote-senior-technical-customer-success-manager-material-security"
+      ],
+      "approvedAt": "2026-12-17"
+    },
+    {
+      "id": "batch-2026-12-17-0153",
+      "title": "batch-2026-12-17-0153 নতুন batch — ১২টি job (১৭ ডিসেম্বর ২০২৬, রাত ১:৫৩ check)",
+      "submittedAt": "2026-12-17",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "saudi-arabia-guestroom-attendant-four-seasons-amaala",
+        "qatar-mini-bar-attendant-raffles-fairmont-doha",
+        "uae-housekeeping-attendant-fairmont-dubai",
+        "maldives-mini-bar-waiter-meeru",
+        "malta-kitchen-helper-vella-kenneth-imgarr",
+        "united-kingdom-registered-nurse-barchester-cheltenham",
+        "germany-cook-hotel-an-der-therme-bad-sulza",
+        "finland-health-facility-cleaner-siskon-helsinki",
+        "denmark-housekeeper-motel-one-copenhagen",
+        "canada-kitchen-helper-whitehorse-50891713",
+        "united-states-landscapers-ground-care-north-andover-h2b",
+        "remote-talent-operations-coordinator-supabase"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }
