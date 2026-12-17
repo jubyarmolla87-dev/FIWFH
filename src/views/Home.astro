@@ -246,9 +246,11 @@ const features = [
   /* Hero artwork: the owner-supplied globe picture. Decorative only:
      the wrapper is aria-hidden and the img has an empty alt. The ground
      is always white, so the headline and search render immediately even
-     while the WebP loads or if it fails. Phone: a short band above the
-     copy (no overlap possible). Laptop: the picture fills the stage
-     behind the copy, with a white scrim on the left for legibility. */
+     while the WebP loads or if it fails. The picture is always shown
+     whole (object-fit: contain, right-aligned) so the full globe and
+     skyline are visible and nothing is cropped. Phone: a band above the
+     copy (no overlap possible). Laptop: the picture sits on the right
+     of the stage behind the copy, with a white scrim on the left. */
   .ch-hero-stage {
     position: relative;
     min-height: 0;
@@ -259,23 +261,24 @@ const features = [
   .ch-hero-media {
     position: relative;
     z-index: 0;
-    height: 88px;
+    height: clamp(150px, 42vw, 240px);
     margin: 0 -14px 2px;
     overflow: hidden;
     pointer-events: none;
+    background: linear-gradient(180deg, #ffffff 0%, #eaf4fc 100%);
   }
   .ch-hero-img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 100% 30%;
-    transform-origin: 80% 40%;
+    object-fit: contain;
+    object-position: 100% 50%;
+    transform-origin: 82% 46%;
   }
   .ch-hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 58%, #ffffff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 78%, rgba(255, 255, 255, 0.45) 92%, #ffffff 100%);
   }
   .ch-hero-copy {
     position: relative;
@@ -288,8 +291,8 @@ const features = [
     .ch-hero-img { animation: ch-globe-drift 26s ease-in-out infinite alternate; }
   }
   @keyframes ch-globe-drift {
-    from { transform: scale(1.01) translate3d(0.4%, 0.4%, 0); }
-    to { transform: scale(1.08) translate3d(-1.4%, -1.2%, 0); }
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
   }
 
   .ch-hero h1 {
@@ -546,12 +549,13 @@ const features = [
     .ch-latest { padding: 26px 28px 4px; }
     .ch-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ch-trust { margin: 26px 28px 8px; }
-    /* The picture fills the stage behind the copy; the white scrim on
-       the left keeps the headline, search and chips readable over it. */
-    .ch-hero-media { position: absolute; inset: 0; height: auto; margin: 0; }
-    .ch-hero-img { object-position: 100% 52%; transform-origin: 82% 46%; }
+    /* The whole picture sits on the right of the stage (contain, never
+       cropped); the white scrim on the left keeps the headline, search
+       and chips readable over the pale sky part of the artwork. */
+    .ch-hero-media { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
+    .ch-hero-img { object-position: 100% 50%; }
     .ch-hero-scrim {
-      background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 30%, rgba(255, 255, 255, 0.5) 54%, rgba(255, 255, 255, 0) 74%);
+      background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 34%, rgba(255, 255, 255, 0.55) 52%, rgba(255, 255, 255, 0) 68%);
     }
   }
 
