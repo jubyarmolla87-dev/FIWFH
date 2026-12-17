@@ -50,10 +50,16 @@ const PAYMENT_METHODS = [
           'We provide a completely free service. If it helps you, you can support us — running the website costs money. This is not a fee for a job, and not a guarantee of getting a job.',
         )}
       </p>
+      <div class="sup-hearts" aria-hidden="true"><span>❤️</span><span>💙</span><span>🧡</span><span>💛</span><span>💚</span></div>
+      <div class="sup-steps">
+        <div><b>1</b><span>🌐 {L('ওয়েবসাইট ফ্রি থাকে','Site stays free')}</span></div>
+        <div><b>2</b><span>💼 {L('আরো যাচাই করা চাকরি','More verified jobs')}</span></div>
+        <div><b>3</b><span>🛡️ {L('দালাল থেকে সতর্কতা','Scam warnings')}</span></div>
+      </div>
     </div>
 
     <section class="panel glass-panel" aria-labelledby="sup-form-title">
-      <h2 id="sup-form-title">{L('আপনার অভিজ্ঞতা বলুন', 'Tell us your experience')}</h2>
+      <h2 id="sup-form-title">💬 {L('আপনার অভিজ্ঞতা বলুন', 'Tell us your experience')}</h2>
       <form
         id="sup-form"
         data-subject-bn="FIWFH সাপোর্ট"
@@ -118,12 +124,12 @@ const PAYMENT_METHODS = [
     </section>
 
     <section class="panel glass-panel sup-pay" aria-labelledby="sup-pay-title">
-      <h2 id="sup-pay-title">{L('টাকা পাঠানোর মাধ্যম', 'How to send money')}</h2>
+      <h2 id="sup-pay-title">📱 {L('টাকা পাঠানোর মাধ্যম', 'How to send money')}</h2>
       <p class="sup-pay-note" role="note">{t(lang, 'support.payNote')}</p>
       <ul class="sup-pay-list">
         {PAYMENT_METHODS.map((m) => (
-          <li class="sup-pay-row">
-            <span class="sup-pay-method">{m.label}</span>
+          <li class={`sup-pay-row sup-${m.id}`}>
+            <span class="sup-pay-method">{m.id==='bkash'?'🩷':'🧡'} {m.label}</span>
             <output class="sup-pay-number" dir="ltr" aria-label={`${m.label}: ${m.number}`}>{m.number}</output>
             <button
               class="btn sup-copy-btn"
@@ -180,6 +186,23 @@ const PAYMENT_METHODS = [
   .fb-field input,.fb-field textarea,.fb-field select{border:1.5px solid #bcd8f2!important;border-radius:14px!important;background:rgba(255,255,255,.92)!important}
   .sup-submit{background:linear-gradient(135deg,#e86a17,#c2410c);color:#fff;border:0;border-radius:16px;padding:14px 30px;font-weight:800;font-size:1.05rem;box-shadow:0 14px 28px rgba(232,106,23,.32);cursor:pointer}
   .sup-pay-row{background:rgba(255,255,255,.8)!important;border:1.5px solid #f5b25e!important;border-radius:18px!important}
+
+  .sup-hearts{display:flex;gap:10px;font-size:26px;margin:14px 0 4px}
+  .sup-hearts span{animation:supFloat 2.6s ease-in-out infinite}
+  .sup-hearts span:nth-child(2){animation-delay:.3s}.sup-hearts span:nth-child(3){animation-delay:.6s}.sup-hearts span:nth-child(4){animation-delay:.9s}.sup-hearts span:nth-child(5){animation-delay:1.2s}
+  @keyframes supFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media(prefers-reduced-motion:reduce){.sup-hearts span{animation:none}}
+  .sup-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .sup-steps div{background:rgba(255,255,255,.78);border:1.5px solid #bcd8f2;border-radius:18px;padding:14px;display:flex;gap:10px;align-items:center;font-weight:700;color:#123a5c;box-shadow:0 10px 24px rgba(29,111,184,.12)}
+  .sup-steps b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#e86a17,#c2410c)}
+  .sup-steps div:nth-child(2) b{background:linear-gradient(135deg,#1d6fb8,#123a5c)}
+  .sup-steps div:nth-child(3) b{background:linear-gradient(135deg,#128a43,#0b6b3a)}
+  @media(max-width:640px){.sup-steps{grid-template-columns:1fr}}
+  .sup-bkash{background:linear-gradient(135deg,#fff0f6,#ffe0ee)!important;border-color:#f3a8c8!important}
+  .sup-nagad{background:linear-gradient(135deg,#fff6e8,#ffe7c7)!important;border-color:#f5b25e!important}
+  .sup-pay-method{font-size:1.1rem}
+  .sup-copy-btn{background:linear-gradient(135deg,#123a5c,#1d6fb8);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
+  .glass-hero{position:relative;overflow:hidden;background:radial-gradient(500px 260px at 90% 0%,rgba(232,106,23,.28),transparent 60%),radial-gradient(600px 300px at 0% 0%,rgba(29,111,184,.26),transparent 60%),linear-gradient(135deg,#fff,#ffeef4 55%,#e8f2fb)}
 </style>
 
 <script define:vars={{ email: SITE.email, lang }}>
