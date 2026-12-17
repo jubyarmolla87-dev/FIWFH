@@ -230,6 +230,14 @@ const features = [
   .ch-hero {
     position: relative;
     overflow: hidden;
+    /* Preview is flush full-bleed: break out of the page container's
+       inset (side margins + top gap + rounded corners) so the hero
+       background runs edge-to-edge directly under the header. */
+    width: 100vw;
+    max-width: none;
+    margin: -16px calc(50% - 50vw) 0;
+    border-radius: 0;
+    box-sizing: border-box;
     background: radial-gradient(circle at 88% -6%, rgba(255,176,32,.55), transparent 42%), radial-gradient(circle at 2% 30%, rgba(125,195,245,.6), transparent 42%), radial-gradient(rgba(29,111,184,.13) 1px, transparent 1.4px), linear-gradient(180deg,#ffffff 0%,#e3f1fd 100%); background-size:auto,auto,19px 19px,auto;
   }
   .ch-announcement {
