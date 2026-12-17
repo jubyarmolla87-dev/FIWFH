@@ -1114,5 +1114,8 @@ export function flagSrc(code: string): string {
   const key = code.toLowerCase();
   if (FLAG_PNG.has(key)) return `/images/flags/${key}.png`;
   if (FLAG_SVG.has(key)) return `/images/flags/${key}.svg`;
+  // Every real ISO country gets its real flag from flagcdn (public domain),
+  // so newly added countries never show the generic mark.
+  if (/^[a-z]{2}$/.test(key)) return `https://flagcdn.com/w80/${key}.png`;
   return '/images/flags/_generic.svg';
 }

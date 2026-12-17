@@ -15,6 +15,8 @@ interface Props {
 const { lang } = Astro.props;
 const { jobs } = await loadSite();
 const title = lang === 'en' ? 'Countries' : 'দেশ';
+// Remote pinned first, then regions by order; inside each region job-count first.
+const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.id === 'remote' ? 1 : a.order - b.order));
 ---
 
 <MainLayout lang={lang} path="countries" title={title}>
@@ -39,14 +41,14 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
         <label for="country-region">{lang === 'en' ? '🌍 Pick a region:' : '🌍 অঞ্চল বেছে নিন:'}</label>
         <select id="country-region">
           <option value="">{lang === 'en' ? 'All regions' : 'সব অঞ্চল'}</option>
-          {REGIONS.map((r) => <option value={r.id}>{lang === 'en' ? r.nameEn : r.nameBn}</option>)}
+          {orderedRegions.map((r) => <option value={r.id}>{lang === 'en' ? r.nameEn : r.nameBn}</option>)}
         </select>
       </div>
       <p id="country-no-result" class="empty-state" hidden>{lang === 'en' ? 'No country found.' : 'কোনো দেশ পাওয়া যায়নি।'}</p>
     </div>
 
     {
-      REGIONS.map((r) => {
+      orderedRegions.map((r) => {
         const list = COUNTRIES.filter((c) => c.region === r.id).sort((a,b)=>jobs.filter(j=>j.data.country===b.id).length-jobs.filter(j=>j.data.country===a.id).length || a.nameEn.localeCompare(b.nameEn));
         return (
           <section class="section section-tight country-region" data-region={r.id}>
@@ -63,7 +65,7 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
                   <a class="region-card country-card" data-search={`${c.nameBn} ${c.nameEn} ${c.code} ${c.aliases.join(' ')}`.toLowerCase()} href={localePath(lang, `countries/${c.slug}`)}>
                     <div class="region-body">
                       <h3>
-                        <img class="job-flag" src={flagSrc(c.code)} alt="" width="24" height="17" loading="lazy" />
+                        {c.id === 'remote' ? <span class="job-flag" aria-hidden="true">🌐</span> : <img class="job-flag" src={flagSrc(c.code)} alt="" width="24" height="17" loading="lazy" />}
                         {lang === 'en' ? c.nameEn : c.nameBn}
                       </h3>
                       <p>{lang === 'en' ? c.descriptionEn : c.descriptionBn}</p>
