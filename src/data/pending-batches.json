@@ -545,57 +545,23 @@
       "id": "batch-2026-12-16-1753",
       "title": "নতুন batch — ১২টি job (১৬ ডিসেম্বর ২০২৬, বিকেল ৫:৫৩ check)",
       "submittedAt": "2026-12-17",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "canada-food-counter-attendant-mcdonalds-edmonton-50921540",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "canada-kitchen-helper-dosa-curry-regina",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-room-attendants-omni-atlanta-h2b",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "oman-laundry-attendant-marriott",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "oman-pool-attendant-marriott-muscat",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "bahrain-bell-attendant-global-corporation-manama",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "bahrain-waiter-rotana-manama",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "croatia-waiter-valamar",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "japan-ssw-meat-food-manufacturing-mintoku-hatsukaichi",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malaysia-general-worker-everyday-food-beverage-johor-bahru",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-kingdom-newly-qualified-nurse-north-staffordshire-stoke",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "remote-senior-technical-customer-success-manager-material-security",
-          "submittedAt": "2026-12-17"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "canada-food-counter-attendant-mcdonalds-edmonton-50921540",
+        "canada-kitchen-helper-dosa-curry-regina",
+        "united-states-room-attendants-omni-atlanta-h2b",
+        "oman-laundry-attendant-marriott",
+        "oman-pool-attendant-marriott-muscat",
+        "bahrain-bell-attendant-global-corporation-manama",
+        "bahrain-waiter-rotana-manama",
+        "croatia-waiter-valamar",
+        "japan-ssw-meat-food-manufacturing-mintoku-hatsukaichi",
+        "malaysia-general-worker-everyday-food-beverage-johor-bahru",
+        "united-kingdom-newly-qualified-nurse-north-staffordshire-stoke",
+        "remote-senior-technical-customer-success-manager-material-security"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }
