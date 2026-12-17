@@ -12,6 +12,7 @@ import { SITE } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { COUNTRIES } from '../data/countries';
 
 interface Props {
   lang: Lang;
@@ -41,8 +42,8 @@ const PAYMENT_METHODS = [
       items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
     />
 
-    <div class="page-head">
-      <h1>{title}</h1>
+    <div class="page-head glass-hero">
+      <h1>❤️ {title}</h1>
       <p class="page-lede">
         {L(
           'আমরা সম্পূর্ণ free service দিই। ভালো লাগলে support করতে পারো — website চালাতে খরচ হয়। এটা job-এর জন্য কোনো টাকা না, job পাওয়ার কোনো guarantee-ও না।',
@@ -51,7 +52,7 @@ const PAYMENT_METHODS = [
       </p>
     </div>
 
-    <section class="panel" aria-labelledby="sup-form-title">
+    <section class="panel glass-panel" aria-labelledby="sup-form-title">
       <h2 id="sup-form-title">{L('আপনার অভিজ্ঞতা বলুন', 'Tell us your experience')}</h2>
       <form
         id="sup-form"
@@ -69,12 +70,24 @@ const PAYMENT_METHODS = [
         data-no-en="No"
       >
         <div class="fb-field">
-          <label for="sup-benefit">{L('আমাদের থেকে কী উপকার পেয়েছো?', 'How did we help you?')}</label>
-          <textarea id="sup-benefit" name="benefit" rows="4" maxlength="4000"></textarea>
+          <label for="sup-benefit">{L('আমাদের থেকে কী উপকার পেয়েছো? — বাছুন', 'How did we help you? — select')}</label>
+          <select id="sup-benefit" name="benefit">
+            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option>{L('চাকরি খুঁজে পেয়েছি','Found a job')}</option>
+            <option>{L('আবেদন করতে পেরেছি','Could apply')}</option>
+            <option>{L('দালালের হাত থেকে বেঁচেছি','Avoided a scam/agent')}</option>
+            <option>{L('নিয়ম/গাইড জেনেছি','Learned rules/guides')}</option>
+            <option>{L('Scholarship-এর খবর পেয়েছি','Found a scholarship')}</option>
+            <option>{L('অন্য উপকার','Other help')}</option>
+          </select>
+          <textarea id="sup-benefit-extra" rows="2" maxlength="1000" placeholder={L('আরো লিখতে চাইলে (ঐচ্ছিক)','More detail (optional)')} style="margin-top:8px"></textarea>
         </div>
         <div class="fb-field">
           <label for="sup-country">{L('কোন দেশে গেছো?', 'Which country did you go to?')}</label>
-          <input id="sup-country" name="country" type="text" maxlength="120" />
+          <select id="sup-country" name="country">
+            <option value="">{L('— বাছুন / এখনো যাইনি —','— Select / not yet —')}</option>
+            {COUNTRIES.map((c)=>(<option value={lang==='en'?c.nameEn:c.nameBn}>{lang==='en'?c.nameEn:c.nameBn}</option>))}
+          </select>
         </div>
         <div class="fb-field">
           <label for="sup-applied">{L('এখান থেকে apply করেছিলে?', 'Did you apply from here?')}</label>
@@ -84,7 +97,15 @@ const PAYMENT_METHODS = [
             <option value="no">{L('না', 'No')}</option>
           </select>
         </div>
-        <button class="btn btn-accent" type="submit">
+        <div class="fb-field">
+          <label for="sup-amount">{L('কত সাপোর্ট করতে চান? (ঐচ্ছিক, সম্পূর্ণ স্বেচ্ছায়)','Support amount (optional, fully voluntary)')}</label>
+          <select id="sup-amount" name="amount">
+            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option>৳50</option><option>৳100</option><option>৳200</option><option>৳500</option><option>৳1000</option>
+            <option>{L('অন্য পরিমাণ','Other amount')}</option>
+          </select>
+        </div>
+        <button class="btn sup-submit" type="submit">❤️ 
           {L('পাঠান', 'Send')}
         </button>
         <p class="muted small" style="margin-top:12px">
@@ -96,7 +117,7 @@ const PAYMENT_METHODS = [
       </form>
     </section>
 
-    <section class="panel sup-pay" aria-labelledby="sup-pay-title">
+    <section class="panel glass-panel sup-pay" aria-labelledby="sup-pay-title">
       <h2 id="sup-pay-title">{L('টাকা পাঠানোর মাধ্যম', 'How to send money')}</h2>
       <p class="sup-pay-note" role="note">{t(lang, 'support.payNote')}</p>
       <ul class="sup-pay-list">
@@ -150,6 +171,15 @@ const PAYMENT_METHODS = [
   }
   .sup-copy-btn { margin-left: auto; min-height: 44px; }
   .sup-copy-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .glass-hero{background:radial-gradient(600px 300px at 85% 0%,rgba(232,106,23,.18),transparent 60%),radial-gradient(700px 340px at 0% 0%,rgba(29,111,184,.20),transparent 60%),linear-gradient(135deg,#fff,#e8f2fb);border:1px solid #bcd8f2;border-radius:24px;padding:26px 22px;margin:14px 0 20px;box-shadow:0 16px 36px rgba(29,111,184,.14)}
+  .glass-hero h1{color:#123a5c;margin:.2em 0}
+  .glass-panel{background:rgba(255,255,255,.72);backdrop-filter:blur(11px) saturate(1.45);border:1.5px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 20px 42px rgba(29,111,184,.16);padding:22px}
+  @media(max-width:640px){.glass-panel{padding:16px}.glass-hero{padding:20px 16px}}
+
+  .fb-field input,.fb-field textarea,.fb-field select{border:1.5px solid #bcd8f2!important;border-radius:14px!important;background:rgba(255,255,255,.92)!important}
+  .sup-submit{background:linear-gradient(135deg,#e86a17,#c2410c);color:#fff;border:0;border-radius:16px;padding:14px 30px;font-weight:800;font-size:1.05rem;box-shadow:0 14px 28px rgba(232,106,23,.32);cursor:pointer}
+  .sup-pay-row{background:rgba(255,255,255,.8)!important;border:1.5px solid #f5b25e!important;border-radius:18px!important}
 </style>
 
 <script define:vars={{ email: SITE.email, lang }}>
@@ -159,8 +189,10 @@ const PAYMENT_METHODS = [
     const benefitEl = document.getElementById('sup-benefit');
     const countryEl = document.getElementById('sup-country');
     const appliedEl = document.getElementById('sup-applied');
-    const benefit = benefitEl instanceof HTMLTextAreaElement ? benefitEl.value.trim() : '';
-    const country = countryEl instanceof HTMLInputElement ? countryEl.value.trim() : '';
+    const benefitSel = benefitEl instanceof HTMLSelectElement ? benefitEl.value.trim() : '';
+    const extraEl = document.getElementById('sup-benefit-extra');
+    const benefit = [benefitSel, extraEl instanceof HTMLTextAreaElement ? extraEl.value.trim() : ''].filter(Boolean).join(' — ');
+    const country = countryEl instanceof HTMLSelectElement ? countryEl.value.trim() : '';
     const applied = appliedEl instanceof HTMLSelectElement ? appliedEl.value : '';
     const bn = lang === 'bn';
     const pick = (bnValue, enValue) => (bn ? bnValue : enValue) ?? '';
@@ -168,6 +200,7 @@ const PAYMENT_METHODS = [
       `${pick(form.dataset.benefitBn, form.dataset.benefitEn)}: ${benefit || '—'}`,
       `${pick(form.dataset.countryBn, form.dataset.countryEn)}: ${country || '—'}`,
       `${pick(form.dataset.appliedBn, form.dataset.appliedEn)}: ${applied === 'yes' ? pick(form.dataset.yesBn, form.dataset.yesEn) : applied === 'no' ? pick(form.dataset.noBn, form.dataset.noEn) : '—'}`,
+      `Support amount: ${document.getElementById('sup-amount')?.value || '—'}`,
     ];
     const subject = pick(form.dataset.subjectBn, form.dataset.subjectEn);
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;

@@ -35,8 +35,8 @@ const title = L('মতামত', 'Feedback');
       items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
     />
 
-    <div class="page-head">
-      <h1>{title}</h1>
+    <div class="page-head glass-hero">
+      <h1>💬 {title}</h1>
       <p class="page-lede">
         {L(
           'আরও কী করলে ভালো হবে? আপনার সত্যিকারের মতামত লিখুন।',
@@ -45,7 +45,7 @@ const title = L('মতামত', 'Feedback');
       </p>
     </div>
 
-    <section class="panel" aria-labelledby="fb-form-title">
+    <section class="panel glass-panel" aria-labelledby="fb-form-title">
       <form
         id="fb-form"
         data-subject-bn="FIWFH মতামত"
@@ -54,14 +54,37 @@ const title = L('মতামত', 'Feedback');
         data-name-en="Name"
       >
         <div class="fb-field">
+          <label for="fb-topic">{L('কোন বিষয়ে মতামত? — বাছুন','Topic — select')}</label>
+          <select id="fb-topic" name="topic" required>
+            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option>{L('🐛 ভুল / সমস্যা পেয়েছি','🐛 Bug / problem')}</option>
+            <option>{L('💼 আরো চাকরি চাই','💼 More jobs')}</option>
+            <option>{L('🌍 নতুন দেশ যোগ করুন','🌍 Add a country')}</option>
+            <option>{L('📖 গাইড চাই','📖 Guide request')}</option>
+            <option>{L('🎨 ডিজাইন নিয়ে মতামত','🎨 Design feedback')}</option>
+            <option>{L('❤️ ভালো লেগেছে','❤️ I like it')}</option>
+            <option>{L('✉️ অন্য বিষয়','✉️ Other')}</option>
+          </select>
+        </div>
+        <div class="fb-field">
+          <label for="fb-rating">{L('ওয়েবসাইট কেমন লাগছে?','How is the website?')}</label>
+          <select id="fb-rating" name="rating">
+            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option>⭐⭐⭐⭐⭐ {L('খুব ভালো','Excellent')}</option>
+            <option>⭐⭐⭐⭐ {L('ভালো','Good')}</option>
+            <option>⭐⭐⭐ {L('মোটামুটি','Okay')}</option>
+            <option>⭐⭐ {L('আরো ভালো করা দরকার','Needs work')}</option>
+          </select>
+        </div>
+        <div class="fb-field">
           <label for="fb-name">{L('আপনার নাম (ঐচ্ছিক)', 'Your name (optional)')}</label>
           <input id="fb-name" name="name" type="text" autocomplete="name" maxlength="120" />
         </div>
         <div class="fb-field">
-          <label for="fb-message">{L('আপনার মতামত', 'Your feedback')}</label>
-          <textarea id="fb-message" name="message" rows="6" required maxlength="4000"></textarea>
+          <label for="fb-message">{L('আরো লিখতে চাইলে (ঐচ্ছিক)', 'More detail (optional)')}</label>
+          <textarea id="fb-message" name="message" rows="4" maxlength="4000"></textarea>
         </div>
-        <button class="btn btn-accent" type="submit">
+        <button class="btn fb-submit" type="submit">💬 
           {L('মতামত পাঠান', 'Send feedback')}
         </button>
         <p class="muted small" style="margin-top:12px">
@@ -91,6 +114,14 @@ const title = L('মতামত', 'Feedback');
   .fb-field select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .fb-field input,
   .fb-field textarea { line-height: 1.65; }
+
+  .glass-hero{background:radial-gradient(600px 300px at 85% 0%,rgba(232,106,23,.18),transparent 60%),radial-gradient(700px 340px at 0% 0%,rgba(29,111,184,.20),transparent 60%),linear-gradient(135deg,#fff,#e8f2fb);border:1px solid #bcd8f2;border-radius:24px;padding:26px 22px;margin:14px 0 20px;box-shadow:0 16px 36px rgba(29,111,184,.14)}
+  .glass-hero h1{color:#123a5c;margin:.2em 0}
+  .glass-panel{background:rgba(255,255,255,.72);backdrop-filter:blur(11px) saturate(1.45);border:1.5px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 20px 42px rgba(29,111,184,.16);padding:22px}
+  @media(max-width:640px){.glass-panel{padding:16px}.glass-hero{padding:20px 16px}}
+
+  .fb-field input,.fb-field textarea,.fb-field select{border:1.5px solid #bcd8f2!important;border-radius:14px!important;background:rgba(255,255,255,.92)!important}
+  .fb-submit{background:linear-gradient(135deg,#123a5c,#1d6fb8);color:#fff;border:0;border-radius:16px;padding:14px 30px;font-weight:800;font-size:1.05rem;box-shadow:0 14px 28px rgba(29,111,184,.32);cursor:pointer}
 </style>
 
 <script define:vars={{ email: SITE.email, lang }}>
@@ -101,10 +132,12 @@ const title = L('মতামত', 'Feedback');
     const messageEl = document.getElementById('fb-message');
     const name = nameEl instanceof HTMLInputElement ? nameEl.value.trim() : '';
     const message = messageEl instanceof HTMLTextAreaElement ? messageEl.value.trim() : '';
-    if (!message) return;
+    const topic = document.getElementById('fb-topic')?.value ?? '';
+    const rating = document.getElementById('fb-rating')?.value ?? '';
+    if (!topic && !message) return;
     const subject = lang === 'bn' ? (form.dataset.subjectBn ?? '') : (form.dataset.subjectEn ?? '');
     const nameLabel = lang === 'bn' ? (form.dataset.nameBn ?? '') : (form.dataset.nameEn ?? '');
-    const body = name ? `${nameLabel}: ${name}\n\n${message}` : message;
+    const body = [`Topic: ${topic||'—'}`, rating?`Rating: ${rating}`:'', name?`${nameLabel}: ${name}`:'', message].filter(Boolean).join('\n\n');
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 </script>

@@ -51,6 +51,7 @@ export interface VisitorProfile {
   /** Free-text skills the visitor typed, comma-separated normalised to keywords. */
   skillKeywords: string[];
   preferredCountries: string[];
+  preferredSectors?: string[];
 }
 
 export type DimStatus = 'aligned' | 'below' | 'not-stated';
@@ -58,6 +59,7 @@ export type DimStatus = 'aligned' | 'below' | 'not-stated';
 export interface JobEvaluation {
   job: MatchJob;
   countryAligned: boolean;
+  sectorAligned: boolean;
   education: DimStatus;
   experience: DimStatus;
   missingLanguages: string[];
@@ -141,11 +143,14 @@ export function evaluateJob(job: MatchJob, profile: VisitorProfile): JobEvaluati
     statedDims += 1;
     if (missingLanguages.length > 0 || weakerLanguages.length > 0) gapDims += 1;
   }
+  const sectorAligned = !profile.preferredSectors?.length || profile.preferredSectors.includes(job.sector);
   if (!countryAligned) gapDims += 1;
+  if (!sectorAligned) gapDims += 1;
 
   return {
     job,
     countryAligned,
+    sectorAligned,
     education,
     experience,
     missingLanguages,

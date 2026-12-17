@@ -43,7 +43,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
       items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]}
     />
 
-    <div class="page-head">
+    <div class="page-head glass-hero">
       <span class="section-kicker">{lang === 'en' ? 'Information' : 'তথ্য'}</span>
       <h1>{title}</h1>
       <p class="page-lede">{description}</p>
@@ -59,8 +59,29 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
     {
       (isContact || isReport) && (
         <section class="section">
-          <div class="panel">
+          <div class="panel glass-panel">
             <h2>{formLabel}</h2>
+            {isContact && (
+              <form id="ct-quick" style="margin-bottom:18px">
+                <div class="ct-field">
+                  <label for="ct-topic">{lang==='en'?'What is it about? — select':'কোন বিষয়ে যোগাযোগ? — বাছুন'}</label>
+                  <select id="ct-topic" required>
+                    <option value="">{lang==='en'?'— Select —':'— বাছুন —'}</option>
+                    <option>{lang==='en'?'💼 Question about a job':'💼 চাকরি নিয়ে প্রশ্ন'}</option>
+                    <option>{lang==='en'?'🚨 Report a scam / fake agent':'🚨 ভুয়া দালাল / প্রতারণা জানাই'}</option>
+                    <option>{lang==='en'?'🐛 Website problem':'🐛 ওয়েবসাইটে সমস্যা'}</option>
+                    <option>{lang==='en'?'❤️ Support':'❤️ সাপোর্ট'}</option>
+                    <option>{lang==='en'?'🤝 Partnership':'🤝 পার্টনারশিপ'}</option>
+                    <option>{lang==='en'?'✉️ Other':'✉️ অন্য বিষয়'}</option>
+                  </select>
+                </div>
+                <div class="ct-field">
+                  <label for="ct-msg">{lang==='en'?'Message (optional)':'বার্তা (ঐচ্ছিক)'}</label>
+                  <textarea id="ct-msg" rows="3" maxlength="2000"></textarea>
+                </div>
+                <button class="btn ct-submit" type="submit">✉️ {lang==='en'?'Send by email':'ইমেইলে পাঠান'}</button>
+              </form>
+            )}
             {formUrl ? (
               <>
                 <p class="small muted">
@@ -104,3 +125,22 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
     }
   </div>
 </MainLayout>
+<style>
+  .glass-hero{background:radial-gradient(600px 300px at 85% 0%,rgba(232,106,23,.18),transparent 60%),radial-gradient(700px 340px at 0% 0%,rgba(29,111,184,.20),transparent 60%),linear-gradient(135deg,#fff,#e8f2fb);border:1px solid #bcd8f2;border-radius:24px;padding:26px 22px;margin:14px 0 20px;box-shadow:0 16px 36px rgba(29,111,184,.14)}
+  .glass-hero h1{color:#123a5c;margin:.2em 0}
+  .glass-panel{background:rgba(255,255,255,.72);backdrop-filter:blur(11px) saturate(1.45);border:1.5px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 20px 42px rgba(29,111,184,.16);padding:22px}
+  @media(max-width:640px){.glass-panel{padding:16px}.glass-hero{padding:20px 16px}}
+
+  .ct-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .ct-field label{font-weight:700}
+  .ct-field select,.ct-field textarea{min-height:52px;padding:10px 12px;border:1.5px solid #bcd8f2;border-radius:14px;background:rgba(255,255,255,.92);font:inherit;font-size:1.05rem}
+  .ct-submit{background:linear-gradient(135deg,#123a5c,#1d6fb8);color:#fff;border:0;border-radius:16px;padding:14px 28px;font-weight:800;box-shadow:0 14px 28px rgba(29,111,184,.32);cursor:pointer}
+</style>
+<script define:vars={{ email: SITE.email }}>
+  document.getElementById('ct-quick')?.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const topic=document.getElementById('ct-topic')?.value||'';
+    const msg=document.getElementById('ct-msg')?.value||'';
+    window.location.href=`mailto:${email}?subject=${encodeURIComponent('FIWFH contact: '+topic)}&body=${encodeURIComponent(msg)}`;
+  });
+</script>

@@ -41,7 +41,7 @@ if (form) {
   function jobCard(ev: JobEvaluation): HTMLElement {
     const { job } = ev;
     const article = document.createElement('article');
-    article.className = 'panel';
+    article.className = 'panel cm-result-card';
 
     const title = document.createElement('h3');
     const link = document.createElement('a');
@@ -108,10 +108,10 @@ if (form) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const education = form.querySelector<HTMLSelectElement>('[data-cm-education]')?.value ?? 'secondary';
-    const yearsRaw = Number(form.querySelector<HTMLInputElement>('[data-cm-years]')?.value ?? 0);
+    const yearsRaw = Number(form.querySelector<HTMLSelectElement>('[data-cm-years]')?.value ?? 0);
     const years = Number.isFinite(yearsRaw) ? Math.min(60, Math.max(0, Math.floor(yearsRaw))) : 0;
     const level = (form.querySelector<HTMLSelectElement>('[data-cm-level]')?.value ?? 'conversational') as VisitorProfile['languages'][number]['level'];
-    const skillsText = form.querySelector<HTMLTextAreaElement>('[data-cm-skills]')?.value ?? '';
+    const skillsText = [form.querySelector<HTMLInputElement>('[data-cm-skills]')?.value ?? '', ...checkedValues('cm-skill')].join(',');
 
     const profile: VisitorProfile = {
       qualificationLevel: (['none', 'secondary', 'vocational', 'degree'].includes(education)
@@ -121,6 +121,7 @@ if (form) {
       languages: checkedValues('cm-language').map((code) => ({ code, level })),
       skillKeywords: normalizeSkillKeywords(skillsText),
       preferredCountries: checkedValues('cm-country'),
+      preferredSectors: checkedValues('cm-sector'),
     };
 
     const result = rankCareerMatches(catalog, profile, lang);

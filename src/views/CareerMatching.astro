@@ -46,6 +46,21 @@ const languageOptions = [...langCounts.entries()]
     return { code, label: meta ? (lang === 'en' ? meta.nameEn : meta.nameBn) : code };
   });
 
+const sectorCounts = new Map<string, number>();
+for (const job of catalog) if (job.sector) sectorCounts.set(job.sector, (sectorCounts.get(job.sector) ?? 0) + 1);
+const sectorOptions = [...sectorCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,14).map(([sector,count])=>({sector,count}));
+const countryCounts = new Map<string, number>();
+for (const job of catalog) countryCounts.set(job.countryId,(countryCounts.get(job.countryId)??0)+1);
+const countryOptions = COUNTRIES.filter(c=>countryCounts.has(c.id)).sort((a,b)=>(countryCounts.get(b.id)??0)-(countryCounts.get(a.id)??0));
+const skillChips = [
+  {v:'ড্রাইভার driver',bn:'🚗 ড্রাইভার',en:'🚗 Driver'},{v:'রান্না cooking chef',bn:'👨‍🍳 রান্না',en:'👨‍🍳 Cooking'},
+  {v:'নার্স nurse care',bn:'🩺 নার্স/যত্ন',en:'🩺 Nurse/Care'},{v:'ফ্যাক্টরি factory',bn:'🏭 ফ্যাক্টরি',en:'🏭 Factory'},
+  {v:'নির্মাণ construction রাজমিস্ত্রি',bn:'🏗️ নির্মাণ',en:'🏗️ Construction'},{v:'ওয়েল্ডিং welding',bn:'🔥 ওয়েল্ডিং',en:'🔥 Welding'},
+  {v:'ইলেকট্রিশিয়ান electrician',bn:'⚡ ইলেকট্রিশিয়ান',en:'⚡ Electrician'},{v:'প্লাম্বার plumber',bn:'🔧 প্লাম্বার',en:'🔧 Plumber'},
+  {v:'পরিষ্কার cleaner cleaning',bn:'🧹 পরিষ্কার',en:'🧹 Cleaning'},{v:'হোটেল hotel hospitality',bn:'🏨 হোটেল',en:'🏨 Hotel'},
+  {v:'কৃষি farm agriculture',bn:'🌾 কৃষি',en:'🌾 Farm'},{v:'কম্পিউটার computer it',bn:'💻 কম্পিউটার/IT',en:'💻 Computer/IT'},
+  {v:'সেলাই sewing garment',bn:'🧵 সেলাই/গার্মেন্টস',en:'🧵 Sewing/Garments'},{v:'গুদাম warehouse logistics',bn:'📦 গুদাম',en:'📦 Warehouse'},
+];
 const levelOptions = [
   { value: 'basic', key: 'language.level.basic' },
   { value: 'conversational', key: 'language.level.conversational' },
@@ -88,14 +103,14 @@ const strings = {
       ]}
     />
 
-    <div class="page-head">
+    <div class="page-head glass-hero">
       <span class="section-kicker">{L('নিজের যোগ্যতা যাচাই', 'Check your fit')}</span>
-      <h1>{t(lang, 'careerMatch.title')}</h1>
+      <h1>🎯 {t(lang, 'careerMatch.title')}</h1>
       <p class="page-lede">{t(lang, 'careerMatch.intro')}</p>
       <p class="muted">{CAREER_MATCH_DISCLAIMER[lang]}</p>
     </div>
 
-    <section class="panel" aria-labelledby="cm-form-title">
+    <section class="panel glass-panel" aria-labelledby="cm-form-title">
       <h2 id="cm-form-title" class="visually-hidden">{t(lang, 'careerMatch.submit')}</h2>
       <form data-career-form novalidate>
         <div class="cm-grid">
@@ -109,7 +124,12 @@ const strings = {
           </div>
           <div>
             <label class="cm-label" for="cm-years">{t(lang, 'careerMatch.years')}</label>
-            <input id="cm-years" class="cm-input" type="number" min="0" max="60" step="1" value="0" data-cm-years inputmode="numeric" />
+            <select id="cm-years" class="cm-input" data-cm-years>
+              <option value="0">{L('অভিজ্ঞতা নেই','No experience')}</option>
+              <option value="1">{L('১ বছরের কম / ১ বছর','Up to 1 year')}</option>
+              <option value="3">{L('২–৪ বছর','2–4 years')}</option>
+              <option value="6">{L('৫ বছর বা বেশি','5+ years')}</option>
+            </select>
           </div>
           <div>
             <label class="cm-label" for="cm-level">{t(lang, 'careerMatch.level')}</label>
@@ -122,10 +142,10 @@ const strings = {
         </div>
 
         <fieldset class="cm-group">
-          <legend>{t(lang, 'careerMatch.languages')}</legend>
-          <div class="cm-options">
+          <legend>🗣️ {t(lang, 'careerMatch.languages')}</legend>
+          <div class="cm-chips">
             {languageOptions.map((o) => (
-              <label class="check-row">
+              <label class="cm-chip">
                 <input type="checkbox" name="cm-language" value={o.code} checked={o.code === 'en'} />
                 <span>{o.label}</span>
               </label>
@@ -133,24 +153,34 @@ const strings = {
           </div>
         </fieldset>
 
-        <div>
-          <label class="cm-label" for="cm-skills">{t(lang, 'careerMatch.skills')}</label>
-          <textarea id="cm-skills" class="cm-input" rows="3" data-cm-skills placeholder={L('যেমন: welding, রাজমিস্ত্রি, রান্না', 'e.g. welding, masonry, cooking')}></textarea>
-        </div>
+        <fieldset class="cm-group">
+          <legend>🛠️ {t(lang, 'careerMatch.skills')} — {L('ট্যাপ করে বাছুন','tap to select')}</legend>
+          <div class="cm-chips">
+            {skillChips.map((o)=>(<label class="cm-chip"><input type="checkbox" name="cm-skill" value={o.v} /><span>{lang==='en'?o.en:o.bn}</span></label>))}
+          </div>
+          <label class="cm-label" for="cm-skills" style="margin-top:12px">{L('আরো কিছু থাকলে লিখুন (ঐচ্ছিক)','Anything else (optional)')}</label>
+          <input id="cm-skills" class="cm-input" type="text" data-cm-skills placeholder={L('যেমন: welding, রাজমিস্ত্রি','e.g. welding, masonry')} />
+        </fieldset>
+        <fieldset class="cm-group">
+          <legend>💼 {L('কোন ধরনের কাজ চান? (ঐচ্ছিক)','Preferred job type (optional)')}</legend>
+          <div class="cm-chips">
+            {sectorOptions.map((o)=>(<label class="cm-chip"><input type="checkbox" name="cm-sector" value={o.sector} /><span>{o.sector} ({o.count})</span></label>))}
+          </div>
+        </fieldset>
 
         <fieldset class="cm-group">
-          <legend>{t(lang, 'careerMatch.countries')}</legend>
-          <div class="cm-options">
-            {COUNTRIES.map((c) => (
-              <label class="check-row">
+          <legend>🌍 {t(lang, 'careerMatch.countries')} — {L('না বাছলে সব দেশ','leave empty for all')}</legend>
+          <div class="cm-chips">
+            {countryOptions.map((c) => (
+              <label class="cm-chip">
                 <input type="checkbox" name="cm-country" value={c.id} />
-                <span>{lang === 'en' ? c.nameEn : c.nameBn}</span>
+                <span>{lang === 'en' ? c.nameEn : c.nameBn} ({countryCounts.get(c.id)})</span>
               </label>
             ))}
           </div>
         </fieldset>
 
-        <button class="btn btn-accent" type="submit">{t(lang, 'careerMatch.submit')}</button>
+        <button class="btn cm-submit" type="submit">🎯 {t(lang, 'careerMatch.submit')}</button>
       </form>
       <noscript><p class="muted">{L('ফল দেখতে JavaScript চালু করুন।', 'Enable JavaScript to see results.')}</p></noscript>
     </section>
@@ -188,4 +218,19 @@ const strings = {
   .cm-group legend { font-weight: 700; padding: 0 6px; }
   .cm-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 14px; max-height: 240px; overflow: auto; }
   .check-row { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+
+  .glass-hero{background:radial-gradient(600px 300px at 85% 0%,rgba(232,106,23,.18),transparent 60%),radial-gradient(700px 340px at 0% 0%,rgba(29,111,184,.20),transparent 60%),linear-gradient(135deg,#fff,#e8f2fb);border:1px solid #bcd8f2;border-radius:24px;padding:26px 22px;margin:14px 0 20px;box-shadow:0 16px 36px rgba(29,111,184,.14)}
+  .glass-hero h1{color:#123a5c;margin:.2em 0}
+  .glass-panel{background:rgba(255,255,255,.72);backdrop-filter:blur(11px) saturate(1.45);border:1.5px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 20px 42px rgba(29,111,184,.16);padding:22px}
+  @media(max-width:640px){.glass-panel{padding:16px}.glass-hero{padding:20px 16px}}
+
+  .cm-input{border:1.5px solid #bcd8f2!important;border-radius:14px!important;background:rgba(255,255,255,.9)!important;min-height:52px!important;font-weight:600}
+  .cm-group{border:1.5px solid #dbe6f0!important;border-radius:18px!important;background:rgba(232,242,251,.45)}
+  .cm-chips{display:flex;flex-wrap:wrap;gap:9px;max-height:none;overflow:visible}
+  .cm-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border:1.5px solid #bcd8f2;border-radius:999px;background:#fff;cursor:pointer;font-weight:600}
+  .cm-chip input{width:18px;height:18px;accent-color:#e86a17}
+  .cm-chip:has(input:checked){background:linear-gradient(135deg,#123a5c,#1d6fb8);color:#fff;border-color:#123a5c;box-shadow:0 8px 18px rgba(29,111,184,.28)}
+  .cm-submit{background:linear-gradient(135deg,#123a5c,#1d6fb8);color:#fff;border:0;border-radius:16px;padding:15px 30px;font-size:1.1rem;font-weight:800;box-shadow:0 14px 28px rgba(29,111,184,.32);cursor:pointer;width:100%}
+  @media(min-width:641px){.cm-submit{width:auto}}
+  [data-career-results] .panel{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1.5px solid #dbe6f0;border-radius:20px;box-shadow:0 14px 30px rgba(29,111,184,.13);margin:12px 0;padding:18px}
 </style>
