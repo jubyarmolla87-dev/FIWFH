@@ -110,9 +110,9 @@ const countryCounts = new Map<string, number>();
 for (const j of officialJobs) countryCounts.set(j.data.country, (countryCounts.get(j.data.country) ?? 0) + 1);
 const popularCountries = COUNTRIES.filter((c) => countryCounts.has(c.id)).sort((a,b)=>(countryCounts.get(b.id)??0)-(countryCounts.get(a.id)??0)).slice(0,8);
 const guidePreview = [
- {icon:'⚠️',title:L('ভুয়া দালাল ও প্রতারণা চেনার ১০ লক্ষণ','10 signs of a fake agent or scam'),text:L('চাকরি বা ভিসার নামে প্রতারণার লক্ষণ এক নজরে।','Spot job and visa scams at a glance.'),href:link('guides/04-scam-signs')},
- {icon:'💰',title:L('বিদেশে যাওয়ার সরকারি খরচ কীভাবে যাচাই করবেন','How to verify official migration costs'),text:L('কোন খরচ সরকারি, কোনটা বাড়তি — চেনার সহজ পদ্ধতি।','Tell official costs from extra charges.'),href:link('guides/01-official-cost-check')},
- {icon:'🏛️',title:L('BOESL দিয়ে আবেদন — সরকারি চ্যানেলে বিদেশ যাওয়া','Apply through BOESL, the government channel'),text:L('সরকারি চ্যানেলে আবেদনের ধাপ, কাগজপত্র আর সতর্কতা।','Steps, documents and warnings for the government route.'),href:link('guides/13-boesl-application')},
+ {icon:'🚨',tone:'red',title:L('ভুয়া দালাল ও প্রতারণা চেনার ১০ লক্ষণ','10 signs of a fake agent or scam'),text:L('চাকরি বা ভিসার নামে প্রতারণার লক্ষণ এক নজরে।','Spot job and visa scams at a glance.'),href:link('guides/04-scam-signs')},
+ {icon:'💰',tone:'orange',title:L('বিদেশে যাওয়ার সরকারি খরচ কীভাবে যাচাই করবেন','How to verify official migration costs'),text:L('কোন খরচ সরকারি, কোনটা বাড়তি — চেনার সহজ পদ্ধতি।','Tell official costs from extra charges.'),href:link('guides/01-official-cost-check')},
+ {icon:'🏛️',tone:'blue',title:L('BOESL দিয়ে আবেদন — সরকারি চ্যানেলে বিদেশ যাওয়া','Apply through BOESL, the government channel'),text:L('সরকারি চ্যানেলে আবেদনের ধাপ, কাগজপত্র আর সতর্কতা।','Steps, documents and warnings for the government route.'),href:link('guides/13-boesl-application')},
 ];
 const faqs=[
  {q:L('চাকরি দেখতে টাকা লাগবে?','Does it cost money to see jobs?'),a:L('না। সব চাকরি দেখা সম্পূর্ণ ফ্রি। আমরা কোনো টাকা নিই না।','No. Seeing every job is completely free. We take no money.')},
@@ -253,7 +253,7 @@ const faqs=[
     <h2 id="ch-guides-title">📖 {L('আবেদনের আগে পড়ুন','Read before you apply')}</h2>
     <p class="ch-section-sub">{L('দালাল, খরচ আর সরকারি নিয়ম — সহজ বাংলায় গাইড।','Guides on agents, costs and official rules in plain language.')}</p>
     <div class="ch-guide-grid">
-      {guidePreview.map((g)=>(<a class="ch-guide-card" href={g.href}><span class="ch-guide-ico" aria-hidden="true">{g.icon}</span><strong>{g.title}</strong><span>{g.text}</span><span class="ch-feature-arrow" aria-hidden="true">→</span></a>))}
+      {guidePreview.map((g)=>(<a class={`ch-guide-card is-${g.tone}`} href={g.href}><span class="ch-guide-head" aria-hidden="true"><span class="ch-guide-ico">{g.icon}</span><span class="ch-guide-dots">✦ ✦ ✦</span></span><span class="ch-guide-pill">{g.icon} {L('গাইড','Guide')}</span><strong>{g.title}</strong><span>{g.text}</span><span class="ch-feature-arrow" aria-hidden="true">→</span></a>))}
     </div>
     <div class="ch-latest-more"><a class="ch-view-all" href={link('guides')}>{L('সব গাইড দেখুন →','See all guides →')}</a></div>
   </section>
@@ -584,8 +584,18 @@ const faqs=[
   .ch-step p { margin:4px 0 0; color:#43586c; line-height:1.5; }
   .ch-warning { margin:12px 0 0; padding:12px 14px; border-radius:14px; background:#fff3e0; border:1.5px solid #f5b25e; color:#7c2d12; font-weight:700; line-height:1.55; }
   .ch-guide-grid { display:grid; grid-template-columns:1fr; gap:10px; }
-  .ch-guide-card { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:16px; border-radius:20px; background:rgba(255,255,255,.68); backdrop-filter:blur(11px) saturate(1.45); border:1.5px solid rgba(255,255,255,.95); box-shadow:0 16px 34px rgba(29,111,184,.14); color:#152a42; text-decoration:none; }
-  .ch-guide-ico { width:46px;height:46px;border-radius:14px;background:#e8f2fb;display:inline-flex;align-items:center;justify-content:center;font-size:21px; }
+  .ch-guide-card { display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:0 0 16px;border-radius:22px;overflow:hidden;background:#fff;border:1.5px solid #e1ecf5;box-shadow:0 16px 34px rgba(18,58,92,.15);color:#152a42;text-decoration:none;transition:transform .18s }
+  .ch-guide-card:hover{transform:translateY(-4px)}
+  .ch-guide-head{align-self:stretch;height:104px;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;color:#fff}
+  .ch-guide-card.is-red .ch-guide-head{background:linear-gradient(120deg,#dc2626,#f97316)}
+  .ch-guide-card.is-orange .ch-guide-head{background:linear-gradient(120deg,#ea580c,#f59e0b)}
+  .ch-guide-card.is-blue .ch-guide-head{background:linear-gradient(120deg,#123a5c,#1d6fb8)}
+  .ch-guide-ico{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+  .ch-guide-dots{font-size:18px;letter-spacing:6px;opacity:.85}
+  .ch-guide-pill{margin:2px 16px 0;font-weight:800;font-size:12.5px;color:#fff;padding:4px 11px;border-radius:999px;background:#1d6fb8}
+  .ch-guide-card.is-red .ch-guide-pill{background:#dc2626}.ch-guide-card.is-orange .ch-guide-pill{background:#ea580c}
+  .ch-guide-card strong,.ch-guide-card>span:nth-child(4){margin:0 16px}
+  .ch-guide-card .ch-feature-arrow{margin-left:16px}
   .ch-guide-card strong { color:#123a5c; line-height:1.35; }
   .ch-guide-card > span:nth-child(3) { color:#43586c; line-height:1.5; font-size:14.9px; }
   .ch-faq { display:grid; gap:9px; margin-top:12px; }
