@@ -76,6 +76,10 @@ const expLabel: Record<string, string> = {
       <span class="jf-num">{num(educationCounts.low)}</span>
     </label>
     <label class="jf-quick jf-pill">
+      <input type="checkbox" name="eligibility" value="bd" data-label={L('বাংলাদেশিরা apply করতে পারবেন / Visa support','Bangladeshis can apply / visa support')} />
+      <span>🇧🇩 {L('বাংলাদেশিরা পারবেন','Bangladeshis can apply')}</span>
+    </label>
+    <label class="jf-pill">
       <input type="checkbox" name="ending" value="7" data-label={L('৭ দিনে শেষ হচ্ছে', 'Ending within 7 days')} />
       <span>{L('৭ দিনে শেষ হচ্ছে', 'Ending within 7 days')}</span>
       <span class="jf-num">{num(endingCounts.week)}</span>

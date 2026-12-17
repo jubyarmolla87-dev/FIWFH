@@ -346,7 +346,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>টাকা দেবেন না। এজেন্সির লাইসেন্স BMET-এ যাচাই করুন। প্রতারণার শিকার হলে আমাদের <a href="/report/">রিপোর্ট</a> পেজে জানান।</p>
 
 <h2>ভিসা পেতে কত খরচ?</h2>
-<p>দেশ ও ভিসার ধরন অনুযায়ী খরচ আলাদা এবং সরকার সময় সময় পরিবর্তন করে। আমরা কোনো অনুমানিত সংখ্যা দিই না। সঠিক তথ্যের জন্য BMET ও সংশ্লিষ্ট দূতাবাসের অফিসিয়াল সোর্স দেখুন।</p>
+<p>দেশ ও ভিসার ধরন অনুযায়ী খরচ আলাদা এবং সরকার সময় সময় পরিবর্তন করে। চাকরিতে বেতন না থাকলে একই দেশ ও কাজের চাকরি থেকে স্পষ্ট 'আনুমানিক' লিখে ধারণা দেওয়া হয়; খরচের সংখ্যা অনুমান করা হয় না। সঠিক তথ্যের জন্য BMET ও সংশ্লিষ্ট দূতাবাসের অফিসিয়াল সোর্স দেখুন।</p>
 
 <h2>আমার তথ্য কি নিরাপদ?</h2>
 <p>আমরা কোনো অ্যাকাউন্ট বা পাসপোর্ট তথ্য সংগ্রহ করি না। বিস্তারিত <a href="/privacy/">প্রাইভেসি নীতি</a>-তে।</p>
@@ -371,7 +371,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>Do not pay. Verify the agency licence with BMET. If you have been targeted, use our <a href="/report/">report</a> page.</p>
 
 <h2>How much does a visa cost?</h2>
-<p>Costs vary by country and visa type and change over time. We do not publish guessed figures. Check BMET and the relevant embassy’s official source.</p>
+<p>Costs vary by country and visa type and change over time. Salary figures not stated in a job are shown only as a clearly labelled estimate from similar published jobs in the same country and sector; costs are never guessed. Check BMET and the relevant embassy’s official source.</p>
 
 <h2>Is my information safe?</h2>
 <p>We do not run accounts or collect passport data. See the <a href="/privacy/">privacy policy</a>.</p>

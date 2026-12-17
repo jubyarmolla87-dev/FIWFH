@@ -366,3 +366,6 @@ body .polish-chip.is-on{background:linear-gradient(120deg,#123a5c,#1d6fb8);color
 body .polish-select-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
 body .polish-select-row label{font-weight:800;color:#123a5c}
 @media(max-width:640px){body .page-head{padding:20px 16px;border-radius:20px}body .panel{padding:16px}body .pref-options{grid-template-columns:1fr 1fr!important}}
+
+/* review: readable secondary text */
+.muted,.small,small{color:#43586c!important;font-size:max(14px,0.92rem)}

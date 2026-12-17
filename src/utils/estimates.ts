@@ -33,6 +33,7 @@ export interface JobEstimates {
 }
 
 const minSamples = 3;
+function quantile(v:number[],q:number){const a=[...v].sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.max(0,Math.round(q*(a.length-1))))];}
 
 /**
  * Strip a leading missing-information prefix some records carry from their
@@ -124,8 +125,8 @@ export function buildJobEstimates(records: JobRecord[]): JobEstimates {
         byGroup.set(groupKey, {
           currency: currency ?? '',
           period: period ?? 'month',
-          min: Math.min(...mins),
-          max: Math.max(...maxs),
+          min: quantile(mins,0.25),
+          max: quantile(maxs,0.75),
           count: mins.length,
         });
       }
@@ -138,7 +139,7 @@ export function buildJobEstimates(records: JobRecord[]): JobEstimates {
   const bdtByCountrySector = new Map<string, { min: number; max: number; count: number }>();
   for (const [key, values] of bdtGroups) {
     if (values.length >= minSamples) {
-      bdtByCountrySector.set(key, { min: Math.min(...values), max: Math.max(...values), count: values.length });
+      bdtByCountrySector.set(key, { min: quantile(values,0.25), max: quantile(values,0.75), count: values.length });
     }
   }
 
@@ -187,12 +188,10 @@ export function salaryEstimateText(job: JobRecord, estimates: JobEstimates, lang
     const r = bdtRangeText({ min: bdt.min, max: bdt.max }, lang);
     const range = r ? (r.lakh ? `${r.text} ${lang === 'bn' ? 'লাখ' : 'lakh'}` : r.text) : '';
     return lang === 'bn'
-      ? `আনুমানিক: ৳${range}/মাস (সোর্সে নির্দিষ্ট নেই)`
-      : `Estimated: ৳${range}/month (not specified in this job)`;
+      ? `আনুমানিক: ৳${range}/মাস (একই দেশ ও কাজের ${bdt.count}টি চাকরির মাঝামাঝি range; এই চাকরিতে নির্দিষ্ট নেই)`
+      : `Estimated: ৳${range}/month (middle range of ${bdt.count} same-country, same-sector jobs; not stated here)`;
   }
-  const group =
-    estimates.salaryByCountrySector.get(key) ??
-    estimates.salaryByCountry.get(d.country);
+  const group = estimates.salaryByCountrySector.get(key); // sector-only: no country-wide range
   if (!group) return null;
   const sym = currencySymbol(group.currency);
   const rangeText = group.min === group.max ? num(group.min, lang) : `${num(group.min, lang)}–${num(group.max, lang)}`;
@@ -203,8 +202,8 @@ export function salaryEstimateText(job: JobRecord, estimates: JobEstimates, lang
     lang,
   );
   const base = lang === 'bn'
-    ? `আনুমানিক: ${amount}/${periodWord} (সোর্সে নির্দিষ্ট নেই)`
-    : `Estimated: ${amount} per ${periodWord} (not specified in this job)`;
+    ? `আনুমানিক: ${amount}/${periodWord} (একই দেশ ও কাজের ${group.count}টি চাকরির মাঝামাঝি range; এই চাকরিতে নির্দিষ্ট নেই)`
+    : `Estimated: ${amount} per ${periodWord} (middle range of ${group.count} same-country, same-sector jobs; not stated here)`;
   return monthlyBdt ? `${base} · ${monthlyBdt}` : base;
 }
 

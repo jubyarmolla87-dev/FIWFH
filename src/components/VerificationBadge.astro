@@ -10,14 +10,17 @@ import { t } from '../i18n/ui';
 
 interface Props {
   level: 'A' | 'B' | 'C';
+  sourceKind?: string;
   lang: Lang;
   /** Kept for compatibility: the pill always shows its short label. */
   withLabel?: boolean;
 }
-const { level, lang } = Astro.props;
+const { level, lang, sourceKind } = Astro.props;
 const label =
-  level === 'A'
-    ? (lang === 'en' ? '✓ Verified on an official source' : '✓ সরকারি সোর্সে যাচাই করা')
+  level === 'A' && sourceKind === 'government'
+    ? (lang === 'en' ? '✓ Verified on a government source' : '✓ সরকারি সোর্সে যাচাই করা')
+    : level === 'A'
+      ? (lang === 'en' ? '✓ Verified on the original source' : '✓ মূল সোর্সে যাচাই করা')
     : level === 'B'
       ? (lang === 'en' ? '✓ Verified on a trusted source' : '✓ নির্ভরযোগ্য সোর্সে যাচাই করা')
       : (lang === 'en' ? '✓ Verified' : '✓ যাচাই করা');

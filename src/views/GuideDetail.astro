@@ -60,7 +60,7 @@ const crumbs = [
     <span class="gd-hero-icon" aria-hidden="true">{slugIcon}</span>
     <div><span class="gd-kicker">{lang==='en'?'Easy guide':'সহজ গাইড'}</span>
     <p class="gd-summary">{description}</p>
-    <div class="gd-meta"><span>⏱️ {readTime}</span><span>✅ {lang==='en'?'Checked':'যাচাই করা'}</span><span>🆓 {lang==='en'?'Free':'সম্পূর্ণ ফ্রি'}</span></div></div>
+    <div class="gd-meta"><span>⏱️ {readTime}</span><span>✅ {lang==='en'?'Checked':'যাচাই করা'}</span><span>🆓 {lang==='en'?'Free':'সম্পূর্ণ ফ্রি'}</span><span>✍️ FIWFH</span><span>📅 {d.updatedAt}</span>{d.sources?.length>0 && <span>🔗 {d.sources.length} {lang==='en'?'sources below':'টি সোর্স নিচে'}</span>}</div></div>
   </div>
   {
     showLanguageNotice && (

@@ -3,6 +3,10 @@ import AccountPageShell from '../components/AccountPageShell.astro';
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { COUNTRIES } from '../data/countries';
+import { loadSite } from '../utils/content';
+const { jobs } = await loadSite();
+const jobCountries = new Set(jobs.map((j:any)=>j.data.country));
+const ALERT_COUNTRIES = COUNTRIES.filter((c:any)=>jobCountries.has(c.id));
 import { SECTORS } from '../data/sectors';
 import { OCCUPATIONS } from '../data/occupations.ts';
 interface Props { lang: Lang }
@@ -28,11 +32,12 @@ const description = t(lang, 'user.alertsHelp');
       />
       <fieldset class="pref-group">
         <legend>{t(lang, 'user.prefCountries')}</legend>
-        <div class="pref-options">
-          {COUNTRIES.map((c) => (
+        <input type="search" class="alert-country-search" placeholder={lang==="en"?"Search country…":"দেশ খুঁজুন…"} aria-label="Search country" />
+        <div class="pref-options" data-country-options>
+          {ALERT_COUNTRIES.map((c) => (
             <label class="check-row">
               <input type="checkbox" name="visitor-country" value={c.id} />
-              <span>{lang === 'en' ? c.nameEn : c.nameBn}</span>
+              <span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
             </label>
           ))}
         </div>
@@ -64,11 +69,12 @@ const description = t(lang, 'user.alertsHelp');
 
     <fieldset class="pref-group">
       <legend>{t(lang, 'user.prefCountries')}</legend>
-      <div class="pref-options">
-        {COUNTRIES.map((c) => (
+      <input type="search" class="alert-country-search" placeholder={lang==="en"?"Search country…":"দেশ খুঁজুন…"} aria-label="Search country" />
+      <div class="pref-options" data-country-options>
+        {ALERT_COUNTRIES.map((c) => (
           <label class="check-row">
             <input type="checkbox" name="alert-country" value={c.id} />
-            <span>{lang === 'en' ? c.nameEn : c.nameBn}</span>
+            <span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
           </label>
         ))}
       </div>
@@ -108,6 +114,7 @@ const description = t(lang, 'user.alertsHelp');
     <div data-notification-history><p class="muted">{t(lang, 'user.notifEmpty')}</p></div>
   </section>
 </AccountPageShell>
+<script>document.querySelectorAll('.alert-country-search').forEach((inp)=>{inp.addEventListener('input',()=>{const q=inp.value.trim().toLowerCase();inp.closest('fieldset')?.querySelectorAll('.check-row').forEach((row)=>{row.style.display=!q||row.textContent.toLowerCase().includes(q)?'':'none';});});});</script>
 
 <script>
   import '../scripts/alert-subscribe.ts';
@@ -116,7 +123,7 @@ const description = t(lang, 'user.alertsHelp');
 <style>
   .pref-group { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 14px 0; }
   .pref-group legend { font-weight: 700; padding: 0 6px; }
-  .pref-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; max-height: 260px; overflow: auto; }
+  .alert-country-search{width:100%;min-height:48px;border:1.5px solid #bcd8f2;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:16px}.pref-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; max-height: 260px; overflow: auto; }
   .check-row { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
   .inline-status { min-height: 1.2em; color: var(--brand-blue-700); font-weight: 700; }
   .alert-email-label { display: block; font-weight: 700; margin-bottom: 6px; }

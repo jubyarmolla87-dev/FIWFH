@@ -24,11 +24,11 @@ export const SITE = {
   fullName: 'Foreign International WorkFinder Hub',
   fullNameBn: 'ফরেন ইন্টারন্যাশনাল ওয়ার্কফাইন্ডার হাব',
 
-  taglineBn: 'বিদেশে চাকরি খোঁজা এখন সহজ, ফ্রি ও নিরাপদ।',
-  taglineEn: 'Finding overseas work is now simple, free and safe.',
+  taglineBn: 'বিদেশে চাকরি খোঁজা এখন সহজ ও সম্পূর্ণ ফ্রি।',
+  taglineEn: 'Finding overseas work is now simple and completely free.',
 
   descriptionBn:
-    'বিদেশের বিভিন্ন দেশের চাকরির তথ্য, বেতন, যোগ্যতা, আবেদন পদ্ধতি ও যাচাইয়ের প্রমাণ এক জায়গায় দেখুন।',
+    'বাংলাদেশিদের জন্য যাচাই করা বিদেশের চাকরি — বেতন, যোগ্যতা, আবেদনের শেষ তারিখ ও মূল সোর্স এক জায়গায়। সম্পূর্ণ ফ্রি, আমরা agency না।',
   descriptionEn:
     'Find overseas job details, salaries, requirements, application procedures and verification evidence in one place.',
 

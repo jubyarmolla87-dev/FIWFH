@@ -292,7 +292,7 @@ const breadcrumbItems = [
           {d.demo ? (
             <span class="jd-verify is-b">DEMO</span>
           ) : (
-            <VerificationBadge level={d.verification} lang={lang} />
+            <VerificationBadge level={d.verification} lang={lang} sourceKind={d.sourceKind} />
           )}
         </div>
         <h1>{title}</h1>
