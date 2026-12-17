@@ -192,7 +192,10 @@ const breadcrumbItems = [
             {jobs.map((job) => <JobCard job={job} lang={lang} estimates={estimates} />)}
           </div>
         ) : (
-          <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+          <div class="empty-state">
+            <p>{lang === 'en' ? `No verified jobs in ${name} yet (0). New jobs or scholarships will appear here when found.` : `${name}-এ এখনো যাচাই করা চাকরি নেই (০)। নতুন চাকরি বা স্কলারশিপ পেলে এখানে দেখা যাবে।`}</p>
+            <a class="btn btn-primary" href={localePath(lang, 'alerts')}>🔔 {lang === 'en' ? 'Turn on Job Alert' : 'Job Alert চালু করুন'}</a>
+          </div>
         )
       }
     </section>
