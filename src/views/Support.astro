@@ -51,7 +51,7 @@ const PAYMENT_METHODS = [
         )}
       </p>
       <div class="sup-hearts" aria-hidden="true"><span>❤️</span><span>💙</span><span>🧡</span><span>💛</span><span>💚</span></div>
-      <div class="sup-steps">
+      <div class="sup-chips"><span>🆓 {L('সম্পূর্ণ ফ্রি','Completely free')}</span><span>✅ {L('যাচাই করা চাকরি','Verified jobs')}</span><span>🚫 {L('দালাল নয়','No agents')}</span><span>❤️ {L('স্বেচ্ছায় সাপোর্ট','Voluntary support')}</span></div><div class="sup-steps">
         <div><b>1</b><span>🌐 {L('ওয়েবসাইট ফ্রি থাকে','Site stays free')}</span></div>
         <div><b>2</b><span>💼 {L('আরো যাচাই করা চাকরি','More verified jobs')}</span></div>
         <div><b>3</b><span>🛡️ {L('দালাল থেকে সতর্কতা','Scam warnings')}</span></div>
@@ -203,9 +203,18 @@ const PAYMENT_METHODS = [
   .sup-pay-method{font-size:1.1rem}
   .sup-copy-btn{background:linear-gradient(135deg,#123a5c,#1d6fb8);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
   .glass-hero{position:relative;overflow:hidden;background:radial-gradient(500px 260px at 90% 0%,rgba(232,106,23,.28),transparent 60%),radial-gradient(600px 300px at 0% 0%,rgba(29,111,184,.26),transparent 60%),linear-gradient(135deg,#fff,#ffeef4 55%,#e8f2fb)}
+
+.glass-hero h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+.page-lede{font-size:18px;line-height:1.7}
+.sup-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.sup-chips span{background:#fff;border:2px solid #f5b25e;color:#123a5c;font-weight:800;padding:8px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(18,58,92,.12)}
+.sup-sticky{display:none}
+@media(max-width:700px){.sup-sticky{display:flex;position:fixed;left:14px;right:14px;bottom:76px;z-index:60;justify-content:center;padding:16px;border-radius:999px;background:linear-gradient(120deg,#e91e63,#e86a17);color:#fff;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 14px 30px rgba(233,30,99,.4);animation:supPulse 2s infinite}}
+@keyframes supPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.sup-sticky{animation:none}}
 </style>
 
-<script define:vars={{ email: SITE.email, lang }}>
+<a class="sup-sticky" href="#sup-pay-title">❤️ {L('সাপোর্ট করুন','Support now')}</a><script define:vars={{ email: SITE.email, lang }}>
   const form = document.getElementById('sup-form');
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
