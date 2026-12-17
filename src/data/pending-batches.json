@@ -523,57 +523,23 @@
       "id": "batch-2026-12-17-0953",
       "title": "batch-2026-12-17-0953 নতুন batch — ১২টি job (১৭ ডিসেম্বর ২০২৬, সকাল ৯:৫৩ check)",
       "submittedAt": "2026-12-17",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "saudi-arabia-dry-cleaning-attendant-fairmont-riyadh",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "uae-washing-attendant-rotana-dubai",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "bahrain-commis-2-marriott-manama",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "oman-commis-i-marriott-muscat",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malta-steward-maypole-qormi",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "denmark-cleaning-kitchen-assistant-mclean-copenhagen",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "germany-helper-geriatric-care-domicil-berlin",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-kingdom-community-mental-health-nurse-somerset",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "canada-food-counter-attendant-cbh-banff-50905884",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-landscape-laborer-united-land-services-fort-pierce-h2b",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "australia-chef-indian-cuisine-southall-hampton",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "remote-detection-response-lead-supabase",
-          "submittedAt": "2026-12-17"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "saudi-arabia-dry-cleaning-attendant-fairmont-riyadh",
+        "uae-washing-attendant-rotana-dubai",
+        "bahrain-commis-2-marriott-manama",
+        "oman-commis-i-marriott-muscat",
+        "malta-steward-maypole-qormi",
+        "denmark-cleaning-kitchen-assistant-mclean-copenhagen",
+        "germany-helper-geriatric-care-domicil-berlin",
+        "united-kingdom-community-mental-health-nurse-somerset",
+        "canada-food-counter-attendant-cbh-banff-50905884",
+        "united-states-landscape-laborer-united-land-services-fort-pierce-h2b",
+        "australia-chef-indian-cuisine-southall-hampton",
+        "remote-detection-response-lead-supabase"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }
