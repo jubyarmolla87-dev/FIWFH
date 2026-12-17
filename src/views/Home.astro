@@ -280,8 +280,8 @@ const features = [
      shows — the scene sits IN the coloured background, like the
      approved preview. */
   .ch-hero-art { position:absolute; inset:0; background-repeat:no-repeat; background-position:82% 50%; background-size:min(52vw,290px) auto; }
-  .ch-hero-media::before { content:""; position:absolute; right:2vw; top:50%; width:min(54vw,300px); aspect-ratio:1; transform:translateY(-50%); border:2px dashed rgba(29,111,184,.45); border-radius:50%; }
-  .ch-hero-media::after { content:"✈️"; position:absolute; right:calc(2vw + min(54vw,300px)/2 - 12px); top:calc(50% - min(54vw,300px)/2 - 12px); font-size:20px; }
+  .ch-hero-media::before { content:""; position:absolute; right:5vw; top:57%; width:min(46vw,255px); aspect-ratio:1; transform:translateY(-50%); border:2px dashed rgba(29,111,184,.45); border-radius:50%; }
+  .ch-hero-media::after { content:"✈️"; position:absolute; right:calc(5vw + min(46vw,255px)/2 - 12px); top:calc(57% - min(46vw,255px)/2 - 12px); font-size:20px; }
   .ch-hero-msg { margin:0; border:1.5px solid rgba(232,106,23,.6); border-radius:999px; background:linear-gradient(90deg,#dff0fd,#eef7ff,#ffe9c9); color:#123a5c; font-weight:700; box-shadow:0 8px 20px rgba(18,58,92,.12); }
   .ch-hero-msg-laptop { display:none; }
   .ch-hero-msg-phone { position:absolute; z-index:2; left:2.4%; top:2.6vw; height:calc(min(52vw,300px) - 5.2vw); width:32%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px; border-radius:5.5vw; background:linear-gradient(180deg,#dff0fd,#eef7ff,#ffe9c9); text-align:center; font-size:12.5px; line-height:1.3; pointer-events:none; }
@@ -566,9 +566,9 @@ const features = [
        and chips readable over the pale sky part of the artwork. */
     .ch-hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 48%; height: auto; max-height:none; margin: 0; background: none; overflow:visible; }
     .ch-hero-art { background-position:50% 50%; background-size:min(34vw,440px) auto; }
-    .ch-hero-media::before { right:50%; width:min(40vw,520px); transform:translate(50%,-50%); }
+    .ch-hero-media::before { right:50%; top:57%; width:min(34vw,440px); transform:translate(50%,-50%); }
     .ch-hero-media::before { animation-name: ch-orbit-laptop; }
-    .ch-hero-media::after { right:calc(50% - 12px); top:calc(50% - min(40vw,520px)/2 - 12px); }
+    .ch-hero-media::after { right:calc(50% - 12px); top:calc(57% - min(34vw,440px)/2 - 12px); }
     .ch-hero-msg-phone { display:none; }
     .ch-hero-msg-laptop { display:inline-flex; padding:7px 14px; margin-bottom:14px; font-size:14.5px; }
 
