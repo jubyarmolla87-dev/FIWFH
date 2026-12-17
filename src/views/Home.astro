@@ -103,6 +103,23 @@ const features = [
   { emoji: '📖', title: L('গাইড', 'Guides'), text: L('নিয়ম ও সতর্কতা', 'Rules and warnings'), href: link('guides'), tone: 'guide' },
   { emoji: '🌍', title: L('দেশ অনুযায়ী চাকরি', 'Jobs by country'), text: L('পছন্দের দেশ বেছে দেখুন', 'Pick a country to explore'), href: link('countries'), tone: 'country' },
   { emoji: '💬', title: 'Community', text: 'WhatsApp/Telegram/Facebook group', href: link('community'), tone: 'community' },
+  { emoji: '❤️', title: L('সাপোর্ট', 'Support'), text: L('ওয়েবসাইট চালু রাখতে স্বেচ্ছায় সাহায্য — চাকরির জন্য টাকা নয়', 'Voluntary help to keep the site running — never money for a job'), href: link('support'), tone: 'support' },
+];
+
+const countryCounts = new Map<string, number>();
+for (const j of officialJobs) countryCounts.set(j.data.country, (countryCounts.get(j.data.country) ?? 0) + 1);
+const popularCountries = COUNTRIES.filter((c) => countryCounts.has(c.id)).sort((a,b)=>(countryCounts.get(b.id)??0)-(countryCounts.get(a.id)??0)).slice(0,8);
+const guidePreview = [
+ {icon:'⚠️',title:L('ভুয়া দালাল ও প্রতারণা চেনার ১০ লক্ষণ','10 signs of a fake agent or scam'),text:L('চাকরি বা ভিসার নামে প্রতারণার লক্ষণ এক নজরে।','Spot job and visa scams at a glance.'),href:link('guides/04-scam-signs')},
+ {icon:'💰',title:L('বিদেশে যাওয়ার সরকারি খরচ কীভাবে যাচাই করবেন','How to verify official migration costs'),text:L('কোন খরচ সরকারি, কোনটা বাড়তি — চেনার সহজ পদ্ধতি।','Tell official costs from extra charges.'),href:link('guides/01-official-cost-check')},
+ {icon:'🏛️',title:L('BOESL দিয়ে আবেদন — সরকারি চ্যানেলে বিদেশ যাওয়া','Apply through BOESL, the government channel'),text:L('সরকারি চ্যানেলে আবেদনের ধাপ, কাগজপত্র আর সতর্কতা।','Steps, documents and warnings for the government route.'),href:link('guides/13-boesl-application')},
+];
+const faqs=[
+ {q:L('চাকরি দেখতে টাকা লাগবে?','Does it cost money to see jobs?'),a:L('না। সব চাকরি দেখা সম্পূর্ণ ফ্রি। আমরা কোনো টাকা নিই না।','No. Seeing every job is completely free. We take no money.')},
+ {q:L('আপনারা কি agency?','Are you an agency?'),a:L('না, আমরা agency না। আমরা শুধু যাচাই করা চাকরির খবর এক জায়গায় দিই। চাকরি বা ভিসার guarantee দিই না।','No, we are not an agency. We only collect verified job listings in one place and give no job or visa guarantee.')},
+ {q:L('আবেদন কোথায় করবো?','Where do I apply?'),a:L('প্রতিটা চাকরির পেজে Apply বোতামে চাপ দিলে মূল কোম্পানি বা সরকারি সোর্সে যাবেন — আবেদন সেখানেই।','Tap Apply on a job page to go to the original company or government source — apply there.')},
+ {q:L('Account খুলতে হবে?','Do I need an account?'),a:L('না, account ছাড়াই সব চাকরি দেখতে পারবেন। সেভ করা বা alert চাইলে account কাজে লাগতে পারে।','No, you can see all jobs without an account. An account only helps for saving jobs or alerts.')},
+ {q:L('কেউ FIWFH-এর নামে টাকা চাইলে?','What if someone asks for money in our name?'),a:L('টাকা দেবেন না। আমরা কখনো চাকরির জন্য টাকা চাই না। সন্দেহ হলে গাইড পড়ুন আর যাচাই করুন।','Do not pay. We never ask for money for a job. Read the guides and verify first.')},
 ];
 ---
 <MainLayout lang={lang} path="" title={SITE.brand} description={lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn} jsonLd={jsonLd}>
@@ -192,6 +209,7 @@ const features = [
             <span class="ch-feature-ico" aria-hidden="true">{f.emoji}</span>
             <strong>{f.title}{f.sub && <span class="ch-feature-sub"> ({f.sub})</span>}</strong>
             <span>{f.text}</span>
+            <span class="ch-feature-arrow" aria-hidden="true">→</span>
           </a>
         ))
       }
@@ -210,6 +228,47 @@ const features = [
     <div class="ch-latest-more">
       <a class="ch-view-all" href={link('jobs')} data-core="home.viewAllJobs">{L('সব চাকরি দেখুন →', 'See all jobs →')}</a>
     </div>
+  </section>
+
+  <section class="ch-section" aria-labelledby="ch-countries-title">
+    <h2 id="ch-countries-title">🌍 {L('জনপ্রিয় দেশের চাকরি','Popular countries')}</h2>
+    <p class="ch-section-sub">{L('যে দেশে যেতে চান, সেই দেশের চাকরি দেখুন।','Pick the country you want to go to.')}</p>
+    <div class="ch-country-grid">
+      {popularCountries.map((c)=>(<a class="ch-country-card" href={link(`countries/${c.slug}`)}><img src={flagSrc(c.code)} alt="" width="44" height="30" loading="lazy" decoding="async" /><strong>{lang==='en'?c.nameEn:c.nameBn}</strong><span>{num(countryCounts.get(c.id)??0)} {L('টি চাকরি','jobs')}</span></a>))}
+    </div>
+    <div class="ch-latest-more"><a class="ch-view-all" href={link('countries')}>{L('সব দেশ দেখুন →','See all countries →')}</a></div>
+  </section>
+
+  <section class="ch-section" aria-labelledby="ch-how-title">
+    <h2 id="ch-how-title">🧭 {L('কীভাবে কাজ করে?','How it works')}</h2>
+    <div class="ch-steps">
+      <div class="ch-step"><span>১</span><strong>🔍 {L('খুঁজুন','Search')}</strong><p>{L('কাজের নাম বা দেশ লিখে চাকরি খুঁজুন।','Search by job name or country.')}</p></div>
+      <div class="ch-step"><span>২</span><strong>✅ {L('যাচাই দেখুন','Check the details')}</strong><p>{L('শিক্ষা, অভিজ্ঞতা, ভাষা, বেতন আর আবেদনের শেষ তারিখ দেখে নিন।','Check education, experience, language, salary and the application deadline.')}</p></div>
+      <div class="ch-step"><span>৩</span><strong>📩 {L('সোর্সে আবেদন','Apply at the source')}</strong><p>{L('Apply চাপ দিলে মূল কোম্পানি বা সরকারি সাইটে আবেদন করবেন।','Tap Apply and apply on the original company or government site.')}</p></div>
+    </div>
+    <p class="ch-warning">⚠️ {L('আমরা agency না, টাকা নিই না, চাকরি বা ভিসার guarantee দিই না। কেউ আমাদের নামে টাকা চাইলে দেবেন না।','We are not an agency, take no money, and give no job or visa guarantee. Never pay anyone using our name.')}</p>
+  </section>
+
+  <section class="ch-section" aria-labelledby="ch-guides-title">
+    <h2 id="ch-guides-title">📖 {L('আবেদনের আগে পড়ুন','Read before you apply')}</h2>
+    <p class="ch-section-sub">{L('দালাল, খরচ আর সরকারি নিয়ম — সহজ বাংলায় গাইড।','Guides on agents, costs and official rules in plain language.')}</p>
+    <div class="ch-guide-grid">
+      {guidePreview.map((g)=>(<a class="ch-guide-card" href={g.href}><span class="ch-guide-ico" aria-hidden="true">{g.icon}</span><strong>{g.title}</strong><span>{g.text}</span><span class="ch-feature-arrow" aria-hidden="true">→</span></a>))}
+    </div>
+    <div class="ch-latest-more"><a class="ch-view-all" href={link('guides')}>{L('সব গাইড দেখুন →','See all guides →')}</a></div>
+  </section>
+
+  <section class="ch-section" aria-labelledby="ch-faq-title">
+    <h2 id="ch-faq-title">❓ {L('সাধারণ প্রশ্ন','Common questions')}</h2>
+    <div class="ch-faq">
+      {faqs.map((f)=>(<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </div>
+  </section>
+
+  <section class="ch-support-banner" aria-labelledby="ch-support-title">
+    <div><h2 id="ch-support-title">❤️ {L('ওয়েবসাইটটা ফ্রি রাখতে সাহায্য করুন','Help keep this website free')}</h2>
+    <p>{L('সাপোর্ট সম্পূর্ণ স্বেচ্ছায়, শুধু ওয়েবসাইট চালু রাখার জন্য। এটা চাকরি পাওয়ার টাকা নয়, কোনো guarantee-ও নয়।','Support is completely voluntary and only keeps the website running. It is never money for a job and gives no guarantee.')}</p></div>
+    <a href={link('support')}>{L('সাপোর্ট দেখুন →','See support →')}</a>
   </section>
 
   <section class="ch-trust" aria-label={L('তথ্যের সোর্স', 'Where the data comes from')}>
@@ -464,7 +523,7 @@ const features = [
   .ch-path-copy span { font-size: 14.4px; line-height: 1.35; opacity: 0.95; }
 
   /* ------------------------------------------------------- features */
-  .ch-features { padding: 16px 16px 4px; }
+  .ch-features { padding: 20px 16px 8px; background: radial-gradient(420px 220px at 12% 0%, rgba(29,111,184,.16), transparent 65%), radial-gradient(420px 240px at 92% 18%, rgba(232,106,23,.16), transparent 65%), linear-gradient(180deg,#ffffff,#eef6fd 55%,#ffffff); }
   .ch-features h2 { margin: 0; font-size: 21px; font-weight: 700; color: #123a5c; }
   .ch-features-sub { margin: 4px 0 12px; font-weight: 600; color: #43586c; font-size: 15px; }
   .ch-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -476,8 +535,12 @@ const features = [
     min-width: 0;
     min-height: 118px;
     padding: 14px;
-    border-radius: 18px;
-    border: 2px solid transparent;
+    border-radius: 20px;
+    border: 1.5px solid rgba(255,255,255,.95);
+    background: rgba(255,255,255,.68);
+    backdrop-filter: blur(11px) saturate(1.45);
+    -webkit-backdrop-filter: blur(11px) saturate(1.45);
+    box-shadow: 0 20px 42px rgba(29,111,184,.17);
     color: #152a42;
     text-decoration: none;
   }
@@ -491,14 +554,45 @@ const features = [
   }
   .ch-feature-card strong { font-size: 17.3px; font-weight: 700; line-height: 1.25; color: #123a5c; }
   .ch-feature-sub { font-weight: 600; font-size: 13px; color: #43586c; }
-  .ch-feature-card > span:last-child { font-size: 14.9px; line-height: 1.4; color: #33475e; overflow-wrap: anywhere; }
-  .ch-feature-card.is-scholar { background: #e3f0fd; border-color: #a9cdf3; }
-  .ch-feature-card.is-match { background: #e6e9fb; border-color: #b6bdf0; }
-  .ch-feature-card.is-alert { background: #fff0dd; border-color: #f5c48a; }
-  .ch-feature-card.is-guide { background: #f0e8fb; border-color: #cdb4ee; }
-  .ch-feature-card.is-country { background: #e0f4f7; border-color: #9fd3de; }
-  .ch-feature-card.is-community { background: #fdeaf2; border-color: #f3b8d2; }
-  .ch-feature-card:hover { filter: brightness(0.98); }
+  .ch-feature-card > span:nth-child(3) { font-size: 14.9px; line-height: 1.4; color: #33475e; overflow-wrap: anywhere; }
+  .ch-feature-card.is-scholar .ch-feature-ico { background: #e3f0fd; box-shadow: inset 0 0 0 1.5px #a9cdf3; }
+  .ch-feature-card.is-match .ch-feature-ico { background: #e6e9fb; box-shadow: inset 0 0 0 1.5px #b6bdf0; }
+  .ch-feature-card.is-alert .ch-feature-ico { background: #fff0dd; box-shadow: inset 0 0 0 1.5px #f5c48a; }
+  .ch-feature-card.is-guide .ch-feature-ico { background: #f0e8fb; box-shadow: inset 0 0 0 1.5px #cdb4ee; }
+  .ch-feature-card.is-country .ch-feature-ico { background: #e0f4f7; box-shadow: inset 0 0 0 1.5px #9fd3de; }
+  .ch-feature-card.is-community .ch-feature-ico { background: #fdeaf2; box-shadow: inset 0 0 0 1.5px #f3b8d2; }
+  .ch-feature-card.is-support { grid-column: span 2; }
+  .ch-feature-card.is-support .ch-feature-ico { background:#ffe4ec; box-shadow: inset 0 0 0 1.5px #f3a8c0; }
+  .ch-feature-arrow { margin-top:auto; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:#1d6fb8; color:#fff; font-weight:800; }
+  .is-alert .ch-feature-arrow,.is-support .ch-feature-arrow { background:#e86a17; }
+  .ch-feature-card:hover { transform: translateY(-2px); }
+  .ch-section { padding:24px 16px 4px; }
+  .ch-section h2 { margin:0; font-size:21px; font-weight:700; color:#123a5c; }
+  .ch-section-sub { margin:4px 0 12px; font-weight:600; color:#43586c; font-size:15px; }
+  .ch-country-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+  .ch-country-card { display:flex; flex-direction:column; gap:5px; padding:14px; border-radius:18px; border:1.5px solid #dbe6f0; background:#fff; color:#152a42; text-decoration:none; box-shadow:0 6px 18px rgba(18,58,92,.08); min-width:0; }
+  .ch-country-card img { width:44px; height:30px; object-fit:cover; border-radius:5px; }
+  .ch-country-card strong { color:#123a5c; line-height:1.3; }
+  .ch-country-card span { color:#b45309; font-weight:700; font-size:14px; }
+  .ch-steps { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+  .ch-step { position:relative; padding:16px 16px 12px 58px; border-radius:18px; background:rgba(255,255,255,.72); border:1.5px solid #dbe6f0; box-shadow:0 8px 22px rgba(18,58,92,.08); }
+  .ch-step > span { position:absolute; left:14px; top:14px; width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#2b8fd8,#123a5c); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; }
+  .ch-step strong { color:#123a5c; font-size:17px; }
+  .ch-step p { margin:4px 0 0; color:#43586c; line-height:1.5; }
+  .ch-warning { margin:12px 0 0; padding:12px 14px; border-radius:14px; background:#fff3e0; border:1.5px solid #f5b25e; color:#7c2d12; font-weight:700; line-height:1.55; }
+  .ch-guide-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+  .ch-guide-card { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:16px; border-radius:20px; background:rgba(255,255,255,.68); backdrop-filter:blur(11px) saturate(1.45); border:1.5px solid rgba(255,255,255,.95); box-shadow:0 16px 34px rgba(29,111,184,.14); color:#152a42; text-decoration:none; }
+  .ch-guide-ico { width:46px;height:46px;border-radius:14px;background:#e8f2fb;display:inline-flex;align-items:center;justify-content:center;font-size:21px; }
+  .ch-guide-card strong { color:#123a5c; line-height:1.35; }
+  .ch-guide-card > span:nth-child(3) { color:#43586c; line-height:1.5; font-size:14.9px; }
+  .ch-faq { display:grid; gap:9px; margin-top:12px; }
+  .ch-faq details { border:1.5px solid #dbe6f0; border-radius:16px; background:#fff; padding:4px 16px; }
+  .ch-faq summary { cursor:pointer; font-weight:700; color:#123a5c; padding:12px 0; line-height:1.4; }
+  .ch-faq p { margin:0 0 14px; color:#43586c; line-height:1.6; }
+  .ch-support-banner { margin:24px 16px 4px; padding:20px; border-radius:22px; background:linear-gradient(135deg,#123a5c,#1d6fb8); color:#fff; display:flex; flex-direction:column; gap:14px; box-shadow:0 18px 36px rgba(18,58,92,.25); }
+  .ch-support-banner h2 { margin:0 0 6px; font-size:21px; }
+  .ch-support-banner p { margin:0; line-height:1.6; opacity:.96; }
+  .ch-support-banner a { align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; padding:11px 20px; border-radius:999px; background:#fff; color:#123a5c; font-weight:800; text-decoration:none; }
 
   /* --------------------------------------------------------- latest */
   .ch-latest { padding: 22px 16px 4px; }
@@ -561,6 +655,14 @@ const features = [
     .ch-latest { padding: 26px 28px 4px; }
     .ch-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ch-trust { margin: 26px 28px 8px; }
+    .ch-feature-card.is-support { grid-column: span 3; flex-direction: row; align-items:center; min-height:0; }
+    .ch-feature-card.is-support .ch-feature-arrow { margin:0 0 0 auto; }
+    .ch-section { padding:28px 28px 4px; }
+    .ch-country-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .ch-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .ch-guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .ch-support-banner { margin:28px 28px 4px; flex-direction:row; align-items:center; justify-content:space-between; }
+    .ch-support-banner a { flex:none; }
     /* The whole picture sits on the right of the stage (contain, never
        cropped); the white scrim on the left keeps the headline, search
        and chips readable over the pale sky part of the artwork. */
