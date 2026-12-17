@@ -47,6 +47,10 @@ export const STATIC_PAGES: StaticPage[] = [
   <li>আমরা কারো পাসপোর্ট, জাতীয় পরিচয়পত্র বা সিভি সংগ্রহ করি না।</li>
 </ul>
 
+<h2>যোগাযোগ</h2>
+<p>ইমেইল: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a> — ভুল তথ্য, সন্দেহজনক চাকরি বা প্রতারণার খবর জানাতে এই ঠিকানায় লিখুন, অথবা <a href="/bn/contact/">যোগাযোগ পেজ</a> ব্যবহার করুন।</p>
+<h2>কেউ আমাদের নামে টাকা চাইলে</h2>
+<p>FIWFH কখনো চাকরি/ভিসার জন্য টাকা চায় না। কেউ আমাদের নাম, লোগো বা ছবি ব্যবহার করে টাকা চাইলে টাকা দেবেন না। সঙ্গে সঙ্গে <a href="/bn/report/">রিপোর্ট করুন</a> এবং প্রয়োজনে BMET (জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো), BOESL (বাংলাদেশ ওভারসিজ এমপ্লয়মেন্ট অ্যান্ড সার্ভিসেস লিমিটেড) বা নিকটস্থ থানায় অভিযোগ করুন। এজেন্সির লাইসেন্স যাচাই করুন BMET-এর অফিসিয়াল সাইটে, সরকারি চাকরির খবর দেখুন BOESL-এর অফিসিয়াল সাইটে।</p>
 <h2>আমাদের নীতি</h2>
 <p>সাইট চালানোর খরচ ভবিষ্যতে বিজ্ঞাপন বা স্পন্সরড লিস্টিং থেকে উঠতে পারে। সেক্ষেত্রে স্পষ্টভাবে “Sponsored” লেবেল দেওয়া হবে। স্পন্সরশিপ কখনোই যাচাইয়ের ফলাফল বদলাবে না।</p>
 <p>কোনো তথ্যে ভুল পেলে বা সন্দেহ হলে আমাদের জানান — আমরা যাচাই করে সংশোধন করব।</p>
@@ -75,6 +79,10 @@ export const STATIC_PAGES: StaticPage[] = [
   <li>We never collect passports, national ID cards or CVs.</li>
 </ul>
 
+<h2>Contact</h2>
+<p>Email: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a> — write to report wrong information, a suspicious job or a scam, or use the <a href="/contact/">contact page</a>.</p>
+<h2>If someone asks for money in our name</h2>
+<p>FIWFH never asks for money for a job or visa. If anyone uses our name, logo or photos to ask for money, do not pay. <a href="/report/">Report it to us</a> at once, and if needed complain to BMET (Bureau of Manpower, Employment and Training), BOESL (Bangladesh Overseas Employment and Services Ltd) or your nearest police station. Verify agency licences on BMET's official site and check government job notices on BOESL's official site.</p>
 <h2>Our principles</h2>
 <p>Running costs may later be covered by advertising or clearly labelled sponsored listings. Sponsorship never changes a verification result.</p>
 <p>If you find an error or something suspicious, tell us and we will review it.</p>
