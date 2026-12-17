@@ -634,61 +634,24 @@
       "id": "batch-2026-12-17-nightbig3",
       "title": "Batch 2026-12-17 nightbig3 — 13 jobs",
       "submittedAt": "2026-12-17",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "qatar-housekeeping-attendants-radisson-doha",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "uae-housekeeping-attendant-radisson-dubai-32266",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "uae-kitchen-steward-radisson-blu-dubai-media-city",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "uae-commis-radisson-red-dubai",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "uae-commis-2-jumeirah-living-world-trade-centre",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "qatar-room-attendant-intercontinental-doha-beach",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "qatar-commis-3-ritz-carlton-doha-gulftalent",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "oman-commis-2-pastry-st-regis-al-mouj-muscat",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "australia-chef-short-order-cook-sonnys-noosa",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "australia-light-vehicle-mechanic-bds-dandenong",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "new-zealand-engineers-fitter-welders-tradestaff-nationwide",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "new-zealand-plumbers-drainlayers-gasfitters-tradestaff-queenstown",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "remote-image-edit-qa-specialist-edatabae-bangladesh",
-          "submittedAt": "2026-12-17"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "qatar-housekeeping-attendants-radisson-doha",
+        "uae-housekeeping-attendant-radisson-dubai-32266",
+        "uae-kitchen-steward-radisson-blu-dubai-media-city",
+        "uae-commis-radisson-red-dubai",
+        "uae-commis-2-jumeirah-living-world-trade-centre",
+        "qatar-room-attendant-intercontinental-doha-beach",
+        "qatar-commis-3-ritz-carlton-doha-gulftalent",
+        "oman-commis-2-pastry-st-regis-al-mouj-muscat",
+        "australia-chef-short-order-cook-sonnys-noosa",
+        "australia-light-vehicle-mechanic-bds-dandenong",
+        "new-zealand-engineers-fitter-welders-tradestaff-nationwide",
+        "new-zealand-plumbers-drainlayers-gasfitters-tradestaff-queenstown",
+        "remote-image-edit-qa-specialist-edatabae-bangladesh"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }
