@@ -1,4 +1,5 @@
 import type { Region } from './regions';
+import { EXTRA_COUNTRIES } from './countries-all';
 
 export interface Country {
   id: string;
@@ -23,7 +24,7 @@ export interface Country {
  * Country registry. Adding a country here is enough for the region, country,
  * sector and job templates to pick it up - no template edits required.
  */
-export const COUNTRIES: Country[] = [
+const BASE_COUNTRIES: Country[] = [
   // ---------------------------------------------------------------- Middle East
   {
     id: 'saudi-arabia',
@@ -928,6 +929,8 @@ export const COUNTRIES: Country[] = [
       'Remote work is not tied to one destination country. An employer hires across borders, and eligibility rules come from the employer’s own country and its labour and tax law. Before applying, confirm in writing the working time zone, payment method, and whether the employer accepts applicants working from Bangladesh.',
   },
 ];
+
+export const COUNTRIES: Country[] = [...BASE_COUNTRIES, ...EXTRA_COUNTRIES];
 
 export const getCountry = (idOrSlug: string): Country | undefined =>
   COUNTRIES.find((c) => c.id === idOrSlug || c.slug === idOrSlug);
