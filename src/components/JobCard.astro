@@ -35,8 +35,12 @@ const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) 
 const cityRaw = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const city = /উল্লেখ নেই|not mentioned/i.test(cityRaw) ? '' : cityRaw;
 const locationText = city ? `${countryName} · ${city}` : countryName;
-const title = lang === 'en' ? d.title.en : d.title.bn;
-const otherTitle = lang === 'en' ? d.title.bn : d.title.en;
+const rawTitle = lang === 'en' ? d.title.en : d.title.bn;
+const otherTitleRaw = lang === 'en' ? d.title.bn : d.title.en;
+/* Drop a trailing "(English)" already inside the Bangla title and never
+   repeat the other-language title when it is already part of it. */
+const title = lang === 'bn' ? rawTitle.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || rawTitle : rawTitle;
+const otherTitle = otherTitleRaw && !rawTitle.toLowerCase().includes(otherTitleRaw.toLowerCase()) ? otherTitleRaw : '';
 const NOT_STATED = t(lang, 'common.notSpecified');
 const OPEN_TEXT = L('খোলা আছে — তাড়াতাড়ি আবেদন করো', 'Open — apply soon');
 

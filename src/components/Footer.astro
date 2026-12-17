@@ -32,6 +32,18 @@ const columns: { title: string; links: { icon: string; label: string; href: stri
     ],
   },
   {
+    title: L('আমাদের সম্পর্কে ও নিয়ম', 'About & policies'),
+    links: [
+      { icon: 'ℹ️', label: L('আমাদের সম্পর্কে', 'About us'), href: link('about') },
+      { icon: '🔒', label: L('প্রাইভেসি নীতি', 'Privacy policy'), href: link('privacy') },
+      { icon: '📜', label: L('শর্তাবলি', 'Terms of service'), href: link('terms') },
+      { icon: '⚠️', label: L('ডিসক্লেইমার', 'Disclaimer'), href: link('disclaimer') },
+      { icon: '❓', label: L('সাহায্য / সাধারণ প্রশ্ন', 'Help / FAQ'), href: link('help') },
+      { icon: '✅', label: L('যাচাই প্রক্রিয়া', 'How we verify'), href: link('verified') },
+      { icon: '🚨', label: L('প্রতারণা রিপোর্ট করুন', 'Report a scam'), href: link('report') },
+    ],
+  },
+  {
     title: L('আরও', 'More'),
     links: [
       { icon: '❤️', label: L('সাপোর্ট', 'Support'), href: link('support') },
@@ -96,10 +108,14 @@ const columns: { title: string; links: { icon: string; label: string; href: stri
       }
     </div>
 
+    <p class="clean-footer-social">
+      <a href="https://www.facebook.com/fiwfhly" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+    </p>
+    <p class="clean-footer-copy">© {new Date().getFullYear()} FIWFH — Free International Work Finding Helper. {L('সব তথ্য মূল সোর্সের; আবেদন আসল সাইটেই করুন।','All listings belong to their original sources; apply on the real site.')}</p>
     <p class="clean-footer-rename">
       {L(
-        'শীঘ্রই নতুন নামে আসছি — nodalal.cv। ততদিন FIWFH নামেই চলবে।',
-        'Coming soon under our new name — nodalal.cv. Until then we keep running as FIWFH.',
+        'FIWFH — বাংলাদেশিদের জন্য যাচাই করা বিদেশের চাকরি, সম্পূর্ণ ফ্রি।',
+        'FIWFH — verified jobs abroad for Bangladeshis, completely free.',
       )}
     </p>
   </div>
@@ -204,6 +220,9 @@ const columns: { title: string; links: { icon: string; label: string; href: stri
   }
   .clean-footer-col a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
   .clean-footer-ico { font-size: 15px; line-height: 1; }
+  .clean-footer-social { margin: 18px 0 0; }
+  .clean-footer-social a { color:#ffcf7d; font-weight:700; text-decoration:none; }
+  .clean-footer-copy { margin: 8px 0 0; font-size: 13.5px; color: #c9dcee; }
   .clean-footer-rename {
     margin: 20px 0 0;
     padding-top: 12px;
@@ -213,6 +232,6 @@ const columns: { title: string; links: { icon: string; label: string; href: stri
   }
   @media (min-width: 1024px) {
     .clean-footer { padding: 26px 28px 20px; }
-    .clean-footer-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .clean-footer-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   }
 </style>
