@@ -589,57 +589,23 @@
       "id": "batch-2026-12-17-1753",
       "title": "batch-2026-12-17-1753 নতুন batch — ১২টি job (১৭ ডিসেম্বর ২০২৬, বিকেল ৫:৫৩ check)",
       "submittedAt": "2026-12-17",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "kuwait-waitress-radisson-blu",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "maldives-pool-attendant-meeru",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "japan-ssw-kombu-food-manufacturing-mintoku-hiroshima",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "ireland-healthcare-assistant-wygram-wexford",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "finland-facilities-cleaner-international-school-helsinki",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "croatia-chef-de-rang-waiter-liburnia-opatija",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "netherlands-staff-software-engineer-backend-stream-amsterdam",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "canada-construction-worker-winnipeg-50902144",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "canada-vineyard-worker-oliver-50809026",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-farmworker-crop-doyle-farms-north-rose-h2a",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-room-attendant-omni-amelia-island-h2b",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "remote-mindytalent-pool-mindy-support",
-          "submittedAt": "2026-12-17"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "kuwait-waitress-radisson-blu",
+        "maldives-pool-attendant-meeru",
+        "japan-ssw-kombu-food-manufacturing-mintoku-hiroshima",
+        "ireland-healthcare-assistant-wygram-wexford",
+        "finland-facilities-cleaner-international-school-helsinki",
+        "croatia-chef-de-rang-waiter-liburnia-opatija",
+        "netherlands-staff-software-engineer-backend-stream-amsterdam",
+        "canada-construction-worker-winnipeg-50902144",
+        "canada-vineyard-worker-oliver-50809026",
+        "united-states-farmworker-crop-doyle-farms-north-rose-h2a",
+        "united-states-room-attendant-omni-amelia-island-h2b",
+        "remote-mindytalent-pool-mindy-support"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }
