@@ -37,11 +37,11 @@ and image limits are unchanged and remain as strict as the original budget.
 |---|---|---|
 | Total `dist/` | ≤ 145 MB | 2026-12-16 measured 129.59 MB at 1070 pages (+12% headroom); was 45 MB at 321 pages. Growth is ~0.25 MB per job (EN+BN pages) |
 | Median HTML page | ≤ 110 KB | unchanged; measured 97.1 KB — per-page weight did not grow with page count |
-| Largest HTML page | ≤ 2500 KB | 2026-12-16 measured 2288 KB (`bn/jobs/index.html` embeds every job card for client-side filtering); was 250 KB before the job catalogue grew |
+| Largest HTML page | ≤ 2750 KB | 2026-12-17 measured 2593 KB (`bn/jobs/index.html` embeds every job card for client-side filtering; 426 published jobs); was 250 KB before the job catalogue grew |
 | Total JavaScript | ≤ 1.2 MB | unchanged; measured 0.93 MB |
 | Total CSS | ≤ 200 KB | unchanged; measured 0.13 MB |
 | Total images | ≤ 12 MB | unchanged; measured 11.79 MB — images are a fixed asset set, not per-job |
-| Largest single file | ≤ 2.5 MB | the jobs index page above (2288 KB measured); brand PNGs remain ≤1.12 MB |
+| Largest single file | ≤ 2.7 MB | the jobs index page above (2593 KB measured at 1150 pages); brand PNGs remain ≤1.12 MB |
 
 `npm run qa:budget` reads `dist/`, prints baseline vs budget vs measured for each
 row, and **exits 1** when a limit is exceeded. It never edits the build and never
@@ -84,6 +84,13 @@ verified in Chromium, and forced-colors plus real assistive-technology passes
 remain outstanding.
 
 ## 5. Current result (a measurement, not a certification)
+
+**2026-12-17 revision (1150 pages):** measured total dist/ 130.53 MB, median
+HTML 87.2 KB, largest HTML 2593.1 KB (`bn/jobs/index.html`, 426 published
+jobs), JS 0.94 MB, CSS 0.16 MB, images 11.79 MB, largest single file
+2593.1 KB. Only `htmlMax` (2500 → 2750 KB) and `largestFile` (2.5 → 2.7 MB)
+moved, for the same page-count reason as 2026-12-16: the jobs index embeds
+every published card. Median page weight did not grow.
 
 **2026-12-16 revision (1070 pages):** measured total dist/ 129.59 MB, median
 HTML 97.1 KB, largest HTML 2288.3 KB (`bn/jobs/index.html`), JS 0.93 MB, CSS

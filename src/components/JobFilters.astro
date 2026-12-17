@@ -360,6 +360,13 @@ const expLabel: Record<string, string> = {
   .jf-sector-pill:has(input:checked) strong { color: #ffcf7d; }
   .jf-exp-extra { display: none; }
 
+  /* Above phone width the header shows the full 58px logo lockup, making the
+     sticky header 70px tall (58 + 6px padding ×2); the filter bar sticks
+     directly under it. Phones use the 34px compact lockup (56px header). */
+  @media (min-width: 560px) {
+    .jf { top: 70px; }
+  }
+
   @media (min-width: 1024px) {
     .jf { padding: 10px 28px; }
     .jf-country-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }

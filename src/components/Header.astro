@@ -12,6 +12,7 @@ import type { Lang } from '../data/site';
 import { t, navLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import LanguageMenu from './LanguageMenu.astro';
+import Logo from './Logo.astro';
 
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
@@ -29,7 +30,7 @@ const isActive = (href: string) => {
 <header class="site-header clean-header" data-site-header>
   <div class="clean-header-row">
     <a class="clean-brand" href={link('')} aria-label="FIWFH — Free International Work Finding Helper">
-      <span class="clean-brand-word" aria-hidden="true"><span class="bw-fiw">FIW</span><span class="bw-fh">FH</span></span>
+      <Logo />
     </a>
 
     <nav class="clean-nav" aria-label={t(lang, 'nav.menu')}>
@@ -101,13 +102,10 @@ const isActive = (href: string) => {
     text-decoration: none;
     line-height: 1;
   }
-  .clean-brand-word {
-    font-size: 21.6px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: #123a5c;
-  }
-  .clean-brand-word .bw-fh { color: #e86a17; }
+  /* The original raster lockup (Logo.astro) at its previous size: the global
+     .brand-logo-img height governs on desktop, the compact crop on phones. */
+  .clean-brand :global(.brand-logo-img) { height: 58px; }
+  .clean-brand :global(.brand-logo-mobile) { height: 34px; }
   .clean-nav {
     display: none;
     align-items: center;

@@ -37,9 +37,9 @@ const latest = jobs.slice(0, Math.min(2, HOME_LATEST_COUNT));
 const officialJobs = jobs.filter((j) => !j.data.demo);
 const jobCountryIds = [...new Set(officialJobs.map((j) => j.data.country))];
 const statCountries = COUNTRIES.filter((c) => jobCountryIds.includes(c.id)).slice(0, 3);
-const bentoFlags = ['bd', 'sa', 'ae', 'qa', 'my', 'sg', 'de', 'jp'].map(
-  (code) => COUNTRIES.find((c) => c.id === code),
-).filter(Boolean);
+// Flag codes for the decorative bento (flagSrc resolves each to its asset;
+// BD uses the hand-drawn flag even though Bangladesh is not a destination).
+const bentoFlags = ['BD', 'SA', 'AE', 'QA', 'MY', 'SG', 'DE', 'JP'];
 const searchAction = link('jobs');
 
 const jsonLd = [
@@ -161,7 +161,7 @@ const features = [
         <!-- flags card -->
         <div class="cg cg-flags">
           <span class="cg-flag-grid">
-            {bentoFlags.map((c) => c && <img src={flagSrc(c.code)} alt="" width="24" height="16" loading="lazy" decoding="async" />)}
+            {bentoFlags.map((code) => <img src={flagSrc(code)} alt="" width="24" height="16" loading="lazy" decoding="async" />)}
           </span>
         </div>
 
@@ -233,7 +233,7 @@ const features = [
 
         <!-- second flag strip (phone only) -->
         <div class="cg cg-flagstrip">
-          {bentoFlags.slice(0, 4).map((c) => c && <img src={flagSrc(c.code)} alt="" width="22" height="15" loading="lazy" decoding="async" />)}
+          {bentoFlags.slice(0, 4).map((code) => <img src={flagSrc(code)} alt="" width="22" height="15" loading="lazy" decoding="async" />)}
         </div>
 
         <!-- donut card (laptop only) -->
@@ -621,6 +621,11 @@ const features = [
     .cg-donut { animation-duration: 6.2s; animation-delay: -4s; }
     .cg-donut-ring { animation: ch-donut 14s linear infinite; }
     .cg-chart-line polyline { animation: ch-draw 5s ease-in-out infinite alternate; }
+    .cg-bar { transform-origin: bottom; animation: ch-barup 3.2s ease-in-out infinite alternate; }
+    .cg-bar.b2 { animation-duration: 2.7s; animation-delay: -0.6s; }
+    .cg-bar.b3 { animation-duration: 3.8s; animation-delay: -1.3s; }
+    .cg-bar.b4 { animation-duration: 2.9s; animation-delay: -1.9s; }
+    .cg-bar.b5 { animation-duration: 3.5s; animation-delay: -0.3s; }
     .cg-flags { animation-name: ch-float, ch-swing; animation-duration: 4.8s, 5.6s; animation-timing-function: ease-in-out, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: alternate, alternate; }
   }
   @keyframes ch-float {
@@ -636,11 +641,15 @@ const features = [
     from { stroke-dashoffset: 150; }
     to { stroke-dashoffset: 0; }
   }
+  @keyframes ch-barup {
+    from { transform: scaleY(0.78); }
+    to { transform: scaleY(1.1); }
+  }
 
   /* Phone positions (owner spec). */
   .cg-job { left: 12px; top: 16px; width: 170px; --rot: -2.5deg; }
   .cg-flags { right: 10px; top: 14px; width: 176px; --rot: 1.6deg; }
-  .cg-globe { left: 50%; top: 94px; width: 54px; height: 54px; margin-left: -27px; }
+  .cg-globe { left: 50%; top: 100px; width: 54px; height: 54px; margin-left: -15px; }
   .cg-chart { left: 12px; top: 512px; width: 180px; --rot: -1.4deg; }
   .cg-map { right: 10px; top: 492px; width: 174px; height: 126px; --rot: 1.4deg; }
   .cg-tick { left: 50%; top: 556px; width: 44px; height: 44px; margin-left: -22px; }
@@ -906,7 +915,7 @@ const features = [
     .ch-aura-violet { bottom: -40px; right: 24%; }
     .ch-aura-sky { top: 260px; left: 22%; }
 
-    .cg-job { right: 198px; top: 32px; left: auto; width: 240px; --rot: -1.8deg; padding: 15px; }
+    .cg-job { right: 282px; top: 32px; left: auto; width: 240px; --rot: -1.8deg; padding: 15px; }
     .cg-flags { right: 20px; top: 62px; width: 252px; --rot: 1.4deg; padding: 14px; }
     .cg-globe { right: 364px; top: 150px; left: auto; width: 68px; height: 68px; margin-left: 0; }
     .cg-chart { right: 34px; top: 192px; left: auto; width: 320px; --rot: 1.2deg; }
@@ -918,7 +927,7 @@ const features = [
   }
 
   @media (min-width: 1024px) and (max-width: 1179px) {
-    .cg-job { right: 120px; width: 210px; }
+    .cg-job { right: 252px; width: 210px; }
     .cg-flags { width: 210px; }
     .cg-globe { right: 260px; }
     .cg-chart { width: 250px; }
@@ -929,7 +938,7 @@ const features = [
     .ch-hero h1 { font-size: 34px; }
   }
   @media (min-width: 1180px) and (max-width: 1279px) {
-    .cg-donut { right: 300px; width: 210px; }
+    .cg-donut { right: 380px; width: 210px; }
   }
 
   @media (max-width: 420px) {

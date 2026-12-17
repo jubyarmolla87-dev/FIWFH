@@ -10,6 +10,8 @@ const text = t(lang, 'strip.text');
 </div>
 <style>
   .running-strip {
+    display: flex;
+    justify-content: center;
     background: linear-gradient(90deg, #0d2c47 0%, #1d6fb8 100%);
     border-bottom: 2.5px solid #ffb020;
     color: #ffffff;
@@ -26,15 +28,20 @@ const text = t(lang, 'strip.text');
     white-space: nowrap;
     will-change: transform;
   }
-  /* Enters from beyond the right edge, travels left, leaves, then repeats.
-     One single line of text — never a pre-filled repeating strip. */
+  /* Reduced motion: the item is static and the flex row keeps it centred. */
+  /* Enters from the right edge, travels left, leaves, then repeats.
+     One single line of text — never a pre-filled repeating strip.
+     At t=0 the item already shows ~140px of itself at the right edge, so the
+     bar is never seen empty on load (the owner's 10-second blank bar bug), and
+     the travel distance (half the viewport plus half the item, centred)
+     guarantees it fully exits on the left before it restarts. */
   @media (prefers-reduced-motion: no-preference) {
     .running-strip-item {
       animation: fiwfh-strip-move 26s linear infinite;
     }
     @keyframes fiwfh-strip-move {
-      from { transform: translateX(100vw); }
-      to { transform: translateX(-100%); }
+      from { transform: translateX(calc(50vw + 50% - 140px)); }
+      to { transform: translateX(calc(-50vw - 50%)); }
     }
   }
   @media (prefers-reduced-motion: reduce) {

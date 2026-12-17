@@ -7,6 +7,7 @@
 import type { Lang } from '../data/site';
 import { localePath } from '../i18n/routing';
 import { t } from '../i18n/ui';
+import Logo from './Logo.astro';
 
 interface Props { lang: Lang; path: string }
 const { lang } = Astro.props;
@@ -43,7 +44,13 @@ const columns: { title: string; links: { icon: string; label: string; href: stri
 <footer class="site-footer clean-footer">
   <div class="clean-footer-inner">
     <div class="clean-footer-brand">
-      <p class="clean-footer-logo" aria-label="FIWFH"><span class="fw-fiw">FIW</span><span class="fw-fh">FH</span></p>
+      <p class="clean-footer-logo">
+        <Logo compact />
+        <span class="clean-footer-logo-text">
+          <span class="clean-footer-logo-name">FIWFH</span>
+          <span class="clean-footer-logo-sub">{L('ফ্রি ইন্টারন্যাশনাল ওয়ার্ক ফাইন্ডিং হেল্পার', 'Free International Work Finding Helper')}</span>
+        </span>
+      </p>
       <p class="clean-footer-about">
         {L(
           'বাংলাদেশিদের জন্য সারা বিশ্বের যাচাই করা চাকরির খবর — সম্পূর্ণ ফ্রি। আবেদন সবসময় আসল কোম্পানি/সরকারি সাইটে।',
@@ -110,13 +117,16 @@ const columns: { title: string; links: { icon: string; label: string; href: stri
     margin-inline: auto;
   }
   .clean-footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin: 0 0 8px;
-    font-size: 20.8px;
-    font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.15;
     color: #ffffff;
   }
-  .clean-footer-logo .fw-fh { color: #ffb020; }
+  .clean-footer-logo-text { display: flex; flex-direction: column; }
+  .clean-footer-logo-name { font-size: 20.8px; font-weight: 700; }
+  .clean-footer-logo-sub { font-size: 12.5px; font-weight: 600; color: #c9dcee; margin-top: 2px; }
   .clean-footer-about {
     margin: 0;
     max-width: 560px;

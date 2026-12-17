@@ -116,6 +116,21 @@ const check = (name, ok, detail = '') => results.push({ name, ok, detail });
 const visibleCards = (page) =>
   page.evaluate(() => document.querySelectorAll('[data-job-card]:not([hidden])').length);
 
+/* Total cards in the DOM whose stated languages include `code`, plus the
+   language list of each currently visible card. Derived from the rendered
+   page, so real published jobs requiring the language are expected — the
+   honest claim is "every shown job really requires it", not "no job does". */
+const cardsRequiring = (page, code) =>
+  page.evaluate((want) => {
+    const all = [...document.querySelectorAll('[data-job-card]')];
+    const has = (e) => (e.dataset.languages ?? '').split(',').includes(want);
+    return {
+      total: all.filter(has).length,
+      visible: all.filter((e) => !e.hidden && has(e)).map((e) => e.dataset.languages ?? ''),
+      visibleCount: document.querySelectorAll('[data-job-card]:not([hidden])').length,
+    };
+  }, code);
+
 const resultCount = (page) =>
   page.evaluate(() => {
     const text = document.querySelector('[data-result-count]')?.textContent ?? '';
@@ -241,10 +256,14 @@ async function filterChecks(browser) {
   await pickJobLanguage(page, 'ja');
   const jaCount = await resultCount(page);
   const jaCards = await visibleCards(page);
+  const jaInfo = await cardsRequiring(page, 'ja');
   check(
-    'filtering by Japanese honestly shows no real job (language data was demo-only)',
-    jaCount === 0 && jaCards === 0,
-    `count=${jaCount} cards=${jaCards}`,
+    'filtering by Japanese shows only jobs that really require Japanese',
+    jaCount === jaInfo.total &&
+      jaCards === Math.min(jaInfo.total, 6) &&
+      jaInfo.visible.length === jaCards &&
+      jaInfo.visible.every((l) => l.split(',').includes('ja')),
+    `count=${jaCount} cards=${jaCards} total=${jaInfo.total}`,
   );
   if (stats.real > 0) {
     check(
@@ -258,12 +277,10 @@ async function filterChecks(browser) {
     (await page.evaluate(() => location.search)) === '?language=ja',
     await page.evaluate(() => location.search),
   );
-  const jaCardLanguages = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
-    els.map((e) => e.dataset.languages),
-  );
+  const jaCardLanguages = jaInfo.visible;
   check(
-    'no card falsely claims Japanese after demo removal',
-    jaCardLanguages.length === 0,
+    'no shown card falsely claims Japanese',
+    jaCardLanguages.every((l) => l.split(',').includes('ja')),
     jaCardLanguages.join(' | '),
   );
 
@@ -293,13 +310,16 @@ async function filterChecks(browser) {
   const deSelected = await page.inputValue('#f-language');
   const deLabel = (await page.textContent('[data-language-chip-text]'))?.trim();
   const deCount = await visibleCards(page);
+  const deInfo = await cardsRequiring(page, 'de');
   check(
-    'a direct ?language=de visit is pre-filtered with no matching real job',
+    'a direct ?language=de visit is pre-filtered to German-requiring jobs',
     // With zero publishable jobs the language select can legitimately offer no
-    // matching option; the URL must still carry the filter and the list be empty.
+    // matching option; the URL must still carry the filter.
     (deSelected === 'de' || (stats.real === 0 && (await page.evaluate(() => location.search)) === '?language=de')) &&
-      deCount === 0,
-    `${deSelected} ${deCount}`,
+      deCount === Math.min(deInfo.total, 6) &&
+      deInfo.visible.every((l) => l.split(',').includes('de')) &&
+      (await resultCount(page)) === deInfo.total,
+    `${deSelected} visible=${deCount} total=${deInfo.total}`,
   );
   if (stats.real > 0) {
     check(
@@ -313,13 +333,19 @@ async function filterChecks(browser) {
   await page.goto(`${BASE}/bn/jobs/`, { waitUntil: 'load' });
   check('the published listings render before filtering (bn)', (await visibleCards(page)) === visibleTotal);
   await pickJobLanguage(page, 'ja');
-  check('Bengali filter by Japanese shows no real job', (await visibleCards(page)) === 0);
+  const bnJa = await cardsRequiring(page, 'ja');
+  check(
+    'Bengali filter by Japanese shows only Japanese-requiring jobs',
+    (await visibleCards(page)) === Math.min(bnJa.total, 6) &&
+      bnJa.visible.every((l) => l.split(',').includes('ja')),
+    `total=${bnJa.total}`,
+  );
   const bnCountLabel = await page.evaluate(
     () => document.querySelector('[data-result-count]')?.textContent ?? '',
   );
   check(
     'the Bengali result counter reads in Bengali',
-    bnCountLabel.trim().startsWith('ফলাফল') && /[০0]/.test(bnCountLabel),
+    bnCountLabel.trim().startsWith('ফলাফল') && (await resultCount(page)) === bnJa.total,
     bnCountLabel,
   );
 
@@ -470,10 +496,14 @@ async function menuChecks(browser) {
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
   await pickJobLanguage(page, 'ja');
   const landedJobs = await page.evaluate(() => location.pathname + location.search);
+  const jaMenu = await cardsRequiring(page, 'ja');
   check(
-    'choosing Japanese opens the filtered job directory with an honest empty result',
-    landedJobs === '/jobs/?language=ja' && (await visibleCards(page)) === 0,
-    `${landedJobs} cards=${await visibleCards(page)}`,
+    'choosing Japanese opens the filtered job directory showing only Japanese-requiring jobs',
+    landedJobs === '/jobs/?language=ja' &&
+      (await visibleCards(page)) === Math.min(jaMenu.total, 6) &&
+      jaMenu.visible.every((l) => l.split(',').includes('ja')) &&
+      (await resultCount(page)) === jaMenu.total,
+    `${landedJobs} cards=${await visibleCards(page)} total=${jaMenu.total}`,
   );
 
   await context.close();
