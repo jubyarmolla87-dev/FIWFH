@@ -38,6 +38,7 @@ const readTime = readingTimeLabel(lang, words);
 /* Only h2 headings make a useful table of contents. */
 const toc = headings.filter((h) => h.depth === 2);
 
+const slugIcon = /scam|dalal|fake|প্রতারণা/.test(guide.id+title) ? '🚨' : /boesl|bmet|সরকারি/.test(guide.id+title) ? '🏛️' : /visa|ভিসা/.test(guide.id+title) ? '🛂' : /cost|খরচ|টাকা/.test(guide.id+title) ? '💰' : /passport|document|কাগজ/.test(guide.id+title) ? '📄' : '📖';
 const crumbs = [
   { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
   { label: t(lang, 'nav.guides'), href: localePath(lang, 'guides') },
@@ -55,6 +56,12 @@ const crumbs = [
   readTime={readTime}
   breadcrumbs={crumbs}
 >
+  <div class="gd-hero">
+    <span class="gd-hero-icon" aria-hidden="true">{slugIcon}</span>
+    <div><span class="gd-kicker">{lang==='en'?'Easy guide':'সহজ গাইড'}</span>
+    <p class="gd-summary">{description}</p>
+    <div class="gd-meta"><span>⏱️ {readTime}</span><span>✅ {lang==='en'?'Checked':'যাচাই করা'}</span><span>🆓 {lang==='en'?'Free':'সম্পূর্ণ ফ্রি'}</span></div></div>
+  </div>
   {
     showLanguageNotice && (
       <div class="alert alert-info" role="note">
@@ -69,9 +76,9 @@ const crumbs = [
 
   {
     toc.length >= 3 && (
-      <nav class="alert alert-info no-print" aria-label={lang === 'en' ? 'Contents' : 'সূচিপত্র'}>
-        <strong>{lang === 'en' ? 'Contents' : 'সূচিপত্র'}</strong>
-        <ul style="margin:0;padding-left:1.1em">
+      <nav class="gd-toc no-print" aria-label={lang === 'en' ? 'Contents' : 'সূচিপত্র'}>
+        <strong>🧭 {lang === 'en' ? 'Contents — tap to jump' : 'সূচিপত্র — ট্যাপ করে যান'}</strong>
+        <ul class="gd-toc-list">
           {toc.map((h) => (
             <li>
               <a href={`#${h.slug}`}>{h.text}</a>
@@ -82,12 +89,11 @@ const crumbs = [
     )
   }
 
-  <Content />
+  <div class="gd-body"><Content /></div>
 
   {
     d.sources.length > 0 && (
-      <section>
-        <h2>{lang === 'en' ? 'Sources' : 'সোর্স'}</h2>
+      <section class="gd-sources"><h2>🔗 {lang === 'en' ? 'Sources' : 'সোর্স'}</h2>
         <ul class="source-list">
           {d.sources.map((s) => (
             <li>
@@ -106,6 +112,11 @@ const crumbs = [
     )
   }
 
+  <div class="gd-cta no-print">
+    <strong>{lang==='en'?'Ready to find a job?':'এবার চাকরি খুঁজুন'}</strong>
+    <div><a class="gd-btn" href={localePath(lang,'jobs')}>💼 {lang==='en'?'See jobs':'চাকরি দেখুন'}</a>
+    <a class="gd-btn gd-btn-alt" href={localePath(lang,'guides')}>📖 {lang==='en'?'All guides':'সব গাইড'}</a></div>
+  </div>
   <p class="small muted" style="margin-top:24px">{t(lang, 'guide.disclaimer')}</p>
   <p class="small muted">
     {lang === 'en' ? 'Last checked' : 'সর্বশেষ যাচাই'}: {formatDate(d.lastCheckedAt, lang)}
@@ -113,8 +124,7 @@ const crumbs = [
 
   {
     related.length > 0 && (
-      <section class="no-print">
-        <h2>{t(lang, 'page.relatedGuides')}</h2>
+      <section class="gd-related no-print"><h2>📚 {t(lang, 'page.relatedGuides')}</h2>
         <div class="guide-grid">
           {related.map((g) => (
             <a class="guide-card" href={localePath(lang, `guides/${g.slug}`)}>
@@ -132,3 +142,40 @@ const crumbs = [
     )
   }
 </ArticleLayout>
+<style>
+.gd-hero{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(232,242,251,.78));border:1.5px solid #fff;border-radius:24px;padding:22px;box-shadow:0 18px 40px rgba(18,58,92,.14);backdrop-filter:blur(10px);margin:0 0 20px}
+.gd-hero-icon{font-size:2.6rem;background:linear-gradient(135deg,#123a5c,#1d6fb8);border-radius:20px;padding:12px;line-height:1;box-shadow:0 12px 26px rgba(18,58,92,.28)}
+.gd-kicker{display:inline-block;background:#fff3e0;color:#9a3412;font-weight:800;border-radius:999px;padding:3px 14px;font-size:.85rem}
+.gd-summary{font-size:1.18rem;line-height:1.75;color:#152a42;margin:10px 0;font-weight:600}
+.gd-meta{display:flex;flex-wrap:wrap;gap:8px}.gd-meta span{background:#e8f2fb;color:#123a5c;font-weight:700;border-radius:999px;padding:5px 13px;font-size:.9rem}
+.gd-toc{background:linear-gradient(135deg,#fff8ec,#eef6ff);border:1.5px solid #f5c48a;border-radius:20px;padding:18px 20px;margin:0 0 24px}
+.gd-toc strong{color:#123a5c;font-size:1.05rem}.gd-toc-list{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 0;padding:0}
+.gd-toc-list a{display:inline-block;background:#fff;border:1.5px solid #bcd8f2;color:#123a5c;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 15px;box-shadow:0 5px 14px rgba(18,58,92,.09)}
+.gd-toc-list a:hover{background:#123a5c;color:#fff}
+.gd-body{font-size:1.12rem;line-height:1.9;color:#22364d}
+.gd-body :global(h2){background:linear-gradient(90deg,#123a5c,#1d6fb8);color:#fff;border-radius:16px;padding:14px 20px;font-size:1.35rem;line-height:1.5;margin:34px 0 16px;box-shadow:0 12px 28px rgba(18,58,92,.22);scroll-margin-top:90px}
+.gd-body :global(h2:nth-of-type(3n+2)){background:linear-gradient(90deg,#9a3412,#e86a17)}
+.gd-body :global(h2:nth-of-type(3n)){background:linear-gradient(90deg,#0b6b3a,#128a43)}
+.gd-body :global(h3){color:#123a5c;font-size:1.2rem;margin:24px 0 10px;padding-left:12px;border-left:5px solid #ffb020}
+.gd-body :global(p){margin:0 0 16px}
+.gd-body :global(ul){list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.gd-body :global(ul li){background:rgba(255,255,255,.88);border:1.5px solid #dbe6f0;border-radius:14px;padding:12px 16px 12px 46px;position:relative;box-shadow:0 7px 18px rgba(18,58,92,.07)}
+.gd-body :global(ul li::before){content:'✅';position:absolute;left:14px;top:12px}
+.gd-body :global(ol){list-style:none;counter-reset:step;padding:0;margin:0 0 20px;display:grid;gap:12px}
+.gd-body :global(ol li){counter-increment:step;background:linear-gradient(135deg,#fff,#eef6ff);border:1.5px solid #bcd8f2;border-radius:16px;padding:14px 18px 14px 62px;position:relative}
+.gd-body :global(ol li::before){content:counter(step);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e86a17,#c2410c);color:#fff;font-weight:800;display:grid;place-items:center}
+.gd-body :global(blockquote){background:#fff3e0;border:2px solid #f5b25e;border-left:8px solid #e86a17;border-radius:16px;padding:16px 20px;margin:20px 0;font-weight:600;color:#7c2d12}
+.gd-body :global(blockquote::before){content:'⚠️ ';font-size:1.2rem}
+.gd-body :global(a){color:#1d6fb8;font-weight:700}
+.gd-body :global(table){width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;margin:16px 0 22px;background:#fff;box-shadow:0 10px 24px rgba(18,58,92,.1)}
+.gd-body :global(th){background:#123a5c;color:#fff;padding:12px;text-align:left}
+.gd-body :global(td){padding:11px 12px;border-top:1px solid #e1ecf5}
+.gd-body :global(img){border-radius:18px;max-width:100%;height:auto;box-shadow:0 14px 32px rgba(18,58,92,.16)}
+.gd-sources,.gd-related{background:rgba(255,255,255,.85);border:1.5px solid #dbe6f0;border-radius:20px;padding:20px;margin-top:28px}
+.gd-cta{background:linear-gradient(135deg,#123a5c,#1d6fb8);color:#fff;border-radius:22px;padding:24px;margin-top:30px;text-align:center;box-shadow:0 18px 38px rgba(18,58,92,.26)}
+.gd-cta strong{font-size:1.3rem;display:block;margin-bottom:14px}
+.gd-btn{display:inline-block;background:#fff;color:#123a5c!important;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 24px;margin:4px}
+.gd-btn-alt{background:#ffb020;color:#5b2c00!important}
+@media(max-width:640px){.gd-hero{padding:16px}.gd-hero-icon{font-size:2rem;padding:9px}.gd-summary{font-size:1.05rem}.gd-body{font-size:1.06rem}.gd-body :global(h2){font-size:1.18rem;padding:12px 15px}}
+</style>
+
