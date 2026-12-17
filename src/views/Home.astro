@@ -204,6 +204,7 @@ const faqs=[
                 <strong>{p.title}</strong>
                 <span>{p.text}</span>
               </span>
+              <span class="ch-path-arrow" aria-hidden="true">➜</span>
             </a>
           ))
         }
@@ -507,35 +508,49 @@ const faqs=[
   .ch-stats-text strong { color: #92400e; font-weight: 700; }
 
   /* ---------------------------------------------------- path cards */
-  .ch-paths-block { position: relative; z-index: 3; padding: 0 16px; margin-top: 8px; }
-  .ch-paths-block h2 { margin: 0 2px 10px; font-size: 21px; font-weight: 700; color: #123a5c; }
-  .ch-path-cards { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .ch-paths-block { position: relative; z-index: 3; padding: 0 16px; margin-top: 10px; }
+  .ch-paths-block h2 { margin: 0 2px 10px; font-size: 23px; font-weight: 800; color: #123a5c; }
+  .ch-path-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .ch-path-card {
+    position: relative; overflow: hidden;
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 56px;
-    padding: 9px 14px;
-    border-radius: 16px;
+    gap: 14px;
+    min-height: 72px;
+    padding: 12px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.45);
     color: #ffffff;
     text-decoration: none;
-    box-shadow: 0 12px 24px rgba(18, 58, 92, 0.28);
+    transition: transform .18s ease, box-shadow .18s ease;
   }
-  .ch-path-card.is-jobs { background: linear-gradient(135deg, #2b8fd8, #123a5c); }
-  .ch-path-card.is-study { background: linear-gradient(135deg, #5b7fe0, #33459e); }
-  .ch-path-card.is-rules { background: linear-gradient(135deg, #e86a17, #9a3412); }
+  .ch-path-card::after { content: ""; position: absolute; right: -34px; top: -52px; width: 128px; height: 128px; border-radius: 50%; background: rgba(255,255,255,.16); pointer-events: none; }
+  .ch-path-card:hover, .ch-path-card:focus-visible { transform: translateY(-3px); }
+  .ch-path-card.is-jobs { background: linear-gradient(120deg, #38a8e8, #1d6fb8 55%, #123a5c); box-shadow: 0 14px 28px rgba(29,111,184,.38); }
+  .ch-path-card.is-study { background: linear-gradient(120deg, #7d9bf0, #5b7fe0 55%, #33459e); box-shadow: 0 14px 28px rgba(91,127,224,.38); }
+  .ch-path-card.is-rules { background: linear-gradient(120deg, #fb923c, #e86a17 55%, #9a3412); box-shadow: 0 14px 28px rgba(232,106,23,.38); }
   .ch-path-ico {
-    flex: none;
+    flex: none; position: relative; z-index: 1;
     display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.22);
-    font-size: 19px;
+    width: 54px; height: 54px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 14px rgba(0,0,0,.18);
+    font-size: 28px;
     line-height: 1;
   }
-  .ch-path-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .ch-path-copy strong { font-size: 17.3px; font-weight: 700; line-height: 1.25; }
-  .ch-path-copy span { font-size: 14.4px; line-height: 1.35; opacity: 0.95; }
+  .ch-path-copy { flex: 1; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ch-path-copy strong { font-size: 20px; font-weight: 800; line-height: 1.22; }
+  .ch-path-copy span { font-size: 15.5px; font-weight: 600; line-height: 1.3; opacity: 0.96; }
+  .ch-path-arrow { flex: none; position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.92); color: #123a5c; font-size: 19px; font-weight: 800; box-shadow: 0 6px 14px rgba(0,0,0,.2); }
+  .ch-path-card.is-rules .ch-path-arrow { color: #c2410c; }
+  @media (max-width: 420px) {
+    .ch-path-card { gap: 12px; padding: 12px 14px; min-height: 70px; }
+    .ch-path-ico { width: 50px; height: 50px; font-size: 26px; }
+    .ch-path-copy strong { font-size: 18.5px; }
+    .ch-path-copy span { font-size: 14.5px; }
+    .ch-path-arrow { width: 36px; height: 36px; font-size: 17px; }
+  }
 
   /* ------------------------------------------------------- features */
   .ch-features { padding: 20px 16px 8px; background: radial-gradient(420px 220px at 12% 0%, rgba(29,111,184,.16), transparent 65%), radial-gradient(420px 240px at 92% 18%, rgba(232,106,23,.16), transparent 65%), linear-gradient(180deg,#ffffff,#eef6fd 55%,#ffffff); }
@@ -673,8 +688,8 @@ const faqs=[
     .ch-search input { font-size: 16px; }
     .ch-chips { max-width: none; }
     .ch-chip { font-size: 15px; }
-    .ch-paths-block { padding: 0 28px; margin-top: 40px; }
-    .ch-path-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ch-paths-block { padding: 0 28px; margin-top: 28px; }
+    .ch-path-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .ch-features { padding: 20px 28px 4px; }
     .ch-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ch-latest { padding: 26px 28px 4px; }
