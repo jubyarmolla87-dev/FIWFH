@@ -742,6 +742,90 @@
         "united-kingdom-senior-dental-nurse-george-eliot-coventry"
       ],
       "approvedAt": "2026-12-18"
+    },
+    {
+      "id": "batch-2026-12-17-2110",
+      "title": "batch-2026-12-17-2110 নতুন batch — ২০টি job (১৭ ডিসেম্বর ২০২৬, রাত ৯:১০ check)",
+      "submittedAt": "2026-12-18",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "poland-production-worker-food-factory-bielany-wroclawskie",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "cyprus-waiter-adelais-bay-hotel-famagusta",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "norway-resort-team-member-skibotn-sky-lodges",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "croatia-housekeeper-hotel-materra-cepin",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-kitchen-helper-hilton-munich",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "austria-chef-de-rang-hotel-salnerhof-ischgl",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "malta-domestic-cleaner-jobsplus-461463",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "ireland-catering-assistant-hse-donegal",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "united-kingdom-healthcare-assistant-nhs-liverpool",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "uae-warehouse-assistant-al-futtaim-dubai",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "uae-housekeeping-attendant-jumeirah-oasis-village",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "saudi-arabia-housekeeping-attendant-marriott-dammam",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "qatar-sales-assistant-duty-free-doha",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "singapore-cleaner-marina-bay-sands",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "malaysia-warehouse-assistant-tiong-nam-johor-bahru",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "japan-ssw-metal-machining-mintoku-gunma",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "united-states-farmworkers-smith-packing-somerton-h2a",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "australia-care-manager-registered-nurse-forbes-nsw",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-llm-trainer-video-annotation-turing",
+          "submittedAt": "2026-12-18"
+        }
+      ]
     }
   ]
 }
