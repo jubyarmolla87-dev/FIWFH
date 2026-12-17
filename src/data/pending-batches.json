@@ -652,6 +652,74 @@
         "remote-image-edit-qa-specialist-edatabae-bangladesh"
       ],
       "approvedAt": "2026-12-17"
+    },
+    {
+      "id": "batch-2026-12-17-1522-feed1",
+      "title": "Feed batch 2026-12-17-1522 #1 — 15 jobs",
+      "submittedAt": "2026-12-17",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "united-states-shuttle-bus-drivers-florida-orange-gold-llc-h-300-26351-439882",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-general-farm-laborer-harry-mccune-h-300-26351-439877",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farmworker-buster-s-crawfish-h-300-26307-340551",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-agricultural-equipment-operator-wade-parsons-h-300-26346-429346",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farm-laborer-halal-pastures-llc-h-300-26351-439871",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-shuttle-driver-and-chauffeurs-florida-orange-gold-llc-h-300-26351-439866",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farm-laborer-stoneledge-farm-llc-h-300-26351-439865",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-general-farm-laborer-wheelin-squealin-llc-h-300-26351-439859",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-nursery-sod-worker-farmworker-saratoga-sod-farm-inc-h-300-26351-439854",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farmworker-laborer-wittenbach-orchards-llc-h-300-26351-439850",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-nursery-worker-arthur-weiler-inc-h-300-26351-439843",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-agricultural-equipment-operator-m2-farms-llc-h-300-26351-439830",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farmworkers-and-laborers-crop-benito-martinez-jr-h-300-26343-417838",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farmworker-laborer-twin-bee-orchards-llc-h-300-26351-439817",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-agricultural-equipment-operator-ty-rogers-farms-h-300-26351-439814",
+          "submittedAt": "2026-12-17"
+        }
+      ]
     }
   ]
 }
