@@ -31,13 +31,18 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
         <span class="chip">{countLabel(lang, COUNTRIES.length, 'country')} · {lang === 'en' ? 'with country info' : 'দেশের তথ্য আছে'}</span>
         <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
       </div>
+      <label class="country-search">
+        <span>🔍</span>
+        <input id="country-search" type="search" placeholder={lang === 'en' ? 'Search country…' : 'দেশ খুঁজুন…'} autocomplete="off" />
+      </label>
+      <p id="country-no-result" class="empty-state" hidden>{lang === 'en' ? 'No country found.' : 'কোনো দেশ পাওয়া যায়নি।'}</p>
     </div>
 
     {
       REGIONS.map((r) => {
-        const list = COUNTRIES.filter((c) => c.region === r.id);
+        const list = COUNTRIES.filter((c) => c.region === r.id).sort((a,b)=>jobs.filter(j=>j.data.country===b.id).length-jobs.filter(j=>j.data.country===a.id).length || a.nameEn.localeCompare(b.nameEn));
         return (
-          <section class="section section-tight">
+          <section class="section section-tight country-region">
             <div class="section-head">
               <h2>{lang === 'en' ? r.nameEn : r.nameBn}</h2>
               <a class="link-more" href={localePath(lang, `regions/${r.id}`)}>
@@ -48,7 +53,7 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
               {list.map((c) => {
                 const n = jobs.filter((j) => j.data.country === c.id).length;
                 return (
-                  <a class="region-card" href={localePath(lang, `countries/${c.slug}`)}>
+                  <a class="region-card country-card" data-search={`${c.nameBn} ${c.nameEn} ${c.code} ${c.aliases.join(' ')}`.toLowerCase()} href={localePath(lang, `countries/${c.slug}`)}>
                     <div class="region-body">
                       <h3>
                         <img class="job-flag" src={flagSrc(c.code)} alt="" width="24" height="17" loading="lazy" />
@@ -56,7 +61,7 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
                       </h3>
                       <p>{lang === 'en' ? c.descriptionEn : c.descriptionBn}</p>
                       <span class:list={['region-count', n === 0 ? 'is-empty' : '']}>
-                        {n > 0 ? countLabel(lang, n, 'job') : t(lang, 'notice.emptySection')}
+                        {n > 0 ? countLabel(lang, n, 'job') : lang === 'en' ? '0 jobs yet' : 'এখনো চাকরি নেই (০)'}
                       </span>
                     </div>
                   </a>
@@ -69,3 +74,22 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
     }
   </div>
 </MainLayout>
+<style>
+.country-search{display:flex;align-items:center;gap:8px;max-width:520px;margin-top:16px;padding:10px 14px;background:#fff;border:2px solid #bcd8f2;border-radius:999px}
+.country-search input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0}
+</style>
+<script>
+const input=document.getElementById('country-search');
+input?.addEventListener('input',()=>{
+ const q=input.value.trim().toLowerCase(); let any=false;
+ document.querySelectorAll('.country-region').forEach(sec=>{
+  let shown=0;
+  sec.querySelectorAll('.country-card').forEach(card=>{
+   const ok=!q||card.dataset.search.includes(q);
+   card.style.display=ok?'':'none'; if(ok){shown++;any=true;}
+  });
+  sec.style.display=shown?'':'none';
+ });
+ document.getElementById('country-no-result').hidden=any;
+});
+</script>
