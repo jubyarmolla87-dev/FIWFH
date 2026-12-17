@@ -567,57 +567,23 @@
       "id": "batch-2026-12-17-0153",
       "title": "batch-2026-12-17-0153 নতুন batch — ১২টি job (১৭ ডিসেম্বর ২০২৬, রাত ১:৫৩ check)",
       "submittedAt": "2026-12-17",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "saudi-arabia-guestroom-attendant-four-seasons-amaala",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "qatar-mini-bar-attendant-raffles-fairmont-doha",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "uae-housekeeping-attendant-fairmont-dubai",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "maldives-mini-bar-waiter-meeru",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malta-kitchen-helper-vella-kenneth-imgarr",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-kingdom-registered-nurse-barchester-cheltenham",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "germany-cook-hotel-an-der-therme-bad-sulza",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "finland-health-facility-cleaner-siskon-helsinki",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "denmark-housekeeper-motel-one-copenhagen",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "canada-kitchen-helper-whitehorse-50891713",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-landscapers-ground-care-north-andover-h2b",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "remote-talent-operations-coordinator-supabase",
-          "submittedAt": "2026-12-17"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "saudi-arabia-guestroom-attendant-four-seasons-amaala",
+        "qatar-mini-bar-attendant-raffles-fairmont-doha",
+        "uae-housekeeping-attendant-fairmont-dubai",
+        "maldives-mini-bar-waiter-meeru",
+        "malta-kitchen-helper-vella-kenneth-imgarr",
+        "united-kingdom-registered-nurse-barchester-cheltenham",
+        "germany-cook-hotel-an-der-therme-bad-sulza",
+        "finland-health-facility-cleaner-siskon-helsinki",
+        "denmark-housekeeper-motel-one-copenhagen",
+        "canada-kitchen-helper-whitehorse-50891713",
+        "united-states-landscapers-ground-care-north-andover-h2b",
+        "remote-talent-operations-coordinator-supabase"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }
