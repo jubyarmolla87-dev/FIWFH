@@ -28,6 +28,7 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <h2>পরিচালনায়</h2>
 <p>FIWFH পরিচালনা করেন <strong>Zubair Bin Daud</strong>। এটি একটি সম্পূর্ণ ফ্রি সেবা — আমরা কোনো এজেন্সি নই, চাকরি বা ভিসার জন্য কারো কাছ থেকে টাকা নিই না এবং কোনো নিশ্চয়তাও দিই না।</p>
+<p>📍 ঠিকানা: কালাচাঁদপুর, গুলশান-২, ঢাকা-১২১২</p>
 
 <h2>কেন এই সাইট</h2>
 <p>বিদেশে চাকরির তথ্য এখন ছড়িয়ে আছে ফেসবুক গ্রুপ, এজেন্সির পোস্ট, বিভিন্ন ওয়েবসাইট আর সরকারি অফিসে। অনেক তথ্য ভুয়া, অনেক পুরোনো, আর প্রায় কিছুই বাংলায় গোছানো নয়। ফলে সাধারণ মানুষ হয় বিভ্রান্ত হন, নয়তো অতিরিক্ত টাকা খোয়ান।</p>
@@ -63,6 +64,7 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <h2>Who runs FIWFH</h2>
 <p>FIWFH is run by <strong>Zubair Bin Daud</strong>. It is a completely free service — we are not an agency, we never take money for a job or visa, and we give no guarantee.</p>
+<p>📍 Location: Kalachandpur, Gulshan-2, Dhaka-1212</p>
 
 <h2>Why this site exists</h2>
 <p>Overseas job information is scattered across Facebook groups, agency posts, websites and government offices. Much of it is fake, much is outdated, and almost none of it is organised in Bengali. Ordinary people end up confused, or they lose money to intermediaries.</p>
