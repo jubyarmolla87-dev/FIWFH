@@ -40,6 +40,7 @@ import Support from '../views/Support.astro';
 import ScholarshipsIndex from '../views/ScholarshipsIndex.astro';
 import ScholarshipDetail from '../views/ScholarshipDetail.astro';
 import CareerMatching from '../views/CareerMatching.astro';
+import NotFound from '../views/NotFound.astro';
 import { SCHOLARSHIPS } from '../data/scholarships';
 
 export const getStaticPaths = (async () => {
@@ -70,11 +71,12 @@ export const getStaticPaths = (async () => {
 
     for (const job of jobs) {
       /* Same-country jobs first (owner redesign); same-sector only fills. */
-      const sameCountry = jobs.filter((j) => j.id !== job.id && j.data.country === job.data.country);
+      const sameBoth = jobs.filter((j) => j.id !== job.id && j.data.country === job.data.country && j.data.sector === job.data.sector);
+      const sameCountry = jobs.filter((j) => j.id !== job.id && j.data.country === job.data.country && j.data.sector !== job.data.sector);
       const sameSector = jobs.filter(
         (j) => j.id !== job.id && j.data.country !== job.data.country && j.data.sector === job.data.sector,
       );
-      const related = [...sameCountry, ...sameSector].slice(0, 3);
+      const related = [...sameBoth, ...sameCountry, ...sameSector].slice(0, 3);
       add(lang, `jobs/${job.id}`, { page: 'job', job, related });
     }
 
@@ -157,6 +159,7 @@ export const getStaticPaths = (async () => {
 
     /* Permanent destinations: the owner requires both, and neither is a
        placeholder route that redirects somewhere else. */
+    add(lang, '404', { page: 'notfound' });
     add(lang, 'community', { page: 'community' });
     add(lang, 'feedback', { page: 'feedback' });
     add(lang, 'support', { page: 'support' });
@@ -233,6 +236,7 @@ const VIEWS: Record<string, any> = {
   guides: GuidesIndex,
   guide: GuideDetail,
   static: StaticPageView,
+  notfound: NotFound,
   community: Community,
   feedback: Feedback,
   support: Support,

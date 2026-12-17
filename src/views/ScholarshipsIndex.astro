@@ -9,6 +9,8 @@ import { SCHOLARSHIPS } from '../data/scholarships';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const visibleScholarships = SCHOLARSHIPS.filter((s) => !s.deadline || s.deadline >= today);
 ---
 
 <MainLayout
@@ -35,7 +37,7 @@ const { lang } = Astro.props;
       <label for="sp-country">{lang === 'en' ? '🎓 Pick a country:' : '🎓 দেশ বেছে নিন:'}</label>
       <select id="sp-country">
         <option value="">{lang === 'en' ? 'All countries' : 'সব দেশ'}</option>
-        {[...new Map(SCHOLARSHIPS.map((x) => [x.countryId ?? 'multi', x.countriesLabel[lang]])).entries()].map(([id,label]) => (
+        {[...new Map(visibleScholarships.map((x) => [x.countryId ?? 'multi', x.countriesLabel[lang]])).entries()].map(([id,label]) => (
           <option value={id}>{label}</option>
         ))}
       </select>
@@ -49,7 +51,7 @@ const { lang } = Astro.props;
     </div>
     <p class="empty-state" data-sp-empty hidden>{lang === 'en' ? 'No scholarship matches — try All.' : 'মিলছে না — “সব” বেছে দেখুন।'}</p>
     <div class="sp-grid">
-      {SCHOLARSHIPS.map((s) => <ScholarshipCard scholarship={s} lang={lang} />)}
+      {visibleScholarships.map((s) => <ScholarshipCard scholarship={s} lang={lang} />)}
     </div>
   </div>
 </MainLayout>

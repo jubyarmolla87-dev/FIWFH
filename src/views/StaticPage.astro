@@ -106,11 +106,11 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
             ) : (
               <>
                 <div class="alert alert-info">
-                  <strong>{lang === 'en' ? 'Online form is not configured yet' : 'অনলাইন ফর্ম এখনো চালু হয়নি'}</strong>
+                  <strong>{lang === 'en' ? '✉️ Email us directly' : '✉️ সরাসরি ইমেইল করুন'}</strong>
                   <p>
                     {lang === 'en'
-                      ? 'The online form has not been set up yet. Please use email instead — it reaches the same inbox.'
-                      : 'অনলাইন ফর্মটি এখনো সেট করা হয়নি। অনুগ্রহ করে ইমেইল ব্যবহার করুন — একই ইনবক্সে মেসেজ পৌঁছাবে।'}
+                      ? 'The fastest way to reach us is email — we read every message.'
+                      : 'আমাদের কাছে পৌঁছানোর সবচেয়ে সহজ উপায় ইমেইল — প্রতিটি বার্তা আমরা পড়ি।'}
                   </p>
                 </div>
                 <a class="btn btn-primary" href={mailto}>{lang === 'en' ? 'Send an email' : 'ইমেইল পাঠান'}</a>

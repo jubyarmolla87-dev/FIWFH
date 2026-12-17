@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import { SECTORS } from '../data/sectors';
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
@@ -48,6 +49,7 @@ const languageOptions = [...langCounts.entries()]
 
 const sectorCounts = new Map<string, number>();
 for (const job of catalog) if (job.sector) sectorCounts.set(job.sector, (sectorCounts.get(job.sector) ?? 0) + 1);
+const sectorLabel = (id: string) => { const s = SECTORS.find((x) => x.id === id || x.slug === id); return s ? (lang === 'en' ? s.nameEn : s.nameBn) : id.replace(/-/g, ' '); };
 const sectorOptions = [...sectorCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,14).map(([sector,count])=>({sector,count}));
 const countryCounts = new Map<string, number>();
 for (const job of catalog) countryCounts.set(job.countryId,(countryCounts.get(job.countryId)??0)+1);
@@ -164,7 +166,7 @@ const strings = {
         <fieldset class="cm-group">
           <legend>💼 {L('কোন ধরনের কাজ চান? (ঐচ্ছিক)','Preferred job type (optional)')}</legend>
           <div class="cm-chips">
-            {sectorOptions.map((o)=>(<label class="cm-chip"><input type="checkbox" name="cm-sector" value={o.sector} /><span>{o.sector} ({o.count})</span></label>))}
+            {sectorOptions.map((o)=>(<label class="cm-chip"><input type="checkbox" name="cm-sector" value={o.sector} /><span>{sectorLabel(o.sector)} ({o.count})</span></label>))}
           </div>
         </fieldset>
 

@@ -126,6 +126,7 @@ const PAYMENT_METHODS = [
     <section class="panel glass-panel sup-pay" aria-labelledby="sup-pay-title">
       <h2 id="sup-pay-title">📱 {L('টাকা পাঠানোর মাধ্যম', 'How to send money')}</h2>
       <p class="sup-pay-note" role="note">{t(lang, 'support.payNote')}</p>
+      <p class="sup-pay-note" role="note">❤️ {L('সাপোর্ট সম্পূর্ণ স্বেচ্ছায়। সাপোর্ট করলে চাকরি/ভিসা পাওয়া যাবে না, না করলেও কোনো ক্ষতি নেই — সব চাকরি সবার জন্য ফ্রি।','Support is completely voluntary. Supporting does not get you a job or visa, and not supporting causes no harm — every job is free for everyone.')}</p>
       <ul class="sup-pay-list">
         {PAYMENT_METHODS.map((m) => (
           <li class={`sup-pay-row sup-${m.id}`}>
