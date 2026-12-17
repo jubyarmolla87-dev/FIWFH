@@ -420,3 +420,31 @@ html[data-theme="dark"] .hub-card,html[data-theme="dark"] .hub-profile,html[data
 html[data-theme="dark"] .hub-card-title,html[data-theme="dark"] .hub-name{color:#fff!important}
 html[data-theme="dark"] .hub-card-text{color:#c7d6e6}
 @media(max-width:640px){.hub-grid{grid-template-columns:1fr 1fr;gap:12px}.hub-card{padding:0 13px 14px!important}.hub-card-scene{margin:0 -13px 4px;padding:16px 13px 12px}.hub-card-emoji{font-size:36px}}
+
+/* ALL pages guide-style colourful polish */
+body .panel,body .card,body .jd-sec,body .jd-box,body .cd-route,body .region-card,body .sp-card,body .channel,body .trust-item,body .pref-group,body .cm-group,body .route-card,body .sector-card,body .occupation-card{position:relative;overflow:hidden;border-radius:22px!important;border:1.5px solid rgba(255,255,255,.92)!important;background:linear-gradient(165deg,rgba(255,255,255,.93),rgba(238,245,251,.72))!important;backdrop-filter:blur(9px) saturate(1.35);box-shadow:0 16px 36px rgba(18,58,92,.12)!important;transition:transform .18s ease,box-shadow .18s ease}
+body .panel::before,body .card::before,body .jd-sec::before,body .jd-box::before,body .cd-route::before,body .channel::before,body .trust-item::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,#123a5c,#1d6fb8,#06b6d4)}
+body .panel:nth-of-type(3n+2)::before,body .jd-sec:nth-of-type(3n+2)::before{background:linear-gradient(90deg,#e86a17,#ffb020,#ec4899)}
+body .panel:nth-of-type(3n)::before,body .jd-sec:nth-of-type(3n)::before{background:linear-gradient(90deg,#059669,#22c55e,#84cc16)}
+body a.panel:hover,body a.card:hover,body .cd-route:hover,body .region-card:hover,body .sp-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(18,58,92,.18)!important}
+body .section-head h2,body .panel h2,body .jd-sec h2,body .article-head h1{background:linear-gradient(90deg,#123a5c,#1d6fb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body .prose h2{display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(120deg,#123a5c,#1d6fb8);color:#fff!important;-webkit-text-fill-color:#fff;font-size:1.15rem;box-shadow:0 10px 22px rgba(18,58,92,.22)}
+body .prose h2:nth-of-type(3n+2){background:linear-gradient(120deg,#c2410c,#e86a17)}
+body .prose h2:nth-of-type(3n){background:linear-gradient(120deg,#047857,#22c55e)}
+body .prose p,body .prose li{font-size:1.05rem;line-height:1.75;color:#24384e}
+body .prose ul li::marker{content:"✅ "}
+body .article-head{position:relative;overflow:hidden;padding:28px 24px;border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.85),rgba(232,242,251,.65)),radial-gradient(420px 200px at 95% 0,rgba(255,176,32,.4),transparent 60%),radial-gradient(420px 220px at 0 100%,rgba(236,72,153,.25),transparent 60%);border:1.5px solid rgba(255,255,255,.92);box-shadow:0 18px 40px rgba(18,58,92,.12);margin-bottom:20px}
+body .empty-state{border:2px dashed #f5b25e!important;background:linear-gradient(140deg,#fff7ed,rgba(255,255,255,.85))!important;border-radius:22px!important;font-size:1.05rem}
+body .empty-state::before{content:"🔍";display:block;font-size:40px;margin-bottom:8px}
+body .alert{border-radius:18px!important;border:1.5px solid #f5b25e!important;background:linear-gradient(120deg,#fff7ed,#fff3e0)!important;padding:16px 18px}
+body .chip{font-weight:800}
+body .page-facts .chip:nth-child(4n+1){background:#e8f2fb;border-color:#bcd8f2;color:#123a5c}
+body .page-facts .chip:nth-child(4n+2){background:#fff3e0;border-color:#f5b25e;color:#9a3412}
+body .page-facts .chip:nth-child(4n+3){background:#e7f6ec;border-color:#93d3ab;color:#0b6b3a}
+body .page-facts .chip:nth-child(4n){background:#fce7f3;border-color:#f9a8d4;color:#9d174d}
+body .jd-chip,body .gm-chip{border-radius:999px;font-weight:800;background:#e8f2fb;color:#123a5c;padding:6px 14px}
+body .source-list li{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.85);border:1.5px solid #dbe6f0;margin-bottom:8px}
+body .fb-field label,body .ct-field label,body .cm-label{font-weight:900;color:#123a5c}
+body .check-row{box-shadow:0 6px 16px rgba(18,58,92,.07)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .card,html[data-theme="dark"] .jd-sec,html[data-theme="dark"] .jd-box,html[data-theme="dark"] .article-head{background:#12233a!important;color:#e6eef7!important;border-color:#27405e!important}
+html[data-theme="dark"] .prose p,html[data-theme="dark"] .prose li{color:#d7e4f2}
