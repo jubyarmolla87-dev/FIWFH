@@ -235,7 +235,7 @@ const features = [
        background runs edge-to-edge directly under the header. */
     width: 100vw;
     max-width: none;
-    margin: -16px calc(50% - 50vw) 0;
+    margin: -20px calc(50% - 50vw) 0; /* cancel main padding-top (20px phone / 26px >=768) so hero is flush under header */
     border-radius: 0;
     box-sizing: border-box;
     background: radial-gradient(circle at 88% -6%, rgba(255,176,32,.55), transparent 42%), radial-gradient(circle at 2% 30%, rgba(125,195,245,.6), transparent 42%), radial-gradient(rgba(29,111,184,.13) 1px, transparent 1.4px), linear-gradient(180deg,#ffffff 0%,#e3f1fd 100%); background-size:auto,auto,19px 19px,auto;
@@ -543,9 +543,10 @@ const features = [
 
   /* ------------------------------------------------------- laptop */
   @media (min-width: 1024px) {
-    .ch-hero-stage { padding: 2.4vw 3vw 2.2vw; min-height: 31vw; box-sizing: border-box; }
+    .ch-hero { margin-top: -26px; }
+    .ch-hero-stage { padding: 2.4vw 3vw 2.6vw; min-height: 34vw; box-sizing: border-box; }
     .ch-hero h1 { margin-top: 0; max-width: 580px; font-size: 36px; line-height: 1.26; }
-    .ch-hero-copy { width: 54.3%; max-width: none; padding: 0; }
+    .ch-hero-copy { width: 49%; max-width: none; padding: 0; }
     .ch-hero-note { font-size: 16.5px; }
     .ch-search { max-width: none; margin-inline: 0; }
     .ch-search input { font-size: 16px; }
