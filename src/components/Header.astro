@@ -67,7 +67,7 @@ const others = [
           data-core-aria="nav.profile"
         >
           <span class="header-profile-avatar-slot" data-auth-avatar-slot></span>
-          <span class="profile-emoji" aria-hidden="true">👤</span>
+          <span class="profile-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="8" r="3.6" fill="#fff"/><path d="M4.5 19.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5" fill="#fff"/></svg></span>
         </summary>
         <div class="profile-menu-panel">
           <div class="profile-head"><span class="profile-head-ava">👤</span><span><strong>{bn ? 'আমার FIWFH' : 'My FIWFH'}</strong><small>{bn ? 'সেভ, অ্যালার্ট আর সব সুবিধা এক জায়গায়' : 'Saved jobs, alerts and more in one place'}</small></span></div>
@@ -161,13 +161,18 @@ const others = [
     padding: 0;
     border: 2px solid #e86a17;
     border-radius: 50%;
-    background: #ffb020;
-    color: #5b3400;
+    background: linear-gradient(135deg, #123a5c, #1d6fb8);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(18,58,92,.28), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .18s ease, box-shadow .18s ease;
     cursor: pointer;
     list-style: none;
   }
   .profile-menu-btn::-webkit-details-marker { display: none; }
-  .profile-emoji { font-size: 20px; line-height: 1; }
+  .profile-emoji { display: grid; place-items: center; line-height: 1; }
+  .profile-menu-btn:hover, .profile-menu-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(18,58,92,.34), inset 0 1px 0 rgba(255,255,255,.4); }
+  .profile-menu-btn::after { content: ""; position: absolute; right: 1px; bottom: 1px; width: 10px; height: 10px; border-radius: 50%; background: #e86a17; border: 2px solid #fff; }
+  .header-profile-avatar-slot { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
   .header-profile-avatar-slot:empty { display: none; }
   .header-profile-avatar-slot :global(img),
   .header-profile-avatar-slot img {
@@ -224,7 +229,7 @@ const others = [
   .profile-menu-panel{min-width:300px;max-width:min(92vw,320px);max-height:82vh;overflow:auto;border-radius:22px;padding:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.5);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 28px 56px rgba(18,58,92,.25)}
   .profile-head{display:flex;gap:11px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(120deg,#123a5c,#1d6fb8);color:#fff;margin-bottom:8px}
   .profile-head strong{display:block;font-size:17px}.profile-head small{opacity:.88}
-  .profile-head-ava{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffb020;font-size:24px;flex:none}
+  .profile-head-ava{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#123a5c,#1d6fb8);border:2px solid #e86a17;font-size:24px;color:#fff;flex:none}
   .pm-group{margin:10px 8px 3px;font-size:12px;font-weight:800;color:#8aa0b5;text-transform:uppercase}
   .pm-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--bg);font-size:19px;flex:none}
   .profile-menu-item{gap:11px;border-radius:14px}
