@@ -677,6 +677,66 @@
         "united-states-agricultural-equipment-operator-ty-rogers-farms-h-300-26351-439814"
       ],
       "approvedAt": "2026-12-17"
+    },
+    {
+      "id": "batch-2026-12-17-1522-feed2",
+      "title": "Feed batch 2026-12-17-1522 #2 — 13 jobs",
+      "submittedAt": "2026-12-17",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "united-states-agricultural-equipment-operator-barham-stevenson-company-1e3cd9b4",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-shuttle-drivers-chauffeurs-5-g-harvesting-llc-h-300-26351-439804",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-nursery-worker-poplar-ridge-nursery-llc-h-300-26351-439802",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-general-farmworker-louisiana-alligator-wholesalers-inc-h-4bc26baa",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farm-hand-fulks-family-farms-llc-h-300-26351-439778",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farm-laborer-venegas-farming-llc-h-300-26351-439766",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farm-worker-trevino-ag-services-llc-h-300-26351-439763",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-nursery-worker-hancock-evergreens-h-300-26351-439762",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farm-worker-laborer-sunray-farms-llc-h-300-26351-439753",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farmworker-four-star-partnership-farms-h-300-26351-439748",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farmworker-and-laborers-crop-monroe-family-farms-llc-h-30-d7910f04",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-farm-laborer-adams-produce-inc-h-300-26351-439722",
+          "submittedAt": "2026-12-17"
+        },
+        {
+          "id": "united-states-agricultural-equipment-operators-shuttle-drivers-chauffeu-06c9573a",
+          "submittedAt": "2026-12-17"
+        }
+      ]
     }
   ]
 }
