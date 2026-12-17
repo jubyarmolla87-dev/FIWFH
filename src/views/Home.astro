@@ -278,11 +278,6 @@ const faqs=[
     </div>
   </section>
 
-  <section class="ch-support-banner" aria-labelledby="ch-support-title">
-    <div class="ch-sup-text"><span class="ch-sup-heart" aria-hidden="true">❤️</span><h2 id="ch-support-title"> {L('ওয়েবসাইটটা ফ্রি রাখতে সাহায্য করুন','Help keep this website free')}</h2>
-    <p>{L('সাপোর্ট সম্পূর্ণ স্বেচ্ছায়, শুধু ওয়েবসাইট চালু রাখার জন্য। এটা চাকরি পাওয়ার টাকা নয়, কোনো guarantee-ও নয়।','Support is completely voluntary and only keeps the website running. It is never money for a job and gives no guarantee.')}</p></div>
-    <a href={link('support')}>{L('সাপোর্ট দেখুন →','See support →')}</a>
-  </section>
 
   <section class="ch-trust" aria-label={L('তথ্যের সোর্স', 'Where the data comes from')}>
     <p>
@@ -734,6 +729,13 @@ const faqs=[
 .ch-support-banner a{font-size:18px;padding:16px 30px;animation:chSupPulse 2s ease-in-out infinite}
 @keyframes chSupPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 @media(prefers-reduced-motion:reduce){.ch-support-banner,.ch-sup-heart,.ch-support-banner a{animation:none}}
+
+.ch-feature-card.is-support{position:relative;overflow:hidden;padding:26px!important;min-height:150px;background:linear-gradient(120deg,#123a5c,#1d6fb8,#e91e63,#e86a17)!important;background-size:220% 220%!important;animation:chSupGrad 9s ease infinite;border:3px solid rgba(255,255,255,.7)!important;box-shadow:0 24px 48px rgba(233,30,99,.32)!important;color:#fff!important}
+.ch-feature-card.is-support strong{font-size:clamp(24px,3.4vw,34px)!important;color:#fff!important;line-height:1.2}
+.ch-feature-card.is-support>span:nth-child(3){font-size:17px!important;color:#fff!important;max-width:560px;line-height:1.55}
+.ch-feature-card.is-support .ch-feature-ico{font-size:52px!important;padding:16px!important;border-radius:22px!important;background:rgba(255,255,255,.24)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)!important;animation:chSupBeat 1.6s ease-in-out infinite}
+.ch-feature-card.is-support .ch-feature-arrow{width:52px!important;height:52px!important;font-size:22px;background:#fff!important;color:#c2185b!important;animation:chSupPulse 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ch-feature-card.is-support,.ch-feature-card.is-support .ch-feature-ico,.ch-feature-card.is-support .ch-feature-arrow{animation:none}}
 </style>
 
 <script>
