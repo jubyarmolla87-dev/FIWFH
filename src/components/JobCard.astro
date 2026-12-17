@@ -108,9 +108,11 @@ const today = dateInZone(OPERATIONAL_TIMEZONE);
 const ageDays = Math.round((Date.parse(today) - Date.parse(d.publishedAt)) / 86400000);
 const isNew = Number.isFinite(ageDays) && ageDays >= 0 && ageDays <= 14;
 const expText = experienceRaw || '';
-const expRequired = /\d+\s*(\+|-|–)?\s*\d*\s*(years?|yrs?|বছর)|experience (is )?required|must have experience|অভিজ্ঞতা (লাগবে|দরকার|থাকতে হবে|আবশ্যক)/i.test(expText) && !/no experience|not required|অভিজ্ঞতা লাগবে না/i.test(expText);
-const noExperience = !expRequired && (d.experienceLevel === 'entry'
-  || /no experience|experience not (required|needed)|fresh(er|s)?\b|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(লাগবে না|দরকার নেই)|নতুনদের জন্য/i.test(expText));
+const digitReq = /[0-9\u09E6-\u09EF]+\s*(\+|-|–|থেকে)?\s*[0-9\u09E6-\u09EF]*\s*(years?|yrs?|বছর|months?|মাস)/i.test(expText);
+const explicitNo = /no experience|experience not (required|needed)|not required|fresh(er|s)?\b|entry[- ]level|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(দরকার নেই|আবশ্যক নয়)|নতুনদের জন্য|training (দেওয়া হবে|দেবে)/i.test(expText);
+const reqSignal = digitReq || /কমপক্ষে|at least|minimum|must have|experience (is )?required|অভিজ্ঞতা (লাগবে|দরকার|থাকতে হবে|আবশ্যক|প্রয়োজন)/i.test(expText);
+const notStated = !expText || /উল্লেখ নেই|not stated|not specified/i.test(expText);
+const noExperience = !digitReq && (explicitNo || (d.experienceLevel === 'entry' && notStated && !reqSignal));
 
 const salarySortFigures = salary ? monthlyBdtFigures(d, hours) : null;
 const salarySortValue = salarySortFigures?.max ?? salarySortFigures?.min ?? null;

@@ -32,7 +32,7 @@ const experienceCounts = countBy((j) => j.data.experienceLevel ?? '');
 // The "no experience needed" pill also matches jobs whose stated experience
 // text says so (JobCard's data-noexp rule); count exactly what filtering shows.
 const NOEXP_RE = /no experience|not required|experience not needed|fresh(er|s)?\b|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(লাগবে না|দরকার নেই)|নতুনদের জন্য/i;
-experienceCounts.entry = jobs.filter((j) => { const tx = j.data.experience ? cleanStatedText(lang === 'en' ? j.data.experience.en : j.data.experience.bn) : ''; const req = /\d+\s*(\+|-|–)?\s*\d*\s*(years?|yrs?|বছর)|experience (is )?required|must have experience/i.test(tx) && !/no experience|not required|অভিজ্ঞতা লাগবে না/i.test(tx); return !req && (j.data.experienceLevel === 'entry' || NOEXP_RE.test(tx)); }).length;
+experienceCounts.entry = jobs.filter((j) => { const tx = j.data.experience ? cleanStatedText(lang === 'en' ? j.data.experience.en : j.data.experience.bn) : ''; const digitReq = /[0-9\u09E6-\u09EF]+\s*(\+|-|–|থেকে)?\s*[0-9\u09E6-\u09EF]*\s*(years?|yrs?|বছর|months?|মাস)/i.test(tx); const explicitNo = /no experience|experience not (required|needed)|not required|fresh(er|s)?\b|entry[- ]level|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(দরকার নেই|আবশ্যক নয়)|নতুনদের জন্য|training (দেওয়া হবে|দেবে)/i.test(tx); const reqSignal = digitReq || /কমপক্ষে|at least|minimum|must have|experience (is )?required|অভিজ্ঞতা (লাগবে|দরকার|থাকতে হবে|আবশ্যক|প্রয়োজন)/i.test(tx); const notStated = !tx || /উল্লেখ নেই|not stated|not specified/i.test(tx); return !digitReq && (explicitNo || (j.data.experienceLevel === 'entry' && notStated && !reqSignal)); }).length;
 const educationCounts = {
   low: jobs.filter((j) => ['none', 'secondary'].includes(j.data.qualificationLevel ?? '')).length,
 };
