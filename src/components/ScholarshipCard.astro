@@ -18,7 +18,7 @@ const detailUrl = localePath(lang, `scholarships/${s.id}`);
 const deadlineText = s.deadline ? formatDate(s.deadline, lang) : s.deadlineNote[lang];
 ---
 
-<article class="sp-card">
+<article class="sp-card" data-sp-card data-sp-country={s.countryId ?? 'multi'} data-sp-search={`${s.name} ${s.countriesLabel.bn} ${s.countriesLabel.en} ${s.levelsLabel.bn} ${s.levelsLabel.en}`.toLowerCase()}>
   <div class="sp-top">
     <span class="sp-country">
       {country && <img class="sp-flag" src={flagSrc(country.code)} alt="" width="24" height="18" loading="lazy" decoding="async" />}

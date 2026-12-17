@@ -75,6 +75,14 @@ const languageChip =
               autocomplete="off"
             />
           </div>
+          <div class="polish-chips" role="group" aria-label={lang === 'en' ? 'Pick a topic' : 'বিষয় বেছে নিন'}>
+            {(lang === 'en'
+              ? [['All',''],['🚨 Scam','scam'],['💰 Cost','cost'],['🏛️ BOESL','boesl'],['🛂 Visa','visa'],['📄 Documents','document']]
+              : [['সব',''],['🚨 প্রতারণা','প্রতারণা'],['💰 খরচ','খরচ'],['🏛️ BOESL','boesl'],['🛂 ভিসা','ভিসা'],['📄 কাগজপত্র','কাগজ']]
+            ).map(([label,q],i) => (
+              <button class:list={['polish-chip', i===0 && 'is-on']} type="button" data-guide-topic={q}>{label}</button>
+            ))}
+          </div>
           <div class="guide-grid" id="guide-grid">
             {guides.map((g) => (
               <a
@@ -138,6 +146,14 @@ const languageChip =
     }
 
     input.addEventListener('input', apply);
+    document.querySelectorAll<HTMLButtonElement>('[data-guide-topic]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-guide-topic]').forEach((x) => x.classList.remove('is-on'));
+        b.classList.add('is-on');
+        input.value = b.dataset.guideTopic ?? '';
+        apply();
+      });
+    });
     clear?.addEventListener('click', () => {
       input.value = '';
       apply();

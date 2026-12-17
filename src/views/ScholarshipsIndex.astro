@@ -31,12 +31,48 @@ const { lang } = Astro.props;
       <p class="muted">{t(lang, 'scholarships.disclaimer')}</p>
     </div>
 
+    <div class="polish-select-row">
+      <label for="sp-country">{lang === 'en' ? '🎓 Pick a country:' : '🎓 দেশ বেছে নিন:'}</label>
+      <select id="sp-country">
+        <option value="">{lang === 'en' ? 'All countries' : 'সব দেশ'}</option>
+        {[...new Map(SCHOLARSHIPS.map((x) => [x.countryId ?? 'multi', x.countriesLabel[lang]])).entries()].map(([id,label]) => (
+          <option value={id}>{label}</option>
+        ))}
+      </select>
+      <label for="sp-level">{lang === 'en' ? 'Level:' : 'স্তর:'}</label>
+      <select id="sp-level">
+        <option value="">{lang === 'en' ? 'All levels' : 'সব স্তর'}</option>
+        <option value="স্নাতক bachelor">🎓 {lang === 'en' ? "Bachelor's" : 'স্নাতক'}</option>
+        <option value="মাস্টার্স master">📚 {lang === 'en' ? "Master's" : 'মাস্টার্স'}</option>
+        <option value="phd">🔬 PhD</option>
+      </select>
+    </div>
+    <p class="empty-state" data-sp-empty hidden>{lang === 'en' ? 'No scholarship matches — try All.' : 'মিলছে না — “সব” বেছে দেখুন।'}</p>
     <div class="sp-grid">
       {SCHOLARSHIPS.map((s) => <ScholarshipCard scholarship={s} lang={lang} />)}
     </div>
   </div>
 </MainLayout>
 
+<script>
+  const cSel = document.getElementById('sp-country') as HTMLSelectElement | null;
+  const lSel = document.getElementById('sp-level') as HTMLSelectElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-sp-card]'));
+  const empty = document.querySelector<HTMLElement>('[data-sp-empty]');
+  function applySp() {
+    let visible = 0;
+    for (const card of cards) {
+      const okC = !cSel?.value || card.dataset.spCountry === cSel.value;
+      const words = (lSel?.value ?? '').split(' ').filter(Boolean);
+      const okL = !words.length || words.some((w) => (card.dataset.spSearch ?? '').includes(w));
+      card.hidden = !(okC && okL);
+      if (!card.hidden) visible += 1;
+    }
+    if (empty) empty.hidden = visible > 0;
+  }
+  cSel?.addEventListener('change', applySp);
+  lSel?.addEventListener('change', applySp);
+</script>
 <style>
   .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 18px; margin: 8px 0 32px; }
 </style>

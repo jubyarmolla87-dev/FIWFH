@@ -35,6 +35,13 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
         <span>🔍</span>
         <input id="country-search" type="search" placeholder={lang === 'en' ? 'Search country…' : 'দেশ খুঁজুন…'} autocomplete="off" />
       </label>
+      <div class="polish-select-row" style="margin-top:14px">
+        <label for="country-region">{lang === 'en' ? '🌍 Pick a region:' : '🌍 অঞ্চল বেছে নিন:'}</label>
+        <select id="country-region">
+          <option value="">{lang === 'en' ? 'All regions' : 'সব অঞ্চল'}</option>
+          {REGIONS.map((r) => <option value={r.id}>{lang === 'en' ? r.nameEn : r.nameBn}</option>)}
+        </select>
+      </div>
       <p id="country-no-result" class="empty-state" hidden>{lang === 'en' ? 'No country found.' : 'কোনো দেশ পাওয়া যায়নি।'}</p>
     </div>
 
@@ -42,7 +49,7 @@ const title = lang === 'en' ? 'Countries' : 'দেশ';
       REGIONS.map((r) => {
         const list = COUNTRIES.filter((c) => c.region === r.id).sort((a,b)=>jobs.filter(j=>j.data.country===b.id).length-jobs.filter(j=>j.data.country===a.id).length || a.nameEn.localeCompare(b.nameEn));
         return (
-          <section class="section section-tight country-region">
+          <section class="section section-tight country-region" data-region={r.id}>
             <div class="section-head">
               <h2>{lang === 'en' ? r.nameEn : r.nameBn}</h2>
               <a class="link-more" href={localePath(lang, `regions/${r.id}`)}>
@@ -91,5 +98,11 @@ input?.addEventListener('input',()=>{
   sec.style.display=shown?'':'none';
  });
  document.getElementById('country-no-result').hidden=any;
+});
+const regionSel=document.getElementById('country-region');
+regionSel?.addEventListener('change',()=>{
+ document.querySelectorAll('.country-region').forEach(sec=>{
+  sec.style.display=(!regionSel.value||sec.dataset.region===regionSel.value)?'':'none';
+ });
 });
 </script>
