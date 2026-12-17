@@ -2,14 +2,12 @@
 /**
  * Homepage, clean mode (owner spec).
  *
- * Order is fixed: strip → header → hero (glass background + headline/search +
- * "আপনি কী চান?" path cards in the same block) → six feature cards →
- * "নতুন চাকরি" with the two newest job cards → trust line → footer → phone
- * bottom nav.
+ * Order is fixed: strip → header → hero (globe artwork background + headline/
+ * search + "আপনি কী চান?" path cards) → six feature cards → "নতুন চাকরি" with
+ * the two newest job cards → trust line → footer → phone bottom nav.
  *
- * The glass bento is decorative (aria-hidden) and pure CSS/SVG: placeholder
- * lines, real flag assets and no invented job data. Every number in the stats
- * strip is derived from the published collection.
+ * The hero artwork is decorative (aria-hidden, empty alt) and every number in
+ * the stats strip is derived from the published collection.
  */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
@@ -37,9 +35,6 @@ const latest = jobs.slice(0, Math.min(2, HOME_LATEST_COUNT));
 const officialJobs = jobs.filter((j) => !j.data.demo);
 const jobCountryIds = [...new Set(officialJobs.map((j) => j.data.country))];
 const statCountries = COUNTRIES.filter((c) => jobCountryIds.includes(c.id)).slice(0, 3);
-// Flag codes for the decorative bento (flagSrc resolves each to its asset;
-// BD uses the hand-drawn flag even though Bangladesh is not a destination).
-const bentoFlags = ['BD', 'SA', 'AE', 'QA', 'MY', 'SG', 'DE', 'JP'];
 const searchAction = link('jobs');
 
 const jsonLd = [
@@ -117,135 +112,16 @@ const features = [
       </div>
     )}
     <div class="ch-hero-stage">
-      <div class="ch-aura" aria-hidden="true">
-        <span class="ch-aura-blue"></span>
-        <span class="ch-aura-amber"></span>
-        <span class="ch-aura-violet"></span>
-        <span class="ch-aura-sky"></span>
+      {/* Owner-supplied artwork (globe + flags + city). Decorative only:
+          empty alt, no link, and the plain white ground shows before it
+          loads so the headline and search never wait for the image. */}
+      <div class="ch-hero-media" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 767px)" srcset="/brand/hero-globe-800.webp" width="800" height="450" />
+          <img class="ch-hero-img" src="/brand/hero-globe-1600.webp" width="1600" height="900" alt="" decoding="async" fetchpriority="high" />
+        </picture>
+        <span class="ch-hero-scrim"></span>
       </div>
-
-      <svg class="ch-paths-svg" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="ch-dash d1" d="M60 690 C 250 520, 340 250, 560 120 S 980 60, 1160 160" />
-        <path class="ch-dash d2" d="M1180 470 C 980 430, 900 610, 700 640 S 300 600, 120 470" />
-        <path class="ch-dash d3" d="M20 200 C 210 250, 330 420, 470 470 S 830 400, 930 300" />
-        <g class="ch-plus p1"><path d="M0-6V6M-6 0H6" /></g>
-        <g class="ch-plus p2"><path d="M0-5V5M-5 0H5" /></g>
-        <g class="ch-plus p3"><path d="M0-6V6M-6 0H6" /></g>
-        <g class="ch-plus p4"><path d="M0-5V5M-5 0H5" /></g>
-      </svg>
-
-      <aside class="ch-glass" aria-hidden="true">
-        <!-- job icon card -->
-        <div class="cg cg-job">
-          <div class="cg-job-top">
-            <span class="cg-ico-lg">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8" />
-                <path d="M9 7V4.8h6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                <path d="M3 12.5h18" stroke="currentColor" stroke-width="1.6" />
-              </svg>
-            </span>
-            <span class="cg-lines">
-              <span class="cg-line w82"></span>
-              <span class="cg-line w55"></span>
-            </span>
-          </div>
-          <div class="cg-mini-row">
-            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4V20.5H6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4v2.2M12 18.4v2.2M3.4 12h2.2M18.4 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-          </div>
-        </div>
-
-        <!-- flags card -->
-        <div class="cg cg-flags">
-          <span class="cg-flag-grid">
-            {bentoFlags.map((code) => <img src={flagSrc(code)} alt="" width="24" height="16" loading="lazy" decoding="async" />)}
-          </span>
-        </div>
-
-        <!-- globe chip -->
-        <div class="cg cg-globe">
-          <svg viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="24" r="18" stroke="#1d6fb8" stroke-width="1.8" />
-            <ellipse cx="24" cy="24" rx="8" ry="18" stroke="#1d6fb8" stroke-width="1.4" />
-            <path d="M6.5 18h35M6.5 30h35" stroke="#1d6fb8" stroke-width="1.4" />
-            <path d="M9 13.5c8 5 22 5 30 0" stroke="#1d6fb8" stroke-width="1.2" />
-          </svg>
-        </div>
-
-        <!-- chart card -->
-        <div class="cg cg-chart">
-          <span class="cg-chart-pill">↑ {L('চাকরি', 'Jobs')}</span>
-          <span class="cg-chart-bars">
-            <span class="cg-bar b1"></span>
-            <span class="cg-bar b2"></span>
-            <span class="cg-bar b3"></span>
-            <span class="cg-bar b4"></span>
-            <span class="cg-bar b5"></span>
-            <svg class="cg-chart-line" viewBox="0 0 120 44" preserveAspectRatio="none">
-              <polyline points="4,34 28,26 52,30 76,14 116,8" />
-            </svg>
-          </span>
-        </div>
-
-        <!-- map card -->
-        <div class="cg cg-map">
-          <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <defs>
-              <pattern id="cg-dots" width="6" height="6" patternUnits="userSpaceOnUse">
-                <circle cx="1.4" cy="1.4" r="1.3" fill="#8fc3ee" />
-              </pattern>
-            </defs>
-            <path d="M10 22c6-10 18-14 28-10 6 2 6 9 1 12-5 4-16 5-22 8-6 3-10-4-7-10z" fill="url(#cg-dots)" />
-            <path d="M38 48c5-3 10 1 11 8 2 10-1 20-6 26-3 4-7 2-8-4-2-8-2-18 0-24 1-4 2-5 3-6z" fill="url(#cg-dots)" />
-            <path d="M74 24c4-5 14-7 20-3 4 3 2 8-2 10-5 3-13 2-17-1-3-2-3-4-1-6z" fill="url(#cg-dots)" />
-            <path d="M78 42c7-4 17-2 21 5 3 6 1 15-3 22-3 5-7 9-11 8-4-1-6-7-6-13 0-7-3-18-1-22z" fill="url(#cg-dots)" />
-            <path d="M104 20c12-6 34-4 45 6 6 5 4 13-4 17-10 5-25 4-35-2-7-5-12-16-6-21z" fill="url(#cg-dots)" />
-            <path d="M128 64c8-4 20-2 25 5 3 5 0 11-8 13-9 2-18-1-21-7-1-4 1-9 4-11z" fill="url(#cg-dots)" />
-          </svg>
-          <span class="cg-pin pin-blue"></span>
-          <span class="cg-pin pin-orange"></span>
-          <span class="cg-pin pin-violet"></span>
-        </div>
-
-        <!-- green tick badge -->
-        <div class="cg cg-tick">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0b6b3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </div>
-
-        <!-- avatar card -->
-        <div class="cg cg-avatar">
-          <span class="cg-people">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c.8-2.8 2.9-4.2 5.5-4.2s4.7 1.4 5.5 4.2M16 5.6a3.2 3.2 0 010 5.9M17.5 15.5c1.5.7 2.6 2 3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </span>
-          <span class="cg-avatar-copy">
-            <span class="cg-line w80"></span>
-            <span class="cg-line w50"></span>
-          </span>
-          <span class="cg-avatars">
-            <span class="cg-av av1"></span>
-            <span class="cg-av av2"></span>
-            <span class="cg-av av3"></span>
-          </span>
-        </div>
-
-        <!-- second flag strip (phone only) -->
-        <div class="cg cg-flagstrip">
-          {bentoFlags.slice(0, 4).map((code) => <img src={flagSrc(code)} alt="" width="22" height="15" loading="lazy" decoding="async" />)}
-        </div>
-
-        <!-- donut card (laptop only) -->
-        <div class="cg cg-donut">
-          <span class="cg-donut-ring"></span>
-          <span class="cg-donut-rows">
-            <span class="cg-donut-row"><i class="dot d-blue"></i><span class="cg-line w70"></span></span>
-            <span class="cg-donut-row"><i class="dot d-orange"></i><span class="cg-line w55"></span></span>
-            <span class="cg-donut-row"><i class="dot d-violet"></i><span class="cg-line w62"></span></span>
-          </span>
-        </div>
-      </aside>
 
       <div class="ch-hero-copy">
         <h1 id="ch-hero-title" data-core="home.heroShort">
@@ -367,316 +243,57 @@ const features = [
     padding: 8px 16px;
   }
   .ch-announcement p { margin: 0; }
+  /* Hero artwork: the owner-supplied globe picture. Decorative only:
+     the wrapper is aria-hidden and the img has an empty alt. The ground
+     is always white, so the headline and search render immediately even
+     while the WebP loads or if it fails. Phone: a short band above the
+     copy (no overlap possible). Laptop: the picture fills the stage
+     behind the copy, with a white scrim on the left for legibility. */
   .ch-hero-stage {
     position: relative;
-    min-height: 760px;
-    padding: 126px 14px 102px;
+    min-height: 0;
+    padding: 8px 14px 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .ch-hero-media {
+    position: relative;
+    z-index: 0;
+    height: 88px;
+    margin: 0 -14px 2px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ch-hero-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 30%;
+    transform-origin: 80% 40%;
+  }
+  .ch-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 58%, #ffffff 100%);
   }
   .ch-hero-copy {
     position: relative;
-    z-index: 3;
+    z-index: 1;
     min-width: 0;
   }
-  .ch-aura { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-  .ch-aura span {
-    position: absolute;
-    display: block;
-    border-radius: 50%;
-    filter: blur(30px);
-    transform: translateZ(0);
-  }
-  .ch-aura-blue { width: 300px; height: 300px; top: -70px; right: 0; background: rgba(86, 182, 236, 0.55); }
-  .ch-aura-amber { width: 240px; height: 240px; top: 260px; right: 6%; background: rgba(255, 176, 32, 0.5); }
-  .ch-aura-violet { width: 280px; height: 280px; bottom: 40px; right: 0; background: rgba(150, 140, 240, 0.5); }
-  .ch-aura-sky { width: 200px; height: 200px; top: 190px; left: -60px; background: rgba(165, 216, 245, 0.45); }
+  /* Slow drift: one leg every 26s (a full round trip is 52s), so the
+     movement is barely noticeable. Never runs for reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
-    .ch-aura span { animation: ch-breathe 7s ease-in-out infinite alternate; }
-    .ch-aura-amber { animation-delay: -1.7s; }
-    .ch-aura-violet { animation-delay: -3.4s; }
-    .ch-aura-sky { animation-delay: -5.1s; }
+    .ch-hero-img { animation: ch-globe-drift 26s ease-in-out infinite alternate; }
   }
-  @keyframes ch-breathe {
-    from { opacity: 0.55; transform: scale(0.92); }
-    to { opacity: 1; transform: scale(1.08); }
-  }
-
-  .ch-paths-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .ch-dash {
-    fill: none;
-    stroke-width: 2;
-    stroke-dasharray: 2 9;
-    stroke-linecap: round;
-    opacity: 0.9;
-  }
-  .ch-dash.d1 { stroke: #7cc7f2; }
-  .ch-dash.d2 { stroke: #f2b25c; }
-  .ch-dash.d3 { stroke: #a79bf0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .ch-dash { animation: ch-dashmove 18s linear infinite; }
-    .ch-dash.d2 { animation-duration: 23s; animation-direction: reverse; }
-    .ch-dash.d3 { animation-duration: 28s; }
-    .ch-plus { animation: ch-twinkle 4.5s ease-in-out infinite alternate; }
-    .ch-plus.p2 { animation-delay: -1.2s; }
-    .ch-plus.p3 { animation-delay: -2.4s; }
-    .ch-plus.p4 { animation-delay: -3.1s; }
-  }
-  @keyframes ch-dashmove { to { stroke-dashoffset: -220; } }
-  .ch-plus path { stroke: #f2b25c; stroke-width: 2; stroke-linecap: round; }
-  .ch-plus.p1 { transform: translate(180px, 170px); }
-  .ch-plus.p2 { transform: translate(940px, 330px); }
-  .ch-plus.p3 { transform: translate(720px, 560px); }
-  .ch-plus.p4 { transform: translate(420px, 90px); }
-  .ch-plus.p1 path, .ch-plus.p4 path { stroke: #7cc7f2; }
-  .ch-plus.p3 path { stroke: #a79bf0; }
-  @keyframes ch-twinkle {
-    from { opacity: 0.15; }
-    to { opacity: 1; }
-  }
-
-  /* ------------------------------------------------------ glass bento */
-  .ch-glass { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  .cg {
-    position: absolute;
-    border-radius: 20px;
-    border: 1.5px solid rgba(255, 255, 255, 0.95);
-    background: rgba(255, 255, 255, 0.68);
-    -webkit-backdrop-filter: blur(11px) saturate(1.45);
-    backdrop-filter: blur(11px) saturate(1.45);
-    box-shadow: 0 20px 42px rgba(29, 111, 184, 0.17), 0 5px 14px rgba(18, 58, 92, 0.08);
-    padding: 12px;
-    rotate: var(--rot, 0deg);
-  }
-  .cg-line {
-    display: block;
-    height: 9px;
-    border-radius: 99px;
-    background: #d7e6f4;
-  }
-  .cg-line.w82 { width: 82%; }
-  .cg-line.w80 { width: 80%; }
-  .cg-line.w70 { width: 70%; }
-  .cg-line.w62 { width: 62%; }
-  .cg-line.w55 { width: 55%; }
-  .cg-line.w50 { width: 50%; }
-  .cg-lines { display: flex; flex-direction: column; gap: 7px; flex: 1 1 auto; min-width: 0; }
-
-  .cg-job { display: flex; flex-direction: column; gap: 10px; }
-  .cg-job-top { display: flex; align-items: center; gap: 9px; }
-  .cg-ico-lg {
-    flex: none;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 42px; height: 42px;
-    border-radius: 13px;
-    background: linear-gradient(145deg, #a5d8f5, #56b6ec);
-    color: #ffffff;
-  }
-  .cg-mini-row { display: flex; justify-content: space-between; gap: 5px; }
-  .cg-mini {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 33px; height: 33px;
-    border-radius: 10px;
-    background: #eef7fe;
-    color: #1d6fb8;
-  }
-
-  .cg-flags { padding: 11px; }
-  .cg-flag-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-  .cg-flag-grid img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(18, 58, 92, 0.12); }
-
-  .cg-globe {
-    padding: 8px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-  }
-  .cg-globe svg { width: 100%; height: 100%; }
-
-  .cg-chart { display: flex; flex-direction: column; gap: 8px; }
-  .cg-chart-pill {
-    align-self: flex-start;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: #fff0dd;
-    color: #c2410c;
-    font-size: 11px;
-    font-weight: 700;
-  }
-  .cg-chart-bars {
-    position: relative;
-    display: flex; align-items: flex-end; gap: 6px;
-    height: 64px;
-  }
-  .cg-bar { flex: 1 1 0; border-radius: 4px 4px 2px 2px; }
-  .cg-bar.b1 { height: 34%; background: #bcd8f2; }
-  .cg-bar.b2 { height: 52%; background: #8fc3ee; }
-  .cg-bar.b3 { height: 44%; background: #56b6ec; }
-  .cg-bar.b4 { height: 78%; background: #2b8fd8; }
-  .cg-bar.b5 { height: 60%; background: #f07d18; }
-  .cg-chart-line {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    overflow: visible;
-  }
-  .cg-chart-line polyline {
-    fill: none;
-    stroke: #1d6fb8;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 150;
-    stroke-dashoffset: 150;
-  }
-
-  .cg-map { padding: 8px; overflow: visible; }
-  .cg-map svg { display: block; width: 100%; height: 100%; border-radius: 14px; }
-  .cg-pin {
-    position: absolute;
-    width: 11px; height: 11px;
-    border-radius: 50%;
-    border: 2px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(18, 58, 92, 0.3);
-  }
-  .cg-pin.pin-blue { background: #1d6fb8; left: 24%; top: 38%; color: #1d6fb8; }
-  .cg-pin.pin-orange { background: #f07d18; left: 58%; top: 52%; color: #f07d18; }
-  .cg-pin.pin-violet { background: #7c6fe0; left: 78%; top: 30%; color: #7c6fe0; }
-  .cg-pin::after {
-    content: "";
-    position: absolute; inset: -3px;
-    border-radius: 50%;
-    border: 2px solid currentColor;
-    opacity: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .cg-pin::after { animation: ch-pinpulse 2.6s ease-out infinite; }
-    .cg-pin.pin-orange::after { animation-delay: -0.9s; }
-    .cg-pin.pin-violet::after { animation-delay: -1.8s; }
-  }
-  @keyframes ch-pinpulse {
-    0% { transform: scale(0.6); opacity: 0.75; }
-    70% { transform: scale(2.4); opacity: 0; }
-    100% { transform: scale(2.4); opacity: 0; }
-  }
-
-  .cg-tick {
-    display: flex; align-items: center; justify-content: center;
-    padding: 0;
-    border-radius: 50%;
-    background: #e7f6ec;
-    border-color: #ffffff;
-  }
-
-  .cg-avatar { display: flex; align-items: center; gap: 8px; }
-  .cg-people {
-    flex: none;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 42px; height: 42px;
-    border-radius: 13px;
-    background: #f0e8fb;
-    color: #7c6fe0;
-  }
-  .cg-avatar-copy { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-width: 0; }
-  .cg-avatars { display: inline-flex; flex: none; }
-  .cg-av { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #ffffff; margin-inline-start: -10px; }
-  .cg-av:first-child { margin-inline-start: 0; }
-  .cg-av.av1 { background: #56b6ec; }
-  .cg-av.av2 { background: #f2a23c; }
-  .cg-av.av3 { background: #8b7fe8; }
-
-  .cg-flagstrip { display: flex; gap: 6px; align-items: center; justify-content: center; padding: 9px; }
-  .cg-flagstrip img { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(18, 58, 92, 0.12); }
-
-  .cg-donut { display: none; align-items: center; gap: 10px; }
-  .cg-donut-ring {
-    flex: none;
-    width: 62px; height: 62px;
-    border-radius: 50%;
-    background: conic-gradient(#2b8fd8 0 40%, #f07d18 40% 70%, #8b7fe8 70% 100%);
-    -webkit-mask: radial-gradient(circle, transparent 0 18px, #000 19px);
-    mask: radial-gradient(circle, transparent 0 18px, #000 19px);
-  }
-  .cg-donut-rows { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-width: 0; }
-  .cg-donut-row { display: flex; align-items: center; gap: 6px; }
-  .cg-donut-row .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .dot.d-blue { background: #2b8fd8; }
-  .dot.d-orange { background: #f07d18; }
-  .dot.d-violet { background: #8b7fe8; }
-  .cg-donut-row .cg-line { flex: 1 1 auto; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .cg { animation: ch-float 6.4s ease-in-out infinite alternate; }
-    .cg-job { animation-duration: 5.2s; }
-    .cg-flags { animation-duration: 4.8s; animation-delay: -1.1s; }
-    .cg-globe { animation-duration: 6.8s; animation-delay: -2.2s; }
-    .cg-chart { animation-duration: 7.6s; animation-delay: -0.7s; }
-    .cg-map { animation-duration: 6s; animation-delay: -3.1s; }
-    .cg-tick { animation-duration: 5.6s; animation-delay: -1.8s; }
-    .cg-avatar { animation-duration: 7s; animation-delay: -2.6s; }
-    .cg-flagstrip { animation-duration: 5s; animation-delay: -0.4s; }
-    .cg-donut { animation-duration: 6.2s; animation-delay: -4s; }
-    .cg-donut-ring { animation: ch-donut 14s linear infinite; }
-    .cg-chart-line polyline { animation: ch-draw 5s ease-in-out infinite alternate; }
-    .cg-bar { transform-origin: bottom; animation: ch-barup 3.2s ease-in-out infinite alternate; }
-    .cg-bar.b2 { animation-duration: 2.7s; animation-delay: -0.6s; }
-    .cg-bar.b3 { animation-duration: 3.8s; animation-delay: -1.3s; }
-    .cg-bar.b4 { animation-duration: 2.9s; animation-delay: -1.9s; }
-    .cg-bar.b5 { animation-duration: 3.5s; animation-delay: -0.3s; }
-    .cg-flags { animation-name: ch-float, ch-swing; animation-duration: 4.8s, 5.6s; animation-timing-function: ease-in-out, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: alternate, alternate; }
-  }
-  @keyframes ch-float {
-    from { translate: 0 0; }
-    to { translate: 0 -10px; }
-  }
-  @keyframes ch-swing {
-    from { rotate: calc(var(--rot, 1.6deg) - 1.2deg); }
-    to { rotate: calc(var(--rot, 1.6deg) + 1.2deg); }
-  }
-  @keyframes ch-donut { to { rotate: 360deg; } }
-  @keyframes ch-draw {
-    from { stroke-dashoffset: 150; }
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes ch-barup {
-    from { transform: scaleY(0.78); }
-    to { transform: scaleY(1.1); }
-  }
-
-  /* Phone positions (owner spec). */
-  .cg-job { left: 12px; top: 16px; width: 170px; --rot: -2.5deg; }
-  .cg-flags { right: 10px; top: 14px; width: 176px; --rot: 1.6deg; }
-  .cg-globe { left: auto; right: 12px; top: 286px; width: 54px; height: 54px; margin-left: 0; }
-  .cg-chart { left: 12px; top: 512px; width: 180px; --rot: -1.4deg; }
-  .cg-map { right: 10px; top: 492px; width: 174px; height: 126px; --rot: 1.4deg; }
-  /* Phones: the tick sits in the free band above the bottom-right flag strip
-     (the chart and map row leaves no gap wide enough between the two cards). */
-  .cg-tick { left: auto; right: 26px; top: auto; bottom: 70px; width: 44px; height: 44px; margin-left: 0; }
-  .cg-avatar { left: 12px; bottom: 16px; width: 226px; --rot: -1deg; }
-  .cg-flagstrip { right: 10px; bottom: 22px; width: 116px; --rot: 1.2deg; }
-
-  /* 320dp phones (a real G26 reports 320 CSS px, not 390): the fixed card
-     widths overlap each other, so shrink the pairs that share a row and give
-     the badge the free band between the rows. */
-  @media (max-width: 359px) {
-    .cg-job { width: 146px; left: 8px; }
-    .cg-flags { width: 146px; right: 8px; }
-    .cg-chart { width: 148px; left: 8px; }
-    .cg-map { width: 146px; right: 8px; }
-    .cg-avatar { width: 196px; left: 8px; }
-    .cg-flagstrip { width: 104px; right: 8px; }
-    /* 320px has no free column for the decorative globe chip: the headline,
-       search and both card rows use the full width, so any spot overlaps.
-       It is aria-hidden decoration, so it is the one card that can step out. */
-    .cg-globe { display: none; }
-    .cg-tick { bottom: 74px; right: 16px; }
+  @keyframes ch-globe-drift {
+    from { transform: scale(1.01) translate3d(0.4%, 0.4%, 0); }
+    to { transform: scale(1.08) translate3d(-1.4%, -1.2%, 0); }
   }
 
   .ch-hero h1 {
-    margin: 28px 0 0;
+    margin: 8px 0 0;
     font-size: 23px;
     line-height: 1.26;
     font-weight: 700;
@@ -708,7 +325,7 @@ const features = [
     display: flex;
     align-items: center;
     gap: 5px;
-    margin: 16px 0 0;
+    margin: 10px 0 0;
     padding: 5px;
     background: #ffffff;
     border: 2.5px solid #bcd8f2;
@@ -759,7 +376,7 @@ const features = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 7px;
-    margin-top: 12px;
+    margin-top: 6px;
   }
   .ch-chip {
     display: inline-flex;
@@ -785,7 +402,7 @@ const features = [
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 8px;
     padding: 6px 11px;
     border: 1.5px solid #bcd8f2;
     border-radius: 999px;
@@ -802,7 +419,7 @@ const features = [
   .ch-stats-text strong { color: #92400e; font-weight: 700; }
 
   /* ---------------------------------------------------- path cards */
-  .ch-paths-block { position: relative; z-index: 3; padding: 0 16px; margin-top: 120px; }
+  .ch-paths-block { position: relative; z-index: 3; padding: 0 16px; margin-top: 8px; }
   .ch-paths-block h2 { margin: 0 2px 10px; font-size: 21px; font-weight: 700; color: #123a5c; }
   .ch-path-cards { display: grid; grid-template-columns: 1fr; gap: 7px; }
   .ch-path-card {
@@ -914,7 +531,7 @@ const features = [
 
   /* ------------------------------------------------------- laptop */
   @media (min-width: 1024px) {
-    .ch-hero-stage { min-height: 660px; padding: 48px 36px 110px; }
+    .ch-hero-stage { padding: 40px 36px 44px; }
     .ch-hero h1 { margin-top: 0; max-width: 580px; font-size: 40px; line-height: 1.26; }
     .ch-hero-copy { max-width: 580px; }
     .ch-hero-note { font-size: 16.5px; }
@@ -922,42 +539,24 @@ const features = [
     .ch-search input { font-size: 16px; }
     .ch-chips { max-width: 700px; }
     .ch-chip { font-size: 15px; }
-    .ch-paths-block { padding: 0 28px; margin-top: 96px; }
+    .ch-paths-block { padding: 0 28px; margin-top: 40px; }
     .ch-path-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ch-features { padding: 20px 28px 4px; }
     .ch-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ch-latest { padding: 26px 28px 4px; }
     .ch-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ch-trust { margin: 26px 28px 8px; }
-    .ch-aura-blue { width: 360px; height: 360px; top: -90px; right: 0; }
-    .ch-aura-amber { top: 300px; right: 30%; }
-    .ch-aura-violet { bottom: -40px; right: 24%; }
-    .ch-aura-sky { top: 260px; left: 22%; }
-
-    .cg-job { right: 282px; top: 32px; left: auto; width: 240px; --rot: -1.8deg; padding: 15px; }
-    .cg-flags { right: 20px; top: 62px; width: 252px; --rot: 1.4deg; padding: 14px; }
-    .cg-globe { right: 364px; top: 150px; left: auto; width: 68px; height: 68px; margin-left: 0; }
-    .cg-chart { right: 34px; top: 192px; left: auto; width: 320px; --rot: 1.2deg; }
-    .cg-tick { right: 342px; top: 356px; left: auto; width: 54px; height: 54px; margin-left: 0; }
-    .cg-map { right: 22px; top: 400px; left: auto; width: 304px; height: 190px; --rot: -1.2deg; }
-    .cg-avatar { right: 22px; bottom: 16px; left: auto; width: 334px; --rot: 1deg; }
-    .cg-flagstrip { display: none; }
-    .cg-donut { display: flex; right: 376px; bottom: 14px; width: 236px; --rot: -1.4deg; }
+    /* The picture fills the stage behind the copy; the white scrim on
+       the left keeps the headline, search and chips readable over it. */
+    .ch-hero-media { position: absolute; inset: 0; height: auto; margin: 0; }
+    .ch-hero-img { object-position: 100% 52%; transform-origin: 82% 46%; }
+    .ch-hero-scrim {
+      background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 30%, rgba(255, 255, 255, 0.5) 54%, rgba(255, 255, 255, 0) 74%);
+    }
   }
 
   @media (min-width: 1024px) and (max-width: 1179px) {
-    .cg-job { right: 252px; width: 210px; }
-    .cg-flags { width: 210px; }
-    .cg-globe { right: 260px; }
-    .cg-chart { width: 250px; }
-    .cg-map { width: 240px; top: 430px; }
-    .cg-tick { right: 270px; top: 370px; }
-    .cg-avatar { width: 280px; }
-    .cg-donut { display: none; }
     .ch-hero h1 { font-size: 34px; }
-  }
-  @media (min-width: 1180px) and (max-width: 1279px) {
-    .cg-donut { right: 380px; width: 210px; }
   }
 
   @media (max-width: 420px) {
