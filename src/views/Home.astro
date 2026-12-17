@@ -437,8 +437,10 @@ const faqs=[
     padding: 10px 16px;
     border: 0;
     border-radius: 12px;
-    background: linear-gradient(135deg, #e86a17, #c2410c);
+    background: linear-gradient(135deg, #123a5c, #1d6fb8);
     color: #ffffff;
+    box-shadow: 0 8px 20px rgba(18,58,92,.3);
+    transition: transform .18s ease, box-shadow .18s ease;
     font-weight: 700;
     font-size: 15px;
     white-space: nowrap;
@@ -451,6 +453,7 @@ const faqs=[
     gap: 7px;
     margin-top: 6px;
   }
+  .ch-search-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(18,58,92,.36); }
   .ch-chip {
     display: inline-flex;
     align-items: center;
