@@ -17,12 +17,22 @@ const isCountries = path === 'countries' || path.startsWith('countries/');
 const isGuides = path.startsWith('guides');
 const isSaved = path === 'saved-jobs' || path === 'favorites';
 
+const bn = lang === 'bn';
+const others = [
+  { icon:'🔖', label: bn?'সেভ করা চাকরি':'Saved jobs', href:link('saved-jobs'), c:'#c2410c', bg:'#fff0dd' },
+  { icon:'🎓', label:'Scholarship', href:link('scholarships'), c:'#1d6fb8', bg:'#e3f0fd' },
+  { icon:'🎯', label: bn?'ক্যারিয়ার ম্যাচিং':'Career Matching', href:link('match'), c:'#5b4bc4', bg:'#e6e9fb' },
+  { icon:'🔔', label:'Job Alert', href:link('alerts'), c:'#b45309', bg:'#fff3e0' },
+  { icon:'❤️', label: bn?'সাপোর্ট':'Support', href:link('support'), c:'#c2255c', bg:'#fdeaf2' },
+  { icon:'👥', label:'Community', href:link('community'), c:'#0b7a75', bg:'#e0f4f7' },
+  { icon:'💬', label: bn?'মতামত':'Feedback', href:link('feedback'), c:'#7c3aed', bg:'#f0e8fb' },
+  { icon:'✉️', label: bn?'যোগাযোগ':'Contact', href:link('contact'), c:'#128a43', bg:'#e7f6ec' },
+];
 const items = [
   { key: 'nav.home' as const, href: link(''), icon: '🏠', active: isHome },
   { key: 'nav.jobs' as const, href: link('jobs'), icon: '💼', active: isJobs },
   { key: 'nav.countries' as const, href: link('countries'), icon: '🌍', active: isCountries },
   { key: 'nav.guides' as const, href: link('guides'), icon: '🧭', active: isGuides },
-  { key: 'nav.saved' as const, href: link('saved-jobs'), icon: '🔖', active: isSaved, badge: true },
 ];
 ---
 {!isDetail && (
@@ -41,6 +51,16 @@ const items = [
         <span class="bottom-nav-label">{t(lang, item.key)}</span>
       </a>
     ))}
+    <button type="button" class="bottom-nav-item others-toggle" data-others-toggle aria-expanded="false">
+        <span class="bottom-nav-ico" aria-hidden="true">✨<span class="bottom-nav-badge" data-saved-badge hidden>0</span></span>
+        <span class="bottom-nav-label">{bn ? 'অন্যান্য' : 'Others'}</span>
+      </button>
+      <div class="others-sheet" data-others-sheet hidden>
+        <p class="others-title">✨ {bn ? 'অন্যান্য' : 'Others'}</p>
+        <div class="others-grid">
+          {others.map((o) => <a class="others-item" href={o.href} style={`--c:${o.c};--bg:${o.bg}`}><span class="others-ico">{o.icon}</span><span>{o.label}</span></a>)}
+        </div>
+      </div>
   </nav>
 )}
 <style>
@@ -105,5 +125,20 @@ const items = [
       line-height: 1;
     }
     .bottom-nav-badge[hidden] { display: none; }
+    .others-toggle{border:0;background:none;font:inherit;cursor:pointer}
+    .others-sheet{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));padding:14px;border-radius:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px) saturate(1.5);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 28px 56px rgba(18,58,92,.28);z-index:65}
+    .others-sheet[hidden]{display:none}
+    .others-title{margin:0 0 10px;font-weight:900;color:#123a5c;font-size:17px}
+    .others-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .others-item{display:flex;align-items:center;gap:9px;min-height:54px;padding:9px 10px;border-radius:15px;background:var(--bg);color:var(--c);font-weight:800;text-decoration:none;font-size:14.5px}
+    .others-ico{font-size:21px}
+
   }
 </style>
+
+<script>
+  const toggle=document.querySelector('[data-others-toggle]');
+  const sheet=document.querySelector('[data-others-sheet]');
+  toggle?.addEventListener('click',()=>{const open=sheet?.hasAttribute('hidden');sheet?.toggleAttribute('hidden',!open);toggle.setAttribute('aria-expanded',String(!!open));});
+  document.addEventListener('click',(e)=>{if(sheet&&!sheet.hasAttribute('hidden')&&!sheet.contains(e.target as Node)&&!toggle?.contains(e.target as Node)){sheet.setAttribute('hidden','');toggle?.setAttribute('aria-expanded','false');}});
+</script>
