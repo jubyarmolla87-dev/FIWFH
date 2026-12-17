@@ -65,7 +65,7 @@ const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.i
                   <a class="region-card country-card" data-search={`${c.nameBn} ${c.nameEn} ${c.code} ${c.aliases.join(' ')}`.toLowerCase()} href={localePath(lang, `countries/${c.slug}`)}>
                     <div class="region-body">
                       <h3>
-                        {c.id === 'remote' ? <span class="job-flag" aria-hidden="true">🌐</span> : <img class="job-flag" src={flagSrc(c.code)} alt="" width="24" height="17" loading="lazy" />}
+                        {c.id === 'remote' ? <span class="job-flag" aria-hidden="true">🌐</span> : <img class="job-flag" src={flagSrc(c.code)} alt="" width="24" height="17" loading="lazy" onerror="this.outerHTML='<span class=&quot;job-flag&quot;>🌐</span>'" />}
                         {lang === 'en' ? c.nameEn : c.nameBn}
                       </h3>
                       <p>{lang === 'en' ? c.descriptionEn : c.descriptionBn}</p>

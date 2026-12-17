@@ -4,11 +4,11 @@ import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { COUNTRIES } from '../data/countries';
 import { loadSite } from '../utils/content';
+import { SECTORS } from '../data/sectors';
+import { OCCUPATIONS } from '../data/occupations.ts';
 const { jobs } = await loadSite();
 const jobCountries = new Set(jobs.map((j:any)=>j.data.country));
 const ALERT_COUNTRIES = COUNTRIES.filter((c:any)=>jobCountries.has(c.id));
-import { SECTORS } from '../data/sectors';
-import { OCCUPATIONS } from '../data/occupations.ts';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const title = t(lang, 'user.alerts');
@@ -37,7 +37,7 @@ const description = t(lang, 'user.alertsHelp');
           {ALERT_COUNTRIES.map((c) => (
             <label class="check-row">
               <input type="checkbox" name="visitor-country" value={c.id} />
-              <span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
+              <span>{c.id==='remote'?'🌐':String.fromCodePoint(...[...c.code.toUpperCase()].map(ch=>127397+ch.charCodeAt(0)))}</span><span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
             </label>
           ))}
         </div>
@@ -74,7 +74,7 @@ const description = t(lang, 'user.alertsHelp');
         {ALERT_COUNTRIES.map((c) => (
           <label class="check-row">
             <input type="checkbox" name="alert-country" value={c.id} />
-            <span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
+            <span>{c.id==='remote'?'🌐':String.fromCodePoint(...[...c.code.toUpperCase()].map(ch=>127397+ch.charCodeAt(0)))}</span><span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
           </label>
         ))}
       </div>
