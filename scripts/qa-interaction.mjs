@@ -719,7 +719,8 @@ async function navChecks(browser) {
 
   const items = await page.$$eval('.clean-nav-link', (els) =>
     els.map((el) => ({
-      label: (el.textContent ?? '').trim(),
+      label: (el.querySelector('.clean-nav-ico') ? (el.textContent ?? '').replace(/^[^\p{L}]+/u, '') : (el.textContent ?? '')).trim(),
+      icon: (el.querySelector('.clean-nav-ico')?.textContent ?? '').trim(),
       active: el.classList.contains('is-active'),
       current: el.getAttribute('aria-current'),
       href: el.getAttribute('href'),
@@ -734,6 +735,11 @@ async function navChecks(browser) {
     'the links are Home, Jobs, Countries, Guides and Saved',
     ['Home', 'Jobs', 'Countries', 'Guides', 'Saved'].every((label) => items.some((i) => i.label === label)),
     items.map((i) => i.label).join(' | '),
+  );
+  check(
+    'each laptop menu link carries the same emoji icon as the phone bottom nav',
+    items.map((i) => i.icon).join('') === '🏠💼🌍🧭🔖',
+    items.map((i) => `${i.icon}=${i.label}`).join(' '),
   );
   check(
     'the current section is marked once, and it is Jobs',

@@ -34,11 +34,11 @@ const isActive = (href: string) => {
     </a>
 
     <nav class="clean-nav" aria-label={t(lang, 'nav.menu')}>
-      <a class:list={['clean-nav-link', isActive(link('')) && 'is-active']} href={link('')} aria-current={isActive(link('')) ? 'page' : undefined} data-core="nav.home">{t(lang, 'nav.home')}</a>
-      <a class:list={['clean-nav-link', isActive(link('jobs')) && 'is-active']} href={link('jobs')} aria-current={isActive(link('jobs')) ? 'page' : undefined} data-core="nav.jobs">{t(lang, 'nav.jobs')}</a>
-      <a class:list={['clean-nav-link', isActive(link('countries')) && 'is-active']} href={link('countries')} aria-current={isActive(link('countries')) ? 'page' : undefined} data-core="nav.countries">{t(lang, 'nav.countries')}</a>
-      <a class:list={['clean-nav-link', isActive(link('guides')) && 'is-active']} href={link('guides')} aria-current={isActive(link('guides')) ? 'page' : undefined} data-core="nav.guides">{t(lang, 'nav.guides')}</a>
-      <a class:list={['clean-nav-link', isActive(link('saved-jobs')) && 'is-active']} href={link('saved-jobs')} aria-current={isActive(link('saved-jobs')) ? 'page' : undefined} data-core="nav.saved">{t(lang, 'nav.saved')}</a>
+      <a class:list={['clean-nav-link', isActive(link('')) && 'is-active']} href={link('')} aria-current={isActive(link('')) ? 'page' : undefined} data-core="nav.home"><span class="clean-nav-ico" aria-hidden="true">🏠</span>{t(lang, 'nav.home')}</a>
+      <a class:list={['clean-nav-link', isActive(link('jobs')) && 'is-active']} href={link('jobs')} aria-current={isActive(link('jobs')) ? 'page' : undefined} data-core="nav.jobs"><span class="clean-nav-ico" aria-hidden="true">💼</span>{t(lang, 'nav.jobs')}</a>
+      <a class:list={['clean-nav-link', isActive(link('countries')) && 'is-active']} href={link('countries')} aria-current={isActive(link('countries')) ? 'page' : undefined} data-core="nav.countries"><span class="clean-nav-ico" aria-hidden="true">🌍</span>{t(lang, 'nav.countries')}</a>
+      <a class:list={['clean-nav-link', isActive(link('guides')) && 'is-active']} href={link('guides')} aria-current={isActive(link('guides')) ? 'page' : undefined} data-core="nav.guides"><span class="clean-nav-ico" aria-hidden="true">🧭</span>{t(lang, 'nav.guides')}</a>
+      <a class:list={['clean-nav-link', isActive(link('saved-jobs')) && 'is-active']} href={link('saved-jobs')} aria-current={isActive(link('saved-jobs')) ? 'page' : undefined} data-core="nav.saved"><span class="clean-nav-ico" aria-hidden="true">🔖</span>{t(lang, 'nav.saved')}</a>
     </nav>
 
     <div class="clean-header-actions">
@@ -126,6 +126,8 @@ const isActive = (href: string) => {
   }
   .clean-nav-link:hover { background: #e8f2fb; color: #123a5c; }
   .clean-nav-link.is-active { background: #123a5c; color: #ffffff; font-weight: 700; }
+  /* Same emoji icons as the phone bottom nav, so both menus read alike. */
+  .clean-nav-ico { font-size: 15px; line-height: 1; margin-inline-end: 6px; }
   .clean-header-actions {
     display: inline-flex;
     align-items: center;
