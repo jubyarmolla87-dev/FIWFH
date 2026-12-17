@@ -1,0 +1,66 @@
+---
+status: "draft"
+verification: "B"
+demo: false
+title:
+  bn: "Commis I (রান্নাঘর সহকারী)"
+  en: "Commis I"
+originalTitle: "Commis I"
+occupation:
+  bn: "রান্নাঘর সহকারী"
+  en: "Commis"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "oman"
+city:
+  bn: "Muscat"
+  en: "Muscat"
+jobType: "full-time"
+employerName: "Marriott International (JW Marriott)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "High school diploma বা G.E.D. সমমান"
+  en: "High school diploma or G.E.D. equivalent"
+experience:
+  bn: "কমপক্ষে ১ বছর সংশ্লিষ্ট অভিজ্ঞতা"
+  en: "At least 1 year of related work experience"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: Listing-এ any nationality বলা আছে, কিন্তু sponsorship/work permit-এর কথা বলা নেই — employer work visa/permit করে দেবে কিনা লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: The listing says any nationality, but sponsorship/work-permit support is NOT stated — confirm in writing that the employer will arrange the work visa/permit before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/oman/jobs/commis-i-651352"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-17
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "Oman-এর Muscat-এ JW Marriott Commis I নিচ্ছে। শিক্ষা: high school diploma বা G.E.D.। অভিজ্ঞতা: কমপক্ষে ১ বছর সংশ্লিষ্ট। ভাষা, বেতন ও শেষ তারিখ: উল্লেখ নেই। গুরুত্বপূর্ণ: Listing-এ any nationality বলা আছে, কিন্তু sponsorship/work permit-এর কথা বলা নেই — employer work visa/permit করে দেবে কিনা লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "JW Marriott is hiring a Commis I in Muscat, Oman. Education: high school diploma or G.E.D. Experience: at least 1 year related. Language, salary and deadline: not stated. IMPORTANT: The listing says any nationality, but sponsorship/work-permit support is NOT stated — confirm in writing that the employer will arrange the work visa/permit before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — Commis I, JW Marriott, Muscat"
+    url: "https://www.gulftalent.com/oman/jobs/commis-i-651352"
+    type: "other"
+    accessedAt: 2026-12-17
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-17
+reviewDueAt: 2026-12-24
+ownerApproved: false
+publishedAt: 2026-12-17
+lastUpdatedAt: 2026-12-17
+sponsored: false
+---
