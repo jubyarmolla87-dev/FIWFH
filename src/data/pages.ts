@@ -26,6 +26,9 @@ export const STATIC_PAGES: StaticPage[] = [
     bodyBn: `
 <p><strong>FIWFH</strong> (Free International Work Finding Helper, বাংলায় “ফিউফ”) একটি ফ্রি তথ্যপ্ল্যাটফর্ম। এর একমাত্র কাজ — বিদেশে কাজ করতে ইচ্ছুক বাংলাদেশিদের জন্য বিভিন্ন দেশের চাকরির তথ্য এক জায়গায়, বাংলায়, গুছিয়ে দেওয়া।</p>
 
+<h2>পরিচালনায়</h2>
+<p>FIWFH পরিচালনা করেন <strong>Zubair Bin Daud</strong>। এটি একটি সম্পূর্ণ ফ্রি সেবা — আমরা কোনো এজেন্সি নই, চাকরি বা ভিসার জন্য কারো কাছ থেকে টাকা নিই না এবং কোনো নিশ্চয়তাও দিই না।</p>
+
 <h2>কেন এই সাইট</h2>
 <p>বিদেশে চাকরির তথ্য এখন ছড়িয়ে আছে ফেসবুক গ্রুপ, এজেন্সির পোস্ট, বিভিন্ন ওয়েবসাইট আর সরকারি অফিসে। অনেক তথ্য ভুয়া, অনেক পুরোনো, আর প্রায় কিছুই বাংলায় গোছানো নয়। ফলে সাধারণ মানুষ হয় বিভ্রান্ত হন, নয়তো অতিরিক্ত টাকা খোয়ান।</p>
 <p>আমরা চাই একজন মানুষ যেন নিজে থেকেই তথ্য যাচাই করে, সঠিক সোর্সে আবেদন করতে পারে এবং প্রতারণার ফাঁদে না পড়ে।</p>
@@ -57,6 +60,9 @@ export const STATIC_PAGES: StaticPage[] = [
 `,
     bodyEn: `
 <p><strong>FIWFH</strong> (Free International Work Finding Helper) is a free information platform. Its only purpose is to collect overseas job information for Bangladeshi job seekers and present it in one place, in Bengali, in a structured way.</p>
+
+<h2>Who runs FIWFH</h2>
+<p>FIWFH is run by <strong>Zubair Bin Daud</strong>. It is a completely free service — we are not an agency, we never take money for a job or visa, and we give no guarantee.</p>
 
 <h2>Why this site exists</h2>
 <p>Overseas job information is scattered across Facebook groups, agency posts, websites and government offices. Much of it is fake, much is outdated, and almost none of it is organised in Bengali. Ordinary people end up confused, or they lose money to intermediaries.</p>
