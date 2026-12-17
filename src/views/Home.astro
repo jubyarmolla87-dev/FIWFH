@@ -293,7 +293,7 @@ const features = [
   }
   @keyframes ch-globe-drift {
     from { transform: scale(1); }
-    to { transform: scale(1.03); }
+    to { transform: scale(1.015); }
   }
 
   .ch-hero h1 {
@@ -535,13 +535,13 @@ const features = [
 
   /* ------------------------------------------------------- laptop */
   @media (min-width: 1024px) {
-    .ch-hero-stage { padding: 28px 36px 32px; min-height: 31vw; }
+    .ch-hero-stage { padding: 2.4vw 3vw 2.2vw; min-height: 31vw; box-sizing: border-box; }
     .ch-hero h1 { margin-top: 0; max-width: 580px; font-size: 36px; line-height: 1.26; }
-    .ch-hero-copy { width: 54%; max-width: 700px; padding: 0; }
+    .ch-hero-copy { width: 54.3%; max-width: none; padding: 0; }
     .ch-hero-note { font-size: 16.5px; }
-    .ch-search { max-width: 700px; margin-inline: 0; }
+    .ch-search { max-width: none; margin-inline: 0; }
     .ch-search input { font-size: 16px; }
-    .ch-chips { max-width: 700px; }
+    .ch-chips { max-width: none; }
     .ch-chip { font-size: 15px; }
     .ch-paths-block { padding: 0 28px; margin-top: 40px; }
     .ch-path-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -557,8 +557,8 @@ const features = [
     .ch-hero-msg-phone { display:none; }
     .ch-hero-msg-laptop { display:inline-flex; padding:7px 14px; margin-bottom:14px; font-size:14.5px; }
     .ch-hero-scrim {
-      left: -47%; right: auto; width: 147%;
-      background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 62%);
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 38%);
     }
   }
 
