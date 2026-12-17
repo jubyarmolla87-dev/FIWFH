@@ -317,6 +317,9 @@ async function linkChecks() {
 async function browserChecks(browser) {
   for (const width of [390, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 } });
+    // Seed the stored language: without it the Bengali-default head script
+    // redirects / to /bn/ mid-load and the cancelled subresources abort.
+    await context.addInitScript(() => localStorage.setItem('fiwfh_lang', 'en'));
     const page = await context.newPage();
     const errors = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -339,6 +342,7 @@ async function browserChecks(browser) {
 
   /* --- theme control and language filter on the live site --------------- */
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await context.addInitScript(() => localStorage.setItem('fiwfh_lang', 'en'));
   const page = await context.newPage();
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
@@ -354,13 +358,16 @@ async function browserChecks(browser) {
   const filter = await page.evaluate(() => ({
     hasSelect: Boolean(document.getElementById('f-language')),
     value: document.getElementById('f-language')?.value ?? null,
-    cards: document.querySelectorAll('[data-job-card]:not([hidden])').length,
+    cardLangs: [...document.querySelectorAll('[data-job-card]:not([hidden])')].map(
+      (e) => e.dataset.languages ?? '',
+    ),
     chip: document.querySelector('[data-language-chip-text]')?.textContent?.trim() ?? null,
   }));
   check(
-    'job-language filter is deployed and honestly empty for demo-only languages',
-    filter.hasSelect && filter.value === 'ja' && filter.cards === 0 &&
-      (filter.chip === 'Japanese' || filter.chip === 'জাপানি'),
+    'job-language filter is deployed and every shown job really requires Japanese',
+    filter.hasSelect && filter.value === 'ja' &&
+      (filter.chip === 'Japanese' || filter.chip === 'জাপানি') &&
+      filter.cardLangs.every((l) => l.split(',').includes('ja')),
     JSON.stringify(filter),
   );
 
