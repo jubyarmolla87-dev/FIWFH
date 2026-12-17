@@ -29,6 +29,7 @@ if (!FIREBASE_CONFIGURED && lang === 'en') {
 const hub = [
   {
     key: 'profile',
+    emoji: '👤',
     title: t(lang, 'auth.title'),
     text: t(lang, 'account.cardProfileDesc'),
     path: 'profile',
@@ -36,6 +37,7 @@ const hub = [
   },
   {
     key: 'dashboard',
+    emoji: '🏠',
     title: t(lang, 'user.dashboard'),
     text: t(lang, 'account.dashboardNow'),
     path: 'dashboard',
@@ -43,6 +45,7 @@ const hub = [
   },
   {
     key: 'saved',
+    emoji: '🔖',
     title: t(lang, 'user.savedJobs'),
     text: t(lang, 'account.savedNow'),
     path: 'saved-jobs',
@@ -50,6 +53,7 @@ const hub = [
   },
   {
     key: 'favorites',
+    emoji: '❤️',
     title: t(lang, 'user.favorites'),
     text: t(lang, 'account.cardFavoritesDesc'),
     path: 'favorites',
@@ -57,6 +61,7 @@ const hub = [
   },
   {
     key: 'preferences',
+    emoji: '🌍',
     title: t(lang, 'user.preferencesTitle'),
     text: t(lang, 'account.prefsNow'),
     path: 'preferences',
@@ -64,6 +69,7 @@ const hub = [
   },
   {
     key: 'career-prefs',
+    emoji: '🎯',
     title: t(lang, 'user.targetOccupations'),
     text: t(lang, 'account.cardCareerPrefsDesc'),
     path: 'career-readiness',
@@ -71,6 +77,7 @@ const hub = [
   },
   {
     key: 'alerts',
+    emoji: '🔔',
     title: t(lang, 'user.alerts'),
     text: t(lang, 'account.alertsNow'),
     path: 'alerts',
@@ -78,6 +85,7 @@ const hub = [
   },
   {
     key: 'career',
+    emoji: '📈',
     title: t(lang, 'user.career'),
     text: t(lang, 'account.careerNow'),
     path: 'career-readiness',
@@ -85,6 +93,7 @@ const hub = [
   },
   {
     key: 'community',
+    emoji: '💬',
     title: t(lang, 'nav.community'),
     text: t(lang, 'account.cardCommunityDesc'),
     path: 'community',
@@ -92,6 +101,7 @@ const hub = [
   },
   {
     key: 'settings',
+    emoji: '⚙️',
     title: t(lang, 'user.settings'),
     text: t(lang, 'account.cardSettingsDesc'),
     path: 'profile#edit-profile',
@@ -233,13 +243,11 @@ const ICONS: Record<string, string> = {
           <div class="hub-grid">
             {hub.map((item) => (
               <a
-                class="hub-card"
+                class={`hub-card hub-card--${item.key}`}
                 href={item.path.includes('#') ? `${localePath(lang, item.path.split('#')[0])}#${item.path.split('#')[1]}` : localePath(lang, item.path)}
                 data-edit-link={item.key === 'settings' || item.key === 'profile' ? 'true' : undefined}
               >
-                <span class="hub-card-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={ICONS[item.icon]} />
-                </span>
+                <span class="hub-card-scene" aria-hidden="true"><span class="hub-card-emoji">{item.emoji}</span><span class="hub-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={ICONS[item.icon]} /></span></span>
                 <span class="hub-card-title">{item.title}</span>
                 <span class="hub-card-text">{item.text}</span>
                 <span class="hub-card-action" aria-hidden="true">
@@ -259,7 +267,7 @@ const ICONS: Record<string, string> = {
           </div>
           <div class="grid grid-2">
             {planned.map((item) => (
-              <article class="panel">
+              <article class="panel planned-panel">
                 <h3 style="margin-top:0">{item.title}</h3>
                 <p class="muted" style="margin-bottom:0">{item.text}</p>
               </article>
