@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -68,7 +68,7 @@ sources:
     claims: "Title, location, salary/hours, vacancies, education, experience, English language listing, with/without work-permit eligibility wording and advertised-until date as summarised here; no LMIA wording shown in the listing extract."
 lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-17
 lastUpdatedAt: 2026-12-17
 sponsored: false

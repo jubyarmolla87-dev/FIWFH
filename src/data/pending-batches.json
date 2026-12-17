@@ -611,61 +611,24 @@
       "id": "batch-2026-12-17-nightbig1",
       "title": "Batch 2026-12-17 nightbig1 — 13 jobs",
       "submittedAt": "2026-12-17",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "canada-cattle-ranch-labourer-150-mile-house-50906886",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "canada-light-duty-cleaner-winnipeg-50915283",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "canada-construction-worker-bedford-50922392",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-guest-room-attendant-waterview-vicksburg-h2b",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-houseperson-kiawah-island-h2b",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-steward-omni-amelia-island-h2b",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "united-states-farm-worker-aj-harvesting-haines-city-h2a",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "japan-ssw-cheese-manufacturing-mintoku-hyogo",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "japan-ssw-product-machining-mintoku-niigata",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "japan-ssw-bento-manufacturing-mintoku-okayama",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "maldives-barista-halimba-hulhumale",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malaysia-heat-treatment-operator-mi-global-kapar",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malaysia-restaurant-crew-kr-super-shop-kajang",
-          "submittedAt": "2026-12-17"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "canada-cattle-ranch-labourer-150-mile-house-50906886",
+        "canada-light-duty-cleaner-winnipeg-50915283",
+        "canada-construction-worker-bedford-50922392",
+        "united-states-guest-room-attendant-waterview-vicksburg-h2b",
+        "united-states-houseperson-kiawah-island-h2b",
+        "united-states-steward-omni-amelia-island-h2b",
+        "united-states-farm-worker-aj-harvesting-haines-city-h2a",
+        "japan-ssw-cheese-manufacturing-mintoku-hyogo",
+        "japan-ssw-product-machining-mintoku-niigata",
+        "japan-ssw-bento-manufacturing-mintoku-okayama",
+        "maldives-barista-halimba-hulhumale",
+        "malaysia-heat-treatment-operator-mi-global-kapar",
+        "malaysia-restaurant-crew-kr-super-shop-kajang"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }

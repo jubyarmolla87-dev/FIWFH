@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "A"
 demo: false
 title:
@@ -68,7 +68,7 @@ sources:
     claims: "Active H-2A order H-300-26319-363107, workers requested, wage, season dates, hours, requirements and order terms as summarised here."
 lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
-ownerApproved: false
+ownerApproved: true
 publishedAt: 2026-12-17
 lastUpdatedAt: 2026-12-17
 sponsored: false
