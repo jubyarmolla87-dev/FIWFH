@@ -30,7 +30,7 @@ const bn = lang === 'bn';
 const others = [
   { icon:'🔖', label: bn?'সেভ করা চাকরি':'Saved jobs', href:link('saved-jobs'), c:'#c2410c', bg:'#fff0dd' },
   { icon:'🎓', label:'Scholarship', href:link('scholarships'), c:'#1d6fb8', bg:'#e3f0fd' },
-  { icon:'🎯', label: bn?'ক্যারিয়ার ম্যাচিং':'Career Matching', href:link('match'), c:'#5b4bc4', bg:'#e6e9fb' },
+  { icon:'🎯', label: bn?'ক্যারিয়ার ম্যাচিং':'Career Matching', href:link('career-matching'), c:'#5b4bc4', bg:'#e6e9fb' },
   { icon:'🔔', label:'Job Alert', href:link('alerts'), c:'#b45309', bg:'#fff3e0' },
   { icon:'❤️', label: bn?'সাপোর্ট':'Support', href:link('support'), c:'#c2255c', bg:'#fdeaf2' },
   { icon:'👥', label:'Community', href:link('community'), c:'#0b7a75', bg:'#e0f4f7' },
@@ -45,6 +45,10 @@ const others = [
     </a>
 
     <nav class="clean-nav" aria-label={t(lang, 'nav.menu')}>
+      <a class:list={['clean-nav-link', isActive(link('')) && 'is-active']} href={link('')} data-core="nav.home"><span class="clean-nav-ico" aria-hidden="true">🏠</span>{t(lang, 'nav.home')}</a>
+      <a class:list={['clean-nav-link', isActive(link('jobs')) && 'is-active']} href={link('jobs')} data-core="nav.jobs"><span class="clean-nav-ico" aria-hidden="true">💼</span>{t(lang, 'nav.jobs')}</a>
+      <a class:list={['clean-nav-link', isActive(link('countries')) && 'is-active']} href={link('countries')} data-core="nav.countries"><span class="clean-nav-ico" aria-hidden="true">🌍</span>{t(lang, 'nav.countries')}</a>
+      <a class:list={['clean-nav-link', isActive(link('guides')) && 'is-active']} href={link('guides')} data-core="nav.guides"><span class="clean-nav-ico" aria-hidden="true">🧭</span>{t(lang, 'nav.guides')}</a>
       <details class="others-menu" data-others-menu>
         <summary class="clean-nav-link others-btn"><span class="clean-nav-ico" aria-hidden="true">✨</span>{bn ? 'অন্যান্য' : 'Others'}<span aria-hidden="true"> ▾</span></summary>
         <div class="others-panel">
@@ -72,7 +76,7 @@ const others = [
           <p class="pm-group">{bn ? 'আমার কাজ' : 'My activity'}</p>
           <a class="profile-menu-item" href={link('saved-jobs')}><span class="pm-ico" style="--bg:#fff0dd">🔖</span><span style="color:#c2410c">{bn?'সেভ করা চাকরি':'Saved jobs'}</span></a>
           <a class="profile-menu-item" href={link('alerts')}><span class="pm-ico" style="--bg:#fff3e0">🔔</span><span style="color:#b45309">Job Alert</span></a>
-          <a class="profile-menu-item" href={link('match')}><span class="pm-ico" style="--bg:#e6e9fb">🎯</span><span style="color:#5b4bc4">{bn?'ক্যারিয়ার ম্যাচিং':'Career Matching'}</span></a>
+          <a class="profile-menu-item" href={link('career-matching')}><span class="pm-ico" style="--bg:#e6e9fb">🎯</span><span style="color:#5b4bc4">{bn?'ক্যারিয়ার ম্যাচিং':'Career Matching'}</span></a>
           <p class="pm-group">{bn ? 'আরো সুবিধা' : 'More'}</p>
           <a class="profile-menu-item" href={link('scholarships')}><span class="pm-ico" style="--bg:#e3f0fd">🎓</span><span style="color:#1d6fb8">Scholarship</span></a>
           <a class="profile-menu-item" href={link('guides')}><span class="pm-ico" style="--bg:#f0e8fb">📖</span><span style="color:#7c3aed">{bn?'গাইড':'Guides'}</span></a>
