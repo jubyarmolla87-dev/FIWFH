@@ -649,12 +649,31 @@ const features = [
   /* Phone positions (owner spec). */
   .cg-job { left: 12px; top: 16px; width: 170px; --rot: -2.5deg; }
   .cg-flags { right: 10px; top: 14px; width: 176px; --rot: 1.6deg; }
-  .cg-globe { left: 50%; top: 100px; width: 54px; height: 54px; margin-left: -15px; }
+  .cg-globe { left: auto; right: 12px; top: 286px; width: 54px; height: 54px; margin-left: 0; }
   .cg-chart { left: 12px; top: 512px; width: 180px; --rot: -1.4deg; }
   .cg-map { right: 10px; top: 492px; width: 174px; height: 126px; --rot: 1.4deg; }
-  .cg-tick { left: 50%; top: 572px; width: 44px; height: 44px; margin-left: -22px; }
+  /* Phones: the tick sits in the free band above the bottom-right flag strip
+     (the chart and map row leaves no gap wide enough between the two cards). */
+  .cg-tick { left: auto; right: 26px; top: auto; bottom: 70px; width: 44px; height: 44px; margin-left: 0; }
   .cg-avatar { left: 12px; bottom: 16px; width: 226px; --rot: -1deg; }
-  .cg-flagstrip { right: 10px; bottom: 22px; width: 134px; --rot: 1.2deg; }
+  .cg-flagstrip { right: 10px; bottom: 22px; width: 116px; --rot: 1.2deg; }
+
+  /* 320dp phones (a real G26 reports 320 CSS px, not 390): the fixed card
+     widths overlap each other, so shrink the pairs that share a row and give
+     the badge the free band between the rows. */
+  @media (max-width: 359px) {
+    .cg-job { width: 146px; left: 8px; }
+    .cg-flags { width: 146px; right: 8px; }
+    .cg-chart { width: 148px; left: 8px; }
+    .cg-map { width: 146px; right: 8px; }
+    .cg-avatar { width: 196px; left: 8px; }
+    .cg-flagstrip { width: 104px; right: 8px; }
+    /* 320px has no free column for the decorative globe chip: the headline,
+       search and both card rows use the full width, so any spot overlaps.
+       It is aria-hidden decoration, so it is the one card that can step out. */
+    .cg-globe { display: none; }
+    .cg-tick { bottom: 74px; right: 16px; }
+  }
 
   .ch-hero h1 {
     margin: 28px 0 0;
