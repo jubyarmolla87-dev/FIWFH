@@ -727,49 +727,21 @@
       "id": "batch-2026-12-17-nightbig4",
       "title": "Batch 2026-12-17 nightbig4 — 10 jobs",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "remote-business-development-community-manager-keeal-bangladesh",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-ai-workflow-specialist-commure-bangladesh",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "malta-kitchen-steward-db-sg-hotel-mellieha",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "malta-kitchen-restaurant-cleaner-brima-valletta",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "malta-kitchen-cleaner-araiya-valletta",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "malta-cleaner-restaurant-rocco-birgu",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "ireland-healthcare-assistant-aurora-kilkenny",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "ireland-direct-support-worker-st-michaels-dublin",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-kingdom-neighbourhood-staff-nurse-guys-st-thomas-london",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-kingdom-senior-dental-nurse-george-eliot-coventry",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "remote-business-development-community-manager-keeal-bangladesh",
+        "remote-ai-workflow-specialist-commure-bangladesh",
+        "malta-kitchen-steward-db-sg-hotel-mellieha",
+        "malta-kitchen-restaurant-cleaner-brima-valletta",
+        "malta-kitchen-cleaner-araiya-valletta",
+        "malta-cleaner-restaurant-rocco-birgu",
+        "ireland-healthcare-assistant-aurora-kilkenny",
+        "ireland-direct-support-worker-st-michaels-dublin",
+        "united-kingdom-neighbourhood-staff-nurse-guys-st-thomas-london",
+        "united-kingdom-senior-dental-nurse-george-eliot-coventry"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
