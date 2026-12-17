@@ -1,0 +1,64 @@
+---
+status: "draft"
+verification: "B"
+demo: false
+title:
+  bn: "General Worker Kitchen Assistant (রান্নাঘরের সহকারী)"
+  en: "General Worker (Kitchen Assistant)"
+originalTitle: "General Worker (Kitchen Assistant)"
+occupation:
+  bn: "রান্নাঘরের সহকারী"
+  en: "Kitchen assistant"
+sector: "hotel-restaurant"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Johor Bahru"
+  en: "Johor Bahru"
+jobType: "full-time"
+employerName: "EVERYDAY FOOD & BEVERAGE"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উল্লেখ নেই —"
+  en: "Not stated —"
+experience:
+  bn: "উল্লেখ নেই —"
+  en: "Not stated —"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: Listing-এ বিদেশি/বাংলাদেশি eligibility বা work-permit sponsorship বলা নেই। মালয়েশিয়ায় বিদেশি কর্মী নিয়োগে সাধারণত employer-এর quota ও যাত্রার আগে অনুমোদিত PLKS লাগে — আগে employer-এর কাছ থেকে quota/PLKS, বেতন ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না, visit visa-তে কাজ করতে যাবেন না।"
+  en: "IMPORTANT: The listing does not state foreign/Bangladeshi eligibility or work-permit sponsorship. Malaysian foreign-worker hiring normally needs employer quota and a PLKS approved before travel — confirm quota/PLKS, salary and the full contract in writing with the employer first. Never pay a dalal/agent, and never travel on a visit visa to work."
+sourceKind: "recognized-platform"
+applicationUrl: "https://kerja0.my/listing/6107012164-general-worker/"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-16
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-10
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "Johor Bahru-তে EVERYDAY FOOD & BEVERAGE General Worker (রান্নাঘরের সহকারী) নিচ্ছে: খাবার তৈরিতে সাহায্য ও রান্নাঘর পরিষ্কার। শিক্ষা, অভিজ্ঞতা ও ভাষা: উল্লেখ নেই। বেতন: উল্লেখ নেই। শেষ তারিখ: 2027-01-10। গুরুত্বপূর্ণ: sponsorship বলা নেই; quota/PLKS, বেতন ও contract লিখিতভাবে নিশ্চিত করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "EVERYDAY FOOD & BEVERAGE is hiring a General Worker (kitchen assistant) in Johor Bahru: helping prepare food and cleaning the kitchen area. Education, experience and language: not stated. Salary: undisclosed. Deadline: 2027-01-10. IMPORTANT: sponsorship not stated; confirm quota/PLKS, salary and contract in writing; never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "kerja0.my — General Worker, EVERYDAY FOOD & BEVERAGE, Johor Bahru"
+    url: "https://kerja0.my/listing/6107012164-general-worker/"
+    type: "other"
+    accessedAt: 2026-12-16
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-16
+reviewDueAt: 2026-12-23
+ownerApproved: false
+publishedAt: 2026-12-16
+lastUpdatedAt: 2026-12-16
+sponsored: false
+---
