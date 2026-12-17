@@ -51,8 +51,8 @@ visaType:
 deadline: 2026-12-23
 deadlineTimezone: "America/Vancouver"
 deadlineNote:
-  bn: "Job Bank-এ প্রকাশিত শেষ তারিখ। এর পরে বিজ্ঞপ্তিটি সরিয়ে নেওয়া হতে পারে।"
-  en: "Closing date shown on Job Bank. The posting may be removed after it."
+  bn: "Job Bank-এ প্রকাশিত আবেদনের শেষ তারিখ। এর পরে বিজ্ঞপ্তিটি সরিয়ে নেওয়া হতে পারে।"
+  en: "Application deadline shown on Job Bank. The posting may be removed after it."
 applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50723030"
 applicationNote:
   bn: "আবেদন করতে Job Bank-এর ফ্রি অ্যাকাউন্ট লাগে (Direct Apply)। নিয়োগকর্তার ইমেইল বিজ্ঞপ্তিতে দেওয়া নেই।"

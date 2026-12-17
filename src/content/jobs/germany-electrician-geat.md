@@ -35,7 +35,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Electrician role in Gera. Pay stated at €18.50–€22.00 per hour. German-language posting on the federal job board; German language and recognised qualifications are normally required for such roles. Visa support and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: গেরায় ইলেকট্রিশিয়ানের কাজ। বেতন ঘণ্টায় €18.50–€22.00 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: গেরায় ইলেকট্রিশিয়ানের কাজ। বেতন ঘণ্টায় €18.50–€22.00 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Bundesagentur Jobsuche posting — Electrician at GeAT mbH
   url: https://www.arbeitsagentur.de/jobsuche/jobdetail/15631-UK60DK5P1JH5D9ZH-S

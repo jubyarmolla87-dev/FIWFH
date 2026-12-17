@@ -55,7 +55,7 @@ applicationNote:
   en: "Apply only through Anthropic’s original listing; recruiters use @anthropic.com addresses and never ask for money."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "জার্মানির Munich-এ hybrid পদের জন্য Anthropic senior Security Architect, Applied AI নিচ্ছে। Bachelor’s degree বা সমমান এবং senior enterprise-security অভিজ্ঞতা লাগবে; visa sponsorship-এর কথা আছে, কিন্তু নিশ্চিত নয়। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

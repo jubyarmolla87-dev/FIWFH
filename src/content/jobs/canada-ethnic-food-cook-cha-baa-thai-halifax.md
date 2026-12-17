@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-18
 deadlineTimezone: "America/Halifax"
 summary:
-  bn: "Canada-র Nova Scotia-র Halifax-এ Cha Baa Thai Restaurant Ltd. ১২ জন full-time Ethnic Food Cook (Thai খাবার) নিচ্ছে; সপ্তাহে ৪০–৪৮ ঘণ্টা, বেতন ঘণ্টায় CAD 32.00–32.25। ৭ মাস থেকে ১ বছরের কম অভিজ্ঞতা লাগবে; degree লাগবে না। শেষ তারিখ: ১৮ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Canada-র Nova Scotia-র Halifax-এ Cha Baa Thai Restaurant Ltd. ১২ জন full-time Ethnic Food Cook (Thai খাবার) নিচ্ছে; সপ্তাহে ৪০–৪৮ ঘণ্টা, বেতন ঘণ্টায় CAD 32.00–32.25। ৭ মাস থেকে ১ বছরের কম অভিজ্ঞতা লাগবে; degree লাগবে না। আবেদনের শেষ তারিখ: ১৮ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Cha Baa Thai Restaurant Ltd. is hiring 12 full-time Ethnic Food Cooks (Thai cuisine) in Halifax, Nova Scotia at CAD 32.00–32.25/hour for 40–48 hours per week. Seven months to under one year of experience is required; no degree is required. Deadline: 18 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Ethnic Food Cook (Thai), Halifax, Nova Scotia"

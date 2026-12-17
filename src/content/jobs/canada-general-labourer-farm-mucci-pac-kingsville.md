@@ -52,7 +52,7 @@ applicationNote:
 deadline: 2026-12-17
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Kingsville, Ontario-তে Mucci Pac General Labourer – Farm পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; সপ্তাহে ৪৪ ঘণ্টা। বেতন: CAD 17.95/hour, 44 hrs/week। শেষ তারিখ: 2026-12-17। LMIA requested ও under review — approved নয়, sponsorship/permit-এর প্রতিশ্রুতি নয়। Deadline ১৭ ডিসেম্বর। LMIA/job offer-এর জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Kingsville, Ontario-তে Mucci Pac General Labourer – Farm পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; সপ্তাহে ৪৪ ঘণ্টা। বেতন: CAD 17.95/hour, 44 hrs/week। আবেদনের শেষ তারিখ: 2026-12-17। LMIA requested ও under review — approved নয়, sponsorship/permit-এর প্রতিশ্রুতি নয়। Deadline ১৭ ডিসেম্বর। LMIA/job offer-এর জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Mucci Pac is hiring for General Labourer – Farm in Kingsville, Ontario. Education: No degree/certificate/diploma; English. Experience: No experience; will train; 44 hrs/week. Salary: CAD 17.95/hour, 44 hrs/week. Apply by 2026-12-17. LMIA requested and under review — NOT approved, not a sponsorship/permit promise. Deadline 17 Dec. Never pay for an LMIA or job offer. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — General Labourer Farm, Kingsville"

@@ -47,7 +47,7 @@ applicationNote:
 deadline: 2027-01-10
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Johor Bahru-তে EVERYDAY FOOD & BEVERAGE General Worker (রান্নাঘরের সহকারী) নিচ্ছে: খাবার তৈরিতে সাহায্য ও রান্নাঘর পরিষ্কার। শিক্ষা, অভিজ্ঞতা ও ভাষা: উল্লেখ নেই। বেতন: উল্লেখ নেই। শেষ তারিখ: 2027-01-10। গুরুত্বপূর্ণ: sponsorship বলা নেই; quota/PLKS, বেতন ও contract লিখিতভাবে নিশ্চিত করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Johor Bahru-তে EVERYDAY FOOD & BEVERAGE General Worker (রান্নাঘরের সহকারী) নিচ্ছে: খাবার তৈরিতে সাহায্য ও রান্নাঘর পরিষ্কার। শিক্ষা, অভিজ্ঞতা ও ভাষা: উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-01-10। গুরুত্বপূর্ণ: sponsorship বলা নেই; quota/PLKS, বেতন ও contract লিখিতভাবে নিশ্চিত করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "EVERYDAY FOOD & BEVERAGE is hiring a General Worker (kitchen assistant) in Johor Bahru: helping prepare food and cleaning the kitchen area. Education, experience and language: not stated. Salary: undisclosed. Deadline: 2027-01-10. IMPORTANT: sponsorship not stated; confirm quota/PLKS, salary and contract in writing; never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "kerja0.my — General Worker, EVERYDAY FOOD & BEVERAGE, Johor Bahru"

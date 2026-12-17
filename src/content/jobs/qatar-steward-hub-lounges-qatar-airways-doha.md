@@ -47,7 +47,7 @@ applicationNote:
 deadline: 2026-12-31
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Doha (Hamad International Airport)-তে Qatar Airways Steward, Hub Lounges পদে লোক নিচ্ছে। শিক্ষা: HSC diploma। অভিজ্ঞতা: সর্বোচ্চ ২ বছর সংশ্লিষ্ট অভিজ্ঞতা। বেতন: উল্লেখ নেই —। শেষ তারিখ: 2026-12-31। Sponsorship বলা নেই — employer Qatar work permit করবে কিনা লিখিতভাবে confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Doha (Hamad International Airport)-তে Qatar Airways Steward, Hub Lounges পদে লোক নিচ্ছে। শিক্ষা: HSC diploma। অভিজ্ঞতা: সর্বোচ্চ ২ বছর সংশ্লিষ্ট অভিজ্ঞতা। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: 2026-12-31। Sponsorship বলা নেই — employer Qatar work permit করবে কিনা লিখিতভাবে confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Qatar Airways is hiring for Steward, Hub Lounges in Doha (Hamad International Airport). Education: High school diploma. Experience: Up to 2 years job-related experience. Salary: not stated — (উল্লেখ নেই). Apply by 2026-12-31. Sponsorship NOT stated — confirm Qatar work permit processing by the employer in writing. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Qatar Airways Careers — Steward, Doha"

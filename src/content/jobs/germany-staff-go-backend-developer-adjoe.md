@@ -29,7 +29,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Senior Go backend development role in Hamburg. Worldwide applicants are welcomed, with relocation support. Visa support, salary and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: হামবুর্গে সিনিয়র Go ব্যাকএন্ড ডেভেলপমেন্টের কাজ। সারা বিশ্বের আবেদনকারী স্বাগত, স্থানান্তর সহায়তা আছে। ভিসা সহায়তা, বেতন ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: হামবুর্গে সিনিয়র Go ব্যাকএন্ড ডেভেলপমেন্টের কাজ। সারা বিশ্বের আবেদনকারী স্বাগত, স্থানান্তর সহায়তা আছে। ভিসা সহায়তা, বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Arbeitnow job posting — Staff Go Backend Developer at adjoe
   url: https://www.arbeitnow.com/jobs/companies/adjoe/staff-go-backend-developer-hamburg-77838

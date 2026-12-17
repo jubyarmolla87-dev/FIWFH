@@ -38,7 +38,7 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বেতন, শেষ তারিখ এবং বাংলাদেশি আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Accor Careers দিয়ে আবেদন করুন এবং fee দেবেন না।"
+  bn: "বেতন, আবেদনের শেষ তারিখ এবং বাংলাদেশি আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Accor Careers দিয়ে আবেদন করুন এবং fee দেবেন না।"
   en: "Salary, deadline and visa sponsorship for Bangladeshi applicants are not stated. Apply only through Accor Careers and pay no fee."
 sourceKind: "employer"
 applicationUrl: "https://careers.accor.com/id/id/job/commis-2-in-ibis-dubai-al-rigga-dubai-united-arab-emirates-jid-119699"
@@ -49,7 +49,7 @@ applicationNote:
   en: "Apply only through Accor Careers."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "UAE-এর Dubai-তে ibis Dubai Al Rigga Commis 2 নিচ্ছে। Culinary bachelor/diploma/certification ও 5-star hotel বা সংশ্লিষ্ট অভিজ্ঞতা লাগবে; বেতন ও sponsorship উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

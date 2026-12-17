@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Dubai-তে Rixos The Palm Hotel & Suites (Accor) food and beverage service-এর জন্য Waiter/Waitress নিচ্ছে। Vocational hospitality-তে diploma/degree লাগবে; fresher অথবা ৪-৫ star hotel-এ ১ বছর অভিজ্ঞতা। বেতন, শেষ তারিখ ও visa sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Dubai-তে Rixos The Palm Hotel & Suites (Accor) food and beverage service-এর জন্য Waiter/Waitress নিচ্ছে। Vocational hospitality-তে diploma/degree লাগবে; fresher অথবা ৪-৫ star hotel-এ ১ বছর অভিজ্ঞতা। বেতন, আবেদনের শেষ তারিখ ও visa sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Rixos The Palm Hotel & Suites in Dubai (Accor) is hiring Waiters/Waitresses for food and beverage service. Diploma/degree in vocational hospitality; fresher or 1 year in a 4-5 star hotel. Salary, deadline and visa sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Accor Careers — Waiter/Waitress, Rixos The Palm Dubai (jid-117191)"

@@ -109,7 +109,7 @@ const D = {
   'common.filters': ['ফিল্টার', 'Filters'],
   'common.sort': ['সাজান', 'Sort'],
   'common.sortNewest': ['নতুন আগে', 'Newest first'],
-  'common.sortDeadline': ['শেষ তারিখ কাছাকাছি', 'Closing soon'],
+  'common.sortDeadline': ['আবেদনের শেষ তারিখ কাছাকাছি', 'Application deadline: soonest'],
   'common.results': ['ফলাফল', 'Results'],
   'common.noResults': ['কোনো চাকরি পাওয়া যায়নি।', 'No jobs found.'],
   'common.noResultsHelp': [
@@ -140,7 +140,7 @@ const D = {
 
   // ------------------------------------------------------------- job card
   'job.salary': ['বেতন', 'Salary'],
-  'job.deadline': ['শেষ তারিখ', 'Closing date'],
+  'job.deadline': ['আবেদনের শেষ তারিখ', 'Application deadline'],
   'job.verifiedOn': ['যাচাই', 'Verified'],
   'job.daysLeft': ['দিন বাকি', 'days left'],
   'job.exchangeRate': ['রেট', 'Rate'],
@@ -451,7 +451,7 @@ const D = {
   ],
   'page.jobsIntro': [
     'দেশ, পেশা ও অভিজ্ঞতা স্তর দিয়ে ফিল্টার করুন। প্রতিটি চাকরির সাথে যাচাইয়ের স্তর, আবেদনের শেষ তারিখ ও মূল সোর্সের লিংক আছে।',
-    'Filter by country, sector and experience level. Every listing shows its verification level, closing date and the original source.',
+    'Filter by country, sector and experience level. Every listing shows its verification level, application deadline and the original source.',
   ],
   'page.notFoundTitle': ['পেজটি পাওয়া যায়নি', 'Page not found'],
   'page.notFoundBody': [
@@ -544,7 +544,7 @@ const D = {
   'filter.verifiedOnlyAll': ['সব তালিকা', 'All listings'],
   'filter.verifiedOnlyYes': ['শুধু যাচাইকৃত (ডেমো বাদে)', 'Verified only (no demos)'],
   'filter.anyQualification': ['যেকোনো স্তর', 'Any level'],
-  'filter.deadline': ['শেষ তারিখ', 'Closing date'],
+  'filter.deadline': ['আবেদনের শেষ তারিখ', 'Application deadline'],
   'filter.any': ['সব', 'Any'],
   /* The hero search is narrow, so its "all" option drops the second language
      instead of truncating to "সব | Ar" in a 150px select. */
@@ -872,7 +872,7 @@ const D = {
   ],
   'auth.signInTitle': ['Google দিয়ে সাইন ইন করুন', 'Sign in with Google'],
   'auth.signInWhy': [
-    'কেন অ্যাকাউন্ট? ভবিষ্যতে পছন্দের চাকরি সেভ করা, আবেদনের ইতিহাস রাখা এবং শেষ তারিখের সতর্কতা — সবকিছুর জন্য একটি পরিচয় দরকার। আজকের সব চাকরি ও গাইড অ্যাকাউন্ট ছাড়াই দেখা যায়।',
+    'কেন অ্যাকাউন্ট? ভবিষ্যতে পছন্দের চাকরি সেভ করা, আবেদনের ইতিহাস রাখা এবং আবেদনের শেষ তারিখের সতর্কতা — সবকিছুর জন্য একটি পরিচয় দরকার। আজকের সব চাকরি ও গাইড অ্যাকাউন্ট ছাড়াই দেখা যায়।',
     'Why an account? Saved jobs, an application history and deadline reminders all need a way to recognise you. Every job and guide on the site stays readable without one.',
   ],
   'auth.cta': ['Continue with Google', 'Continue with Google'],
@@ -1094,7 +1094,7 @@ const D = {
   'careerMatch.strongTitle': ['আপনার তথ্যের সঙ্গে বেশি মিল', 'Stronger matches for you'],
   'careerMatch.partialTitle': ['কিছু ঘাটতি আছে এমন চাকরি', 'Jobs with some gaps'],
   'careerMatch.adviceTitle': ['ভবিষ্যতের জন্য পরামর্শ', 'What to build next'],
-  'careerMatch.deadline': ['শেষ তারিখ', 'Deadline'],
+  'careerMatch.deadline': ['আবেদনের শেষ তারিখ', 'Application deadline'],
   'careerMatch.viewJob': ['চাকরি দেখুন', 'View job'],
   'careerMatch.noResults': ['কোনো চাকরি পাওয়া যায়নি — পছন্দ বদলে আবার চেষ্টা করুন।', 'No jobs found — try different choices.'],
   'careerMatch.seeAllJobs': ['সব চাকরি দেখুন', 'See all jobs'],

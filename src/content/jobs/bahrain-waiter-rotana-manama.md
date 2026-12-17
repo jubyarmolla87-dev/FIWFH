@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "Manama, Bahrain-এ Rotana Hotels Waiter (ওয়েটার) নিচ্ছে। শিক্ষা: hospitality diploma বা F&B vocational training থাকলে ভালো। অভিজ্ঞতা: বড় restaurant-এ waiter/waitress-এর আগের অভিজ্ঞতা। ভাষা: ভালো English জরুরি। বেতন: উল্লেখ নেই। শেষ তারিখ: উল্লেখ নেই। গুরুত্বপূর্ণ: sponsorship বলা নেই — work permit, বেতন ও contract লিখিতভাবে নিশ্চিত করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Manama, Bahrain-এ Rotana Hotels Waiter (ওয়েটার) নিচ্ছে। শিক্ষা: hospitality diploma বা F&B vocational training থাকলে ভালো। অভিজ্ঞতা: বড় restaurant-এ waiter/waitress-এর আগের অভিজ্ঞতা। ভাষা: ভালো English জরুরি। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: উল্লেখ নেই। গুরুত্বপূর্ণ: sponsorship বলা নেই — work permit, বেতন ও contract লিখিতভাবে নিশ্চিত করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Rotana Hotels is hiring a Waiter in Manama, Bahrain. Education: hospitality diploma or F&B vocational training ideally. Experience: previous waiter/waitress experience in a high-volume restaurant. Language: good English essential. Salary: not stated. Deadline: not stated. IMPORTANT: sponsorship not stated — confirm work permit, salary and contract in writing; never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Rotana Hotels (Workable) — Waiter, Majestic Arjaan by Rotana, Manama"

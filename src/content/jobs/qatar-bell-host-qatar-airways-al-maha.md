@@ -52,8 +52,8 @@ applicationNote:
 deadline: 2026-12-31
 deadlineTimezone: "Asia/Qatar"
 summary:
-  bn: "Qatar-এর Doha-তে Hamad International Airport-এ Qatar Airways Al Maha Services Bell Host নিচ্ছে—porter service-এর কাজ। High school diploma ও কমপক্ষে ২ বছর সংশ্লিষ্ট অভিজ্ঞতা লাগবে। শেষ তারিখ: ৩১ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Qatar Airways Al Maha Services is hiring a Bell Host at Hamad International Airport, Doha, Qatar for porter services. A high school diploma and at least 2 years of related experience are required. Closing date: 31 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "Qatar-এর Doha-তে Hamad International Airport-এ Qatar Airways Al Maha Services Bell Host নিচ্ছে—porter service-এর কাজ। High school diploma ও কমপক্ষে ২ বছর সংশ্লিষ্ট অভিজ্ঞতা লাগবে। আবেদনের শেষ তারিখ: ৩১ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Qatar Airways Al Maha Services is hiring a Bell Host at Hamad International Airport, Doha, Qatar for porter services. A high school diploma and at least 2 years of related experience are required. Application deadline: 31 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Qatar Airways Careers — Bell Host (Al Maha Services), ref 260000DB"
     url: "https://careers.qatarairways.com/global/JobDetail/Bell-Host-Al-Maha-Services/67005"

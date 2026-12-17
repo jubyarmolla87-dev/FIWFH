@@ -49,10 +49,10 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
-  bn: "Mira remote Customer Support Specialist (কাস্টমার সাপোর্ট বিশেষজ্ঞ) নিচ্ছে (worldwide)। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: কমপক্ষে ২ বছর customer support। ভাষা: খুব ভালো English। বেতন: উল্লেখ নেই —। শেষ তারিখ: উল্লেখ নেই —। শুরু করার আগে Bangladesh থেকে নিয়োগ, payment method ও contract লিখিতভাবে নিশ্চিত করুন; remote job-এর জন্য কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Mira remote Customer Support Specialist (কাস্টমার সাপোর্ট বিশেষজ্ঞ) নিচ্ছে (worldwide)। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: কমপক্ষে ২ বছর customer support। ভাষা: খুব ভালো English। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। শুরু করার আগে Bangladesh থেকে নিয়োগ, payment method ও contract লিখিতভাবে নিশ্চিত করুন; remote job-এর জন্য কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Mira is hiring a remote Customer Support Specialist (worldwide). Education: not stated —. Experience: minimum 2 years customer support. Language: excellent English. Salary: not stated —. Deadline: not stated —. Confirm Bangladesh-based hiring, payment method and contract in writing before starting; never pay anyone for a remote job. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Remotive — Customer Support Specialist, Mira"

@@ -47,7 +47,7 @@ applicationNote:
   en: "Apply only through the original Naukrigulf listing; do not pay an agent."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "UAE-এর Sharjah-তে WATT Electromechanical একজন Electrician নিচ্ছে। Listing-এ মাসে AED 1,700 উল্লেখ আছে, range AED 1,500–2,000, এবং ৩–৮ বছরের অভিজ্ঞতা চাওয়া হয়েছে। Visa sponsorship অস্পষ্ট, তাই শর্ত লিখিতভাবে নিশ্চিত করুন এবং agent-কে টাকা দেবেন না। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

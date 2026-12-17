@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Allnex তার Melaka site-এর জন্য Warehouse Operator নিচ্ছে: finished goods ও raw material picking, packing, loading, গ্রহণ ও সংরক্ষণ, drum/tote সামলানোসহ। SPM বা সমমান এবং manufacturing-এ warehouse/logistics-এ কমপক্ষে ৩ বছর অভিজ্ঞতা লাগবে। বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Allnex তার Melaka site-এর জন্য Warehouse Operator নিচ্ছে: finished goods ও raw material picking, packing, loading, গ্রহণ ও সংরক্ষণ, drum/tote সামলানোসহ। SPM বা সমমান এবং manufacturing-এ warehouse/logistics-এ কমপক্ষে ৩ বছর অভিজ্ঞতা লাগবে। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Allnex is hiring a Warehouse Operator for its Melaka site: picking, packing, loading, receiving and storing finished goods and raw materials, including drum/tote handling. SPM or equivalent and minimum 3 years' warehouse/logistics experience in manufacturing. Salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — Warehouse Operator, Allnex Asia GBS"

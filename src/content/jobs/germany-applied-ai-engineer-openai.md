@@ -27,7 +27,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Applied AI engineering with enterprise customers, based in Munich. Relocation assistance is offered; visa support, salary and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: মিউনিখভিত্তিক এন্টারপ্রাইজ গ্রাহকদের সঙ্গে অ্যাপ্লায়েড AI ইঞ্জিনিয়ারিং। স্থানান্তর সহায়তা আছে; ভিসা সহায়তা, বেতন ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: মিউনিখভিত্তিক এন্টারপ্রাইজ গ্রাহকদের সঙ্গে অ্যাপ্লায়েড AI ইঞ্জিনিয়ারিং। স্থানান্তর সহায়তা আছে; ভিসা সহায়তা, বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Arbeitnow job posting — Applied AI Engineer, Digital Natives at OpenAI
   url: https://www.arbeitnow.com/jobs/companies/openai/applied-ai-engineer-digital-natives-munich-469558

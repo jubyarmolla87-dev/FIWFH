@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "Courtyard by Marriott Subang (Subang Jaya, Greater Kuala Lumpur; hotel চালু হওয়ার সম্ভাব্য সময় Q4 2026) Chef de Partie নিচ্ছে, listing ১৮ নভেম্বর ২০২৬। Technical/trade/vocational degree ও কমপক্ষে ৩ বছর সংশ্লিষ্ট অভিজ্ঞতা লাগবে। বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Courtyard by Marriott Subang (Subang Jaya, Greater Kuala Lumpur; hotel চালু হওয়ার সম্ভাব্য সময় Q4 2026) Chef de Partie নিচ্ছে, listing ১৮ নভেম্বর ২০২৬। Technical/trade/vocational degree ও কমপক্ষে ৩ বছর সংশ্লিষ্ট অভিজ্ঞতা লাগবে। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Courtyard by Marriott Subang (Subang Jaya, Greater Kuala Lumpur; hotel estimated to open Q4 2026) is hiring a Chef de Partie, listed 18 November 2026. Technical/trade/vocational degree and at least 3 years of related experience. Salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — Chef de Partie, Courtyard by Marriott Subang"

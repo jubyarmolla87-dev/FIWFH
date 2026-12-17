@@ -33,7 +33,7 @@ experienceLevel: mid
 sourceKind: government
 summary:
   en: "Baker at SHARMA SWEETS & RESTAURANT in Calgary, Alberta. The source states who may apply, including non-local candidates. The source does not state visa support. Advertised until 2026-12-18. Verified against the original source on 2026-12-11. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Baker — SHARMA SWEETS & RESTAURANT, ক্যালগারি, অ্যালবার্টা। সোর্সে আবেদনযোগ্যতা উল্লেখ আছে। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। শেষ তারিখ 2026-12-18। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  bn: "Baker — SHARMA SWEETS & RESTAURANT, ক্যালগারি, অ্যালবার্টা। সোর্সে আবেদনযোগ্যতা উল্লেখ আছে। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। আবেদনের শেষ তারিখ 2026-12-18। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "Canada Job Bank — baker (50513158)"
     url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50513158"

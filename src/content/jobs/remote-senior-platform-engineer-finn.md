@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through the original Remotive listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "FINN বাংলাদেশসহ বিশ্বব্যাপী সম্পূর্ণ remote কাজের জন্য Senior Platform Engineer নিচ্ছে; UTC+8-এর সঙ্গে ভালো overlap লাগবে। DevOps/SRE/platform-এ ৫+ বছরের অভিজ্ঞতা প্রয়োজন; বেতনের পরিমাণ উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

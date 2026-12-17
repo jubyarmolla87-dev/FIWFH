@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through the original We Work Remotely listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "Sellfire বাংলাদেশসহ USA-এর বাইরে থাকা remote Sales Rep/SDR নিচ্ছে। Entry-levelদের জন্য উপযোগী এবং free training আছে, কিন্তু বেতন সম্পূর্ণ commission-only—প্রতি held meeting-এ সর্বোচ্চ USD 450, fixed salary বা benefits নেই। US business hours অনুযায়ী কাজ করতে হবে। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

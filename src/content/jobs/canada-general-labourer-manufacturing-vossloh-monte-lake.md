@@ -45,7 +45,7 @@ bangladeshEvidence: "other candidates, with or without a valid Canadian work per
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "জরুরি: শেষ তারিখ ১৫ ডিসেম্বর ২০২৬। LMIA requested: employer temporary foreign worker নিয়োগের জন্য Labour Market Impact Assessment-এর আবেদন করেছে, তা এখনো review-তে — অনুমোদিত হয়নি। Employer valid Canadian work permit থাকা বা না-থাকা — দুই ধরনের প্রার্থীর আবেদনই নেয়। এটি LMIA বা sponsorship-এর প্রতিশ্রুতি নয়, work permit-এর নিশ্চয়তাও নয়। Job offer, LMIA বা work permit-এর জন্য কাউকে টাকা দেবেন না।"
+  bn: "জরুরি: আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬। LMIA requested: employer temporary foreign worker নিয়োগের জন্য Labour Market Impact Assessment-এর আবেদন করেছে, তা এখনো review-তে — অনুমোদিত হয়নি। Employer valid Canadian work permit থাকা বা না-থাকা — দুই ধরনের প্রার্থীর আবেদনই নেয়। এটি LMIA বা sponsorship-এর প্রতিশ্রুতি নয়, work permit-এর নিশ্চয়তাও নয়। Job offer, LMIA বা work permit-এর জন্য কাউকে টাকা দেবেন না।"
   en: "URGENT deadline 15 December 2026. LMIA requested: the employer has applied for a Labour Market Impact Assessment to hire a temporary foreign worker and it is under review — NOT approved yet. The employer accepts applications from candidates with or without a valid Canadian work permit. That is NOT an LMIA or sponsorship promise and does not guarantee a work permit. Never pay anyone for a job offer, LMIA or work permit."
 sourceKind: "government"
 applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50555455"

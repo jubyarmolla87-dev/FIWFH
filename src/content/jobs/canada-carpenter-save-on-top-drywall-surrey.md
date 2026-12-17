@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-18
 deadlineTimezone: "America/Vancouver"
 summary:
-  bn: "Canada-র British Columbia-র Surrey-তে Save On Top Drywall Ltd. একজন permanent full-time Carpenter নিচ্ছে; সপ্তাহে ৩৫–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 31.60। ৩ বছর থেকে ৫ বছরের কম অভিজ্ঞতা ও secondary school certificate লাগবে। শেষ তারিখ: ১৮ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Canada-র British Columbia-র Surrey-তে Save On Top Drywall Ltd. একজন permanent full-time Carpenter নিচ্ছে; সপ্তাহে ৩৫–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 31.60। ৩ বছর থেকে ৫ বছরের কম অভিজ্ঞতা ও secondary school certificate লাগবে। আবেদনের শেষ তারিখ: ১৮ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Save On Top Drywall Ltd. is hiring a permanent full-time Carpenter in Surrey, British Columbia at CAD 31.60/hour for 35–40 hours per week. Three to under five years of experience and a secondary school certificate are required. Deadline: 18 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Carpenter, Surrey, British Columbia"

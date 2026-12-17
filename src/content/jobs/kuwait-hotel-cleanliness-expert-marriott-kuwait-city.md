@@ -49,7 +49,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Kuwait City-তে Marriott International (Residence Inn) Hotel Cleanliness Expert পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: উল্লেখ নেই —। বেতন: উল্লেখ নেই —। শেষ তারিখ: উল্লেখ নেই —। যেকোনো nationality আবেদন করতে পারবে; sponsorship বলা নেই — employer work permit করবে কিনা লিখিতভাবে confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Kuwait City-তে Marriott International (Residence Inn) Hotel Cleanliness Expert পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: উল্লেখ নেই —। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। যেকোনো nationality আবেদন করতে পারবে; sponsorship বলা নেই — employer work permit করবে কিনা লিখিতভাবে confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Marriott International (Residence Inn) is hiring for Hotel Cleanliness Expert in Kuwait City. Education: Not stated. Experience: Not stated. Salary: not stated — (উল্লেখ নেই). Deadline: not stated. Any nationality may apply; sponsorship NOT stated — confirm employer will process the work permit in writing. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Marriott, Kuwait"

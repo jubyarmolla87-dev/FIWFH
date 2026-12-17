@@ -30,7 +30,7 @@ applicationDestinationType: aggregator-listing
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Hotel kitchen cook role in Heidenheim an der Brenz. Salary not stated. German-language posting on the federal job board; German language and recognised qualifications are normally required for such roles. Visa support and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: হাইডেনহাইম আন ডের ব্রেনৎসে হোটেলের রান্নাঘরে রাঁধুনির কাজ। বেতন উল্লেখ নেই। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: হাইডেনহাইম আন ডের ব্রেনৎসে হোটেলের রান্নাঘরে রাঁধুনির কাজ। বেতন উল্লেখ নেই। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Bundesagentur Jobsuche posting — Cook at Schlosshotel Hellenstein GmbH
   url: https://www.hogapage.de/jobs/koch-in-heidenheim/AWFU25-VUN/?hp_source=api-arbeitsamt&utm_medium=API&utm_source=arbeitsamt

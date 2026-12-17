@@ -37,7 +37,7 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "বেতন, শেষ তারিখ এবং বাংলাদেশি আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Marriott Careers দিয়ে আবেদন করুন এবং fee বা agent-কে টাকা দেবেন না।"
+  bn: "বেতন, আবেদনের শেষ তারিখ এবং বাংলাদেশি আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Marriott Careers দিয়ে আবেদন করুন এবং fee বা agent-কে টাকা দেবেন না।"
   en: "Salary, deadline and visa sponsorship for Bangladeshi applicants are not stated. Apply only through Marriott Careers and pay no fee or agent."
 sourceKind: "employer"
 applicationUrl: "https://careers.marriott.com/assistant-housekeeping-manager-element-west-bay-doha/job/P1-7905886-0"
@@ -48,7 +48,7 @@ applicationNote:
   en: "Apply only through Marriott Careers."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "Qatar-এর Doha-তে Element West Bay Assistant Housekeeping Manager নিচ্ছে। High school diploma/GED, কমপক্ষে ১ বছর সংশ্লিষ্ট অভিজ্ঞতা ও ১ বছর supervisory অভিজ্ঞতা লাগবে; বেতন ও sponsorship উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

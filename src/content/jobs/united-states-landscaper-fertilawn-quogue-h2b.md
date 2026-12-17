@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Quogue, New York-তে Fertilawn Inc Landscaper (H-2B) পদে লোক নিচ্ছে। শিক্ষা: পড়াশোনা লাগবে না। অভিজ্ঞতা: ৩ মাস অভিজ্ঞতা। বেতন: USD 22.02–25.00/hour, 40 hrs/week। শেষ তারিখ: উল্লেখ নেই —। Employer petition + visa approval লাগবে; order অনুযায়ী visa fee ফেরত দেওয়া হবে; recruitment fee দেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Quogue, New York-তে Fertilawn Inc Landscaper (H-2B) পদে লোক নিচ্ছে। শিক্ষা: পড়াশোনা লাগবে না। অভিজ্ঞতা: ৩ মাস অভিজ্ঞতা। বেতন: USD 22.02–25.00/hour, 40 hrs/week। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Employer petition + visa approval লাগবে; order অনুযায়ী visa fee ফেরত দেওয়া হবে; recruitment fee দেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Fertilawn Inc is hiring for Landscaper (H-2B) in Quogue, New York. Education: No education required. Experience: 3 months experience. Salary: USD 22.02–25.00/hour, 40 hrs/week. Deadline: not stated. Employer petition + visa approval required; visa fees reimbursed per order; no recruitment fees. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "SeasonalJobs.dol.gov — Landscaper H-2B, New York"

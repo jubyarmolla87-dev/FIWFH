@@ -49,7 +49,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "Marriott Executive Apartments Kuala Lumpur housekeeping, laundry ও public-area পরিষ্কারের জন্য Hotel Cleanliness Expert (Laundry) নিচ্ছে, প্রকাশিত ২৪ নভেম্বর ২০২৬। ৫০ পাউন্ড পর্যন্ত ওজন তোলাসহ শারীরিক কাজ। বেতন, শেষ তারিখ, আনুষ্ঠানিক যোগ্যতা ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Marriott Executive Apartments Kuala Lumpur housekeeping, laundry ও public-area পরিষ্কারের জন্য Hotel Cleanliness Expert (Laundry) নিচ্ছে, প্রকাশিত ২৪ নভেম্বর ২০২৬। ৫০ পাউন্ড পর্যন্ত ওজন তোলাসহ শারীরিক কাজ। বেতন, আবেদনের শেষ তারিখ, আনুষ্ঠানিক যোগ্যতা ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Marriott Executive Apartments Kuala Lumpur is hiring a Hotel Cleanliness Expert (Laundry) for housekeeping, laundry and public-area cleaning, published 24 November 2026. Physical work including lifting up to 50 pounds. Salary, deadline, formal qualifications and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Marriott Careers — Hotel Cleanliness Expert (Laundry), Kuala Lumpur"

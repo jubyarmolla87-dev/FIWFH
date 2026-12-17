@@ -48,7 +48,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Amsterdam-তে Optiver Data Visualization Engineer পদে লোক নিচ্ছে। শিক্ষা: CS বা সংশ্লিষ্ট degree; English CV + motivation letter বাধ্যতামূলক। অভিজ্ঞতা: Data visualization/UI, Python, Plotly Dash/Bokeh/React/SQL। বেতন: উল্লেখ নেই —। শেষ তারিখ: উল্লেখ নেই —। Sponsorship স্পষ্ট; Netherlands highly-skilled-migrant salary threshold প্রযোজ্য। খুবই competitive। কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Amsterdam-তে Optiver Data Visualization Engineer পদে লোক নিচ্ছে। শিক্ষা: CS বা সংশ্লিষ্ট degree; English CV + motivation letter বাধ্যতামূলক। অভিজ্ঞতা: Data visualization/UI, Python, Plotly Dash/Bokeh/React/SQL। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Sponsorship স্পষ্ট; Netherlands highly-skilled-migrant salary threshold প্রযোজ্য। খুবই competitive। কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Optiver is hiring for Data Visualization Engineer in Amsterdam. Education: Degree in CS or related; English CV + motivation letter mandatory. Experience: Data visualization/UI, Python, Plotly Dash/Bokeh/React/SQL. Salary: not stated — (উল্লেখ নেই). Deadline: not stated. Explicit sponsorship; Netherlands highly-skilled-migrant salary threshold applies. Highly competitive. Never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Relocate.me — Optiver, Amsterdam"

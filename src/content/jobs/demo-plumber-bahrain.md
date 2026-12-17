@@ -47,7 +47,7 @@ documents:
   - bn: "পাসপোর্ট"
     en: "Passport"
 summary:
-  bn: "[DEMO] নমুনা রেকর্ড — শেষ তারিখ নেই, তাই ৭ দিনের রিভিউ নিয়ম পরীক্ষা করে।"
+  bn: "[DEMO] নমুনা রেকর্ড — আবেদনের শেষ তারিখ নেই, তাই ৭ দিনের রিভিউ নিয়ম পরীক্ষা করে।"
   en: "[DEMO] Sample record with no deadline, used to exercise the 7-day review rule."
 searchAliases: ["plumber", "প্লাম্বার", "bahrain", "বাহরাইন"]
 sources:
@@ -60,4 +60,4 @@ ownerApproved: true
 publishedAt: 2026-10-30
 ---
 
-ডেমো রেকর্ড — শেষ তারিখ নেই।
+ডেমো রেকর্ড — আবেদনের শেষ তারিখ নেই।

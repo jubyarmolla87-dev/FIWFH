@@ -27,7 +27,7 @@ experienceLevel: entry
 sourceKind: recognized-platform
 summary:
   en: "Elderly Care Worker (Orderly) at Salax d.o.o. in Šenčur / Ribnica. The source states who may apply, including non-local candidates. The source states assistance with the work permit / visa. Advertised until 2026-11-21. Verified against the original source on 2026-11-17. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Elderly Care Worker (Orderly) — Salax d.o.o., শেঞ্চুর / রিবনিকা। সোর্সে আবেদনযোগ্যতা উল্লেখ আছে। সোর্সে ভিসা/ওয়ার্ক পারমিটে সাহায্যের কথা বলা হয়েছে। শেষ তারিখ 2026-11-21। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  bn: "Elderly Care Worker (Orderly) — Salax d.o.o., শেঞ্চুর / রিবনিকা। সোর্সে আবেদনযোগ্যতা উল্লেখ আছে। সোর্সে ভিসা/ওয়ার্ক পারমিটে সাহায্যের কথা বলা হয়েছে। আবেদনের শেষ তারিখ 2026-11-21। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "raditi.eu — Orderly/Caregiver (Salax)"
     url: "https://raditi.eu/en/vijesti/slovenia-full-of-opportunities-warehouse-workers-cooks-caregivers-and-production-workers-wanted"

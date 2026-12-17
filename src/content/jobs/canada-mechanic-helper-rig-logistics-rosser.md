@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-30
 deadlineTimezone: "America/Winnipeg"
 summary:
-  bn: "Canada-র Manitoba-র Rosser-এ Rig Logistics Inc. ২ জন permanent full-time Heavy Equipment Mechanic Helper নিচ্ছে; সপ্তাহে ৩৫–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 25। Degree বা অভিজ্ঞতা লাগবে না; training দেওয়া হবে। শেষ তারিখ: ৩০ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Canada-র Manitoba-র Rosser-এ Rig Logistics Inc. ২ জন permanent full-time Heavy Equipment Mechanic Helper নিচ্ছে; সপ্তাহে ৩৫–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 25। Degree বা অভিজ্ঞতা লাগবে না; training দেওয়া হবে। আবেদনের শেষ তারিখ: ৩০ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Rig Logistics Inc. is hiring 2 permanent full-time Heavy Equipment Mechanic Helpers in Rosser, Manitoba at CAD 25/hour for 35–40 hours per week. No degree or experience is required; training is provided. Deadline: 30 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Mechanic helper, heavy equipment, Rosser, Manitoba"

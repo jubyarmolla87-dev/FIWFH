@@ -64,7 +64,7 @@ deadlineNote:
   bn: "UTC রাত ১০:৫৯-এ আবেদন বন্ধ হবে।"
   en: "Applications close at 22:59 UTC."
 summary:
-  bn: "Netherlands-এর Eindhoven-এ Eindhoven University of Technology চার বছরের Hardware-Accelerated Edge AI PhD দিচ্ছে। Gross বেতন মাসে EUR 3,204–4,051। শেষ তারিখ: ৪ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Netherlands-এর Eindhoven-এ Eindhoven University of Technology চার বছরের Hardware-Accelerated Edge AI PhD দিচ্ছে। Gross বেতন মাসে EUR 3,204–4,051। আবেদনের শেষ তারিখ: ৪ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Eindhoven University of Technology is offering a four-year PhD on Hardware-Accelerated Edge AI in Eindhoven, Netherlands. Gross salary is EUR 3,204–4,051 per month. Deadline: 4 January 2027. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURAXESS — PhD on Hardware-Accelerated Edge AI, TU/e"

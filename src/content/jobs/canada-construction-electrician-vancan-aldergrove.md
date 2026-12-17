@@ -60,7 +60,7 @@ applicationNote:
 deadline: 2026-12-23
 deadlineTimezone: "America/Vancouver"
 summary:
-  bn: "কানাডার British Columbia-র Aldergrove-এ Vancan Electric Ltd. full-time Construction Electrician নিচ্ছে; বেতন ঘণ্টায় CAD 39। Secondary শিক্ষা ও ২ থেকে ৩ বছরের কম অভিজ্ঞতা লাগবে। শেষ তারিখ: ২৩ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "কানাডার British Columbia-র Aldergrove-এ Vancan Electric Ltd. full-time Construction Electrician নিচ্ছে; বেতন ঘণ্টায় CAD 39। Secondary শিক্ষা ও ২ থেকে ৩ বছরের কম অভিজ্ঞতা লাগবে। আবেদনের শেষ তারিখ: ২৩ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Vancan Electric Ltd. is hiring a full-time Construction Electrician in Aldergrove, British Columbia, Canada at CAD 39/hour. Secondary education and two to under three years of experience are required. Deadline: 23 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Construction Electrician, Aldergrove"

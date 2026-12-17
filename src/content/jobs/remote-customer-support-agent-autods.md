@@ -41,7 +41,7 @@ bangladeshEvidence: "Be aware of the location restriction for this remote positi
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "Location restriction Worldwide বলা আছে, তবে নির্ভর করার আগে বাংলাদেশ থেকে contractor/payment যোগ্যতা employer-এর কাছে নিশ্চিত করুন। এটি independent-contractor ভূমিকা, employee চাকরি নয়; বেতন ও শেষ তারিখ বলা নেই। আবেদনের জন্য কখনো টাকা দেবেন না।"
+  bn: "Location restriction Worldwide বলা আছে, তবে নির্ভর করার আগে বাংলাদেশ থেকে contractor/payment যোগ্যতা employer-এর কাছে নিশ্চিত করুন। এটি independent-contractor ভূমিকা, employee চাকরি নয়; বেতন ও আবেদনের শেষ তারিখ বলা নেই। আবেদনের জন্য কখনো টাকা দেবেন না।"
   en: "Location restriction stated as Worldwide, but confirm Bangladesh contractor/payment eligibility with the employer before relying on it. Independent-contractor role, not an employee job; salary and deadline are not stated. Never pay anything to apply."
 sourceKind: "recognized-platform"
 applicationUrl: "https://remotive.com/remote/jobs/customer-service/customer-support-agent-6732409"
@@ -55,7 +55,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "AutoDS (eCommerce tools, সম্প্রতি Fiverr অধিগ্রহণ করেছে) Orders Support team-এর জন্য বিশ্বব্যাপী remote Customer Support Agent নিচ্ছে: ২-৩ বছর support অভিজ্ঞতা ও চমৎকার English লাগবে। Full-time independent-contractor ভূমিকা; বেতন ও শেষ তারিখ বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "AutoDS (eCommerce tools, সম্প্রতি Fiverr অধিগ্রহণ করেছে) Orders Support team-এর জন্য বিশ্বব্যাপী remote Customer Support Agent নিচ্ছে: ২-৩ বছর support অভিজ্ঞতা ও চমৎকার English লাগবে। Full-time independent-contractor ভূমিকা; বেতন ও আবেদনের শেষ তারিখ বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "AutoDS (eCommerce tools, recently acquired by Fiverr) is hiring a remote Customer Support Agent for its Orders Support team, worldwide: 2-3 years' support experience and excellent English. Full-time independent-contractor role; salary and deadline are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Remotive — Customer Support Agent, AutoDS"

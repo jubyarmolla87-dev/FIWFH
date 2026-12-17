@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-16
 deadlineTimezone: "America/Moncton"
 summary:
-  bn: "Canada-র New Brunswick-এর Memramcook-এ Freddie's Pizza & Donair ২ জন full-time Cook নিচ্ছে; সপ্তাহে ৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 16.75। ১ থেকে ২ বছরের কম অভিজ্ঞতা লাগবে। শেষ তারিখ: ১৬ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Canada-র New Brunswick-এর Memramcook-এ Freddie's Pizza & Donair ২ জন full-time Cook নিচ্ছে; সপ্তাহে ৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 16.75। ১ থেকে ২ বছরের কম অভিজ্ঞতা লাগবে। আবেদনের শেষ তারিখ: ১৬ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Freddie's Pizza & Donair Memramcook is hiring 2 full-time Cooks in Memramcook, New Brunswick at CAD 16.75/hour for 40 hours per week. One to under two years of experience is required. Deadline: 16 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Cook, Memramcook, New Brunswick"

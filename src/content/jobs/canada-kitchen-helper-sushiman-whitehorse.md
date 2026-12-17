@@ -61,7 +61,7 @@ applicationNote:
 deadline: 2026-12-17
 deadlineTimezone: "America/Whitehorse"
 summary:
-  bn: "Canada-র Yukon-এর Whitehorse-এ Sushiman Japanese Restaurant term/contract ভিত্তিতে full-time Kitchen Helper নিচ্ছে; সপ্তাহে ৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 20। Secondary school certificate ও ১ থেকে ৭ মাসের কম অভিজ্ঞতা লাগবে। শেষ তারিখ: ১৭ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Canada-র Yukon-এর Whitehorse-এ Sushiman Japanese Restaurant term/contract ভিত্তিতে full-time Kitchen Helper নিচ্ছে; সপ্তাহে ৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 20। Secondary school certificate ও ১ থেকে ৭ মাসের কম অভিজ্ঞতা লাগবে। আবেদনের শেষ তারিখ: ১৭ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Sushiman Japanese Restaurant is hiring a full-time Kitchen Helper on a term/contract basis in Whitehorse, Yukon at CAD 20/hour for 40 hours per week. A secondary school certificate and 1 to under 7 months of experience are required. Deadline: 17 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Kitchen Helper, Whitehorse, Yukon"

@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-16
 deadlineTimezone: "America/Vancouver"
 summary:
-  bn: "Canada-র British Columbia-র Surrey-তে GMK Framing and Forming Inc. ২ জন permanent full-time Carpenter Helper নিচ্ছে; সপ্তাহে ৩২–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 20–30। অভিজ্ঞতা বা degree লাগবে না; training দেওয়া হবে। শেষ তারিখ: ১৬ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Canada-র British Columbia-র Surrey-তে GMK Framing and Forming Inc. ২ জন permanent full-time Carpenter Helper নিচ্ছে; সপ্তাহে ৩২–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 20–30। অভিজ্ঞতা বা degree লাগবে না; training দেওয়া হবে। আবেদনের শেষ তারিখ: ১৬ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "GMK Framing and Forming Inc. is hiring 2 permanent full-time Carpenter Helpers in Surrey, British Columbia at CAD 20–30/hour for 32–40 hours per week. No experience or degree is required; training is provided. Deadline: 16 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Carpenter Helper, Surrey, British Columbia"

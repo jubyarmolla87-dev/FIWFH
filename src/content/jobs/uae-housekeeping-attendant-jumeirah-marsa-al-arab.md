@@ -46,7 +46,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Dubai-তে Jumeirah Marsa Al Arab Housekeeping Attendant পদে লোক নিচ্ছে। শিক্ষা: HSC/diploma বা certificate। অভিজ্ঞতা: ১ বছর hospitality অভিজ্ঞতা। বেতন: উল্লেখ নেই —। শেষ তারিখ: উল্লেখ নেই —। Sponsorship বলা নেই; চাকরি ছাড়া বা যাত্রার আগে employer UAE work permit করবে কিনা confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Dubai-তে Jumeirah Marsa Al Arab Housekeeping Attendant পদে লোক নিচ্ছে। শিক্ষা: HSC/diploma বা certificate। অভিজ্ঞতা: ১ বছর hospitality অভিজ্ঞতা। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Sponsorship বলা নেই; চাকরি ছাড়া বা যাত্রার আগে employer UAE work permit করবে কিনা confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Jumeirah Marsa Al Arab is hiring for Housekeeping Attendant in Dubai. Education: High school diploma or certificate. Experience: 1 year hospitality experience. Salary: not stated — (উল্লেখ নেই). Deadline: not stated. Sponsorship NOT stated; confirm the employer will process your UAE work permit before resigning or travelling. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Jumeirah Careers — Housekeeping Attendant, Dubai"

@@ -27,7 +27,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Technical recruiter for product and engineering hiring across Europe, based in Berlin. Salary stated as €60K–€80K plus equity (period not stated in the candidate data). Deadline and visa support not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: বার্লিনভিত্তিক, ইউরোপজুড়ে প্রোডাক্ট ও ইঞ্জিনিয়ারিং নিয়োগের টেকনিক্যাল রিক্রুটার। বেতন €60K–€80K ও ইকুইটি বলা আছে (সময়কাল candidate তথ্যে উল্লেখ নেই)। শেষ তারিখ ও ভিসা সহায়তা উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: বার্লিনভিত্তিক, ইউরোপজুড়ে প্রোডাক্ট ও ইঞ্জিনিয়ারিং নিয়োগের টেকনিক্যাল রিক্রুটার। বেতন €60K–€80K ও ইকুইটি বলা আছে (সময়কাল candidate তথ্যে উল্লেখ নেই)। আবেদনের শেষ তারিখ ও ভিসা সহায়তা উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Arbeitnow job posting — Talent Acquisition Specialist, Product & Engineering at Peec AI
   url: https://www.arbeitnow.com/jobs/companies/peec-ai/talent-acquisition-specialist-product-engineering-berlin-203795

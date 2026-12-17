@@ -38,7 +38,7 @@ restrictionNote:
 sourceKind: recognized-platform
 summary:
   en: "Cash Van / Direct Sales Driver (FMCG) at West bay ice water factory in Rayyan. Medium-truck beverage sales to shops and cafeterias in Qatar. The listing says any nationality, but a valid Qatar medium-truck licence is required, so this suits drivers already licensed in Qatar. No deadline is stated. Verified against the original source on 2026-12-11. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Cash Van / Direct Sales Driver (FMCG) — West bay ice water factory, রাইয়ান। কাতারে দোকান ও ক্যাফেটেরিয়ায় মিডিয়াম ট্রাকে পানীয় বিক্রির কাজ। সব জাতীয়তার জন্য খোলা বলা হলেও বৈধ কাতার মিডিয়াম-ট্রাক লাইসেন্স লাগবে। শেষ তারিখ উল্লেখ নেই। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  bn: "Cash Van / Direct Sales Driver (FMCG) — West bay ice water factory, রাইয়ান। কাতারে দোকান ও ক্যাফেটেরিয়ায় মিডিয়াম ট্রাকে পানীয় বিক্রির কাজ। সব জাতীয়তার জন্য খোলা বলা হলেও বৈধ কাতার মিডিয়াম-ট্রাক লাইসেন্স লাগবে। আবেদনের শেষ তারিখ উল্লেখ নেই। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "Naukrigulf — Cash Van / Direct Sales Driver"
     url: "https://www.naukrigulf.com/cash-van-direct-sales-medium-truck-sales-driver-jobs-in-rayyan-qatar-in-west-bay-ice-water-factory-5-to-10-years-n-cd-131701-jid-251126000326"

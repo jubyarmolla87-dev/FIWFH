@@ -35,7 +35,7 @@ applicationUrlCheckedAt: '2026-12-11'
 deadline: '2027-01-24'
 summary:
   en: Two funded PhD places in machine learning for distributed decision-making at NTNU, Trondheim. Salary stated at NOK 580,000 per year gross. Deadline 24 January 2027. Internationally advertised; non-EU applicants normally eligible subject to requirements and work-permit rules. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: ট্রনহাইমে NTNU-তে ডিস্ট্রিবিউটেড ডিসিশন-মেকিংয়ে মেশিন লার্নিংয়ে দুটি অর্থায়িত পিএইচডি পদ। বেতন বছরে মোট NOK 580,000 বলা আছে। শেষ তারিখ ২৪ জানুয়ারি ২০২৭। আন্তর্জাতিকভাবে বিজ্ঞাপিত; শর্ত ও ওয়ার্ক-পারমিট নিয়ম সাপেক্ষে অ-ইইউ আবেদনকারী সাধারণত যোগ্য। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: ট্রনহাইমে NTNU-তে ডিস্ট্রিবিউটেড ডিসিশন-মেকিংয়ে মেশিন লার্নিংয়ে দুটি অর্থায়িত পিএইচডি পদ। বেতন বছরে মোট NOK 580,000 বলা আছে। আবেদনের শেষ তারিখ ২৪ জানুয়ারি ২০২৭। আন্তর্জাতিকভাবে বিজ্ঞাপিত; শর্ত ও ওয়ার্ক-পারমিট নিয়ম সাপেক্ষে অ-ইইউ আবেদনকারী সাধারণত যোগ্য। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: EURAXESS job posting — Two PhD Candidates in Machine Learning for Trustworthy Distributed Decision-Making at NTNU Norwegian University of Science and Technology
   url: https://euraxess.ec.europa.eu/jobs/486902

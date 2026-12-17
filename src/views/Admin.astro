@@ -426,9 +426,9 @@ import { SITE_URL } from '../data/site';
                   </select>
                 </label>
                 <label>Application URL checked <input class="adm-input" id="f-applicationUrlCheckedAt" type="date" /></label>
-                <label>Deadline <input class="adm-input" id="f-deadline" type="date" /></label>
+                <label>Application deadline <input class="adm-input" id="f-deadline" type="date" /></label>
                 <label>Closed at <input class="adm-input" id="f-closedAt" type="date" /></label>
-                <label>Deadline timezone <input class="adm-input" id="f-deadlineTimezone" placeholder="Asia/Dhaka" /></label>
+                <label>Application deadline timezone <input class="adm-input" id="f-deadlineTimezone" placeholder="Asia/Dhaka" /></label>
                 <label>Application note (English) <input class="adm-input" id="f-applicationNoteEn" /></label>
                 <label>Application note (বাংলা) <input class="adm-input" id="f-applicationNoteBn" lang="bn" /></label>
                 <label>Deadline note (English) <input class="adm-input" id="f-deadlineNoteEn" /></label>
@@ -660,7 +660,7 @@ import { SITE_URL } from '../data/site';
           stats.innerHTML = '';
           stats.append(statCard('Published records', published.length));
           stats.append(statCard('Live now on the site', live.length, 'passes every public gate today'));
-          stats.append(statCard('Deadline in next 7 days', expiring.length));
+          stats.append(statCard('Application deadline in next 7 days', expiring.length));
           stats.append(statCard('Past review date', pastReview.length, 'hidden until re-verified'));
           stats.append(statCard('Drafts', jobs.filter((j) => j.data.status === 'draft').length));
           stats.append(statCard('Closed', jobs.filter((j) => typeof j.data.closedAt === 'string').length));
@@ -897,7 +897,7 @@ import { SITE_URL } from '../data/site';
               body.append(el('p', 'adm-job-sub', 'এই চাকরির তথ্য পড়া যাচ্ছে না।'));
             } else {
               body.append(el('p', 'adm-job-sub', `${d.employerName ?? ''} · দেশ: ${countryName(d.country ?? '')} · ${sectorName(d.sector ?? '')}`));
-              body.append(el('p', 'adm-job-sub', `শেষ তারিখ: ${d.deadline ?? 'লেখা নেই'} · বেতন: ${salaryText(d)} · যাচাই: ${d.verification ?? '?'}`));
+              body.append(el('p', 'adm-job-sub', `আবেদনের শেষ তারিখ: ${d.deadline ?? 'লেখা নেই'} · বেতন: ${salaryText(d)} · যাচাই: ${d.verification ?? '?'}`));
               body.append(el('p', 'adm-job-sub', caveatText(d)));
               const links = el('div', 'adm-job-actions');
               if (typeof d.source?.url === 'string' && d.source.url.startsWith('https://')) {

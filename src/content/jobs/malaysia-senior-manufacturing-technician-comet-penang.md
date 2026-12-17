@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "Comet Technologies Malaysia (Penang, Simpang Ampat) জটিল mechanical, electrical ও RF assembly, troubleshooting ও mentoring-এর জন্য Senior Manufacturing Technician নিচ্ছে। সংশ্লিষ্ট technical diploma ও ৩–৫ বছর অভিজ্ঞতা লাগবে। বেতন, শেষ তারিখ ও sponsorship বলা নেই; শুধু direct application নেওয়া হয়। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Comet Technologies Malaysia (Penang, Simpang Ampat) জটিল mechanical, electrical ও RF assembly, troubleshooting ও mentoring-এর জন্য Senior Manufacturing Technician নিচ্ছে। সংশ্লিষ্ট technical diploma ও ৩–৫ বছর অভিজ্ঞতা লাগবে। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই; শুধু direct application নেওয়া হয়। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Comet Technologies Malaysia (Penang site, Simpang Ampat) is hiring a Senior Manufacturing Technician for complex mechanical, electrical and RF assembly, troubleshooting and mentoring. Diploma in a related technical field and 3–5 years of experience required. Salary, deadline and sponsorship are not stated; only direct applications are considered. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Comet Careers — Senior Manufacturing Technician, Penang"

@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Lagrangeville, New York-তে Land Steward Farms, LLC Farmworker (H-2A) পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; পশুপালন/nursery কাজ। বেতন: USD 16.00–16.17/hour, 50 hrs/week। শেষ তারিখ: উল্লেখ নেই —। Employer petition + visa approval লাগবে; recruitment fee দেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Lagrangeville, New York-তে Land Steward Farms, LLC Farmworker (H-2A) পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; পশুপালন/nursery কাজ। বেতন: USD 16.00–16.17/hour, 50 hrs/week। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Employer petition + visa approval লাগবে; recruitment fee দেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Land Steward Farms, LLC is hiring for Farmworker (H-2A) in Lagrangeville, New York. Education: Not stated. Experience: No experience required; livestock/nursery work. Salary: USD 16.00–16.17/hour, 50 hrs/week. Deadline: not stated. Employer petition + visa approval required; no recruitment fees. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "SeasonalJobs.dol.gov — Farmworker H-2A, New York"

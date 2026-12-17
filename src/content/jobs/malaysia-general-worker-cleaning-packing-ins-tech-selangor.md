@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Selangor-এ Ins Tech International facility পরিষ্কার করা ও পণ্য packing/shipment-এর জন্য প্রস্তুত করার কাজে General Worker নিচ্ছে। আনুষ্ঠানিক শিক্ষা বা অভিজ্ঞতা লাগবে না। বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Selangor-এ Ins Tech International facility পরিষ্কার করা ও পণ্য packing/shipment-এর জন্য প্রস্তুত করার কাজে General Worker নিচ্ছে। আনুষ্ঠানিক শিক্ষা বা অভিজ্ঞতা লাগবে না। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Ins Tech International in Selangor is hiring a General Worker for facility cleaning and packing/preparing products for shipment. No formal education and no experience required. Salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — General Worker (Cleaning & Packing), Ins Tech International"

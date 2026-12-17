@@ -309,7 +309,7 @@ const breadcrumbItems = [
             <h2 class="visually-hidden" data-core="job.summaryTitle">{t(lang, 'job.summaryTitle')}</h2>
             <span class="jd-chip"><span>💰 <span data-core="job.coreSalary">{L('বেতন', 'Salary')}</span>:</span> <strong>{salary ?? (salaryEstimate ?? SALARY_FALLBACK)}</strong></span>
             <span class="jd-chip">
-              <span>⏰ <span data-core="job.deadline">{L('শেষ তারিখ', 'Deadline')}</span>:</span>
+              <span>⏰ <span data-core="job.deadline">{L('আবেদনের শেষ তারিখ', 'Application deadline')}</span>:</span>
               <strong>
                 {d.deadline
                   ? `${formatDate(d.deadline, lang)}${left !== null && left >= 0 ? ` (${left === 0 ? L('আজই শেষ দিন', 'last day today') : daysLeftLabel(lang, left)})` : ''}`
@@ -435,7 +435,7 @@ const breadcrumbItems = [
             <p class="jd-side-label">💰 {L('বেতন', 'Salary')}</p>
             <p class="jd-side-value">{salary ?? (salaryEstimate ?? SALARY_FALLBACK)}</p>
             {bdt && <p class="jd-side-bdt">{bdt}</p>}
-            <p class="jd-side-label">⏰ {L('শেষ তারিখ', 'Deadline')}</p>
+            <p class="jd-side-label">⏰ {L('আবেদনের শেষ তারিখ', 'Application deadline')}</p>
             <p class="jd-side-deadline">
               {d.deadline ? formatDate(d.deadline, lang) : OPEN_TEXT}
               {d.deadline && left !== null && left >= 0 && <span class="jd-side-left">{left === 0 ? L('আজই শেষ দিন', 'Last day today') : daysLeftLabel(lang, left)}</span>}

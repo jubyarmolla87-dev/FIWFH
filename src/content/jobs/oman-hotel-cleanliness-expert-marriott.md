@@ -49,7 +49,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Oman (city not stated)-তে Marriott International Hotel Cleanliness Expert পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: উল্লেখ নেই —। বেতন: উল্লেখ নেই —। শেষ তারিখ: উল্লেখ নেই —। যেকোনো nationality আবেদন করতে পারবে; sponsorship বলা নেই। Offer নেওয়ার আগে Oman permit route লিখিতভাবে যাচাই করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Oman (city not stated)-তে Marriott International Hotel Cleanliness Expert পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: উল্লেখ নেই —। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। যেকোনো nationality আবেদন করতে পারবে; sponsorship বলা নেই। Offer নেওয়ার আগে Oman permit route লিখিতভাবে যাচাই করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Marriott International is hiring for Hotel Cleanliness Expert in Oman (city not stated). Education: Not stated. Experience: Not stated. Salary: not stated — (উল্লেখ নেই). Deadline: not stated. Any nationality may apply; sponsorship NOT stated. Oman low-skill permit route must be verified in writing before accepting any offer. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Marriott, Oman"

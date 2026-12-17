@@ -38,7 +38,7 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বেতন, শেষ তারিখ ও বাংলাদেশিদের visa sponsorship উল্লেখ নেই। শুধু Marriott Careers দিয়ে আবেদন করুন; fee বা agent-কে টাকা দেবেন না।"
+  bn: "বেতন, আবেদনের শেষ তারিখ ও বাংলাদেশিদের visa sponsorship উল্লেখ নেই। শুধু Marriott Careers দিয়ে আবেদন করুন; fee বা agent-কে টাকা দেবেন না।"
   en: "Salary, deadline and Bangladeshi visa sponsorship are not stated. Apply only through Marriott Careers; pay no fee or agent."
 sourceKind: "employer"
 applicationUrl: "https://careers.marriott.com/waiter-waitress-the-st-regis-downtown-dubai/job/P1-7785107-0"
@@ -49,7 +49,7 @@ applicationNote:
   en: "Apply only through Marriott Careers."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "UAE-র Dubai-তে The St. Regis Downtown Dubai (Marriott) Waiter/Waitress নিচ্ছে। High school diploma/GED ও ১ বছরের কম সংশ্লিষ্ট অভিজ্ঞতা preferred। বেতন ও visa sponsorship উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

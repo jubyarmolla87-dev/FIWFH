@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Kuala Lumpur-এ CBRE building maintenance-এর জন্য full-time Civil Technician নিচ্ছে: mechanical, electrical ও অন্যান্য building system-এর preventive maintenance ও মেরামত। Trade/high-school diploma-সহ ১-২ বছর সংশ্লিষ্ট অভিজ্ঞতা লাগবে। বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Kuala Lumpur-এ CBRE building maintenance-এর জন্য full-time Civil Technician নিচ্ছে: mechanical, electrical ও অন্যান্য building system-এর preventive maintenance ও মেরামত। Trade/high-school diploma-সহ ১-২ বছর সংশ্লিষ্ট অভিজ্ঞতা লাগবে। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "CBRE in Kuala Lumpur is hiring a full-time Civil Technician for building maintenance: preventive maintenance and repairs on mechanical, electrical and other building systems. Trade/high-school diploma with 1-2 years' related experience. Salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — Civil Technician (KL), CBRE"

@@ -36,7 +36,7 @@ visaSupport: "employer-assisted"
 visaEvidence: "will cover visa costs and flights for selected candidates from place of origin"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বেতন ও শেষ তারিখ উল্লেখ নেই। Hotel বলেছে নির্বাচিত প্রার্থীর visa খরচ ও flight তারা দেবে, কিন্তু নির্বাচন ও visa approval নিশ্চিত নয়। Fee দেবেন না।"
+  bn: "বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। Hotel বলেছে নির্বাচিত প্রার্থীর visa খরচ ও flight তারা দেবে, কিন্তু নির্বাচন ও visa approval নিশ্চিত নয়। Fee দেবেন না।"
   en: "Salary and deadline are not stated. The hotel says it will cover visa costs and flights for selected candidates from place of origin, but selection and visa approval are not guaranteed. Pay no fee."
 sourceKind: "employer"
 applicationUrl: "https://careers.accor.com/job/waiter-waitress-in-swissotel-al-ghurair-dubai-united-arab-emirates-jid-110323"
@@ -47,7 +47,7 @@ applicationNote:
   en: "Apply only through Accor Careers."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "UAE-এর Dubai-তে Swissôtel Al Ghurair Waiter/Waitress নিচ্ছে। আগের hospitality অভিজ্ঞতা থাকলে ভালো; বেতন উল্লেখ নেই, তবে hotel বলেছে নির্বাচিত প্রার্থীর visa খরচ ও flight তারা দেবে। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

@@ -29,7 +29,7 @@ applicationUrlCheckedAt: '2026-12-11'
 deadline: '2027-01-18'
 summary:
   en: Assistant-professor post in analytical chemistry at Linköping University. Salary individually set, amount not stated. Deadline 18 January 2027. Internationally advertised; non-EU applicants normally eligible subject to requirements and work-permit rules. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: লিনশোপিং বিশ্ববিদ্যালয়ে অ্যানালিটিক্যাল কেমিস্ট্রিতে অ্যাসিস্ট্যান্ট প্রফেসর পদ। বেতন ব্যক্তিভেদে নির্ধারিত, পরিমাণ উল্লেখ নেই। শেষ তারিখ ১৮ জানুয়ারি ২০২৭। আন্তর্জাতিকভাবে বিজ্ঞাপিত; শর্ত ও ওয়ার্ক-পারমিট নিয়ম সাপেক্ষে অ-ইইউ আবেদনকারী সাধারণত যোগ্য। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: লিনশোপিং বিশ্ববিদ্যালয়ে অ্যানালিটিক্যাল কেমিস্ট্রিতে অ্যাসিস্ট্যান্ট প্রফেসর পদ। বেতন ব্যক্তিভেদে নির্ধারিত, পরিমাণ উল্লেখ নেই। আবেদনের শেষ তারিখ ১৮ জানুয়ারি ২০২৭। আন্তর্জাতিকভাবে বিজ্ঞাপিত; শর্ত ও ওয়ার্ক-পারমিট নিয়ম সাপেক্ষে অ-ইইউ আবেদনকারী সাধারণত যোগ্য। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: EURAXESS job posting — Assistant Professor in Analytical Chemistry at Linköping University (IFM)
   url: https://euraxess.ec.europa.eu/jobs/486687

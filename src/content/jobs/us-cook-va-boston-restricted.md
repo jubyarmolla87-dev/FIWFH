@@ -34,7 +34,7 @@ restrictionNote:
 sourceKind: government
 summary:
   en: "Cook (VA Boston Healthcare System) at U.S. Department of Veterans Affairs in Brockton / West Roxbury, MA. This posting states restrictions; check the original source before applying. No visa support is offered. Advertised until 2026-12-31. Verified against the original source on 2026-11-17. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Cook (VA Boston Healthcare System) — U.S. Department of Veterans Affairs, ব্রকটন / ওয়েস্ট রক্সবারি, ম্যাসাচুসেটস। এই বিজ্ঞাপনে সীমাবদ্ধতা উল্লেখ আছে; আবেদনের আগে মূল সোর্স যাচাই করুন। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। শেষ তারিখ 2026-12-31। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  bn: "Cook (VA Boston Healthcare System) — U.S. Department of Veterans Affairs, ব্রকটন / ওয়েস্ট রক্সবারি, ম্যাসাচুসেটস। এই বিজ্ঞাপনে সীমাবদ্ধতা উল্লেখ আছে; আবেদনের আগে মূল সোর্স যাচাই করুন। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। আবেদনের শেষ তারিখ 2026-12-31। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "USAJOBS — Cook (886293900)"
     url: "https://www.usajobs.gov/job/886293900"

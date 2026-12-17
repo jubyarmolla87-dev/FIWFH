@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Renaissance Johor Bahru (Marriott International) ছোট plumbing, মেরামত ও preventive maintenance-এর জন্য Technician নিচ্ছে। High school diploma/GED লাগবে; সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Renaissance Johor Bahru (Marriott International) ছোট plumbing, মেরামত ও preventive maintenance-এর জন্য Technician নিচ্ছে। High school diploma/GED লাগবে; সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Renaissance Johor Bahru (Marriott International) is hiring a Technician for minor plumbing, repairs and preventive maintenance. High school diploma/GED; no related experience required. Salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — Technician, Renaissance Johor Bahru (Marriott)"

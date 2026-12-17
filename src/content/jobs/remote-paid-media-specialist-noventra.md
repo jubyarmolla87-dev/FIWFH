@@ -56,7 +56,7 @@ applicationNote:
   en: "Apply only through the original We Work Remotely listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "Noventra Group Europe বাংলাদেশসহ বিশ্বের যেকোনো জায়গা থেকে সম্পূর্ণ remote কাজের জন্য অভিজ্ঞ Paid Media Specialist নিচ্ছে। অভিজ্ঞতা ও engagement type অনুযায়ী বছরে USD 65,000–85,000 বেতন। Meta/Google Ads-এ প্রমাণিত ফলাফল এবং মাসে USD 5,000-এর বেশি budget পরিচালনার অভিজ্ঞতা লাগবে। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

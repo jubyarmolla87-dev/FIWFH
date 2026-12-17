@@ -39,7 +39,7 @@ restrictionNote:
 sourceKind: government
 summary:
   en: "Welder at FLINT Corp. in Whitecourt, Alberta. 8 vacancies. Salary stated on the source: $45.00 to $56.00 hourly. This posting is restricted: only Canadian citizens, permanent residents, or temporary residents with a valid work permit may apply, and the employer states it will not respond to applicants not authorized to work in Canada. No visa support is offered to unauthorized applicants.  Advertised until 2026-12-17. Verified against the original Canada Job Bank source on 2026-12-11. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "ওয়েল্ডার — FLINT Corp., হোয়াইটকোর্ট, অ্যালবার্টা। পদ 8টি। সোর্সে বেতন $45.00 to $56.00 প্রতি ঘণ্টা। এই বিজ্ঞপ্তিটি সীমাবদ্ধ: শুধু কানাডার নাগরিক, স্থায়ী বাসিন্দা, অথবা বৈধ ওয়ার্ক পারমিট থাকা অস্থায়ী বাসিন্দারা আবেদন করতে পারবেন; কানাডায় কাজের অনুমতি না থাকলে নিয়োগকর্তা জবাব দেবেন না বলে জানিয়েছেন।  শেষ তারিখ 2026-12-17। ২০২৬-১২-১১ তারিখে Canada Job Bank-এর মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  bn: "ওয়েল্ডার — FLINT Corp., হোয়াইটকোর্ট, অ্যালবার্টা। পদ 8টি। সোর্সে বেতন $45.00 to $56.00 প্রতি ঘণ্টা। এই বিজ্ঞপ্তিটি সীমাবদ্ধ: শুধু কানাডার নাগরিক, স্থায়ী বাসিন্দা, অথবা বৈধ ওয়ার্ক পারমিট থাকা অস্থায়ী বাসিন্দারা আবেদন করতে পারবেন; কানাডায় কাজের অনুমতি না থাকলে নিয়োগকর্তা জবাব দেবেন না বলে জানিয়েছেন।  আবেদনের শেষ তারিখ 2026-12-17। ২০২৬-১২-১১ তারিখে Canada Job Bank-এর মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "Canada Job Bank — Welder"
     url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50809559"

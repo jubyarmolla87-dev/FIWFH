@@ -39,7 +39,7 @@ visaSupport: "employer-assisted"
 visaEvidence: "extensive assistance with visa, work permits, and communication with authorities during the relocation process"
 experienceLevel: "senior"
 restrictionNote:
-  bn: "Relocation budget, পরিবারের flights, visa/work-permit assistance এবং প্রথম তিন মাস furnished company apartment-এর কথা আছে, কিন্তু visa approval নিশ্চিত নয়। বেতন ও শেষ তারিখ উল্লেখ নেই।"
+  bn: "Relocation budget, পরিবারের flights, visa/work-permit assistance এবং প্রথম তিন মাস furnished company apartment-এর কথা আছে, কিন্তু visa approval নিশ্চিত নয়। বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "Relocation budget, family flights, visa/work-permit assistance and a furnished company apartment for the first three months are stated, but visa approval is not guaranteed. Salary and deadline are not stated."
 sourceKind: "employer"
 applicationUrl: "https://www.crytek.com/career/posting/555f1234-84d1-46a9-a71c-1d1db8d7df0d"
@@ -50,7 +50,7 @@ applicationNote:
   en: "Apply only through the original Crytek careers listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "জার্মানির Frankfurt-এ Crytek Development Director নিচ্ছে (hybrid)। বড় game development পরিচালনায় ১০ বা তার বেশি বছরের অভিজ্ঞতা লাগবে। Relocation, visa assistance ও তিন মাস company apartment-এর কথা আছে; বেতন উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

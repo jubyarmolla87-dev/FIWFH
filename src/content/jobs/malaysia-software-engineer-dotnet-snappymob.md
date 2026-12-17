@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "মালয়েশিয়ার fintech consultancy Snappymob hybrid .NET Software Engineer (senior executive) নিচ্ছে: কমপক্ষে ৩ বছর .NET/C#, REST API, MS SQL Server ও cloud অভিজ্ঞতা লাগবে। বেতন ও শেষ তারিখ বলা নেই। Listing-এ যোগ্য প্রার্থীর জন্য employer-sponsored work visa ও relocation support স্পষ্ট বলা আছে, শর্ত সাপেক্ষে — অনুমোদনের নিশ্চয়তা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "মালয়েশিয়ার fintech consultancy Snappymob hybrid .NET Software Engineer (senior executive) নিচ্ছে: কমপক্ষে ৩ বছর .NET/C#, REST API, MS SQL Server ও cloud অভিজ্ঞতা লাগবে। বেতন ও আবেদনের শেষ তারিখ বলা নেই। Listing-এ যোগ্য প্রার্থীর জন্য employer-sponsored work visa ও relocation support স্পষ্ট বলা আছে, শর্ত সাপেক্ষে — অনুমোদনের নিশ্চয়তা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Snappymob, a Malaysian fintech consultancy, is hiring a hybrid .NET Software Engineer (senior executive level): minimum 3 years .NET/C#, REST APIs, MS SQL Server and cloud. Salary and deadline are not stated. The listing explicitly offers employer-sponsored work visa and relocation support for qualified candidates, subject to terms — approval is not guaranteed. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — Software Engineer (.NET), Snappymob"

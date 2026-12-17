@@ -38,7 +38,7 @@ bangladeshEvidence: "location restriction for this remote position: Worldwide"
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "বাংলাদেশসহ worldwide remote। বেতনের পরিমাণ ও শেষ তারিখ উল্লেখ নেই (শুধু competitive base salary বলা হয়েছে); গ্রহণের আগে pay, working hours/timezone ও contract-এর শর্ত লিখিতভাবে নিশ্চিত করুন।"
+  bn: "বাংলাদেশসহ worldwide remote। বেতনের পরিমাণ ও আবেদনের শেষ তারিখ উল্লেখ নেই (শুধু competitive base salary বলা হয়েছে); গ্রহণের আগে pay, working hours/timezone ও contract-এর শর্ত লিখিতভাবে নিশ্চিত করুন।"
   en: "Worldwide remote, including Bangladesh. Salary amount and deadline are not stated (competitive base salary mentioned only); confirm pay, working hours/timezone and contract terms in writing before accepting."
 sourceKind: "recognized-platform"
 applicationUrl: "https://remotive.com/remote/jobs/customer-service/customer-operations-representative-6884288"
@@ -49,7 +49,7 @@ applicationNote:
   en: "Apply only through the original Remotive listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "Alpha Staffing and Recruiting full-time remote Customer Operations Representative নিচ্ছে; বাংলাদেশসহ worldwide। Freight/customer-service-এ কমপক্ষে ১ বছরের অভিজ্ঞতা লাগবে। বেতনের পরিমাণ উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

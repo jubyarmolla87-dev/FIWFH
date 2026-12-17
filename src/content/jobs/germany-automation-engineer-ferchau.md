@@ -35,7 +35,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Automation engineering role in Darmstadt via an engineering services firm. Salary stated at €60,000–€90,000 per year. German-language posting on the federal job board; German language and recognised qualifications are normally required for such roles. Visa support and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: ডার্মশ্টাটে ইঞ্জিনিয়ারিং সার্ভিসেস প্রতিষ্ঠানের মাধ্যমে অটোমেশন ইঞ্জিনিয়ারিংয়ের কাজ। বেতন বছরে €60,000–€90,000 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: ডার্মশ্টাটে ইঞ্জিনিয়ারিং সার্ভিসেস প্রতিষ্ঠানের মাধ্যমে অটোমেশন ইঞ্জিনিয়ারিংয়ের কাজ। বেতন বছরে €60,000–€90,000 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Bundesagentur Jobsuche posting — Automation Engineer at FERCHAU GmbH (Ludwigshafen branch)
   url: https://www.arbeitsagentur.de/jobsuche/jobdetail/12265-515491_JB5320755-S

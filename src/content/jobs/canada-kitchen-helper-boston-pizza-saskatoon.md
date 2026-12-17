@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-28
 deadlineTimezone: "America/Regina"
 summary:
-  bn: "কানাডার Saskatchewan-এর Saskatoon-এ Boston Pizza দুজন full-time Kitchen Helper নিচ্ছে; বেতন ঘণ্টায় CAD 15.70। অভিজ্ঞতা লাগবে না, training দেওয়া হবে। শেষ তারিখ: ২৮ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "কানাডার Saskatchewan-এর Saskatoon-এ Boston Pizza দুজন full-time Kitchen Helper নিচ্ছে; বেতন ঘণ্টায় CAD 15.70। অভিজ্ঞতা লাগবে না, training দেওয়া হবে। আবেদনের শেষ তারিখ: ২৮ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Boston Pizza is hiring two full-time Kitchen Helpers in Saskatoon, Saskatchewan, Canada at CAD 15.70/hour. No experience is required and training is provided. Deadline: 28 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Kitchen Helper, Saskatoon"

@@ -56,7 +56,7 @@ applicationNote:
 deadline: 2027-01-01
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Rabat-তে Veladrians Trading Ltd Kitchen Hand / Kitchen Helper পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —; English লাগবে। অভিজ্ঞতা: কমপক্ষে ১ বছর অভিজ্ঞতা। বেতন: EUR 1,100–1,198/month। শেষ তারিখ: 2027-01-01। Malta-তে employer permit apply করে; pre-departure course + Food Handler's Card লাগবে। Document পাঠানোর আগে Jobsplus-এ employer যাচাই করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Rabat-তে Veladrians Trading Ltd Kitchen Hand / Kitchen Helper পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —; English লাগবে। অভিজ্ঞতা: কমপক্ষে ১ বছর অভিজ্ঞতা। বেতন: EUR 1,100–1,198/month। আবেদনের শেষ তারিখ: 2027-01-01। Malta-তে employer permit apply করে; pre-departure course + Food Handler's Card লাগবে। Document পাঠানোর আগে Jobsplus-এ employer যাচাই করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Veladrians Trading Ltd is hiring for Kitchen Hand / Kitchen Helper in Rabat. Education: Not stated; English required. Experience: At least 1 year experience. Salary: EUR 1,100–1,198/month. Apply by 2027-01-01. Malta employer-applies permit route; pre-departure course + Food Handler's Card required. Verify employer on Jobsplus before sending documents; never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURES/Jobsplus Malta via Unirecruit — Kitchen Hand"

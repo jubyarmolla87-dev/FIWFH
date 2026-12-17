@@ -62,7 +62,7 @@ deadlineNote:
   bn: "Europe/Helsinki সময় বিকেল ৪টায় আবেদন বন্ধ হবে।"
   en: "Applications close at 16:00 Europe/Helsinki time."
 summary:
-  bn: "ফিনল্যান্ডের Turku-তে University of Turku-এর TCSMT চারটি তিন-বছরের Postdoctoral Researcher পদে আবেদন নিচ্ছে। শুরুর বেতন মাসে EUR 3,938। আবেদনের শেষ তারিখের মধ্যে PhD সম্পন্ন থাকতে হবে, সাধারণত আগের পাঁচ বছরের মধ্যে। শেষ তারিখ: ১৫ জানুয়ারি ২০২৭, Europe/Helsinki সময় বিকেল ৪টা। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "ফিনল্যান্ডের Turku-তে University of Turku-এর TCSMT চারটি তিন-বছরের Postdoctoral Researcher পদে আবেদন নিচ্ছে। শুরুর বেতন মাসে EUR 3,938। আবেদনের শেষ তারিখের মধ্যে PhD সম্পন্ন থাকতে হবে, সাধারণত আগের পাঁচ বছরের মধ্যে। আবেদনের শেষ তারিখ: ১৫ জানুয়ারি ২০২৭, Europe/Helsinki সময় বিকেল ৪টা। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "The University of Turku's TCSMT invites applications for four three-year Postdoctoral Researcher positions in Turku, Finland. Starting salary is EUR 3,938 per month. A PhD must be completed by the application deadline, generally within the previous five years. Deadline: 15 January 2027 at 16:00 Europe/Helsinki. FIWFH is an information platform, not the employer or an agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURAXESS — Postdoctoral Researcher positions, University of Turku"

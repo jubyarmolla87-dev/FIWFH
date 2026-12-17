@@ -29,7 +29,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Customer renewals role, remote with Berlin base. The posting explicitly says the company can sponsor visas to Germany. Salary and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: বার্লিনভিত্তিক রিমোট কাস্টমার রিনিউয়ালসের কাজ। বিজ্ঞপ্তিতে স্পষ্ট বলা আছে কোম্পানি জার্মানির ভিসা স্পনসর করতে পারে। বেতন ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: বার্লিনভিত্তিক রিমোট কাস্টমার রিনিউয়ালসের কাজ। বিজ্ঞপ্তিতে স্পষ্ট বলা আছে কোম্পানি জার্মানির ভিসা স্পনসর করতে পারে। বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Arbeitnow job posting — Renewals Specialist – Remote at n8n
   url: https://www.arbeitnow.com/jobs/companies/n8n/renewals-specialist-remote-berlin-13211

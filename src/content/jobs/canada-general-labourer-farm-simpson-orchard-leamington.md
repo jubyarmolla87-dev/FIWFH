@@ -52,7 +52,7 @@ applicationNote:
 deadline: 2026-12-18
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Leamington, Ontario-তে Simpson Orchard General Labourer – Farm পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; শারীরিক পরিশ্রমের বাইরের কাজ। বেতন: CAD 17.95/hour, 40–65 hrs/week। শেষ তারিখ: 2026-12-18। LMIA requested — approved নয়, permit-এর প্রতিশ্রুতি নয়। LMIA/job offer-এর জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Leamington, Ontario-তে Simpson Orchard General Labourer – Farm পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; শারীরিক পরিশ্রমের বাইরের কাজ। বেতন: CAD 17.95/hour, 40–65 hrs/week। আবেদনের শেষ তারিখ: 2026-12-18। LMIA requested — approved নয়, permit-এর প্রতিশ্রুতি নয়। LMIA/job offer-এর জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Simpson Orchard is hiring for General Labourer – Farm in Leamington, Ontario. Education: No degree/certificate/diploma; English. Experience: No experience; will train; physically demanding outdoor work. Salary: CAD 17.95/hour, 40–65 hrs/week. Apply by 2026-12-18. LMIA requested — NOT approved, not a permit promise. Never pay for an LMIA or job offer. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — General Labourer Farm, Leamington"

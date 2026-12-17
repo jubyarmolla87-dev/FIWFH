@@ -47,7 +47,7 @@ applicationNote:
 deadline: 2026-12-21
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Hulhumalé-তে Olee Hulhumalé (SAWA Hospitality Group) Room Attendant পদে লোক নিচ্ছে। শিক্ষা: সংশ্লিষ্ট যোগ্যতা; ভালো communication। অভিজ্ঞতা: নতুন graduate-দেরও উৎসাহ দেওয়া হয়েছে। বেতন: উল্লেখ নেই —। শেষ তারিখ: 2026-12-21। Nationality restriction ও work-permit sponsorship বলা নেই — Maldives work permit কে করবে জিজ্ঞেস করে নিন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Hulhumalé-তে Olee Hulhumalé (SAWA Hospitality Group) Room Attendant পদে লোক নিচ্ছে। শিক্ষা: সংশ্লিষ্ট যোগ্যতা; ভালো communication। অভিজ্ঞতা: নতুন graduate-দেরও উৎসাহ দেওয়া হয়েছে। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: 2026-12-21। Nationality restriction ও work-permit sponsorship বলা নেই — Maldives work permit কে করবে জিজ্ঞেস করে নিন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Olee Hulhumalé (SAWA Hospitality Group) is hiring for Room Attendant in Hulhumalé. Education: Relevant qualification; good communication. Experience: Fresh graduates encouraged. Salary: not stated — (উল্লেখ নেই). Apply by 2026-12-21. Nationality restriction and work-permit sponsorship NOT stated — ask who processes the Maldives work permit before accepting. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Jobsicle.mv — Olee Hulhumalé, Maldives"

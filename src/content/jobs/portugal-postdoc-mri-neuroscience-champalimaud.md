@@ -64,7 +64,7 @@ deadlineNote:
   bn: "Lisbon সময় বিকেল ৫টায় আবেদন বন্ধ হবে।"
   en: "Applications close at 5pm Lisbon time."
 summary:
-  bn: "Portugal-এর Lisbon-এ Champalimaud Foundation MRI/neuroscience বিষয়ে একটি ১২ মাসের postdoc fellowship দিচ্ছে; মাসে EUR 2,800। Neuroscience, biology, MRI বা সম্পর্কিত বিষয়ে PhD লাগবে; বিদেশি প্রার্থীরা আবেদন করতে পারবেন। শেষ তারিখ: ২২ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Portugal-এর Lisbon-এ Champalimaud Foundation MRI/neuroscience বিষয়ে একটি ১২ মাসের postdoc fellowship দিচ্ছে; মাসে EUR 2,800। Neuroscience, biology, MRI বা সম্পর্কিত বিষয়ে PhD লাগবে; বিদেশি প্রার্থীরা আবেদন করতে পারবেন। আবেদনের শেষ তারিখ: ২২ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "The Champalimaud Foundation in Lisbon, Portugal is offering one 12-month postdoc fellowship in MRI/neuroscience at EUR 2,800/month. A PhD in neuroscience, biology, MRI or a related field is required; foreign candidates may apply. Deadline: 22 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURAXESS — Postdoc MRI/Neuroscience, Champalimaud Foundation"

@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-24
 deadlineTimezone: "America/Vancouver"
 summary:
-  bn: "Canada-র British Columbia-র Surrey-তে Northwest Freightways Ltd ৬ জন permanent full-time Long Haul Truck Driver নিচ্ছে; সপ্তাহে ৩৫–৫০ ঘণ্টা, বেতন ঘণ্টায় CAD 38.60। Secondary school certificate ও ১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা লাগবে। LMIA requested এবং under review, approved নয়। শেষ তারিখ: ২৪ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Canada-র British Columbia-র Surrey-তে Northwest Freightways Ltd ৬ জন permanent full-time Long Haul Truck Driver নিচ্ছে; সপ্তাহে ৩৫–৫০ ঘণ্টা, বেতন ঘণ্টায় CAD 38.60। Secondary school certificate ও ১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা লাগবে। LMIA requested এবং under review, approved নয়। আবেদনের শেষ তারিখ: ২৪ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Northwest Freightways Ltd is hiring 6 permanent full-time Long Haul Truck Drivers in Surrey, British Columbia at CAD 38.60/hour for 35–50 hours per week. Secondary school certificate and 1 to under 7 months of experience are required. An LMIA has been requested and is under review, not approved. Deadline: 24 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Long haul truck driver, Surrey, British Columbia"

@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "মালয়েশিয়ায় Marriott International (JW Marriott) pastry preparation ও culinary team পরিচালনার জন্য Pastry Chef নিচ্ছে, listing ১৩ ডিসেম্বর ২০২৬। High school diploma/GED-সহ ৪ বছর, অথবা ২ বছরের culinary/hospitality degree-সহ ২ বছর অভিজ্ঞতা লাগবে। Listing-এ শহর, বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "মালয়েশিয়ায় Marriott International (JW Marriott) pastry preparation ও culinary team পরিচালনার জন্য Pastry Chef নিচ্ছে, listing ১৩ ডিসেম্বর ২০২৬। High school diploma/GED-সহ ৪ বছর, অথবা ২ বছরের culinary/hospitality degree-সহ ২ বছর অভিজ্ঞতা লাগবে। Listing-এ শহর, বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Marriott International (JW Marriott) in Malaysia is hiring a Pastry Chef to lead pastry preparation and the culinary team, listed 13 December 2026. High school diploma/GED with 4 years of experience, or a 2-year culinary/hospitality degree with 2 years. City, salary, deadline and sponsorship are not stated in the listing. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — Pastry Chef, Marriott International"

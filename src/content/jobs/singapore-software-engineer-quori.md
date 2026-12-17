@@ -47,7 +47,7 @@ applicationNote:
 deadline: 2026-12-17
 deadlineTimezone: "Asia/Singapore"
 summary:
-  bn: "Singapore-এ hybrid পদের জন্য Quori একজন Python/Backend Software Engineer নিচ্ছে। বেতন উল্লেখ নেই। MyCareersFuture মূলত Singapore citizen ও permanent resident-দের জন্য এবং Employment Pass sponsorship অনিশ্চিত। শেষ তারিখ: ১৭ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Singapore-এ hybrid পদের জন্য Quori একজন Python/Backend Software Engineer নিচ্ছে। বেতন উল্লেখ নেই। MyCareersFuture মূলত Singapore citizen ও permanent resident-দের জন্য এবং Employment Pass sponsorship অনিশ্চিত। আবেদনের শেষ তারিখ: ১৭ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Quori is hiring a Python/Backend Software Engineer for a hybrid role in Singapore. Salary is not stated. MyCareersFuture is primarily for Singapore citizens and permanent residents, and Employment Pass sponsorship is uncertain. Deadline: 17 December 2026. FIWFH is an information platform, not the employer or an agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "MyCareersFuture — Software Engineer, Quori"

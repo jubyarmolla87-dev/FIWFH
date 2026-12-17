@@ -41,7 +41,7 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "এটি মাত্র ৫ মাসের contract। বেতন, শেষ তারিখ এবং বাংলাদেশি আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Accor Careers দিয়ে আবেদন করুন এবং fee দেবেন না।"
+  bn: "এটি মাত্র ৫ মাসের contract। বেতন, আবেদনের শেষ তারিখ এবং বাংলাদেশি আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Accor Careers দিয়ে আবেদন করুন এবং fee দেবেন না।"
   en: "This is a short 5-month contract. Salary, deadline and visa sponsorship for Bangladeshi applicants are not stated. Apply only through Accor Careers and pay no fee."
 sourceKind: "employer"
 applicationUrl: "https://careers.accor.com/global/en/job/av-technician-5-months-contract-in-sofitel-dubai-the-palm-dubai-united-arab-emirates-jid-117807"
@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through Accor Careers."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "UAE-এর Dubai-তে Sofitel Dubai The Palm ৫ মাসের contract-এ AV Technician নিচ্ছে। Diploma/technical certification ও কমপক্ষে ২ বছরের AV অভিজ্ঞতা লাগবে; বেতন ও sponsorship উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

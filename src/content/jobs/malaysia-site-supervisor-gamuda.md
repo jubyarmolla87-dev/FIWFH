@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "Gamuda Berhad Site Supervisor নিচ্ছে: construction site-এর কাজ তদারকি, stakeholder/subcontractor সমন্বয়, দৈনিক progress report ও safety/health/environment মান বজায় রাখা। SPM / Civil Engineering বা Building Construction-এ Diploma ও কমপক্ষে ২ বছর infrastructure অভিজ্ঞতা লাগবে। অবস্থান, বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Gamuda Berhad Site Supervisor নিচ্ছে: construction site-এর কাজ তদারকি, stakeholder/subcontractor সমন্বয়, দৈনিক progress report ও safety/health/environment মান বজায় রাখা। SPM / Civil Engineering বা Building Construction-এ Diploma ও কমপক্ষে ২ বছর infrastructure অভিজ্ঞতা লাগবে। অবস্থান, বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Gamuda Berhad is hiring a Site Supervisor to monitor construction site works, coordinate stakeholders and subcontractors, report daily progress and uphold safety, health and environment standards. SPM / Diploma in Civil Engineering or Building Construction and minimum 2 years of infrastructure experience. Location, salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Gamuda Careers — Supervisor, Site"

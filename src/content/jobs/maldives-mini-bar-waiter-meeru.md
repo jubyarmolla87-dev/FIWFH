@@ -50,7 +50,7 @@ applicationNote:
 deadline: 2026-12-25
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Maldives-এর Meeru Resort Mini Bar Waiter নিচ্ছে। শিক্ষা: high school বা সমমান। অভিজ্ঞতা: কমপক্ষে ১ বছর hotel restaurant/room service/mini bar। ভাষা: English-এ যোগাযোগ করতে পারতে হবে। বেতন: উল্লেখ নেই। শেষ তারিখ: 2026-12-25। Nationality restriction ও sponsorship উল্লেখ নেই — work permit-এর ব্যবস্থা লিখিতভাবে নিশ্চিত করুন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Maldives-এর Meeru Resort Mini Bar Waiter নিচ্ছে। শিক্ষা: high school বা সমমান। অভিজ্ঞতা: কমপক্ষে ১ বছর hotel restaurant/room service/mini bar। ভাষা: English-এ যোগাযোগ করতে পারতে হবে। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-25। Nationality restriction ও sponsorship উল্লেখ নেই — work permit-এর ব্যবস্থা লিখিতভাবে নিশ্চিত করুন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Meeru Maldives Resort Island is hiring a Mini Bar Waiter in the Maldives. Education: high school or equivalent. Experience: minimum 1 year hotel restaurant/room service/mini bar. Language: effective English communication. Salary: not stated. Deadline: 2026-12-25. Nationality restriction and sponsorship are not stated — confirm work permit arrangements in writing; never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Career Maldives — Mini Bar Waiter, Meeru Maldives Resort Island"

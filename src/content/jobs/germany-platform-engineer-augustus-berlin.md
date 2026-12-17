@@ -51,7 +51,7 @@ applicationNote:
   en: "Apply only through the original Augustus listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "জার্মানির Berlin-এ Augustus Platform Engineer নিচ্ছে; বছরে base salary EUR 100,000–150,000 ও equity। Berlin-এ থাকা বা relocate করতে রাজি প্রার্থীর জন্য relocation ও visa support-এর কথা আছে। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

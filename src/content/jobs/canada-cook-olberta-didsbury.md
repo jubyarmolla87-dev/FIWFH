@@ -58,7 +58,7 @@ applicationNote:
 deadline: 2026-12-19
 deadlineTimezone: "America/Edmonton"
 summary:
-  bn: "কানাডার Alberta-র Didsbury-তে OL'BERTA full-time Cook নিচ্ছে; সপ্তাহে ৩৫–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 18.50। ২ থেকে ৩ বছরের কম অভিজ্ঞতা লাগবে। শেষ তারিখ: ১৯ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "কানাডার Alberta-র Didsbury-তে OL'BERTA full-time Cook নিচ্ছে; সপ্তাহে ৩৫–৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 18.50। ২ থেকে ৩ বছরের কম অভিজ্ঞতা লাগবে। আবেদনের শেষ তারিখ: ১৯ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "OL'BERTA is hiring a full-time Cook in Didsbury, Alberta, Canada at CAD 18.50/hour for 35–40 hours per week. Two to under three years of experience is required. Deadline: 19 December 2026. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Cook, Didsbury"

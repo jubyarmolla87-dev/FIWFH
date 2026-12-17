@@ -56,7 +56,7 @@ applicationNote:
 deadline: 2026-12-21
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Langley, British Columbia-তে Clearview Horticultural Products Inc. Nursery Labourer পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; থাকা + relocation খরচ দেওয়া হবে। বেতন: CAD 18.25/hour, 40 hrs/week। শেষ তারিখ: 2026-12-21। APPROVED LMIA — তবু work permit-এর guarantee নয়; সিদ্ধান্ত সরকারের। LMIA/job offer-এর জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Langley, British Columbia-তে Clearview Horticultural Products Inc. Nursery Labourer পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; থাকা + relocation খরচ দেওয়া হবে। বেতন: CAD 18.25/hour, 40 hrs/week। আবেদনের শেষ তারিখ: 2026-12-21। APPROVED LMIA — তবু work permit-এর guarantee নয়; সিদ্ধান্ত সরকারের। LMIA/job offer-এর জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Clearview Horticultural Products Inc. is hiring for Nursery Labourer in Langley, British Columbia. Education: No degree/certificate/diploma; English. Experience: No experience; will train; staff accommodation + relocation costs covered. Salary: CAD 18.25/hour, 40 hrs/week. Apply by 2026-12-21. APPROVED LMIA — still not a work-permit guarantee; government decides. Never pay for an LMIA or job offer. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Canada Job Bank — Nursery Labourer, Langley"

@@ -29,7 +29,7 @@ experienceLevel: mid
 sourceKind: government
 summary:
   en: "Warehouse Executive at TEE YIH JIA FOOD MANUFACTURING PTE LTD in 5 Senoko Road, Singapore. International applicant eligibility is not stated in the source. The source does not state visa support. Advertised until 2026-11-21. Verified against the original source on 2026-11-17. FIWFH is an information platform, not an employer or recruiter; apply only through the original source."
-  bn: "Warehouse Executive — TEE YIH JIA FOOD MANUFACTURING PTE LTD, সেনোকো রোড, সিঙ্গাপুর। আন্তর্জাতিক আবেদনযোগ্যতা সোর্সে উল্লেখ নেই। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। শেষ তারিখ 2026-11-21। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
+  bn: "Warehouse Executive — TEE YIH JIA FOOD MANUFACTURING PTE LTD, সেনোকো রোড, সিঙ্গাপুর। আন্তর্জাতিক আবেদনযোগ্যতা সোর্সে উল্লেখ নেই। ভিসা সহায়তা সম্পর্কে সোর্সে কিছু বলা নেই। আবেদনের শেষ তারিখ 2026-11-21। ২০২৬-১১-১৭ তারিখে মূল সোর্স যাচাই করা হয়েছে। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন।"
 sources:
   - title: "MyCareersFuture — Warehouse Executive"
     url: "https://api.mycareersfuture.gov.sg/v2/jobs/db225725f1f1ba59e14938084e0d4fae"

@@ -49,7 +49,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "Oman-এর Muscat-এ JW Marriott Commis I নিচ্ছে। শিক্ষা: high school diploma বা G.E.D.। অভিজ্ঞতা: কমপক্ষে ১ বছর সংশ্লিষ্ট। ভাষা, বেতন ও শেষ তারিখ: উল্লেখ নেই। গুরুত্বপূর্ণ: Listing-এ any nationality বলা আছে, কিন্তু sponsorship/work permit-এর কথা বলা নেই — employer work visa/permit করে দেবে কিনা লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Oman-এর Muscat-এ JW Marriott Commis I নিচ্ছে। শিক্ষা: high school diploma বা G.E.D.। অভিজ্ঞতা: কমপক্ষে ১ বছর সংশ্লিষ্ট। ভাষা, বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। গুরুত্বপূর্ণ: Listing-এ any nationality বলা আছে, কিন্তু sponsorship/work permit-এর কথা বলা নেই — employer work visa/permit করে দেবে কিনা লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "JW Marriott is hiring a Commis I in Muscat, Oman. Education: high school diploma or G.E.D. Experience: at least 1 year related. Language, salary and deadline: not stated. IMPORTANT: The listing says any nationality, but sponsorship/work-permit support is NOT stated — confirm in writing that the employer will arrange the work visa/permit before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Commis I, JW Marriott, Muscat"

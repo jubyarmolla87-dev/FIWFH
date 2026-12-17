@@ -53,7 +53,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Grand Mercure Kuala Lumpur Bukit Bintang (Accor) full-time permanent Housekeeping Supervisor নিচ্ছে premium brand standard অনুযায়ী housekeeping operation চালাতে, মাসে MYR 2,500-3,500। Luxury/upscale hotel-এ supervisory housekeeping অভিজ্ঞতা আবশ্যক। শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Grand Mercure Kuala Lumpur Bukit Bintang (Accor) full-time permanent Housekeeping Supervisor নিচ্ছে premium brand standard অনুযায়ী housekeeping operation চালাতে, মাসে MYR 2,500-3,500। Luxury/upscale hotel-এ supervisory housekeeping অভিজ্ঞতা আবশ্যক। আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Grand Mercure Kuala Lumpur Bukit Bintang (Accor) is hiring a full-time permanent Housekeeping Supervisor to run housekeeping operations to premium brand standards, MYR 2,500-3,500/month. Proven supervisory housekeeping experience in a luxury/upscale hotel is required. Deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Accor Careers — Housekeeping Supervisor, Grand Mercure Kuala Lumpur Bukit Bintang"

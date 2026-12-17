@@ -27,7 +27,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Sales-development role in Munich; the posting highlights easy relocation to Munich. Visa support, salary and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: মিউনিখে সেলস-ডেভেলপমেন্টের কাজ; বিজ্ঞপ্তিতে সহজে মিউনিখে স্থানান্তরের কথা তুলে ধরা হয়েছে। ভিসা সহায়তা, বেতন ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: মিউনিখে সেলস-ডেভেলপমেন্টের কাজ; বিজ্ঞপ্তিতে সহজে মিউনিখে স্থানান্তরের কথা তুলে ধরা হয়েছে। ভিসা সহায়তা, বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Arbeitnow job posting — Business Development Representative at Mercura
   url: https://www.arbeitnow.com/jobs/companies/mercura/business-development-representative-munich-85963

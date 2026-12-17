@@ -60,7 +60,7 @@ deadlineNote:
   bn: "GMT+1 রাত ১১:৫৯-এ আবেদন বন্ধ হবে।"
   en: "Applications close at 23:59 GMT+1."
 summary:
-  bn: "University of Copenhagen AI-driven plant metabolic pathways বিষয়ে দুটি MSCA PhD fellowship (DC7 knowledge graphs, DC8 multi-omics networks) দিচ্ছে। যেকোনো nationality আবেদন করতে পারবে; সংশ্লিষ্ট master's-সমমান degree লাগবে। শেষ তারিখ: ৩১ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "University of Copenhagen AI-driven plant metabolic pathways বিষয়ে দুটি MSCA PhD fellowship (DC7 knowledge graphs, DC8 multi-omics networks) দিচ্ছে। যেকোনো nationality আবেদন করতে পারবে; সংশ্লিষ্ট master's-সমমান degree লাগবে। আবেদনের শেষ তারিখ: ৩১ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "The University of Copenhagen is offering two MSCA PhD fellowships (DC7 knowledge graphs, DC8 multi-omics networks) in AI-driven discovery of plant metabolic pathways. Any nationality may apply; a relevant master's-equivalent degree is required. Deadline: 31 January 2027. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURAXESS — Two PhD fellowships (MSCA), University of Copenhagen"

@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Mesa, Washington-তে Kaleca, Inc. Farm Laborer (H-2A) পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: ২ মাস machine operation (tractor) অভিজ্ঞতা। বেতন: USD 17.73/hour H-2A wage, 42 hrs/week। শেষ তারিখ: উল্লেখ নেই —। Employer petition ও visa approval লাগবে — guarantee নেই। Recruitment fee নেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Mesa, Washington-তে Kaleca, Inc. Farm Laborer (H-2A) পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: ২ মাস machine operation (tractor) অভিজ্ঞতা। বেতন: USD 17.73/hour H-2A wage, 42 hrs/week। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Employer petition ও visa approval লাগবে — guarantee নেই। Recruitment fee নেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Kaleca, Inc. is hiring for Farm Laborer (H-2A) in Mesa, Washington. Education: Not stated. Experience: 2 months general machine operation (tractors). Salary: USD 17.73/hour H-2A wage, 42 hrs/week. Deadline: not stated. Employer must petition and visa must be approved — no guarantee. No recruitment fees may be charged. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "SeasonalJobs.dol.gov — Farm Laborer H-2A, Mesa WA"

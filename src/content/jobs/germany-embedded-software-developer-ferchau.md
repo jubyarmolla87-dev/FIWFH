@@ -35,7 +35,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Embedded software development via an engineering services firm in Ulm. Salary stated at €65,000–€85,000 per year. German-language posting on the federal job board; German language and recognised qualifications are normally required for such roles. Visa support and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: উলমে ইঞ্জিনিয়ারিং সার্ভিসেস প্রতিষ্ঠানের মাধ্যমে এমবেডেড সফটওয়্যার ডেভেলপমেন্ট। বেতন বছরে €65,000–€85,000 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: উলমে ইঞ্জিনিয়ারিং সার্ভিসেস প্রতিষ্ঠানের মাধ্যমে এমবেডেড সফটওয়্যার ডেভেলপমেন্ট। বেতন বছরে €65,000–€85,000 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Bundesagentur Jobsuche posting — Embedded Software Developer at FERCHAU GmbH (Ulm branch)
   url: https://www.arbeitsagentur.de/jobsuche/jobdetail/12265-532705_JB5320071-S

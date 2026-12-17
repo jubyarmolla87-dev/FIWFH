@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "Mandarin Oriental, Kuala Lumpur Food & Beverage team-এর জন্য full-time permanent Waiter/Waitress নিচ্ছে। High School Diploma বা সমমান লাগবে। বেতন, শেষ তারিখ ও sponsorship বলা নেই; EPF/SOCSO/EIS সুবিধার কথা আছে। Listing প্রকাশিত ১৫ মে ২০২৬ এবং ১৩ ডিসেম্বর ২০২৬ যাচাইয়ে খোলা ছিল, তাই এখনো active কিনা নিশ্চিত করুন। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Mandarin Oriental, Kuala Lumpur Food & Beverage team-এর জন্য full-time permanent Waiter/Waitress নিচ্ছে। High School Diploma বা সমমান লাগবে। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই; EPF/SOCSO/EIS সুবিধার কথা আছে। Listing প্রকাশিত ১৫ মে ২০২৬ এবং ১৩ ডিসেম্বর ২০২৬ যাচাইয়ে খোলা ছিল, তাই এখনো active কিনা নিশ্চিত করুন। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Mandarin Oriental, Kuala Lumpur is hiring a full-time permanent Waiter/Waitress for its Food & Beverage team. High School Diploma or equivalent. Salary, deadline and sponsorship are not stated; EPF/SOCSO/EIS benefits are mentioned. The listing was published 15 May 2026 and was still open when checked on 13 December 2026, so confirm it is still active. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Mandarin Oriental Careers — Waiter/Waitress, Kuala Lumpur"

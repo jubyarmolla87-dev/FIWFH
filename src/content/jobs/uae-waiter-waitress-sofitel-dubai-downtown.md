@@ -35,7 +35,7 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বেতন, শেষ তারিখ এবং বাংলাদেশ থেকে আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Accor Careers দিয়ে আবেদন করুন এবং fee দেবেন না।"
+  bn: "বেতন, আবেদনের শেষ তারিখ এবং বাংলাদেশ থেকে আবেদনকারীর visa sponsorship উল্লেখ নেই। শুধু Accor Careers দিয়ে আবেদন করুন এবং fee দেবেন না।"
   en: "Salary, deadline and visa sponsorship for applicants from Bangladesh are not stated. Apply only through Accor Careers and pay no fee."
 sourceKind: "employer"
 applicationUrl: "https://careers.accor.com/id/id/job/waiter-waitress-in-sofitel-dubai-downtown-dubai-united-arab-emirates-jid-107690"
@@ -46,7 +46,7 @@ applicationNote:
   en: "Apply only through Accor Careers."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "UAE-এর Dubai-তে Sofitel Dubai Downtown Waiter/Waitress নিচ্ছে। All-day dining অভিজ্ঞতা লাগবে; বেতন ও বাংলাদেশি আবেদনকারীর visa sponsorship উল্লেখ নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

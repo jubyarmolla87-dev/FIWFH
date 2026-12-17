@@ -29,7 +29,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Ad-fraud operations engineering in Hamburg. Worldwide applicants are welcomed, with relocation support to Hamburg. Visa support, salary and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: হামবুর্গে বিজ্ঞাপন-প্রতারণা রোধের অপারেশন ইঞ্জিনিয়ারিং। সারা বিশ্বের আবেদনকারী স্বাগত, হামবুর্গে স্থানান্তর সহায়তা আছে। ভিসা সহায়তা, বেতন ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: হামবুর্গে বিজ্ঞাপন-প্রতারণা রোধের অপারেশন ইঞ্জিনিয়ারিং। সারা বিশ্বের আবেদনকারী স্বাগত, হামবুর্গে স্থানান্তর সহায়তা আছে। ভিসা সহায়তা, বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Arbeitnow job posting — Fraud Operation Engineer at adjoe
   url: https://www.arbeitnow.com/jobs/companies/adjoe/fraud-operation-engineer-hamburg-148324

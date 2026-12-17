@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through the original We Work Remotely listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "Cosella US business hours-এ বিশ্বের যেকোনো জায়গা থেকে কাজ করতে পারা senior remote Sales Closer নিচ্ছে। প্রতি close-এ USD 2,000, কিন্তু সম্পূর্ণ commission-only—fixed salary বা income guarantee নেই। প্রমাণিত high-ticket closing ফলাফল ও চমৎকার English প্রয়োজন। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

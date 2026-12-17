@@ -56,7 +56,7 @@ applicationNote:
 deadline: 2027-02-01
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "SME Careers remote hourly contractor expert network-এর জন্য Kotlin/Java অভিজ্ঞতাসম্পন্ন senior Android Engineer-এর আবেদন নিচ্ছে। Bangladesh timezone স্পষ্টভাবে তালিকায় আছে। বেতনের পরিমাণ উল্লেখ নেই এবং এখনই কোনো project নেই। শেষ তারিখ: ১ ফেব্রুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "SME Careers remote hourly contractor expert network-এর জন্য Kotlin/Java অভিজ্ঞতাসম্পন্ন senior Android Engineer-এর আবেদন নিচ্ছে। Bangladesh timezone স্পষ্টভাবে তালিকায় আছে। বেতনের পরিমাণ উল্লেখ নেই এবং এখনই কোনো project নেই। আবেদনের শেষ তারিখ: ১ ফেব্রুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "SME Careers is accepting senior Android Engineers with Kotlin/Java experience for a remote hourly contractor expert network. Bangladesh timezone is explicitly listed. Pay amount is not stated and there is no immediate project. Deadline: 1 February 2027. FIWFH is an information platform, not the employer or an agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Himalayas — Android Engineer, SME Careers"

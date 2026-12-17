@@ -46,7 +46,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Zallaq, Manama-তে Accor — Sofitel Bahrain Zallaq Housekeeping Attendant পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: আগের housekeeping অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন: উল্লেখ নেই —। শেষ তারিখ: উল্লেখ নেই —। Nationality eligibility ও sponsorship বলা নেই — বাংলাদেশ থেকে Bangladeshi নিয়োগ ও permit সম্ভব কিনা employer-কে লিখিতভাবে জিজ্ঞেস করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Zallaq, Manama-তে Accor — Sofitel Bahrain Zallaq Housekeeping Attendant পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: আগের housekeeping অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Nationality eligibility ও sponsorship বলা নেই — বাংলাদেশ থেকে Bangladeshi নিয়োগ ও permit সম্ভব কিনা employer-কে লিখিতভাবে জিজ্ঞেস করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Accor — Sofitel Bahrain Zallaq is hiring for Housekeeping Attendant in Zallaq, Manama. Education: Not stated. Experience: Previous housekeeping experience is an asset, not mandatory. Salary: not stated — (উল্লেখ নেই). Deadline: not stated. Nationality eligibility and sponsorship are NOT stated — ask the employer in writing whether a Bangladeshi applicant abroad can be hired and permitted. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Sofitel Bahrain"

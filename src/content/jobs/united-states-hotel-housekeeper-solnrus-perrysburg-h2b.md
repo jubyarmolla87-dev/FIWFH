@@ -52,7 +52,7 @@ applicationNote:
   en: "Apply only through the original listing linked here."
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Perrysburg, Ohio-তে SOLNRUS LLC Hotel Housekeeper (H-2B) পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; licence/certificate লাগবে না। বেতন: USD 15.51/hour, 36 hrs/week। শেষ তারিখ: উল্লেখ নেই —। H-2B cap-subject; employer petition + visa approval লাগবে; recruitment fee দেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Perrysburg, Ohio-তে SOLNRUS LLC Hotel Housekeeper (H-2B) পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; licence/certificate লাগবে না। বেতন: USD 15.51/hour, 36 hrs/week। আবেদনের শেষ তারিখ: উল্লেখ নেই —। H-2B cap-subject; employer petition + visa approval লাগবে; recruitment fee দেওয়া যাবে না। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "SOLNRUS LLC is hiring for Hotel Housekeeper (H-2B) in Perrysburg, Ohio. Education: Not stated. Experience: No experience; no licence/certification required. Salary: USD 15.51/hour, 36 hrs/week. Deadline: not stated. H-2B is cap-subject; employer petition + visa approval required; no recruitment fees. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "SeasonalJobs.dol.gov — Hotel Housekeeper H-2B, Ohio"

@@ -53,7 +53,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "Saudi Arabia-র Riyadh-এ Fairmont Dry Cleaning Attendant নিচ্ছে, full-time। শিক্ষা: high school diploma/G.E.D. লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। ভাষা: উল্লেখ নেই। বেতন ও শেষ তারিখ: উল্লেখ নেই। Any nationality; যোগ্য প্রার্থীকে স্থানীয় আইন অনুযায়ী work permit-এর visa দেওয়া হবে বলেছে — approval-এর guarantee নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Saudi Arabia-র Riyadh-এ Fairmont Dry Cleaning Attendant নিচ্ছে, full-time। শিক্ষা: high school diploma/G.E.D. লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। ভাষা: উল্লেখ নেই। বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। Any nationality; যোগ্য প্রার্থীকে স্থানীয় আইন অনুযায়ী work permit-এর visa দেওয়া হবে বলেছে — approval-এর guarantee নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Fairmont Hotels & Resorts is hiring a Dry Cleaning Attendant in Riyadh, Saudi Arabia, full-time. Education: no high school diploma/G.E.D. required. Experience: no related experience required. Language: not stated. Salary and deadline: not stated. Any nationality; eligible candidates will be provided a visa for the work permit required under local law — approval is never guaranteed. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Dry Cleaning Attendant, Fairmont, Riyadh"

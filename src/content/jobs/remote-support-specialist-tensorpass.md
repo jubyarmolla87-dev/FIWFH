@@ -50,7 +50,7 @@ applicationNote:
 deadline: 2027-01-08
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "TensorPass বাংলাদেশসহ সব দেশের প্রার্থীর জন্য full-time remote Support Specialist নিচ্ছে। Software/app user-support অভিজ্ঞতা ও পরিষ্কার লিখিত English লাগবে। Cash বেতন উল্লেখ নেই। শেষ তারিখ: ৮ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "TensorPass বাংলাদেশসহ সব দেশের প্রার্থীর জন্য full-time remote Support Specialist নিচ্ছে। Software/app user-support অভিজ্ঞতা ও পরিষ্কার লিখিত English লাগবে। Cash বেতন উল্লেখ নেই। আবেদনের শেষ তারিখ: ৮ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "TensorPass is hiring a full-time remote Support Specialist open to candidates from all countries, including Bangladesh. Software/app user-support experience and clear written English are required. Cash salary is not stated. Deadline: 8 January 2027. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Himalayas — Support Specialist, TensorPass"

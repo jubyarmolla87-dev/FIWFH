@@ -53,7 +53,7 @@ applicationNote:
 deadline: 2027-01-10
 deadlineTimezone: "Europe/Berlin"
 summary:
-  bn: "জার্মানির Dortmund-এ TU Dortmund University তিনজন TRAIN-FAST doctoral candidate নিচ্ছে; পরিকল্পিত secondment থাকতে পারে। Master's degree লাগবে এবং আগে PhD থাকা যাবে না। Source-এ বেতন উল্লেখ নেই। শেষ তারিখ: ১০ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "জার্মানির Dortmund-এ TU Dortmund University তিনজন TRAIN-FAST doctoral candidate নিচ্ছে; পরিকল্পিত secondment থাকতে পারে। Master's degree লাগবে এবং আগে PhD থাকা যাবে না। Source-এ বেতন উল্লেখ নেই। আবেদনের শেষ তারিখ: ১০ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "TU Dortmund University is recruiting three TRAIN-FAST doctoral candidates in Dortmund, Germany, with planned secondments. A master's degree is required and applicants must not already hold a PhD. Salary is not stated in the source. Deadline: 10 January 2027. FIWFH is an information platform, not the employer or an agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "TU Dortmund University — TRAIN-FAST doctoral application form"

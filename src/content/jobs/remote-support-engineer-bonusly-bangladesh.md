@@ -58,7 +58,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Bonusly বাংলাদেশ থেকে remote Support Engineer নিচ্ছে, full-time contractual, মাসে BDT 150,000+, সোম-শুক্র EST hours। Computer Science degree অথবা software engineer হিসেবে ২+ বছর অভিজ্ঞতা লাগবে। Company-sponsored health insurance নেই; শেষ তারিখ বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Bonusly বাংলাদেশ থেকে remote Support Engineer নিচ্ছে, full-time contractual, মাসে BDT 150,000+, সোম-শুক্র EST hours। Computer Science degree অথবা software engineer হিসেবে ২+ বছর অভিজ্ঞতা লাগবে। Company-sponsored health insurance নেই; আবেদনের শেষ তারিখ বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Bonusly is hiring a Support Engineer, remote in Bangladesh, full-time contractual at BDT 150,000+ per month, Monday-Friday EST hours. Computer Science degree or 2+ years as a software engineer. No company-sponsored health insurance; deadline not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Remotive — Support Engineer, Bonusly (Bangladesh)"

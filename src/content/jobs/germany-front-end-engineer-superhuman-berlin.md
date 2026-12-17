@@ -50,7 +50,7 @@ applicationNote:
   en: "Apply only through the original Superhuman (Ashby) listing."
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
-  bn: "কোনো শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
+  bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
   en: "No deadline is stated; the listing may close when filled."
 summary:
   bn: "জার্মানির Berlin-এ Superhuman Front-End Software Engineer নিচ্ছে (hybrid); বেতন EUR 110K–160K হিসেবে দেওয়া। Front-end-এ কমপক্ষে ৬ বছরের অভিজ্ঞতা লাগবে; visa assistanceসহ relocation support-এর কথা আছে। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"

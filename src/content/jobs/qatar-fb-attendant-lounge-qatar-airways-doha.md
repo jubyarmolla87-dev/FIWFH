@@ -47,7 +47,7 @@ applicationNote:
 deadline: 2026-12-31
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Doha-তে Qatar Airways Food and Beverage Attendant, Lounge পদে লোক নিচ্ছে। শিক্ষা: HSC; ভালো English জানতে হবে। অভিজ্ঞতা: 4–5 star hotel/lounge/fine dining-এ কমপক্ষে ২ বছর। বেতন: উল্লেখ নেই —। শেষ তারিখ: 2026-12-31। Sponsorship বলা নেই; ভালো English লাগবে। Permit processing লিখিতভাবে confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Doha-তে Qatar Airways Food and Beverage Attendant, Lounge পদে লোক নিচ্ছে। শিক্ষা: HSC; ভালো English জানতে হবে। অভিজ্ঞতা: 4–5 star hotel/lounge/fine dining-এ কমপক্ষে ২ বছর। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: 2026-12-31। Sponsorship বলা নেই; ভালো English লাগবে। Permit processing লিখিতভাবে confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Qatar Airways is hiring for Food and Beverage Attendant, Lounge in Doha. Education: High school; command of English. Experience: Minimum 2 years in 4–5 star hotel/airline lounge/fine dining. Salary: not stated — (উল্লেখ নেই). Apply by 2026-12-31. Sponsorship NOT stated; strong English required. Confirm permit processing in writing. Never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Qatar Airways Careers — F&B Attendant, Doha"

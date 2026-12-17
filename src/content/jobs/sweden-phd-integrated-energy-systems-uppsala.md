@@ -29,7 +29,7 @@ applicationUrlCheckedAt: '2026-12-11'
 deadline: '2027-01-22'
 summary:
   en: Doctoral position at Uppsala University on energy systems for electrified transport. Salary not stated. Deadline 22 January 2027. Internationally advertised; non-EU applicants normally eligible subject to requirements and work-permit rules. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: উপসালা বিশ্ববিদ্যালয়ে ইলেকট্রিফায়েড ট্রান্সপোর্টের শক্তি-ব্যবস্থা নিয়ে ডক্টরাল পদ। বেতন উল্লেখ নেই। শেষ তারিখ ২২ জানুয়ারি ২০২৭। আন্তর্জাতিকভাবে বিজ্ঞাপিত; শর্ত ও ওয়ার্ক-পারমিট নিয়ম সাপেক্ষে অ-ইইউ আবেদনকারী সাধারণত যোগ্য। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: উপসালা বিশ্ববিদ্যালয়ে ইলেকট্রিফায়েড ট্রান্সপোর্টের শক্তি-ব্যবস্থা নিয়ে ডক্টরাল পদ। বেতন উল্লেখ নেই। আবেদনের শেষ তারিখ ২২ জানুয়ারি ২০২৭। আন্তর্জাতিকভাবে বিজ্ঞাপিত; শর্ত ও ওয়ার্ক-পারমিট নিয়ম সাপেক্ষে অ-ইইউ আবেদনকারী সাধারণত যোগ্য। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: EURAXESS job posting — PhD Student in Integrated Energy Systems for Electrified Transport at Uppsala University
   url: https://euraxess.ec.europa.eu/jobs/486690

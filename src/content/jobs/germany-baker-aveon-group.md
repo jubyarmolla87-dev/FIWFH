@@ -37,7 +37,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Baker role via a staffing group in Rietberg. Pay stated at €18.00–€19.50 per hour. German-language posting on the federal job board; German language and recognised qualifications are normally required for such roles. Visa support and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: রিটবার্গে স্টাফিং গ্রুপের মাধ্যমে বেকারের কাজ। বেতন ঘণ্টায় €18.00–€19.50 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: রিটবার্গে স্টাফিং গ্রুপের মাধ্যমে বেকারের কাজ। বেতন ঘণ্টায় €18.00–€19.50 বলা আছে। ফেডারেল জব বোর্ডে জার্মান ভাষার বিজ্ঞপ্তি; এ ধরনের কাজে সাধারণত জার্মান ভাষা ও স্বীকৃত যোগ্যতা লাগে। ভিসা সহায়তা ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Bundesagentur Jobsuche posting — Baker at AVEON Group GmbH
   url: https://www.arbeitsagentur.de/jobsuche/jobdetail/20915-70b7fc291c4864f2-S

@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "Dubai-তে QE2 Dubai (Accor) Housekeeping Attendant (হাউসকিপিং অ্যাটেনড্যান্ট) নিচ্ছে; যেকোনো nationality apply করতে পারবে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: একই ধরনের কাজে কমপক্ষে ২ বছর। ভাষা: সাবলীল English। বেতন: উল্লেখ নেই —। শেষ তারিখ: উল্লেখ নেই —। Work-permit sponsorship বলা নেই — employer-এর কাছ থেকে sponsorship ও contract লিখিতভাবে নিশ্চিত করুন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Dubai-তে QE2 Dubai (Accor) Housekeeping Attendant (হাউসকিপিং অ্যাটেনড্যান্ট) নিচ্ছে; যেকোনো nationality apply করতে পারবে। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: একই ধরনের কাজে কমপক্ষে ২ বছর। ভাষা: সাবলীল English। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Work-permit sponsorship বলা নেই — employer-এর কাছ থেকে sponsorship ও contract লিখিতভাবে নিশ্চিত করুন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "QE2 Dubai (Accor) is hiring a Housekeeping Attendant in Dubai; any nationality may apply. Education: not stated —. Experience: at least 2 years in a similar role. Language: fluent English. Salary: not stated —. Deadline: not stated —. Work-permit sponsorship is not stated — confirm sponsorship and contract in writing with the employer. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Housekeeping Attendant, QE2 Dubai (Accor)"

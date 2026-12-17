@@ -63,7 +63,7 @@ deadlineNote:
   bn: "UTC রাত ১১:৫৯-এ আবেদন বন্ধ হবে।"
   en: "Applications close at 23:59 UTC."
 summary:
-  bn: "Belgium-এর Leuven-এ KU Leuven একজন MSCA INTELLASE doctoral researcher (DC14) নিচ্ছে; শুরু ১ মার্চ ২০২৭। Family allowance ছাড়া living ও mobility allowance মিলিয়ে মাসে EUR 4,720। শেষ তারিখ: ১২ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Belgium-এর Leuven-এ KU Leuven একজন MSCA INTELLASE doctoral researcher (DC14) নিচ্ছে; শুরু ১ মার্চ ২০২৭। Family allowance ছাড়া living ও mobility allowance মিলিয়ে মাসে EUR 4,720। আবেদনের শেষ তারিখ: ১২ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "KU Leuven is recruiting one MSCA INTELLASE doctoral researcher (DC14) in Leuven, Belgium, starting 1 March 2027. Living plus mobility allowance totals EUR 4,720/month before any family allowance. Deadline: 12 January 2027. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURAXESS — KU Leuven DC14 INTELLASE"

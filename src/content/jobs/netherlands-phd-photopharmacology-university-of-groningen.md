@@ -63,7 +63,7 @@ deadlineNote:
   bn: "UTC রাত ১১টায় আবেদন বন্ধ হবে।"
   en: "Applications close at 23:00 UTC."
 summary:
-  bn: "Netherlands-এর Groningen-এ University of Groningen molecular photopharmacology বিষয়ে একটি PhD পদ দিচ্ছে; বেতন মাসে EUR 3,204–4,051। Synthetic organic chemistry, pharmacy বা সমমানে MSc ও IELTS 6.5 (বা সমমান) লাগবে। শেষ তারিখ: ১১ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Netherlands-এর Groningen-এ University of Groningen molecular photopharmacology বিষয়ে একটি PhD পদ দিচ্ছে; বেতন মাসে EUR 3,204–4,051। Synthetic organic chemistry, pharmacy বা সমমানে MSc ও IELTS 6.5 (বা সমমান) লাগবে। আবেদনের শেষ তারিখ: ১১ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "The University of Groningen is offering one PhD position in molecular photopharmacology in Groningen, Netherlands, at EUR 3,204–4,051/month. An MSc in synthetic organic chemistry, pharmacy or equivalent and IELTS 6.5 (or equivalent) are required. Deadline: 11 January 2027. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURAXESS — PhD molecular photopharmacology, University of Groningen"

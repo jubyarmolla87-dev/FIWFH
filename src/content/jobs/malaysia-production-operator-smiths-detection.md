@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৩ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 13 December 2026."
 summary:
-  bn: "মালয়েশিয়ায় Smiths Detection X-ray equipment assembly, testing ও rework-এর জন্য Production Operator নিচ্ছে। কমপক্ষে SPM বা সমমান; manufacturing অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন, শেষ তারিখ ও sponsorship বলা নেই। Smiths বলেছে interview/testing-এর জন্য তারা কখনো টাকা চায় না — সরাসরি তাদের careers site-এ apply করুন। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "মালয়েশিয়ায় Smiths Detection X-ray equipment assembly, testing ও rework-এর জন্য Production Operator নিচ্ছে। কমপক্ষে SPM বা সমমান; manufacturing অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। Smiths বলেছে interview/testing-এর জন্য তারা কখনো টাকা চায় না — সরাসরি তাদের careers site-এ apply করুন। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Smiths Detection in Malaysia is hiring a Production Operator for assembly, testing and rework of X-ray equipment. Minimum SPM or equivalent; manufacturing experience is an advantage, not mandatory. Salary, deadline and sponsorship are not stated. Smiths says it never requests payment for interviews or testing — apply directly on its careers site. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Smiths Group Careers — Production Operator, Malaysia"

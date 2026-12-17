@@ -52,7 +52,7 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ দেওয়া নেই; ১৪ ডিসেম্বর ২০২৬-এ খোলা আছে বলে যাচাই করা হয়েছে।"
   en: "No application deadline stated in the listing; verified open on 14 December 2026."
 summary:
-  bn: "Ipoh-তে Baba Eco Group (Baba Products) branch পরিষ্কার-পরিচ্ছন্নতা ও warehouse stock সামলানো, মাল ওঠানো-নামানোর জন্য General Worker cum Warehouse Assistant নিচ্ছে। কমপক্ষে SPM ও ২ বছর অভিজ্ঞতা লাগবে। বেতন, শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  bn: "Ipoh-তে Baba Eco Group (Baba Products) branch পরিষ্কার-পরিচ্ছন্নতা ও warehouse stock সামলানো, মাল ওঠানো-নামানোর জন্য General Worker cum Warehouse Assistant নিচ্ছে। কমপক্ষে SPM ও ২ বছর অভিজ্ঞতা লাগবে। বেতন, আবেদনের শেষ তারিখ ও sponsorship বলা নেই। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
   en: "Baba Eco Group (Baba Products) in Ipoh is hiring a General Worker cum Warehouse Assistant for branch cleaning/upkeep and warehouse stock handling, loading and unloading. Minimum SPM and 2 years' experience. Salary, deadline and sponsorship are not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Hiredly Malaysia — General Worker cum Warehouse Assistant, Baba Eco Group"

@@ -29,7 +29,7 @@ applicationDestinationType: verified-third-party
 applicationUrlCheckedAt: '2026-12-11'
 summary:
   en: Executive support role at a space company in Munich. The posting states relocation help including visa sponsorship where applicable. Salary and deadline not stated. FIWFH is an information platform, not an employer or recruiter; apply only through the original source. Verified against the original source on 2026-12-11.
-  bn: মিউনিখে একটি মহাকাশ কোম্পানিতে এক্সিকিউটিভ সাপোর্টের কাজ। বিজ্ঞপ্তিতে প্রযোজ্য ক্ষেত্রে ভিসা স্পনসরশিপসহ স্থানান্তর সহায়তার কথা বলা আছে। বেতন ও শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
+  bn: মিউনিখে একটি মহাকাশ কোম্পানিতে এক্সিকিউটিভ সাপোর্টের কাজ। বিজ্ঞপ্তিতে প্রযোজ্য ক্ষেত্রে ভিসা স্পনসরশিপসহ স্থানান্তর সহায়তার কথা বলা আছে। বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। FIWFH কোনো নিয়োগকর্তা বা এজেন্সি নয়; শুধু মূল সোর্সের মাধ্যমেই আবেদন করুন। ২০২৬-১২-১১ তারিখে মূল সোর্স যাচাই করা হয়েছে।
 sources:
 - title: Arbeitnow job posting — Executive Assistant at The Exploration Company
   url: https://www.arbeitnow.com/jobs/companies/the-exploration-company/executive-assistant-munich-450233
