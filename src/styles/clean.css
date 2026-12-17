@@ -369,3 +369,16 @@ body .polish-select-row label{font-weight:800;color:#123a5c}
 
 /* review: readable secondary text */
 .muted,.small,small{color:#43586c!important;font-size:max(14px,0.92rem)}
+
+/* dark mode */
+html[data-theme="dark"] body{background:#0b1522!important;color:#e6eef7}
+html[data-theme="dark"] .clean-header,html[data-theme="dark"] .panel,html[data-theme="dark"] .job-card,html[data-theme="dark"] .jc-card,html[data-theme="dark"] .guide-card,html[data-theme="dark"] .account-nav{background:#12233a!important;color:#e6eef7!important;border-color:#27405e!important}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] p,html[data-theme="dark"] span,html[data-theme="dark"] a{color:inherit}
+html[data-theme="dark"] .page-head{background:linear-gradient(120deg,#123a5c,#1d6fb8)!important;color:#fff!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f1e33!important;color:#e6eef7!important;border-color:#35567c!important}
+html[data-theme="dark"] .theme-toggle{background:#1d3555;border-color:#35567c}
+/* profile/account polish */
+.account-nav{background:rgba(255,255,255,.75)!important;backdrop-filter:blur(14px) saturate(1.5);border-radius:20px!important;box-shadow:0 16px 36px rgba(18,58,92,.12)}
+.account-nav-link{border-radius:14px!important;font-weight:800!important}
+.account-nav-link[aria-current="page"]{background:linear-gradient(120deg,#123a5c,#1d6fb8)!important;color:#fff!important;box-shadow:0 10px 22px rgba(18,58,92,.28)}
+.account-body .panel{border-radius:22px;box-shadow:0 18px 40px rgba(18,58,92,.1);border:1.5px solid #dbe6f0}

@@ -32,10 +32,7 @@ const experienceCounts = countBy((j) => j.data.experienceLevel ?? '');
 // The "no experience needed" pill also matches jobs whose stated experience
 // text says so (JobCard's data-noexp rule); count exactly what filtering shows.
 const NOEXP_RE = /no experience|not required|experience not needed|fresh(er|s)?\b|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(লাগবে না|দরকার নেই)|নতুনদের জন্য/i;
-experienceCounts.entry = jobs.filter((j) =>
-  j.data.experienceLevel === 'entry' ||
-  NOEXP_RE.test(j.data.experience ? cleanStatedText(lang === 'en' ? j.data.experience.en : j.data.experience.bn) : ''),
-).length;
+experienceCounts.entry = jobs.filter((j) => { const tx = j.data.experience ? cleanStatedText(lang === 'en' ? j.data.experience.en : j.data.experience.bn) : ''; const req = /\d+\s*(\+|-|–)?\s*\d*\s*(years?|yrs?|বছর)|experience (is )?required|must have experience/i.test(tx) && !/no experience|not required|অভিজ্ঞতা লাগবে না/i.test(tx); return !req && (j.data.experienceLevel === 'entry' || NOEXP_RE.test(tx)); }).length;
 const educationCounts = {
   low: jobs.filter((j) => ['none', 'secondary'].includes(j.data.qualificationLevel ?? '')).length,
 };
@@ -517,7 +514,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         if (s.experience.length) {
           const ok = s.experience.some((v) =>
             v === 'entry'
-              ? d.experience === 'entry' || d.noexp === '1'
+              ? d.noexp === '1'
               : d.experience === v,
           );
           if (!ok) return false;
