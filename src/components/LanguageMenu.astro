@@ -1,12 +1,11 @@
 ---
 /**
- * Header language pill: "🌐 বাং ▾" / "🌐 EN ▾" on bn/en pages. The menu
- * lists, in the owner's order: English, বাংলা (default, ✓ when active),
- * then العربية, Bahasa Melayu, Deutsch, Italiano, 한국어, 日本語, हिन्दी,
- * اردو — each in its own script. English/বাংলা are real page links
- * (data-lang-switch stores the choice); the other eight switch the core
- * interface language client-side via src/scripts/ui-language.ts, and are
- * listed only because CORE_TRANSLATIONS covers every core key (test-pinned).
+ * Header language pill: "🌐 বাং ▾" / "🌐 EN ▾". The menu lists, in the
+ * owner's order: English, বাংলা (default, ✓ when active), then العربية,
+ * Bahasa Melayu, Deutsch, Italiano, 한국어, 日本語, हिन्दी, اردو.
+ * English/বাংলা are real page links (data-lang-switch stores the choice);
+ * the other eight switch the core interface language client-side via
+ * src/scripts/ui-language.ts.
  */
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
@@ -59,33 +58,63 @@ const NATIVE: Record<Lang, string> = { bn: 'বাংলা', en: 'English' };
 <style>
   .lang-pill { position: relative; flex: none; }
   .lang-pill-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    min-height: 44px; padding: 8px 14px;
-    border: 1px solid var(--line-strong); border-radius: 999px;
-    background: var(--surface); color: var(--ink);
-    font-weight: 800; font-size: 0.95rem;
-    cursor: pointer; list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1.5px solid #bcd8f2;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #123a5c;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    cursor: pointer;
+    list-style: none;
   }
   .lang-pill-btn::-webkit-details-marker { display: none; }
   .lang-pill-menu {
-    position: absolute; right: 0; top: calc(100% + 8px);
-    min-width: 224px; max-height: calc(100dvh - 110px); overflow-y: auto; overflow-x: hidden;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    box-shadow: var(--shadow-md); padding: 6px; z-index: 70;
-    display: flex; flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 224px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #ffffff;
+    border: 1.5px solid #dbe6f0;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(18, 58, 92, 0.14);
+    padding: 6px;
+    z-index: 70;
+    display: none;
+    flex-direction: column;
   }
+  .lang-pill[open] .lang-pill-menu { display: flex; }
   .lang-pill-menu a,
   .lang-pill-item {
-    display: flex; align-items: center; min-height: 48px;
-    padding: 10px 12px; border-radius: 10px; border: 0;
-    background: transparent; font: inherit;
-    color: var(--text); font-weight: 700; text-decoration: none; text-align: start;
-    cursor: pointer; width: 100%;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: #152a42;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: start;
+    cursor: pointer;
+    width: 100%;
   }
-  .lang-pill-menu a:hover, .lang-pill-menu a:focus-visible,
-  .lang-pill-item:hover, .lang-pill-item:focus-visible { background: var(--blue-bg); }
+  .lang-pill-menu a:hover,
+  .lang-pill-menu a:focus-visible,
+  .lang-pill-item:hover,
+  .lang-pill-item:focus-visible { background: #e8f2fb; }
   .lang-pill-menu a[aria-current="true"],
-  .lang-pill-item[aria-current="true"] { color: var(--d2-blue-700, var(--link)); }
+  .lang-pill-item[aria-current="true"] { color: #123a5c; background: #e8f2fb; }
   :global([dir="rtl"]) .lang-pill-menu { right: auto; left: 0; }
   /* Urdu (Nastaliq) needs a tall line box or glyphs clip at the button edges. */
   :global(html[lang="ur"]) .lang-pill-btn,

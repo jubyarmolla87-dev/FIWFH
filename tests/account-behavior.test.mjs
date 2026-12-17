@@ -156,10 +156,10 @@ test('phones use the fixed bottom navigation; the header has no search, bell or 
   assert.match(header, /data-auth-signout-header/);
   assert.match(header, /data-welcome-open/, 'sign-in reuses the shared explicit opener');
   const bottom = readFileSync('src/components/BottomNav.astro', 'utf8');
-  for (const key of ['nav.home', 'nav.jobs', 'nav.saved', 'nav.guides', 'nav.more']) {
+  for (const key of ['nav.home', 'nav.jobs', 'nav.countries', 'nav.guides', 'nav.saved']) {
     assert.match(bottom, new RegExp(`'${key.replace('.', '\\.')}'`), `bottom nav missing ${key}`);
   }
-  assert.match(bottom, /aria-current=\{isHome \? 'page' : undefined\}/);
+  assert.match(bottom, /aria-current=\{item\.active \? 'page' : undefined\}/);
   assert.match(bottom, /position: fixed/);
 });
 

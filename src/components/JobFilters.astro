@@ -1,4 +1,16 @@
 ---
+/**
+ * Job filter bar, clean mode.
+ *
+ * Row 1: country panel trigger + three quick filters with real counts.
+ * Country panel: searchable multi-select, OR inside the group.
+ * Row 2: sort and an always-visible clear-all.
+ *
+ * Several values in one group are OR, different groups are AND, and every
+ * change applies immediately (JobsIndex listens to `change`). Checked values
+ * live in the URL as repeated parameters, so old single-value links keep
+ * working.
+ */
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { COUNTRIES } from '../data/countries';
@@ -10,14 +22,16 @@ import { toBnDigits } from '../utils/dates';
 
 interface Props {
   lang: Lang;
-  /** Only offer filter values that a published job really carries. */
   experienceValues: string[];
   countryCounts: Record<string, number>;
   sectorCounts: Record<string, number>;
   experienceCounts: Record<string, number>;
+  educationCounts: { low: number };
+  endingCounts: { week: number };
 }
-const { lang, experienceValues, countryCounts, sectorCounts, experienceCounts } = Astro.props;
+const { lang, experienceValues, countryCounts, sectorCounts, experienceCounts, educationCounts, endingCounts } = Astro.props;
 
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const countryName = (c: (typeof COUNTRIES)[number]) => (lang === 'en' ? c.nameEn : c.nameBn);
 const num = (n: number) => (lang === 'bn' ? toBnDigits(String(n)) : String(n));
 const sectorName = (s: (typeof SECTORS)[number]) => (lang === 'en' ? s.nameEn : s.nameBn);
@@ -35,54 +49,41 @@ const expLabel: Record<string, string> = {
   senior: t(lang, 'filter.senior'),
 };
 ---
-<!-- Filter pills with real counts. Several values in one group are OR,
-     different groups are AND, and every change applies immediately (the
-     JobsIndex script listens to `change`). Checked values live in the URL
-     as repeated parameters (?country=ca&country=my), so old single-value
-     links keep working. Salary has no filter (cross-currency comparison
-     would mislead); sorting by salary is on the results bar instead. -->
 <form class="filters jf" id="job-filters" aria-label={t(lang, 'common.filters')}>
   <h2 class="visually-hidden" data-core="common.filters">{t(lang, 'common.filters')}</h2>
-  {/* Sticky compact bar: search + clear-all stay pinned while the pill
-      groups below scroll away (a fully sticky panel would cover a phone). */}
-  <div class="jf-sticky">
-  <div class="jf-search-row">
-    <div class="field jf-q">
-      <label for="f-q" data-core="common.search">{t(lang, 'common.search')}</label>
-      <div class="jf-q-wrap">
-        <input
-          id="f-q"
-          name="q"
-          type="search"
-          placeholder={t(lang, 'common.searchPlaceholder')}
-          data-core-ph="common.searchPlaceholder"
-          autocomplete="off"
-        />
-        <button class="jf-mic" type="button" data-voice-search hidden aria-label={t(lang, 'jobs.voice')} data-core-aria="jobs.voice" title={t(lang, 'jobs.voice')}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="9" y="2.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8" />
-            <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-    </div>
-    <button class="btn btn-primary jf-search-btn" type="submit" data-core="common.search">{t(lang, 'common.search')}</button>
-  </div>
 
-  <p class="jf-suggest" data-suggest hidden>
-    <span>{t(lang, 'jobs.suggestPrefix')}</span>
-    <button class="chip jf-suggest-btn" type="button" data-suggest-word aria-label={t(lang, 'jobs.suggestPrefix')}>…</button>
-  </p>
-
-  <div class="jf-actions">
-    <button class="btn btn-outline jf-clear" type="reset" data-reset-filters data-core="jobs.clearAllShort">
-      {t(lang, 'jobs.clearAllShort')}
+  <div class="jf-row1">
+    <button
+      class="jf-country-toggle"
+      type="button"
+      data-country-toggle
+      aria-expanded="false"
+      aria-controls="jf-country-panel"
+    >
+      <span aria-hidden="true">🌍</span>
+      {L('দেশ বাছুন', 'Choose countries')}
+      <span class="jf-count-chip" data-country-count>0</span>
     </button>
-  </div>
+
+    <label class="jf-quick jf-pill">
+      <input type="checkbox" name="experience" value="entry" data-label={expLabel.entry} />
+      <span>{expLabel.entry}</span>
+      <span class="jf-num">{num(experienceCounts.entry ?? 0)}</span>
+    </label>
+    <label class="jf-quick jf-pill">
+      <input type="checkbox" name="education" value="low" data-label={L('শিক্ষা কম হলেও চলবে', 'Works with less education')} />
+      <span>{L('শিক্ষা কম হলেও চলবে', 'Works with less education')}</span>
+      <span class="jf-num">{num(educationCounts.low)}</span>
+    </label>
+    <label class="jf-quick jf-pill">
+      <input type="checkbox" name="ending" value="7" data-label={L('৭ দিনে শেষ হচ্ছে', 'Ending within 7 days')} />
+      <span>{L('৭ দিনে শেষ হচ্ছে', 'Ending within 7 days')}</span>
+      <span class="jf-num">{num(endingCounts.week)}</span>
+    </label>
   </div>
 
-  <fieldset class="jf-group">
-    <legend data-core="filter.country">{t(lang, 'filter.country')}</legend>
+  <fieldset class="jf-country-panel" id="jf-country-panel" data-country-panel hidden>
+    <legend class="visually-hidden" data-core="filter.country">{t(lang, 'filter.country')}</legend>
     <input
       class="jf-country-search"
       type="search"
@@ -93,27 +94,48 @@ const expLabel: Record<string, string> = {
       data-core-aria="jobs.countrySearch"
       autocomplete="off"
     />
-    <div class="jf-pills" data-country-pills>
+    <div class="jf-country-list" data-country-pills>
       {
         withJobsCountries.map((c) => (
-          <label class="jf-pill" data-pill-search={`${countryName(c)} ${c.nameEn}`.toLowerCase()}>
+          <label class="jf-country" data-pill-search={`${countryName(c)} ${c.nameEn} ${c.nameBn}`.toLowerCase()}>
             <input type="checkbox" name="country" value={c.id} data-label={countryName(c)} />
+            <span class="jf-country-tick" aria-hidden="true">✓</span>
             <img src={flagSrc(c.code)} alt="" width="22" height="16" loading="lazy" decoding="async" />
-            <span>{countryName(c)}</span>
+            <span class="jf-country-name">{countryName(c)} {lang === 'bn' && <span class="jf-country-en">({c.nameEn})</span>}</span>
             <strong>{num(countryCounts[c.id] ?? 0)}</strong>
           </label>
         ))
       }
     </div>
+    <p class="jf-note">
+      {L(
+        'একাধিক দেশ টিপলে সবগুলোর চাকরিই দেখাবে (Canada বা Malaysia)।',
+        'Pick several countries and you will see jobs from all of them (Canada or Malaysia).',
+      )}
+    </p>
   </fieldset>
 
+  <div class="jf-row2">
+    <label class="jf-sort" for="f-sort">
+      <span data-core="common.sort">{L('সাজান:', 'Sort:')}</span>
+      <select id="f-sort" name="sort">
+        <option value="newest" data-core="common.sortNewest">{t(lang, 'common.sortNewest')}</option>
+        <option value="deadline" data-core="common.sortDeadline">{t(lang, 'common.sortDeadline')}</option>
+        <option value="salary" data-core="jobs.sortSalary">{t(lang, 'jobs.sortSalary')}</option>
+      </select>
+    </label>
+    <button class="jf-clear" type="reset" data-clear-all data-reset-filters>
+      <span aria-hidden="true">✕</span> {t(lang, 'jobs.clearAllShort')}
+    </button>
+  </div>
+
   {withJobsSectors.length > 0 && (
-    <fieldset class="jf-group">
-      <legend data-core="filter.sector">{t(lang, 'filter.sector')}</legend>
-      <div class="jf-pills">
+    <details class="jf-sector">
+      <summary data-core="filter.sector">{L('পেশা অনুযায়ী', 'By sector')}</summary>
+      <div class="jf-sector-pills">
         {
           withJobsSectors.map((s) => (
-            <label class="jf-pill">
+            <label class="jf-sector-pill">
               <input type="checkbox" name="sector" value={s.id} data-label={sectorName(s)} />
               <span>{sectorName(s)}</span>
               <strong>{num(sectorCounts[s.id] ?? 0)}</strong>
@@ -121,108 +143,237 @@ const expLabel: Record<string, string> = {
           ))
         }
       </div>
-    </fieldset>
+    </details>
   )}
 
   {experienceValues.length > 0 && (
-    <fieldset class="jf-group">
-      <legend data-core="filter.experience">{t(lang, 'filter.experience')}</legend>
-      <div class="jf-pills">
-        {
-          experienceValues.filter((v) => expLabel[v]).map((v) => (
-            <label class="jf-pill">
-              <input type="checkbox" name="experience" value={v} data-label={expLabel[v]} />
-              <span data-core={v === 'entry' ? 'jobs.expNone' : v === 'mid' ? 'filter.mid' : 'filter.senior'}>{expLabel[v]}</span>
-              <strong>{num(experienceCounts[v] ?? 0)}</strong>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
+    <div class="jf-exp-extra" hidden>
+      {
+        experienceValues.filter((v) => v !== 'entry' && expLabel[v]).map((v) => (
+          <label>
+            <input type="checkbox" name="experience" value={v} data-label={expLabel[v]} />
+            {expLabel[v]}
+          </label>
+        ))
+      }
+    </div>
   )}
 
-  {/* The language is chosen in the header/footer language menu. This hidden
-      select stays as the form's state holder so `?language=xx` still restores
-      the filter, the reset still clears it, and the script keeps reading it. */}
+  {/* The language is chosen in the header language menu. This hidden select
+      keeps ?language=xx restorable and lets the reset clear it. */}
   <select id="f-language" name="language" hidden aria-hidden="true" tabindex="-1">
     <option value=""></option>
     {LANGUAGES.map((l) => <option value={l.code}>{languageName(l.code, lang)}</option>)}
   </select>
-
 </form>
 
 <style>
   .jf {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 16px;
-    box-shadow: var(--shadow-sm);
-  }
-  /* Compact sticky bar (search + suggestion + clear-all) pinned under the
-     sticky header; the pill groups scroll normally below it. */
-  .jf-sticky {
     position: sticky;
-    top: 72px;
+    top: 56px;
     z-index: 40;
-    background: var(--surface);
-    margin: -6px -6px 0;
-    padding: 6px 6px 10px;
-    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1.5px solid #dbe6f0;
+    padding: 10px 16px;
   }
-  @media (min-width: 768px) {
-    .jf-sticky { top: 120px; }
-  }
-  .jf-search-row { display: flex; gap: 10px; align-items: end; }
-  .jf-q { flex: 1 1 auto; min-width: 0; }
-  .jf-q-wrap { display: flex; gap: 8px; align-items: center; }
-  .jf-q-wrap input { flex: 1 1 auto; min-width: 0; min-height: 52px; font-size: 1.05rem; }
-  .jf-mic {
-    flex: none;
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 52px; height: 52px;
-    border-radius: 14px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface); color: var(--d2-blue-700, var(--ink));
-    cursor: pointer;
-  }
-  .jf-mic[hidden] { display: none; }
-  .jf-search-btn { min-height: 52px; flex: none; }
-  .jf-suggest { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; font-weight: 700; }
-  .jf-suggest[hidden] { display: none; }
-  .jf-suggest-btn { min-height: 44px; cursor: pointer; font: inherit; }
-  .jf-group { border: 0; margin: 12px 0 0; padding: 0; min-width: 0; }
-  /* The country list scrolls inside its own box so results start higher. */
-  .jf-pills[data-country-pills] { max-height: 172px; overflow-y: auto; padding: 2px; }
-  .jf-group legend { font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; padding: 0; }
-  .jf-country-search { width: 100%; min-height: 48px; margin-bottom: 10px; font-size: 1rem; }
-  .jf-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .jf-pill {
-    display: inline-flex; align-items: center; gap: 7px;
-    min-height: 48px;
-    padding: 8px 14px;
-    border: 1px solid var(--line-strong); border-radius: 999px;
-    background: var(--surface);
-    font-size: 0.98rem; font-weight: 700;
-    cursor: pointer;
-  }
-  .jf-pill img { width: 22px; height: 16px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
-  .jf-pill strong {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 26px; height: 26px; padding: 0 7px;
+  .jf-row1 { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .jf-country-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 8px 18px;
+    border: 0;
     border-radius: 999px;
-    background: var(--blue-bg); color: var(--blue-ink);
-    font-size: 0.82rem; font-weight: 800;
+    background: #123a5c;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
   }
-  .jf-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .jf-pill:has(input:checked) { background: var(--d2-blue); border-color: var(--d2-blue); color: #ffffff; }
-  .jf-pill:has(input:checked) strong { background: rgba(255, 255, 255, 0.25); color: #ffffff; }
-  .jf-pill:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .jf-pill.is-hidden-by-search { display: none; }
-  .jf-actions { margin-top: 10px; }
-  .jf-clear { min-height: 48px; }
-  @media (max-width: 560px) {
-    .jf { padding: 12px; }
-    .jf-search-btn { padding: 0 16px; }
+  .jf-count-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .jf-quick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 7px 12px;
+    border: 2px solid #bcd8f2;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #123a5c;
+    font-weight: 700;
+    font-size: 13.5px;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .jf-quick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .jf-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #e8f2fb;
+    color: #b45309;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .jf-quick:has(input:checked) { background: #1d6fb8; border-color: #1d6fb8; color: #ffffff; }
+  .jf-quick:has(input:checked) .jf-num { background: rgba(255, 255, 255, 0.25); color: #ffcf7d; }
+  .jf-quick:has(input:focus-visible) { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+  .jf-country-panel {
+    min-width: 0;
+    margin: 9px 0 0;
+    padding: 12px;
+    border: 1.5px solid #dbe6f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(18, 58, 92, 0.14);
+  }
+  .jf-country-panel[hidden] { display: none; }
+  .jf-country-search {
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border: 2px solid #bcd8f2;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #152a42;
+    font: inherit;
+  }
+  .jf-country-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .jf-country {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 1px solid #dbe6f0;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #152a42;
+  }
+  .jf-country input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .jf-country-tick {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid #bcd8f2;
+    border-radius: 50%;
+    background: #ffffff;
+    color: transparent;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .jf-country img { flex: none; width: 22px; height: 16px; border-radius: 3px; object-fit: cover; }
+  .jf-country-name { flex: 1 1 auto; min-width: 0; }
+  .jf-country-en { font-weight: 600; color: #546a80; }
+  .jf-country strong { flex: none; color: #b45309; font-weight: 700; }
+  .jf-country:has(input:checked) { background: #e8f2fb; border-color: #1d6fb8; }
+  .jf-country:has(input:checked) .jf-country-tick { background: #1d6fb8; border-color: #1d6fb8; color: #ffffff; }
+  .jf-country:has(input:focus-visible) { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .jf-country.is-hidden-by-search { display: none; }
+  .jf-note { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: #546a80; line-height: 1.45; }
+
+  .jf-row2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 9px; }
+  .jf-sort { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: #43586c; font-size: 14px; }
+  .jf-sort select {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 2px solid #bcd8f2;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #123a5c;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .jf-clear {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 7px 16px;
+    border: 2px solid #f5b25e;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #b45309;
+    font: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .jf-clear:hover { background: #fff3e0; }
+
+  .jf-sector { margin-top: 8px; }
+  .jf-sector summary {
+    display: inline-flex; align-items: center;
+    min-height: 36px; padding: 5px 12px;
+    border: 1.5px dashed #bcd8f2; border-radius: 999px;
+    color: #123a5c; font-weight: 700; font-size: 13px; cursor: pointer;
+    list-style: none;
+  }
+  .jf-sector summary::-webkit-details-marker { display: none; }
+  .jf-sector-pills { display: none; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .jf-sector[open] .jf-sector-pills { display: flex; }
+  .jf-sector-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 36px; padding: 5px 11px;
+    border: 1.5px solid #dbe6f0; border-radius: 999px;
+    background: #ffffff; color: #152a42; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .jf-sector-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .jf-sector-pill strong { color: #b45309; font-size: 12px; }
+  .jf-sector-pill:has(input:checked) { background: #123a5c; border-color: #123a5c; color: #ffffff; }
+  .jf-sector-pill:has(input:checked) strong { color: #ffcf7d; }
+  .jf-exp-extra { display: none; }
+
+  @media (min-width: 1024px) {
+    .jf { padding: 10px 28px; }
+    .jf-country-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>
+
+<script>
+  for (const toggle of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-country-toggle]'))) {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    toggle.addEventListener('click', () => {
+      if (!panel) return;
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>

@@ -45,11 +45,19 @@ function toast(text: string, withSignIn = false, isError = false): void {
 
 function paint(button: HTMLButtonElement, on: boolean, kind: 'save' | 'favorite'): void {
   const label = button.querySelector('span') ?? button;
-  const onLabel = kind === 'save' ? (strings.saved ?? 'Saved') : (strings.favorited ?? 'Favorited');
-  const offLabel = kind === 'save' ? (strings.save ?? 'Save') : (strings.favorite ?? 'Favorite');
+  const onLabel = button.dataset.labelOn ?? (kind === 'save' ? (strings.saved ?? 'Saved') : (strings.favorited ?? 'Favorited'));
+  const offLabel = button.dataset.labelOff ?? (kind === 'save' ? (strings.save ?? 'Save') : (strings.favorite ?? 'Favorite'));
   label.textContent = on ? onLabel : offLabel;
   button.setAttribute('aria-pressed', on ? 'true' : 'false');
   button.dataset.state = on ? 'on' : 'off';
+}
+
+/** Keep the bottom-nav saved badge in step with the real saved list. */
+function paintSavedBadge(count: number): void {
+  for (const badge of Array.from(document.querySelectorAll<HTMLElement>('[data-saved-badge]'))) {
+    badge.textContent = String(count);
+    badge.hidden = count <= 0;
+  }
 }
 
 function paintAll(jobId: string, kind: 'save' | 'favorite', on: boolean): void {
@@ -66,6 +74,7 @@ async function refresh(): Promise<void> {
   if (!user) return;
   if (!(await authController())) return;
   const { record } = await loadUserRecord(user.uid);
+  paintSavedBadge(record.savedJobs.length);
   for (const button of buttons) {
     const kind = button.hasAttribute('data-save-job') ? 'save' : 'favorite';
     const jobId = button.dataset.saveJob ?? button.dataset.favoriteJob ?? '';
@@ -94,6 +103,11 @@ async function toggle(button: HTMLButtonElement): Promise<void> {
       return kind === 'save' ? { ...record, savedJobs: list } : { ...record, favoriteJobs: list };
     });
     paintAll(jobId, kind, added);
+    if (kind === 'save') {
+      const badge = document.querySelector<HTMLElement>('[data-saved-badge]');
+      const current = Number(badge?.textContent ?? '0') || 0;
+      paintSavedBadge(Math.max(0, current + (added ? 1 : -1)));
+    }
     const message = added
       ? (kind === 'save' ? strings['saved-ok'] : strings['favorite-ok'])
       : (kind === 'save' ? strings['unsaved-ok'] : strings['unfavorite-ok']);

@@ -27,7 +27,7 @@ const photo = regionPhoto(region.id);
 <MainLayout
   lang={lang}
   path={`regions/${region.id}`}
-  title={name}
+  title={lang === 'en' ? `${name} region` : `${name} অঞ্চল`}
   description={lang === 'en' ? region.descriptionEn : region.descriptionBn}
 >
   <div class="container">

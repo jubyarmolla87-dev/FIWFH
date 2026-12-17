@@ -139,13 +139,15 @@ async function journeyForLanguage(browser, prefix, lang) {
     stillPlanned: /Still planned|এখনো পরিকল্পনা/.test(document.body.textContent ?? ''),
     theme: document.documentElement.dataset.theme ?? null,
     themeOptions: document.querySelectorAll('[data-theme-option]').length,
-    searchVisible: (() => {
-      const el = document.querySelector('[data-search-open]');
+    // Clean header: no search icon; the round profile button is the entry.
+    profileCircleVisible: (() => {
+      const el = document.querySelector('.profile-menu-btn');
       if (!el) return false;
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
       return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
     })(),
+    searchIconCount: document.querySelectorAll('[data-search-open]').length,
   }));
   check(`${lang}: /profile/ is noindex`, /noindex/i.test(profile.robots), profile.robots);
   check(`${lang}: /profile/ disables sign-in when unconfigured`, profile.signInDisabled === true);
@@ -153,28 +155,33 @@ async function journeyForLanguage(browser, prefix, lang) {
   check(`${lang}: /profile/ is an Account Hub with real navigation`, profile.hubLinks >= 10 && profile.hubCards >= 10, `${profile.hubLinks} links / ${profile.hubCards} cards`);
   check(`${lang}: /profile/ marks unfinished items as still planned`, profile.stillPlanned);
   check(`${lang}: /profile/ defaults to light with a theme control`, profile.theme === 'light' && profile.themeOptions === 2);
-  check(`${lang}: mobile search icon is visible`, profile.searchVisible);
+  check(`${lang}: mobile profile circle is visible and there is no header search icon`,
+    profile.profileCircleVisible && profile.searchIconCount === 0);
   const storageText = await page.evaluate(() => document.querySelector('[data-storage-mode]')?.textContent ?? '');
   check(`${lang}: /profile/ shows the storage mode`, /Firestore|browser only|cloud|ব্রাউজারে|ক্লাউড/i.test(storageText), storageText);
 
-  // The header must show the signed-out label and keep search reachable at
-  // every supported width, including small phones.
+  // The clean header shows the round profile button (no text label, no search
+  // icon) at every supported width, including small phones; its menu carries
+  // the signed-out sign-in action.
   for (const width of [320, 360, 390, 430, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(`${BASE}/${prefix}profile/`, { waitUntil: 'load' });
     const header = await page.evaluate(() => {
-      const search = document.querySelector('[data-search-open]');
-      const rect = search?.getBoundingClientRect();
-      const style = search ? getComputedStyle(search) : null;
+      const circle = document.querySelector('.profile-menu-btn');
+      const rect = circle?.getBoundingClientRect();
+      const style = circle ? getComputedStyle(circle) : null;
       return {
-        label: document.querySelector('[data-auth-profile-label]')?.textContent?.trim() ?? '',
-        state: document.querySelector('[data-auth-profile]')?.getAttribute('data-state') ?? '',
-        searchVisible: Boolean(rect && rect.width > 0 && rect.height > 0 && style?.display !== 'none'),
+        circleVisible: Boolean(rect && rect.width > 0 && rect.height > 0 && style?.display !== 'none'),
+        signedOutText: document.querySelector('[data-auth-signed-out]')?.textContent?.trim() ?? '',
+        signedInHidden: document.querySelector('[data-auth-signed-in]')?.hasAttribute('hidden') ?? false,
+        searchIconCount: document.querySelectorAll('[data-search-open]').length,
         overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       };
     });
-    check(`${lang}: ${width}px signed-out header label`, /sign in|সাইন ইন/i.test(header.label) && header.state === 'signed-out', JSON.stringify(header));
-    check(`${lang}: ${width}px search icon visible`, header.searchVisible);
+    check(`${lang}: ${width}px signed-out profile circle`,
+      header.circleVisible && /sign in|সাইন ইন/i.test(header.signedOutText) && header.signedInHidden,
+      JSON.stringify(header));
+    check(`${lang}: ${width}px no header search icon`, header.searchIconCount === 0);
     check(`${lang}: ${width}px header has no horizontal overflow`, !header.overflow);
   }
   await page.setViewportSize({ width: 390, height: 844 });
@@ -188,9 +195,9 @@ async function journeyForLanguage(browser, prefix, lang) {
     // click a missing card or fail the whole journey for an empty directory.
     console.log(`SKIP  ${lang}: signed-out Save checks — no publishable job is present`);
   } else {
-    check(`${lang}: job cards carry Save and Favorite buttons`,
+    check(`${lang}: job cards carry a Save button (clean cards have no Favorite button)`,
       (await card.locator('[data-save-job]').count()) === 1 &&
-        (await card.locator('[data-favorite-job]').count()) === 1);
+        (await card.locator('[data-favorite-job]').count()) === 0);
     await card.locator('[data-save-job]').click();
     await page.waitForSelector('.user-toast');
     const toast = (await page.locator('.user-toast').textContent()) ?? '';
@@ -267,8 +274,8 @@ async function journeyForLanguage(browser, prefix, lang) {
       favorite: document.querySelectorAll('[data-favorite-job]').length,
       configExposed: Boolean(document.getElementById('auth-config')),
     }));
-    check(`${lang}: job detail has Save and Favorite buttons`,
-      detailButtons.save >= 1 && detailButtons.favorite >= 1);
+    check(`${lang}: job detail has a Save button (clean detail has no Favorite button)`,
+      detailButtons.save >= 1 && detailButtons.favorite === 0);
     check(`${lang}: job detail does not expose Firebase config`, !detailButtons.configExposed);
   }
 

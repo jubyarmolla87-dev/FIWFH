@@ -1,12 +1,15 @@
 ---
 /**
- * Homepage — owner-approved simple redesign (2026-12-16).
+ * Homepage, clean mode (owner spec).
  *
- * Order: hero (no photograph; light green-yellow-blue gradient + soft
- * pattern) with one-line search, 4 popular chips and a thin flags/real-count
- * strip → "আপনি কী চান?" 3 path cards → "আরো যা যা পাবেন" 6 feature cards
- * (nothing hidden) → latest jobs → small trust note under the jobs.
- * Every number is derived from the published collection; no demo counts.
+ * Order is fixed: strip → header → hero (glass background + headline/search +
+ * "আপনি কী চান?" path cards in the same block) → six feature cards →
+ * "নতুন চাকরি" with the two newest job cards → trust line → footer → phone
+ * bottom nav.
+ *
+ * The glass bento is decorative (aria-hidden) and pure CSS/SVG: placeholder
+ * lines, real flag assets and no invented job data. Every number in the stats
+ * strip is derived from the published collection.
  */
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
@@ -14,17 +17,13 @@ import { SITE, SITE_URL } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { COUNTRIES } from '../data/countries';
-import { SECTORS } from '../data/sectors';
-import { formatSalary, hasPublishedSalaryEvidence } from '../utils/salary';
 import { loadSite } from '../utils/content';
-import { latestUpdateDate } from '../utils/jobs';
+import { buildJobEstimates } from '../utils/estimates';
 import { HOME_LATEST_COUNT } from '../utils/policy';
-import { formatDate, toBnDigits } from '../utils/dates';
+import { toBnDigits } from '../utils/dates';
 import { flagSrc } from '../data/images';
 import { ADMIN_SETTINGS } from '../data/admin-settings';
 import JobCard from '../components/JobCard.astro';
-import { buildJobEstimates } from '../utils/estimates';
-import WarningBox from '../components/WarningBox.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -34,10 +33,13 @@ const num = (n: number) => (lang === 'bn' ? toBnDigits(String(n)) : String(n));
 
 const { jobs } = await loadSite();
 const estimates = buildJobEstimates(jobs);
-const latest = jobs.slice(0, HOME_LATEST_COUNT);
-const updated = latestUpdateDate(jobs);
+const latest = jobs.slice(0, Math.min(2, HOME_LATEST_COUNT));
 const officialJobs = jobs.filter((j) => !j.data.demo);
 const jobCountryIds = [...new Set(officialJobs.map((j) => j.data.country))];
+const statCountries = COUNTRIES.filter((c) => jobCountryIds.includes(c.id)).slice(0, 3);
+const bentoFlags = ['bd', 'sa', 'ae', 'qa', 'my', 'sg', 'de', 'jp'].map(
+  (code) => COUNTRIES.find((c) => c.id === code),
+).filter(Boolean);
 const searchAction = link('jobs');
 
 const jsonLd = [
@@ -67,468 +69,910 @@ const jsonLd = [
   },
 ];
 
-const name = (item: { nameBn: string; nameEn: string }) => (lang === 'en' ? item.nameEn : item.nameBn);
-
 const chips = [
-  { label: L('বেকারি কর্মী', 'Bakery worker'), href: `${link('jobs')}?q=baker` },
-  { label: L('অ্যুসবিল্ডুং', 'Ausbildung'), href: `${link('jobs')}?q=ausbildung` },
-  { label: L('নার্সিং', 'Nursing'), href: `${link('jobs')}?q=nursing` },
-  { label: L('কেয়ারগিভার', 'Caregiver'), href: `${link('jobs')}?q=caregiver` },
+  { label: L('ড্রাইভার', 'Driver'), href: `${link('jobs')}?q=driver` },
+  { label: L('নার্স', 'Nurse'), href: `${link('jobs')}?q=nurse` },
+  { label: L('ফ্যাক্টরি', 'Factory'), href: `${link('jobs')}?q=factory` },
+  { label: L('মালয়েশিয়া', 'Malaysia'), href: `${link('jobs')}?q=malaysia` },
 ];
 
-const flagCountries = COUNTRIES.filter((c) => jobCountryIds.includes(c.id)).slice(0, 10);
+const paths = [
+  {
+    icon: '💼',
+    title: L('আমি বিদেশে কাজ চাই', 'I want to work abroad'),
+    text: L('যাচাই করা চাকরির তালিকা দেখুন', 'See the verified job list'),
+    href: link('jobs'),
+    tone: 'jobs',
+  },
+  {
+    icon: '🎓',
+    title: L('আমি পড়াশোনা করতে চাই', 'I want to study'),
+    text: L('Scholarship (বৃত্তি) দেখুন', 'See scholarships'),
+    href: link('scholarships'),
+    tone: 'study',
+  },
+  {
+    icon: '🧭',
+    title: L('আমি নিয়ম জানতে চাই', 'I want to know the rules'),
+    text: L('সহজ বাংলায় গাইড পড়ুন', 'Read the guides in plain language'),
+    href: link('guides'),
+    tone: 'rules',
+  },
+];
 
-/* Bento real content: top job countries with counts, the newest job, and
-   sector counts for the chart (all derived from published records). */
-const countryJobCounts = COUNTRIES
-  // "remote" is a work arrangement, not a country: keep it out of the flag card.
-  .filter((c) => c.id !== 'remote')
-  .map((c) => ({ c, n: officialJobs.filter((j) => j.data.country === c.id).length }))
-  .filter((x) => x.n > 0)
-  .sort((a, b) => b.n - a.n || a.c.nameEn.localeCompare(b.c.nameEn));
-const topFlagCountries = countryJobCounts.slice(0, 3);
-const miniJob = latest[0];
-const miniJobTitle = miniJob ? (lang === 'en' ? miniJob.data.title.en : miniJob.data.title.bn) : '';
-const miniJobCountry = miniJob ? COUNTRIES.find((c) => c.id === miniJob.data.country) : undefined;
-const miniJobSalary = miniJob && hasPublishedSalaryEvidence(miniJob.data) ? formatSalary(miniJob.data, lang) : null;
-const sectorBars = SECTORS
-  .map((s) => ({ s, n: officialJobs.filter((j) => j.data.sector === s.id).length }))
-  .filter((x) => x.n > 0)
-  .sort((a, b) => b.n - a.n || a.s.order - b.s.order)
-  .slice(0, 5);
-const sectorBarMax = Math.max(1, ...sectorBars.map((x) => x.n));
-
-type CardKey = Parameters<typeof t>[1];
-/* One feature section only (owner spec): the old 3-card "path" row duplicated
-   these same destinations, so it was removed. */
-const features: { emoji: string; titleKey: CardKey; textKey: CardKey; href: string; tone: string }[] = [
-  { emoji: '🎓', titleKey: 'home.featScholarships', textKey: 'home.featScholarshipsText', href: link('scholarships'), tone: 'blue' },
-  { emoji: '🎯', titleKey: 'home.featMatching', textKey: 'home.featMatchingText', href: link('career-matching'), tone: 'purple' },
-  { emoji: '🔔', titleKey: 'home.featAlert', textKey: 'home.featAlertText', href: link('alerts'), tone: 'orange' },
-  { emoji: '📖', titleKey: 'home.featGuides', textKey: 'home.featGuidesText', href: link('guides'), tone: 'green' },
-  { emoji: '🌍', titleKey: 'home.featCountries', textKey: 'home.featCountriesText', href: link('countries'), tone: 'teal' },
-  { emoji: '💬', titleKey: 'home.featCommunity', textKey: 'home.featCommunityText', href: link('community'), tone: 'pink' },
+const features = [
+  { emoji: '🎓', title: L('Scholarship', 'Scholarship'), text: L('বিদেশে পড়ার বৃত্তি', 'Scholarships to study abroad'), href: link('scholarships'), tone: 'scholar' },
+  { emoji: '🎯', title: L('আমার জন্য চাকরি', 'Jobs for me'), sub: 'Career Matching', text: L('আপনার যোগ্যতা অনুযায়ী চাকরি', 'Jobs that match your qualifications'), href: link('career-matching'), tone: 'match' },
+  { emoji: '🔔', title: 'Job Alert', text: L('নতুন চাকরি এলে খবর পান', 'Get news when a new job appears'), href: link('alerts'), tone: 'alert' },
+  { emoji: '📖', title: L('গাইড', 'Guides'), text: L('নিয়ম ও সতর্কতা', 'Rules and warnings'), href: link('guides'), tone: 'guide' },
+  { emoji: '🌍', title: L('দেশ অনুযায়ী চাকরি', 'Jobs by country'), text: L('পছন্দের দেশ বেছে দেখুন', 'Pick a country to explore'), href: link('countries'), tone: 'country' },
+  { emoji: '💬', title: 'Community', text: 'WhatsApp/Telegram/Facebook group', href: link('community'), tone: 'community' },
 ];
 ---
-
 <MainLayout lang={lang} path="" title={SITE.brand} description={lang === 'en' ? SITE.descriptionEn : SITE.descriptionBn} jsonLd={jsonLd}>
-  {(lang === 'en' ? ADMIN_SETTINGS.announcementEn : ADMIN_SETTINGS.announcementBn) && (
-    <div class="hp-announcement" role="region" aria-label={lang === 'en' ? 'Announcement' : 'ঘোষণা'}>
-      <div class="container">
+  <section class="ch-hero">
+    {(lang === 'en' ? ADMIN_SETTINGS.announcementEn : ADMIN_SETTINGS.announcementBn) && (
+      <div class="hp-announcement ch-announcement" role="region" aria-label={lang === 'en' ? 'Announcement' : 'ঘোষণা'}>
         <p>{lang === 'en' ? ADMIN_SETTINGS.announcementEn : ADMIN_SETTINGS.announcementBn}</p>
       </div>
-    </div>
-  )}
-
-  <section class="hp-hero">
-    <div class="hp-glow" aria-hidden="true"></div>
-    <div class="container hp-hero-inner">
-      <div class="hp-hero-copy">
-      <h1 data-core="home.heroShort">{t(lang, 'home.heroShort')}</h1>
-      <p class="hp-lede" data-core="home.heroLedeShort">{t(lang, 'home.heroLedeShort')}</p>
-
-      <form class="hp-search" action={searchAction} method="get" role="search">
-        <label class="visually-hidden" for="hero-q" data-core="home.searchLabel">{t(lang, 'home.searchLabel')}</label>
-        <input id="hero-q" type="search" name="q" placeholder={t(lang, 'home.heroSearchPlaceholder')} data-core-ph="common.searchPlaceholder" autocomplete="off" />
-        <button class="hp-search-btn" type="submit" data-core="common.search">{t(lang, 'common.search')}</button>
-      </form>
-
-      <div class="hp-chips">
-        <span><span data-core="home.heroChips">{t(lang, 'home.heroChips')}</span>:</span>
-        {chips.map((chip) => <a class="chip hp-chip" href={chip.href}>{chip.label}</a>)}
+    )}
+    <div class="ch-hero-stage">
+      <div class="ch-aura" aria-hidden="true">
+        <span class="ch-aura-blue"></span>
+        <span class="ch-aura-amber"></span>
+        <span class="ch-aura-violet"></span>
+        <span class="ch-aura-sky"></span>
       </div>
 
-      <div class="hp-strip">
-        <span class="hp-flags" aria-hidden="true">
-          {flagCountries.map((c) => (
-            <img src={flagSrc(c.code)} alt="" width="26" height="19" decoding="async" />
-          ))}
-        </span>
-        <span>
-          <strong>{num(officialJobs.length)}</strong> <span data-core="home.heroJobsCount">{t(lang, 'home.heroJobsCount')}</span>
-          {' · '}
-          <strong>{num(jobCountryIds.length)}</strong> <span data-core="home.heroCountriesCount">{t(lang, 'home.heroCountriesCount')}</span>
-        </span>
-      </div>
-      </div>
+      <svg class="ch-paths-svg" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="ch-dash d1" d="M60 690 C 250 520, 340 250, 560 120 S 980 60, 1160 160" />
+        <path class="ch-dash d2" d="M1180 470 C 980 430, 900 610, 700 640 S 300 600, 120 470" />
+        <path class="ch-dash d3" d="M20 200 C 210 250, 330 420, 470 470 S 830 400, 930 300" />
+        <g class="ch-plus p1"><path d="M0-6V6M-6 0H6" /></g>
+        <g class="ch-plus p2"><path d="M0-5V5M-5 0H5" /></g>
+        <g class="ch-plus p3"><path d="M0-6V6M-6 0H6" /></g>
+        <g class="ch-plus p4"><path d="M0-5V5M-5 0H5" /></g>
+      </svg>
 
-      {/* Floating glass bento (decorative, CSS/SVG only): world map with
-          pulsing pins, flag card, animated chart, job icon card, avatars. */}
-      <aside class="hp-bento" aria-hidden="true">
-        <div class="hb-card hb-map">
-          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <path d="M28 58c8-20 38-30 66-24 22 5 34 18 30 34-3 13-16 18-30 20-10 12-28 16-44 10-18-7-28-22-22-40z" fill="#bcd9f5" />
-            <path d="M96 118c14-6 30 2 34 18 5 20-2 44-16 58-8 8-18 4-22-8-5-16-6-34-4-48 1-9 3-17 8-20z" fill="#bcd9f5" />
-            <path d="M190 52c12-12 36-14 50-4 10 7 8 20-2 26-12 8-30 8-42 0-9-6-12-14-6-22z" fill="#bcd9f5" />
-            <path d="M198 96c16-8 40-4 50 12 8 13 4 34-6 52-6 11-16 22-26 20-11-2-16-16-15-32 0-18-6-44-3-52z" fill="#bcd9f5" />
-            <path d="M252 40c30-14 84-10 112 14 16 14 10 34-10 44-24 12-62 10-86-4-18-11-30-40-16-54z" fill="#bcd9f5" />
-            <path d="M316 152c18-10 46-6 58 10 8 11 0 26-18 30-20 5-42-2-48-16-3-8 0-19 8-24z" fill="#bcd9f5" />
-          </svg>
-          <span class="hb-pin pin-blue" style="left:27%;top:34%"></span>
-          <span class="hb-pin pin-orange" style="left:54%;top:44%"></span>
-          <span class="hb-pin pin-navy" style="left:76%;top:36%"></span>
-        </div>
-
-        <div class="hb-card hb-flags">
-          {topFlagCountries.map(({ c, n }) => (
-            <span class="hb-flag-row2">
-              <img src={flagSrc(c.code)} alt="" width="26" height="19" loading="lazy" decoding="async" />
-              <span class="hb-flag-name">{name(c)}</span>
-              <strong>{num(n)}</strong>
+      <aside class="ch-glass" aria-hidden="true">
+        <!-- job icon card -->
+        <div class="cg cg-job">
+          <div class="cg-job-top">
+            <span class="cg-ico-lg">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M9 7V4.8h6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M3 12.5h18" stroke="currentColor" stroke-width="1.6" />
+              </svg>
             </span>
-          ))}
+            <span class="cg-lines">
+              <span class="cg-line w82"></span>
+              <span class="cg-line w55"></span>
+            </span>
+          </div>
+          <div class="cg-mini-row">
+            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4V20.5H6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.5v4h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4v2.2M12 18.4v2.2M3.4 12h2.2M18.4 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="cg-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M15 15l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          </div>
         </div>
 
-        <div class="hb-card hb-chart">
-          <span class="hb-bars">
-            {sectorBars.map((x, i) => (
-              <span class:list={['hb-bar', `h${i + 1}`]} style={`height:${Math.max(18, Math.round((x.n / sectorBarMax) * 100))}%`}></span>
-            ))}
-          </span>
-          <span class="hb-bar-labels">
-            {sectorBars.map((x) => <span>{name(x.s)}</span>)}
+        <!-- flags card -->
+        <div class="cg cg-flags">
+          <span class="cg-flag-grid">
+            {bentoFlags.map((c) => c && <img src={flagSrc(c.code)} alt="" width="24" height="16" loading="lazy" decoding="async" />)}
           </span>
         </div>
 
-        <div class="hb-card hb-job">
-          <span class="hb-job-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8" />
-              <path d="M9 7V4.8h6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M3 12.5h18" stroke="currentColor" stroke-width="1.6" />
+        <!-- globe chip -->
+        <div class="cg cg-globe">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="18" stroke="#1d6fb8" stroke-width="1.8" />
+            <ellipse cx="24" cy="24" rx="8" ry="18" stroke="#1d6fb8" stroke-width="1.4" />
+            <path d="M6.5 18h35M6.5 30h35" stroke="#1d6fb8" stroke-width="1.4" />
+            <path d="M9 13.5c8 5 22 5 30 0" stroke="#1d6fb8" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <!-- chart card -->
+        <div class="cg cg-chart">
+          <span class="cg-chart-pill">↑ {L('চাকরি', 'Jobs')}</span>
+          <span class="cg-chart-bars">
+            <span class="cg-bar b1"></span>
+            <span class="cg-bar b2"></span>
+            <span class="cg-bar b3"></span>
+            <span class="cg-bar b4"></span>
+            <span class="cg-bar b5"></span>
+            <svg class="cg-chart-line" viewBox="0 0 120 44" preserveAspectRatio="none">
+              <polyline points="4,34 28,26 52,30 76,14 116,8" />
             </svg>
           </span>
-          <span class="hb-job-text">
-            <strong class="hb-job-title">{miniJobTitle}</strong>
-            <span class="hb-job-sub">
-              {miniJobCountry && <img src={flagSrc(miniJobCountry.code)} alt="" width="20" height="15" loading="lazy" decoding="async" />}
-              {miniJob?.data.employerName}
-            </span>
-            {miniJobSalary && <span class="hb-job-salary">{miniJobSalary}</span>}
+        </div>
+
+        <!-- map card -->
+        <div class="cg cg-map">
+          <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <pattern id="cg-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="1.4" cy="1.4" r="1.3" fill="#8fc3ee" />
+              </pattern>
+            </defs>
+            <path d="M10 22c6-10 18-14 28-10 6 2 6 9 1 12-5 4-16 5-22 8-6 3-10-4-7-10z" fill="url(#cg-dots)" />
+            <path d="M38 48c5-3 10 1 11 8 2 10-1 20-6 26-3 4-7 2-8-4-2-8-2-18 0-24 1-4 2-5 3-6z" fill="url(#cg-dots)" />
+            <path d="M74 24c4-5 14-7 20-3 4 3 2 8-2 10-5 3-13 2-17-1-3-2-3-4-1-6z" fill="url(#cg-dots)" />
+            <path d="M78 42c7-4 17-2 21 5 3 6 1 15-3 22-3 5-7 9-11 8-4-1-6-7-6-13 0-7-3-18-1-22z" fill="url(#cg-dots)" />
+            <path d="M104 20c12-6 34-4 45 6 6 5 4 13-4 17-10 5-25 4-35-2-7-5-12-16-6-21z" fill="url(#cg-dots)" />
+            <path d="M128 64c8-4 20-2 25 5 3 5 0 11-8 13-9 2-18-1-21-7-1-4 1-9 4-11z" fill="url(#cg-dots)" />
+          </svg>
+          <span class="cg-pin pin-blue"></span>
+          <span class="cg-pin pin-orange"></span>
+          <span class="cg-pin pin-violet"></span>
+        </div>
+
+        <!-- green tick badge -->
+        <div class="cg cg-tick">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0b6b3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+
+        <!-- avatar card -->
+        <div class="cg cg-avatar">
+          <span class="cg-people">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c.8-2.8 2.9-4.2 5.5-4.2s4.7 1.4 5.5 4.2M16 5.6a3.2 3.2 0 010 5.9M17.5 15.5c1.5.7 2.6 2 3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span class="cg-avatar-copy">
+            <span class="cg-line w80"></span>
+            <span class="cg-line w50"></span>
+          </span>
+          <span class="cg-avatars">
+            <span class="cg-av av1"></span>
+            <span class="cg-av av2"></span>
+            <span class="cg-av av3"></span>
           </span>
         </div>
 
-        <div class="hb-card hb-avatars">
-          <span class="hb-avatar-stack">
-            <span class="hb-avatar av1"></span>
-            <span class="hb-avatar av2"></span>
-            <span class="hb-avatar av3"></span>
-          </span>
-          <span class="hb-lines">
-            <strong class="hb-avatars-title" data-core="nav.community">{t(lang, 'nav.community')}</strong>
-            <span class="hb-line hb-line-short"></span>
+        <!-- second flag strip (phone only) -->
+        <div class="cg cg-flagstrip">
+          {bentoFlags.slice(0, 4).map((c) => c && <img src={flagSrc(c.code)} alt="" width="22" height="15" loading="lazy" decoding="async" />)}
+        </div>
+
+        <!-- donut card (laptop only) -->
+        <div class="cg cg-donut">
+          <span class="cg-donut-ring"></span>
+          <span class="cg-donut-rows">
+            <span class="cg-donut-row"><i class="dot d-blue"></i><span class="cg-line w70"></span></span>
+            <span class="cg-donut-row"><i class="dot d-orange"></i><span class="cg-line w55"></span></span>
+            <span class="cg-donut-row"><i class="dot d-violet"></i><span class="cg-line w62"></span></span>
           </span>
         </div>
       </aside>
-    </div>
-  </section>
 
-  <div class="container">
-    <section class="hp-section" aria-labelledby="hp-latest-title">
-      <div class="hp-section-head">
-        <h2 id="hp-latest-title" class="hp-h2" data-core="common.latestJobs">{t(lang, 'common.latestJobs')}</h2>
-        <a class="hp-more" href={link('jobs')} data-core="home.viewAllJobs">{t(lang, 'home.viewAllJobs')}</a>
-      </div>
-      {latest.length > 0 ? (
-        <div class="grid grid-3">
-          {latest.map((job) => <JobCard job={job} lang={lang} estimates={estimates} />)}
-        </div>
-      ) : (
-        <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
-      )}
-      {updated && (
-        <p class="muted small hp-updated">
-          {t(lang, 'home.lastUpdate')}: {formatDate(updated, lang)}
+      <div class="ch-hero-copy">
+        <h1 id="ch-hero-title" data-core="home.heroShort">
+          {L(
+            'বিদেশের যাচাই করা চাকরি — বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি।',
+            'Verified jobs abroad — for Bangladeshis, completely free.',
+          )}
+        </h1>
+        <p class="ch-hero-note">
+          <strong class="ch-highlight">{L('আমরা agency না, টাকা নিই না।', 'We are not an agency and take no money.')}</strong>
+          <span>{L('Account লাগবে না।', 'No account needed.')}</span>
         </p>
-      )}
-    </section>
 
-    <section class="hp-section" aria-labelledby="hp-more-title">
-      <h2 id="hp-more-title" class="hp-h2" data-core="home.moreTitle">{t(lang, 'home.moreTitle')}</h2>
-      <div class="hp-feature-grid">
+        <form class="ch-search" action={searchAction} method="get" role="search">
+          <label class="visually-hidden" for="hero-q" data-core="home.searchLabel">{t(lang, 'home.searchLabel')}</label>
+          <input
+            id="hero-q"
+            type="search"
+            name="q"
+            placeholder={L('কাজের নাম, যেমন: ড্রাইভার, নার্স', 'Job title, e.g. driver, nurse')}
+            autocomplete="off"
+          />
+          <button class="ch-mic" type="button" data-mic aria-label={t(lang, 'jobs.voice')}>🎙️</button>
+          <button class="ch-search-btn" type="submit" data-core="common.search">{L('খুঁজুন', 'Search')} 🔍</button>
+        </form>
+
+        <div class="ch-chips">
+          {chips.map((chip) => <a class="ch-chip" href={chip.href}>{chip.label}</a>)}
+        </div>
+
+        <div class="ch-stats">
+          <span class="ch-stats-flags" aria-hidden="true">
+            {statCountries.map((c) => <img src={flagSrc(c.code)} alt="" width="22" height="15" loading="lazy" decoding="async" />)}
+          </span>
+          <span class="ch-stats-text">
+            <strong>{num(officialJobs.length)}</strong> {L('টি চাকরি', 'jobs')}
+            <span aria-hidden="true">·</span>
+            <strong>{num(jobCountryIds.length)}</strong> {L('টি দেশ', 'countries')}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-paths-block">
+      <h2 data-core="home.pathTitle">{L('আপনি কী চান?', 'What do you want?')}</h2>
+      <div class="ch-path-cards">
         {
-          features.map((f) => (
-            <a class:list={['hp-feature-card', `is-${f.tone}`]} href={f.href}>
-              <span class="hp-card-emoji" aria-hidden="true">{f.emoji}</span>
-              <strong data-core={f.titleKey}>{t(lang, f.titleKey)}</strong>
-              <span data-core={f.textKey}>{t(lang, f.textKey)}</span>
+          paths.map((p) => (
+            <a class:list={['ch-path-card', `is-${p.tone}`]} href={p.href}>
+              <span class="ch-path-ico" aria-hidden="true">{p.icon}</span>
+              <span class="ch-path-copy">
+                <strong>{p.title}</strong>
+                <span>{p.text}</span>
+              </span>
             </a>
           ))
         }
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="hp-trust" aria-label={t(lang, 'nav.verified')}>
-      <p>
-        {L(
-          'আমরা agency না, টাকা নিই না। প্রতিটি চাকরি মূল নিয়োগকর্তা বা সরকারি সোর্স থেকে যাচাই করা। যাচাই মানে ভিসা বা চাকরির নিশ্চয়তা নয়।',
-          'We are not an agency and take no money. Every job is checked against the original employer or government source. Checked does not guarantee a visa or a job.',
-        )}{' '}
-        <a href={link('verified')}>{t(lang, 'nav.verified')} →</a>
-      </p>
-      <WarningBox lang={lang} />
-    </section>
-  </div>
+  <section class="ch-features" aria-labelledby="ch-more-title">
+    <h2 id="ch-more-title" data-core="home.moreTitle">{L('আরো যা যা পাবেন', 'More things you will find')}</h2>
+    <p class="ch-features-sub">{L('সব মূল জিনিস সামনেই — খুঁজতে হবে না, লুকানো নেই।', 'Everything important is right here — nothing hidden, nothing to hunt for.')}</p>
+    <div class="ch-feature-grid">
+      {
+        features.map((f) => (
+          <a class:list={['ch-feature-card', `is-${f.tone}`]} href={f.href}>
+            <span class="ch-feature-ico" aria-hidden="true">{f.emoji}</span>
+            <strong>{f.title}{f.sub && <span class="ch-feature-sub"> ({f.sub})</span>}</strong>
+            <span>{f.text}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="ch-latest" aria-labelledby="ch-latest-title">
+    <h2 id="ch-latest-title" data-core="common.latestJobs">{L('নতুন চাকরি', 'New jobs')}</h2>
+    {latest.length > 0 ? (
+      <div class="ch-latest-grid">
+        {latest.map((job) => <JobCard job={job} lang={lang} estimates={estimates} />)}
+      </div>
+    ) : (
+      <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+    )}
+    <div class="ch-latest-more">
+      <a class="ch-view-all" href={link('jobs')} data-core="home.viewAllJobs">{L('সব চাকরি দেখুন →', 'See all jobs →')}</a>
+    </div>
+  </section>
+
+  <section class="ch-trust" aria-label={L('তথ্যের সোর্স', 'Where the data comes from')}>
+    <p>
+      {L('তথ্য আসে কোথা থেকে? প্রতিটা চাকরি মূল সোর্সে যাচাই করা', 'Where does the data come from? Every job is verified at its original source')} <strong aria-hidden="true">—</strong>
+    </p>
+    <span class="ch-source-pills">
+      <span>Canada Job Bank</span>
+      <span>BOESL</span>
+      <span>BMET</span>
+      <span>EURES</span>
+    </span>
+  </section>
 </MainLayout>
 
 <style>
-  .hp-announcement { background: var(--d2-orange); color: var(--btn-accent-ink); }
-  .hp-announcement p { margin: 0; padding: 10px 0; text-align: center; font-weight: 650; }
-
-  /* Hero: daylight sky — white melting into light sky-blue, with a soft
-     orange sun glow. The SVG scene (globe, flight path, skyline) and the
-     floating flag chips sit behind the copy; no photograph. */
-  .hp-hero {
+  /* ---------------------------------------------------------------- hero */
+  .ch-hero {
     position: relative;
     overflow: hidden;
-    background:
-      radial-gradient(460px 300px at 88% 6%, rgba(255, 150, 50, 0.16), transparent 65%),
-      linear-gradient(180deg, #ffffff 0%, #eef7fe 48%, #dcecFC 100%);
-    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #ffffff 0%, #f6fbff 56%, #ffffff 100%);
   }
-  :global([data-theme="dark"]) .hp-hero {
-    background:
-      radial-gradient(460px 300px at 88% 6%, rgba(255, 150, 50, 0.12), transparent 65%),
-      linear-gradient(180deg, #0b1725 0%, #0d2440 100%);
+  .ch-announcement {
+    position: relative;
+    z-index: 4;
+    background: #e86a17;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 700;
+    padding: 8px 16px;
   }
-  /* Breathing blue/orange aura behind the bento (decorative). */
-  .hp-glow {
+  .ch-announcement p { margin: 0; }
+  .ch-hero-stage {
+    position: relative;
+    min-height: 760px;
+    padding: 126px 14px 102px;
+  }
+  .ch-hero-copy {
+    position: relative;
+    z-index: 3;
+    min-width: 0;
+  }
+  .ch-aura { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .ch-aura span {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    filter: blur(30px);
+    transform: translateZ(0);
+  }
+  .ch-aura-blue { width: 300px; height: 300px; top: -70px; right: 0; background: rgba(86, 182, 236, 0.55); }
+  .ch-aura-amber { width: 240px; height: 240px; top: 260px; right: 6%; background: rgba(255, 176, 32, 0.5); }
+  .ch-aura-violet { width: 280px; height: 280px; bottom: 40px; right: 0; background: rgba(150, 140, 240, 0.5); }
+  .ch-aura-sky { width: 200px; height: 200px; top: 190px; left: -60px; background: rgba(165, 216, 245, 0.45); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ch-aura span { animation: ch-breathe 7s ease-in-out infinite alternate; }
+    .ch-aura-amber { animation-delay: -1.7s; }
+    .ch-aura-violet { animation-delay: -3.4s; }
+    .ch-aura-sky { animation-delay: -5.1s; }
+  }
+  @keyframes ch-breathe {
+    from { opacity: 0.55; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1.08); }
+  }
+
+  .ch-paths-svg {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
-    background:
-      radial-gradient(560px 380px at 82% 18%, rgba(57, 169, 245, 0.20), transparent 65%),
-      radial-gradient(380px 260px at 96% 78%, rgba(255, 140, 40, 0.16), transparent 65%),
-      radial-gradient(300px 220px at 58% 8%, rgba(255, 180, 90, 0.12), transparent 60%);
+    z-index: 1;
   }
-  :global([data-theme="dark"]) .hp-glow { opacity: 0.5; }
+  .ch-dash {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 2 9;
+    stroke-linecap: round;
+    opacity: 0.9;
+  }
+  .ch-dash.d1 { stroke: #7cc7f2; }
+  .ch-dash.d2 { stroke: #f2b25c; }
+  .ch-dash.d3 { stroke: #a79bf0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ch-dash { animation: ch-dashmove 18s linear infinite; }
+    .ch-dash.d2 { animation-duration: 23s; animation-direction: reverse; }
+    .ch-dash.d3 { animation-duration: 28s; }
+    .ch-plus { animation: ch-twinkle 4.5s ease-in-out infinite alternate; }
+    .ch-plus.p2 { animation-delay: -1.2s; }
+    .ch-plus.p3 { animation-delay: -2.4s; }
+    .ch-plus.p4 { animation-delay: -3.1s; }
+  }
+  @keyframes ch-dashmove { to { stroke-dashoffset: -220; } }
+  .ch-plus path { stroke: #f2b25c; stroke-width: 2; stroke-linecap: round; }
+  .ch-plus.p1 { transform: translate(180px, 170px); }
+  .ch-plus.p2 { transform: translate(940px, 330px); }
+  .ch-plus.p3 { transform: translate(720px, 560px); }
+  .ch-plus.p4 { transform: translate(420px, 90px); }
+  .ch-plus.p1 path, .ch-plus.p4 path { stroke: #7cc7f2; }
+  .ch-plus.p3 path { stroke: #a79bf0; }
+  @keyframes ch-twinkle {
+    from { opacity: 0.15; }
+    to { opacity: 1; }
+  }
 
-  /* Floating glass bento on the right (desktop), below the copy on phones. */
-  .hp-bento {
-    position: relative;
-    min-height: 250px;
-    pointer-events: none;
-  }
-  .hb-card {
+  /* ------------------------------------------------------ glass bento */
+  .ch-glass { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .cg {
     position: absolute;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    background: rgba(255, 255, 255, 0.72);
-    box-shadow: 0 18px 40px -18px rgba(8, 43, 80, 0.35);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    border-radius: 20px;
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.68);
+    -webkit-backdrop-filter: blur(11px) saturate(1.45);
+    backdrop-filter: blur(11px) saturate(1.45);
+    box-shadow: 0 20px 42px rgba(29, 111, 184, 0.17), 0 5px 14px rgba(18, 58, 92, 0.08);
     padding: 12px;
+    rotate: var(--rot, 0deg);
   }
-  .hb-map { left: 16%; top: 15%; width: 74%; aspect-ratio: 400 / 240; padding: 6px; }
-  .hb-map svg { width: 100%; height: 100%; display: block; }
-  .hb-flags { left: 0; top: 3%; width: 46%; }
-  .hb-flag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .hb-flag-row img { width: 26px; height: 19px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
-  .hb-flag-row2 { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 0.82rem; }
-  .hb-flag-row2 img { width: 26px; height: 19px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); flex: none; }
-  .hb-flag-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--d2-navy); }
-  .hb-flag-row2 strong { color: var(--d2-blue-700, var(--link)); font-size: 0.85rem; }
-  .hb-bar-labels { display: flex; gap: 6px; }
-  .hb-bar-labels span { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.6rem; font-weight: 700; color: var(--muted-strong); text-align: center; }
-  .hb-job-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
-  .hb-job-title { font-size: 0.88rem; line-height: 1.3; color: var(--d2-navy); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .hb-job-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--muted-strong); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hb-job-sub img { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; flex: none; }
-  .hb-job-salary { align-self: flex-start; padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-size: 0.72rem; font-weight: 800; }
-  .hb-avatars-title { font-size: 0.88rem; color: var(--d2-navy); }
-  .hb-chart { right: 1%; bottom: 4%; width: 42%; }
-  .hb-bars { display: flex; align-items: flex-end; gap: 6px; height: 46px; margin-bottom: 8px; }
-  .hb-bar { flex: 1 1 0; border-radius: 4px 4px 2px 2px; background: #39a9f5; transform-origin: bottom; }
-  .hb-bar.h1 { height: 55%; }
-  .hb-bar.h2 { height: 80%; background: #0878d1; }
-  .hb-bar.h3 { height: 62%; }
-  .hb-bar.h4 { height: 96%; background: #ff6b0a; }
-  .hb-bar.h5 { height: 72%; background: #0a4e8a; }
-  .hb-job { left: 1%; bottom: 7%; width: 36%; display: flex; align-items: center; gap: 10px; }
-  .hb-job-icon {
-    flex: none; display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(145deg, #dbeafe, #bfdbfe); color: #1d4ed8;
+  .cg-line {
+    display: block;
+    height: 9px;
+    border-radius: 99px;
+    background: #d7e6f4;
   }
-  .hb-lines { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-width: 0; }
-  .hb-line { display: block; height: 8px; border-radius: 4px; background: #d7e6f5; }
-  .hb-line-short { width: 62%; }
-  .hb-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #ff6b0a; }
-  .hb-avatars { right: 5%; top: 0; width: 40%; display: flex; align-items: center; gap: 10px; }
-  .hb-avatar-stack { display: inline-flex; flex: none; }
-  .hb-avatar { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #ffffff; margin-inline-start: -9px; }
-  .hb-avatar:first-child { margin-inline-start: 0; }
-  .hb-avatar.av1 { background: #39a9f5; }
-  .hb-avatar.av2 { background: #ff9a3d; }
-  .hb-avatar.av3 { background: #0a4e8a; }
-  .hb-pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(8,43,80,.35); }
-  .hb-pin.pin-blue { background: #0878d1; }
-  .hb-pin.pin-orange { background: #ff6b0a; }
-  .hb-pin.pin-navy { background: #103b65; }
+  .cg-line.w82 { width: 82%; }
+  .cg-line.w80 { width: 80%; }
+  .cg-line.w70 { width: 70%; }
+  .cg-line.w62 { width: 62%; }
+  .cg-line.w55 { width: 55%; }
+  .cg-line.w50 { width: 50%; }
+  .cg-lines { display: flex; flex-direction: column; gap: 7px; flex: 1 1 auto; min-width: 0; }
+
+  .cg-job { display: flex; flex-direction: column; gap: 10px; }
+  .cg-job-top { display: flex; align-items: center; gap: 9px; }
+  .cg-ico-lg {
+    flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #a5d8f5, #56b6ec);
+    color: #ffffff;
+  }
+  .cg-mini-row { display: flex; justify-content: space-between; gap: 5px; }
+  .cg-mini {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 33px; height: 33px;
+    border-radius: 10px;
+    background: #eef7fe;
+    color: #1d6fb8;
+  }
+
+  .cg-flags { padding: 11px; }
+  .cg-flag-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .cg-flag-grid img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(18, 58, 92, 0.12); }
+
+  .cg-globe {
+    padding: 8px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
+  .cg-globe svg { width: 100%; height: 100%; }
+
+  .cg-chart { display: flex; flex-direction: column; gap: 8px; }
+  .cg-chart-pill {
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #fff0dd;
+    color: #c2410c;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .cg-chart-bars {
+    position: relative;
+    display: flex; align-items: flex-end; gap: 6px;
+    height: 64px;
+  }
+  .cg-bar { flex: 1 1 0; border-radius: 4px 4px 2px 2px; }
+  .cg-bar.b1 { height: 34%; background: #bcd8f2; }
+  .cg-bar.b2 { height: 52%; background: #8fc3ee; }
+  .cg-bar.b3 { height: 44%; background: #56b6ec; }
+  .cg-bar.b4 { height: 78%; background: #2b8fd8; }
+  .cg-bar.b5 { height: 60%; background: #f07d18; }
+  .cg-chart-line {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    overflow: visible;
+  }
+  .cg-chart-line polyline {
+    fill: none;
+    stroke: #1d6fb8;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+  }
+
+  .cg-map { padding: 8px; overflow: visible; }
+  .cg-map svg { display: block; width: 100%; height: 100%; border-radius: 14px; }
+  .cg-pin {
+    position: absolute;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(18, 58, 92, 0.3);
+  }
+  .cg-pin.pin-blue { background: #1d6fb8; left: 24%; top: 38%; color: #1d6fb8; }
+  .cg-pin.pin-orange { background: #f07d18; left: 58%; top: 52%; color: #f07d18; }
+  .cg-pin.pin-violet { background: #7c6fe0; left: 78%; top: 30%; color: #7c6fe0; }
+  .cg-pin::after {
+    content: "";
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cg-pin::after { animation: ch-pinpulse 2.6s ease-out infinite; }
+    .cg-pin.pin-orange::after { animation-delay: -0.9s; }
+    .cg-pin.pin-violet::after { animation-delay: -1.8s; }
+  }
+  @keyframes ch-pinpulse {
+    0% { transform: scale(0.6); opacity: 0.75; }
+    70% { transform: scale(2.4); opacity: 0; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+
+  .cg-tick {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    background: #e7f6ec;
+    border-color: #ffffff;
+  }
+
+  .cg-avatar { display: flex; align-items: center; gap: 8px; }
+  .cg-people {
+    flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 13px;
+    background: #f0e8fb;
+    color: #7c6fe0;
+  }
+  .cg-avatar-copy { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-width: 0; }
+  .cg-avatars { display: inline-flex; flex: none; }
+  .cg-av { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #ffffff; margin-inline-start: -10px; }
+  .cg-av:first-child { margin-inline-start: 0; }
+  .cg-av.av1 { background: #56b6ec; }
+  .cg-av.av2 { background: #f2a23c; }
+  .cg-av.av3 { background: #8b7fe8; }
+
+  .cg-flagstrip { display: flex; gap: 6px; align-items: center; justify-content: center; padding: 9px; }
+  .cg-flagstrip img { width: 22px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(18, 58, 92, 0.12); }
+
+  .cg-donut { display: none; align-items: center; gap: 10px; }
+  .cg-donut-ring {
+    flex: none;
+    width: 62px; height: 62px;
+    border-radius: 50%;
+    background: conic-gradient(#2b8fd8 0 40%, #f07d18 40% 70%, #8b7fe8 70% 100%);
+    -webkit-mask: radial-gradient(circle, transparent 0 18px, #000 19px);
+    mask: radial-gradient(circle, transparent 0 18px, #000 19px);
+  }
+  .cg-donut-rows { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-width: 0; }
+  .cg-donut-row { display: flex; align-items: center; gap: 6px; }
+  .cg-donut-row .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .dot.d-blue { background: #2b8fd8; }
+  .dot.d-orange { background: #f07d18; }
+  .dot.d-violet { background: #8b7fe8; }
+  .cg-donut-row .cg-line { flex: 1 1 auto; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hp-glow { animation: hb-breathe 8s ease-in-out infinite alternate; }
-    .hb-card { animation: hb-float 7s ease-in-out infinite alternate; }
-    .hb-flags { animation-delay: -1.5s; }
-    .hb-chart { animation-delay: -3s; }
-    .hb-job { animation-delay: -2s; }
-    .hb-avatars { animation-delay: -4.5s; }
-    .hb-map { animation-delay: -0.8s; }
-    .hb-bar { animation: hb-bar 3.4s ease-in-out infinite alternate; }
-    .hb-bar.h2 { animation-delay: -0.7s; }
-    .hb-bar.h3 { animation-delay: -1.4s; }
-    .hb-bar.h4 { animation-delay: -2.1s; }
-    .hb-bar.h5 { animation-delay: -2.8s; }
-    .hb-pin::after {
-      content: ""; position: absolute; inset: -2px; border-radius: 50%;
-      border: 2px solid currentColor; color: #0878d1;
-      animation: hb-pinpulse 2.4s ease-out infinite;
-    }
-    .hb-pin.pin-orange::after { color: #ff6b0a; }
-    .hb-pin.pin-navy::after { color: #103b65; animation-delay: -1.2s; }
+    .cg { animation: ch-float 6.4s ease-in-out infinite alternate; }
+    .cg-job { animation-duration: 5.2s; }
+    .cg-flags { animation-duration: 4.8s; animation-delay: -1.1s; }
+    .cg-globe { animation-duration: 6.8s; animation-delay: -2.2s; }
+    .cg-chart { animation-duration: 7.6s; animation-delay: -0.7s; }
+    .cg-map { animation-duration: 6s; animation-delay: -3.1s; }
+    .cg-tick { animation-duration: 5.6s; animation-delay: -1.8s; }
+    .cg-avatar { animation-duration: 7s; animation-delay: -2.6s; }
+    .cg-flagstrip { animation-duration: 5s; animation-delay: -0.4s; }
+    .cg-donut { animation-duration: 6.2s; animation-delay: -4s; }
+    .cg-donut-ring { animation: ch-donut 14s linear infinite; }
+    .cg-chart-line polyline { animation: ch-draw 5s ease-in-out infinite alternate; }
+    .cg-flags { animation-name: ch-float, ch-swing; animation-duration: 4.8s, 5.6s; animation-timing-function: ease-in-out, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: alternate, alternate; }
   }
-  @keyframes hb-breathe {
-    from { opacity: 0.6; transform: scale(1); }
-    to { opacity: 1; transform: scale(1.05); }
+  @keyframes ch-float {
+    from { translate: 0 0; }
+    to { translate: 0 -10px; }
   }
-  @keyframes hb-float {
-    from { transform: translateY(0); }
-    to { transform: translateY(-9px); }
+  @keyframes ch-swing {
+    from { rotate: calc(var(--rot, 1.6deg) - 1.2deg); }
+    to { rotate: calc(var(--rot, 1.6deg) + 1.2deg); }
   }
-  @keyframes hb-bar {
-    from { transform: scaleY(0.72); }
-    to { transform: scaleY(1); }
-  }
-  @keyframes hb-pinpulse {
-    0% { transform: scale(0.6); opacity: 0.8; }
-    70% { transform: scale(2.3); opacity: 0; }
-    100% { transform: scale(2.3); opacity: 0; }
+  @keyframes ch-donut { to { rotate: 360deg; } }
+  @keyframes ch-draw {
+    from { stroke-dashoffset: 150; }
+    to { stroke-dashoffset: 0; }
   }
 
-  .hp-hero-inner {
-    position: relative; z-index: 1;
-    padding: 36px 16px 28px;
-    display: grid; grid-template-columns: 1fr; gap: 10px;
-    align-items: center;
-    text-align: center;
-  }
-  .hp-hero-copy { min-width: 0; }
-  .hp-bento { height: 250px; max-width: 520px; width: 100%; margin: 14px auto 0; }
-  @media (min-width: 1024px) {
-    .hp-hero-inner {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 24px;
-      text-align: start;
-      padding: 48px 16px 44px;
-    }
-    .hp-bento { height: 430px; max-width: none; margin: 0; }
-    .hp-hero .hp-lede { margin-inline: 0; }
-    .hp-hero .hp-search { margin-inline: 0; }
-    .hp-hero .hp-chips { justify-content: flex-start; }
-    .hp-hero .hp-strip { justify-content: flex-start; }
-  }
-  .hp-hero h1 {
-    margin: 0;
-    font-size: clamp(1.7rem, 6vw, 2.6rem);
-    line-height: 1.35;
-    letter-spacing: normal;
-    word-spacing: normal;
-    overflow-wrap: break-word;
-    font-weight: 800;
-    color: var(--d2-navy);
+  /* Phone positions (owner spec). */
+  .cg-job { left: 12px; top: 16px; width: 170px; --rot: -2.5deg; }
+  .cg-flags { right: 10px; top: 14px; width: 176px; --rot: 1.6deg; }
+  .cg-globe { left: 50%; top: 94px; width: 54px; height: 54px; margin-left: -27px; }
+  .cg-chart { left: 12px; top: 512px; width: 180px; --rot: -1.4deg; }
+  .cg-map { right: 10px; top: 492px; width: 174px; height: 126px; --rot: 1.4deg; }
+  .cg-tick { left: 50%; top: 556px; width: 44px; height: 44px; margin-left: -22px; }
+  .cg-avatar { left: 12px; bottom: 16px; width: 226px; --rot: -1deg; }
+  .cg-flagstrip { right: 10px; bottom: 22px; width: 134px; --rot: 1.2deg; }
+
+  .ch-hero h1 {
+    margin: 28px 0 0;
+    font-size: 23px;
+    line-height: 1.26;
+    font-weight: 700;
+    color: #123a5c;
     text-wrap: balance;
   }
-  /* Bengali glyphs are tall; a tighter line box makes adjacent lines (and
-     the words "সম্পূর্ণ ফ্রি" / "টাকা নিই না") look merged on small phones. */
-  :global(html[lang="bn"]) .hp-hero h1 {
-    line-height: 1.6;
-    word-spacing: 0.04em;
+  .ch-hero-note {
+    margin: 10px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #43586c;
   }
-  :global(html[lang="ur"]) .hp-hero h1 {
-    line-height: 1.9;
+  .ch-hero-note .ch-highlight {
+    padding: 0 4px;
+    border-radius: 6px;
+    background: #ffe1b8;
+    color: #152a42;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
-  :global([data-theme="dark"]) .hp-hero h1 { color: #f2f8ff; }
-  .hp-lede { margin: 14px auto 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.7; color: var(--muted-strong); }
+  .ch-hero-note span { font-weight: 600; color: #43586c; }
 
-  /* One-line search on every screen. */
-  .hp-search {
-    display: flex; gap: 8px;
-    margin: 22px auto 0;
-    max-width: 680px;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    padding: 6px;
-    box-shadow: var(--shadow-sm);
+  .ch-search {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 16px 0 0;
+    padding: 5px;
+    background: #ffffff;
+    border: 2.5px solid #bcd8f2;
+    border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(29, 111, 184, 0.18);
   }
-  .hp-search input {
-    flex: 1 1 auto; min-width: 0;
-    min-height: 48px;
-    border: 0; background: transparent;
-    padding: 8px 14px;
-    font: inherit; font-size: 1.05rem; color: var(--text);
+  .ch-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 9px;
+    border: 0;
+    background: transparent;
+    color: #152a42;
+    font-size: 15.5px;
   }
-  .hp-search input:focus { outline: none; }
-  .hp-search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .hp-search-btn {
+  .ch-search input::placeholder { color: #7b8ea3; }
+  .ch-search input:focus { outline: none; }
+  .ch-search:focus-within { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .ch-mic {
     flex: none;
-    min-height: 48px; min-width: 92px;
-    padding: 0 22px;
-    border: 0; border-radius: 999px;
-    background: var(--spec-blue); color: #ffffff;
-    font: inherit; font-size: 1.05rem; font-weight: 800;
+    width: 42px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #e8f2fb;
+    color: #1d6fb8;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .ch-search-btn {
+    flex: none;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e86a17, #c2410c);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
     cursor: pointer;
   }
 
-  .hp-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 16px; }
-  .hp-chip { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 16px; background: var(--surface); }
-
-  .hp-strip {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-    margin: 18px auto 0;
-    font-size: 1.02rem; color: var(--text);
+  .ch-chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 12px;
   }
-  .hp-flags { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-  .hp-flags img { width: 26px; height: 19px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
-
-  .hp-section { margin-top: 34px; }
-  .hp-h2 { margin: 0 0 14px; font-size: clamp(1.35rem, 4vw, 1.8rem); color: var(--d2-navy); }
-  :global([data-theme="dark"]) .hp-h2 { color: #f2f8ff; }
-  .hp-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .hp-more { font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; }
-
-  .hp-path-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 768px) { .hp-path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-  .hp-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (min-width: 1024px) { .hp-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-  .hp-path-card,
-  .hp-feature-card {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
-    min-height: 120px;
-    padding: 20px 18px;
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--text);
+  .ch-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 6px 8px;
+    border: 2px solid #bcd8f2;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #123a5c;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
     text-decoration: none;
-    box-shadow: var(--shadow-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .hp-path-card strong,
-  .hp-feature-card strong { font-size: 1.12rem; line-height: 1.4; }
-  .hp-path-card span:last-child,
-  .hp-feature-card span:last-child { font-size: 0.98rem; line-height: 1.55; color: var(--muted-strong); }
-  .hp-card-emoji { font-size: 1.9rem; line-height: 1; }
-  /* Blue-family tones only (brand navy/blue; orange stays an accent). */
-  .is-green { border-top: 6px solid #0878d1; background: #f2f8fd; }
-  .is-blue { border-top: 6px solid #39a9f5; background: #f0f7fe; }
-  .is-orange { border-top: 6px solid #0a4e8a; background: #eef4fb; }
-  .is-purple { border-top: 6px solid #2563eb; background: #eff5ff; }
-  .is-teal { border-top: 6px solid #5db9f5; background: #f2faff; }
-  .is-pink { border-top: 6px solid #1d6fc4; background: #f1f8fd; }
+  .ch-chip:hover { background: #e8f2fb; color: #123a5c; }
 
-  .hp-updated { margin-top: 12px; }
-  .hp-trust { margin: 30px 0 8px; padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 0.98rem; line-height: 1.7; }
-  .hp-trust p { margin: 0 0 12px; }
+  .ch-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 11px;
+    border: 1.5px solid #bcd8f2;
+    border-radius: 999px;
+    background: #e8f2fb;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #123a5c;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .ch-stats-flags { display: inline-flex; gap: 3px; flex: none; }
+  .ch-stats-flags img { width: 22px; height: 15px; border-radius: 2px; object-fit: cover; }
+  .ch-stats-text { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .ch-stats-text strong { color: #92400e; font-weight: 700; }
+
+  /* ---------------------------------------------------- path cards */
+  .ch-paths-block { position: relative; z-index: 3; padding: 0 16px; margin-top: 120px; }
+  .ch-paths-block h2 { margin: 0 2px 10px; font-size: 21px; font-weight: 700; color: #123a5c; }
+  .ch-path-cards { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .ch-path-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 9px 14px;
+    border-radius: 16px;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 12px 24px rgba(18, 58, 92, 0.28);
+  }
+  .ch-path-card.is-jobs { background: linear-gradient(135deg, #2b8fd8, #123a5c); }
+  .ch-path-card.is-study { background: linear-gradient(135deg, #5b7fe0, #33459e); }
+  .ch-path-card.is-rules { background: linear-gradient(135deg, #e86a17, #9a3412); }
+  .ch-path-ico {
+    flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 19px;
+    line-height: 1;
+  }
+  .ch-path-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .ch-path-copy strong { font-size: 17.3px; font-weight: 700; line-height: 1.25; }
+  .ch-path-copy span { font-size: 14.4px; line-height: 1.35; opacity: 0.95; }
+
+  /* ------------------------------------------------------- features */
+  .ch-features { padding: 16px 16px 4px; }
+  .ch-features h2 { margin: 0; font-size: 21px; font-weight: 700; color: #123a5c; }
+  .ch-features-sub { margin: 4px 0 12px; font-weight: 600; color: #43586c; font-size: 15px; }
+  .ch-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ch-feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    min-height: 118px;
+    padding: 14px;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    color: #152a42;
+    text-decoration: none;
+  }
+  .ch-feature-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 21px;
+    line-height: 1;
+  }
+  .ch-feature-card strong { font-size: 17.3px; font-weight: 700; line-height: 1.25; color: #123a5c; }
+  .ch-feature-sub { font-weight: 600; font-size: 13px; color: #43586c; }
+  .ch-feature-card > span:last-child { font-size: 14.9px; line-height: 1.4; color: #33475e; overflow-wrap: anywhere; }
+  .ch-feature-card.is-scholar { background: #e3f0fd; border-color: #a9cdf3; }
+  .ch-feature-card.is-match { background: #e6e9fb; border-color: #b6bdf0; }
+  .ch-feature-card.is-alert { background: #fff0dd; border-color: #f5c48a; }
+  .ch-feature-card.is-guide { background: #f0e8fb; border-color: #cdb4ee; }
+  .ch-feature-card.is-country { background: #e0f4f7; border-color: #9fd3de; }
+  .ch-feature-card.is-community { background: #fdeaf2; border-color: #f3b8d2; }
+  .ch-feature-card:hover { filter: brightness(0.98); }
+
+  /* --------------------------------------------------------- latest */
+  .ch-latest { padding: 22px 16px 4px; }
+  .ch-latest h2 { margin: 0 0 12px; font-size: 21px; font-weight: 700; color: #123a5c; }
+  .ch-latest-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .ch-latest-more { display: flex; justify-content: center; margin: 18px 0 6px; }
+  .ch-view-all {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px;
+    padding: 12px 28px;
+    border: 2px solid #1d6fb8;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #123a5c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ch-view-all:hover { background: #e8f2fb; color: #123a5c; }
+
+  /* ---------------------------------------------------------- trust */
+  .ch-trust {
+    margin: 22px 16px 8px;
+    padding: 11px 16px;
+    border: 1.5px solid #dbe6f0;
+    border-radius: 14px;
+    background: #ffffff;
+    font-weight: 600;
+    color: #43586c;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .ch-trust p { margin: 0 0 8px; }
+  .ch-source-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ch-source-pills span {
+    display: inline-flex; align-items: center;
+    padding: 3px 11px;
+    border: 1.5px solid #bcd8f2;
+    border-radius: 999px;
+    background: #e8f2fb;
+    color: #123a5c;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ------------------------------------------------------- laptop */
+  @media (min-width: 1024px) {
+    .ch-hero-stage { min-height: 660px; padding: 48px 36px 110px; }
+    .ch-hero h1 { margin-top: 0; max-width: 580px; font-size: 40px; line-height: 1.26; }
+    .ch-hero-copy { max-width: 580px; }
+    .ch-hero-note { font-size: 16.5px; }
+    .ch-search { max-width: 700px; margin-inline: 0; }
+    .ch-search input { font-size: 16px; }
+    .ch-chips { max-width: 700px; }
+    .ch-chip { font-size: 15px; }
+    .ch-paths-block { padding: 0 28px; margin-top: 96px; }
+    .ch-path-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ch-features { padding: 20px 28px 4px; }
+    .ch-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ch-latest { padding: 26px 28px 4px; }
+    .ch-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ch-trust { margin: 26px 28px 8px; }
+    .ch-aura-blue { width: 360px; height: 360px; top: -90px; right: 0; }
+    .ch-aura-amber { top: 300px; right: 30%; }
+    .ch-aura-violet { bottom: -40px; right: 24%; }
+    .ch-aura-sky { top: 260px; left: 22%; }
+
+    .cg-job { right: 198px; top: 32px; left: auto; width: 240px; --rot: -1.8deg; padding: 15px; }
+    .cg-flags { right: 20px; top: 62px; width: 252px; --rot: 1.4deg; padding: 14px; }
+    .cg-globe { right: 364px; top: 150px; left: auto; width: 68px; height: 68px; margin-left: 0; }
+    .cg-chart { right: 34px; top: 192px; left: auto; width: 320px; --rot: 1.2deg; }
+    .cg-tick { right: 342px; top: 356px; left: auto; width: 54px; height: 54px; margin-left: 0; }
+    .cg-map { right: 22px; top: 400px; left: auto; width: 304px; height: 190px; --rot: -1.2deg; }
+    .cg-avatar { right: 22px; bottom: 16px; left: auto; width: 334px; --rot: 1deg; }
+    .cg-flagstrip { display: none; }
+    .cg-donut { display: flex; right: 376px; bottom: 14px; width: 236px; --rot: -1.4deg; }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1179px) {
+    .cg-job { right: 120px; width: 210px; }
+    .cg-flags { width: 210px; }
+    .cg-globe { right: 260px; }
+    .cg-chart { width: 250px; }
+    .cg-map { width: 240px; top: 430px; }
+    .cg-tick { right: 270px; top: 370px; }
+    .cg-avatar { width: 280px; }
+    .cg-donut { display: none; }
+    .ch-hero h1 { font-size: 34px; }
+  }
+  @media (min-width: 1180px) and (max-width: 1279px) {
+    .cg-donut { right: 300px; width: 210px; }
+  }
+
+  @media (max-width: 420px) {
+    .ch-search-btn { padding: 10px 11px; font-size: 14px; }
+    .ch-chip { font-size: 13px; padding-inline: 5px; }
+  }
 </style>
+
+<script>
+  // Voice search where the browser supports it; otherwise the mic simply
+  // focuses the search field (never a fake listening state).
+  const mic = document.querySelector<HTMLButtonElement>('[data-mic]');
+  const input = document.getElementById('hero-q') as HTMLInputElement | null;
+  mic?.addEventListener('click', () => {
+    const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
+    const Rec = (w.SpeechRecognition ?? w.webkitSpeechRecognition) as
+      | (new () => {
+          lang: string;
+          interimResults: boolean;
+          maxAlternatives: number;
+          start(): void;
+          onresult: ((e: { results: unknown }) => void) | null;
+          onerror: (() => void) | null;
+        })
+      | undefined;
+    if (!Rec || !input) {
+      input?.focus();
+      return;
+    }
+    try {
+      const rec = new Rec();
+      rec.lang = document.documentElement.lang === 'bn' ? 'bn-BD' : 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onerror = () => {};
+      rec.onresult = (e) => {
+        const results = e.results as ArrayLike<ArrayLike<{ transcript: string }>>;
+        const text = results?.[0]?.[0]?.transcript?.trim() ?? '';
+        if (text) input.value = text;
+      };
+      rec.start();
+    } catch {
+      input.focus();
+    }
+  });
+</script>

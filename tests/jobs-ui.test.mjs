@@ -37,8 +37,8 @@ test('the filter panel offers exactly the three approved filter groups (as pills
   assert.match(FILTERS, /jf-pill/, 'filters render as pills');
   assert.match(FILTERS, /countryCounts\[c\.id\]/, 'country pills carry real job counts');
   assert.match(FILTERS, /data-country-search/, 'the country list is searchable');
-  assert.match(FILTERS, /data-voice-search/, 'voice search control is present (shown only where supported)');
-  assert.match(FILTERS, /data-suggest/, 'misspelling suggestion slot is present');
+  assert.match(INDEX, /data-voice-search/, 'voice search control is present (shown only where supported)');
+  assert.match(INDEX, /data-suggest/, 'misspelling suggestion slot is present');
   for (const id of [
     'f-region',
     'f-type',
@@ -65,8 +65,8 @@ test('the filter panel offers exactly the three approved filter groups (as pills
     'a removed filter input name came back',
   );
   // The keyword box and both actions survive ("সব মুছুন" stays visible).
-  assert.match(FILTERS, /id="f-q"/);
-  assert.match(FILTERS, /type="submit"/);
+  assert.match(INDEX, /id="f-q"/);
+  assert.match(INDEX, /type="submit"/);
   assert.match(FILTERS, /data-reset-filters/);
   assert.match(FILTERS, /jobs\.clearAllShort/);
 });

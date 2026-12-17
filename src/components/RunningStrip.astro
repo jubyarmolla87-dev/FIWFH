@@ -10,7 +10,8 @@ const text = t(lang, 'strip.text');
 </div>
 <style>
   .running-strip {
-    background: linear-gradient(90deg, #082b50 0%, #0a4e8a 60%, #0878d1 100%);
+    background: linear-gradient(90deg, #0d2c47 0%, #1d6fb8 100%);
+    border-bottom: 2.5px solid #ffb020;
     color: #ffffff;
     overflow: hidden;
     max-width: 100vw;
@@ -29,7 +30,7 @@ const text = t(lang, 'strip.text');
      One single line of text — never a pre-filled repeating strip. */
   @media (prefers-reduced-motion: no-preference) {
     .running-strip-item {
-      animation: fiwfh-strip-move 28s linear infinite;
+      animation: fiwfh-strip-move 26s linear infinite;
     }
     @keyframes fiwfh-strip-move {
       from { transform: translateX(100vw); }

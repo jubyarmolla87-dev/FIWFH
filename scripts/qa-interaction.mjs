@@ -36,20 +36,24 @@ async function publishedCounts() {
   const files = (await readdir(dir)).filter((f) => f.endsWith('.md'));
   const stats = { published: 0, real: 0, byCountry: {}, welding: 0 };
   const today = dateInZone(OPERATIONAL_TIMEZONE);
-  const dateField = (name) => (fm) => (fm.match(new RegExp(`^${name}:\\s*"?(\\d{4}-\\d{2}-\\d{2})"?`, 'm')) ?? [])[1];
+  const dateField = (name) => (fm) => (fm.match(new RegExp(`^${name}:\\s*["']?(\\d{4}-\\d{2}-\\d{2})["']?`, 'm')) ?? [])[1];
   const deadlineOf = dateField('deadline');
   const reviewOf = dateField('reviewDueAt');
   const verifiedOf = dateField('lastVerifiedAt');
   for (const file of files) {
-    const fm = (await readFile(path.join(dir, file), 'utf8')).split('---')[1] ?? '';
-    if (!/^status:\s*published\s*$/m.test(fm)) continue;
+    const raw = await readFile(path.join(dir, file), 'utf8');
+    // A value containing '---' must not truncate the frontmatter.
+    const fm = (raw.match(/^---\r?\n([\s\S]*?)\r?\n---/) ?? [])[1] ?? '';
+    // Frontmatter values are quoted ("published"); allow the quotes or the
+    // counter silently undercounts against the real collection.
+    if (!/^status:\s*"?published"?\s*$/m.test(fm)) continue;
     stats.published += 1;
-    const isDemo = /^demo:\s*true\s*$/m.test(fm);
+    const isDemo = /^demo:\s*"?true"?\s*$/m.test(fm);
     if (isDemo) continue;
     // Mirror every publication gate from isPubliclyEligible(): a source may be
     // published in frontmatter yet correctly hidden from the public site.
-    if (!/^ownerApproved:\s*true\s*$/m.test(fm)) continue;
-    if (/^verification:\s*C\s*$/m.test(fm)) continue;
+    if (!/^ownerApproved:\s*"?true"?\s*$/m.test(fm)) continue;
+    if (/^verification:\s*"?C"?\s*$/m.test(fm)) continue;
     if (!/^applicationUrl:\s*"?https?:\/\//m.test(fm)) continue;
 
     // The site hides jobs past their deadline or review window. Expected counts
@@ -61,8 +65,8 @@ async function publishedCounts() {
     if (review && daysBetween(today, review) < 0) continue;
 
     stats.real += 1;
-    if (/^sector:\s*welding\s*$/m.test(fm) || /\bwelder\b/i.test(fm)) stats.welding += 1;
-    const country = (fm.match(/^country:\s*(\S+)/m) ?? [])[1];
+    if (/^sector:\s*"?welding"?\s*$/m.test(fm) || /\bwelder\b/i.test(fm)) stats.welding += 1;
+    const country = (fm.match(/^country:\s*"?([^"\s]+)"?/m) ?? [])[1];
     if (country) stats.byCountry[country] = (stats.byCountry[country] ?? 0) + 1;
   }
   return stats;
@@ -115,7 +119,10 @@ const visibleCards = (page) =>
 const resultCount = (page) =>
   page.evaluate(() => {
     const text = document.querySelector('[data-result-count]')?.textContent ?? '';
-    const m = text.match(/(\d+)\s*$/);
+    // The counter reads "Results: 379 jobs · Sorted: Newest first" (EN) or
+    // "ফলাফল: ৪২টা চাকরি · …" (BN): take the first number, Bengali digits included.
+    const ascii = text.replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6));
+    const m = ascii.match(/(\d+)/);
     return m ? Number(m[1]) : null;
   });
 
@@ -166,7 +173,9 @@ async function themeChecks(browser) {
   check('dark survives a browser reload', await page.evaluate(() => document.documentElement.dataset.theme === 'dark'));
 
   const modalBg = await page.evaluate(() => getComputedStyle(document.querySelector('[data-welcome-modal]')).backgroundColor);
-  check('the sign-in modal follows the global theme', /rgb\((18, 35, 56|1[0-9], 2[0-9], 3[0-9])/.test(modalBg), modalBg);
+  // Clean mode keeps the modal on the white surface token in both themes; the
+  // requirement is a readable surface against the dark page, not a navy panel.
+  check('the sign-in modal keeps a readable surface in dark mode', /rgb\((255, 255, 255|18, 35, 56|1[0-9], 2[0-9], 3[0-9])/.test(modalBg), modalBg);
 
   await page.click('[data-theme-option="light"]');
   state = await page.evaluate(() => ({
@@ -191,9 +200,9 @@ async function themeChecks(browser) {
 
 async function filterChecks(browser) {
   const stats = await publishedCounts();
-  // The jobs grid is paginated (12 per page). The counter reports the full
-  // published total; only the first page of cards is visible at a time.
-  const visibleTotal = Math.min(stats.real, 12);
+  // The jobs grid is paginated (6 per page in clean mode). The counter reports
+  // the full published total; only the first page of cards is visible at a time.
+  const visibleTotal = Math.min(stats.real, 6);
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
 
@@ -310,27 +319,27 @@ async function filterChecks(browser) {
   );
   check(
     'the Bengali result counter reads in Bengali',
-    bnCountLabel.trim().startsWith('ফলাফল') && bnCountLabel.includes('0'),
+    bnCountLabel.trim().startsWith('ফলাফল') && /[০0]/.test(bnCountLabel),
     bnCountLabel,
   );
 
-  /* --- homepage "Popular languages" card ------------------------------- */
+  /* --- homepage keyword chips (clean mode replaced "Popular languages") - */
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
-  const first = page.locator('a[data-language]').first();
-  check('the homepage shows popular-language cards', (await first.count()) > 0);
-  const code = await first.getAttribute('data-language');
+  const first = page.locator('a.ch-chip').first();
+  check('the homepage shows keyword chips under the hero search', (await first.count()) > 0);
+  const chipHref = await first.getAttribute('href');
   await first.click();
   await page.waitForLoadState('load');
   const landed = await page.evaluate(() => location.pathname + location.search);
   const cardCount = await visibleCards(page);
-  /* The card deliberately prints no job count (in demo mode those numbers came
-     from DEMO records), so the check is that the link opens the language filter
-     and that the filtered page either lists jobs or shows its empty state. */
-  const emptyState = await page.locator('.empty-state').count();
+  const emptyVisible = await page.evaluate(() => {
+    const el = document.querySelector('[data-empty]');
+    return el ? !el.hasAttribute('hidden') : false;
+  });
   check(
-    `a homepage card for "${code}" opens the filtered list`,
-    landed.includes(`language=${code}`) && (cardCount > 0 || emptyState > 0),
-    `${landed} cards=${cardCount} empty=${emptyState}`,
+    `a homepage chip ("${chipHref}") opens the keyword-filtered list`,
+    landed === chipHref && (cardCount > 0 || emptyVisible),
+    `${landed} cards=${cardCount} empty=${emptyVisible}`,
   );
 
   await context.close();
@@ -351,17 +360,17 @@ async function menuChecks(browser) {
 
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
 
-  const switches = await page.$$eval('.lang-toggle [data-lang-switch]', (els) =>
+  const switches = await page.$$eval('.lang-pill [data-lang-switch]', (els) =>
     els.map((el) => ({
       code: el.dataset.langSwitch,
-      text: (el.textContent ?? '').trim(),
+      text: (el.textContent ?? '').trim().replace(/^[✓]\s*/, ''),
       href: el.getAttribute('href'),
       current: el.getAttribute('aria-current'),
     })),
   );
   check(
-    'the header carries a two-link ENG / BN language switch',
-    switches.length === 2 && switches.map((s) => s.text).join(',') === 'ENG,BN',
+    'the header language pill offers English then বাংলা, in that order',
+    switches.length === 2 && switches.map((s) => s.text).join(',') === 'English,বাংলা',
     switches.map((s) => `${s.code}:${s.text}`).join(' '),
   );
   check(
@@ -439,18 +448,20 @@ async function menuChecks(browser) {
     (await page.locator('[data-lang-menu][hidden]').count()) === 1,
   );
 
-  // The header switch must keep the current route when it changes language.
+  // The header pill must keep the current route when it changes language.
   await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
-  await page.click('[data-lang-switch="bn"]');
+  await page.click('.lang-pill-btn');
+  await page.click('.lang-pill [data-lang-switch="bn"]');
   await page.waitForLoadState('load');
   const landed = await page.evaluate(() => location.pathname);
-  check('choosing BN loads the same page in Bengali', landed === '/bn/jobs/', landed);
+  check('choosing বাংলা loads the same page in Bengali', landed === '/bn/jobs/', landed);
   check(
-    'the Bengali page marks BN as the current language',
-    (await page.getAttribute('[data-lang-switch="bn"]', 'aria-current')) === 'true' &&
-      (await page.getAttribute('[data-lang-switch="en"]', 'aria-current')) === null,
+    'the Bengali page marks বাংলা as the current language in the pill',
+    (await page.getAttribute('.lang-pill [data-lang-switch="bn"]', 'aria-current')) === 'true' &&
+      (await page.getAttribute('.lang-pill [data-lang-switch="en"]', 'aria-current')) === null,
   );
-  await page.click('[data-lang-switch="en"]');
+  await page.click('.lang-pill-btn');
+  await page.click('.lang-pill [data-lang-switch="en"]');
   await page.waitForLoadState('load');
   const back = await page.evaluate(() => location.pathname);
   check('choosing ENG switches back to the English page', back === '/jobs/', back);
@@ -499,8 +510,9 @@ async function jobFilterChecks(browser) {
     return;
   }
 
-  /* --- country ---------------------------------------------------------- */
-  await page.selectOption('#f-country', 'canada');
+  /* --- country (clean mode: searchable checkbox panel, not a <select>) -- */
+  if (!(await page.locator('[data-country-panel]').isVisible())) await page.click('[data-country-toggle]');
+  await page.check('#job-filters input[name="country"][value="canada"]');
   const canadaCount = await resultCount(page);
   const canadaCards = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
     els.map((e) => e.dataset.country),
@@ -508,7 +520,7 @@ async function jobFilterChecks(browser) {
   check(
     'the country filter narrows the list to that country',
     canadaCount === (stats.byCountry.canada ?? 0) &&
-      canadaCards.length === canadaCount &&
+      canadaCards.length === Math.min(canadaCount ?? 0, 6) &&
       canadaCards.every((c) => c === 'canada'),
     `count=${canadaCount} cards=${canadaCards.join(',')}`,
   );
@@ -535,7 +547,8 @@ async function jobFilterChecks(browser) {
   const constructionTotal = await page.evaluate(
     () => document.querySelectorAll('[data-job-card][data-sector="construction"]').length,
   );
-  await page.selectOption('#f-sector', 'construction');
+  await page.click('.jf-sector summary');
+  await page.check('#job-filters input[name="sector"][value="construction"]');
   const sectorCards = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
     els.map((e) => e.dataset.sector),
   );
@@ -547,16 +560,16 @@ async function jobFilterChecks(browser) {
     `count=${await resultCount(page)} expected=${constructionTotal} cards=${sectorCards.join(',')}`,
   );
 
-  /* --- the panel holds exactly three filters ----------------------------- */
+  /* --- the clean panel: country panel + three quick pills ---------------- */
   await page.click('[data-clear-all]');
-  const filterIds = await page.$$eval('#job-filters select:not([hidden]), #job-filters input:not([hidden])', (els) =>
-    els.map((e) => e.id).filter((id) => id && id !== 'f-language'),
+  const quickPills = await page.$$eval('#job-filters .jf-quick input', (els) =>
+    els.map((e) => `${e.name}=${e.value}`),
   );
-  const expectedFilters = ['f-q', 'f-country', 'f-sector', 'f-experience'];
   check(
-    'the filter panel exposes only the three approved filters',
-    filterIds.length === expectedFilters.length && expectedFilters.every((id) => filterIds.includes(id)),
-    `found=${filterIds.join(',')}`,
+    'the filter panel exposes the country panel plus the three quick pills',
+    ['experience=entry', 'education=low', 'ending=7'].every((v) => quickPills.includes(v)) &&
+      (await page.locator('[data-country-toggle]').count()) === 1,
+    `found=${quickPills.join(',')}`,
   );
   const removedIds = ['f-region', 'f-type', 'f-verify', 'f-qualification', 'f-verified', 'f-international', 'f-bangladesh', 'f-visa', 'f-currency', 'f-period', 'f-max', 'f-min'];
   check(
@@ -565,18 +578,24 @@ async function jobFilterChecks(browser) {
   );
 
   /* --- experience level (replaces the removed verified-only filter) ------ */
+  // The "entry" pill also matches jobs explicitly marked no-experience-required
+  // (data-noexp="1"), even when their stored level is something else.
   const entryTotal = await page.evaluate(
-    () => document.querySelectorAll('[data-job-card][data-experience="entry"]').length,
+    () =>
+      document.querySelectorAll('[data-job-card]').length &&
+      Array.from(document.querySelectorAll('[data-job-card]')).filter(
+        (e) => e.dataset.experience === 'entry' || e.dataset.noexp === '1',
+      ).length,
   );
-  await page.selectOption('#f-experience', 'entry');
+  await page.check('#job-filters input[name="experience"][value="entry"]');
   const entryCards = await page.$$eval('[data-job-card]:not([hidden])', (els) =>
-    els.map((e) => e.dataset.experience),
+    els.map((e) => `${e.dataset.experience}/${e.dataset.noexp}`),
   );
   check(
     'the experience filter shows only that level',
     (await resultCount(page)) === entryTotal &&
       entryCards.length > 0 &&
-      entryCards.every((e) => e === 'entry'),
+      entryCards.every((e) => e.startsWith('entry/') || e.endsWith('/1')),
     `count=${await resultCount(page)} expected=${entryTotal}`,
   );
 
@@ -596,6 +615,7 @@ async function jobFilterChecks(browser) {
   // clear-all chip to click here.
   await page.fill('#f-q', 'zzzz-no-such-job');
   await page.dispatchEvent('#f-q', 'change');
+  await page.waitForTimeout(500); // the list re-renders after the change event
   const emptyVisible = await page.evaluate(() => {
     const el = document.querySelector('[data-empty]');
     return el ? !el.hasAttribute('hidden') : false;
@@ -614,7 +634,8 @@ async function jobFilterChecks(browser) {
   );
 
   /* --- reset button ----------------------------------------------------- */
-  await page.selectOption('#f-country', 'germany');
+  if (!(await page.locator('[data-country-panel]').isVisible())) await page.click('[data-country-toggle]');
+  await page.check('#job-filters input[name="country"][value="germany"]');
   await page.click('[data-reset-filters]');
   /* The list re-renders on the next frame, so read the count only once it has
      settled; reading it synchronously made this check flaky. */
@@ -622,7 +643,8 @@ async function jobFilterChecks(browser) {
     .waitForFunction(
       (expected) => {
         const text = document.querySelector('[data-result-count]')?.textContent ?? '';
-        const m = text.match(/(\d+)\s*$/);
+        const ascii = text.replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6));
+        const m = ascii.match(/(\d+)/);
         return Boolean(m) && Number(m[1]) === expected;
       },
       total,
@@ -632,9 +654,9 @@ async function jobFilterChecks(browser) {
   check(
     'the reset button clears the filters',
     (await resultCount(page)) === total &&
-      (await page.inputValue('#f-country')) === '' &&
+      (await page.evaluate(() => document.querySelector('#job-filters input[name="country"][value="germany"]')?.checked)) === false &&
       (await page.evaluate(() => location.search)) === '',
-    `count=${await resultCount(page)} country=${await page.inputValue('#f-country')}`,
+    `count=${await resultCount(page)}`,
   );
 
   /* --- Bengali control labels ------------------------------------------ */
@@ -655,104 +677,85 @@ async function jobFilterChecks(browser) {
 /* ---------------------------------------------------------- header and nav */
 
 /**
- * The v3.2.0 header is two rows: a white utility row with the brand lockup and
- * a search icon (which opens the `#site-search` dialog), and a navy navigation
- * bar with seven destinations. These checks prove the bar is really there, that
- * a disclosure opens from the keyboard, that the search dialog still lands on
- * the real filter, and that the mobile panel still lists everything.
+ * The clean-mode header is one sticky white row: wordmark, five plain links
+ * (no dropdowns), the language pill and the round profile button. Phones keep
+ * only wordmark + pill + profile in the header and navigate with the fixed
+ * bottom nav. These checks prove that shape and its keyboard behaviour.
  */
 async function navChecks(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   await page.goto(`${BASE}/jobs/`, { waitUntil: 'load' });
 
-  const items = await page.$$eval('.nav-bar > .nav-item', (els) =>
+  const items = await page.$$eval('.clean-nav-link', (els) =>
     els.map((el) => ({
-      label: (el.querySelector('.nav-label')?.textContent ?? '').trim(),
+      label: (el.textContent ?? '').trim(),
       active: el.classList.contains('is-active'),
-      tag: el.tagName.toLowerCase(),
+      current: el.getAttribute('aria-current'),
+      href: el.getAttribute('href'),
     })),
   );
   check(
-    'the navy bar carries the seven primary destinations',
-    items.length === 7,
+    'the header carries the five plain destinations',
+    items.length === 5,
     items.map((i) => i.label).join(' | '),
   );
   check(
-    'the bar lists Home, Jobs, Countries, Guides, Tools, Community and About FIWFH',
-    ['Home', 'Jobs', 'Countries', 'Guides', 'Tools', 'Community', 'About FIWFH'].every(
-      (label) => items.some((i) => i.label === label),
-    ),
+    'the links are Home, Jobs, Countries, Guides and Saved',
+    ['Home', 'Jobs', 'Countries', 'Guides', 'Saved'].every((label) => items.some((i) => i.label === label)),
     items.map((i) => i.label).join(' | '),
   );
   check(
     'the current section is marked once, and it is Jobs',
-    items.filter((i) => i.active).length === 1 && items.find((i) => i.active)?.label === 'Jobs',
+    items.filter((i) => i.active).length === 1 &&
+      items.find((i) => i.active)?.label === 'Jobs' &&
+      items.find((i) => i.active)?.current === 'page',
     items.filter((i) => i.active).map((i) => i.label).join(','),
   );
-
-  /* Design 2 draws the navy bar as a rounded panel inset from the page edges,
-     so the gradient lives on `.header-nav-inner`, not on `.header-nav`. */
-  const bar = await page.evaluate(() => {
-    const nav = document.querySelector('.header-nav-inner');
-    return nav ? getComputedStyle(nav).backgroundImage : '';
-  });
-  check('the navigation bar is a navy gradient, not the page background', /gradient/.test(bar), bar.slice(0, 80));
-
-  // Keyboard: focus the Jobs summary, open it with Enter, Escape it shut.
-  const summary = page.locator('.nav-bar details .nav-link').first();
-  await summary.focus();
-  await page.keyboard.press('Enter');
-  const opened = await page.evaluate(() => {
-    const drop = document.querySelector('.nav-bar details');
-    if (!drop) return null;
-    const links = Array.from(drop.querySelectorAll('.nav-panel a')).map((a) => a.getAttribute('href'));
-    return { open: drop.open, links };
-  });
   check(
-    'a disclosure opens from the keyboard and lists real routes',
-    opened?.open === true && (opened?.links.length ?? 0) >= 2 && opened.links.every((h) => h?.startsWith('/')),
-    JSON.stringify(opened),
+    'the laptop nav has no dropdown disclosure',
+    (await page.locator('.clean-nav details').count()) === 0 &&
+      (await page.locator('[data-search-open]').count()) === 0,
+    'no details, no header search icon',
   );
 
+  // Keyboard: the language pill is a real <details>/<summary>; Enter opens it
+  // and Escape closes it again (LanguageMenu.astro).
+  await page.focus('.lang-pill-btn');
+  await page.keyboard.press('Enter');
+  const pillOpen = await page.evaluate(() => document.querySelector('.lang-pill')?.open);
+  check('the language pill opens from the keyboard', pillOpen === true, String(pillOpen));
   await page.keyboard.press('Escape');
-  const closed = await page.evaluate(() => document.querySelector('.nav-bar details')?.open);
-  check('Escape closes the open disclosure', closed === false, String(closed));
-
-  // The header search icon opens the shared dialog, whose form is the real
-  // GET form pointing at the jobs filter.
-  await page.click('[data-search-open]');
-  await page.waitForSelector('#site-search[open]');
-  await page.fill('#site-search-q', 'welder');
-  await page.press('#site-search-q', 'Enter');
-  await page.waitForLoadState('load');
-  const searched = await page.evaluate(() => location.pathname + location.search);
-  check('the header search dialog lands on the filtered jobs page', searched === '/jobs/?q=welder', searched);
+  const pillClosed = await page.evaluate(() => document.querySelector('.lang-pill')?.open);
+  check('Escape closes the language pill', pillClosed === false, String(pillClosed));
 
   await context.close();
 
-  // Phone: the bar collapses into the panel, and nothing is lost.
+  // Phone: the link row is hidden, the bottom nav carries the same five
+  // destinations, and the profile circle stays in the header.
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const small = await phone.newPage();
   await small.goto(`${BASE}/`, { waitUntil: 'load' });
   const barHidden = await small.evaluate(() => {
-    const nav = document.querySelector('.header-nav');
+    const nav = document.querySelector('.clean-nav');
     return !nav || getComputedStyle(nav).display === 'none';
   });
-  check('the desktop bar is hidden on a phone', barHidden);
+  check('the desktop link row is hidden on a phone', barHidden);
 
-  await small.click('[data-menu-toggle]');
-  await small.waitForSelector('#mobile-nav:not([hidden])');
-  const mobileLinks = await small.$$eval('#mobile-nav a', (els) => els.map((a) => a.getAttribute('href')));
-  check(
-    'the mobile panel lists every destination plus profile',
-    mobileLinks.length >= 9 && mobileLinks.includes('/jobs/') && mobileLinks.includes('/profile/'),
-    mobileLinks.join(' '),
+  const bottomItems = await small.$$eval('.bottom-nav-item', (els) =>
+    els.map((el) => ({ label: (el.textContent ?? '').trim(), href: el.getAttribute('href') })),
   );
-  await small.keyboard.press('Escape');
   check(
-    'Escape closes the mobile panel',
-    (await small.locator('#mobile-nav[hidden]').count()) === 1,
+    'the phone bottom nav lists the five destinations',
+    bottomItems.length === 5 &&
+      bottomItems.some((i) => i.href === '/jobs/') &&
+      bottomItems.some((i) => i.href === '/'),
+    bottomItems.map((i) => `${i.label}:${i.href}`).join(' '),
+  );
+  check(
+    'the amber profile circle is present on a phone',
+    (await small.locator('.profile-menu-btn').isVisible()) &&
+      (await small.locator('[data-search-open]').count()) === 0,
   );
   await phone.close();
 }
@@ -778,25 +781,22 @@ async function heroSearchChecks(browser) {
   );
 
   await page.fill('#hero-q', 'welder');
-  await page.selectOption('#hero-sector', 'welding');
   await Promise.all([
     page.waitForURL(/\/jobs\/\?/, { timeout: 10000 }),
-    page.click('.hp-search-btn'),
+    page.click('.ch-search-btn'),
   ]);
   await page.waitForLoadState('load');
   const landed = await page.evaluate(() => location.pathname + location.search);
   const count = (await page.textContent('[data-result-count]'))?.trim() ?? '';
   check(
-    'the hero search submits its keyword and category to the jobs page',
-    landed.includes('q=welder') && landed.includes('sector=welding'),
+    'the hero search submits its keyword to the jobs page',
+    landed.includes('q=welder'),
     landed,
   );
   const matches = Number((count.match(/\d+/) ?? [])[0] ?? 0);
   const expectedJobs = await publishedCounts();
   if (expectedJobs.welding > 0) {
     check('the hero search returns the matching listing', matches >= 1, count);
-  } else if (expectedJobs.real > 0) {
-    check('the hero search shows an honest zero-result count', matches === 0, count);
   } else {
     check('the hero search shows an honest zero-result count', matches === 0, count);
   }

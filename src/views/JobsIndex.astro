@@ -1,26 +1,23 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t, countLabel } from '../i18n/ui';
+import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import { loadSite } from '../utils/content';
-import { JOBS_PAGE_SIZE } from '../utils/policy';
 import JobCard from '../components/JobCard.astro';
-import { buildJobEstimates } from '../utils/estimates';
+import { buildJobEstimates, cleanStatedText } from '../utils/estimates';
 import JobFilters from '../components/JobFilters.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { daysLeft } from '../utils/dates';
+import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 
 const { jobs } = await loadSite();
 const estimates = buildJobEstimates(jobs);
-/* A filter only offers values that at least one published job actually has,
-   so the UI never implies data we do not hold.
-   Only the experience list is still needed: country and sector come from their
-   registries; there is no salary filter any more. */
 const present = (values: (string | undefined)[]) =>
   [...new Set(values.filter(Boolean))] as string[];
 const experienceValues = present(jobs.map((j) => j.data.experienceLevel));
@@ -32,9 +29,26 @@ const countBy = (fn: (j: (typeof jobs)[number]) => string) => {
 const countryCounts = countBy((j) => j.data.country);
 const sectorCounts = countBy((j) => j.data.sector);
 const experienceCounts = countBy((j) => j.data.experienceLevel ?? '');
-const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
+// The "no experience needed" pill also matches jobs whose stated experience
+// text says so (JobCard's data-noexp rule); count exactly what filtering shows.
+const NOEXP_RE = /no experience|not required|experience not needed|fresh(er|s)?\b|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(লাগবে না|দরকার নেই)|নতুনদের জন্য/i;
+experienceCounts.entry = jobs.filter((j) =>
+  j.data.experienceLevel === 'entry' ||
+  NOEXP_RE.test(j.data.experience ? cleanStatedText(lang === 'en' ? j.data.experience.en : j.data.experience.bn) : ''),
+).length;
+const educationCounts = {
+  low: jobs.filter((j) => ['none', 'secondary'].includes(j.data.qualificationLevel ?? '')).length,
+};
+const endingCounts = {
+  week: jobs.filter((j) => {
+    if (!j.data.deadline) return false;
+    const left = daysLeft(j.data.deadline, j.data.deadlineTimezone || OPERATIONAL_TIMEZONE);
+    return left !== null && left >= 0 && left <= 7;
+  }).length,
+};
+const title = L('বিদেশের চাকরি', 'Jobs abroad');
+const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
 ---
-
 <MainLayout
   lang={lang}
   path="jobs"
@@ -45,97 +59,264 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       : 'দেশ, পেশা ও অভিজ্ঞতার স্তর অনুযায়ী যাচাইকৃত বিদেশের চাকরি খুঁজুন।'
   }
 >
-  <div class="container">
-    <Breadcrumbs
-      items={[
-        { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },
-        { label: title },
-      ]}
-    />
-
-    <div class="page-head">
-      <span class="section-kicker">{lang === 'en' ? 'Job directory' : 'চাকরির তালিকা'}</span>
-      <h1>{title}</h1>
-      <p class="page-lede">{t(lang, 'page.jobsIntro')}</p>
-      <div class="page-facts">
-        <span class="chip">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16v13H4z" stroke="currentColor" stroke-width="1.7" />
-            <path d="M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" />
-          </svg>
-          {countLabel(lang, jobs.length, 'job')}
-        </span>
-        <span class="chip">{t(lang, 'home.factFree')}</span>
-      </div>
+  <header class="jl-head">
+    <h1>{heroTitle}</h1>
+    <div class="jl-search" role="search">
+      <label class="visually-hidden" for="f-q" data-core="common.search">{t(lang, 'common.search')}</label>
+      <input
+        id="f-q"
+        name="q"
+        type="search"
+        form="job-filters"
+        placeholder={L('কাজ/দেশ লিখুন — বাংলা, English বা Banglish (driver, Malaysia)', 'Search jobs or countries — Bangla, English or Banglish (driver, Malaysia)')}
+        data-core-ph="common.searchPlaceholder"
+        autocomplete="off"
+      />
+      <button class="jl-mic" type="button" data-voice-search hidden aria-label={t(lang, 'jobs.voice')} data-core-aria="jobs.voice" title={t(lang, 'jobs.voice')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="9" y="2.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8" />
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button class="jl-search-btn" type="submit" form="job-filters" data-core="common.search">{t(lang, 'common.search')} 🔍</button>
     </div>
+    <p class="jl-suggest" data-suggest hidden>
+      <span>{t(lang, 'jobs.suggestPrefix')}</span>
+      <button class="jl-suggest-btn" type="button" data-suggest-word aria-label={t(lang, 'jobs.suggestPrefix')}>…</button>
+    </p>
+  </header>
 
-    <JobFilters lang={lang} experienceValues={experienceValues} countryCounts={countryCounts} sectorCounts={sectorCounts} experienceCounts={experienceCounts} />
+  <JobFilters
+    lang={lang}
+    experienceValues={experienceValues}
+    countryCounts={countryCounts}
+    sectorCounts={sectorCounts}
+    experienceCounts={experienceCounts}
+    educationCounts={educationCounts}
+    endingCounts={endingCounts}
+  />
 
-    {/* Built by the filter script from the current form state, so it always
-        matches the selects and never drifts from them. */}
-    <div class="active-filters" data-active-filters data-clear-label={t(lang, 'jobs.removeFilter')} hidden>
-      <span class="active-filters-label">{t(lang, 'jobs.activeFilters')}:</span>
-      <div class="active-filters-list" data-active-filters-list></div>
-      <button class="filter-clear" type="button" data-clear-all data-core="jobs.clearAll">{t(lang, 'jobs.clearAll')}</button>
-    </div>
+  {/* Built by the filter script from the current form state, so it always
+      matches the selects and never drifts from them. */}
+  <div class="active-filters" data-active-filters data-clear-label={t(lang, 'jobs.removeFilter')} hidden>
+    <span class="active-filters-label">{L('বাছাই করেছেন:', 'You picked:')}</span>
+    <div class="active-filters-list" data-active-filters-list></div>
+  </div>
 
-    <div class="results-bar">
-      <div class="results-left">
-        <span data-result-count aria-live="polite">
-          {t(lang, 'common.results')}: {jobs.length}
-        </span>
-        {/* The language is picked in the header drawer; this chip is the only
-            sign on the page that a `?language=` filter is active, and the way to
-            drop it without clearing every other filter. */}
-        <button class="chip chip-language" type="button" data-language-chip hidden>
-          <span class="chip-language-label" data-core="common.language">{t(lang, 'common.language')}</span>
-          <strong data-language-chip-text></strong>
-          <span aria-hidden="true">✕</span>
-          <span class="visually-hidden">{t(lang, 'jobs.clearLanguage')}</span>
-        </button>
-      </div>
-      <div class="field sort-field">
-        <label for="f-sort" class="mb-0" data-core="common.sort">{t(lang, 'common.sort')}</label>
-        <select id="f-sort" name="sort" form="job-filters">
-          <option value="newest" data-core="common.sortNewest">{t(lang, 'common.sortNewest')}</option>
-          <option value="deadline" data-core="common.sortDeadline">{t(lang, 'common.sortDeadline')}</option>
-          <option value="salary" data-core="jobs.sortSalary">{t(lang, 'jobs.sortSalary')}</option>
-        </select>
-      </div>
-    </div>
+  <div class="results-bar">
+    <span
+      class="jl-results"
+      data-result-count
+      aria-live="polite"
+      data-results-label={t(lang, 'common.results')}
+      data-sort-label={L('সাজানো', 'Sorted')}
+      data-jobs-word={L('টা চাকরি', ' jobs')}
+    >
+      {t(lang, 'common.results')}: {jobs.length}{L('টা চাকরি', ' jobs')} · {L('সাজানো', 'Sorted')}: {t(lang, 'common.sortNewest')}
+    </span>
+    {/* The language is picked in the header menu; this chip is the only sign
+        on the page that a `?language=` filter is active. */}
+    <button class="chip chip-language" type="button" data-language-chip hidden>
+      <span class="chip-language-label" data-core="common.language">{t(lang, 'common.language')}</span>
+      <strong data-language-chip-text></strong>
+      <span aria-hidden="true">✕</span>
+      <span class="visually-hidden">{t(lang, 'jobs.clearLanguage')}</span>
+    </button>
+  </div>
 
-    {
-      jobs.length > 0 ? (
-        <>
-          <div class="grid grid-3" id="jobs-grid" data-page-size={JOBS_PAGE_SIZE}>
-            {jobs.map((job) => (
-              <JobCard job={job} lang={lang} estimates={estimates} />
-            ))}
-          </div>
-          {/* An empty result is a dead end unless it offers a way out, so the
-              message carries the same clear-all action as the filter bar. */}
-          <div class="empty-state" data-empty hidden>
-            <strong data-core="common.noResults">{t(lang, 'common.noResults')}</strong>
-            <p class="empty-state-help" data-core="common.noResultsHelp">{t(lang, 'common.noResultsHelp')}</p>
-            <button class="btn btn-outline" type="button" data-clear-all-empty data-core="jobs.clearAll">
-              {t(lang, 'jobs.clearAll')}
+  {
+    jobs.length > 0 ? (
+      <>
+        <div class="grid jl-grid" id="jobs-grid" data-page-size="6">
+          {jobs.map((job) => (
+            <JobCard job={job} lang={lang} estimates={estimates} />
+          ))}
+        </div>
+        <div class="jl-empty" data-empty hidden>
+          <span class="jl-empty-ico" aria-hidden="true">🔍</span>
+          <strong data-core="common.noResults">{t(lang, 'common.noResults')}</strong>
+          <p class="empty-state-help" data-core="common.noResultsHelp">{t(lang, 'common.noResultsHelp')}</p>
+          <div class="jl-empty-actions">
+            <button class="jl-empty-primary" type="button" data-clear-all-empty>
+              {L('সব চাকরি দেখুন', 'See all jobs')}
             </button>
-            <a class="btn btn-primary" href={localePath(lang, 'alerts')} data-core="jobs.alertCta">
-              {t(lang, 'jobs.alertCta')}
+            <a class="jl-empty-secondary" href={localePath(lang, 'alerts')} data-core="jobs.alertCta">
+              🔔 {L('নতুন চাকরি এলে জানান', 'Tell me about new jobs')}
             </a>
           </div>
-          <div class="pagination">
-            <button class="btn btn-outline" type="button" data-load-more data-load-more-label={t(lang, 'jobs.loadMoreCount')} data-core="jobs.loadMoreCount" hidden>
-              {t(lang, 'jobs.loadMoreCount')}
-            </button>
-          </div>
-        </>
-      ) : (
-        <p class="empty-state" data-empty data-empty-static>{t(lang, 'notice.emptySection')}</p>
-      )
-    }
-  </div>
+        </div>
+        <div class="jl-more">
+          <button class="jl-more-btn" type="button" data-load-more data-load-more-label={t(lang, 'jobs.loadMoreCount')} data-core="jobs.loadMoreCount" hidden>
+            {t(lang, 'jobs.loadMoreCount')}
+          </button>
+        </div>
+      </>
+    ) : (
+      <p class="empty-state" data-empty data-empty-static>{t(lang, 'notice.emptySection')}</p>
+    )
+  }
+
+  <aside class="jl-alert" aria-label={L('জব অ্যালার্ট', 'Job alert')}>
+    <p>🔔 {L('এই খোঁজের নতুন চাকরি এলে জানতে চান? (জব অ্যালার্ট)', 'Want to hear when new jobs match this search? (Job alert)')}</p>
+    <a class="jl-alert-btn" href={localePath(lang, 'alerts')}>{L('আমাকে জানান', 'Notify me')}</a>
+  </aside>
 </MainLayout>
+
+<style>
+  .jl-head {
+    position: relative;
+    overflow: hidden;
+    padding: 16px 16px 12px;
+    background:
+      radial-gradient(520px 300px at 92% -10%, rgba(255, 150, 40, 0.65), transparent 70%),
+      radial-gradient(460px 300px at 6% 20%, rgba(125, 195, 245, 0.5), transparent 70%),
+      linear-gradient(120deg, #ffffff, #e3f1fd 55%, #c9e4fa);
+  }
+  .jl-head h1 {
+    margin: 0 0 10px;
+    font-size: 24.8px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #123a5c;
+  }
+  .jl-search {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+    background: #ffffff;
+    border: 2.5px solid #bcd8f2;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(29, 111, 184, 0.13);
+    max-width: 860px;
+  }
+  .jl-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 9px;
+    border: 0;
+    background: transparent;
+    color: #152a42;
+    font: inherit;
+    font-size: 15px;
+  }
+  .jl-search input:focus { outline: none; }
+  .jl-search:focus-within { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .jl-mic {
+    flex: none;
+    width: 42px; height: 44px; min-height: 44px; padding: 0;
+    border: 0; border-radius: 12px;
+    background: #e8f2fb; color: #1d6fb8; cursor: pointer;
+  }
+  .jl-mic[hidden] { display: none; }
+  .jl-search-btn {
+    flex: none;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0; border-radius: 12px;
+    background: linear-gradient(135deg, #e86a17, #c2410c);
+    color: #ffffff; font: inherit; font-weight: 700; font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .jl-suggest { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 9px 0 0; font-weight: 700; font-size: 14px; }
+  .jl-suggest[hidden] { display: none; }
+  .jl-suggest-btn {
+    min-height: 36px; padding: 4px 13px;
+    border: 1.5px solid #f5b25e; border-radius: 999px;
+    background: #fff3e0; color: #b45309;
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+
+  .active-filters {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 16px 0;
+  }
+  .active-filters[hidden] { display: none; }
+  .active-filters-label { font-weight: 700; color: #43586c; font-size: 14px; }
+  .active-filters-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  :global(.filter-chip) {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 34px; padding: 5px 12px;
+    border: 0; border-radius: 999px;
+    background: #123a5c; color: #ffffff;
+    font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer;
+  }
+  :global(.filter-chip-x) { opacity: 0.8; }
+
+  .results-bar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 16px 4px;
+  }
+  .jl-results { font-size: 17.3px; font-weight: 700; color: #123a5c; }
+  .chip-language {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 34px; padding: 4px 12px;
+    border: 1.5px solid #bcd8f2; border-radius: 999px;
+    background: #ffffff; color: #123a5c; font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer;
+  }
+  .chip-language[hidden] { display: none; }
+
+  .jl-grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 8px 16px 0; }
+  .jl-empty {
+    margin: 12px 16px;
+    padding: 26px 18px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1.5px solid #dbe6f0;
+    text-align: center;
+  }
+  .jl-empty[hidden] { display: none; }
+  .jl-empty-ico { display: block; font-size: 30px; margin-bottom: 6px; }
+  .jl-empty strong { display: block; font-size: 18px; color: #123a5c; }
+  .jl-empty .empty-state-help { margin: 4px 0 14px; color: #546a80; }
+  .jl-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .jl-empty-primary {
+    min-height: 44px; padding: 10px 20px;
+    border: 0; border-radius: 999px;
+    background: linear-gradient(135deg, #2b8fd8, #1d6fb8);
+    color: #ffffff; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .jl-empty-secondary {
+    display: inline-flex; align-items: center;
+    min-height: 44px; padding: 10px 20px;
+    border: 2px solid #1d6fb8; border-radius: 999px;
+    background: #ffffff; color: #123a5c; font-weight: 700; text-decoration: none;
+  }
+  .jl-more { display: flex; justify-content: center; padding: 14px 16px 4px; }
+  .jl-more-btn {
+    min-height: 46px; padding: 12px 30px;
+    border: 2.5px solid #1d6fb8; border-radius: 999px;
+    background: #ffffff; color: #123a5c;
+    font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  }
+  .jl-more-btn[hidden] { display: none; }
+
+  .jl-alert {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 16px 16px 20px;
+    padding: 16px;
+    border-radius: 16px;
+    background: #e8f2fb;
+  }
+  .jl-alert p { margin: 0; flex: 1 1 220px; font-weight: 700; color: #123a5c; font-size: 14.5px; line-height: 1.45; }
+  .jl-alert-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 10px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2b8fd8, #1d6fb8);
+    color: #ffffff; font-weight: 700; text-decoration: none; font-size: 14px;
+  }
+  @media (min-width: 1024px) {
+    .jl-head { padding: 20px 28px 12px; }
+    .jl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 28px; }
+    .active-filters, .results-bar { padding-inline: 28px; }
+    .jl-alert, .jl-empty { margin-inline: 28px; }
+  }
+</style>
 
 <script>
   import '../scripts/job-actions.ts';
@@ -143,7 +324,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
   const grid = document.getElementById('jobs-grid');
   if (grid || document.getElementById('job-filters')) {
-    const PAGE_SIZE = Number(grid?.dataset.pageSize ?? 12);
+    const PAGE_SIZE = Number(grid?.dataset.pageSize ?? 6);
     const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]')) : [];
     const form = document.getElementById('job-filters') as HTMLFormElement | null;
     const countEl = document.querySelector<HTMLElement>('[data-result-count]');
@@ -160,18 +341,25 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     const suggestBox = document.querySelector<HTMLElement>('[data-suggest]');
     const suggestBtn = document.querySelector<HTMLButtonElement>('[data-suggest-word]');
     const countrySearch = document.querySelector<HTMLInputElement>('[data-country-search]');
+    const countryCount = document.querySelector<HTMLElement>('[data-country-count]');
 
-    const labelResults = countEl?.textContent?.split(':')[0] ?? 'Results';
+    const resultsWord = countEl?.dataset.resultsLabel ?? 'Results';
+    const sortWord = countEl?.dataset.sortLabel ?? 'Sorted';
+    const jobsWord = countEl?.dataset.jobsWord ?? ' jobs';
     const bnDigits = (v: number | string): string =>
       document.documentElement.lang === 'bn'
         ? String(v).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d)
         : String(v);
-    const clearLabel = activeBox?.dataset.clearLabel ?? '';
     const loadMoreLabel = moreBtn?.dataset.loadMoreLabel ?? moreBtn?.textContent?.trim() ?? '';
+    const todayKey = (() => {
+      const d = new Date();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${m}-${day}`;
+    })();
 
-    /* Banglish (romanised Bengali) spellings a phone visitor may type →
-       the English/Bengali job words those cards actually carry. Extra terms
-       only ever widen matches; they never invent a job. */
+    /* Banglish spellings a phone visitor may type → the words cards carry.
+       Extra terms only widen matches; they never invent a job. */
     const BANGLISH: Record<string, string[]> = {
       bekari: ['baker', 'bakery', 'বেকারি'], bekary: ['baker', 'bakery'],
       narsing: ['nursing', 'nurse', 'নার্স'], nars: ['nurse', 'nursing'],
@@ -190,9 +378,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       ausbildung: ['ausbildung', 'অ্যুসবিল্ডুং'], nursing: ['nursing', 'nurse'],
       baker: ['baker', 'bakery'], cook: ['cook', 'chef', 'কুক'], shef: ['chef', 'cook'],
     };
-    /* One alternative group per typed token: a card matches when every
-       group has at least one alternative present (OR inside a group, AND
-       across groups) — so "bekari" can match via "baker" alone. */
     const queryGroups = (raw: string): string[][] =>
       normalize(raw).split(' ').filter(Boolean).map((tok) => [
         tok,
@@ -221,7 +406,6 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         chip.className = 'filter-chip';
         chip.dataset.clearFilter = name;
         chip.dataset.clearValue = value;
-        chip.title = clearLabel;
         const span = document.createElement('span');
         span.textContent = text;
         const cross = document.createElement('span');
@@ -235,7 +419,10 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       for (const v of s.country) add('country', v, pillLabel('country', v));
       for (const v of s.sector) add('sector', v, pillLabel('sector', v));
       for (const v of s.experience) add('experience', v, pillLabel('experience', v));
+      for (const v of s.education) add('education', v, pillLabel('education', v));
+      for (const v of s.ending) add('ending', v, pillLabel('ending', v));
       activeBox.hidden = activeList.childElementCount === 0;
+      if (countryCount) countryCount.textContent = bnDigits(s.country.length);
     }
 
     function clearField(name: string, value?: string) {
@@ -267,12 +454,12 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         sector: fd.getAll('sector').map(String).filter(Boolean),
         language: String(fd.get('language') ?? ''),
         experience: fd.getAll('experience').map(String).filter(Boolean),
+        education: fd.getAll('education').map(String).filter(Boolean),
+        ending: fd.getAll('ending').map(String).filter(Boolean),
         sort: sortSel?.value ?? 'newest',
       };
     }
 
-    /* Spelling suggestion: closest real word in the cards' own searchable
-       text (edit distance ≤ 2), offered only when nothing matched. */
     const SUGGEST_STOPWORDS = new Set([
       'with', 'from', 'that', 'this', 'very', 'will', 'have', 'your', 'their', 'they',
       'them', 'then', 'than', 'into', 'over', 'under', 'about', 'after', 'before',
@@ -314,9 +501,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     function apply(pushState = true) {
       if (!form) return;
-      // Owner fix: tapping a filter must not jump the page. Filtering hides/
-      // shows cards and toggles the active-filters bar, which shifts layout;
-      // remember the reader's place and restore it after the re-render.
+      // Owner fix: tapping a filter must not jump the page.
       const scrollYBefore = pushState ? window.scrollY : null;
       const s = collect();
       const groups = queryGroups(s.q);
@@ -334,6 +519,13 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
               : d.experience === v,
           );
           if (!ok) return false;
+        }
+        if (s.education.length && !['none', 'secondary'].includes(d.qual ?? '')) return false;
+        if (s.ending.length && d.deadline) {
+          const days = Math.round((Date.parse(`${d.deadline}T00:00:00`) - Date.parse(`${todayKey}T00:00:00`)) / 86400000);
+          if (!(days >= 0 && days <= 7)) return false;
+        } else if (s.ending.length) {
+          return false;
         }
         return true;
       });
@@ -366,15 +558,17 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
       shown = 0;
       renderMore();
 
-      if (countEl) countEl.textContent = `${labelResults}: ${bnDigits(filtered.length)}`;
+      if (countEl) {
+        const sortText = sortSel?.selectedOptions[0]?.textContent?.trim() ?? '';
+        countEl.textContent = `${resultsWord}: ${bnDigits(filtered.length)}${jobsWord} · ${sortWord}: ${sortText}`;
+      }
       if (emptyEl) emptyEl.hidden = filtered.length > 0;
       renderSuggestion(s.q);
 
       if (languageChip) {
         languageChip.hidden = !s.language;
         if (s.language && languageChipText && languageSel) {
-          languageChipText.textContent =
-            languageSel.selectedOptions[0]?.textContent?.trim() || s.language;
+          languageChipText.textContent = languageSel.selectedOptions[0]?.textContent?.trim() || s.language;
         }
       }
 
@@ -394,6 +588,8 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
         for (const v of s.country) params.append('country', v);
         for (const v of s.sector) params.append('sector', v);
         for (const v of s.experience) params.append('experience', v);
+        for (const v of s.education) params.append('education', v);
+        for (const v of s.ending) params.append('ending', v);
         if (s.language) params.set('language', s.language);
         if (s.sort && s.sort !== 'newest') params.set('sort', s.sort);
         const qs = params.toString();
@@ -430,11 +626,9 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
 
     /* Instant filtering: pill taps and typing apply on the spot. */
     let typeTimer: number | undefined;
-    form?.addEventListener('input', (e) => {
-      if ((e.target as HTMLElement).id === 'f-q') {
-        window.clearTimeout(typeTimer);
-        typeTimer = window.setTimeout(() => apply(), 250);
-      }
+    document.getElementById('f-q')?.addEventListener('input', () => {
+      window.clearTimeout(typeTimer);
+      typeTimer = window.setTimeout(() => apply(), 250);
     });
     form?.addEventListener('change', () => apply());
     form?.addEventListener('submit', (e) => {
@@ -511,8 +705,7 @@ const title = lang === 'en' ? 'All jobs' : 'সব চাকরি';
     moreBtn?.addEventListener('click', renderMore);
 
     /* Tapping a card while the search box still has focus can swallow the
-       tap on mobile browsers (the focus change eats the click). Blur the
-       search field on grid pointerdown so the tap lands as a navigation. */
+       tap on mobile browsers. Blur the search field on grid pointerdown. */
     grid?.addEventListener('pointerdown', () => {
       const qInput = document.getElementById('f-q');
       if (qInput && document.activeElement === qInput) qInput.blur();

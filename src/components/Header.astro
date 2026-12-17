@@ -1,238 +1,209 @@
 ---
 /**
- * Simplified header (owner-approved redesign):
- *  - Logo (links home) on the left.
- *  - Right side only: language pill (🌐 বাং ▾) and a round profile icon.
- *    No search box, no bell anywhere in the header.
- *  - Profile tap opens: signed out → "Google দিয়ে সাইন ইন করুন" + saved jobs;
- *    signed in → My Profile, Saved jobs, Sign out. `header-auth.ts` toggles
- *    the two groups from the real Firebase state.
- *  - Laptop gets one clean nav row of plain links (no hidden "Tools" drawer);
- *    phones use the fixed bottom navigation instead.
+ * Clean-mode header (owner spec):
+ *  - sticky white single row, 56 px minimum height;
+ *  - wordmark FIWFH, FIW navy + FH orange, no tagline;
+ *  - laptop: five plain links (হোম · চাকরি · দেশ · গাইড · সেভ করা), no dropdown;
+ *  - phone: wordmark, language pill and the round profile button only;
+ *  - language pill "🌐 বাং ▾" opens the ten-language list;
+ *  - profile is a 44×44 amber circle with 👤 and no text beside it.
  */
 import type { Lang } from '../data/site';
 import { t, navLabel } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
-import Logo from './Logo.astro';
 import LanguageMenu from './LanguageMenu.astro';
 
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const link = (p: string) => localePath(lang, p);
 
-type NavKey = Parameters<typeof t>[1];
-interface NavEntry {
-  key: NavKey;
-  href: string;
-  children?: { key: NavKey; href: string }[];
-}
-/* Few top-level items, grouped where they belong (owner spec):
-   চাকরি ▸ সব চাকরি / দেশ অনুযায়ী চাকরি / Job Alert;
-   পড়াশোনা ▸ Scholarship / গাইড;
-   আমার জন্য চাকরি stays top-level so it is easy to find;
-   সাহায্য ▸ Community / Support / Feedback. Everything else lives in the
-   footer and the phone "আরো" panel. */
-const NAV_LINKS: NavEntry[] = [
-  { key: 'nav.home', href: link('') },
-  {
-    key: 'nav.jobs', href: link('jobs'),
-    children: [
-      { key: 'nav.jobs', href: link('jobs') },
-      { key: 'nav.countries', href: link('countries') },
-      { key: 'home.featAlert', href: link('alerts') },
-    ],
-  },
-  {
-    key: 'nav.study', href: link('scholarships'),
-    children: [
-      { key: 'home.featScholarships', href: link('scholarships') },
-      { key: 'nav.guides', href: link('guides') },
-    ],
-  },
-  { key: 'nav.careerShort', href: link('career-matching') },
-  {
-    key: 'nav.help', href: link('community'),
-    children: [
-      { key: 'nav.community', href: link('community') },
-      { key: 'footer.support', href: link('support') },
-      { key: 'footer.feedback', href: link('feedback') },
-    ],
-  },
-];
-const isActiveHref = (href: string) => {
-  const logical = href.replace(/^\/bn/, '').replace(/^\//, '').replace(/\/$/, '');
-  if (logical === '') return path === '';
-  return path === logical || path.startsWith(`${logical}/`);
+const logical = (href: string) => href.replace(/^\/bn/, '').replace(/^\//, '').replace(/\/$/, '');
+const isActive = (href: string) => {
+  const target = logical(href);
+  if (target === '') return path === '';
+  if (target === 'jobs') return path === 'jobs' || path.startsWith('jobs/');
+  if (target === 'saved-jobs') return path === 'saved-jobs' || path === 'favorites';
+  return path === target || path.startsWith(`${target}/`);
 };
-const isEntryActive = (entry: NavEntry) =>
-  isActiveHref(entry.href) || (entry.children?.some((c) => isActiveHref(c.href)) ?? false);
 ---
-<header class="site-header" data-site-header>
-  <div class="header-top">
-    <div class="container header-top-inner simple-header-inner">
-      <a class="brand" href={link('')} aria-label="FIWFH — Free International Work Finding Helper">
-        <Logo />
-      </a>
+<header class="site-header clean-header" data-site-header>
+  <div class="clean-header-row">
+    <a class="clean-brand" href={link('')} aria-label="FIWFH — Free International Work Finding Helper">
+      <span class="clean-brand-word" aria-hidden="true"><span class="bw-fiw">FIW</span><span class="bw-fh">FH</span></span>
+    </a>
 
-      <div class="header-actions simple-header-actions">
-        <LanguageMenu lang={lang} path={path} />
+    <nav class="clean-nav" aria-label={t(lang, 'nav.menu')}>
+      <a class:list={['clean-nav-link', isActive(link('')) && 'is-active']} href={link('')} aria-current={isActive(link('')) ? 'page' : undefined} data-core="nav.home">{t(lang, 'nav.home')}</a>
+      <a class:list={['clean-nav-link', isActive(link('jobs')) && 'is-active']} href={link('jobs')} aria-current={isActive(link('jobs')) ? 'page' : undefined} data-core="nav.jobs">{t(lang, 'nav.jobs')}</a>
+      <a class:list={['clean-nav-link', isActive(link('countries')) && 'is-active']} href={link('countries')} aria-current={isActive(link('countries')) ? 'page' : undefined} data-core="nav.countries">{t(lang, 'nav.countries')}</a>
+      <a class:list={['clean-nav-link', isActive(link('guides')) && 'is-active']} href={link('guides')} aria-current={isActive(link('guides')) ? 'page' : undefined} data-core="nav.guides">{t(lang, 'nav.guides')}</a>
+      <a class:list={['clean-nav-link', isActive(link('saved-jobs')) && 'is-active']} href={link('saved-jobs')} aria-current={isActive(link('saved-jobs')) ? 'page' : undefined} data-core="nav.saved">{t(lang, 'nav.saved')}</a>
+    </nav>
 
-        <details class="profile-menu" data-profile-menu>
-          <summary
-            class="profile-menu-btn"
-            aria-label={navLabel(lang, 'nav.profile')}
-            data-core-aria="nav.profile"
-          >
-            <span class="header-profile-avatar-slot" data-auth-avatar-slot></span>
-            <svg class="header-profile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.8" />
-              <path d="M4.8 20c.7-3.7 3.6-5.6 7.2-5.6s6.5 1.9 7.2 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-          </summary>
-          <div class="profile-menu-panel">
-            <div data-auth-signed-out>
-              <button class="profile-menu-item" type="button" data-welcome-open data-header-google>
-                <span data-core="nav.signInGoogle">{t(lang, 'nav.signInGoogle')}</span>
-              </button>
-              <a class="profile-menu-item" href={link('saved-jobs')}>
-                <span data-core="nav.saved">{t(lang, 'nav.saved')}</span>
-              </a>
-            </div>
-            <div data-auth-signed-in hidden>
-              <a class="profile-menu-item" href={link('profile')}>
-                <span data-core="nav.myProfile">{t(lang, 'nav.myProfile')}</span>
-              </a>
-              <a class="profile-menu-item" href={link('saved-jobs')}>
-                <span data-core="nav.saved">{t(lang, 'nav.saved')}</span>
-              </a>
-              <button class="profile-menu-item" type="button" data-auth-signout-header>
-                <span data-core="nav.signOut">{t(lang, 'nav.signOut')}</span>
-              </button>
-            </div>
+    <div class="clean-header-actions">
+      <LanguageMenu lang={lang} path={path} />
+
+      <details class="profile-menu" data-profile-menu>
+        <summary
+          class="profile-menu-btn"
+          aria-label={navLabel(lang, 'nav.profile')}
+          data-core-aria="nav.profile"
+        >
+          <span class="header-profile-avatar-slot" data-auth-avatar-slot></span>
+          <span class="profile-emoji" aria-hidden="true">👤</span>
+        </summary>
+        <div class="profile-menu-panel">
+          <div data-auth-signed-out>
+            <button class="profile-menu-item" type="button" data-welcome-open data-header-google>
+              <span data-core="nav.signInGoogle">{t(lang, 'nav.signInGoogle')}</span>
+            </button>
+            <a class="profile-menu-item" href={link('saved-jobs')}>
+              <span data-core="nav.saved">{t(lang, 'nav.saved')}</span>
+            </a>
           </div>
-        </details>
-      </div>
+          <div data-auth-signed-in hidden>
+            <a class="profile-menu-item" href={link('profile')}>
+              <span data-core="nav.myProfile">{t(lang, 'nav.myProfile')}</span>
+            </a>
+            <a class="profile-menu-item" href={link('saved-jobs')}>
+              <span data-core="nav.saved">{t(lang, 'nav.saved')}</span>
+            </a>
+            <button class="profile-menu-item" type="button" data-auth-signout-header>
+              <span data-core="nav.signOut">{t(lang, 'nav.signOut')}</span>
+            </button>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
-
-  <nav class="simple-nav" aria-label={t(lang, 'nav.menu')}>
-    <div class="container simple-nav-inner">
-      {
-        NAV_LINKS.map((entry) =>
-          entry.children ? (
-            <details class:list={['simple-nav-item', isEntryActive(entry) && 'is-active']} data-nav-drop>
-              <summary
-                class="simple-nav-link simple-nav-summary"
-                aria-current={isActiveHref(entry.href) ? 'page' : undefined}
-              >
-                <span data-core={entry.key}>{t(lang, entry.key)}</span>
-                <svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </summary>
-              <div class="simple-nav-panel">
-                {entry.children.map((child) => (
-                  <a
-                    class:list={['simple-nav-panel-link', isActiveHref(child.href) && 'is-active']}
-                    href={child.href}
-                    aria-current={path === child.href.replace(/^\/bn/, '').replace(/^\//, '').replace(/\/$/, '') ? 'page' : undefined}
-                    data-core={child.key}
-                  >
-                    {t(lang, child.key)}
-                  </a>
-                ))}
-              </div>
-            </details>
-          ) : (
-            <a
-              class:list={['simple-nav-link', isActiveHref(entry.href) && 'is-active']}
-              href={entry.href}
-              aria-current={isActiveHref(entry.href) ? 'page' : undefined}
-              data-core={entry.key}
-            >
-              {t(lang, entry.key)}
-            </a>
-          ),
-        )
-      }
-    </div>
-  </nav>
 </header>
 
 <style>
-  .simple-header-inner { min-height: 64px; }
-  .simple-header-actions {
-    display: inline-flex; align-items: center; gap: 10px;
-    margin-left: auto;
+  .clean-header {
+    position: sticky;
+    top: 0;
+    z-index: 55;
+    background: #ffffff;
+    min-height: 56px;
+    padding: 6px 14px;
+    box-shadow: 0 1px 0 #dbe6f0, 0 6px 18px rgba(18, 58, 92, 0.07);
   }
+  .clean-header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .clean-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .clean-brand-word {
+    font-size: 21.6px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #123a5c;
+  }
+  .clean-brand-word .bw-fh { color: #e86a17; }
+  .clean-nav {
+    display: none;
+    align-items: center;
+    gap: 1px;
+    margin-inline-start: 6px;
+  }
+  .clean-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    color: #2c4a66;
+    font-weight: 600;
+    font-size: 15.3px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .clean-nav-link:hover { background: #e8f2fb; color: #123a5c; }
+  .clean-nav-link.is-active { background: #123a5c; color: #ffffff; font-weight: 700; }
+  .clean-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: auto;
+    flex: none;
+  }
+
   .profile-menu { position: relative; flex: none; }
   .profile-menu-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    min-width: 44px; min-height: 44px;
-    padding: 8px 10px;
-    border: 1px solid var(--line-strong); border-radius: 999px;
-    background: var(--surface); color: var(--ink);
-    font-weight: 700; font-size: 0.9rem;
-    cursor: pointer; list-style: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 2px solid #e86a17;
+    border-radius: 50%;
+    background: #ffb020;
+    color: #5b3400;
+    cursor: pointer;
+    list-style: none;
   }
   .profile-menu-btn::-webkit-details-marker { display: none; }
-  .profile-menu-btn .header-profile-icon { flex: none; }
-  .profile-menu-panel {
-    position: absolute; right: 0; top: calc(100% + 8px);
-    min-width: 230px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    box-shadow: var(--shadow-md); padding: 6px; z-index: 70;
-    display: flex; flex-direction: column;
+  .profile-emoji { font-size: 20px; line-height: 1; }
+  .header-profile-avatar-slot:empty { display: none; }
+  .header-profile-avatar-slot :global(img),
+  .header-profile-avatar-slot img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
   }
+  .profile-menu-btn:has(img) .profile-emoji { display: none; }
+  .profile-menu-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 230px;
+    background: #ffffff;
+    border: 1.5px solid #dbe6f0;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(18, 58, 92, 0.14);
+    padding: 6px;
+    z-index: 70;
+    display: none;
+    flex-direction: column;
+  }
+  .profile-menu[open] .profile-menu-panel { display: flex; }
   .profile-menu-panel [hidden] { display: none !important; }
   .profile-menu-item {
-    display: flex; align-items: center;
-    width: 100%; min-height: 48px;
-    padding: 10px 12px;
-    border: 0; border-radius: 10px;
-    background: transparent; color: var(--text);
-    font: inherit; font-weight: 700; text-align: left;
-    text-decoration: none; cursor: pointer;
-  }
-  .profile-menu-item:hover, .profile-menu-item:focus-visible { background: var(--blue-bg); }
-  :global([dir="rtl"]) .profile-menu-panel { right: auto; left: 0; }
-  .simple-nav { background: var(--navy); }
-  .simple-nav-inner {
-    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-  }
-  .simple-nav-link {
-    display: inline-flex; align-items: center;
+    display: flex;
+    align-items: center;
+    width: 100%;
     min-height: 48px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    color: #eaf2fb;
-    font-weight: 700; font-size: 0.95rem;
-    text-decoration: none; white-space: nowrap;
-  }
-  .simple-nav-link.is-active { background: var(--d2-blue); color: #ffffff; }
-  .simple-nav-item { position: relative; flex: none; }
-  .simple-nav-summary { list-style: none; cursor: pointer; }
-  .simple-nav-summary::-webkit-details-marker { display: none; }
-  .simple-nav-summary .nav-caret { transition: transform 0.15s ease; margin-inline-start: 5px; }
-  .simple-nav-item[open] .nav-caret { transform: rotate(180deg); }
-  .simple-nav-panel {
-    position: absolute; top: calc(100% + 6px); inset-inline-start: 0;
-    min-width: 230px; z-index: 75;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    box-shadow: var(--shadow-md); padding: 6px;
-    display: flex; flex-direction: column;
-  }
-  .simple-nav-panel-link {
-    display: flex; align-items: center;
-    min-height: 48px; padding: 10px 12px;
+    padding: 10px 12px;
+    border: 0;
     border-radius: 10px;
-    color: var(--text); font-weight: 700; font-size: 0.95rem;
+    background: transparent;
+    color: #152a42;
+    font: inherit;
+    font-weight: 700;
+    text-align: start;
     text-decoration: none;
+    cursor: pointer;
   }
-  .simple-nav-panel-link:hover, .simple-nav-panel-link:focus-visible { background: var(--blue-bg); }
-  .simple-nav-panel-link.is-active { color: var(--d2-blue-700, var(--link)); }
-  @media (max-width: 767px) {
-    .simple-nav { display: none; }
+  .profile-menu-item:hover,
+  .profile-menu-item:focus-visible { background: #e8f2fb; }
+  :global([dir="rtl"]) .profile-menu-panel { right: auto; left: 0; }
+
+  @media (min-width: 1024px) {
+    .clean-header { padding: 6px 18px; }
+    .clean-nav { display: flex; }
   }
 </style>
 
@@ -249,27 +220,5 @@ const isEntryActive = (entry: NavEntry) =>
       }
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
-  }
-
-  // Top-nav dropdown groups: one open at a time, close on outside/Escape.
-  const drops = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-nav-drop]'));
-  if (drops.length) {
-    const closeAll = (except?: HTMLDetailsElement) => {
-      for (const d of drops) if (d !== except) d.open = false;
-    };
-    for (const drop of drops) {
-      drop.addEventListener('toggle', () => { if (drop.open) closeAll(drop); });
-      drop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (drop.open = false)));
-    }
-    document.addEventListener('click', (e) => {
-      if (!(e.target as Element).closest('[data-nav-drop]')) closeAll();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      const open = drops.find((d) => d.open);
-      if (!open) return;
-      open.open = false;
-      open.querySelector('summary')?.focus();
-    });
   }
 </script>

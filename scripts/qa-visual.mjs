@@ -172,6 +172,9 @@ async function inspect(page) {
       for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
         const ox = getComputedStyle(p).overflowX;
         if (ox === 'auto' || ox === 'scroll') return true;
+        // A marquee is deliberate overflow too: the ticker text is meant to
+        // run past the edge and is clipped by its strip.
+        if (p.classList.contains('running-strip')) return true;
       }
       return false;
     };
