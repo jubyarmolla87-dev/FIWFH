@@ -107,8 +107,10 @@ const languageEstimated = !d.languageRequirement && langs.length > 0;
 const today = dateInZone(OPERATIONAL_TIMEZONE);
 const ageDays = Math.round((Date.parse(today) - Date.parse(d.publishedAt)) / 86400000);
 const isNew = Number.isFinite(ageDays) && ageDays >= 0 && ageDays <= 14;
-const noExperience = d.experienceLevel === 'entry'
-  || /no experience|not required|experience not needed|fresh(er|s)?\b|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(লাগবে না|দরকার নেই)|নতুনদের জন্য/i.test(experienceRaw);
+const expText = experienceRaw || '';
+const expRequired = /\d+\s*(\+|-|–)?\s*\d*\s*(years?|yrs?|বছর)|experience (is )?required|must have experience|অভিজ্ঞতা (লাগবে|দরকার|থাকতে হবে|আবশ্যক)/i.test(expText) && !/no experience|not required|অভিজ্ঞতা লাগবে না/i.test(expText);
+const noExperience = !expRequired && (d.experienceLevel === 'entry'
+  || /no experience|experience not (required|needed)|fresh(er|s)?\b|অভিজ্ঞতা লাগবে না|অভিজ্ঞতা.*(লাগবে না|দরকার নেই)|নতুনদের জন্য/i.test(expText));
 
 const salarySortFigures = salary ? monthlyBdtFigures(d, hours) : null;
 const salarySortValue = salarySortFigures?.max ?? salarySortFigures?.min ?? null;

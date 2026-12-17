@@ -39,6 +39,7 @@ const catalog = jobs.map((job) => {
   };
 });
 
+const EMOJI: Record<string,string> = {grid:'🏠',bookmark:'🔖',heart:'❤️',globe:'🌍',bell:'🔔',chart:'🎯',user:'👤'};
 const nav = [
   { key: 'user.dashboard', path: 'dashboard', icon: 'grid' },
   { key: 'user.savedJobs', path: 'saved-jobs', icon: 'bookmark' },
@@ -70,7 +71,7 @@ const ICONS: Record<string, string> = {
       ]}
     />
     <div class="page-head">
-      <span class="section-kicker">{t(lang, 'user.account')}</span>
+      <span class="section-kicker">👤 {t(lang, 'user.account')}</span>
       <h1>{title}</h1>
       <p class="page-lede">{description}</p>
     </div>
@@ -81,7 +82,7 @@ const ICONS: Record<string, string> = {
           href={localePath(lang, item.path)}
           aria-current={pageKey === (item.path === 'saved-jobs' ? 'saved' : item.path === 'favorites' ? 'favorites' : item.path === 'alerts' ? 'alerts' : item.path === 'career-readiness' ? 'career' : item.path === 'preferences' ? 'preferences' : item.path === 'profile' ? 'settings' : 'dashboard') ? 'page' : undefined}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={ICONS[item.icon]} />
+          <span aria-hidden="true" style="font-size:18px">{EMOJI[item.icon]}</span>
           {t(lang, item.key as UIKey)}
         </a>
       ))}

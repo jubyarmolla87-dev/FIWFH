@@ -16,6 +16,7 @@ export function applyTheme(theme: Theme, persist = true): void {
       /* Private mode: the choice applies for this page view only. */
     }
   }
+  for (const icon of document.querySelectorAll<HTMLElement>('[data-theme-icon]')) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
   for (const control of document.querySelectorAll<HTMLElement>('[data-theme-option]')) {
     const active = control.dataset.themeOption === theme;
     control.setAttribute('aria-pressed', String(active));
@@ -31,6 +32,7 @@ applyTheme(currentTheme(), false);
 document.addEventListener('click', (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
+  if (target.closest('[data-theme-toggle]')) { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'); return; }
   const control = target.closest<HTMLElement>('[data-theme-option]');
   if (!control) return;
   applyTheme(control.dataset.themeOption === 'dark' ? 'dark' : 'light');

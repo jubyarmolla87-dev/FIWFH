@@ -60,6 +60,7 @@ const others = [
     <div class="clean-header-actions">
       <LanguageMenu lang={lang} path={path} />
 
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label={bn?"ডার্ক / লাইট মোড":"Dark / light mode"} title={bn?"ডার্ক / লাইট":"Dark / light"}><span data-theme-icon>🌙</span></button>
       <details class="profile-menu" data-profile-menu>
         <summary
           class="profile-menu-btn"
@@ -148,6 +149,7 @@ const others = [
     flex: none;
   }
 
+  .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #bcd8f2;background:#e8f2fb;font-size:20px;cursor:pointer;flex:none}.theme-toggle:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(18,58,92,.18)}
   .profile-menu { position: relative; flex: none; }
   .profile-menu-btn {
     position: relative;
