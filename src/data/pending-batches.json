@@ -705,57 +705,23 @@
       "id": "batch-2026-12-17-nightbig2",
       "title": "Batch 2026-12-17 nightbig2 — 12 jobs",
       "submittedAt": "2026-12-17",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "singapore-houseman-moxy-clarke-quay",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "brunei-guest-service-agent-radisson-bandar-seri-begawan",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malta-cleaner-sted-co-st-julians",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malta-housekeeper-swally-attard",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "malta-domestic-cleaner-dirty-works-sliema",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "croatia-room-attendant-valamar",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "croatia-cleaner-valamar",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "ireland-healthcare-assistant-beechfield-dublin",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "germany-phd-synthetic-cells-university-of-mainz",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "netherlands-phd-biodegradable-implants-tu-delft",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "spain-phd-in2tic-universitat-oberta-catalunya",
-          "submittedAt": "2026-12-17"
-        },
-        {
-          "id": "belgium-phd-discovernet-cancer-immunotherapy-antwerp",
-          "submittedAt": "2026-12-17"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "singapore-houseman-moxy-clarke-quay",
+        "brunei-guest-service-agent-radisson-bandar-seri-begawan",
+        "malta-cleaner-sted-co-st-julians",
+        "malta-housekeeper-swally-attard",
+        "malta-domestic-cleaner-dirty-works-sliema",
+        "croatia-room-attendant-valamar",
+        "croatia-cleaner-valamar",
+        "ireland-healthcare-assistant-beechfield-dublin",
+        "germany-phd-synthetic-cells-university-of-mainz",
+        "netherlands-phd-biodegradable-implants-tu-delft",
+        "spain-phd-in2tic-universitat-oberta-catalunya",
+        "belgium-phd-discovernet-cancer-immunotherapy-antwerp"
+      ],
+      "approvedAt": "2026-12-17"
     }
   ]
 }
