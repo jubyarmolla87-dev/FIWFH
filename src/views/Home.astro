@@ -22,6 +22,7 @@ import { toBnDigits } from '../utils/dates';
 import { flagSrc } from '../data/images';
 import { ADMIN_SETTINGS } from '../data/admin-settings';
 import JobCard from '../components/JobCard.astro';
+import '../styles/hero-city.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -116,14 +117,13 @@ const features = [
           empty alt, no link, and the plain white ground shows before it
           loads so the headline and search never wait for the image. */}
       <div class="ch-hero-media" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 767px)" srcset="/brand/hero-globe-800.webp" width="800" height="450" />
-          <img class="ch-hero-img" src="/brand/hero-globe-1600.webp" width="1600" height="900" alt="" decoding="async" fetchpriority="high" />
-        </picture>
+        <div class="ch-hero-art"></div>
         <span class="ch-hero-scrim"></span>
       </div>
+      <p class="ch-hero-msg ch-hero-msg-phone" aria-hidden="true"><span>✈️</span><span>{L('বাংলাদেশ থেকে','From Bangladesh')}</span><span>{L('সারা বিশ্বে','to the world')}</span><span>—</span><span>{L('যাচাই করা','Verified')}</span><span>{L('চাকরি,','jobs,')}</span><span>{L('সম্পূর্ণ ফ্রি','completely free')}</span></p>
 
       <div class="ch-hero-copy">
+        <p class="ch-hero-msg ch-hero-msg-laptop">✈️ {L('বাংলাদেশ থেকে সারা বিশ্বে — যাচাই করা চাকরি, সম্পূর্ণ ফ্রি', 'From Bangladesh to the world — verified jobs, completely free')}</p>
         <h1 id="ch-hero-title" data-core="home.heroShort">
           {L(
             'বিদেশের যাচাই করা চাকরি — বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি।',
@@ -230,7 +230,7 @@ const features = [
   .ch-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(180deg, #ffffff 0%, #f6fbff 56%, #ffffff 100%);
+    background: radial-gradient(circle at 88% 8%, rgba(255,176,32,.20), transparent 34%), radial-gradient(circle at 8% 18%, rgba(29,111,184,.14), transparent 38%), radial-gradient(rgba(29,111,184,.10) 1px, transparent 1.4px), linear-gradient(180deg,#ffffff 0%,#eaf4fc 56%,#ffffff 100%); background-size:auto,auto,18px 18px,auto;
   }
   .ch-announcement {
     position: relative;
@@ -255,25 +255,21 @@ const features = [
     min-height: 0;
     padding: 8px 14px 8px;
     overflow: hidden;
-    background: #ffffff;
+    background: transparent;
   }
   .ch-hero-media {
     position: relative;
     z-index: 0;
-    height: clamp(150px, 42vw, 240px);
+    height: clamp(170px, 46vw, 260px);
     margin: 0 -14px 2px;
     overflow: hidden;
     pointer-events: none;
-    background: linear-gradient(180deg, #ffffff 0%, #eaf4fc 100%);
+    background: transparent;
   }
-  .ch-hero-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: 100% 50%;
-    transform-origin: 82% 46%;
-  }
+  .ch-hero-art { position:absolute; inset:0; transform-origin:82% 46%; }
+  .ch-hero-msg { margin:0; border:1.5px solid #bcd8f2; border-radius:999px; background:linear-gradient(135deg,rgba(232,242,251,.95),rgba(255,243,224,.95)); color:#123a5c; font-weight:700; box-shadow:0 8px 20px rgba(18,58,92,.12); }
+  .ch-hero-msg-laptop { display:none; }
+  .ch-hero-msg-phone { position:absolute; z-index:2; left:10px; top:14px; height:clamp(150px,42vw,240px); width:31%; max-width:118px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px; border-radius:24px; text-align:center; font-size:12.5px; line-height:1.3; pointer-events:none; }
   .ch-hero-scrim {
     position: absolute;
     inset: 0;
@@ -287,7 +283,7 @@ const features = [
   /* Slow drift: one leg every 26s (a full round trip is 52s), so the
      movement is barely noticeable. Never runs for reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
-    .ch-hero-img { animation: ch-globe-drift 26s ease-in-out infinite alternate; }
+    .ch-hero-art { animation: ch-globe-drift 26s ease-in-out infinite alternate; }
   }
   @keyframes ch-globe-drift {
     from { transform: scale(1); }
@@ -552,7 +548,8 @@ const features = [
        cropped); the white scrim on the left keeps the headline, search
        and chips readable over the pale sky part of the artwork. */
     .ch-hero-media { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
-    .ch-hero-img { object-position: 100% 50%; }
+    .ch-hero-msg-phone { display:none; }
+    .ch-hero-msg-laptop { display:inline-flex; padding:7px 14px; margin-bottom:14px; font-size:14.5px; }
     .ch-hero-scrim {
       background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 34%, rgba(255, 255, 255, 0.55) 52%, rgba(255, 255, 255, 0) 68%);
     }
