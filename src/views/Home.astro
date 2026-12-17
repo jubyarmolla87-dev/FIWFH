@@ -238,7 +238,7 @@ const features = [
     margin: -20px calc(50% - 50vw) 0;
     border-radius: 0;
     box-sizing: border-box;
-    background: radial-gradient(circle at 88% -6%, rgba(255,176,32,.55), transparent 42%), radial-gradient(circle at 2% 30%, rgba(125,195,245,.6), transparent 42%), radial-gradient(rgba(29,111,184,.13) 1px, transparent 1.4px), linear-gradient(180deg,#ffffff 0%,#e3f1fd 100%); background-size:auto,auto,19px 19px,auto;
+    background: radial-gradient(circle at 85% 10%, rgba(255,176,32,.5), transparent 38%), radial-gradient(circle at 70% 90%, rgba(43,143,216,.38), transparent 42%), radial-gradient(circle at 5% 20%, rgba(125,195,245,.55), transparent 40%), radial-gradient(circle at 35% 100%, rgba(232,106,23,.22), transparent 36%), radial-gradient(rgba(29,111,184,.10) 1px, transparent 1.4px), linear-gradient(135deg,#ffffff 0%,#eaf4fd 55%,#fff4e2 100%); background-size:160% 160%,160% 160%,160% 160%,160% 160%,19px 19px,auto;
   }
   .ch-announcement {
     position: relative;
@@ -268,7 +268,7 @@ const features = [
   .ch-hero-media {
     position: relative;
     z-index: 0;
-    height: 46.9vw;
+    height: 52vw; max-height: 300px;
     margin: 0;
     overflow: hidden;
     pointer-events: none;
@@ -279,15 +279,13 @@ const features = [
      sky colours) and its edges fade out, so no pasted white rectangle
      shows — the scene sits IN the coloured background, like the
      approved preview. */
-  .ch-hero-art { position:absolute; inset:0; transform-origin:82% 46%; }
+  .ch-hero-art { position:absolute; inset:0; background-repeat:no-repeat; background-position:82% 50%; background-size:min(52vw,290px) auto; }
+  .ch-hero-media::before { content:""; position:absolute; right:2vw; top:50%; width:min(54vw,300px); aspect-ratio:1; transform:translateY(-50%); border:2px dashed rgba(29,111,184,.45); border-radius:50%; }
+  .ch-hero-media::after { content:"✈️"; position:absolute; right:calc(2vw + min(54vw,300px)/2 - 12px); top:calc(50% - min(54vw,300px)/2 - 12px); font-size:20px; }
   .ch-hero-msg { margin:0; border:1.5px solid rgba(232,106,23,.6); border-radius:999px; background:linear-gradient(90deg,#dff0fd,#eef7ff,#ffe9c9); color:#123a5c; font-weight:700; box-shadow:0 8px 20px rgba(18,58,92,.12); }
   .ch-hero-msg-laptop { display:none; }
-  .ch-hero-msg-phone { position:absolute; z-index:2; left:2.4%; top:2.6vw; height:calc(46.9vw - 5.2vw); width:32%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px; border-radius:5.5vw; background:linear-gradient(180deg,#dff0fd,#eef7ff,#ffe9c9); text-align:center; font-size:12.5px; line-height:1.3; pointer-events:none; }
-  .ch-hero-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 86%, rgba(234, 244, 252, 0.55) 100%);
-  }
+  .ch-hero-msg-phone { position:absolute; z-index:2; left:2.4%; top:2.6vw; height:calc(min(52vw,300px) - 5.2vw); width:32%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 6px; border-radius:5.5vw; background:linear-gradient(180deg,#dff0fd,#eef7ff,#ffe9c9); text-align:center; font-size:12.5px; line-height:1.3; pointer-events:none; }
+  .ch-hero-scrim { display:none; }
   .ch-hero-copy {
     position: relative;
     z-index: 1;
@@ -297,12 +295,16 @@ const features = [
   /* Slow drift: one leg every 26s (a full round trip is 52s), so the
      movement is barely noticeable. Never runs for reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
-    .ch-hero-art { animation: ch-globe-drift 26s ease-in-out infinite alternate; }
+    .ch-hero { animation: ch-mesh 18s ease-in-out infinite alternate; }
+    .ch-hero-art { animation: ch-float 6s ease-in-out infinite alternate; }
+    .ch-hero-media::before { animation: ch-orbit 40s linear infinite; }
+    .ch-hero-media::after { animation: ch-plane 12s ease-in-out infinite alternate; }
   }
-  @keyframes ch-globe-drift {
-    from { transform: scale(1); }
-    to { transform: scale(1.015); }
-  }
+  @keyframes ch-mesh { from { background-position:0% 0%,100% 100%,0% 50%,50% 100%,0 0,0 0; } to { background-position:60% 40%,40% 60%,50% 0%,0% 60%,0 0,0 0; } }
+  @keyframes ch-float { from { transform:translateY(-8px) rotate(-1deg); } to { transform:translateY(10px) rotate(1deg); } }
+  @keyframes ch-orbit { from { transform:translateY(-50%) rotate(0deg); } to { transform:translateY(-50%) rotate(360deg); } }
+  @keyframes ch-orbit-laptop { from { transform:translate(50%,-50%) rotate(0deg); } to { transform:translate(50%,-50%) rotate(360deg); } }
+  @keyframes ch-plane { from { transform:translate(-30px,6px) rotate(-8deg); } to { transform:translate(30px,-6px) rotate(8deg); } }
 
   .ch-hero h1 {
     margin: 8px 0 0;
@@ -546,7 +548,7 @@ const features = [
     .ch-hero { margin-top: -26px; }
     .ch-hero-stage { padding: min(2.4vw,36px) 3vw min(2.2vw,32px); min-height: min(32vw,460px); box-sizing: border-box; display: flex; align-items: flex-start; }
     .ch-hero h1 { margin-top: 0; max-width: 580px; font-size: 36px; line-height: 1.26; }
-    .ch-hero-copy { width: 49%; max-width: none; padding: 0; }
+    .ch-hero-copy { width: 54%; max-width: none; padding: 0; }
     .ch-hero-note { font-size: 16.5px; }
     .ch-search { max-width: none; margin-inline: 0; }
     .ch-search input { font-size: 16px; }
@@ -562,13 +564,14 @@ const features = [
     /* The whole picture sits on the right of the stage (contain, never
        cropped); the white scrim on the left keeps the headline, search
        and chips readable over the pale sky part of the artwork. */
-    .ch-hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 68%; height: auto; margin: 0; background: none; }
+    .ch-hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 48%; height: auto; max-height:none; margin: 0; background: none; overflow:visible; }
+    .ch-hero-art { background-position:50% 50%; background-size:min(34vw,440px) auto; }
+    .ch-hero-media::before { right:50%; width:min(40vw,520px); transform:translate(50%,-50%); }
+    .ch-hero-media::before { animation-name: ch-orbit-laptop; }
+    .ch-hero-media::after { right:calc(50% - 12px); top:calc(50% - min(40vw,520px)/2 - 12px); }
     .ch-hero-msg-phone { display:none; }
     .ch-hero-msg-laptop { display:inline-flex; padding:7px 14px; margin-bottom:14px; font-size:14.5px; }
-    .ch-hero-scrim {
-      inset: 0;
-      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.32) 16%, rgba(255,255,255,0) 44%);
-    }
+
   }
 
   @media (min-width: 1024px) and (max-width: 1179px) {
