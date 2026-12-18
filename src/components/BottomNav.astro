@@ -13,8 +13,8 @@ const link = (p: string) => localePath(lang, p);
 const isDetail = path.startsWith('jobs/');
 const isHome = path === '';
 const isJobs = path === 'jobs' || path.startsWith('jobs/');
-const isCountries = path === 'career-matching' || path.startsWith('career-matching/');
-const isGuides = path.startsWith('guides');
+const isCareer = path === 'career-matching' || path.startsWith('career-matching/');
+const isScholarships = path === 'scholarships' || path.startsWith('scholarships/');
 const isSaved = path === 'saved-jobs' || path === 'favorites';
 
 const bn = lang === 'bn';
@@ -23,6 +23,7 @@ const others = [
   { icon:'🎓', label:'Scholarship', href:link('scholarships'), c:'#1d6fb8', bg:'#e3f0fd' },
   { icon:'🎯', label: bn?'ক্যারিয়ার ম্যাচিং':'Career Matching', href:link('career-matching'), c:'#5b4bc4', bg:'#e6e9fb' },
   { icon:'🌍', label: bn?'দেশ অনুযায়ী চাকরি':'Jobs by country', href:link('countries'), c:'#0b7a75', bg:'#e0f4f7' },
+  { icon:'🧭', label: bn?'গাইড':'Guides', href:link('guides'), c:'#7c3aed', bg:'#f0e8fb' },
   { icon:'🔔', label:'Job Alert', href:link('alerts'), c:'#b45309', bg:'#fff3e0' },
   { icon:'❤️', label: bn?'সাপোর্ট':'Support', href:link('support'), c:'#c2255c', bg:'#fdeaf2' },
   { icon:'👥', label:'Community', href:link('community'), c:'#0b7a75', bg:'#e0f4f7' },
@@ -30,10 +31,10 @@ const others = [
   { icon:'✉️', label: bn?'যোগাযোগ':'Contact', href:link('contact'), c:'#128a43', bg:'#e7f6ec' },
 ];
 const items = [
-  { key: 'nav.home' as const, href: link(''), icon: '🏠', active: isHome },
-  { key: 'nav.jobs' as const, href: link('jobs'), icon: '💼', active: isJobs },
-  { key: 'nav.countries' as const, href: link('career-matching'), icon: '🎯', active: isCountries, label: bn?'আমার জন্য চাকরি':'Career' },
-  { key: 'nav.guides' as const, href: link('guides'), icon: '🧭', active: isGuides },
+  { key: 'nav.home' as const, core: 'nav.home' as string | undefined, href: link(''), icon: '🏠', active: isHome, label: undefined as string | undefined },
+  { key: 'nav.jobs' as const, core: 'nav.jobs' as string | undefined, href: link('jobs'), icon: '💼', active: isJobs, label: undefined as string | undefined },
+  { key: 'nav.countries' as const, core: undefined as string | undefined, href: link('career-matching'), icon: '🎯', active: isCareer, label: bn?'ক্যারিয়ার ম্যাচিং':'Career Matching' },
+  { key: 'nav.guides' as const, core: undefined as string | undefined, href: link('scholarships'), icon: '🎓', active: isScholarships, label: bn?'স্কলারশিপ':'Scholarship' },
 ];
 ---
 {!isDetail && (
@@ -43,7 +44,7 @@ const items = [
         class:list={['bottom-nav-item', item.active && 'is-active']}
         href={item.href}
         aria-current={item.active ? 'page' : undefined}
-        data-core={item.key}
+        data-core={item.core}
       >
         <span class="bottom-nav-ico" aria-hidden="true">
           {item.icon}
@@ -132,7 +133,7 @@ const items = [
       line-height: 1;
     }
     .bottom-nav-badge[hidden] { display: none; }
-    .bottom-nav-label{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+    .bottom-nav-label{max-width:100%;white-space:normal;text-align:center;overflow:hidden;line-height:1.1;font-size:11.5px}
     .others-toggle{border:0;background:none;font:inherit;cursor:pointer}
     .others-sheet{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));padding:14px;border-radius:22px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px) saturate(1.5);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 28px 56px rgba(18,58,92,.28);z-index:65}
     .others-sheet[hidden]{display:none}
