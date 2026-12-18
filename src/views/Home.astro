@@ -193,23 +193,6 @@ const faqs=[
       </div>
     </div>
 
-    <div class="ch-paths-block">
-      <h2 data-core="home.pathTitle">{L('আপনি কী চান?', 'What do you want?')}</h2>
-      <div class="ch-path-cards">
-        {
-          paths.map((p) => (
-            <a class:list={['ch-path-card', `is-${p.tone}`]} href={p.href}>
-              <span class="ch-path-ico" aria-hidden="true">{p.icon}</span>
-              <span class="ch-path-copy">
-                <strong>{p.title}</strong>
-                <span>{p.text}</span>
-              </span>
-              <span class="ch-path-arrow" aria-hidden="true">➜</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
   </section>
 
   <section class="ch-features" aria-labelledby="ch-more-title">
@@ -226,6 +209,26 @@ const faqs=[
           </a>
         ))
       }
+    </div>
+  </section>
+
+  <section class="ch-paths-section">
+    <div class="ch-paths-block">
+      <h2 data-core="home.pathTitle">{L('আপনি কী চান?', 'What do you want?')}</h2>
+      <div class="ch-path-cards">
+        {
+          paths.map((p) => (
+            <a class:list={['ch-path-card', `is-${p.tone}`]} href={p.href}>
+              <span class="ch-path-ico" aria-hidden="true">{p.icon}</span>
+              <span class="ch-path-copy">
+                <strong>{p.title}</strong>
+                <span>{p.text}</span>
+              </span>
+              <span class="ch-path-arrow" aria-hidden="true">➜</span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -771,6 +774,23 @@ const faqs=[
 .ch-feature-card.is-support .ch-feature-ico{font-size:52px!important;padding:16px!important;border-radius:22px!important;background:rgba(255,255,255,.24)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)!important;animation:chSupBeat 1.6s ease-in-out infinite}
 .ch-feature-card.is-support .ch-feature-arrow{width:52px!important;height:52px!important;font-size:22px;background:#fff!important;color:#c2185b!important;animation:chSupPulse 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ch-feature-card.is-support,.ch-feature-card.is-support .ch-feature-ico,.ch-feature-card.is-support .ch-feature-arrow{animation:none}}
+
+/* reorder: colorful feature cards */
+.ch-features{padding-top:14px}
+.ch-feature-card{position:relative;overflow:hidden;border:2px solid #fff!important;box-shadow:0 16px 34px rgba(18,58,92,.18)!important;color:#fff!important}
+.ch-feature-card::after{content:"";position:absolute;right:-30px;top:-40px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18)}
+.ch-feature-card strong{color:#fff!important;font-size:19px}
+.ch-feature-card>span:nth-child(3){color:rgba(255,255,255,.95)!important;font-weight:600}
+.ch-feature-sub{color:rgba(255,255,255,.9)!important}
+.ch-feature-ico{background:rgba(255,255,255,.92)!important;font-size:30px!important;box-shadow:0 8px 18px rgba(0,0,0,.18)!important}
+.ch-feature-arrow{background:#fff!important;color:#123a5c!important;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.ch-feature-card.is-scholar{background:linear-gradient(130deg,#f59e0b,#e86a17 55%,#be185d)}
+.ch-feature-card.is-match{background:linear-gradient(130deg,#38bdf8,#1d6fb8 55%,#123a5c)}
+.ch-feature-card.is-alert{background:linear-gradient(130deg,#fb7185,#e11d48 55%,#9f1239)}
+.ch-feature-card.is-guide{background:linear-gradient(130deg,#a78bfa,#7c3aed 55%,#4c1d95)}
+.ch-feature-card.is-country{background:linear-gradient(130deg,#2dd4bf,#0d9488 55%,#115e59)}
+.ch-feature-card.is-community{background:linear-gradient(130deg,#f472b6,#db2777 55%,#831843)}
+.ch-paths-section{padding:6px 0 14px;background:#fff}
 </style>
 
 <script>
