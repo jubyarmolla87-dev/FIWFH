@@ -11,6 +11,17 @@
 export const JOBS_DIR = 'src/content/jobs';
 export const SETTINGS_PATH = 'src/data/admin-settings.ts';
 
+// Blob contents are immutable per SHA, so cache them for the life of the
+// serverless instance. Without this, every admin load re-read every job
+// file from GitHub (600+ API calls), exhausting the token's hourly rate
+// limit and timing out — the recurring admin "error: internal".
+const blobCache = new Map();
+const BLOB_CACHE_MAX = 8000;
+function cacheBlob(sha, content) {
+  if (blobCache.size >= BLOB_CACHE_MAX) blobCache.delete(blobCache.keys().next().value);
+  blobCache.set(sha, content);
+}
+
 export class GitHubError extends Error {
   constructor(status, message) {
     super(message);
@@ -93,22 +104,30 @@ export function createGitHubClient({ token, repo, branch = 'main', fetchImpl = f
       const headCommit = await request(`/repos/${repo}/git/commits/${headSha}`);
       const baseTree = headCommit.tree.sha;
 
-      const tree = [];
-      for (const change of changes) {
-        if (change.content === null) {
-          tree.push({ path: change.path, mode: '100644', type: 'blob', sha: null });
-          continue;
+      const tree = new Array(changes.length);
+      let blobCursor = 0;
+      const blobWorkers = Array.from({ length: Math.min(10, changes.length) }, async () => {
+        while (blobCursor < changes.length) {
+          const index = blobCursor;
+          blobCursor += 1;
+          const change = changes[index];
+          if (change.content === null) {
+            tree[index] = { path: change.path, mode: '100644', type: 'blob', sha: null };
+            continue;
+          }
+          const blob = await request(`/repos/${repo}/git/blobs`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              content: Buffer.from(change.content, 'utf8').toString('base64'),
+              encoding: 'base64',
+            }),
+          });
+          cacheBlob(blob.sha, change.content);
+          tree[index] = { path: change.path, mode: '100644', type: 'blob', sha: blob.sha };
         }
-        const blob = await request(`/repos/${repo}/git/blobs`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            content: Buffer.from(change.content, 'utf8').toString('base64'),
-            encoding: 'base64',
-          }),
-        });
-        tree.push({ path: change.path, mode: '100644', type: 'blob', sha: blob.sha });
-      }
+      });
+      await Promise.all(blobWorkers);
 
       const newTree = await request(`/repos/${repo}/git/trees`, {
         method: 'POST',
@@ -140,8 +159,12 @@ export function createGitHubClient({ token, repo, branch = 'main', fetchImpl = f
         while (cursor < entries.length) {
           const entry = entries[cursor];
           cursor += 1;
-          const blob = await request(`/repos/${repo}/git/blobs/${entry.sha}`);
-          const content = Buffer.from(String(blob.content ?? '').replace(/\n/g, ''), 'base64').toString('utf8');
+          let content = blobCache.get(entry.sha);
+          if (content === undefined) {
+            const blob = await request(`/repos/${repo}/git/blobs/${entry.sha}`);
+            content = Buffer.from(String(blob.content ?? '').replace(/\n/g, ''), 'base64').toString('utf8');
+            cacheBlob(entry.sha, content);
+          }
           const filename = entry.path.slice(JOBS_DIR.length + 1);
           files.push({ id: filename.replace(/\.md$/, ''), path: entry.path, sha: entry.sha, content });
         }

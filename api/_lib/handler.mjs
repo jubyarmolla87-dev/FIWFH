@@ -501,6 +501,10 @@ export function createAdminHandler(deps = {}) {
       return sendJson(res, 404, { error: 'unknown-resource' });
     } catch (error) {
       if (error instanceof HttpError) return sendJson(res, error.status, error.payload);
+      if (error instanceof GitHubError && (error.status === 403 || error.status === 429)) {
+        console.error('[fiwfh-admin] GitHub rate limit:', error.message);
+        return sendJson(res, 503, { error: 'github-rate-limit', message: 'GitHub rate limit reached. Wait a few minutes and try again; nothing was lost.' });
+      }
       if (error instanceof GitHubError && (error.status === 409 || error.status === 422)) {
         return sendJson(res, 409, { error: 'conflict', message: 'GitHub rejected the write (the file may have changed). Reload and try again.' });
       }
