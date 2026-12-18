@@ -43,7 +43,7 @@ const endingCounts = {
     return left !== null && left >= 0 && left <= 7;
   }).length,
 };
-const womenCount = jobs.filter((j) => j.data.gender === 'any' || j.data.gender === 'female').length;
+const womenCount = jobs.filter((j) => j.data.gender === 'female').length;
 const title = L('বিদেশের চাকরি', 'Jobs abroad');
 const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
 ---
@@ -524,7 +524,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
           if (!ok) return false;
         }
         if (s.eligibility.length && !(d.bdEligible==='yes'||d.visaSupport==='employer-assisted')) return false;
-        if (s.gender.length && !(d.gender==='any'||d.gender==='female')) return false;
+        if (s.gender.length && !(d.gender==='female')) return false;
         if (s.education.length && !['none', 'secondary'].includes(d.qual ?? '')) return false;
         if (s.ending.length && d.deadline) {
           const days = Math.round((Date.parse(`${d.deadline}T00:00:00`) - Date.parse(`${todayKey}T00:00:00`)) / 86400000);

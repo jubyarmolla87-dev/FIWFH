@@ -21,7 +21,7 @@ export const ENUMS = {
   meals: ['provided', 'allowance', 'not-provided', 'unknown'],
   transport: ['provided', 'allowance', 'not-provided', 'unknown'],
   airfare: ['employer', 'employee', 'shared', 'unknown'],
-  gender: ['any', 'male', 'female'],
+  gender: ['any', 'male', 'female', 'unknown'],
   eligibility: ['explicitly-open', 'unclear', 'restricted'],
   qualificationLevel: ['none', 'secondary', 'vocational', 'degree'],
   internationalApplicants: ['open', 'restricted', 'unknown'],
@@ -215,7 +215,7 @@ export function normalizeJobInput(raw = {}) {
   out.meals = out.meals ?? 'unknown';
   out.transport = out.transport ?? 'unknown';
   out.airfare = out.airfare ?? 'unknown';
-  out.gender = out.gender ?? 'any';
+  out.gender = out.gender ?? 'unknown';
   out.eligibility = out.eligibility ?? 'unclear';
   out.internationalApplicants = out.internationalApplicants ?? 'unknown';
   out.bangladeshEligible = out.bangladeshEligible ?? 'unknown';

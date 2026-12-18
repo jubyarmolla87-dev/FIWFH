@@ -171,8 +171,8 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   {d.bangladeshEligible==='yes' ? <span class="jc-elig is-yes">🇧🇩 {L('বাংলাদেশিরা apply করতে পারবেন','Bangladeshis can apply')}</span> : d.visaSupport==='employer-assisted' ? <span class="jc-elig is-yes">🛂 {L('Visa support আছে','Visa support')}</span> : <span class="jc-elig">❓ {L('যোগ্যতা সোর্সে যাচাই করুন','Check eligibility at source')}</span>}
 
   <div class="jc-gender">
-    <span class:list={['jc-gender-chip', d.gender==='any'||d.gender==='female' ? 'is-yes' : d.gender==='male' ? 'is-no' : '']}>👩 {d.gender==='any'||d.gender==='female' ? L('মেয়েরা আবেদন করতে পারবেন','Women can apply') : d.gender==='male' ? L('মেয়েরা আবেদন করতে পারবেন না','Women cannot apply') : L('মেয়েরা: সোর্সে যাচাই করুন','Women: check at source')}</span>
-    <span class:list={['jc-gender-chip', d.gender==='any'||d.gender==='male' ? 'is-yes' : d.gender==='female' ? 'is-no' : '']}>👨 {d.gender==='any'||d.gender==='male' ? L('ছেলেরা আবেদন করতে পারবেন','Men can apply') : d.gender==='female' ? L('ছেলেরা আবেদন করতে পারবেন না','Men cannot apply') : L('ছেলেরা: সোর্সে যাচাই করুন','Men: check at source')}</span>
+    <span class:list={['jc-gender-chip', d.gender==='female' ? 'is-yes' : d.gender==='male' ? 'is-no' : '']}>👩 {d.gender==='female' ? L('মেয়েরা আবেদন করতে পারবেন','Women can apply') : d.gender==='male' ? L('মেয়েরা আবেদন করতে পারবেন না','Women cannot apply') : L('মেয়েরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Women — not stated in the notice, check the original source before applying')}</span>
+    <span class:list={['jc-gender-chip', d.gender==='male' ? 'is-yes' : d.gender==='female' ? 'is-no' : '']}>👨 {d.gender==='male' ? L('ছেলেরা আবেদন করতে পারবেন','Men can apply') : d.gender==='female' ? L('ছেলেরা আবেদন করতে পারবেন না','Men cannot apply') : L('ছেলেরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Men — not stated in the notice, check the original source before applying')}</span>
   </div>
   <div class="jc-salary">
     <strong class="jc-salary-main">💰 <span data-core="job.coreSalary">{t(lang, 'job.coreSalary')}</span>{salary ? ` (${salary})` : ''}</strong>

@@ -135,8 +135,8 @@ const languageText = d.languageRequirement
   ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
   : null;
 const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'} ${L('বছর', 'years')}` : SEE_SOURCE;
-const womenText = d.gender==='any'||d.gender==='female' ? L('👩 মেয়েরা আবেদন করতে পারবেন','👩 Women can apply') : d.gender==='male' ? L('👩 মেয়েরা আবেদন করতে পারবেন না (সোর্সে শুধু পুরুষ)','👩 Women cannot apply (male only in source)') : L('👩 মেয়েরা: সোর্সে যাচাই করুন','👩 Women: check at source');
-const menText = d.gender==='any'||d.gender==='male' ? L('👨 ছেলেরা আবেদন করতে পারবেন','👨 Men can apply') : d.gender==='female' ? L('👨 ছেলেরা আবেদন করতে পারবেন না (সোর্সে শুধু মহিলা)','👨 Men cannot apply (female only in source)') : L('👨 ছেলেরা: সোর্সে যাচাই করুন','👨 Men: check at source');
+const womenText = d.gender==='female' ? L('👩 মেয়েরা আবেদন করতে পারবেন','👩 Women can apply') : d.gender==='male' ? L('👩 মেয়েরা আবেদন করতে পারবেন না (সোর্সে শুধু পুরুষ)','👩 Women cannot apply (male only in source)') : L('👩 মেয়েরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👩 Women — not stated in the notice, check the original source before applying');
+const menText = d.gender==='male' ? L('👨 ছেলেরা আবেদন করতে পারবেন','👨 Men can apply') : d.gender==='female' ? L('👨 ছেলেরা আবেদন করতে পারবেন না (সোর্সে শুধু মহিলা)','👨 Men cannot apply (female only in source)') : L('👨 ছেলেরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👨 Men — not stated in the notice, check the original source before applying');
 
 /* 4 — Benefits: only rows the source actually states. */
 const benefitRow = (value: { label: string; value: string } | null) => value;
