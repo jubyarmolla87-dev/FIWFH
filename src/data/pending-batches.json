@@ -828,69 +828,26 @@
       "id": "small-02",
       "title": "small-02",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "germany-staff-product-engineer-intercom",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-distributor-english-speaking-pressen-morgontj-nst-kommanditbolag",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-teacher-english-internationella-engelska-skolan-i-sverige-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-teacher-english-ages-11-16-internationella-engelska-skolan-i-sverige-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-solutions-consultant-with-swedish-and-english-workwide-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-teacher-english-spanish-ages-10-15-internationella-engelska-skol-6813cfc1",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-norwegian-speaking-lifestyle-manager-qsp-sweden-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-finnish-speaking-lifestyle-manager-qsp-sweden-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-german-speaking-product-manager-verendus-system-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-danish-speaking-content-publisher-digital-fans-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-swedish-speaking-game-presenter-evolution-gaming-ltd",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-customer-support-associate-german-speaking-sellhelp-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-swedish-speaking-business-development-representative-teleperform-0c601b95",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-polish-speaking-customer-service-representative-academic-work-sweden-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-sales-development-representative-english-german-dutch-swedish-no-b7e4db51",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "germany-staff-product-engineer-intercom",
+        "sweden-distributor-english-speaking-pressen-morgontj-nst-kommanditbolag",
+        "sweden-teacher-english-internationella-engelska-skolan-i-sverige-ab",
+        "sweden-teacher-english-ages-11-16-internationella-engelska-skolan-i-sverige-ab",
+        "sweden-solutions-consultant-with-swedish-and-english-workwide-ab",
+        "sweden-teacher-english-spanish-ages-10-15-internationella-engelska-skol-6813cfc1",
+        "sweden-norwegian-speaking-lifestyle-manager-qsp-sweden-ab",
+        "sweden-finnish-speaking-lifestyle-manager-qsp-sweden-ab",
+        "sweden-german-speaking-product-manager-verendus-system-ab",
+        "sweden-danish-speaking-content-publisher-digital-fans-ab",
+        "sweden-swedish-speaking-game-presenter-evolution-gaming-ltd",
+        "sweden-customer-support-associate-german-speaking-sellhelp-ab",
+        "sweden-swedish-speaking-business-development-representative-teleperform-0c601b95",
+        "sweden-polish-speaking-customer-service-representative-academic-work-sweden-ab",
+        "sweden-sales-development-representative-english-german-dutch-swedish-no-b7e4db51"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
