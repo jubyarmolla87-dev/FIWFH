@@ -853,69 +853,26 @@
       "id": "small-03",
       "title": "small-03",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "sweden-italian-speaking-supply-chain-procurement-support-incluso-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-site-reliability-engineer-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-platform-engineer-managed-postgres-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-ai-platform-engineer-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-product-manager-administration-governance-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-software-engineer-ai-tooling-infrastructure-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-software-engineer-turso-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-head-of-new-media-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-regional-bdr-team-manager-canonical",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-finops-data-engineer-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-partner-sales-manager-ihv-alliances-canonical",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-product-manager-auth-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-partner-sales-director-ihv-alliances-canonical",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-senior-accountant-supabase",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-senior-engineering-manager-consumer-new-verticals-flex",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "sweden-italian-speaking-supply-chain-procurement-support-incluso-ab",
+        "remote-site-reliability-engineer-supabase",
+        "remote-platform-engineer-managed-postgres-supabase",
+        "remote-ai-platform-engineer-supabase",
+        "remote-product-manager-administration-governance-supabase",
+        "remote-software-engineer-ai-tooling-infrastructure-supabase",
+        "remote-software-engineer-turso-supabase",
+        "remote-head-of-new-media-supabase",
+        "remote-regional-bdr-team-manager-canonical",
+        "remote-finops-data-engineer-supabase",
+        "remote-partner-sales-manager-ihv-alliances-canonical",
+        "remote-product-manager-auth-supabase",
+        "remote-partner-sales-director-ihv-alliances-canonical",
+        "remote-senior-accountant-supabase",
+        "remote-senior-engineering-manager-consumer-new-verticals-flex"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
