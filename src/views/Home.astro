@@ -146,7 +146,7 @@ const faqs=[
           empty alt, no link, and the plain white ground shows before it
           loads so the headline and search never wait for the image. */}
       <div class="ch-hero-media" aria-hidden="true">
-        <div class="ch-hero-art"></div><span class="ch-ring-orange"></span><span class="ch-plane-orbit"><span class="ch-plane">✈️</span></span>
+        <svg class="ch-rings ch-rings-back" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingBack"><rect x="0" y="0" width="100" height="50"/></clipPath></defs><g clip-path="url(#chRingBack)" fill="none" stroke-width=".55"><ellipse cx="57" cy="50" rx="16.5" ry="6" stroke="#e86a17" transform="rotate(-18 57 50)"/><ellipse cx="57" cy="50" rx="15.5" ry="7.5" stroke="#123a5c" transform="rotate(22 57 50)"/><ellipse cx="57" cy="50" rx="17.5" ry="4.5" stroke="#ffb020" transform="rotate(-2 57 50)"/><ellipse cx="57" cy="50" rx="14.5" ry="9" stroke="#1d6fb8" transform="rotate(45 57 50)"/><ellipse cx="57" cy="50" rx="18" ry="3.5" stroke="#e86a17" transform="rotate(-35 57 50)"/><ellipse cx="57" cy="50" rx="13.5" ry="10.5" stroke="#123a5c" transform="rotate(-60 57 50)"/></g></svg><div class="ch-hero-art"></div><svg class="ch-rings ch-rings-front" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingFront"><rect x="0" width="100" y="50" height="40.9"/></clipPath></defs><g clip-path="url(#chRingFront)" fill="none" stroke-width=".55"><ellipse cx="57" cy="50" rx="16.5" ry="6" stroke="#e86a17" transform="rotate(-18 57 50)"/><ellipse cx="57" cy="50" rx="15.5" ry="7.5" stroke="#123a5c" transform="rotate(22 57 50)"/><ellipse cx="57" cy="50" rx="17.5" ry="4.5" stroke="#ffb020" transform="rotate(-2 57 50)"/><ellipse cx="57" cy="50" rx="14.5" ry="9" stroke="#1d6fb8" transform="rotate(45 57 50)"/><ellipse cx="57" cy="50" rx="18" ry="3.5" stroke="#e86a17" transform="rotate(-35 57 50)"/><ellipse cx="57" cy="50" rx="13.5" ry="10.5" stroke="#123a5c" transform="rotate(-60 57 50)"/></g></svg><span class="ch-plane-orbit"><span class="ch-plane">✈️</span></span>
         <span class="ch-hero-scrim"></span>
       </div>
       <p class="ch-hero-msg ch-hero-msg-phone" aria-hidden="true"><span>✈️</span><span>{L('বাংলাদেশ থেকে','From Bangladesh')}</span><span>{L('সারা বিশ্বে','to the world')}</span><span>—</span><span>{L('যাচাই করা','Verified')}</span><span>{L('চাকরি,','jobs,')}</span><span>{L('সম্পূর্ণ ফ্রি','completely free')}</span></p>
@@ -326,6 +326,7 @@ const faqs=[
      copy (no overlap possible). Laptop: the picture sits on the right
      of the stage behind the copy, with a white scrim on the left. */
   .ch-hero-stage {
+    display:flex; flex-direction:column;
     position: relative;
     min-height: 0;
     padding: 0 0 8px;
@@ -335,7 +336,7 @@ const faqs=[
   .ch-hero-media {
     position: relative;
     z-index: 0;
-    height: 52vw; max-height: 300px;
+    width:min(100%,520px); aspect-ratio:1584/1440; margin-inline:auto;
     margin: 0;
     overflow: hidden;
     pointer-events: none;
@@ -347,14 +348,16 @@ const faqs=[
      shows — the scene sits IN the coloured background, like the
      approved preview. */
   .ch-hero-art { mix-blend-mode:multiply; position:absolute; inset:0; background-repeat:no-repeat; background-position:50% 50%; background-size:contain; }
-  .ch-hero-media::before { content:""; position:absolute; right:5vw; top:57%; width:min(46vw,255px); aspect-ratio:1; transform:translateY(-50%); border:2px dashed rgba(29,111,184,.45); border-radius:50%; }
-  .ch-ring-orange{position:absolute;right:calc(5vw - 14px);top:57%;width:min(50vw,283px);aspect-ratio:1;transform:translateY(-50%);border:2px dashed rgba(232,106,23,.55);border-radius:50%;}
-  .ch-plane-orbit{position:absolute;right:5vw;top:57%;width:min(46vw,255px);aspect-ratio:1;transform:translateY(-50%);}
-  .ch-plane{position:absolute;left:50%;top:-14px;transform:translateX(-50%) rotate(45deg);font-size:22px;filter:drop-shadow(0 3px 5px rgba(18,58,92,.35));}
+  .ch-hero-media::before { content:""; display:none; }
+  /* Slim angled rings ONLY around globe (60.8%,60% of emblem), back half under art, front half over globe, never into bodies */
+  .ch-rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .ch-rings-back{z-index:0}.ch-hero-art{z-index:1}.ch-rings-front{z-index:2}
+  .ch-plane-orbit{position:absolute;z-index:3;left:57%;top:55%;width:34%;aspect-ratio:1/.42;transform:translate(-50%,-50%) rotate(-14deg);pointer-events:none}
+  .ch-plane{position:absolute;left:0;top:0;font-size:clamp(16px,2.2vw,24px);line-height:1;offset-path:ellipse(50% 50% at 50% 50%);offset-rotate:auto 45deg;filter:drop-shadow(0 3px 5px rgba(18,58,92,.4))}
   .ch-hero-media::after { content:"";display:none; position:absolute; right:calc(5vw + min(46vw,255px)/2 - 12px); top:calc(57% - min(46vw,255px)/2 - 12px); font-size:20px; }
   .ch-hero-msg { margin:0; border:1.5px solid rgba(232,106,23,.6); border-radius:999px; background:linear-gradient(90deg,#dff0fd,#eef7ff,#ffe9c9); color:#123a5c; font-weight:700; box-shadow:0 8px 20px rgba(18,58,92,.12); }
   .ch-hero-msg-laptop { display:none; }
-  .ch-hero-msg-phone { position:absolute; z-index:2; left:3%; top:3vw; width:min(46%,168px); box-sizing:border-box; display:flex; flex-flow:row wrap; align-items:center; justify-content:center; gap:2px 4px; padding:9px 8px; border-radius:18px; background:linear-gradient(180deg,#dff0fd,#eef7ff,#ffe9c9); text-align:center; font-size:12.5px; line-height:1.35; pointer-events:none; }
+  .ch-hero-msg-phone { order:-1; position:relative; z-index:2; width:calc(100% - 24px); max-width:520px; margin:10px auto 2px; box-sizing:border-box; display:flex; flex-flow:row wrap; align-items:center; justify-content:center; gap:2px 4px; padding:7px 10px; border-radius:999px; background:linear-gradient(180deg,#dff0fd,#eef7ff,#ffe9c9); text-align:center; font-size:12.5px; line-height:1.35; pointer-events:none; }
   .ch-hero-scrim { display:none; }
   .ch-hero-copy {
     position: relative;
@@ -366,10 +369,7 @@ const faqs=[
      movement is barely noticeable. Never runs for reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
     .ch-hero { animation: ch-mesh 18s ease-in-out infinite alternate; }
-    .ch-hero-art { animation: ch-float 6s ease-in-out infinite alternate; }
-    .ch-hero-media::before { animation: ch-orbit 40s linear infinite; }
-    .ch-ring-orange{animation:ch-ring-rev 46s linear infinite;}
-    .ch-plane-orbit{animation:ch-plane-orbit 24s ease-in-out infinite;}
+    .ch-plane{animation:ch-plane-path 26s ease-in-out infinite;}
   }
   @keyframes ch-mesh { from { background-position:0% 0%,100% 100%,0% 50%,50% 100%,0 0,0 0; } to { background-position:60% 40%,40% 60%,50% 0%,0% 60%,0 0,0 0; } }
   @keyframes ch-float { from { transform:translateY(-8px) rotate(-1deg); } to { transform:translateY(10px) rotate(1deg); } }
@@ -377,9 +377,8 @@ const faqs=[
   @keyframes ch-orbit-laptop { from { transform:translate(50%,-50%) rotate(0deg); } to { transform:translate(50%,-50%) rotate(360deg); } }
   @keyframes ch-ring-rev{from{transform:translateY(-50%) rotate(360deg)}to{transform:translateY(-50%) rotate(0deg)}}
   @keyframes ch-ring-rev-laptop{from{transform:translate(50%,-50%) rotate(360deg)}to{transform:translate(50%,-50%) rotate(0deg)}}
-  /* Plane orbits, pausing briefly at 6 country points around circle */
-  @keyframes ch-plane-orbit{0%,9%{transform:translateY(-50%) rotate(0deg)}19%,28%{transform:translateY(-50%) rotate(60deg)}38%,47%{transform:translateY(-50%) rotate(120deg)}57%,66%{transform:translateY(-50%) rotate(180deg)}76%,85%{transform:translateY(-50%) rotate(240deg)}93%,97%{transform:translateY(-50%) rotate(300deg)}100%{transform:translateY(-50%) rotate(360deg)}}
-  @keyframes ch-plane-orbit-laptop{0%,9%{transform:translate(50%,-50%) rotate(0deg)}19%,28%{transform:translate(50%,-50%) rotate(60deg)}38%,47%{transform:translate(50%,-50%) rotate(120deg)}57%,66%{transform:translate(50%,-50%) rotate(180deg)}76%,85%{transform:translate(50%,-50%) rotate(240deg)}93%,97%{transform:translate(50%,-50%) rotate(300deg)}100%{transform:translate(50%,-50%) rotate(360deg)}}
+  /* Plane on orange/navy ring, pausing at country points */
+  @keyframes ch-plane-path{0%,9%{offset-distance:0%}19%,28%{offset-distance:17%}38%,47%{offset-distance:34%}57%,66%{offset-distance:50%}76%,85%{offset-distance:67%}93%,97%{offset-distance:84%}100%{offset-distance:100%}}
 
   .ch-hero h1 {
     margin: 8px 0 0;
@@ -685,7 +684,7 @@ const faqs=[
     .ch-hero { margin-top: -26px; }
     .ch-hero-stage { padding: min(2.4vw,36px) 3vw min(2.2vw,32px); min-height: min(32vw,460px); box-sizing: border-box; display: flex; align-items: flex-start; }
     .ch-hero h1 { margin-top: 0; max-width: 580px; font-size: 36px; line-height: 1.26; }
-    .ch-hero-copy { width: 54%; max-width: none; padding: 0; }
+    .ch-hero-copy { width: 50%; max-width: none; padding: 0; }
     .ch-hero-note { font-size: 16.5px; }
     .ch-search { max-width: none; margin-inline: 0; }
     .ch-search input { font-size: 16px; }
@@ -709,12 +708,8 @@ const faqs=[
     /* The whole picture sits on the right of the stage (contain, never
        cropped); the white scrim on the left keeps the headline, search
        and chips readable over the pale sky part of the artwork. */
-    .ch-hero-media { position: absolute; top: 0; right: 3vw; bottom: 0; width: 48%; height: auto; max-height:none; margin: 0; background: none; overflow:visible; }
-    .ch-hero-art { background-position:38% 50%; background-size:contain; }
-    .ch-hero-media::before { right:50%; top:57%; width:min(34vw,440px); transform:translate(50%,-50%); }
-    .ch-hero-media::before { animation-name: ch-orbit-laptop; }
-    .ch-ring-orange{right:50%;width:min(37vw,468px);transform:translate(50%,-50%);animation-name:ch-ring-rev-laptop;}
-    .ch-plane-orbit{right:50%;width:min(34vw,440px);transform:translate(50%,-50%);animation-name:ch-plane-orbit-laptop;}
+    .ch-hero-media { position: absolute; top: 50%; right: 1.5vw; width: min(46vw,540px); aspect-ratio:1584/1440; height:auto; max-height:none; margin: 0; background: none; overflow:visible; transform:translateY(-50%); }
+    .ch-hero-art { background-position:50% 50%; background-size:contain; }
     .ch-hero-msg-phone { display:none; }
     .ch-hero-msg-laptop { display:inline-flex; padding:7px 14px; margin-bottom:14px; font-size:14.5px; }
 
