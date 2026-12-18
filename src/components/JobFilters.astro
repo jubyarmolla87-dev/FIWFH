@@ -28,8 +28,9 @@ interface Props {
   experienceCounts: Record<string, number>;
   educationCounts: { low: number };
   endingCounts: { week: number };
+  womenCount?: number;
 }
-const { lang, experienceValues, countryCounts, sectorCounts, experienceCounts, educationCounts, endingCounts } = Astro.props;
+const { lang, experienceValues, countryCounts, sectorCounts, experienceCounts, educationCounts, endingCounts, womenCount = 0 } = Astro.props;
 
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const countryName = (c: (typeof COUNTRIES)[number]) => (lang === 'en' ? c.nameEn : c.nameBn);
@@ -78,6 +79,11 @@ const expLabel: Record<string, string> = {
     <label class="jf-quick jf-pill">
       <input type="checkbox" name="eligibility" value="bd" data-label={L('বাংলাদেশিরা apply করতে পারবেন / Visa support','Bangladeshis can apply / visa support')} />
       <span>🇧🇩 {L('বাংলাদেশিরা পারবেন','Bangladeshis can apply')}</span>
+    </label>
+    <label class="jf-quick jf-pill">
+      <input type="checkbox" name="gender" value="female" data-label={L('মেয়েদের জন্য','For women')} />
+      <span>👩 {L('মেয়েদের জন্য','For women')}</span>
+      <span class="jf-num">{num(womenCount)}</span>
     </label>
     <label class="jf-pill">
       <input type="checkbox" name="ending" value="7" data-label={L('৭ দিনে শেষ হচ্ছে', 'Ending within 7 days')} />

@@ -43,6 +43,7 @@ const endingCounts = {
     return left !== null && left >= 0 && left <= 7;
   }).length,
 };
+const womenCount = jobs.filter((j) => j.data.gender === 'any' || j.data.gender === 'female').length;
 const title = L('বিদেশের চাকরি', 'Jobs abroad');
 const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
 ---
@@ -91,6 +92,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     experienceCounts={experienceCounts}
     educationCounts={educationCounts}
     endingCounts={endingCounts}
+    womenCount={womenCount}
   />
 
   {/* Built by the filter script from the current form state, so it always
@@ -419,6 +421,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       for (const v of s.education) add('education', v, pillLabel('education', v));
       for (const v of s.ending) add('ending', v, pillLabel('ending', v));
       for (const v of s.eligibility) add('eligibility', v, pillLabel('eligibility', v));
+      for (const v of s.gender) add('gender', v, pillLabel('gender', v));
       activeBox.hidden = activeList.childElementCount === 0;
       if (countryCount) countryCount.textContent = bnDigits(s.country.length);
     }
@@ -455,6 +458,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         education: fd.getAll('education').map(String).filter(Boolean),
         ending: fd.getAll('ending').map(String).filter(Boolean),
         eligibility: fd.getAll('eligibility').map(String).filter(Boolean),
+        gender: fd.getAll('gender').map(String).filter(Boolean),
         sort: sortSel?.value ?? 'newest',
       };
     }
@@ -520,6 +524,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
           if (!ok) return false;
         }
         if (s.eligibility.length && !(d.bdEligible==='yes'||d.visaSupport==='employer-assisted')) return false;
+        if (s.gender.length && !(d.gender==='any'||d.gender==='female')) return false;
         if (s.education.length && !['none', 'secondary'].includes(d.qual ?? '')) return false;
         if (s.ending.length && d.deadline) {
           const days = Math.round((Date.parse(`${d.deadline}T00:00:00`) - Date.parse(`${todayKey}T00:00:00`)) / 86400000);
@@ -591,6 +596,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         for (const v of s.education) params.append('education', v);
         for (const v of s.ending) params.append('ending', v);
         for (const v of s.eligibility) params.append('eligibility', v);
+        for (const v of s.gender) params.append('gender', v);
         if (s.language) params.set('language', s.language);
         if (s.sort && s.sort !== 'newest') params.set('sort', s.sort);
         const qs = params.toString();

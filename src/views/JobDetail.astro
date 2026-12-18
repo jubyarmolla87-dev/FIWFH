@@ -135,10 +135,8 @@ const languageText = d.languageRequirement
   ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
   : null;
 const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'} ${L('বছর', 'years')}` : SEE_SOURCE;
-const genderText =
-  d.gender === 'male' ? L('শুধু পুরুষ (সোর্সে উল্লেখ আছে)', 'Male only (as stated in the source)')
-  : d.gender === 'female' ? L('শুধু মহিলা (সোর্সে উল্লেখ আছে)', 'Female only (as stated in the source)')
-  : null;
+const womenText = d.gender==='any'||d.gender==='female' ? L('👩 মেয়েরা আবেদন করতে পারবেন','👩 Women can apply') : d.gender==='male' ? L('👩 মেয়েরা আবেদন করতে পারবেন না (সোর্সে শুধু পুরুষ)','👩 Women cannot apply (male only in source)') : L('👩 মেয়েরা: সোর্সে যাচাই করুন','👩 Women: check at source');
+const menText = d.gender==='any'||d.gender==='male' ? L('👨 ছেলেরা আবেদন করতে পারবেন','👨 Men can apply') : d.gender==='female' ? L('👨 ছেলেরা আবেদন করতে পারবেন না (সোর্সে শুধু মহিলা)','👨 Men cannot apply (female only in source)') : L('👨 ছেলেরা: সোর্সে যাচাই করুন','👨 Men: check at source');
 
 /* 4 — Benefits: only rows the source actually states. */
 const benefitRow = (value: { label: string; value: string } | null) => value;
@@ -344,7 +342,8 @@ const breadcrumbItems = [
               <div><dt>{t(lang, 'job.experience')}</dt><dd>{experienceText}</dd></div>
               <div><dt>{t(lang, 'job.language')}</dt><dd>{languageText ?? (langs.length === 0 ? NOT_STATED : '')}{langs.length > 0 && <span> · {langs.map((l) => languageChipText(l, lang)).join(', ')}</span>}</dd></div>
               <div><dt>{t(lang, 'job.age')}</dt><dd>{ageText}</dd></div>
-              {genderText && <div><dt>{L('কার জন্য', 'Who for')}</dt><dd>{genderText}</dd></div>}
+              <div><dt>{L('মেয়েদের জন্য', 'For women')}</dt><dd>{womenText}</dd></div>
+              <div><dt>{L('ছেলেদের জন্য', 'For men')}</dt><dd>{menText}</dd></div>
               {d.documents.length > 0 && (
                 <div><dt>{L('লাগবে এমন কাগজ', 'Documents needed')}</dt><dd>{d.documents.map((doc) => (lang === 'en' ? doc.en : doc.bn)).join(' · ')}</dd></div>
               )}

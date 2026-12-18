@@ -121,7 +121,7 @@ const jobSchema = z
       .default([]),
     skills: z.array(bilingual).default([]),
     /** Only set when the original advertisement explicitly states it. */
-    gender: z.enum(['any', 'male', 'female']).default('any'),
+    gender: z.enum(['any', 'male', 'female', 'unknown']).default('unknown'),
 
     /* eligibility ----------------------------------------------------- */
     /**
