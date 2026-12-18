@@ -13,7 +13,7 @@ const link = (p: string) => localePath(lang, p);
 const isDetail = path.startsWith('jobs/');
 const isHome = path === '';
 const isJobs = path === 'jobs' || path.startsWith('jobs/');
-const isCountries = path === 'countries' || path.startsWith('countries/');
+const isCountries = path === 'career-matching' || path.startsWith('career-matching/');
 const isGuides = path.startsWith('guides');
 const isSaved = path === 'saved-jobs' || path === 'favorites';
 
@@ -22,6 +22,7 @@ const others = [
   { icon:'🔖', label: bn?'সেভ করা চাকরি':'Saved jobs', href:link('saved-jobs'), c:'#c2410c', bg:'#fff0dd' },
   { icon:'🎓', label:'Scholarship', href:link('scholarships'), c:'#1d6fb8', bg:'#e3f0fd' },
   { icon:'🎯', label: bn?'ক্যারিয়ার ম্যাচিং':'Career Matching', href:link('career-matching'), c:'#5b4bc4', bg:'#e6e9fb' },
+  { icon:'🌍', label: bn?'দেশ অনুযায়ী চাকরি':'Jobs by country', href:link('countries'), c:'#0b7a75', bg:'#e0f4f7' },
   { icon:'🔔', label:'Job Alert', href:link('alerts'), c:'#b45309', bg:'#fff3e0' },
   { icon:'❤️', label: bn?'সাপোর্ট':'Support', href:link('support'), c:'#c2255c', bg:'#fdeaf2' },
   { icon:'👥', label:'Community', href:link('community'), c:'#0b7a75', bg:'#e0f4f7' },
@@ -31,7 +32,7 @@ const others = [
 const items = [
   { key: 'nav.home' as const, href: link(''), icon: '🏠', active: isHome },
   { key: 'nav.jobs' as const, href: link('jobs'), icon: '💼', active: isJobs },
-  { key: 'nav.countries' as const, href: link('countries'), icon: '🌍', active: isCountries },
+  { key: 'nav.countries' as const, href: link('career-matching'), icon: '🎯', active: isCountries, label: bn?'আমার জন্য চাকরি':'Career' },
   { key: 'nav.guides' as const, href: link('guides'), icon: '🧭', active: isGuides },
 ];
 ---
@@ -48,7 +49,7 @@ const items = [
           {item.icon}
           {item.badge && <span class="bottom-nav-badge" data-saved-badge hidden>0</span>}
         </span>
-        <span class="bottom-nav-label">{t(lang, item.key)}</span>
+        <span class="bottom-nav-label">{item.label ?? t(lang, item.key)}</span>
       </a>
     ))}
     <button type="button" class="bottom-nav-item others-toggle" data-others-toggle aria-expanded="false">

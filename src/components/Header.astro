@@ -31,6 +31,7 @@ const others = [
   { icon:'🔖', label: bn?'সেভ করা চাকরি':'Saved jobs', href:link('saved-jobs'), c:'#c2410c', bg:'#fff0dd' },
   { icon:'🎓', label:'Scholarship', href:link('scholarships'), c:'#1d6fb8', bg:'#e3f0fd' },
   { icon:'🎯', label: bn?'ক্যারিয়ার ম্যাচিং':'Career Matching', href:link('career-matching'), c:'#5b4bc4', bg:'#e6e9fb' },
+  { icon:'🌍', label: bn?'দেশ অনুযায়ী চাকরি':'Jobs by country', href:link('countries'), c:'#0b7a75', bg:'#e0f4f7' },
   { icon:'🔔', label:'Job Alert', href:link('alerts'), c:'#b45309', bg:'#fff3e0' },
   { icon:'❤️', label: bn?'সাপোর্ট':'Support', href:link('support'), c:'#c2255c', bg:'#fdeaf2' },
   { icon:'👥', label:'Community', href:link('community'), c:'#0b7a75', bg:'#e0f4f7' },
@@ -47,7 +48,7 @@ const others = [
     <nav class="clean-nav" aria-label={t(lang, 'nav.menu')}>
       <a class:list={['clean-nav-link', isActive(link('')) && 'is-active']} href={link('')} data-core="nav.home"><span class="clean-nav-ico" aria-hidden="true">🏠</span>{t(lang, 'nav.home')}</a>
       <a class:list={['clean-nav-link', isActive(link('jobs')) && 'is-active']} href={link('jobs')} data-core="nav.jobs"><span class="clean-nav-ico" aria-hidden="true">💼</span>{t(lang, 'nav.jobs')}</a>
-      <a class:list={['clean-nav-link', isActive(link('countries')) && 'is-active']} href={link('countries')} data-core="nav.countries"><span class="clean-nav-ico" aria-hidden="true">🌍</span>{t(lang, 'nav.countries')}</a>
+      <a class:list={['clean-nav-link', isActive(link('career-matching')) && 'is-active']} href={link('career-matching')}><span class="clean-nav-ico" aria-hidden="true">🎯</span>{bn?'আমার জন্য চাকরি':'Career Matching'}</a>
       <a class:list={['clean-nav-link', isActive(link('guides')) && 'is-active']} href={link('guides')} data-core="nav.guides"><span class="clean-nav-ico" aria-hidden="true">🧭</span>{t(lang, 'nav.guides')}</a>
       <details class="others-menu" data-others-menu>
         <summary class="clean-nav-link others-btn"><span class="clean-nav-ico" aria-hidden="true">✨</span>{bn ? 'অন্যান্য' : 'Others'}<span aria-hidden="true"> ▾</span></summary>
