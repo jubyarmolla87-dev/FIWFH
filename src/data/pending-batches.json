@@ -948,6 +948,66 @@
         "france-phd-immune-modulation-university-grenoble-alpes"
       ],
       "approvedAt": "2026-12-18"
+    },
+    {
+      "id": "small-07",
+      "title": "small-07",
+      "submittedAt": "2026-12-18",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "south-africa-waiter-radisson-cape-town-foreshore",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "south-africa-steward-radisson-cape-town-foreshore",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "south-africa-laundry-attendant-radisson-collection-cape-town",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "iceland-hotel-spa-cleaner-blue-lagoon-grindavik",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "jersey-room-attendant-beachcombers-grouville",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "guernsey-healthcare-assistant-orthopaedic-princess-elizabeth",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "isle-of-man-health-care-assistant-manannan-court",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "uae-housekeeping-attendant-movenpick-al-mamzar-dubai",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "oman-fb-hostess-waitress-radisson-muscat-panorama",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "kuwait-fb-service-waiter-waitress-radisson-mangaf",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "singapore-housekeeping-attendant-voco-orchard",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "mauritius-trainee-waiter-waitress-constance-belle-mare",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "qatar-fb-waiter-waitress-intercontinental-doha",
+          "submittedAt": "2026-12-18"
+        }
+      ]
     }
   ]
 }
