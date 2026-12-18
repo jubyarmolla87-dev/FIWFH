@@ -976,69 +976,26 @@
       "id": "small-08",
       "title": "small-08",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "bahrain-waitress-hostess-raffles-al-areen-palace",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "greece-assistant-waiter-sani-ikos-group",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "portugal-waiter-guilty-by-olivier-minor-hotels-lisbon",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "cyprus-kitchen-assistant-caffe-nero-nicosia",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "cyprus-kitchen-assistant-to-kypriakon-protaras",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "poland-production-worker-packer-gremi-chojnice",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-kitchen-assistant-industrial-multiwork-wasserburg",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-kingdom-health-care-assistant-colten-care-blandford",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-states-farm-construction-worker-sbh-highmore-h2a",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-states-farmworkers-citrus-harvesting-wimauma-h2a",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-states-farmworkers-chapa-global-hargill-h2a",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "canada-kitchen-helper-namaste-bistro-saskatoon",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "thailand-room-attendant-athenee-hotel-bangkok",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "vietnam-waiter-waitress-rixos-phu-quoc",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "philippines-waiter-city-of-dreams-manila",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "bahrain-waitress-hostess-raffles-al-areen-palace",
+        "greece-assistant-waiter-sani-ikos-group",
+        "portugal-waiter-guilty-by-olivier-minor-hotels-lisbon",
+        "cyprus-kitchen-assistant-caffe-nero-nicosia",
+        "cyprus-kitchen-assistant-to-kypriakon-protaras",
+        "poland-production-worker-packer-gremi-chojnice",
+        "germany-kitchen-assistant-industrial-multiwork-wasserburg",
+        "united-kingdom-health-care-assistant-colten-care-blandford",
+        "united-states-farm-construction-worker-sbh-highmore-h2a",
+        "united-states-farmworkers-citrus-harvesting-wimauma-h2a",
+        "united-states-farmworkers-chapa-global-hargill-h2a",
+        "canada-kitchen-helper-namaste-bistro-saskatoon",
+        "thailand-room-attendant-athenee-hotel-bangkok",
+        "vietnam-waiter-waitress-rixos-phu-quoc",
+        "philippines-waiter-city-of-dreams-manila"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
