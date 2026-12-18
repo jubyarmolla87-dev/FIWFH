@@ -928,69 +928,26 @@
       "id": "small-06",
       "title": "small-06",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "uae-housekeeping-attendant-grand-mercure-dubai",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "qatar-waiter-waitress-raffles-fairmont-doha",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "maldives-barman-waiter-ecoboo",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "south-africa-food-beverage-runner-cape-town-edition",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-states-farmworker-m4-services-lottie-h2a",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-states-farmworker-maxwell-butte-powderville-h2a",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "united-states-housekeeper-global-direct-wyandotte-h2b",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "canada-dishwasher-fairmont-hot-springs-50877562",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-customer-operations-associate-wellshop-bangladesh",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "remote-bengali-ai-training-specialist-rise-data-labs",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "chile-cook-santiago-marriott",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "thailand-fb-attendant-lobby-lounge-movenpick-bangkok",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "turkey-fb-service-expert-jw-marriott-istanbul",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "kazakhstan-fb-service-expert-ritz-carlton-almaty",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "france-phd-immune-modulation-university-grenoble-alpes",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "uae-housekeeping-attendant-grand-mercure-dubai",
+        "qatar-waiter-waitress-raffles-fairmont-doha",
+        "maldives-barman-waiter-ecoboo",
+        "south-africa-food-beverage-runner-cape-town-edition",
+        "united-states-farmworker-m4-services-lottie-h2a",
+        "united-states-farmworker-maxwell-butte-powderville-h2a",
+        "united-states-housekeeper-global-direct-wyandotte-h2b",
+        "canada-dishwasher-fairmont-hot-springs-50877562",
+        "remote-customer-operations-associate-wellshop-bangladesh",
+        "remote-bengali-ai-training-specialist-rise-data-labs",
+        "chile-cook-santiago-marriott",
+        "thailand-fb-attendant-lobby-lounge-movenpick-bangkok",
+        "turkey-fb-service-expert-jw-marriott-istanbul",
+        "kazakhstan-fb-service-expert-ritz-carlton-almaty",
+        "france-phd-immune-modulation-university-grenoble-alpes"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }

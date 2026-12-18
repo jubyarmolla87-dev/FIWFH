@@ -1,5 +1,5 @@
 ---
-status: "draft"
+status: "published"
 verification: "B"
 demo: false
 title:
@@ -60,8 +60,8 @@ sources:
     claims: "Employer listing P1-7785915-0: title, Santiago/Santiago Marriott Hotel location from Marriott careers index, duties and preferred education/experience as summarised here; salary/deadline/sponsorship not stated."
 lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
-ownerApproved: false
-publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+ownerApproved: true
+publishedAt: 2026-12-18
+lastUpdatedAt: 2026-12-18
 sponsored: false
 ---
