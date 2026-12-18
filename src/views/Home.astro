@@ -146,7 +146,7 @@ const faqs=[
           empty alt, no link, and the plain white ground shows before it
           loads so the headline and search never wait for the image. */}
       <div class="ch-hero-media" aria-hidden="true">
-        <svg class="ch-rings ch-rings-back" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingBack"><rect x="0" y="0" width="61" height="90.9"/></clipPath></defs><g clip-path="url(#chRingBack)" fill="none" stroke-width=".55"><ellipse cx="61" cy="51" rx="5" ry="15" stroke="#e86a17" transform="rotate(-12 61 51)"/><ellipse cx="61" cy="51" rx="7" ry="14" stroke="#123a5c" transform="rotate(14 61 51)"/><ellipse cx="61" cy="51" rx="4" ry="16" stroke="#ffb020" transform="rotate(2 61 51)"/><ellipse cx="61" cy="51" rx="9" ry="13" stroke="#1d6fb8" transform="rotate(-24 61 51)"/><ellipse cx="61" cy="51" rx="6" ry="15.5" stroke="#e86a17" transform="rotate(28 61 51)"/></g></svg><div class="ch-hero-art"></div><svg class="ch-rings ch-rings-front" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingFront"><rect x="61" width="39" y="0" height="90.9"/></clipPath></defs><g clip-path="url(#chRingFront)" fill="none" stroke-width=".55"><ellipse cx="61" cy="51" rx="5" ry="15" stroke="#e86a17" transform="rotate(-12 61 51)"/><ellipse cx="61" cy="51" rx="7" ry="14" stroke="#123a5c" transform="rotate(14 61 51)"/><ellipse cx="61" cy="51" rx="4" ry="16" stroke="#ffb020" transform="rotate(2 61 51)"/><ellipse cx="61" cy="51" rx="9" ry="13" stroke="#1d6fb8" transform="rotate(-24 61 51)"/><ellipse cx="61" cy="51" rx="6" ry="15.5" stroke="#e86a17" transform="rotate(28 61 51)"/></g></svg><span class="ch-plane-orbit"><span class="ch-plane">✈️</span></span>
+        <svg class="ch-rings ch-rings-back" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingBack"><rect x="0" y="0" width="61" height="90.9"/></clipPath></defs><g clip-path="url(#chRingBack)" fill="none" stroke-width=".55"><ellipse cx="61" cy="51" rx="5" ry="15" stroke="#e86a17" transform="rotate(-12 61 51)"/><ellipse cx="61" cy="51" rx="7" ry="14" stroke="#123a5c" transform="rotate(14 61 51)"/><ellipse cx="61" cy="51" rx="4" ry="16" stroke="#ffb020" transform="rotate(2 61 51)"/><ellipse cx="61" cy="51" rx="9" ry="13" stroke="#1d6fb8" transform="rotate(-24 61 51)"/><ellipse cx="61" cy="51" rx="6" ry="15.5" stroke="#e86a17" transform="rotate(28 61 51)"/></g></svg><div class="ch-hero-art"></div><svg class="ch-rings ch-rings-front" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingFront"><rect x="61" width="39" y="0" height="90.9"/></clipPath></defs><g clip-path="url(#chRingFront)" fill="none" stroke-width=".55"><ellipse cx="61" cy="51" rx="5" ry="15" stroke="#e86a17" transform="rotate(-12 61 51)"/><ellipse cx="61" cy="51" rx="7" ry="14" stroke="#123a5c" transform="rotate(14 61 51)"/><ellipse cx="61" cy="51" rx="4" ry="16" stroke="#ffb020" transform="rotate(2 61 51)"/><ellipse cx="61" cy="51" rx="9" ry="13" stroke="#1d6fb8" transform="rotate(-24 61 51)"/><ellipse cx="61" cy="51" rx="6" ry="15.5" stroke="#e86a17" transform="rotate(28 61 51)"/></g></svg><span class="ch-plane-orbit"><span class="ch-plane">✈️</span></span><span class="ch-flag-pop ch-fp1">🇸🇦</span><span class="ch-flag-pop ch-fp2">🇦🇪</span><span class="ch-flag-pop ch-fp3">🇲🇾</span><span class="ch-flag-pop ch-fp4">🇬🇧</span><span class="ch-flag-pop ch-fp5">🇺🇸</span><span class="ch-flag-pop ch-fp6">🇩🇪</span>
         <span class="ch-hero-scrim"></span>
       </div>
       <p class="ch-hero-msg ch-hero-msg-phone" aria-hidden="true"><span>✈️</span><span>{L('বাংলাদেশ থেকে','From Bangladesh')}</span><span>{L('সারা বিশ্বে','to the world')}</span><span>—</span><span>{L('যাচাই করা','Verified')}</span><span>{L('চাকরি,','jobs,')}</span><span>{L('সম্পূর্ণ ফ্রি','completely free')}</span></p>
@@ -355,6 +355,13 @@ const faqs=[
   .ch-plane-orbit{position:absolute;z-index:3;left:61%;top:56%;width:13%;aspect-ratio:.42/1;transform:translate(-50%,-50%) rotate(8deg);pointer-events:none}
   .ch-plane{position:absolute;left:0;top:0;font-size:clamp(16px,2.2vw,24px);line-height:1;offset-path:ellipse(50% 50% at 50% 50%);offset-rotate:auto 45deg;filter:drop-shadow(0 3px 5px rgba(18,58,92,.4))}
   .ch-hero-media::after { content:"";display:none; position:absolute; right:calc(5vw + min(46vw,255px)/2 - 12px); top:calc(57% - min(46vw,255px)/2 - 12px); font-size:20px; }
+
+  /* Globe 360 feel: subtle continuous sway + rings slow turn, plane pauses pop flag */
+  .ch-hero-media{perspective:900px}
+  .ch-hero-art{transform-origin:61% 56%}
+  .ch-rings{transform-origin:61% 56%}
+  .ch-flag-pop{position:absolute;z-index:4;transform:translate(-50%,-50%) scale(.4);opacity:0;background:rgba(255,255,255,.94);border:1.5px solid rgba(232,106,23,.65);border-radius:999px;padding:2px 5px;font-size:clamp(13px,1.8vw,20px);line-height:1.15;box-shadow:0 6px 16px rgba(18,58,92,.28);pointer-events:none}
+  .ch-fp1{left:61%;top:36%}.ch-fp2{left:69%;top:44%}.ch-fp3{left:69%;top:65%}.ch-fp4{left:61%;top:74%}.ch-fp5{left:53%;top:65%}.ch-fp6{left:53%;top:44%}
   .ch-hero-msg { margin:0; border:1.5px solid rgba(232,106,23,.6); border-radius:999px; background:linear-gradient(90deg,#dff0fd,#eef7ff,#ffe9c9); color:#123a5c; font-weight:700; box-shadow:0 8px 20px rgba(18,58,92,.12); }
   .ch-hero-msg-laptop { display:none; }
   .ch-hero-msg-phone { order:-1; position:relative; z-index:2; width:calc(100% - 24px); max-width:520px; margin:10px auto 2px; box-sizing:border-box; display:flex; flex-flow:row wrap; align-items:center; justify-content:center; gap:2px 4px; padding:7px 10px; border-radius:999px; background:linear-gradient(180deg,#dff0fd,#eef7ff,#ffe9c9); text-align:center; font-size:12.5px; line-height:1.35; pointer-events:none; }
@@ -370,6 +377,10 @@ const faqs=[
   @media (prefers-reduced-motion: no-preference) {
     .ch-hero { animation: ch-mesh 18s ease-in-out infinite alternate; }
     .ch-plane{animation:ch-plane-path 26s ease-in-out infinite;}
+    .ch-hero-art{animation:ch-globe-sway 14s ease-in-out infinite alternate;}
+    .ch-rings{animation:ch-rings-turn 36s ease-in-out infinite alternate;}
+    .ch-flag-pop{animation:ch-flag-pop 26s ease-in-out infinite;}
+    .ch-fp2{animation-delay:4.94s}.ch-fp3{animation-delay:9.88s}.ch-fp4{animation-delay:14.82s}.ch-fp5{animation-delay:19.76s}.ch-fp6{animation-delay:24.18s}
   }
   @keyframes ch-mesh { from { background-position:0% 0%,100% 100%,0% 50%,50% 100%,0 0,0 0; } to { background-position:60% 40%,40% 60%,50% 0%,0% 60%,0 0,0 0; } }
   @keyframes ch-float { from { transform:translateY(-8px) rotate(-1deg); } to { transform:translateY(10px) rotate(1deg); } }
@@ -378,6 +389,9 @@ const faqs=[
   @keyframes ch-ring-rev{from{transform:translateY(-50%) rotate(360deg)}to{transform:translateY(-50%) rotate(0deg)}}
   @keyframes ch-ring-rev-laptop{from{transform:translate(50%,-50%) rotate(360deg)}to{transform:translate(50%,-50%) rotate(0deg)}}
   /* Plane on orange/navy ring, pausing at country points */
+  @keyframes ch-globe-sway{from{transform:rotateY(-5deg) rotate(-.7deg)}to{transform:rotateY(5deg) rotate(.7deg)}}
+  @keyframes ch-rings-turn{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+  @keyframes ch-flag-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}3%,9%{opacity:1;transform:translate(-50%,-62%) scale(1.12)}13%,100%{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
   @keyframes ch-plane-path{0%,9%{offset-distance:0%}19%,28%{offset-distance:17%}38%,47%{offset-distance:34%}57%,66%{offset-distance:50%}76%,85%{offset-distance:67%}93%,97%{offset-distance:84%}100%{offset-distance:100%}}
 
   .ch-hero h1 {
