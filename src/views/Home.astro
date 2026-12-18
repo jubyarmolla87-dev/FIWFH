@@ -366,8 +366,8 @@ const faqs=[
   .ch-globe-canvas{position:absolute;z-index:2;left:61%;top:56%;width:33%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(18,58,92,.35))}
   .ch-rings-front{z-index:3}.ch-plane-orbit,.ch-flag-pop{display:none!important}
   .ch-plane-live{position:absolute;z-index:5;left:61%;top:38%;font-size:clamp(18px,2.6vw,28px);line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 5px rgba(18,58,92,.45));pointer-events:none}
-  .ch-flag-live{position:absolute;z-index:6;left:61%;top:32%;transform:translate(-50%,-50%) scale(.5);opacity:0;background:#fff;border:2px solid #e86a17;border-radius:999px;padding:3px 8px;font-size:clamp(16px,2.2vw,24px);line-height:1.2;box-shadow:0 8px 20px rgba(18,58,92,.35);pointer-events:none;transition:opacity .25s,transform .25s}
-  .ch-flag-live.on{opacity:1;transform:translate(-50%,-70%) scale(1.15)}
+  .ch-flag-live{position:absolute;z-index:6;left:61%;top:32%;transform:translate(-50%,-50%) scale(.5);opacity:0;background:#fff;border:2px solid #e86a17;border-radius:999px;padding:1px 5px;font-size:11px;line-height:1.1;box-shadow:0 8px 20px rgba(18,58,92,.35);pointer-events:none;transition:opacity .25s,transform .25s}
+  .ch-flag-live.on{opacity:1;transform:translate(-50%,-70%) scale(1)}
   .ch-hero-msg { margin:0; border:1.5px solid rgba(232,106,23,.6); border-radius:999px; background:linear-gradient(90deg,#dff0fd,#eef7ff,#ffe9c9); color:#123a5c; font-weight:700; box-shadow:0 8px 20px rgba(18,58,92,.12); }
   .ch-hero-msg-laptop { display:none; }
   .ch-hero-msg-phone { order:-1; position:relative; z-index:2; width:calc(100% - 24px); max-width:520px; margin:10px auto 2px; box-sizing:border-box; display:flex; flex-flow:row wrap; align-items:center; justify-content:center; gap:2px 4px; padding:7px 10px; border-radius:999px; background:linear-gradient(180deg,#dff0fd,#eef7ff,#ffe9c9); text-align:center; font-size:12.5px; line-height:1.35; pointer-events:none; }
@@ -825,15 +825,15 @@ const faqs=[
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
   ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.4;for(let la=-60;la<=60;la+=20){ctx.beginPath();ctx.ellipse(cx,cy-Math.sin(la*Math.PI/180)*R,R*Math.cos(la*Math.PI/180),R*Math.cos(la*Math.PI/180)*.16,0,0,7);ctx.stroke()}
   for(const [lon,lat,k] of dots){let d=((lon+lon0+540)%360)-180;if(Math.abs(d)>92)continue;const la=lat*Math.PI/180,lo=d*Math.PI/180;const x=cx+R*Math.cos(la)*Math.sin(lo),y=cy-R*Math.sin(la);const sz=2.2+3.4*Math.cos(lo)*Math.cos(la);ctx.beginPath();ctx.arc(x,y,sz,0,7);ctx.fillStyle=cols[k];ctx.fill()}
-  ctx.font='30px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const [lon,lat,f] of pins){let d=((lon+lon0+540)%360)-180;if(Math.abs(d)>78)continue;const la=lat*Math.PI/180,lo=d*Math.PI/180;const x=cx+R*Math.cos(la)*Math.sin(lo),y=cy-R*Math.sin(la);ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();ctx.strokeStyle='#e86a17';ctx.lineWidth=2;ctx.stroke();ctx.fillText(f,x,y+1)}
+  ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const [lon,lat,f] of pins){let d=((lon+lon0+540)%360)-180;if(Math.abs(d)>78)continue;const la=lat*Math.PI/180,lo=d*Math.PI/180;const x=cx+R*Math.cos(la)*Math.sin(lo),y=cy-R*Math.sin(la);ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();ctx.strokeStyle='#e86a17';ctx.lineWidth=2;ctx.stroke();ctx.fillText(f,x,y+1)}
   const sh=ctx.createRadialGradient(cx-R*.5,cy-R*.55,10,cx,cy,R*1.15);sh.addColorStop(0,'rgba(255,255,255,.42)');sh.addColorStop(.45,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,20,50,.30)');ctx.fillStyle=sh;ctx.fillRect(0,0,W,H);ctx.restore();
   ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;ctx.stroke();
   const t=((now-start)/1000)%24,seg=4,idx=Math.floor(t/seg),ph=(t%seg)/seg;let frac:number;const a0=idx/6,a1=(idx+1)/6;
   if(ph<0.45)frac=a0;else{const u=(ph-0.45)/0.55,e=u*u*(3-2*u);frac=a0+(a1-a0)*e}
   const ang=-Math.PI/2+frac*Math.PI*2;const mw=media.clientWidth,mh=media.clientHeight;const gx=mw*0.61,gy=mh*0.56,rx=mw*0.185,ry=mh*0.205;
   const px=gx+rx*Math.cos(ang),py=gy+ry*Math.sin(ang);plane.style.left=px+'px';plane.style.top=py+'px';plane.style.transform=`translate(-50%,-50%) rotate(${ang*180/Math.PI+90}deg)`;
-  chip.textContent=flags[idx];chip.style.left=px+'px';chip.style.top=(py-34)+'px';chip.classList.toggle('on',ph<0.45);
+  chip.textContent='📍'+flags[idx];chip.style.left=px+'px';chip.style.top=(py-24)+'px';chip.classList.toggle('on',ph<0.45);
   if(!reduced){lon0+=0.16;requestAnimationFrame(draw)}};
   requestAnimationFrame(draw);})();
 </script>
