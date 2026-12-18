@@ -873,6 +873,74 @@
         "remote-senior-engineering-manager-consumer-new-verticals-flex"
       ],
       "approvedAt": "2026-12-18"
+    },
+    {
+      "id": "small-04",
+      "title": "small-04",
+      "submittedAt": "2026-12-18",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "remote-manager-of-enterprise-open-source-sales-team-canonical",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-principal-technical-support-engineer-red-hat",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-sales-executive-thomson-reuters",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-enterprise-account-executive-israel-clickhouse",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-corporate-account-executive-remote-nzd-crowdstrike",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-data-ctr-operations-support-unisys",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-commercial-account-executive-korea-clickhouse",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-staff-engineer-ai-native-commerce-reign",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-lead-customer-value-consultant-germany-tricentis",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-sales-solutions-specialist-adobe",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-senior-sde-customer-engineering-automation-testing-selenium-pre-38574977",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-remote-market-mentor-training-acera",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-healthcare-sales-specialist-oasis-marketing-solutions",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-general-counsel-formidable",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "remote-defi-trader-acera",
+          "submittedAt": "2026-12-18"
+        }
+      ]
     }
   ]
 }
