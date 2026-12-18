@@ -1025,69 +1025,26 @@
       "id": "small-10",
       "title": "small-10",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "germany-senior-demand-partnerships-manager-apps-f-m-d-adjoe",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-project-manager-avionics-gnc-flight-software-the-explora-422294de",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-finnish-speaking-service-desk-specialist-stockholm-sway-sourcing-c5d6a5ed",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-customer-care-representative-czech-slovak-speaking-the-place-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-french-speaking-babysitters-fransktalande-barnvakt-stermalm-soli-5f36b080",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-teacher-english-mathematics-science-social-studies-swedish-swedi-181da5d5",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-swedish-speaking-google-ads-onboarding-account-manager-teleperfo-56a85b5b",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-swedish-speaking-customer-service-representative-for-booking-tel-54a237e1",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-dutch-speaking-senior-account-executive-to-debtist-asta-agency-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-french-speaking-customer-support-agent-to-stickerapp-bravura-sverige-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-german-speaking-customer-support-agent-to-stickerapp-bravura-sverige-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-danish-speaking-sales-development-representative-to-debtist-asta-9cf2cbc5",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-dutch-speaking-sales-development-representative-to-debtist-asta-agency-ab",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-danish-speaking-customer-service-representative-for-sas-concentr-caafadfe",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "sweden-customer-care-agent-czech-and-or-slovak-speaking-oio-v-st-ab",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "germany-senior-demand-partnerships-manager-apps-f-m-d-adjoe",
+        "germany-senior-project-manager-avionics-gnc-flight-software-the-explora-422294de",
+        "sweden-finnish-speaking-service-desk-specialist-stockholm-sway-sourcing-c5d6a5ed",
+        "sweden-customer-care-representative-czech-slovak-speaking-the-place-ab",
+        "sweden-french-speaking-babysitters-fransktalande-barnvakt-stermalm-soli-5f36b080",
+        "sweden-teacher-english-mathematics-science-social-studies-swedish-swedi-181da5d5",
+        "sweden-swedish-speaking-google-ads-onboarding-account-manager-teleperfo-56a85b5b",
+        "sweden-swedish-speaking-customer-service-representative-for-booking-tel-54a237e1",
+        "sweden-dutch-speaking-senior-account-executive-to-debtist-asta-agency-ab",
+        "sweden-french-speaking-customer-support-agent-to-stickerapp-bravura-sverige-ab",
+        "sweden-german-speaking-customer-support-agent-to-stickerapp-bravura-sverige-ab",
+        "sweden-danish-speaking-sales-development-representative-to-debtist-asta-9cf2cbc5",
+        "sweden-dutch-speaking-sales-development-representative-to-debtist-asta-agency-ab",
+        "sweden-danish-speaking-customer-service-representative-for-sas-concentr-caafadfe",
+        "sweden-customer-care-agent-czech-and-or-slovak-speaking-oio-v-st-ab"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
