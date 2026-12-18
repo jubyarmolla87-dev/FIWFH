@@ -776,81 +776,29 @@
       "id": "batch-2026-12-18",
       "title": "batch-2026-12-18",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "uae-housekeeping-attendant-intercontinental-residences-dubai",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "mauritius-waiter-labourdonnais-waterfront",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "uae-waitress-the-lounge-oneonly-the-palm",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "ireland-accommodation-assistant-galmont-hotel-galway-108452743",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "ireland-housekeeper-premier-inn-dublin-airport-230473",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "ireland-accommodation-assistant-royal-marine-hotel-dublin",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "croatia-kitchen-helper-cleaner-peppers-dubrovnik-2490143",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "usa-housekeeper-myrtle-beach-eos-hospitality",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "usa-resort-housekeeper-virginia-beach-vsa",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "australia-cook-port-hedland-jobsabroad",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "new-zealand-line-cook-queenstown-jobsabroad",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "japan-ssw-welding-scaffolding-proud-partners-nagasaki-15119",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "japan-ssw-daycare-care-staff-mintoku-tamano-b01192",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "south-korea-meat-processing-worker-samgeon-yongin",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "turkey-steward-raffles-istanbul",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "seychelles-villa-attendant-constance-ephelia-mahe",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "georgia-waiter-waitress-mercure-tbilisi-philharmonic",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "thailand-room-attendant-hilton-bangkok",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "uae-housekeeping-attendant-intercontinental-residences-dubai",
+        "mauritius-waiter-labourdonnais-waterfront",
+        "uae-waitress-the-lounge-oneonly-the-palm",
+        "ireland-accommodation-assistant-galmont-hotel-galway-108452743",
+        "ireland-housekeeper-premier-inn-dublin-airport-230473",
+        "ireland-accommodation-assistant-royal-marine-hotel-dublin",
+        "croatia-kitchen-helper-cleaner-peppers-dubrovnik-2490143",
+        "usa-housekeeper-myrtle-beach-eos-hospitality",
+        "usa-resort-housekeeper-virginia-beach-vsa",
+        "australia-cook-port-hedland-jobsabroad",
+        "new-zealand-line-cook-queenstown-jobsabroad",
+        "japan-ssw-welding-scaffolding-proud-partners-nagasaki-15119",
+        "japan-ssw-daycare-care-staff-mintoku-tamano-b01192",
+        "south-korea-meat-processing-worker-samgeon-yongin",
+        "turkey-steward-raffles-istanbul",
+        "seychelles-villa-attendant-constance-ephelia-mahe",
+        "georgia-waiter-waitress-mercure-tbilisi-philharmonic",
+        "thailand-room-attendant-hilton-bangkok"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
