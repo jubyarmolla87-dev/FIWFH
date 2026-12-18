@@ -799,6 +799,70 @@
         "thailand-room-attendant-hilton-bangkok"
       ],
       "approvedAt": "2026-12-18"
+    },
+    {
+      "id": "small-01",
+      "title": "small-01",
+      "submittedAt": "2026-12-18",
+      "status": "pending",
+      "jobs": [
+        {
+          "id": "germany-intern-gnc-the-exploration-company",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-procurement-manager-eclss-tcs-the-exploration-company",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-mechanical-analyses-engineer-the-exploration-company",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-expert-site-reliability-engineer-edge-infrastructure-f-m-d-orbem",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-account-executive-germany-dryft",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-gtm-lead-germany-dryft",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-engineering-manager-infrastructure-operations-all-genders-distr-cc9d964c",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-lead-technical-product-manager-rail-integrations-all-genders-di-2698085e",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-senior-manager-global-product-ops-excellence-all-genders-hellofresh",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-senior-associate-influencer-marketing-factor-us-all-genders-hellofresh",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-financial-accountant-hgb-superhuman",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-senior-security-engineer-f-x-d-enpal",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-director-partnerships-europe-cloudbeds",
+          "submittedAt": "2026-12-18"
+        },
+        {
+          "id": "germany-senior-avionics-engineer-easa-b2-heavy-maintenance-ontarget-com-fa5077f5",
+          "submittedAt": "2026-12-18"
+        }
+      ]
     }
   ]
 }
