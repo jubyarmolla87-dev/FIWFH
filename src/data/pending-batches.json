@@ -1001,65 +1001,25 @@
       "id": "small-09",
       "title": "small-09",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "indonesia-housekeeping-attendant-wyndham-dreamland-bali",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-aircraft-engineer-easa-b1-heavy-maintenance-ontarget-com-d737ab7d",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-visual-product-designer-x-f-m-doctolib",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-principal-engineer-intercom",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-full-stack-engineer-build-optimize-taktile",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-director-partnerships-europe-cloudbedsthirdpartyboard",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-engineering-manager-f-m-d-sunday-gmbh",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-integration-hall-coordinator-the-exploration-company",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-fde-trainer-emea-n8n",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-founder-s-associate-intern-go-to-market-north-america-carbmee",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-staff-software-developer-iam-jetbrains",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-control-system-engineer-m-f-d-phlair",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-ai-engineer-f-m-x-otherworldly",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-chief-of-staff-m-f-d-vivalyx-gmbh",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "indonesia-housekeeping-attendant-wyndham-dreamland-bali",
+        "germany-senior-aircraft-engineer-easa-b1-heavy-maintenance-ontarget-com-d737ab7d",
+        "germany-senior-visual-product-designer-x-f-m-doctolib",
+        "germany-senior-principal-engineer-intercom",
+        "germany-senior-full-stack-engineer-build-optimize-taktile",
+        "germany-director-partnerships-europe-cloudbedsthirdpartyboard",
+        "germany-engineering-manager-f-m-d-sunday-gmbh",
+        "germany-integration-hall-coordinator-the-exploration-company",
+        "germany-fde-trainer-emea-n8n",
+        "germany-founder-s-associate-intern-go-to-market-north-america-carbmee",
+        "germany-staff-software-developer-iam-jetbrains",
+        "germany-control-system-engineer-m-f-d-phlair",
+        "germany-senior-ai-engineer-f-m-x-otherworldly",
+        "germany-chief-of-staff-m-f-d-vivalyx-gmbh"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
