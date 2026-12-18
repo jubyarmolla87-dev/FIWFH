@@ -6,45 +6,18 @@ const { lang } = Astro.props;
 const text = t(lang, 'strip.text');
 ---
 <div class="running-strip" role="note" aria-label={text}>
-  <span class="running-strip-item" data-core="strip.text">{text}</span>
+  <div class="running-strip-track">
+    <span class="running-strip-item" data-core="strip.text">{text}</span>
+    <span class="running-strip-item" aria-hidden="true">{text}</span>
+  </div>
 </div>
 <style>
-  .running-strip {
-    display: flex;
-    justify-content: center;
-    background: linear-gradient(90deg, #0d2c47 0%, #1d6fb8 100%);
-    border-bottom: 2.5px solid #ffb020;
-    color: #ffffff;
-    overflow: hidden;
-    max-width: 100vw;
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.5;
-    font-weight: 700;
+  .running-strip{background:linear-gradient(90deg,#0d2c47 0%,#1d6fb8 100%);border-bottom:2.5px solid #ffb020;color:#fff;overflow:hidden;max-width:100vw;font-size:17px;line-height:1.5;font-weight:700}
+  .running-strip-track{display:flex;width:max-content;will-change:transform}
+  .running-strip-item{display:inline-block;padding:9px 48px 9px 0;white-space:nowrap}
+  @media (prefers-reduced-motion:no-preference){
+    .running-strip-track{animation:fiwfh-strip-loop 26s linear infinite}
+    @keyframes fiwfh-strip-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   }
-  .running-strip-item {
-    display: inline-block;
-    padding: 9px 0;
-    white-space: nowrap;
-    will-change: transform;
-  }
-  /* Reduced motion: the item is static and the flex row keeps it centred. */
-  /* Enters from the right edge, travels left, leaves, then repeats.
-     One single line of text — never a pre-filled repeating strip.
-     At t=0 the item already shows ~140px of itself at the right edge, so the
-     bar is never seen empty on load (the owner's 10-second blank bar bug), and
-     the travel distance (half the viewport plus half the item, centred)
-     guarantees it fully exits on the left before it restarts. */
-  @media (prefers-reduced-motion: no-preference) {
-    .running-strip-item {
-      animation: fiwfh-strip-move 26s linear infinite;
-    }
-    @keyframes fiwfh-strip-move {
-      from { transform: translateX(calc(50vw + 50% - 140px)); }
-      to { transform: translateX(calc(-50vw - 50%)); }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .running-strip-item { animation: none; }
-  }
+  @media (prefers-reduced-motion:reduce){.running-strip-track{animation:none;justify-content:center;width:100%}.running-strip-item[aria-hidden]{display:none}.running-strip-item{white-space:normal;text-align:center;padding-right:0}}
 </style>
