@@ -804,65 +804,25 @@
       "id": "small-01",
       "title": "small-01",
       "submittedAt": "2026-12-18",
-      "status": "pending",
-      "jobs": [
-        {
-          "id": "germany-intern-gnc-the-exploration-company",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-procurement-manager-eclss-tcs-the-exploration-company",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-mechanical-analyses-engineer-the-exploration-company",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-expert-site-reliability-engineer-edge-infrastructure-f-m-d-orbem",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-account-executive-germany-dryft",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-gtm-lead-germany-dryft",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-engineering-manager-infrastructure-operations-all-genders-distr-cc9d964c",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-lead-technical-product-manager-rail-integrations-all-genders-di-2698085e",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-manager-global-product-ops-excellence-all-genders-hellofresh",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-associate-influencer-marketing-factor-us-all-genders-hellofresh",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-financial-accountant-hgb-superhuman",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-security-engineer-f-x-d-enpal",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-director-partnerships-europe-cloudbeds",
-          "submittedAt": "2026-12-18"
-        },
-        {
-          "id": "germany-senior-avionics-engineer-easa-b2-heavy-maintenance-ontarget-com-fa5077f5",
-          "submittedAt": "2026-12-18"
-        }
-      ]
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "germany-intern-gnc-the-exploration-company",
+        "germany-procurement-manager-eclss-tcs-the-exploration-company",
+        "germany-mechanical-analyses-engineer-the-exploration-company",
+        "germany-expert-site-reliability-engineer-edge-infrastructure-f-m-d-orbem",
+        "germany-account-executive-germany-dryft",
+        "germany-gtm-lead-germany-dryft",
+        "germany-engineering-manager-infrastructure-operations-all-genders-distr-cc9d964c",
+        "germany-lead-technical-product-manager-rail-integrations-all-genders-di-2698085e",
+        "germany-senior-manager-global-product-ops-excellence-all-genders-hellofresh",
+        "germany-senior-associate-influencer-marketing-factor-us-all-genders-hellofresh",
+        "germany-financial-accountant-hgb-superhuman",
+        "germany-senior-security-engineer-f-x-d-enpal",
+        "germany-director-partnerships-europe-cloudbeds",
+        "germany-senior-avionics-engineer-easa-b2-heavy-maintenance-ontarget-com-fa5077f5"
+      ],
+      "approvedAt": "2026-12-18"
     }
   ]
 }
