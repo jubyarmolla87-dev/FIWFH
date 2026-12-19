@@ -37,8 +37,8 @@ visaSupport: "employer-assisted"
 visaEvidence: "বিজ্ঞপ্তিতে বলা আছে সফল প্রার্থীদের ভিসা প্রক্রিয়ায় সহায়তা এবং ফ্লাইট ও থাকার ব্যবস্থা দেওয়া হবে; তবু অফার পেলে সবকিছু লিখিতভাবে যাচাই করুন, দালালকে টাকা দেবেন না।"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বিজ্ঞপ্তিতে বলা আছে সফল প্রার্থীদের ভিসা প্রক্রিয়ায় সহায়তা এবং ফ্লাইট ও থাকার ব্যবস্থা দেওয়া হবে; তবু অফার পেলে সবকিছু লিখিতভাবে যাচাই করুন, দালালকে টাকা দেবেন না।"
-  en: "Employer-assisted visa/work-permit route is stated in the listing — still confirm every step in writing before accepting. Never pay a dalal/agent."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। বিজ্ঞপ্তিতে বলা আছে সফল প্রার্থীদের ভিসা প্রক্রিয়ায় সহায়তা এবং ফ্লাইট ও থাকার ব্যবস্থা দেওয়া হবে; তবু অফার পেলে সবকিছু লিখিতভাবে যাচাই করুন, দালালকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Employer-assisted visa/work-permit route is stated in the listing — still confirm every step in writing before accepting. Never pay a dalal/agent."
 sourceKind: "recognized-platform"
 applicationUrl: "https://www.gulftalent.com/uae/jobs/kitchen-steward-264050"
 applicationDestinationType: "verified-third-party"
@@ -51,8 +51,8 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "united-arab-emirates-এর Fujairah-তে Fairmont Hotels & Resorts Kitchen Steward নিচ্ছে। ডিশওয়াশার চালিয়ে থালা-বাসন ও রান্নাঘরের জিনিস পরিষ্কার করে গুছিয়ে রাখা এবং রান্নাঘর নিরাপদ ও পরিষ্কার রাখার কাজ। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: আগের অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে বলা আছে সফল প্রার্থীদের ভিসা প্রক্রিয়ায় সহায়তা এবং ফ্লাইট ও থাকার ব্যবস্থা দেওয়া হবে; তবু অফার পেলে সবকিছু লিখিতভাবে যাচাই করুন, দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Fairmont Hotels & Resorts is hiring Kitchen Steward in Fujairah, united-arab-emirates. Education: Not stated. Experience: Previous experience not required. Language: not stated. Salary: not stated. No application deadline stated — apply soon. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। united-arab-emirates-এর Fujairah-তে Fairmont Hotels & Resorts Kitchen Steward নিচ্ছে। ডিশওয়াশার চালিয়ে থালা-বাসন ও রান্নাঘরের জিনিস পরিষ্কার করে গুছিয়ে রাখা এবং রান্নাঘর নিরাপদ ও পরিষ্কার রাখার কাজ। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: আগের অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে বলা আছে সফল প্রার্থীদের ভিসা প্রক্রিয়ায় সহায়তা এবং ফ্লাইট ও থাকার ব্যবস্থা দেওয়া হবে; তবু অফার পেলে সবকিছু লিখিতভাবে যাচাই করুন, দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Fairmont Hotels & Resorts is hiring Kitchen Steward in Fujairah, united-arab-emirates. Education: Not stated. Experience: Previous experience not required. Language: not stated. Salary: not stated. No application deadline stated — apply soon. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Kitchen Steward, Fairmont Hotels & Resorts, Fujairah"
     url: "https://www.gulftalent.com/uae/jobs/kitchen-steward-264050"

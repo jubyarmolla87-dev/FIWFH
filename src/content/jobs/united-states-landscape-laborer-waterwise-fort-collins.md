@@ -35,15 +35,16 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "H-2A/H-2B programme: Bangladesh is generally not an H-2 eligible country; employer petition required."
 bangladeshEligible: "unknown"
 visaSupport: "employer-assisted"
 visaEvidence: "Employer filed with US Department of Labor to hire foreign workers on H-2B."
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "H-2B seasonal Mar-Nov 2027; employer petition and US consulate visa decision required, no recruitment fees. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2B.\""
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না বললেই চলে — এটি আমেরিকার H-2A/H-2B কাজ, বাংলাদেশ সাধারণত H-2 eligible দেশের তালিকায় নেই; employer petition ও visa ছাড়া যাওয়া যাবে না, কাউকে টাকা দেবেন না। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ You generally cannot apply directly from Bangladesh — this is a US H-2A/H-2B job and Bangladesh is generally not on the H-2 eligible-country list; an employer petition and visa are required, never pay anyone. H-2B seasonal Mar-Nov 2027; employer petition and US consulate visa decision required, no recruitment fees. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2B.\""
 sourceKind: "aggregator"
 applicationUrl: "https://perkumi.com/jobs/src_7b1f021b56e16d50eaea12a33f2f8d9e5697f80bd28192149181dbe1688189d4"
 salaryEvidence: "Listing headline states from 21.43 USD/hour, 40 hours/week."
@@ -55,8 +56,8 @@ applicationNote:
 deadline: 2027-03-03
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "united-states-এর Fort Collins-তে Waterwise Land and Waterscapes Inc Landscape Laborer (H-2B) নিচ্ছে। ঘাসের চাপড়া বসানো, খোঁড়া, গাছ লাগানো, ছাঁটাই, পানি দেওয়া, মালচ দেওয়া, আবর্জনা সরানো এবং সেচব্যবস্থা বসানো-মেরামতে সাহায্য করা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা বলা নেই।। অভিজ্ঞতা: কমপক্ষে ৩ মাস ল্যান্ডস্কেপ কাজের অভিজ্ঞতা।। বেতন: Listing headline states from 21.43 USD/hour, 40 hours/week.। আবেদনের শেষ তারিখ: 2027-03-03। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Waterwise Land and Waterscapes Inc is hiring Landscape Laborer (H-2B) in Fort Collins, united-states. Lay sod, dig, plant, trim, water, mulch and clear debris; help install and repair landscape watering systems. Education: No education level stated in the listing.. Experience: At least 3 months of landscape experience.. Language: en basic. Salary: Listing headline states from 21.43 USD/hour, 40 hours/week.. Application deadline: 2027-03-03. H-2B seasonal Mar-Nov 2027; employer petition and US consulate visa decision required, no recruitment fees. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2B.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না বললেই চলে — এটি আমেরিকার H-2A/H-2B কাজ, বাংলাদেশ সাধারণত H-2 eligible দেশের তালিকায় নেই; employer petition ও visa ছাড়া যাওয়া যাবে না, কাউকে টাকা দেবেন না। united-states-এর Fort Collins-তে Waterwise Land and Waterscapes Inc Landscape Laborer (H-2B) নিচ্ছে। ঘাসের চাপড়া বসানো, খোঁড়া, গাছ লাগানো, ছাঁটাই, পানি দেওয়া, মালচ দেওয়া, আবর্জনা সরানো এবং সেচব্যবস্থা বসানো-মেরামতে সাহায্য করা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা বলা নেই।। অভিজ্ঞতা: কমপক্ষে ৩ মাস ল্যান্ডস্কেপ কাজের অভিজ্ঞতা।। বেতন: Listing headline states from 21.43 USD/hour, 40 hours/week.। আবেদনের শেষ তারিখ: 2027-03-03। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You generally cannot apply directly from Bangladesh — this is a US H-2A/H-2B job and Bangladesh is generally not on the H-2 eligible-country list; an employer petition and visa are required, never pay anyone. Waterwise Land and Waterscapes Inc is hiring Landscape Laborer (H-2B) in Fort Collins, united-states. Lay sod, dig, plant, trim, water, mulch and clear debris; help install and repair landscape watering systems. Education: No education level stated in the listing.. Experience: At least 3 months of landscape experience.. Language: en basic. Salary: Listing headline states from 21.43 USD/hour, 40 hours/week.. Application deadline: 2027-03-03. H-2B seasonal Mar-Nov 2027; employer petition and US consulate visa decision required, no recruitment fees. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2B.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Perkumi (official ad on SeasonalJobs.dol.gov) — Landscape Laborer (H-2B), Waterwise Land and Waterscapes Inc, Fort Collins"
     url: "https://perkumi.com/jobs/src_7b1f021b56e16d50eaea12a33f2f8d9e5697f80bd28192149181dbe1688189d4"

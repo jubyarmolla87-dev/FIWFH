@@ -35,15 +35,16 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "H-2A/H-2B programme: Bangladesh is generally not an H-2 eligible country; employer petition required."
 bangladeshEligible: "unknown"
 visaSupport: "employer-assisted"
 visaEvidence: "Employer filed with US Department of Labor to hire foreign workers on H-2A; free housing stated."
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "H-2A seasonal Feb-Nov 2027; must follow simple English directions; consulate decides visa. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2A; free housing stated.\""
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না বললেই চলে — এটি আমেরিকার H-2A/H-2B কাজ, বাংলাদেশ সাধারণত H-2 eligible দেশের তালিকায় নেই; employer petition ও visa ছাড়া যাওয়া যাবে না, কাউকে টাকা দেবেন না। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ You generally cannot apply directly from Bangladesh — this is a US H-2A/H-2B job and Bangladesh is generally not on the H-2 eligible-country list; an employer petition and visa are required, never pay anyone. H-2A seasonal Feb-Nov 2027; must follow simple English directions; consulate decides visa. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2A; free housing stated.\""
 sourceKind: "aggregator"
 applicationUrl: "https://perkumi.com/jobs/src_f74968dfe245d2727731485dcbfc70b23e4d819eadbbba3be9b2f7bbca8d1a30"
 salaryEvidence: "Listing states 18.83 (H-2A), 42 hours/week."
@@ -55,8 +56,8 @@ applicationNote:
 deadline: 2027-02-25
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "united-states-এর Colchester-তে S. Mazza Farm, Inc Farmworker and Agricultural Equipment Operator (H-2A) নিচ্ছে। মাঠ ও গ্রিনহাউসে নানা ফসল লাগানো, আগাছা পরিষ্কার, যত্ন ও তোলা, ফল-সবজি ধোয়া-প্যাক করা এবং খামারের যন্ত্র চালাতে সাহায্য করা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা বলা নেই।। অভিজ্ঞতা: কমপক্ষে ১ মাসের অভিজ্ঞতা।। বেতন: Listing states 18.83 (H-2A), 42 hours/week.। আবেদনের শেষ তারিখ: 2027-02-25। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "S. Mazza Farm, Inc is hiring Farmworker and Agricultural Equipment Operator (H-2A) in Colchester, united-states. Plant, weed, tend and harvest mixed crops in fields and greenhouses, wash and pack produce, and help operate farm machinery. Education: No education level stated in the listing.. Experience: At least 1 month of experience.. Language: en basic. Salary: Listing states 18.83 (H-2A), 42 hours/week.. Application deadline: 2027-02-25. H-2A seasonal Feb-Nov 2027; must follow simple English directions; consulate decides visa. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2A; free housing stated.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না বললেই চলে — এটি আমেরিকার H-2A/H-2B কাজ, বাংলাদেশ সাধারণত H-2 eligible দেশের তালিকায় নেই; employer petition ও visa ছাড়া যাওয়া যাবে না, কাউকে টাকা দেবেন না। united-states-এর Colchester-তে S. Mazza Farm, Inc Farmworker and Agricultural Equipment Operator (H-2A) নিচ্ছে। মাঠ ও গ্রিনহাউসে নানা ফসল লাগানো, আগাছা পরিষ্কার, যত্ন ও তোলা, ফল-সবজি ধোয়া-প্যাক করা এবং খামারের যন্ত্র চালাতে সাহায্য করা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা বলা নেই।। অভিজ্ঞতা: কমপক্ষে ১ মাসের অভিজ্ঞতা।। বেতন: Listing states 18.83 (H-2A), 42 hours/week.। আবেদনের শেষ তারিখ: 2027-02-25। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You generally cannot apply directly from Bangladesh — this is a US H-2A/H-2B job and Bangladesh is generally not on the H-2 eligible-country list; an employer petition and visa are required, never pay anyone. S. Mazza Farm, Inc is hiring Farmworker and Agricultural Equipment Operator (H-2A) in Colchester, united-states. Plant, weed, tend and harvest mixed crops in fields and greenhouses, wash and pack produce, and help operate farm machinery. Education: No education level stated in the listing.. Experience: At least 1 month of experience.. Language: en basic. Salary: Listing states 18.83 (H-2A), 42 hours/week.. Application deadline: 2027-02-25. H-2A seasonal Feb-Nov 2027; must follow simple English directions; consulate decides visa. Visa evidence: \"Employer filed with US Department of Labor to hire foreign workers on H-2A; free housing stated.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Perkumi (official ad on SeasonalJobs.dol.gov) — Farmworker and Agricultural Equipment Operator (H-2A), S. Mazza Farm, Inc, Colchester"
     url: "https://perkumi.com/jobs/src_f74968dfe245d2727731485dcbfc70b23e4d819eadbbba3be9b2f7bbca8d1a30"
