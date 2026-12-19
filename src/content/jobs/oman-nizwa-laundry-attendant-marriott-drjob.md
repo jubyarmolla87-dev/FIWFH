@@ -1,0 +1,65 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Laundry Attendant"
+  en: "Laundry Attendant"
+originalTitle: "Laundry Attendant"
+occupation:
+  bn: "Laundry Attendant"
+  en: "Laundry Attendant"
+sector: "hospitality"
+region: "middle-east"
+country: "oman"
+city:
+  bn: "Nizwa"
+  en: "Nizwa"
+jobType: "full-time"
+vacancies: 1
+employerName: "Marriott Hotels Resorts (Le Méridien)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। জাতীয়তা, বেতন ও visa/work permit sponsorship উল্লেখ নেই — আবেদনের আগে লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৭-০৩-০৯। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://www.drjobpro.com/oman/jobs/laundry-attendant-nizwa-marriott-hotels-resorts-MXH7JC2X060YI5H"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-03-09
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "oman-এর Nizwa-তে Marriott Hotels Resorts (Le Méridien) Laundry Attendant নিচ্ছে। ওমানের নিজওয়ার হোটেলে housekeeping কাজে সাহায্য করা, রুম ও সাধারণ এলাকা পরিষ্কার রাখা, অতিথির অনুরোধ পৌঁছে দেওয়া এবং laundry-সংক্রান্ত কাজ করা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-03-09। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। জাতীয়তা, বেতন ও visa/work permit sponsorship উল্লেখ নেই — আবেদনের আগে লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৭-০৩-০৯। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott Hotels Resorts (Le Méridien) is hiring Laundry Attendant in Nizwa, oman. Support housekeeping at a Nizwa hotel, keep rooms and public spaces clean, deliver guest requests and carry out laundry-related duties. Education: Not stated in listing. Experience: Not stated in listing. Language: not stated. Salary: not stated. Application deadline: 2027-03-09. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Dr. Job — Laundry Attendant, Marriott Hotels Resorts (Le Méridien), Nizwa"
+    url: "https://www.drjobpro.com/oman/jobs/laundry-attendant-nizwa-marriott-hotels-resorts-MXH7JC2X060YI5H"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

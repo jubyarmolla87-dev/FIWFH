@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Sales Assistant | Retail"
+  en: "Sales Assistant | Retail"
+originalTitle: "Sales Assistant | Retail"
+occupation:
+  bn: "Sales Assistant | Retail"
+  en: "Sales Assistant | Retail"
+sector: "other"
+region: "middle-east"
+country: "oman"
+city:
+  bn: "Muscat"
+  en: "Muscat"
+jobType: "full-time"
+employerName: "Al Futtaim Group (IKEA)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "আগে বিক্রি বা ক্রেতা সেবার অভিজ্ঞতা"
+  en: "Previous sales or customer service experience"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/oman/jobs/sales-assistant-retail-464787"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "oman-এর Muscat-তে Al Futtaim Group (IKEA) Sales Assistant | Retail নিচ্ছে। IKEA স্টোরের market hall অংশে ক্রেতাদের স্বাগত জানানো, পণ্যের তথ্য দেওয়া, পণ্য সাজানো, বিক্রির জায়গা পরিষ্কার রাখা ও স্টক গণনায় অংশ নেওয়া। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: আগে বিক্রি বা ক্রেতা সেবার অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Al Futtaim Group (IKEA) is hiring Sales Assistant | Retail in Muscat, oman. Welcome customers in the IKEA market hall area, give product information, arrange products, keep the sales floor clean, and take part in stock inventories. Education: Not stated in listing. Experience: Previous sales or customer service experience. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — Sales Assistant | Retail, Al Futtaim Group (IKEA), Muscat"
+    url: "https://www.gulftalent.com/oman/jobs/sales-assistant-retail-464787"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

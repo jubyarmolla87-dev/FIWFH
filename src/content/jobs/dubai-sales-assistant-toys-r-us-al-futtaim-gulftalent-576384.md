@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Sales Assistant"
+  en: "Sales Assistant"
+originalTitle: "Sales Assistant"
+occupation:
+  bn: "Sales Assistant"
+  en: "Sales Assistant"
+sector: "other"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Dubai"
+  en: "Dubai"
+jobType: "full-time"
+employerName: "Al Futtaim Group (Toys R Us)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "আগে রিটেইল বা ক্রেতা সেবার অভিজ্ঞতা থাকলে ভালো"
+  en: "Previous retail or customer service experience preferred"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেসিক ইংরেজি যোগাযোগ লাগবে। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/uae/jobs/sales-assistant-576384"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-arab-emirates-এর Dubai-তে Al Futtaim Group (Toys R Us) Sales Assistant নিচ্ছে। Toys R Us দোকানে শিশু ও পরিবারদের স্বাগত জানানো, পণ্য বাছতে সাহায্য করা, বিক্রির লেনদেন করা, দোকান পরিষ্কার-গোছানো রাখা ও স্টক আবার সাজানো। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: আগে রিটেইল বা ক্রেতা সেবার অভিজ্ঞতা থাকলে ভালো। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেসিক ইংরেজি যোগাযোগ লাগবে। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Al Futtaim Group (Toys R Us) is hiring Sales Assistant in Dubai, united-arab-emirates. Welcome children and families at the Toys R Us store, help them choose products, handle sales transactions, keep the store clean and organised, and replenish stock. Education: Not stated in listing. Experience: Previous retail or customer service experience preferred. Language: en basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — Sales Assistant, Al Futtaim Group (Toys R Us), Dubai"
+    url: "https://www.gulftalent.com/uae/jobs/sales-assistant-576384"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

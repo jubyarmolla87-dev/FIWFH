@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Storekeeper"
+  en: "Storekeeper"
+originalTitle: "Storekeeper"
+occupation:
+  bn: "Storekeeper"
+  en: "Storekeeper"
+sector: "other"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Riyadh"
+  en: "Riyadh"
+jobType: "full-time"
+employerName: "Marriott International"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "High school diploma অথবা G.E.D. সমমান"
+  en: "High school diploma or G.E.D. equivalent"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+  en: "No related work experience required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/saudi-arabia/jobs/storekeeper-645013"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "saudi-arabia-এর Riyadh-তে Marriott International Storekeeper নিচ্ছে। হোটেলের মালামাল গ্রহণ করে department অনুযায়ী সাজানো ও পৌঁছে দেওয়া, stock গণনা, কম stock জানানো এবং perishable জিনিস ঠিকভাবে সংরক্ষণ করা। শিক্ষা: High school diploma অথবা G.E.D. সমমান। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott International is hiring Storekeeper in Riyadh, saudi-arabia. Receive and stage hotel merchandise by department, deliver it, track stock, report low stock, and store perishables properly. Education: High school diploma or G.E.D. equivalent. Experience: No related work experience required. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — Storekeeper, Marriott International, Riyadh"
+    url: "https://www.gulftalent.com/saudi-arabia/jobs/storekeeper-645013"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

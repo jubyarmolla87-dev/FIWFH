@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Public Area Attendant"
+  en: "Public Area Attendant"
+originalTitle: "Public Area Attendant"
+occupation:
+  bn: "Public Area Attendant"
+  en: "Public Area Attendant"
+sector: "other"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Abu Dhabi"
+  en: "Abu Dhabi"
+jobType: "full-time"
+employerName: "AccorHotels"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/uae/jobs/public-area-attendant-607881"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-arab-emirates-এর Abu Dhabi-তে AccorHotels Public Area Attendant নিচ্ছে। হোটেলের লবি, করিডর, টয়লেট, খাবারের জায়গাসহ সাধারণ এলাকা ভ্যাকুয়াম-মোছা-জীবাণুমুক্ত করে পরিষ্কার রাখা, হাউসকিপিংয়ের জিনিসপত্র গুছিয়ে রাখা ও সমস্যা জানানো। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (Gender: Not Specified)। জাতীয়তা: Any Nationality। বেতন, আবেদনের শেষ তারিখ ও visa/work permit support উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "AccorHotels is hiring Public Area Attendant in Abu Dhabi, united-arab-emirates. Clean public areas including lobbies, corridors, restrooms and dining areas by vacuuming, mopping and sanitising, restock housekeeping supplies and report maintenance issues. Education: Not stated in listing. Experience: Not stated in listing. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — Public Area Attendant, AccorHotels, Abu Dhabi"
+    url: "https://www.gulftalent.com/uae/jobs/public-area-attendant-607881"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

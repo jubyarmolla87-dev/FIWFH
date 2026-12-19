@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Hand"
+  en: "Kitchen Hand"
+originalTitle: "Kitchen Hand"
+occupation:
+  bn: "Kitchen Hand"
+  en: "Kitchen Hand"
+sector: "hotel-restaurant"
+region: "oceania"
+country: "new-zealand"
+city:
+  bn: "Auckland"
+  en: "Auckland"
+jobType: "full-time"
+employerName: "Hilton Auckland"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "আগে Kitchen Hand বা Steward হিসেবে অভিজ্ঞতা; খাবারের পরিচ্ছন্নতা ও kitchen নিরাপত্তার সাধারণ ধারণা; HACCP জানা থাকলে ভালো"
+  en: "Previous experience as Kitchen Hand or Steward; basic food hygiene and kitchen safety understanding; HACCP knowledge preferred"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে কারা আবেদন করতে পারবে বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। জাতীয়তা, বেতন, আবেদনের শেষ তারিখ ও visa sponsorship উল্লেখ নেই; New Zealand working-holiday visa-র eligibility সবার জন্য নয় — নিজের eligibility যাচাই করুন। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://builtin.com/job/kitchen-hand/13174797"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "new-zealand-এর Auckland-তে Hilton Auckland Kitchen Hand নিচ্ছে। থালা-বাসন, কাঁটা-চামচ ও kitchen-এর জিনিস পরিষ্কার করা, stock ঠিক রাখা, kitchen পরিষ্কার রাখা, ময়লা সরানো এবং banquet ও অনুষ্ঠানের জন্য পরিষ্কার serveware তৈরি করে রাখতে হবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: আগে Kitchen Hand বা Steward হিসেবে অভিজ্ঞতা; খাবারের পরিচ্ছন্নতা ও kitchen নিরাপত্তার সাধারণ ধারণা; HACCP জানা থাকলে ভালো। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে/ছেলে কারা আবেদন করতে পারবে বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। জাতীয়তা, বেতন, আবেদনের শেষ তারিখ ও visa sponsorship উল্লেখ নেই; New Zealand working-holiday visa-র eligibility সবার জন্য নয় — নিজের eligibility যাচাই করুন। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hilton Auckland is hiring Kitchen Hand in Auckland, new-zealand. Clean tableware, silverware and kitchen utensils, monitor stock levels, maintain kitchen cleanliness including mopping and trash removal and prepare clean serveware for banquets and functions. Education: Not stated in listing. Experience: Previous experience as Kitchen Hand or Steward; basic food hygiene and kitchen safety understanding; HACCP knowledge preferred. Language: en basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Built In (Hilton listing) — Kitchen Hand, Hilton Auckland, Auckland"
+    url: "https://builtin.com/job/kitchen-hand/13174797"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
