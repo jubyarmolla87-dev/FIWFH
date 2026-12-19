@@ -149,6 +149,9 @@ const SCENES: Record<string, { icon: string; bg: string; ground: string; hat: st
 };
 const scene = SCENES[d.sector] ?? { icon: '💼', bg: 'linear-gradient(135deg,#e8f2fb,#dbe6f0)', ground: '#a9c2d8', hat: '#123a5c', labelBn: 'কাজ', labelEn: 'Work' };
 const sceneLabel = lang === 'en' ? scene.labelEn : scene.labelBn;
+const PHOTOS: Record<string, number> = {"construction": 1216589, "electrical": 257736, "welding": 73833, "plumbing": 6419128, "driving": 2199293, "manufacturing": 4481259, "factory-work": 4483610, "healthcare": 5452201, "nursing": 5452201, "caregiving": 339620, "domestic-work": 4239031, "hospitality": 302899, "hotel-restaurant": 4252136, "agriculture": 440731, "it-technology": 3184291};
+const photoId = PHOTOS[d.sector] ?? 3184291;
+const photoSrc = `https://images.pexels.com/photos/${photoId}/pexels-photo-${photoId}.jpeg?auto=compress&cs=tinysrgb&w=640`;
 
 const jobUrl = localePath(lang, `jobs/${job.id}`);
 const applyHostText = `${d.applicationUrl ?? ''} ${(d.sources ?? []).map((x) => x.url).join(' ')}`;
@@ -191,17 +194,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   </div>
 
   <figure class="jc-scene" style={`background:${scene.bg}`} aria-hidden="true">
-    <svg class="jc-scene-svg" viewBox="0 0 320 104" role="presentation" focusable="false">
-      <circle cx="282" cy="24" r="14" fill="#ffd166" opacity="0.9" />
-      <rect x="0" y="82" width="320" height="22" fill={scene.ground} opacity="0.55" />
-      <text x="196" y="72" font-size="52">{scene.icon}</text>
-      <circle cx="72" cy="34" r="13" fill="#f2c094" />
-      <path d="M57 32a15 15 0 0 1 30 0z" fill={scene.hat} />
-      <rect x="54" y="31" width="36" height="5" rx="2.5" fill={scene.hat} />
-      <path d="M72 47v24" stroke="#123a5c" stroke-width="13" stroke-linecap="round" />
-      <path d="M72 54l24 10M72 54l-20 14" stroke="#123a5c" stroke-width="8" stroke-linecap="round" />
-      <path d="M72 71l-13 24M72 71l15 24" stroke="#334155" stroke-width="9" stroke-linecap="round" />
-    </svg>
+    <img class="jc-scene-img" src={photoSrc} alt="" width="640" height="200" loading="lazy" decoding="async" onerror="this.remove()" />
     <span class="jc-scene-chip">{scene.icon} {sceneLabel}</span>
     <figcaption class="jc-scene-note">{L('ছবি শুধু বোঝানোর জন্য', 'Illustrative image only')}</figcaption>
   </figure>
@@ -302,7 +295,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   .jc-verify.is-b { background: #e8f2fb; color: #123a5c; border-color: #bcd8f2; }
 
   .jc-scene{position:relative;margin:2px 0 0;border-radius:14px;overflow:hidden;border:1px solid #e1ecf5}
-  .jc-scene-svg{display:block;width:100%;height:104px}
+  .jc-scene-img{display:block;width:100%;height:150px;object-fit:cover}
   .jc-scene-chip{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#123a5c;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(18,58,92,.14)}
   .jc-scene-note{position:absolute;right:10px;bottom:8px;background:rgba(18,58,92,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
   .jc-title {
