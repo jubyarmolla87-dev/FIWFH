@@ -152,10 +152,15 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     jobs.length > 0 ? (
       <>
         <div class="grid jl-grid" id="jobs-grid" data-page-size="12">
-          {jobs.map((job) => (
+          {jobs.slice(0, 24).map((job) => (
             <JobCard job={job} lang={lang} estimates={estimates} />
           ))}
         </div>
+        <template id="jobs-rest">
+          {jobs.slice(24).map((job) => (
+            <JobCard job={job} lang={lang} estimates={estimates} />
+          ))}
+        </template>
         <div class="jl-empty" data-empty hidden>
           <span class="jl-empty-ico" aria-hidden="true">🔍</span>
           <strong data-core="common.noResults">{t(lang, 'common.noResults')}</strong>
@@ -356,6 +361,8 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
   const grid = document.getElementById('jobs-grid');
   if (grid || document.getElementById('job-filters')) {
     const PAGE_SIZE = Number(grid?.dataset.pageSize ?? 6);
+    const restTpl = document.getElementById('jobs-rest') as HTMLTemplateElement | null;
+    if (grid && restTpl) { grid.appendChild(restTpl.content); restTpl.remove(); }
     const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]')) : [];
     const form = document.getElementById('job-filters') as HTMLFormElement | null;
     const countEl = document.querySelector<HTMLElement>('[data-result-count]');

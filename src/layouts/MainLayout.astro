@@ -166,6 +166,7 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     {/* One shared public Firebase config for the header auth state and account
         pages. Removing it from individual views avoids duplicate element ids. */}
     <AccountBootstrap lang={lang} />
+      <link rel="stylesheet" href="/css/job-photos.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'common.skipToContent')}</a>
