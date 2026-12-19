@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner"
+  en: "Cleaner"
+originalTitle: "Cleaner"
+occupation:
+  bn: "Cleaner"
+  en: "Cleaner"
+sector: "other"
+region: "europe"
+country: "malta"
+city:
+  bn: "Furjana"
+  en: "Furjana"
+jobType: "full-time"
+employerName: "Camilleri Feliciano"
+salaryMin: 995
+salaryMax: 995
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "বিজ্ঞপ্তিতে অভিজ্ঞতার শর্ত বলা নেই।"
+  en: "No experience requirement stated in the listing."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "in Malta the employer applies for your work permit after offering you the job"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে ছেলে/মেয়ে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Open to third-country nationals. Non-EU applicants must pass Malta's Pre-Departure Course (includes an English check) before a first work permit; fixed-term contract. Visa evidence: \"in Malta the employer applies for your work permit after offering you the job\""
+sourceKind: "aggregator"
+applicationUrl: "https://www.unirecruit.mt/jobs/2079120"
+salaryEvidence: "€995 a month"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-13
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "malta-এর Furjana-তে Camilleri Feliciano Cleaner নিচ্ছে। খাবার তৈরি ও পরিবেশনের জন্য ফুড ট্রাক পরিষ্কার ও স্বাস্থ্যকর রাখা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার শর্ত বলা নেই।। বেতন: €995 a month। আবেদনের শেষ তারিখ: 2027-01-13। বিজ্ঞপ্তিতে ছেলে/মেয়ে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Camilleri Feliciano is hiring Cleaner in Furjana, malta. Keep a food truck clean and hygienic for safe food preparation and service. Education: Not stated in listing. Experience: No experience requirement stated in the listing.. Language: not stated. Salary: €995 a month. Application deadline: 2027-01-13. Open to third-country nationals. Non-EU applicants must pass Malta's Pre-Departure Course (includes an English check) before a first work permit; fixed-term contract. Visa evidence: \"in Malta the employer applies for your work permit after offering you the job\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Unirecruit (EURES / Jobsplus Malta vacancy) — Cleaner, Camilleri Feliciano, Furjana"
+    url: "https://www.unirecruit.mt/jobs/2079120"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
