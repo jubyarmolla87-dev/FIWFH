@@ -22,12 +22,12 @@ export const STATIC_PAGES: StaticPage[] = [
     titleEn: 'About FIWFH',
     descriptionBn: 'FIWFH কী, কেন বানানো হয়েছে এবং আমরা কী নীতি মেনে চলি।',
     descriptionEn: 'What FIWFH is, why it exists and the principles we follow.',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-19',
     bodyBn: `
 <p><strong>FIWFH</strong> (Free International Work Finding Helper, বাংলায় “ফিউফ”) একটি ফ্রি তথ্যপ্ল্যাটফর্ম। এর একমাত্র কাজ — বিদেশে কাজ করতে ইচ্ছুক বাংলাদেশিদের জন্য বিভিন্ন দেশের চাকরির তথ্য এক জায়গায়, বাংলায়, গুছিয়ে দেওয়া।</p>
 
 <h2>পরিচালনায়</h2>
-<p>FIWFH পরিচালনা করেন <strong>Zubair Bin Daud</strong>। এটি একটি সম্পূর্ণ ফ্রি সেবা — আমরা কোনো এজেন্সি নই, চাকরি বা ভিসার জন্য কারো কাছ থেকে টাকা নিই না এবং কোনো নিশ্চয়তাও দিই না।</p>
+<p>FIWFH পরিচালনা করেন <strong>আব্দুল্লাহ</strong>। এটি একটি সম্পূর্ণ ফ্রি সেবা — আমরা কোনো এজেন্সি নই, চাকরি বা ভিসার জন্য কারো কাছ থেকে টাকা নিই না এবং কোনো নিশ্চয়তাও দিই না।</p>
 <p>📍 ঠিকানা: কালাচাঁদপুর, গুলশান-২, ঢাকা-১২১২</p>
 
 <h2>কেন এই সাইট</h2>
@@ -63,7 +63,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p><strong>FIWFH</strong> (Free International Work Finding Helper) is a free information platform. Its only purpose is to collect overseas job information for Bangladeshi job seekers and present it in one place, in Bengali, in a structured way.</p>
 
 <h2>Who runs FIWFH</h2>
-<p>FIWFH is run by <strong>Zubair Bin Daud</strong>. It is a completely free service — we are not an agency, we never take money for a job or visa, and we give no guarantee.</p>
+<p>FIWFH is run by <strong>আব্দুল্লাহ</strong>. It is a completely free service — we are not an agency, we never take money for a job or visa, and we give no guarantee.</p>
 <p>📍 Location: Kalachandpur, Gulshan-2, Dhaka-1212</p>
 
 <h2>Why this site exists</h2>
@@ -333,7 +333,7 @@ export const STATIC_PAGES: StaticPage[] = [
     titleEn: 'Help and FAQ',
     descriptionBn: 'FIWFH ব্যবহার নিয়ে সাধারণ প্রশ্নের উত্তর।',
     descriptionEn: 'Answers to common questions about using FIWFH.',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-19',
     bodyBn: `
 <h2>FIWFH কি চাকরি দেয়?</h2>
 <p>না। আমরা কোনো চাকরি দিই না, আবেদন করিয়ে দিই না। আমরা শুধু তথ্য খুঁজে সাজিয়ে দিই, আর আপনি মূল সোর্সে নিজে আবেদন করেন।</p>
@@ -357,7 +357,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>দেশ ও ভিসার ধরন অনুযায়ী খরচ আলাদা এবং সরকার সময় সময় পরিবর্তন করে। চাকরিতে বেতন না থাকলে একই দেশ ও কাজের চাকরি থেকে স্পষ্ট 'আনুমানিক' লিখে ধারণা দেওয়া হয়; খরচের সংখ্যা অনুমান করা হয় না। সঠিক তথ্যের জন্য BMET ও সংশ্লিষ্ট দূতাবাসের অফিসিয়াল সোর্স দেখুন।</p>
 
 <h2>আমার তথ্য কি নিরাপদ?</h2>
-<p>আমরা কোনো অ্যাকাউন্ট বা পাসপোর্ট তথ্য সংগ্রহ করি না। বিস্তারিত <a href="/privacy/">প্রাইভেসি নীতি</a>-তে।</p>
+<p>চাকরি দেখতে অ্যাকাউন্ট লাগে না — সব পাবলিক তথ্য সাইন-ইন ছাড়াই দেখা যায়। চাইলে Google দিয়ে সাইন-ইন করে চাকরি সেভসহ ব্যক্তিগত সুবিধা ব্যবহার করা যায়; এতে আলাদা পাসওয়ার্ড লাগে না এবং FIWFH কখনো আপনার Google পাসওয়ার্ড পায় না। আমরা পাসপোর্টের তথ্য সংগ্রহ করি না। বিস্তারিত <a href="/privacy/">প্রাইভেসি নীতি</a>-তে।</p>
 `,
     bodyEn: `
 <h2>Does FIWFH give jobs?</h2>
@@ -382,7 +382,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>Costs vary by country and visa type and change over time. Salary figures not stated in a job are shown only as a clearly labelled estimate from similar published jobs in the same country and sector; costs are never guessed. Check BMET and the relevant embassy’s official source.</p>
 
 <h2>Is my information safe?</h2>
-<p>We do not run accounts or collect passport data. See the <a href="/privacy/">privacy policy</a>.</p>
+<p>You do not need an account to browse jobs — all public information is available without signing in. If you want, you can sign in with Google to save jobs and use personal features; there is no separate password, and FIWFH never receives your Google password. We do not collect passport data. See the <a href="/privacy/">privacy policy</a>.</p>
 `,
   },
 
