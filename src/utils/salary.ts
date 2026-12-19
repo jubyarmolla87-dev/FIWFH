@@ -269,6 +269,28 @@ export function salaryMatchesFilter(
   return true;
 }
 
+/**
+ * Monthly BDT value used by the jobs-list salary-range filter and salary
+ * sort: the highest stated figure (max, else min) converted to monthly BDT.
+ * Null when there is no published salary evidence or the figure cannot be
+ * converted — the filter shows those jobs under an explicit "not stated"
+ * option instead of guessing a range for them. A BDT monthly salary needs
+ * no conversion, so it is returned directly (monthlyBdtFigures returns null
+ * there only to avoid a duplicate display line).
+ */
+export function monthlyBdtFilterValue(
+  data: MonthlyBdtData & Pick<JobData, 'salaryEvidence'>,
+  hoursPerWeek?: number,
+): number | null {
+  if (!hasPublishedSalaryEvidence(data)) return null;
+  const period = (data.salaryPeriod ?? 'month').toLowerCase();
+  if (data.currency?.toUpperCase() === 'BDT' && period === 'month') {
+    return data.salaryMax ?? data.salaryMin ?? null;
+  }
+  const figures = monthlyBdtFigures(data, hoursPerWeek);
+  return figures?.max ?? figures?.min ?? null;
+}
+
 /** Rough comparison value used only for the salary filter, never displayed. */
 export function salarySortValue(data: JobData): number {
   return data.salaryMax ?? data.salaryMin ?? 0;

@@ -8,6 +8,8 @@ import JobCard from '../components/JobCard.astro';
 import { buildJobEstimates, cleanStatedText } from '../utils/estimates';
 import JobFilters from '../components/JobFilters.astro';
 import { daysLeft } from '../utils/dates';
+import { monthlyBdtFilterValue, hoursPerWeekFromContractNote } from '../utils/salary';
+import { languageName } from '../utils/languages';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
 
 interface Props {
@@ -44,6 +46,45 @@ const endingCounts = {
   }).length,
 };
 const womenCount = jobs.filter((j) => j.data.gender === 'female').length;
+
+/* --- Visa / salary / language filter options: built only from values the
+   live jobs actually carry, each with its real count. "Not stated" stays
+   its own option so an unknown is never shown as a positive claim. --- */
+const visaCounts = countBy((j) => j.data.visaSupport);
+const visaOptions = [
+  { value: 'employer-assisted', label: L('🛂 Visa sponsorship/support আছে', '🛂 Visa sponsorship/support'), count: visaCounts['employer-assisted'] ?? 0 },
+  { value: 'not-stated', label: L('বিজ্ঞপ্তিতে উল্লেখ নেই', 'Not stated in the advertisement'), count: visaCounts['not-stated'] ?? 0 },
+  { value: 'not-available', label: L('Visa support নেই', 'No visa support'), count: visaCounts['not-available'] ?? 0 },
+].filter((o) => o.count > 0);
+
+const salaryBucketOf = (value: number | null): string =>
+  value === null ? 'unknown' : value < 50000 ? 'lt50k' : value < 100000 ? '50k-100k' : value < 200000 ? '100k-200k' : 'gte200k';
+const salaryCounts = countBy((j) =>
+  salaryBucketOf(monthlyBdtFilterValue(j.data, hoursPerWeekFromContractNote(j.data.contractNote))),
+);
+const salaryOptions = [
+  { value: 'lt50k', label: L('মাসে ৳৫০ হাজারের কম', 'Under ৳50k/month'), count: salaryCounts['lt50k'] ?? 0 },
+  { value: '50k-100k', label: L('মাসে ৳৫০ হাজার–১ লাখ', '৳50k–1 lakh/month'), count: salaryCounts['50k-100k'] ?? 0 },
+  { value: '100k-200k', label: L('মাসে ৳১–২ লাখ', '৳1–2 lakh/month'), count: salaryCounts['100k-200k'] ?? 0 },
+  { value: 'gte200k', label: L('মাসে ৳২ লাখের বেশি', 'Over ৳2 lakh/month'), count: salaryCounts['gte200k'] ?? 0 },
+  { value: 'unknown', label: L('বেতন বিজ্ঞপ্তিতে নেই', 'Salary not stated'), count: salaryCounts['unknown'] ?? 0 },
+].filter((o) => o.count > 0);
+
+const languageCounts: Record<string, number> = {};
+let languageUnknownCount = 0;
+for (const j of jobs) {
+  const codes = [...new Set((j.data.languages ?? []).map((l) => l.code))];
+  if (codes.length === 0 && !j.data.languageRequirement) languageUnknownCount += 1;
+  for (const code of codes) languageCounts[code] = (languageCounts[code] ?? 0) + 1;
+}
+const languageOptions = [
+  ...Object.entries(languageCounts)
+    .sort((a, b) => b[1] - a[1] || languageName(a[0], lang).localeCompare(languageName(b[0], lang)))
+    .map(([code, count]) => ({ value: code, label: languageName(code, lang), count })),
+  ...(languageUnknownCount > 0
+    ? [{ value: 'unknown', label: L('ভাষা বিজ্ঞপ্তিতে উল্লেখ নেই', 'Language not stated'), count: languageUnknownCount }]
+    : []),
+];
 const title = L('বিদেশের চাকরি', 'Jobs abroad');
 const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
 ---
@@ -93,6 +134,9 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     educationCounts={educationCounts}
     endingCounts={endingCounts}
     womenCount={womenCount}
+    visaOptions={visaOptions}
+    salaryOptions={salaryOptions}
+    languageOptions={languageOptions}
   />
 
   {/* Built by the filter script from the current form state, so it always
@@ -113,14 +157,8 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     >
       {t(lang, 'common.results')}: {jobs.length}{L('টা চাকরি', ' jobs')} · {L('সাজানো', 'Sorted')}: {t(lang, 'common.sortNewest')}
     </span>
-    {/* The language is picked in the header menu; this chip is the only sign
-        on the page that a `?language=` filter is active. */}
-    <button class="chip chip-language" type="button" data-language-chip hidden>
-      <span class="chip-language-label" data-core="common.language">{t(lang, 'common.language')}</span>
-      <strong data-language-chip-text></strong>
-      <span aria-hidden="true">✕</span>
-      <span class="visually-hidden">{t(lang, 'jobs.clearLanguage')}</span>
-    </button>
+    {/* Active language picks show as removable chips in the active-filters
+        row above, like every other group. */}
   </div>
 
   {
@@ -250,14 +288,6 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     padding: 10px 16px 4px;
   }
   .jl-results { font-size: 17.3px; font-weight: 700; color: #123a5c; }
-  .chip-language {
-    display: inline-flex; align-items: center; gap: 6px;
-    min-height: 34px; padding: 4px 12px;
-    border: 1.5px solid #bcd8f2; border-radius: 999px;
-    background: #ffffff; color: #123a5c; font: inherit; font-size: 13px; font-weight: 700;
-    cursor: pointer;
-  }
-  .chip-language[hidden] { display: none; }
 
   .jl-grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 8px 16px 0; }
   .jl-empty {
@@ -330,9 +360,6 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
     const moreBtn = document.querySelector<HTMLButtonElement>('[data-load-more]');
     const sortSel = document.getElementById('f-sort') as HTMLSelectElement | null;
-    const languageSel = document.getElementById('f-language') as HTMLSelectElement | null;
-    const languageChip = document.querySelector<HTMLElement>('[data-language-chip]');
-    const languageChipText = document.querySelector<HTMLElement>('[data-language-chip-text]');
     const activeBox = document.querySelector<HTMLElement>('[data-active-filters]');
     const activeList = document.querySelector<HTMLElement>('[data-active-filters-list]');
     const clearAllBtn = document.querySelector<HTMLButtonElement>('[data-clear-all]');
@@ -422,6 +449,9 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       for (const v of s.ending) add('ending', v, pillLabel('ending', v));
       for (const v of s.eligibility) add('eligibility', v, pillLabel('eligibility', v));
       for (const v of s.gender) add('gender', v, pillLabel('gender', v));
+      for (const v of s.visa) add('visa', v, pillLabel('visa', v));
+      for (const v of s.salary) add('salary', v, pillLabel('salary', v));
+      for (const v of s.language) add('language', v, pillLabel('language', v));
       activeBox.hidden = activeList.childElementCount === 0;
       if (countryCount) countryCount.textContent = bnDigits(s.country.length);
     }
@@ -453,7 +483,9 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         q: String(fd.get('q') ?? '').trim(),
         country: fd.getAll('country').map(String).filter(Boolean),
         sector: fd.getAll('sector').map(String).filter(Boolean),
-        language: String(fd.get('language') ?? ''),
+        language: fd.getAll('language').map(String).filter(Boolean),
+        visa: fd.getAll('visa').map(String).filter(Boolean),
+        salary: fd.getAll('salary').map(String).filter(Boolean),
         experience: fd.getAll('experience').map(String).filter(Boolean),
         education: fd.getAll('education').map(String).filter(Boolean),
         ending: fd.getAll('ending').map(String).filter(Boolean),
@@ -514,7 +546,23 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         if (groups.length && !matchesGroups(d.search ?? '', groups)) return false;
         if (s.country.length && !s.country.includes(d.country ?? '')) return false;
         if (s.sector.length && !s.sector.includes(d.sector ?? '')) return false;
-        if (s.language && !(d.languages ?? '').split(' ').includes(s.language)) return false;
+        if (s.language.length) {
+          const codes = (d.languages ?? '').split(' ').filter(Boolean);
+          const ok = s.language.some((v) => (v === 'unknown' ? d.langUnknown === '1' : codes.includes(v)));
+          if (!ok) return false;
+        }
+        if (s.visa.length && !s.visa.includes(d.visaSupport ?? '')) return false;
+        if (s.salary.length) {
+          const raw = d.salary ?? '';
+          const value = raw === '' ? null : Number(raw);
+          const bucket =
+            value === null || !Number.isFinite(value) ? 'unknown'
+            : value < 50000 ? 'lt50k'
+            : value < 100000 ? '50k-100k'
+            : value < 200000 ? '100k-200k'
+            : 'gte200k';
+          if (!s.salary.includes(bucket)) return false;
+        }
         if (s.experience.length) {
           const ok = s.experience.some((v) =>
             v === 'entry'
@@ -570,13 +618,6 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       if (emptyEl) emptyEl.hidden = filtered.length > 0;
       renderSuggestion(s.q);
 
-      if (languageChip) {
-        languageChip.hidden = !s.language;
-        if (s.language && languageChipText && languageSel) {
-          languageChipText.textContent = languageSel.selectedOptions[0]?.textContent?.trim() || s.language;
-        }
-      }
-
       renderActiveFilters();
 
       if (scrollYBefore !== null && Math.abs(window.scrollY - scrollYBefore) > 2) {
@@ -597,7 +638,9 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         for (const v of s.ending) params.append('ending', v);
         for (const v of s.eligibility) params.append('eligibility', v);
         for (const v of s.gender) params.append('gender', v);
-        if (s.language) params.set('language', s.language);
+        for (const v of s.visa) params.append('visa', v);
+        for (const v of s.salary) params.append('salary', v);
+        for (const v of s.language) params.append('language', v);
         if (s.sort && s.sort !== 'newest') params.set('sort', s.sort);
         const qs = params.toString();
         history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
@@ -619,14 +662,31 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     }
 
     // Restore state from the URL (repeated keys = several pills on).
+    // The search box (#f-q) sits OUTSIDE the <form> element and is only
+    // linked to it with form="job-filters", so form.querySelector('[name=q]')
+    // never found it — a shared ?q=driver link opened unfiltered. Look the
+    // search box up by id (and accept ?search= as an alias), and fall back
+    // to a document-wide lookup for any other externally-linked control.
     const params = new URLSearchParams(location.search);
+    const sharedQuery = params.get('q') ?? params.get('search');
+    if (sharedQuery) {
+      const qInput = document.getElementById('f-q') as HTMLInputElement | null;
+      if (qInput) qInput.value = sharedQuery;
+    }
     for (const [key, value] of params.entries()) {
-      if (key === 'sort') continue;
+      if (key === 'sort' || key === 'q' || key === 'search') continue;
       const boxes = form?.querySelectorAll<HTMLInputElement>(`input[name="${key}"][value="${CSS.escape(value)}"]`);
       if (boxes && boxes.length) { boxes.forEach((b) => (b.checked = true)); continue; }
-      const el = form?.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${key}"]`);
+      const el =
+        form?.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${key}"]`) ??
+        document.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${CSS.escape(key)}"]`);
       if (el) el.value = value;
     }
+    // Open any filter group that arrived selected via the URL, so a shared
+    // link shows what is filtering the list instead of hiding it.
+    document.querySelectorAll<HTMLDetailsElement>('details[data-filter-group]').forEach((group) => {
+      if (group.querySelector('input[type="checkbox"]:checked')) group.open = true;
+    });
     if (sortSel && params.get('sort')) sortSel.value = params.get('sort')!;
 
     apply(false);
@@ -643,6 +703,9 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       apply();
     });
     form?.addEventListener('reset', () => {
+      // #f-q is outside the form element, so form.reset() leaves it filled.
+      const qInput = document.getElementById('f-q') as HTMLInputElement | null;
+      if (qInput) qInput.value = '';
       setTimeout(() => apply(), 0);
     });
 
@@ -687,11 +750,6 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       if (input && word) { input.value = word; apply(); }
     });
 
-    languageChip?.addEventListener('click', () => {
-      if (languageSel) languageSel.value = '';
-      apply();
-    });
-
     activeList?.addEventListener('click', (event) => {
       const chip = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-clear-filter]');
       if (chip?.dataset.clearFilter) clearField(chip.dataset.clearFilter, chip.dataset.clearValue || undefined);
@@ -699,11 +757,15 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
 
     clearAllBtn?.addEventListener('click', () => {
       form?.reset();
+      const qInput = document.getElementById('f-q') as HTMLInputElement | null;
+      if (qInput) qInput.value = '';
       apply();
     });
 
     clearAllEmptyBtn?.addEventListener('click', () => {
       form?.reset();
+      const qInput = document.getElementById('f-q') as HTMLInputElement | null;
+      if (qInput) qInput.value = '';
       apply();
       document.getElementById('f-q')?.focus();
     });

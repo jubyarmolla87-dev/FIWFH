@@ -11,6 +11,7 @@ import {
   monthlyBdtFigures,
   hoursPerWeekFromContractNote,
   hasPublishedSalaryEvidence,
+  monthlyBdtFilterValue,
 } from '../utils/salary';
 import { bdtPerUnit, EXCHANGE_RATES_AS_OF } from '../data/exchange-rates';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
@@ -115,7 +116,10 @@ const notStated = !expText || /উল্লেখ নেই|not stated|not speci
 const noExperience = !digitReq && (explicitNo || (d.experienceLevel === 'entry' && notStated && !reqSignal));
 
 const salarySortFigures = salary ? monthlyBdtFigures(d, hours) : null;
-const salarySortValue = salarySortFigures?.max ?? salarySortFigures?.min ?? null;
+const salarySortValue = monthlyBdtFilterValue(d, hours);
+// "Language not stated" only when the source gives neither a structured
+// language nor a language-requirement sentence — never inferred.
+const languageUnknown = langs.length === 0 && !d.languageRequirement;
 
 const searchBlob = normalize(
   [
@@ -136,6 +140,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   data-country={d.country}
   data-sector={d.sector}
   data-languages={langs.map((l) => l.code).join(' ')}
+  data-lang-unknown={languageUnknown ? '1' : '0'}
   data-eligibility={d.eligibility}
   data-bd-eligible={d.bangladeshEligible}
   data-visa-support={d.visaSupport}

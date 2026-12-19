@@ -15,11 +15,14 @@ import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { COUNTRIES } from '../data/countries';
 import { SECTORS } from '../data/sectors';
-import { LANGUAGES } from '../data/languages';
-import { languageName } from '../utils/languages';
 import { flagSrc } from '../data/images';
 import { toBnDigits } from '../utils/dates';
 
+export interface FilterOption {
+  value: string;
+  label: string;
+  count: number;
+}
 interface Props {
   lang: Lang;
   experienceValues: string[];
@@ -29,8 +32,14 @@ interface Props {
   educationCounts: { low: number };
   endingCounts: { week: number };
   womenCount?: number;
+  /** Data-driven options (only values present in live jobs, with counts).
+      "Unknown / not stated" is its own option — never merged into a
+      positive claim. */
+  visaOptions?: FilterOption[];
+  salaryOptions?: FilterOption[];
+  languageOptions?: FilterOption[];
 }
-const { lang, experienceValues, countryCounts, sectorCounts, experienceCounts, educationCounts, endingCounts, womenCount = 0 } = Astro.props;
+const { lang, experienceValues, countryCounts, sectorCounts, experienceCounts, educationCounts, endingCounts, womenCount = 0, visaOptions = [], salaryOptions = [], languageOptions = [] } = Astro.props;
 
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const countryName = (c: (typeof COUNTRIES)[number]) => (lang === 'en' ? c.nameEn : c.nameBn);
@@ -156,6 +165,75 @@ const expLabel: Record<string, string> = {
     </details>
   )}
 
+  {visaOptions.length > 0 && (
+    <details class="jf-sector" data-filter-group="visa">
+      <summary>🛂 {L('Visa sponsorship / support', 'Visa sponsorship / support')}</summary>
+      <div class="jf-sector-pills">
+        {
+          visaOptions.map((o) => (
+            <label class="jf-sector-pill">
+              <input type="checkbox" name="visa" value={o.value} data-label={o.label} />
+              <span>{o.label}</span>
+              <strong>{num(o.count)}</strong>
+            </label>
+          ))
+        }
+      </div>
+      <p class="jf-note">
+        {L(
+          'শুধু বিজ্ঞপ্তিতে স্পষ্ট লেখা থাকলেই "আছে" ধরা হয়েছে। উল্লেখ না থাকলে সেটা আলাদা করে দেখানো হয়েছে — অনুমান করা হয়নি।',
+          'Counted as "yes" only when the advertisement says so. Not stated is shown separately — never guessed.',
+        )}
+      </p>
+    </details>
+  )}
+
+  {salaryOptions.length > 0 && (
+    <details class="jf-sector" data-filter-group="salary">
+      <summary>💰 {L('বেতন (মাসে আনুমানিক ৳)', 'Salary (approx. ৳/month)')}</summary>
+      <div class="jf-sector-pills">
+        {
+          salaryOptions.map((o) => (
+            <label class="jf-sector-pill">
+              <input type="checkbox" name="salary" value={o.value} data-label={o.label} />
+              <span>{o.label}</span>
+              <strong>{num(o.count)}</strong>
+            </label>
+          ))
+        }
+      </div>
+      <p class="jf-note">
+        {L(
+          'হিসাব বিজ্ঞপ্তিতে দেওয়া বেতন থেকে আনুমানিক মাসিক টাকায়, সর্বোচ্চ অঙ্ক ধরে। বেতন দেওয়া না থাকলে আলাদা করে দেখানো হয়েছে।',
+          'Worked out from the salary stated in the advertisement, as approximate monthly taka using the highest figure. Jobs with no stated salary are shown separately.',
+        )}
+      </p>
+    </details>
+  )}
+
+  {languageOptions.length > 0 && (
+    <details class="jf-sector" data-filter-group="language">
+      <summary>🗣️ {L('কোন ভাষা লাগবে', 'Language required')}</summary>
+      <div class="jf-sector-pills">
+        {
+          languageOptions.map((o) => (
+            <label class="jf-sector-pill">
+              <input type="checkbox" name="language" value={o.value} data-label={o.label} />
+              <span>{o.label}</span>
+              <strong>{num(o.count)}</strong>
+            </label>
+          ))
+        }
+      </div>
+      <p class="jf-note">
+        {L(
+          'বিজ্ঞপ্তিতে যে ভাষা চাওয়া হয়েছে শুধু সেটাই ধরা হয়েছে। ভাষা উল্লেখ না থাকলে আলাদা করে দেখানো হয়েছে।',
+          'Only languages the advertisement asks for. Not stated is shown separately.',
+        )}
+      </p>
+    </details>
+  )}
+
   {experienceValues.length > 0 && (
     <div class="jf-exp-extra" hidden>
       {
@@ -169,12 +247,9 @@ const expLabel: Record<string, string> = {
     </div>
   )}
 
-  {/* The language is chosen in the header language menu. This hidden select
-      keeps ?language=xx restorable and lets the reset clear it. */}
-  <select id="f-language" name="language" hidden aria-hidden="true" tabindex="-1">
-    <option value=""></option>
-    {LANGUAGES.map((l) => <option value={l.code}>{languageName(l.code, lang)}</option>)}
-  </select>
+  {/* Language is a visible checkbox group above (name="language"), so
+      ?language=en and ?language=en&language=de both restore from the URL
+      and the reset clears them like every other group. */}
 </form>
 
 <style>
