@@ -241,7 +241,6 @@ const faqs=[
     <h2 id="ch-latest-title" data-core="common.latestJobs">{L('নতুন চাকরি', 'New jobs')}</h2>
     {latest.length > 0 ? (
       <>
-      <div class="ch-ticker" aria-label={L('সর্বশেষ চাকরির খবর','Latest job news')}><span class="ch-ticker-live">🔴 LIVE</span><div class="ch-ticker-track">{[...tickerJobs,...tickerJobs].map((job)=>(<a href={link(`jobs/${job.id}`)}>✨ {lang==='en'?job.data.title.en:job.data.title.bn} — {COUNTRIES.find(c=>c.id===job.data.country)?.[lang==='en'?'nameEn':'nameBn'] ?? job.data.country}</a>))}</div></div>
       <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{[...latest,...latest].map((job) => <div class="ch-carousel-item"><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
       <div class="ch-sector-row">{topSectors.map(([sec,count])=>(<a class="ch-sector-chip" href={`${link('jobs')}?sector=${sec}`}>{sectorLabels[sec]?.[0] ?? '💼'} {sectorLabels[sec]?.[lang==='en'?2:1] ?? sec} <strong>{num(count)}</strong></a>))}</div>
       </>
@@ -678,7 +677,7 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
   .ch-ticker-live{flex:none;font-weight:800;font-size:12px}.ch-ticker-track{display:flex;gap:36px;white-space:nowrap;animation:chTicker 40s linear infinite}
   .ch-ticker:hover .ch-ticker-track{animation-play-state:paused}.ch-ticker-track a{color:#fff;text-decoration:none;font-weight:600}
   @keyframes chTicker{to{transform:translateX(-50%)}}
-  .ch-carousel{overflow:hidden}.ch-carousel-track{display:flex;gap:14px;width:max-content;animation:chCarousel 55s linear infinite}
+  .ch-carousel{overflow:hidden}.ch-carousel-track{display:flex;gap:14px;width:max-content;animation:chCarousel 120s linear infinite}
   .ch-carousel:hover .ch-carousel-track,.ch-carousel:active .ch-carousel-track{animation-play-state:paused}
   .ch-carousel-item{width:min(84vw,360px);flex:none}
   @keyframes chCarousel{to{transform:translateX(-50%)}}

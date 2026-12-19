@@ -125,19 +125,6 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     </p>
   </header>
 
-  <JobFilters
-    lang={lang}
-    experienceValues={experienceValues}
-    countryCounts={countryCounts}
-    sectorCounts={sectorCounts}
-    experienceCounts={experienceCounts}
-    educationCounts={educationCounts}
-    endingCounts={endingCounts}
-    womenCount={womenCount}
-    visaOptions={visaOptions}
-    salaryOptions={salaryOptions}
-    languageOptions={languageOptions}
-  />
 
   {/* Built by the filter script from the current form state, so it always
       matches the selects and never drifts from them. */}
@@ -192,6 +179,20 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       <p class="empty-state" data-empty data-empty-static>{t(lang, 'notice.emptySection')}</p>
     )
   }
+
+  <JobFilters
+    lang={lang}
+    experienceValues={experienceValues}
+    countryCounts={countryCounts}
+    sectorCounts={sectorCounts}
+    experienceCounts={experienceCounts}
+    educationCounts={educationCounts}
+    endingCounts={endingCounts}
+    womenCount={womenCount}
+    visaOptions={visaOptions}
+    salaryOptions={salaryOptions}
+    languageOptions={languageOptions}
+  />
 
   <aside class="jl-alert" aria-label={L('জব অ্যালার্ট', 'Job alert')}>
     <p>🔔 {L('এই খোঁজের নতুন চাকরি এলে জানতে চান? (জব অ্যালার্ট)', 'Want to hear when new jobs match this search? (Job alert)')}</p>
