@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Female Housekeeping Attendant"
+  en: "Female Housekeeping Attendant"
+originalTitle: "Female Housekeeping Attendant"
+occupation:
+  bn: "Female Housekeeping Attendant"
+  en: "Female Housekeeping Attendant"
+sector: "hospitality"
+region: "middle-east"
+country: "kuwait"
+city:
+  bn: "Mangaf"
+  en: "Mangaf"
+jobType: "full-time"
+employerName: "Radisson Hotel Group"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "তালিকায় উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "একই পদের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়"
+  en: "Experience in a similar position beneficial but not essential"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়েদের জন্য নির্দিষ্ট পদ; ছেলেদের আবেদন প্রযোজ্য নয়। বেতন/ভিসা সাপোর্ট তালিকায় স্পষ্ট বলা নেই, আবেদনের আগে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://radissoncareers.com/job/female-housekeeping-attendant-in-mangaf-kuwait-jid-31921"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "kuwait-এর Mangaf-তে Radisson Hotel Group Female Housekeeping Attendant নিচ্ছে। অতিথিদের রুম পরিষ্কার ও গুছিয়ে হোটেলের পরিচ্ছন্নতার মান বজায় রাখতে হবে। শিক্ষা: তালিকায় উল্লেখ নেই। অভিজ্ঞতা: একই পদের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়েদের জন্য নির্দিষ্ট পদ; ছেলেদের আবেদন প্রযোজ্য নয়। বেতন/ভিসা সাপোর্ট তালিকায় স্পষ্ট বলা নেই, আবেদনের আগে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Radisson Hotel Group is hiring Female Housekeeping Attendant in Mangaf, kuwait. Clean and service guest rooms to high cleanliness standards. Education: Not stated in listing. Experience: Experience in a similar position beneficial but not essential. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Radisson Careers — Female Housekeeping Attendant, Radisson Hotel Group, Mangaf"
+    url: "https://radissoncareers.com/job/female-housekeeping-attendant-in-mangaf-kuwait-jid-31921"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

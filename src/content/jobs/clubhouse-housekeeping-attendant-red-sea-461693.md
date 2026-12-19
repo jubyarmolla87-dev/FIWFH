@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Clubhouse Housekeeping Attendant"
+  en: "Clubhouse Housekeeping Attendant"
+originalTitle: "Clubhouse Housekeeping Attendant"
+occupation:
+  bn: "Clubhouse Housekeeping Attendant"
+  en: "Clubhouse Housekeeping Attendant"
+sector: "hospitality"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Red Sea"
+  en: "Red Sea"
+jobType: "full-time"
+employerName: "Four Seasons"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "তালিকায় উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "হাউসকিপিং বা একই ধরনের অভিজ্ঞতা থাকলে ভালো"
+  en: "Previous housekeeping or similar experience preferred"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। Nationality: Any Nationality লেখা আছে; basic English preferred, বেতনের অঙ্ক/ভিসা সাপোর্ট বলা নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/saudi-arabia/jobs/clubhouse-housekeeping-attendant-461693"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "saudi-arabia-এর Red Sea-তে Four Seasons Clubhouse Housekeeping Attendant নিচ্ছে। ক্লাবহাউসের লাউঞ্জ, টয়লেট ও লকার রুম পরিষ্কার করে সরঞ্জাম সাজিয়ে রাখতে হবে। শিক্ষা: তালিকায় উল্লেখ নেই। অভিজ্ঞতা: হাউসকিপিং বা একই ধরনের অভিজ্ঞতা থাকলে ভালো। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। Nationality: Any Nationality লেখা আছে; basic English preferred, বেতনের অঙ্ক/ভিসা সাপোর্ট বলা নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Four Seasons is hiring Clubhouse Housekeeping Attendant in Red Sea, saudi-arabia. Clean clubhouse lounges, restrooms and locker rooms and replenish amenities. Education: Not stated in listing. Experience: Previous housekeeping or similar experience preferred. Language: en basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — Clubhouse Housekeeping Attendant, Four Seasons, Red Sea"
+    url: "https://www.gulftalent.com/saudi-arabia/jobs/clubhouse-housekeeping-attendant-461693"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

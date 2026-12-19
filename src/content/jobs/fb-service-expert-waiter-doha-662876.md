@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "F&B Service Expert (Waiter/Waitress)"
+  en: "F&B Service Expert (Waiter/Waitress)"
+originalTitle: "F&B Service Expert (Waiter/Waitress)"
+occupation:
+  bn: "F&B Service Expert (Waiter/Waitress)"
+  en: "F&B Service Expert (Waiter/Waitress)"
+sector: "hospitality"
+region: "middle-east"
+country: "qatar"
+city:
+  bn: "Doha"
+  en: "Doha"
+jobType: "full-time"
+employerName: "Marriott International (The St. Regis Doha)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক/সমমান"
+  en: "High school diploma or G.E.D. equivalent"
+experience:
+  bn: "সংশ্লিষ্ট কাজে ১ বছরের কম অভিজ্ঞতা"
+  en: "Less than 1 year of related work experience"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। Nationality: Any Nationality লেখা আছে; বেতন/ভিসা সাপোর্ট বলা নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/qatar/jobs/f-b-service-expert-waiter-waitress-662876"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "qatar-এর Doha-তে Marriott International (The St. Regis Doha) F&B Service Expert (Waiter/Waitress) নিচ্ছে। টেবিল সাজানো, অতিথিদের খাবার পরিবেশন ও কাজের জায়গা পরিষ্কার রাখতে হবে। শিক্ষা: মাধ্যমিক/সমমান। অভিজ্ঞতা: সংশ্লিষ্ট কাজে ১ বছরের কম অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। Nationality: Any Nationality লেখা আছে; বেতন/ভিসা সাপোর্ট বলা নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott International (The St. Regis Doha) is hiring F&B Service Expert (Waiter/Waitress) in Doha, qatar. Set tables, serve guests and clean work areas and supplies in the restaurant. Education: High school diploma or G.E.D. equivalent. Experience: Less than 1 year of related work experience. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — F&B Service Expert (Waiter/Waitress), Marriott International (The St. Regis Doha), Doha"
+    url: "https://www.gulftalent.com/qatar/jobs/f-b-service-expert-waiter-waitress-662876"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

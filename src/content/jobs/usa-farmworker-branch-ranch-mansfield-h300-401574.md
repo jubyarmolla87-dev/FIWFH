@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Farmworker (H-2A)"
+  en: "Farmworker (H-2A)"
+originalTitle: "Farmworker (H-2A)"
+occupation:
+  bn: "Farmworker (H-2A)"
+  en: "Farmworker (H-2A)"
+sector: "agriculture"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Mansfield"
+  en: "Mansfield"
+jobType: "seasonal"
+vacancies: 4
+employerName: "The Branch Ranch Inc"
+salaryMin: 9.14
+salaryMax: 9.14
+currency: "USD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না"
+  en: "No experience required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "H-2A কাজ; বাংলাদেশ সাধারণত H-2 যোগ্য দেশের তালিকায় থাকে না — আগে যাচাই করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-300-26336-401574"
+salaryEvidence: "Wage offer for H2A workers only is $9.14 per hour"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-states-এর Mansfield-তে The Branch Ranch Inc Farmworker (H-2A) নিচ্ছে। খামার ও পশুখামারের কাজ: যন্ত্র, ফসল, বেড়া-ভবন মেরামত, গবাদিপশুর যত্ন; ২০২৭-০২-১৫ থেকে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। বেতন: Wage offer for H2A workers only is $9.14 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। H-2A কাজ; বাংলাদেশ সাধারণত H-2 যোগ্য দেশের তালিকায় থাকে না — আগে যাচাই করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "The Branch Ranch Inc is hiring Farmworker (H-2A) in Mansfield, united-states. Farm/ranch work: equipment, crops, repairs and cattle care; from 2027-02-15. Education: Not stated in listing. Experience: No experience required. Language: not stated. Salary: Wage offer for H2A workers only is $9.14 per hour. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonalJobs.dol.gov — Farmworker (H-2A), The Branch Ranch Inc, Mansfield"
+    url: "https://seasonaljobs.dol.gov/jobs/H-300-26336-401574"
+    type: "government"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

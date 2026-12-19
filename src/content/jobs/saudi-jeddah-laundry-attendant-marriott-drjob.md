@@ -1,0 +1,65 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Attendant-Laundry"
+  en: "Attendant-Laundry"
+originalTitle: "Attendant-Laundry"
+occupation:
+  bn: "Attendant-Laundry"
+  en: "Attendant-Laundry"
+sector: "hospitality"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Jeddah"
+  en: "Jeddah"
+jobType: "full-time"
+vacancies: 1
+employerName: "Marriott Hotels Resorts"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল ডিপ্লোমা লাগবে না"
+  en: "No high school diploma or G.E.D. equivalent"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+  en: "No related work experience"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। জাতীয়তা, বেতন ও visa/work permit sponsorship উল্লেখ নেই — আবেদনের আগে লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৭-০৩-১০। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://www.drjobpro.com/saudi-arabia/jobs/attendant-laundry-jeddah-marriott-hotels-resorts-MXI6WPC903GS404"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-03-10
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "saudi-arabia-এর Jeddah-তে Marriott Hotels Resorts Attendant-Laundry নিচ্ছে। জেদ্দার হোটেলে washing ও drying machine চালানো, পরিষ্কার লিনেন ভাঁজ ও গোছানো এবং দাগ বা ক্ষতি যাচাই করা। শিক্ষা: হাই স্কুল ডিপ্লোমা লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-03-10। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। জাতীয়তা, বেতন ও visa/work permit sponsorship উল্লেখ নেই — আবেদনের আগে লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৭-০৩-১০। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott Hotels Resorts is hiring Attendant-Laundry in Jeddah, saudi-arabia. Operate washing and drying machinery, fold and organise clean linen, and check items for stains or damage at a hotel in Jeddah. Education: No high school diploma or G.E.D. equivalent. Experience: No related work experience. Language: not stated. Salary: not stated. Application deadline: 2027-03-10. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Dr. Job — Attendant-Laundry, Marriott Hotels Resorts, Jeddah"
+    url: "https://www.drjobpro.com/saudi-arabia/jobs/attendant-laundry-jeddah-marriott-hotels-resorts-MXI6WPC903GS404"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

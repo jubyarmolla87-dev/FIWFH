@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Poultry Farm Worker"
+  en: "Poultry Farm Worker"
+originalTitle: "Poultry Farm Worker"
+occupation:
+  bn: "Poultry Farm Worker"
+  en: "Poultry Farm Worker"
+sector: "agriculture"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Caldwell"
+  en: "Caldwell"
+jobType: "seasonal"
+vacancies: 2
+employerName: "Gregg Dunlap (Dunlap Hatchery)"
+salaryMin: 13.34
+salaryMax: 13.34
+currency: "USD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না"
+  en: "No experience required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "গুরুত্বপূর্ণ: USA H-2 eligible দেশের তালিকায় বাংলাদেশ সাধারণত নেই — আগে যাচাই করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-300-26323-374668"
+salaryEvidence: "USD 13.34 per hour / 54 hours per week"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-states-এর Caldwell-তে Gregg Dunlap (Dunlap Hatchery) Poultry Farm Worker নিচ্ছে। Poultry, alfalfa ও গরু উৎপাদন সংক্রান্ত খামারের কাজ; H-2A মৌসুমি। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। বেতন: USD 13.34 per hour / 54 hours per week। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। গুরুত্বপূর্ণ: USA H-2 eligible দেশের তালিকায় বাংলাদেশ সাধারণত নেই — আগে যাচাই করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Gregg Dunlap (Dunlap Hatchery) is hiring Poultry Farm Worker in Caldwell, united-states. Duties related to production of poultry, alfalfa and cattle; H-2A seasonal. Education: Not stated in listing. Experience: No experience required. Language: not stated. Salary: USD 13.34 per hour / 54 hours per week. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonalJobs.dol.gov — Poultry Farm Worker, Gregg Dunlap (Dunlap Hatchery), Caldwell"
+    url: "https://seasonaljobs.dol.gov/jobs/H-300-26323-374668"
+    type: "government"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Production Worker (H-2B)"
+  en: "Production Worker (H-2B)"
+originalTitle: "Production Worker (H-2B)"
+occupation:
+  bn: "Production Worker (H-2B)"
+  en: "Production Worker (H-2B)"
+sector: "manufacturing"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Buckhannon, WV"
+  en: "Buckhannon, WV"
+jobType: "seasonal"
+vacancies: 10
+employerName: "A.F. Wendling, Inc. / Wendling Food Service"
+salaryMin: 17.93
+salaryMax: 17.93
+currency: "USD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কোনো ন্যূনতম শিক্ষা লাগবে না"
+  en: "No minimum education required"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না"
+  en: "None required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "H-2B seasonal (2027-03-02 থেকে 2027-10-01)। সতর্কতা: বাংলাদেশ সাধারণত H-2 eligible দেশের তালিকায় নেই — আবেদনের আগে eligible কিনা যাচাই করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-400-26336-399978"
+salaryEvidence: "$17.93 per hour"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-states-এর Buckhannon, WV-তে A.F. Wendling, Inc. / Wendling Food Service Production Worker (H-2B) নিচ্ছে। প্যাকেজিং লাইনে গরু/শূকরের মাংসের পণ্য রাখা, বাছাই, প্যাক, লেবেল ও গোছানো, জায়গা পরিষ্কার-জীবাণুমুক্ত। শিক্ষা: কোনো ন্যূনতম শিক্ষা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। বেতন: $17.93 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। H-2B seasonal (2027-03-02 থেকে 2027-10-01)। সতর্কতা: বাংলাদেশ সাধারণত H-2 eligible দেশের তালিকায় নেই — আবেদনের আগে eligible কিনা যাচাই করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "A.F. Wendling, Inc. / Wendling Food Service is hiring Production Worker (H-2B) in Buckhannon, WV, united-states. Place, sort, package, label and stage beef/pork products on a packaging line and clean/sanitise work areas. Education: No minimum education required. Experience: None required. Language: not stated. Salary: $17.93 per hour. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonalJobs.dol.gov — Production Worker (H-2B), A.F. Wendling, Inc. / Wendling Food Service, Buckhannon, WV"
+    url: "https://seasonaljobs.dol.gov/jobs/H-400-26336-399978"
+    type: "government"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter/Waitress"
+  en: "Waiter/Waitress"
+originalTitle: "Waiter/Waitress"
+occupation:
+  bn: "Waiter/Waitress"
+  en: "Waiter/Waitress"
+sector: "hospitality"
+region: "africa"
+country: "mauritius"
+city:
+  bn: "Savanne"
+  en: "Savanne"
+jobType: "full-time"
+employerName: "C Beach Club & Le Château de Bel Ombre"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সর্বনিম্ন শিক্ষা উল্লেখ নেই"
+  en: "No minimum education stated"
+experience:
+  bn: "অভিজ্ঞতা উল্লেখ নেই; ইংরেজি ও ফরাসিতে সাবলীল হতে হবে"
+  en: "Experience not stated; fluent English and French required"
+languages:
+  - code: "en"
+    level: "fluent"
+  - code: "fr"
+    level: "fluent"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "তৃতীয় ভাষা জানলে সুবিধা। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://myjob.mu/job/78619/waiter-waitress-197"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "mauritius-এর Savanne-তে C Beach Club & Le Château de Bel Ombre Waiter/Waitress নিচ্ছে। অতিথিদের খাবার-পানীয় পরিবেশন, টেবিল সাজানো (mise en place) ও বিল দেওয়া। শিক্ষা: সর্বনিম্ন শিক্ষা উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা উল্লেখ নেই; ইংরেজি ও ফরাসিতে সাবলীল হতে হবে। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। তৃতীয় ভাষা জানলে সুবিধা। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "C Beach Club & Le Château de Bel Ombre is hiring Waiter/Waitress in Savanne, mauritius. Serve food and beverages to guests, prepare tables and service stations, and present bills. Education: No minimum education stated. Experience: Experience not stated; fluent English and French required. Language: en fluent, fr fluent. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Myjob.mu — Waiter/Waitress, C Beach Club & Le Château de Bel Ombre, Savanne"
+    url: "https://myjob.mu/job/78619/waiter-waitress-197"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

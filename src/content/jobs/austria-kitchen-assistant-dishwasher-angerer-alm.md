@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Assistant / Dishwasher (m/f/d)"
+  en: "Kitchen Assistant / Dishwasher (m/f/d)"
+originalTitle: "Kitchen Assistant / Dishwasher (m/f/d)"
+occupation:
+  bn: "Kitchen Assistant / Dishwasher (m/f/d)"
+  en: "Kitchen Assistant / Dishwasher (m/f/d)"
+sector: "hospitality"
+region: "europe"
+country: "austria"
+city:
+  bn: "St. Johann in Tirol"
+  en: "St. Johann in Tirol"
+jobType: "full-time"
+employerName: "Angerer Alm"
+salaryMin: 12
+salaryMax: 12
+currency: "EUR"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "আনুষ্ঠানিক যোগ্যতা ছাড়া helper (collective agreement grade উল্লেখ আছে)"
+  en: "Helper without formal qualification (collective-agreement grade stated)"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "থাকা-খাওয়া দেওয়া হবে না বলা আছে; non-EU permit employer দেবে কিনা সোর্সে বলা নেই, যাচাই করুন। আবেদনের শেষ তারিখ ২০২৭-০১-২৪। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://seasonjobs.at/en/positions/kuchenhilfe-abwascher-mwd-angerer-alm-st-johann-in-tirol-tirol-5566/en"
+salaryEvidence: "from €12 / per hour Gross"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-24
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "austria-এর St. Johann in Tirol-তে Angerer Alm Kitchen Assistant / Dishwasher (m/f/d) নিচ্ছে। রান্নাঘরে সাহায্য ও বাসন ধোয়া। শিক্ষা: আনুষ্ঠানিক যোগ্যতা ছাড়া helper (collective agreement grade উল্লেখ আছে)। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: from €12 / per hour Gross। আবেদনের শেষ তারিখ: 2027-01-24। থাকা-খাওয়া দেওয়া হবে না বলা আছে; non-EU permit employer দেবে কিনা সোর্সে বলা নেই, যাচাই করুন। আবেদনের শেষ তারিখ ২০২৭-০১-২৪। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Angerer Alm is hiring Kitchen Assistant / Dishwasher (m/f/d) in St. Johann in Tirol, austria. Assisting in the kitchen and with dishwashing. Education: Helper without formal qualification (collective-agreement grade stated). Experience: Not stated in listing. Language: not stated. Salary: from €12 / per hour Gross. Application deadline: 2027-01-24. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonJobs.at — Kitchen Assistant / Dishwasher (m/f/d), Angerer Alm, St. Johann in Tirol"
+    url: "https://seasonjobs.at/en/positions/kuchenhilfe-abwascher-mwd-angerer-alm-st-johann-in-tirol-tirol-5566/en"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

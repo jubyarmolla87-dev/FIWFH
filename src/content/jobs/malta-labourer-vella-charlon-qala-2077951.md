@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Labourer"
+  en: "Labourer"
+originalTitle: "Labourer"
+occupation:
+  bn: "Labourer"
+  en: "Labourer"
+sector: "construction"
+region: "europe"
+country: "malta"
+city:
+  bn: "Qala"
+  en: "Qala"
+jobType: "full-time"
+vacancies: 4
+employerName: "Vella Charlon"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "Open to third-country nationals. in Malta the employer applies for your work permit after offering you the job"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ কাছে (29 Dec 2026)। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে; চাকরির অফারের পর employer ওয়ার্ক পারমিটের আবেদন করে বলে সোর্সে আছে। দালালকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+sourceKind: "aggregator"
+applicationUrl: "https://www.unirecruit.mt/jobs/2077951"
+salaryEvidence: "€250 a week"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2026-12-29
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "malta-এর Qala-তে Vella Charlon Labourer নিচ্ছে। সাধারণ শ্রমিকের কাজ: মালামাল সরানো, কাজের জায়গা নিরাপদ ও পরিষ্কার রাখা, নির্মাণ সামগ্রী বহনে সাহায্য। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: €250 a week। আবেদনের শেষ তারিখ: 2026-12-29। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ কাছে (29 Dec 2026)। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে; চাকরির অফারের পর employer ওয়ার্ক পারমিটের আবেদন করে বলে সোর্সে আছে। দালালকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Vella Charlon is hiring Labourer in Qala, malta. General labouring: move supplies, keep the work area safe and clean, and help transport construction materials. Education: Not stated in listing. Experience: Not stated in listing. Language: en basic. Salary: €250 a week. Application deadline: 2026-12-29. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Unirecruit (EURES/Jobsplus Malta) — Labourer, Vella Charlon, Qala"
+    url: "https://www.unirecruit.mt/jobs/2077951"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

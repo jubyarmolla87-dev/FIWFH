@@ -1,0 +1,73 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner"
+  en: "Cleaner"
+originalTitle: "Cleaner"
+occupation:
+  bn: "Cleaner"
+  en: "Cleaner"
+sector: "other"
+region: "europe"
+country: "malta"
+city:
+  bn: "Gzira"
+  en: "Gzira"
+jobType: "full-time"
+vacancies: 3
+employerName: "Baymedia Limited"
+salaryMin: 13000
+salaryMax: 15000
+currency: "EUR"
+salaryPeriod: "year"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "Open to third-country nationals. in Malta the employer applies for your work permit after offering you the job"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে; চাকরির অফারের পর employer ওয়ার্ক পারমিটের আবেদন করে বলে সোর্সে আছে। ফি কে দেবে লিখিতভাবে যাচাই করুন, দালালকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+sourceKind: "aggregator"
+applicationUrl: "https://www.unirecruit.mt/jobs/2079021"
+salaryEvidence: "€13,000 – €15,000 a year"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-12
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "malta-এর Gzira-তে Baymedia Limited Cleaner নিচ্ছে। প্রতিষ্ঠানের জায়গা পরিষ্কার, স্বাস্থ্যকর ও গোছানো রাখা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: €13,000 – €15,000 a year। আবেদনের শেষ তারিখ: 2027-01-12। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে; চাকরির অফারের পর employer ওয়ার্ক পারমিটের আবেদন করে বলে সোর্সে আছে। ফি কে দেবে লিখিতভাবে যাচাই করুন, দালালকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Baymedia Limited is hiring Cleaner in Gzira, malta. Keep the premises clean, hygienic and well organised. Education: Not stated in listing. Experience: Not stated in listing. Language: en basic. Salary: €13,000 – €15,000 a year. Application deadline: 2027-01-12. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Unirecruit (EURES/Jobsplus Malta) — Cleaner, Baymedia Limited, Gzira"
+    url: "https://www.unirecruit.mt/jobs/2079021"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
