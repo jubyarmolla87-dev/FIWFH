@@ -35,14 +35,15 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "The listing states 'EU work permit required: No' but does not offer sponsorship - confirm your right to work before applying."
 bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "16-40 hours per week, at least 2 days per week; basic English or Dutch, own transport, physically fit. The listing states 'EU work permit required: No' but does not offer sponsorship - confirm your right to work before applying."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — বিজ্ঞপ্তিতে নিজের work rights/residency লাগবে বা sponsorship নেই বলা আছে; শুধু ওই দেশে থাকার/কাজের অধিকার থাকলেই আবেদন করুন, মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply directly from Bangladesh — the listing requires your own work rights/residency or states no sponsorship; apply only if you already have the right to live/work there, verify at the original source. 16-40 hours per week, at least 2 days per week; basic English or Dutch, own transport, physically fit. The listing states 'EU work permit required: No' but does not offer sponsorship - confirm your right to work before applying."
 sourceKind: "aggregator"
 applicationUrl: "https://eurojobs.com/jobs/39080550/warehouse-full-or-parttime-no-experience-needed-39080550"
 salaryEvidence: "€14.99 per hour"
@@ -54,8 +55,8 @@ applicationNote:
 deadline: 2027-01-01
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "netherlands-এর Cuijk-তে Start People Warehouse Worker নিচ্ছে। বড় ডিস্ট্রিবিউশন সেন্টারে অর্ডার বাছাই, প্যাকিং, স্ক্যান, মান যাচাই, মাল ওঠানো-নামানো ও পাঠানোর জন্য প্রস্তুত করা। প্রশিক্ষণ দেওয়া হবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে।। বেতন: €14.99 per hour। আবেদনের শেষ তারিখ: 2027-01-01। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Start People is hiring Warehouse Worker in Cuijk, netherlands. Work in a large distribution centre: order picking, packing, scanning, quality checks, loading and unloading and preparing orders for shipment. Training is provided. Education: Not stated in the listing. Experience: No experience needed; training provided.. Language: en basic. Salary: €14.99 per hour. Application deadline: 2027-01-01. 16-40 hours per week, at least 2 days per week; basic English or Dutch, own transport, physically fit. The listing states 'EU work permit required: No' but does not offer sponsorship - confirm your right to work before applying. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — বিজ্ঞপ্তিতে নিজের work rights/residency লাগবে বা sponsorship নেই বলা আছে; শুধু ওই দেশে থাকার/কাজের অধিকার থাকলেই আবেদন করুন, মূল সোর্সে যাচাই করুন। netherlands-এর Cuijk-তে Start People Warehouse Worker নিচ্ছে। বড় ডিস্ট্রিবিউশন সেন্টারে অর্ডার বাছাই, প্যাকিং, স্ক্যান, মান যাচাই, মাল ওঠানো-নামানো ও পাঠানোর জন্য প্রস্তুত করা। প্রশিক্ষণ দেওয়া হবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে।। বেতন: €14.99 per hour। আবেদনের শেষ তারিখ: 2027-01-01। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply directly from Bangladesh — the listing requires your own work rights/residency or states no sponsorship; apply only if you already have the right to live/work there, verify at the original source. Start People is hiring Warehouse Worker in Cuijk, netherlands. Work in a large distribution centre: order picking, packing, scanning, quality checks, loading and unloading and preparing orders for shipment. Training is provided. Education: Not stated in the listing. Experience: No experience needed; training provided.. Language: en basic. Salary: €14.99 per hour. Application deadline: 2027-01-01. 16-40 hours per week, at least 2 days per week; basic English or Dutch, own transport, physically fit. The listing states 'EU work permit required: No' but does not offer sponsorship - confirm your right to work before applying. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Eurojobs — Warehouse Worker, Start People, Cuijk"
     url: "https://eurojobs.com/jobs/39080550/warehouse-full-or-parttime-no-experience-needed-39080550"

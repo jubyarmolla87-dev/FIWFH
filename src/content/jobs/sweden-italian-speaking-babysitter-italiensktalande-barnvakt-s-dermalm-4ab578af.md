@@ -38,8 +38,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। গুরুত্বপূর্ণ: Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen. দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। গুরুত্বপূর্ণ: Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen. দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. IMPORTANT: Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen."
 sourceKind: "government"
 applicationUrl: "https://arbetsformedlingen.se/platsbanken/annonser/31768751"
 applicationDestinationType: "verified-third-party"
@@ -50,8 +50,8 @@ applicationNote:
 deadline: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Stockholm-তে Solidum Sverige AB-এ Italian-speaking Babysitter/Italiensktalande barnvakt, Södermalm, 1–2 d/v পদে নিয়োগ। Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen. FIWFH একটি free তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source দিয়ে আবেদন করুন, কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন।"
-  en: "Solidum Sverige AB is hiring: Italian-speaking Babysitter/Italiensktalande barnvakt, Södermalm, 1–2 d/v in Stockholm. Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen. FIWFH is a free information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone. Whether men/women can apply is not stated in the listing; check the original source before applying."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। Stockholm-তে Solidum Sverige AB-এ Italian-speaking Babysitter/Italiensktalande barnvakt, Södermalm, 1–2 d/v পদে নিয়োগ। Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen. FIWFH একটি free তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source দিয়ে আবেদন করুন, কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Solidum Sverige AB is hiring: Italian-speaking Babysitter/Italiensktalande barnvakt, Södermalm, 1–2 d/v in Stockholm. Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen. FIWFH is a free information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone. Whether men/women can apply is not stated in the listing; check the original source before applying."
 sources:
   - title: "Sweden Arbetsförmedlingen JobTech (CC0)"
     url: "https://arbetsformedlingen.se/platsbanken/annonser/31768751"
