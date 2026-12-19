@@ -36,15 +36,16 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "Owner-verified 2026-12-19: Unirecruit.mt account cannot be opened from Bangladesh (Malta/EU only)."
 bangladeshEligible: "unknown"
 visaSupport: "employer-assisted"
 visaEvidence: "Open to third-country nationals. In Malta the employer applies for your work permit after offering you the job."
 experienceLevel: "entry"
 restrictionNote:
-  bn: "নির্দিষ্ট মেয়াদের চুক্তি, পরে স্থায়ী হতে পারে; Pre-Departure Course লাগবে। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
-  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। নির্দিষ্ট মেয়াদের চুক্তি, পরে স্থায়ী হতে পারে; Pre-Departure Course লাগবে। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
 sourceKind: "aggregator"
 applicationUrl: "https://www.unirecruit.mt/jobs/2077570"
 salaryEvidence: "€1,200–€1,500 per month"
@@ -56,8 +57,8 @@ applicationNote:
 deadline: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "malta-এর San Ġwann-তে A'la Turca Cleaner নিচ্ছে। রান্নাঘর ও catering এলাকা পরিষ্কার, থালা-বাসন ধোয়া, surface জীবাণুমুক্ত, যন্ত্রপাতি পরিষ্কার। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: €1,200–€1,500 per month। আবেদনের শেষ তারিখ: 2026-12-23। নির্দিষ্ট মেয়াদের চুক্তি, পরে স্থায়ী হতে পারে; Pre-Departure Course লাগবে। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "A'la Turca is hiring Cleaner in San Ġwann, malta. Clean kitchen/catering areas, wash dishes, sanitise surfaces/equipment. Education: Not stated. Experience: At least 1 year. Language: en basic. Salary: €1,200–€1,500 per month. Application deadline: 2026-12-23. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। malta-এর San Ġwann-তে A'la Turca Cleaner নিচ্ছে। রান্নাঘর ও catering এলাকা পরিষ্কার, থালা-বাসন ধোয়া, surface জীবাণুমুক্ত, যন্ত্রপাতি পরিষ্কার। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: €1,200–€1,500 per month। আবেদনের শেষ তারিখ: 2026-12-23। নির্দিষ্ট মেয়াদের চুক্তি, পরে স্থায়ী হতে পারে; Pre-Departure Course লাগবে। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. A'la Turca is hiring Cleaner in San Ġwann, malta. Clean kitchen/catering areas, wash dishes, sanitise surfaces/equipment. Education: Not stated. Experience: At least 1 year. Language: en basic. Salary: €1,200–€1,500 per month. Application deadline: 2026-12-23. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Unirecruit (EURES/Jobsplus Malta) — Cleaner, A'la Turca, San Ġwann"
     url: "https://www.unirecruit.mt/jobs/2077570"

@@ -36,15 +36,16 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "Owner-verified 2026-12-19: Unirecruit.mt account cannot be opened from Bangladesh (Malta/EU only)."
 bangladeshEligible: "unknown"
 visaSupport: "employer-assisted"
 visaEvidence: "in Malta the employer applies for your work permit after offering you the job"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "Open to third-country nationals; Food Handler's Card + Hospitality Skills Pass + Pre-Departure Course (English যাচাই) লাগবে। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (waiter/waitress)। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
-  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। Open to third-country nationals; Food Handler's Card + Hospitality Skills Pass + Pre-Departure Course (English যাচাই) লাগবে। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (waiter/waitress)। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
 sourceKind: "aggregator"
 applicationUrl: "https://www.unirecruit.mt/jobs/2078341"
 salaryEvidence: "€1,000 a month"
@@ -56,8 +57,8 @@ applicationNote:
 deadline: 2027-01-04
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "malta-এর Iklin-তে Picaresco Malta Limited Waiter Waitress নিচ্ছে। অতিথিদের স্বাগত, অর্ডার নেওয়া, খাবার-পানীয় পরিবেশন ও টেবিল প্রস্তুত/পরিষ্কার। শিক্ষা: শিক্ষা উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: €1,000 a month। আবেদনের শেষ তারিখ: 2027-01-04। Open to third-country nationals; Food Handler's Card + Hospitality Skills Pass + Pre-Departure Course (English যাচাই) লাগবে। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (waiter/waitress)। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Picaresco Malta Limited is hiring Waiter Waitress in Iklin, malta. Welcome guests, take orders, serve food and beverages, and prepare and clean tables. Education: Education not stated. Experience: At least 1 year. Language: en basic. Salary: €1,000 a month. Application deadline: 2027-01-04. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। malta-এর Iklin-তে Picaresco Malta Limited Waiter Waitress নিচ্ছে। অতিথিদের স্বাগত, অর্ডার নেওয়া, খাবার-পানীয় পরিবেশন ও টেবিল প্রস্তুত/পরিষ্কার। শিক্ষা: শিক্ষা উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: €1,000 a month। আবেদনের শেষ তারিখ: 2027-01-04। Open to third-country nationals; Food Handler's Card + Hospitality Skills Pass + Pre-Departure Course (English যাচাই) লাগবে। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবে (waiter/waitress)। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Picaresco Malta Limited is hiring Waiter Waitress in Iklin, malta. Welcome guests, take orders, serve food and beverages, and prepare and clean tables. Education: Education not stated. Experience: At least 1 year. Language: en basic. Salary: €1,000 a month. Application deadline: 2027-01-04. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Unirecruit — Waiter Waitress, Picaresco Malta Limited, Iklin"
     url: "https://www.unirecruit.mt/jobs/2078341"

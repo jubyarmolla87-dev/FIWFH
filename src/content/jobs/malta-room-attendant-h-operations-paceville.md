@@ -36,15 +36,16 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "Owner-verified 2026-12-19: Unirecruit.mt account cannot be opened from Bangladesh (Malta/EU only)."
 bangladeshEligible: "unknown"
 visaSupport: "employer-assisted"
 visaEvidence: "Open to third-country nationals; in Malta the employer applies for the work permit after offering the job"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "২টি পদ। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে। Malta-তে প্রথম ওয়ার্ক পারমিটের আগে Pre-Departure Course লাগতে পারে; অফার পেলে নিয়োগকর্তা পারমিটের আবেদন করে। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
-  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। ২টি পদ। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে। Malta-তে প্রথম ওয়ার্ক পারমিটের আগে Pre-Departure Course লাগতে পারে; অফার পেলে নিয়োগকর্তা পারমিটের আবেদন করে। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
 sourceKind: "aggregator"
 applicationUrl: "https://www.unirecruit.mt/jobs/2078609"
 salaryEvidence: "€11,960 a year"
@@ -56,8 +57,8 @@ applicationNote:
 deadline: 2027-01-06
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "malta-এর Paceville-তে H Operations Ltd Room Attendant নিচ্ছে। অতিথি রুম পরিষ্কার ও সাজিয়ে রাখা, তোয়ালে ও দরকারি জিনিসপত্র পূরণ করে রুম প্রস্তুত রাখার কাজ। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: €11,960 a year। আবেদনের শেষ তারিখ: 2027-01-06। ২টি পদ। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে। Malta-তে প্রথম ওয়ার্ক পারমিটের আগে Pre-Departure Course লাগতে পারে; অফার পেলে নিয়োগকর্তা পারমিটের আবেদন করে। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "H Operations Ltd is hiring Room Attendant in Paceville, malta. Keep guest rooms clean, stocked and ready for guests. Education: Not stated. Experience: At least 1 year. Language: en basic. Salary: €11,960 a year. Application deadline: 2027-01-06. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। malta-এর Paceville-তে H Operations Ltd Room Attendant নিচ্ছে। অতিথি রুম পরিষ্কার ও সাজিয়ে রাখা, তোয়ালে ও দরকারি জিনিসপত্র পূরণ করে রুম প্রস্তুত রাখার কাজ। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: €11,960 a year। আবেদনের শেষ তারিখ: 2027-01-06। ২টি পদ। তৃতীয় দেশের নাগরিকদের জন্য খোলা বলা হয়েছে। Malta-তে প্রথম ওয়ার্ক পারমিটের আগে Pre-Departure Course লাগতে পারে; অফার পেলে নিয়োগকর্তা পারমিটের আবেদন করে। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. H Operations Ltd is hiring Room Attendant in Paceville, malta. Keep guest rooms clean, stocked and ready for guests. Education: Not stated. Experience: At least 1 year. Language: en basic. Salary: €11,960 a year. Application deadline: 2027-01-06. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Unirecruit (EURES/Jobsplus Malta vacancy) — Room Attendant, H Operations Ltd, Paceville"
     url: "https://www.unirecruit.mt/jobs/2078609"

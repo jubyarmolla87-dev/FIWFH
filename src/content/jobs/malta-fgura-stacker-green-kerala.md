@@ -32,15 +32,16 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "Owner-verified 2026-12-19: Unirecruit.mt account cannot be opened from Bangladesh (Malta/EU only)."
 bangladeshEligible: "unknown"
 visaSupport: "employer-assisted"
 visaEvidence: "Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job."
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "Open to third-country nationals; in Malta the employer applies for the work permit after offering the job. Non-EU applicants need the Pre-Departure Course (English check) before the first permit. Confirm in writing; never pay any agent or dalal. Visa evidence: \"Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job.\""
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Open to third-country nationals; in Malta the employer applies for the work permit after offering the job. Non-EU applicants need the Pre-Departure Course (English check) before the first permit. Confirm in writing; never pay any agent or dalal. Visa evidence: \"Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job.\""
 sourceKind: "government"
 applicationUrl: "https://www.unirecruit.mt/jobs/2078321"
 applicationDestinationType: "verified-third-party"
@@ -51,8 +52,8 @@ applicationNote:
 deadline: 2027-01-04
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "malta-এর Fgura-তে Green Kerala Ltd Stacker নিচ্ছে। তাকে পণ্য সাজানো ও ভরা, মেয়াদ ও তারিখ অনুযায়ী সঠিকভাবে ঘুরিয়ে রাখা। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছরের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-01-04। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Green Kerala Ltd is hiring Stacker in Fgura, malta. Arrange and replenish products on shelves with correct placement and rotation by shelf life and expiry dates. Education: No specific education stated in the source. Experience: At least 1 year of experience. Language: en basic. Salary: not stated. Application deadline: 2027-01-04. Open to third-country nationals; in Malta the employer applies for the work permit after offering the job. Non-EU applicants need the Pre-Departure Course (English check) before the first permit. Confirm in writing; never pay any agent or dalal. Visa evidence: \"Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। malta-এর Fgura-তে Green Kerala Ltd Stacker নিচ্ছে। তাকে পণ্য সাজানো ও ভরা, মেয়াদ ও তারিখ অনুযায়ী সঠিকভাবে ঘুরিয়ে রাখা। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছরের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-01-04। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Green Kerala Ltd is hiring Stacker in Fgura, malta. Arrange and replenish products on shelves with correct placement and rotation by shelf life and expiry dates. Education: No specific education stated in the source. Experience: At least 1 year of experience. Language: en basic. Salary: not stated. Application deadline: 2027-01-04. Open to third-country nationals; in Malta the employer applies for the work permit after offering the job. Non-EU applicants need the Pre-Departure Course (English check) before the first permit. Confirm in writing; never pay any agent or dalal. Visa evidence: \"Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURES/Jobsplus Malta via Unirecruit — Stacker, Green Kerala Ltd, Fgura"
     url: "https://www.unirecruit.mt/jobs/2078321"
