@@ -38,8 +38,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবেন (m/f/d)। আবেদনের শেষ তারিখ ০৬-০২-২০২৭। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবেন (m/f/d)। আবেদনের শেষ তারিখ ০৬-০২-২০২৭। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
 sourceKind: "aggregator"
 applicationUrl: "https://seasonjobs.at/en/positions/housekeeping-mwd-saalbach-salzburg-6118/en"
 salaryEvidence: "from €12 / per hour Gross"
@@ -51,8 +51,8 @@ applicationNote:
 deadline: 2027-02-06
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "austria-এর Saalbach-তে Hotel Thurnerhof Housekeeping (m/f/d) নিচ্ছে। হোটেলের হাউসকিপিং কাজ; ফ্রি একক রুম ও প্রতিদিন তিন বেলা খাবার। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: from €12 / per hour Gross। আবেদনের শেষ তারিখ: 2027-02-06। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবেন (m/f/d)। আবেদনের শেষ তারিখ ০৬-০২-২০২৭। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Hotel Thurnerhof is hiring Housekeeping (m/f/d) in Saalbach, austria. Hotel housekeeping; free single room and three meals a day. Education: Not stated in listing. Experience: Not stated in listing. Language: not stated. Salary: from €12 / per hour Gross. Application deadline: 2027-02-06. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। austria-এর Saalbach-তে Hotel Thurnerhof Housekeeping (m/f/d) নিচ্ছে। হোটেলের হাউসকিপিং কাজ; ফ্রি একক রুম ও প্রতিদিন তিন বেলা খাবার। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: from €12 / per hour Gross। আবেদনের শেষ তারিখ: 2027-02-06। মেয়ে ও ছেলে উভয়েই আবেদন করতে পারবেন (m/f/d)। আবেদনের শেষ তারিখ ০৬-০২-২০২৭। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Hotel Thurnerhof is hiring Housekeeping (m/f/d) in Saalbach, austria. Hotel housekeeping; free single room and three meals a day. Education: Not stated in listing. Experience: Not stated in listing. Language: not stated. Salary: from €12 / per hour Gross. Application deadline: 2027-02-06. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "SeasonJobs.at — Housekeeping (m/f/d), Hotel Thurnerhof, Saalbach"
     url: "https://seasonjobs.at/en/positions/housekeeping-mwd-saalbach-salzburg-6118/en"
