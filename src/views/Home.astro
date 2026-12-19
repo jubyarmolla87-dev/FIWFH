@@ -676,10 +676,10 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
   .ch-ticker-live{flex:none;font-weight:800;font-size:12px}.ch-ticker-track{display:flex;gap:36px;white-space:nowrap;animation:chTicker 40s linear infinite}
   .ch-ticker:hover .ch-ticker-track{animation-play-state:paused}.ch-ticker-track a{color:#fff;text-decoration:none;font-weight:600}
   @keyframes chTicker{to{transform:translateX(-50%)}}
-  .ch-carousel{overflow:hidden}.ch-carousel-track{display:flex;gap:14px;width:max-content;animation:chCarousel 120s linear infinite}
+  .ch-carousel{overflow:hidden;max-width:1180px;margin-inline:auto}.ch-carousel-track{display:flex;gap:14px;width:max-content;animation:chCarousel 120s linear infinite}
   .ch-carousel:hover .ch-carousel-track,.ch-carousel:active .ch-carousel-track{animation-play-state:paused}
   .ch-carousel-item{width:min(84vw,320px);flex:none}
-  @media (min-width:1024px){.ch-carousel-item{width:calc((100vw - 84px)/3);max-width:380px}}
+  @media (min-width:1024px){.ch-carousel-item{width:calc((min(100vw,1180px) - 84px)/3)}}
   @keyframes chCarousel{to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.ch-carousel-track,.ch-ticker-track{animation:none}}
   .ch-sector-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
