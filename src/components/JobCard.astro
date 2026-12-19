@@ -149,8 +149,22 @@ const SCENES: Record<string, { icon: string; bg: string; ground: string; hat: st
 };
 const scene = SCENES[d.sector] ?? { icon: '💼', bg: 'linear-gradient(135deg,#e8f2fb,#dbe6f0)', ground: '#a9c2d8', hat: '#123a5c', labelBn: 'কাজ', labelEn: 'Work' };
 const sceneLabel = lang === 'en' ? scene.labelEn : scene.labelBn;
-const PHOTOS: Record<string, number> = {"construction": 1216589, "electrical": 257736, "welding": 73833, "plumbing": 6419128, "driving": 2199293, "manufacturing": 4481259, "factory-work": 4483610, "healthcare": 5452201, "nursing": 5452201, "caregiving": 339620, "domestic-work": 4239031, "hospitality": 302899, "hotel-restaurant": 4252136, "agriculture": 440731, "it-technology": 3184291};
-const photoId = PHOTOS[d.sector] ?? 3184291;
+/* Sector photo is only a fallback: the job title decides first, so a
+   Cleaner never gets the barista coffee photo and a Kitchen Steward
+   never gets a chef/coffee photo. IDs visually checked 2026-12-19:
+   6197116 cleaner mopping, 6195207 worker washing dishes,
+   6816375 waiter serving, 302899 barista making coffee,
+   4252136 chef cooking. */
+const PHOTOS: Record<string, number> = {"construction": 1216589, "electrical": 257736, "welding": 73833, "plumbing": 6419128, "driving": 2199293, "manufacturing": 4481259, "factory-work": 4483610, "healthcare": 5452201, "nursing": 5452201, "caregiving": 339620, "domestic-work": 4239031, "hospitality": 6816375, "hotel-restaurant": 6816375, "agriculture": 440731, "it-technology": 3184291};
+const titleForPhoto = `${d.title.en} ${d.title.bn}`.toLowerCase();
+const titlePhotoId =
+  /cleaner|cleaning|housekeep|janitor|ক্লিনার|পরিষ্কার/.test(titleForPhoto) ? 6197116
+  : /kitchen steward|stewarding|dishwasher|dish ?wash|kitchen helper|kitchen assistant/.test(titleForPhoto) ? 6195207
+  : /barista|coffee/.test(titleForPhoto) ? 302899
+  : /waiter|waitress|server|steward/.test(titleForPhoto) ? 6816375
+  : /chef|cook|baker|pastry/.test(titleForPhoto) ? 4252136
+  : null;
+const photoId = titlePhotoId ?? PHOTOS[d.sector] ?? 3184291;
 const photoSrc = `https://images.pexels.com/photos/${photoId}/pexels-photo-${photoId}.jpeg?auto=compress&cs=tinysrgb&w=640`;
 
 const jobUrl = localePath(lang, `jobs/${job.id}`);
