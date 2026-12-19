@@ -3,8 +3,7 @@
  * Homepage, clean mode (owner spec).
  *
  * Order is fixed: strip → header → hero (globe artwork background + headline/
- * search + "আপনি কী চান?" path cards) → six feature cards → "নতুন চাকরি" with
- * the two newest job cards → trust line → footer → phone bottom nav.
+ * search) → "নতুন চাকরি" jobs carousel → six feature cards → path cards → trust line → footer → phone bottom nav.
  *
  * The hero artwork is decorative (aria-hidden, empty alt) and every number in
  * the stats strip is derived from the published collection.
@@ -200,6 +199,21 @@ const faqs=[
 
   </section>
 
+  <section class="ch-latest" aria-labelledby="ch-latest-title">
+    <h2 id="ch-latest-title" data-core="common.latestJobs">{L('নতুন চাকরি', 'New jobs')}</h2>
+    {latest.length > 0 ? (
+      <>
+      <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{[...latest,...latest].map((job) => <div class="ch-carousel-item"><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
+      <div class="ch-sector-row">{topSectors.map(([sec,count])=>(<a class="ch-sector-chip" href={`${link('jobs')}?sector=${sec}`}>{sectorLabels[sec]?.[0] ?? '💼'} {sectorLabels[sec]?.[lang==='en'?2:1] ?? sec} <strong>{num(count)}</strong></a>))}</div>
+      </>
+    ) : (
+      <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
+    )}
+    <div class="ch-latest-more">
+      <a class="ch-view-all" href={link('jobs')} data-core="home.viewAllJobs">{L('সব চাকরি দেখুন →', 'See all jobs →')}</a>
+    </div>
+  </section>
+
   <section class="ch-features" aria-labelledby="ch-more-title">
     <h2 id="ch-more-title" data-core="home.moreTitle">{L('আরো যা যা পাবেন', 'More things you will find')}</h2>
     <p class="ch-features-sub">{L('সব মূল জিনিস সামনেই — খুঁজতে হবে না, লুকানো নেই।', 'Everything important is right here — nothing hidden, nothing to hunt for.')}</p>
@@ -234,21 +248,6 @@ const faqs=[
           ))
         }
       </div>
-    </div>
-  </section>
-
-  <section class="ch-latest" aria-labelledby="ch-latest-title">
-    <h2 id="ch-latest-title" data-core="common.latestJobs">{L('নতুন চাকরি', 'New jobs')}</h2>
-    {latest.length > 0 ? (
-      <>
-      <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{[...latest,...latest].map((job) => <div class="ch-carousel-item"><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
-      <div class="ch-sector-row">{topSectors.map(([sec,count])=>(<a class="ch-sector-chip" href={`${link('jobs')}?sector=${sec}`}>{sectorLabels[sec]?.[0] ?? '💼'} {sectorLabels[sec]?.[lang==='en'?2:1] ?? sec} <strong>{num(count)}</strong></a>))}</div>
-      </>
-    ) : (
-      <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
-    )}
-    <div class="ch-latest-more">
-      <a class="ch-view-all" href={link('jobs')} data-core="home.viewAllJobs">{L('সব চাকরি দেখুন →', 'See all jobs →')}</a>
     </div>
   </section>
 
