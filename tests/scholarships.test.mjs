@@ -15,6 +15,12 @@ const OFFICIAL_HOSTS = [
   'stipendiumhungaricum.hu',
   'erasmus-plus.ec.europa.eu',
   'www.studyinjapan.go.jp',
+  'www.campuschina.org',
+  'www.studyinkorea.go.kr',
+  'www.daad.de',
+  'cscuk.fcdo.gov.uk',
+  'oasis.dfat.gov.au',
+  'bd.usembassy.gov',
 ];
 
 test('scholarship ids are unique and URL-safe', () => {

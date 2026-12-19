@@ -42,6 +42,8 @@ export interface MatchJob {
   /** Job skill labels in the page language (capped server-side). */
   skills: string[];
   deadline: string | null;
+  sectorLabel?: string;
+  salaryText?: string | null;
 }
 
 export interface VisitorProfile {

@@ -8,6 +8,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { COUNTRIES, getCountry } from '../data/countries';
 import { LANGUAGES } from '../data/languages';
 import { QUALIFICATION_LABEL, CAREER_MATCH_DISCLAIMER, type MatchJob } from '../lib/career-matching';
+import { formatSalary, hasPublishedSalaryEvidence } from '../utils/salary';
 import type { JobRecord } from '../utils/jobs';
 
 interface Props {
@@ -34,6 +35,8 @@ const catalog: MatchJob[] = jobs.map((job) => {
     languages: (d.languages ?? []).map((l) => ({ code: l.code, level: l.level })),
     skills: (d.skills ?? []).slice(0, 10).map((s) => (lang === 'en' ? s.en : s.bn)),
     deadline: d.deadline ?? null,
+    sectorLabel: (() => { const sec = SECTORS.find((x) => x.id === d.sector || x.slug === d.sector); return sec ? (lang === 'en' ? sec.nameEn : sec.nameBn) : d.sector; })(),
+    salaryText: hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null,
   };
 });
 
@@ -88,6 +91,14 @@ const strings = {
   langWeaker: t(lang, 'careerMatch.langWeaker'),
   skillsMatched: t(lang, 'careerMatch.skillsMatched'),
   disclaimer: CAREER_MATCH_DISCLAIMER[lang],
+  summary: L('আপনার তথ্যের সঙ্গে মিলিয়ে দেখা হলো', 'Checked against what you told us'),
+  strongCount: L('ভালো মিল', 'Good matches'),
+  partialCount: L('আংশিক মিল / কিছু ঘাটতি আছে', 'Partial matches / some gaps'),
+  betterTitle: L('আরো ভালো চাকরি পেতে কী করবেন', 'How to get a better job'),
+  betterSkills: L('🛠️ দক্ষতা: উপরে বারবার চাওয়া দক্ষতাগুলোর প্রশিক্ষণ/সার্টিফিকেট নিন — একটা কাজ ভালোভাবে শিখলে বেতন ও সুযোগ দুটোই বাড়ে।', '🛠️ Skills: train or certify in the skills asked for again and again above — mastering one trade raises both pay and chances.'),
+  betterLanguage: L('🗣️ ভাষা: যে দেশে যেতে চান, সেই দেশের ভাষার basic কথাবার্তা শিখুন; English conversational হলেও অনেক চাকরিতে এগিয়ে থাকবেন।', '🗣️ Language: learn basic conversation in your target country\'s language; even conversational English puts you ahead for many jobs.'),
+  betterExperience: L('🧰 অভিজ্ঞতা: দেশে হোক বা বিদেশে, একই কাজে ২+ বছরের অভিজ্ঞতার প্রমাণ (experience letter) জোগাড় করুন — mid স্তরের চাকরির দরজা খুলবে।', '🧰 Experience: collect proof (experience letters) of 2+ years in the same trade, at home or abroad — it opens mid-level jobs.'),
+  betterDocs: L('📄 কাগজপত্র: পাসপোর্ট, সার্টিফিকেট ও CV ঠিকঠাক রাখুন, আর আবেদনের শেষ তারিখের আগেই মূল সোর্সে আবেদন করুন। কাউকে চাকরির জন্য টাকা দেবেন না।', '📄 Documents: keep passport, certificates and CV ready, and apply at the original source before the deadline. Never pay anyone for a job.'),
 };
 ---
 
@@ -170,17 +181,16 @@ const strings = {
           </div>
         </fieldset>
 
-        <fieldset class="cm-group">
-          <legend>🌍 {t(lang, 'careerMatch.countries')} — {L('না বাছলে সব দেশ','leave empty for all')}</legend>
-          <div class="cm-chips">
+        <div class="cm-group">
+          <label class="cm-label" for="cm-country">🌍 {t(lang, 'careerMatch.countries')}</label>
+          <select id="cm-country" class="cm-input" data-cm-country-select>
+            <option value="" selected>🌍 {L('সব দেশ', 'All countries')} ({catalog.length})</option>
             {countryOptions.map((c) => (
-              <label class="cm-chip">
-                <input type="checkbox" name="cm-country" value={c.id} />
-                <span>{lang === 'en' ? c.nameEn : c.nameBn} ({countryCounts.get(c.id)})</span>
-              </label>
+              <option value={c.id}>{lang === 'en' ? c.nameEn : c.nameBn} ({countryCounts.get(c.id)})</option>
             ))}
-          </div>
-        </fieldset>
+          </select>
+          <p class="muted" style="margin:8px 0 0">{L('“সব দেশ” বাছলে সব দেশের চাকরি মিলিয়ে দেখা হবে। নির্দিষ্ট দেশ বাছলে শুধু সেই দেশের চাকরি আগে দেখানো হবে।', 'Choose “All countries” to match jobs everywhere, or pick one country to see its jobs first.')}</p>
+        </div>
 
         <button class="btn cm-submit" type="submit">🎯 {t(lang, 'careerMatch.submit')}</button>
       </form>

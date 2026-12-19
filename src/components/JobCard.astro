@@ -11,7 +11,6 @@ import {
   monthlyBdtFigures,
   hoursPerWeekFromContractNote,
   hasPublishedSalaryEvidence,
-  monthlyBdtFilterValue,
 } from '../utils/salary';
 import { bdtPerUnit, EXCHANGE_RATES_AS_OF } from '../data/exchange-rates';
 import { OPERATIONAL_TIMEZONE } from '../utils/policy';
@@ -116,10 +115,7 @@ const notStated = !expText || /উল্লেখ নেই|not stated|not speci
 const noExperience = !digitReq && (explicitNo || (d.experienceLevel === 'entry' && notStated && !reqSignal));
 
 const salarySortFigures = salary ? monthlyBdtFigures(d, hours) : null;
-const salarySortValue = monthlyBdtFilterValue(d, hours);
-// "Language not stated" only when the source gives neither a structured
-// language nor a language-requirement sentence — never inferred.
-const languageUnknown = langs.length === 0 && !d.languageRequirement;
+const salarySortValue = salarySortFigures?.max ?? salarySortFigures?.min ?? null;
 
 const searchBlob = normalize(
   [
@@ -129,6 +125,30 @@ const searchBlob = normalize(
     ...d.documents.flatMap((doc) => [doc.bn, doc.en]), ...d.searchAliases,
   ].join(' '),
 );
+
+
+/* Illustrative worker-at-work scene per sector (inline SVG, no external
+   image). It only helps a visitor picture the kind of work — it is NOT a
+   photo of this employer, workplace or job, and the caption says so. */
+const SCENES: Record<string, { icon: string; bg: string; ground: string; hat: string; labelBn: string; labelEn: string }> = {
+  construction: { icon: '🏗️', bg: 'linear-gradient(135deg,#fff3e0,#ffe0b2)', ground: '#f5b25e', hat: '#f59e0b', labelBn: 'নির্মাণকাজ', labelEn: 'Construction work' },
+  electrical: { icon: '⚡', bg: 'linear-gradient(135deg,#fff8e1,#ffecb3)', ground: '#f2c94c', hat: '#eab308', labelBn: 'ইলেকট্রিক্যাল কাজ', labelEn: 'Electrical work' },
+  welding: { icon: '🔥', bg: 'linear-gradient(135deg,#fde8e8,#fbd5d5)', ground: '#f19a9a', hat: '#dc2626', labelBn: 'ওয়েল্ডিং কাজ', labelEn: 'Welding work' },
+  plumbing: { icon: '🔧', bg: 'linear-gradient(135deg,#e8f2fb,#cfe6f7)', ground: '#8fc3ea', hat: '#1d6fb8', labelBn: 'প্লাম্বিং কাজ', labelEn: 'Plumbing work' },
+  driving: { icon: '🚚', bg: 'linear-gradient(135deg,#e7f6ec,#c8ecd4)', ground: '#8fd0a5', hat: '#0b6b3a', labelBn: 'ড্রাইভিং কাজ', labelEn: 'Driving work' },
+  manufacturing: { icon: '🏭', bg: 'linear-gradient(135deg,#eef3f8,#dbe6f0)', ground: '#a9c2d8', hat: '#123a5c', labelBn: 'কারখানার কাজ', labelEn: 'Factory work' },
+  'factory-work': { icon: '📦', bg: 'linear-gradient(135deg,#fdf2e3,#f7dfba)', ground: '#e5bd7d', hat: '#b45309', labelBn: 'কারখানার কাজ', labelEn: 'Factory work' },
+  healthcare: { icon: '🏥', bg: 'linear-gradient(135deg,#e6f7f4,#c9eee7)', ground: '#7fcdbd', hat: '#0f766e', labelBn: 'স্বাস্থ্যসেবার কাজ', labelEn: 'Healthcare work' },
+  nursing: { icon: '🩺', bg: 'linear-gradient(135deg,#e6f7f4,#c9eee7)', ground: '#7fcdbd', hat: '#0f766e', labelBn: 'নার্সিং কাজ', labelEn: 'Nursing work' },
+  caregiving: { icon: '🤝', bg: 'linear-gradient(135deg,#fdeef4,#f9d7e5)', ground: '#efa8c4', hat: '#be185d', labelBn: 'যত্নের কাজ', labelEn: 'Care work' },
+  'domestic-work': { icon: '🏠', bg: 'linear-gradient(135deg,#f3eefe,#e2d7fb)', ground: '#bda6ef', hat: '#6d28d9', labelBn: 'গৃহকর্ম', labelEn: 'Domestic work' },
+  hospitality: { icon: '🏨', bg: 'linear-gradient(135deg,#fff3e0,#ffe3c2)', ground: '#f2bc7e', hat: '#c2410c', labelBn: 'হোটেলের কাজ', labelEn: 'Hotel work' },
+  'hotel-restaurant': { icon: '👨‍🍳', bg: 'linear-gradient(135deg,#fff3e0,#ffe3c2)', ground: '#f2bc7e', hat: '#c2410c', labelBn: 'হোটেল/রেস্টুরেন্টের কাজ', labelEn: 'Hotel/restaurant work' },
+  agriculture: { icon: '🌾', bg: 'linear-gradient(135deg,#eef7e3,#d9eec2)', ground: '#a5cf7d', hat: '#4d7c0f', labelBn: 'কৃষিকাজ', labelEn: 'Farm work' },
+  'it-technology': { icon: '💻', bg: 'linear-gradient(135deg,#e8f2fb,#d3e6f8)', ground: '#93bde4', hat: '#1d4ed8', labelBn: 'কম্পিউটার/IT কাজ', labelEn: 'Computer/IT work' },
+};
+const scene = SCENES[d.sector] ?? { icon: '💼', bg: 'linear-gradient(135deg,#e8f2fb,#dbe6f0)', ground: '#a9c2d8', hat: '#123a5c', labelBn: 'কাজ', labelEn: 'Work' };
+const sceneLabel = lang === 'en' ? scene.labelEn : scene.labelBn;
 
 const jobUrl = localePath(lang, `jobs/${job.id}`);
 const shareText = encodeURIComponent(`${title} — ${countryName}`);
@@ -140,7 +160,6 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   data-country={d.country}
   data-sector={d.sector}
   data-languages={langs.map((l) => l.code).join(' ')}
-  data-lang-unknown={languageUnknown ? '1' : '0'}
   data-eligibility={d.eligibility}
   data-bd-eligible={d.bangladeshEligible}
   data-visa-support={d.visaSupport}
@@ -166,6 +185,22 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
       {d.demo ? <span class="jc-verify is-b">DEMO</span> : <VerificationBadge level={d.verification} lang={lang} sourceKind={d.sourceKind} />}
     </span>
   </div>
+
+  <figure class="jc-scene" style={`background:${scene.bg}`} aria-hidden="true">
+    <svg class="jc-scene-svg" viewBox="0 0 320 104" role="presentation" focusable="false">
+      <circle cx="282" cy="24" r="14" fill="#ffd166" opacity="0.9" />
+      <rect x="0" y="82" width="320" height="22" fill={scene.ground} opacity="0.55" />
+      <text x="196" y="72" font-size="52">{scene.icon}</text>
+      <circle cx="72" cy="34" r="13" fill="#f2c094" />
+      <path d="M57 32a15 15 0 0 1 30 0z" fill={scene.hat} />
+      <rect x="54" y="31" width="36" height="5" rx="2.5" fill={scene.hat} />
+      <path d="M72 47v24" stroke="#123a5c" stroke-width="13" stroke-linecap="round" />
+      <path d="M72 54l24 10M72 54l-20 14" stroke="#123a5c" stroke-width="8" stroke-linecap="round" />
+      <path d="M72 71l-13 24M72 71l15 24" stroke="#334155" stroke-width="9" stroke-linecap="round" />
+    </svg>
+    <span class="jc-scene-chip">{scene.icon} {sceneLabel}</span>
+    <figcaption class="jc-scene-note">{L('ছবি শুধু বোঝানোর জন্য', 'Illustrative image only')}</figcaption>
+  </figure>
 
   <h3 class="jc-title">
     <a href={jobUrl}>{title}</a>
@@ -261,6 +296,11 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
     white-space: nowrap;
   }
   .jc-verify.is-b { background: #e8f2fb; color: #123a5c; border-color: #bcd8f2; }
+
+  .jc-scene{position:relative;margin:2px 0 0;border-radius:14px;overflow:hidden;border:1px solid #e1ecf5}
+  .jc-scene-svg{display:block;width:100%;height:104px}
+  .jc-scene-chip{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#123a5c;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(18,58,92,.14)}
+  .jc-scene-note{position:absolute;right:10px;bottom:8px;background:rgba(18,58,92,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
   .jc-title {
     margin: 2px 0 0;
     font-size: 20.5px;

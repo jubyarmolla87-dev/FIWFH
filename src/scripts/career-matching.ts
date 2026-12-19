@@ -55,6 +55,8 @@ if (form) {
     const bits = [
       job.employer,
       job.countryName,
+      job.sectorLabel ?? null,
+      job.salaryText ? `💰 ${job.salaryText}` : null,
       job.deadline ? `${strings.deadline ?? 'Deadline'}: ${formatDate(job.deadline, lang)}` : null,
     ].filter(Boolean);
     meta.textContent = bits.join(' · ');
@@ -120,12 +122,31 @@ if (form) {
       yearsExperience: years,
       languages: checkedValues('cm-language').map((code) => ({ code, level })),
       skillKeywords: normalizeSkillKeywords(skillsText),
-      preferredCountries: checkedValues('cm-country'),
+      preferredCountries: (() => {
+        const sel = form.querySelector<HTMLSelectElement>('[data-cm-country-select]');
+        if (sel) return sel.value ? [sel.value] : [];
+        return checkedValues('cm-country');
+      })(),
       preferredSectors: checkedValues('cm-sector'),
     };
 
     const result = rankCareerMatches(catalog, profile, lang);
     if (resultsRoot) resultsRoot.hidden = false;
+    // Summary first: how many matching jobs, in plain words.
+    if (strongBox) {
+      const summary = document.createElement('div');
+      summary.className = 'panel cm-summary';
+      const h = document.createElement('h2');
+      h.textContent = `🎯 ${strings.summary ?? ''}`;
+      const line = document.createElement('p');
+      const countryName = profile.preferredCountries.length
+        ? (catalog.find((j) => j.countryId === profile.preferredCountries[0])?.countryName ?? profile.preferredCountries[0])
+        : (lang === 'bn' ? 'সব দেশ' : 'All countries');
+      line.textContent = `${countryName} · ✅ ${strings.strongCount ?? ''}: ${result.strong.length} · 🟡 ${strings.partialCount ?? ''}: ${result.partial.length}`;
+      summary.append(h, line);
+      strongBox.textContent = '';
+      strongBox.appendChild(summary);
+    }
 
     if (result.strong.length === 0 && result.partial.length === 0) {
       if (strongBox) {
@@ -135,13 +156,16 @@ if (form) {
         strongBox.appendChild(p);
       }
     } else {
+      // Keep the summary panel, then append the strong-match section.
+      const summaryEl = strongBox?.querySelector('.cm-summary');
       section(strongBox, strings.strongTitle ?? '', result.strong, 12);
+      if (strongBox && summaryEl) strongBox.prepend(summaryEl);
       section(partialBox, strings.partialTitle ?? '', result.partial, 12);
     }
 
     if (adviceBox) {
       adviceBox.textContent = '';
-      if (result.advice.length > 0) {
+      {
         const h2 = document.createElement('h2');
         h2.textContent = strings.adviceTitle ?? '';
         adviceBox.appendChild(h2);
@@ -156,6 +180,17 @@ if (form) {
           ul.appendChild(li);
         }
         adviceBox.appendChild(ul);
+        const betterH = document.createElement('h3');
+        betterH.textContent = strings.betterTitle ?? '';
+        adviceBox.appendChild(betterH);
+        const steps = document.createElement('ul');
+        for (const key of ['betterSkills', 'betterLanguage', 'betterExperience', 'betterDocs']) {
+          if (!strings[key]) continue;
+          const li = document.createElement('li');
+          li.textContent = strings[key];
+          steps.appendChild(li);
+        }
+        adviceBox.appendChild(steps);
       }
     }
 
