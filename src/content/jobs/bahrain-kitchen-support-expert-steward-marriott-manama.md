@@ -1,0 +1,65 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Support Expert (Steward)"
+  en: "Kitchen Support Expert (Steward)"
+originalTitle: "Kitchen Support Expert (Steward)"
+occupation:
+  bn: "Kitchen Support Expert (Steward)"
+  en: "Kitchen Support Expert (Steward)"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "bahrain"
+city:
+  bn: "Manama"
+  en: "Manama"
+jobType: "full-time"
+vacancies: 1
+employerName: "Marriott Hotels Resorts"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উচ্চমাধ্যমিক ডিপ্লোমা লাগবে না"
+  en: "No high school diploma or G.E.D. equivalent"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+  en: "No related work experience"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ভিসা/ওয়ার্ক পারমিট সহায়তার কথা লিস্টিংয়ে নেই; আবেদনের আগে নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://www.drjobpro.com/bahrain/jobs/kitchen-support-expert-steward-manama-marriott-hotels-resorts-MXB1PA7205NYVM8"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-03-05
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "bahrain-এর Manama-তে Marriott Hotels Resorts Kitchen Support Expert (Steward) নিচ্ছে। রান্নাঘরে বাসন ধোয়া, পরিষ্কার-পরিচ্ছন্নতা ও খাবার প্রস্তুতিতে সহায়তা করতে হবে। শিক্ষা: উচ্চমাধ্যমিক ডিপ্লোমা লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-03-05। ভিসা/ওয়ার্ক পারমিট সহায়তার কথা লিস্টিংয়ে নেই; আবেদনের আগে নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott Hotels Resorts is hiring Kitchen Support Expert (Steward) in Manama, bahrain. Wash dishware, operate cleaning equipment and support kitchen cleaning and basic preparation. Education: No high school diploma or G.E.D. equivalent. Experience: No related work experience. Language: . Salary: not stated. Application deadline: 2027-03-05. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Dr. Job — Kitchen Support Expert (Steward), Marriott Hotels Resorts, Manama"
+    url: "https://www.drjobpro.com/bahrain/jobs/kitchen-support-expert-steward-manama-marriott-hotels-resorts-MXB1PA7205NYVM8"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

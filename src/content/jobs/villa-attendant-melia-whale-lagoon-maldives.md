@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Housekeeping - Villa Attendant"
+  en: "Housekeeping - Villa Attendant"
+originalTitle: "Housekeeping - Villa Attendant"
+occupation:
+  bn: "Housekeeping - Villa Attendant"
+  en: "Housekeeping - Villa Attendant"
+sector: "hospitality"
+region: "asia"
+country: "maldives"
+city:
+  bn: "South Ari Atoll"
+  en: "South Ari Atoll"
+jobType: "full-time"
+vacancies: 1
+employerName: "Meliá Whale Lagoon Maldives"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "ভিলা অ্যাটেনড্যান্ট হিসেবে কমপক্ষে ১ বছর, রিসোর্টে হলে ভালো"
+  en: "Minimum 1 year as Villa Attendant, preferably in a resort"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ভিসা/ওয়ার্ক পারমিটের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তার কাছে জেনে নিন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://jobs.fonabe.com/jobs/housekeeping-villa-attendant-76c72367"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "maldives-এর South Ari Atoll-তে Meliá Whale Lagoon Maldives Housekeeping - Villa Attendant নিচ্ছে। অতিথির ভিলা পরিষ্কার ও প্রস্তুত রাখা, লিনেন বদলানো, জিনিসপত্র সাজানো এবং কোনো ত্রুটি দেখলে সুপারভাইজারকে জানানো। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: ভিলা অ্যাটেনড্যান্ট হিসেবে কমপক্ষে ১ বছর, রিসোর্টে হলে ভালো। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ভিসা/ওয়ার্ক পারমিটের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তার কাছে জেনে নিন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Meliá Whale Lagoon Maldives is hiring Housekeeping - Villa Attendant in South Ari Atoll, maldives. Clean and prepare guest villas, change linen, replenish supplies and report any defects to the supervisor. Education: Not stated in listing. Experience: Minimum 1 year as Villa Attendant, preferably in a resort. Language: en basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Fonabe — Housekeeping - Villa Attendant, Meliá Whale Lagoon Maldives, South Ari Atoll"
+    url: "https://jobs.fonabe.com/jobs/housekeeping-villa-attendant-76c72367"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

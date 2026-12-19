@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+originalTitle: "Housekeeping Attendant"
+occupation:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+sector: "hospitality"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Abu Dhabi"
+  en: "Abu Dhabi"
+jobType: "full-time"
+vacancies: 1
+employerName: "Rixos Marina Abu Dhabi"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উল্লেখ নেই"
+  en: "Not stated"
+experience:
+  bn: "আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়"
+  en: "Previous housekeeping experience is an asset, not required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ভিসা/ওয়ার্ক পারমিট সহায়তার কথা লিস্টিংয়ে নেই; আবেদনের আগে নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://careers.accor.com/es/es/job/en-housekeeping-attendant-in-rixos-marina-abu-dhabi-abu-dhabi-united-arab-emira-jid-120694"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-arab-emirates-এর Abu Dhabi-তে Rixos Marina Abu Dhabi Housekeeping Attendant নিচ্ছে। হোটেলের অতিথি রুম পরিষ্কার ও প্রস্তুত রাখতে হবে। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ভিসা/ওয়ার্ক পারমিট সহায়তার কথা লিস্টিংয়ে নেই; আবেদনের আগে নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Rixos Marina Abu Dhabi is hiring Housekeeping Attendant in Abu Dhabi, united-arab-emirates. Clean and prepare assigned guest rooms to hotel standard. Education: Not stated. Experience: Previous housekeeping experience is an asset, not required. Language: . Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Accor Careers — Housekeeping Attendant, Rixos Marina Abu Dhabi, Abu Dhabi"
+    url: "https://careers.accor.com/es/es/job/en-housekeeping-attendant-in-rixos-marina-abu-dhabi-abu-dhabi-united-arab-emira-jid-120694"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

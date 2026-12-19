@@ -8,6 +8,38 @@
 export const REGISTRIES = {
   "countries": [
     {
+      "id": "afghanistan",
+      "region": "asia"
+    },
+    {
+      "id": "albania",
+      "region": "europe"
+    },
+    {
+      "id": "algeria",
+      "region": "africa"
+    },
+    {
+      "id": "andorra",
+      "region": "europe"
+    },
+    {
+      "id": "angola",
+      "region": "africa"
+    },
+    {
+      "id": "antigua-barbuda",
+      "region": "north-america"
+    },
+    {
+      "id": "argentina",
+      "region": "latin-america"
+    },
+    {
+      "id": "armenia",
+      "region": "europe"
+    },
+    {
       "id": "australia",
       "region": "oceania"
     },
@@ -16,12 +48,60 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "azerbaijan",
+      "region": "asia"
+    },
+    {
+      "id": "bahamas",
+      "region": "north-america"
+    },
+    {
       "id": "bahrain",
       "region": "middle-east"
     },
     {
+      "id": "bangladesh",
+      "region": "asia"
+    },
+    {
+      "id": "barbados",
+      "region": "north-america"
+    },
+    {
+      "id": "belarus",
+      "region": "europe"
+    },
+    {
       "id": "belgium",
       "region": "europe"
+    },
+    {
+      "id": "belize",
+      "region": "north-america"
+    },
+    {
+      "id": "benin",
+      "region": "africa"
+    },
+    {
+      "id": "bhutan",
+      "region": "asia"
+    },
+    {
+      "id": "bolivia",
+      "region": "latin-america"
+    },
+    {
+      "id": "bosnia-herzegovina",
+      "region": "europe"
+    },
+    {
+      "id": "botswana",
+      "region": "africa"
+    },
+    {
+      "id": "brazil",
+      "region": "latin-america"
     },
     {
       "id": "brunei",
@@ -32,8 +112,36 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "burkina-faso",
+      "region": "africa"
+    },
+    {
+      "id": "burundi",
+      "region": "africa"
+    },
+    {
+      "id": "cabo-verde",
+      "region": "africa"
+    },
+    {
+      "id": "cambodia",
+      "region": "asia"
+    },
+    {
+      "id": "cameroon",
+      "region": "africa"
+    },
+    {
       "id": "canada",
       "region": "north-america"
+    },
+    {
+      "id": "central-african-republic",
+      "region": "africa"
+    },
+    {
+      "id": "chad",
+      "region": "africa"
     },
     {
       "id": "chile",
@@ -44,8 +152,32 @@ export const REGISTRIES = {
       "region": "asia"
     },
     {
+      "id": "colombia",
+      "region": "latin-america"
+    },
+    {
+      "id": "comoros",
+      "region": "africa"
+    },
+    {
+      "id": "congo",
+      "region": "africa"
+    },
+    {
+      "id": "costa-rica",
+      "region": "north-america"
+    },
+    {
+      "id": "cote-d-ivoire",
+      "region": "africa"
+    },
+    {
       "id": "croatia",
       "region": "europe"
+    },
+    {
+      "id": "cuba",
+      "region": "north-america"
     },
     {
       "id": "cyprus",
@@ -60,8 +192,56 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "djibouti",
+      "region": "africa"
+    },
+    {
+      "id": "dominica",
+      "region": "north-america"
+    },
+    {
+      "id": "dominican-republic",
+      "region": "north-america"
+    },
+    {
+      "id": "dr-congo",
+      "region": "africa"
+    },
+    {
+      "id": "ecuador",
+      "region": "latin-america"
+    },
+    {
+      "id": "egypt",
+      "region": "africa"
+    },
+    {
+      "id": "el-salvador",
+      "region": "north-america"
+    },
+    {
+      "id": "equatorial-guinea",
+      "region": "africa"
+    },
+    {
+      "id": "eritrea",
+      "region": "africa"
+    },
+    {
       "id": "estonia",
       "region": "europe"
+    },
+    {
+      "id": "eswatini",
+      "region": "africa"
+    },
+    {
+      "id": "ethiopia",
+      "region": "africa"
+    },
+    {
+      "id": "fiji",
+      "region": "oceania"
     },
     {
       "id": "finland",
@@ -72,6 +252,14 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "gabon",
+      "region": "africa"
+    },
+    {
+      "id": "gambia",
+      "region": "africa"
+    },
+    {
       "id": "georgia",
       "region": "asia"
     },
@@ -80,8 +268,40 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "ghana",
+      "region": "africa"
+    },
+    {
       "id": "greece",
       "region": "europe"
+    },
+    {
+      "id": "grenada",
+      "region": "north-america"
+    },
+    {
+      "id": "guatemala",
+      "region": "north-america"
+    },
+    {
+      "id": "guinea",
+      "region": "africa"
+    },
+    {
+      "id": "guinea-bissau",
+      "region": "africa"
+    },
+    {
+      "id": "guyana",
+      "region": "latin-america"
+    },
+    {
+      "id": "haiti",
+      "region": "north-america"
+    },
+    {
+      "id": "honduras",
+      "region": "north-america"
     },
     {
       "id": "hong-kong",
@@ -96,31 +316,91 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "india",
+      "region": "asia"
+    },
+    {
       "id": "indonesia",
       "region": "asia"
+    },
+    {
+      "id": "iran",
+      "region": "middle-east"
+    },
+    {
+      "id": "iraq",
+      "region": "middle-east"
     },
     {
       "id": "ireland",
       "region": "europe"
     },
     {
+      "id": "israel",
+      "region": "middle-east"
+    },
+    {
       "id": "italy",
       "region": "europe"
+    },
+    {
+      "id": "jamaica",
+      "region": "north-america"
     },
     {
       "id": "japan",
       "region": "asia"
     },
     {
+      "id": "jordan",
+      "region": "middle-east"
+    },
+    {
       "id": "kazakhstan",
       "region": "asia"
+    },
+    {
+      "id": "kenya",
+      "region": "africa"
+    },
+    {
+      "id": "kiribati",
+      "region": "oceania"
     },
     {
       "id": "kuwait",
       "region": "middle-east"
     },
     {
+      "id": "kyrgyzstan",
+      "region": "asia"
+    },
+    {
+      "id": "laos",
+      "region": "asia"
+    },
+    {
       "id": "latvia",
+      "region": "europe"
+    },
+    {
+      "id": "lebanon",
+      "region": "middle-east"
+    },
+    {
+      "id": "lesotho",
+      "region": "africa"
+    },
+    {
+      "id": "liberia",
+      "region": "africa"
+    },
+    {
+      "id": "libya",
+      "region": "africa"
+    },
+    {
+      "id": "liechtenstein",
       "region": "europe"
     },
     {
@@ -132,6 +412,14 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "madagascar",
+      "region": "africa"
+    },
+    {
+      "id": "malawi",
+      "region": "africa"
+    },
+    {
       "id": "malaysia",
       "region": "asia"
     },
@@ -140,12 +428,72 @@ export const REGISTRIES = {
       "region": "asia"
     },
     {
+      "id": "mali",
+      "region": "africa"
+    },
+    {
       "id": "malta",
       "region": "europe"
     },
     {
+      "id": "marshall-islands",
+      "region": "oceania"
+    },
+    {
+      "id": "mauritania",
+      "region": "africa"
+    },
+    {
       "id": "mauritius",
       "region": "africa"
+    },
+    {
+      "id": "mexico",
+      "region": "north-america"
+    },
+    {
+      "id": "micronesia",
+      "region": "oceania"
+    },
+    {
+      "id": "moldova",
+      "region": "europe"
+    },
+    {
+      "id": "monaco",
+      "region": "europe"
+    },
+    {
+      "id": "mongolia",
+      "region": "asia"
+    },
+    {
+      "id": "montenegro",
+      "region": "europe"
+    },
+    {
+      "id": "morocco",
+      "region": "africa"
+    },
+    {
+      "id": "mozambique",
+      "region": "africa"
+    },
+    {
+      "id": "myanmar-burma",
+      "region": "asia"
+    },
+    {
+      "id": "namibia",
+      "region": "africa"
+    },
+    {
+      "id": "nauru",
+      "region": "oceania"
+    },
+    {
+      "id": "nepal",
+      "region": "asia"
     },
     {
       "id": "netherlands",
@@ -156,6 +504,26 @@ export const REGISTRIES = {
       "region": "oceania"
     },
     {
+      "id": "nicaragua",
+      "region": "north-america"
+    },
+    {
+      "id": "niger",
+      "region": "africa"
+    },
+    {
+      "id": "nigeria",
+      "region": "africa"
+    },
+    {
+      "id": "north-korea",
+      "region": "asia"
+    },
+    {
+      "id": "north-macedonia",
+      "region": "europe"
+    },
+    {
       "id": "norway",
       "region": "europe"
     },
@@ -164,7 +532,31 @@ export const REGISTRIES = {
       "region": "middle-east"
     },
     {
+      "id": "pakistan",
+      "region": "asia"
+    },
+    {
+      "id": "palau",
+      "region": "oceania"
+    },
+    {
+      "id": "palestine",
+      "region": "middle-east"
+    },
+    {
       "id": "panama",
+      "region": "latin-america"
+    },
+    {
+      "id": "papua-new-guinea",
+      "region": "oceania"
+    },
+    {
+      "id": "paraguay",
+      "region": "latin-america"
+    },
+    {
+      "id": "peru",
       "region": "latin-america"
     },
     {
@@ -192,11 +584,43 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "russia",
+      "region": "europe"
+    },
+    {
+      "id": "rwanda",
+      "region": "africa"
+    },
+    {
+      "id": "samoa",
+      "region": "oceania"
+    },
+    {
+      "id": "san-marino",
+      "region": "europe"
+    },
+    {
+      "id": "sao-tome-and-principe",
+      "region": "africa"
+    },
+    {
       "id": "saudi-arabia",
       "region": "middle-east"
     },
     {
+      "id": "senegal",
+      "region": "africa"
+    },
+    {
+      "id": "serbia",
+      "region": "europe"
+    },
+    {
       "id": "seychelles",
+      "region": "africa"
+    },
+    {
+      "id": "sierra-leone",
       "region": "africa"
     },
     {
@@ -212,6 +636,14 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "solomon-islands",
+      "region": "oceania"
+    },
+    {
+      "id": "somalia",
+      "region": "africa"
+    },
+    {
       "id": "south-africa",
       "region": "africa"
     },
@@ -220,8 +652,36 @@ export const REGISTRIES = {
       "region": "asia"
     },
     {
+      "id": "south-sudan",
+      "region": "africa"
+    },
+    {
       "id": "spain",
       "region": "europe"
+    },
+    {
+      "id": "sri-lanka",
+      "region": "asia"
+    },
+    {
+      "id": "st-kitts-nevis",
+      "region": "north-america"
+    },
+    {
+      "id": "st-lucia",
+      "region": "north-america"
+    },
+    {
+      "id": "st-vincent-grenadines",
+      "region": "north-america"
+    },
+    {
+      "id": "sudan",
+      "region": "africa"
+    },
+    {
+      "id": "suriname",
+      "region": "latin-america"
     },
     {
       "id": "sweden",
@@ -232,20 +692,68 @@ export const REGISTRIES = {
       "region": "europe"
     },
     {
+      "id": "syria",
+      "region": "middle-east"
+    },
+    {
       "id": "taiwan",
       "region": "asia"
+    },
+    {
+      "id": "tajikistan",
+      "region": "asia"
+    },
+    {
+      "id": "tanzania",
+      "region": "africa"
     },
     {
       "id": "thailand",
       "region": "asia"
     },
     {
+      "id": "timor-leste",
+      "region": "asia"
+    },
+    {
+      "id": "togo",
+      "region": "africa"
+    },
+    {
+      "id": "tonga",
+      "region": "oceania"
+    },
+    {
+      "id": "trinidad-tobago",
+      "region": "north-america"
+    },
+    {
+      "id": "tunisia",
+      "region": "africa"
+    },
+    {
       "id": "turkey",
       "region": "asia"
     },
     {
+      "id": "turkmenistan",
+      "region": "asia"
+    },
+    {
+      "id": "tuvalu",
+      "region": "oceania"
+    },
+    {
       "id": "uae",
       "region": "middle-east"
+    },
+    {
+      "id": "uganda",
+      "region": "africa"
+    },
+    {
+      "id": "ukraine",
+      "region": "europe"
     },
     {
       "id": "united-kingdom",
@@ -256,8 +764,40 @@ export const REGISTRIES = {
       "region": "north-america"
     },
     {
+      "id": "uruguay",
+      "region": "latin-america"
+    },
+    {
+      "id": "uzbekistan",
+      "region": "asia"
+    },
+    {
+      "id": "vanuatu",
+      "region": "oceania"
+    },
+    {
+      "id": "vatican-city",
+      "region": "europe"
+    },
+    {
+      "id": "venezuela",
+      "region": "latin-america"
+    },
+    {
       "id": "vietnam",
       "region": "asia"
+    },
+    {
+      "id": "yemen",
+      "region": "middle-east"
+    },
+    {
+      "id": "zambia",
+      "region": "africa"
+    },
+    {
+      "id": "zimbabwe",
+      "region": "africa"
     }
   ],
   "sectors": [

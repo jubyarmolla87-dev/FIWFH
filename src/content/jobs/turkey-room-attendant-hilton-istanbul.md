@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Room Attendant"
+  en: "Room Attendant"
+originalTitle: "Room Attendant"
+occupation:
+  bn: "Room Attendant"
+  en: "Room Attendant"
+sector: "hotel-restaurant"
+region: "asia"
+country: "turkey"
+city:
+  bn: "Istanbul"
+  en: "Istanbul"
+jobType: "full-time"
+vacancies: 1
+employerName: "Hilton Istanbul"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "বিজ্ঞপ্তিতে অভিজ্ঞতা উল্লেখ নেই; এন্ট্রি লেভেল পদ"
+  en: "Not stated in listing; entry level"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতন, আবেদনের শেষ তারিখ ও ভিসা সহায়তা উল্লেখ নেই; work permit-এর পথ লিখিতভাবে নিশ্চিত করুন, দালালকে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/room-attendant-at-hilton-4501354392"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "turkey-এর Istanbul-তে Hilton Istanbul Room Attendant নিচ্ছে। ইস্তাম্বুলের হোটেলে অতিথির রুম পরিষ্কার, বিছানা ও তোয়ালে বদলানো এবং প্রয়োজনীয় জিনিস গুছিয়ে রাখার কাজ। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতা উল্লেখ নেই; এন্ট্রি লেভেল পদ। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বেতন, আবেদনের শেষ তারিখ ও ভিসা সহায়তা উল্লেখ নেই; work permit-এর পথ লিখিতভাবে নিশ্চিত করুন, দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hilton Istanbul is hiring Room Attendant in Istanbul, turkey. Education: Not stated in listing. Experience: Not stated in listing; entry level. Language: not stated. Salary: not stated. No application deadline stated — apply soon. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "LinkedIn Jobs — Room Attendant, Hilton Istanbul, Istanbul"
+    url: "https://www.linkedin.com/jobs/view/room-attendant-at-hilton-4501354392"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

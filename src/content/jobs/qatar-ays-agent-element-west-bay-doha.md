@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "AYS Agent"
+  en: "AYS Agent"
+originalTitle: "AYS Agent"
+occupation:
+  bn: "AYS Agent"
+  en: "AYS Agent"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "qatar"
+city:
+  bn: "Doha"
+  en: "Doha"
+jobType: "full-time"
+vacancies: 1
+employerName: "Element West Bay Doha (Marriott)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "High school diploma বা সমমানের GED preferred"
+  en: "High school diploma or GED equivalent preferred"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+  en: "No related work experience required"
+languages:
+  - code: "en"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ভিসা বা work permit-এর সহায়তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে লিখিতভাবে জেনে নিন। কোনো দালাল বা এজেন্টকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://careers.marriott.com/ays-agent-element-west-bay-doha/job/P1-7938321-0"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "qatar-এর Doha-তে Element West Bay Doha (Marriott) AYS Agent নিচ্ছে। ফোন, ইমেইল ও মেসেজে অতিথিদের অনুরোধ গ্রহণ ও পৌঁছে দেওয়া, হোটেলের সুবিধা ও আশপাশের জায়গা সম্পর্কে তথ্য দেওয়া এবং রুম সার্ভিসের অর্ডারে সাহায্য করা। শিক্ষা: High school diploma বা সমমানের GED preferred। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ভিসা বা work permit-এর সহায়তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে লিখিতভাবে জেনে নিন। কোনো দালাল বা এজেন্টকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Element West Bay Doha (Marriott) is hiring AYS Agent in Doha, qatar. Handle guest requests by phone, email and message, give information about hotel facilities and the local area, and help with room service orders. Education: High school diploma or GED equivalent preferred. Experience: No related work experience required. Language: en conversational. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Marriott Careers — AYS Agent, Element West Bay Doha (Marriott), Doha"
+    url: "https://careers.marriott.com/ays-agent-element-west-bay-doha/job/P1-7938321-0"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

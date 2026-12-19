@@ -1,0 +1,72 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Housekeeping Attendant (f/m/d) for early and late shift"
+  en: "Housekeeping Attendant (f/m/d) for early and late shift"
+originalTitle: "Housekeeping Attendant (f/m/d) for early and late shift"
+occupation:
+  bn: "Housekeeping Attendant (f/m/d) for early and late shift"
+  en: "Housekeeping Attendant (f/m/d) for early and late shift"
+sector: "other"
+region: "europe"
+country: "austria"
+city:
+  bn: "Vienna"
+  en: "Vienna"
+jobType: "full-time"
+vacancies: 1
+employerName: "Vienna Marriott Hotel (Marriott International)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "এই কাজে বা একই ধরনের কাজে অভিজ্ঞতা"
+  en: "Experience in this or a similar position"
+languages:
+  - code: "de"
+    level: "conversational"
+  - code: "en"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ভালো German অথবা English জানতে হবে। আবেদনের শেষ তারিখ ও ভিসা/work permit সহায়তা বিজ্ঞপ্তিতে উল্লেখ নেই; আবেদনের আগে নিয়োগকর্তার কাছে লিখিতভাবে জেনে নিন। দালালকে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://careers.marriott.com/housekeeping-attendant-f-m-d-for-early-and-late-shift/job/P1-7932860-0"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "austria-এর Vienna-তে Vienna Marriott Hotel (Marriott International) Housekeeping Attendant (f/m/d) for early and late shift নিচ্ছে। সকাল ও সন্ধ্যার শিফটে অতিথিদের রুম ও বাথরুম পরিষ্কার করা এবং নতুন অতিথির জন্য রুম প্রস্তুত করা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: এই কাজে বা একই ধরনের কাজে অভিজ্ঞতা। বেতন: €2,096.50 gross (as stated in listing)। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ভালো German অথবা English জানতে হবে। আবেদনের শেষ তারিখ ও ভিসা/work permit সহায়তা বিজ্ঞপ্তিতে উল্লেখ নেই; আবেদনের আগে নিয়োগকর্তার কাছে লিখিতভাবে জেনে নিন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Vienna Marriott Hotel (Marriott International) is hiring Housekeeping Attendant (f/m/d) for early and late shift in Vienna, austria. Education: Not stated in listing. Experience: Experience in this or a similar position. Language: de conversational, en conversational. Salary: €2,096.50 gross (as stated in listing). No application deadline stated — apply soon. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Marriott Careers — Housekeeping Attendant (f/m/d) for early and late shift, Vienna Marriott Hotel (Marriott International), Vienna"
+    url: "https://careers.marriott.com/housekeeping-attendant-f-m-d-for-early-and-late-shift/job/P1-7932860-0"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

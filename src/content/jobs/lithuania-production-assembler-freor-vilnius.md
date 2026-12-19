@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Assembler in Production"
+  en: "Assembler in Production"
+originalTitle: "Assembler in Production"
+occupation:
+  bn: "Assembler in Production"
+  en: "Assembler in Production"
+sector: "manufacturing"
+region: "europe"
+country: "lithuania"
+city:
+  bn: "Vilnius"
+  en: "Vilnius"
+jobType: "full-time"
+vacancies: 1
+employerName: "FREOR"
+salaryMin: 900
+salaryMax: 1500
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উল্লেখ নেই"
+  en: "Not stated"
+experience:
+  bn: "অভিজ্ঞতা জরুরি নয়; কাজের মধ্যেই প্রশিক্ষণ দেওয়া হবে"
+  en: "Experience is not necessary; training on the job"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "চুক্তি সশরীরে সদর দপ্তরে সই হয় বলে বিজ্ঞপ্তিতে বলা হয়েছে; ভিসা সহায়তার কথা উল্লেখ নেই, আবেদনের আগে জেনে নিন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/assembler-in-production-at-freor-4500156390"
+salaryEvidence: "salary from 900 to 1500 € net pay"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "lithuania-এর Vilnius-তে FREOR Assembler in Production নিচ্ছে। যন্ত্রাংশ প্রস্তুত করে জোড়া লাগানো, পলিইউরেথেন মেশিন চালানো, উপকরণ ও তৈরি পণ্যের মান চোখে দেখে যাচাই করা এবং উৎপাদন এলাকা গোছানো রাখা। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা জরুরি নয়; কাজের মধ্যেই প্রশিক্ষণ দেওয়া হবে। বেতন: salary from 900 to 1500 € net pay। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। চুক্তি সশরীরে সদর দপ্তরে সই হয় বলে বিজ্ঞপ্তিতে বলা হয়েছে; ভিসা সহায়তার কথা উল্লেখ নেই, আবেদনের আগে জেনে নিন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "FREOR is hiring Assembler in Production in Vilnius, lithuania. Prepare and assemble parts, operate a polyurethane machine, visually inspect materials and finished products, and keep production premises in order. Education: Not stated. Experience: Experience is not necessary; training on the job. Language: . Salary: salary from 900 to 1500 € net pay. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "LinkedIn Jobs — Assembler in Production, FREOR, Vilnius"
+    url: "https://www.linkedin.com/jobs/view/assembler-in-production-at-freor-4500156390"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

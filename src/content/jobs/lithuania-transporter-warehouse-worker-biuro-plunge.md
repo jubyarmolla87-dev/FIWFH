@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Transporter-Warehouse Worker"
+  en: "Transporter-Warehouse Worker"
+originalTitle: "Transporter-Warehouse Worker"
+occupation:
+  bn: "Transporter-Warehouse Worker"
+  en: "Transporter-Warehouse Worker"
+sector: "other"
+region: "europe"
+country: "lithuania"
+city:
+  bn: "Plunge"
+  en: "Plunge"
+jobType: "full-time"
+vacancies: 1
+employerName: "UAB Biuro"
+salaryMin: 1522
+salaryMax: 1824
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষাগত যোগ্যতা উল্লেখ নেই; ১৮ বছর বয়স থেকে নেওয়া হয়"
+  en: "Not stated; can hire from 18 years old"
+experience:
+  bn: "উল্লেখ নেই; শেখানো হবে"
+  en: "Not stated; training provided"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "কর্মস্থল Plunge, Gargzdaiসহ free transport route আছে; 12-hour shift pattern। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://www.darbix.lt/en/skelbimas/51712-transportuotojas-a-sandelininkas-e-uab-biuro"
+salaryEvidence: "EUR 1522-1824/month before tax stated"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-09
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "lithuania-এর Plunge-তে UAB Biuro Transporter-Warehouse Worker নিচ্ছে। কাঁচামাল ও অর্ধ-তৈরি পণ্য loading/unloading, production জায়গায় মাল পৌঁছানো ও forklift চালাতে হবে। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই; ১৮ বছর বয়স থেকে নেওয়া হয়। অভিজ্ঞতা: উল্লেখ নেই; শেখানো হবে। বেতন: EUR 1522-1824/month before tax stated। আবেদনের শেষ তারিখ: 2027-01-09। কর্মস্থল Plunge, Gargzdaiসহ free transport route আছে; 12-hour shift pattern। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "UAB Biuro is hiring Transporter-Warehouse Worker in Plunge, lithuania. Loading, unloading and transporting raw materials and semi-finished products and operating manual/electric forklifts. Education: Not stated; can hire from 18 years old. Experience: Not stated; training provided. Language: . Salary: EUR 1522-1824/month before tax stated. Application deadline: 2027-01-09. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Darbix (source cvmarket.lt) — Transporter-Warehouse Worker, UAB Biuro, Plunge"
+    url: "https://www.darbix.lt/en/skelbimas/51712-transportuotojas-a-sandelininkas-e-uab-biuro"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner"
+  en: "Cleaner"
+originalTitle: "Cleaner"
+occupation:
+  bn: "Cleaner"
+  en: "Cleaner"
+sector: "other"
+region: "europe"
+country: "malta"
+city:
+  bn: "Naxxar"
+  en: "Naxxar"
+jobType: "contract"
+vacancies: 2
+employerName: "Edr Co Ltd"
+salaryMin: 1150
+salaryMax: 2000
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "Not stated"
+experience:
+  bn: "কমপক্ষে ১ বছর"
+  en: "At least 1 year"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "in Malta the employer applies for your work permit after offering you the job"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "তৃতীয় দেশের নাগরিকদের জন্য উন্মুক্ত; প্রথম work permit-এর আগে Malta pre-departure course/English check লাগতে পারে। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+sourceKind: "aggregator"
+applicationUrl: "https://www.unirecruit.mt/jobs/2077869"
+salaryEvidence: "EUR 1150-2000/month stated"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2026-12-28
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "malta-এর Naxxar-তে Edr Co Ltd Cleaner নিচ্ছে। অফিসের জায়গা পরিষ্কার ও স্বাস্থ্যকর রাখা এবং পরিচ্ছন্ন কাজের পরিবেশ বজায় রাখতে হবে। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: EUR 1150-2000/month stated। আবেদনের শেষ তারিখ: 2026-12-28। তৃতীয় দেশের নাগরিকদের জন্য উন্মুক্ত; প্রথম work permit-এর আগে Malta pre-departure course/English check লাগতে পারে। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Edr Co Ltd is hiring Cleaner in Naxxar, malta. Maintaining cleanliness and hygiene in office premises and a tidy, pleasant working environment. Education: Not stated. Experience: At least 1 year. Language: . Salary: EUR 1150-2000/month stated. Application deadline: 2026-12-28. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Unirecruit (EURES/Jobsplus Malta) — Cleaner, Edr Co Ltd, Naxxar"
+    url: "https://www.unirecruit.mt/jobs/2077869"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
