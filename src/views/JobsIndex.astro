@@ -571,7 +571,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
           );
           if (!ok) return false;
         }
-        if (s.eligibility.length && !(d.bdEligible==='yes'||d.visaSupport==='employer-assisted')) return false;
+        if (s.eligibility.length && d.bdApply!=='yes') return false;
         if (s.gender.length && !(d.gender==='female')) return false;
         if (s.education.length && !['none', 'secondary'].includes(d.qual ?? '')) return false;
         if (s.ending.length && d.deadline) {

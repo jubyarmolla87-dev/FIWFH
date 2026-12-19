@@ -151,6 +151,9 @@ const scene = SCENES[d.sector] ?? { icon: '💼', bg: 'linear-gradient(135deg,#e
 const sceneLabel = lang === 'en' ? scene.labelEn : scene.labelBn;
 
 const jobUrl = localePath(lang, `jobs/${job.id}`);
+const applyHostText = `${d.applicationUrl ?? ''} ${(d.sources ?? []).map((x) => x.url).join(' ')}`;
+const bdBlocked = /unirecruit\.mt/i.test(applyHostText);
+const bdCanApply = !bdBlocked && (d.bangladeshEligible === 'yes' || d.visaSupport === 'employer-assisted');
 const shareText = encodeURIComponent(`${title} — ${countryName}`);
 ---
 <article
@@ -162,6 +165,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   data-languages={langs.map((l) => l.code).join(' ')}
   data-eligibility={d.eligibility}
   data-bd-eligible={d.bangladeshEligible}
+  data-bd-apply={bdCanApply ? 'yes' : bdBlocked ? 'no' : 'unknown'}
   data-visa-support={d.visaSupport}
   data-demo={d.demo ? '1' : '0'}
   data-deadline={d.deadline ?? ''}
@@ -208,7 +212,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   {lang === 'bn' && otherTitle && otherTitle !== title && <p class="jc-title-alt">({otherTitle})</p>}
 
   <p class="jc-employer">🏢 {d.employerName}</p>
-  {d.bangladeshEligible==='yes' ? <span class="jc-elig is-yes">🇧🇩 {L('বাংলাদেশিরা apply করতে পারবেন','Bangladeshis can apply')}</span> : d.visaSupport==='employer-assisted' ? <span class="jc-elig is-yes">🛂 {L('Visa support আছে','Visa support')}</span> : <span class="jc-elig">❓ {L('যোগ্যতা সোর্সে যাচাই করুন','Check eligibility at source')}</span>}
+  {bdBlocked ? <span class="jc-elig is-no">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে না — ইউরোপে/মাল্টায় থাকা বাংলাদেশিরা পারবেন','Cannot apply from Bangladesh — Bangladeshis in Europe/Malta can')}</span> : bdCanApply ? <span class="jc-elig is-yes">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে','Can apply from Bangladesh')}</span> : <span class="jc-elig">❓ {L('বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে যাচাই করুন','Check at source whether you can apply from Bangladesh')}</span>}
 
   <div class="jc-gender">
     <span class:list={['jc-gender-chip', d.gender==='female' ? 'is-yes' : d.gender==='male' ? 'is-no' : '']}>👩 {d.gender==='female' ? L('মেয়েরা আবেদন করতে পারবেন','Women can apply') : d.gender==='male' ? L('মেয়েরা আবেদন করতে পারবেন না','Women cannot apply') : L('মেয়েরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Women — not stated in the notice, check the original source before applying')}</span>
@@ -413,5 +417,5 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
     .jc-save { margin-inline-start: 0; }
     .jc-title { font-size: 19px; }
   }
-.jc-elig{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#fff3e0;color:#9a3412;border:1.5px solid #f5b25e}.jc-elig.is-yes{background:#e7f6ec;color:#0b6b3a;border-color:#93d3ab}
+.jc-elig{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#fff3e0;color:#9a3412;border:1.5px solid #f5b25e}.jc-elig.is-no{background:#fdecec;color:#b42318;border-color:#f3b3ae}.jc-elig.is-yes{background:#e7f6ec;color:#0b6b3a;border-color:#93d3ab}
 </style>

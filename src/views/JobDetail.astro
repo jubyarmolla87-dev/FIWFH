@@ -167,6 +167,8 @@ const benefits = [
    page vs original source), chosen once here. */
 const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
 const applyHost = applyUrl ? externalHost(applyUrl) : '';
+const bdBlocked = /unirecruit\.mt/i.test(`${d.applicationUrl ?? ''} ${(d.sources ?? []).map((x) => x.url).join(' ')}`);
+const bdApplyText = bdBlocked ? L('বাংলাদেশ থেকে আবেদন করা যাবে না — ইউরোপে/মাল্টায় থাকা বাংলাদেশিরা পারবেন','Cannot apply from Bangladesh — Bangladeshis in Europe/Malta can') : (d.bangladeshEligible === 'yes' || d.visaSupport === 'employer-assisted') ? L('বাংলাদেশ থেকে আবেদন করা যাবে','Can apply from Bangladesh') : L('বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Not stated in the notice, check the original source before applying');
 const declaredType =
   d.applicationDestinationType === 'source-only' ? undefined : d.applicationDestinationType;
 const directApply = isDirectApplication(d.applicationUrl, declaredType);
@@ -342,6 +344,7 @@ const breadcrumbItems = [
               <div><dt>{t(lang, 'job.experience')}</dt><dd>{experienceText}</dd></div>
               <div><dt>{t(lang, 'job.language')}</dt><dd>{languageText ?? (langs.length === 0 ? NOT_STATED : '')}{langs.length > 0 && <span> · {langs.map((l) => languageChipText(l, lang)).join(', ')}</span>}</dd></div>
               <div><dt>{t(lang, 'job.age')}</dt><dd>{ageText}</dd></div>
+              <div><dt>{L('বাংলাদেশ থেকে আবেদন', 'Applying from Bangladesh')}</dt><dd>{bdApplyText}</dd></div>
               <div><dt>{L('মেয়েদের জন্য', 'For women')}</dt><dd>{womenText}</dd></div>
               <div><dt>{L('ছেলেদের জন্য', 'For men')}</dt><dd>{menText}</dd></div>
               {d.documents.length > 0 && (
