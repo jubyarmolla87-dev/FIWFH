@@ -33,18 +33,18 @@ experience:
   bn: "কমপক্ষে ১ বছর অভিজ্ঞতা"
   en: "At least 1 year experience"
 gender: "any"
-eligibility: "explicitly-open"
+eligibility: "restricted"
 eligibilityEvidence: "Open to third-country nationals; employer applies for the work permit"
-internationalApplicants: "open"
-internationalEvidence: "Open to third-country nationals; employer applies for the work permit"
-bangladeshEligible: "yes"
+internationalApplicants: "restricted"
+internationalEvidence: "Owner-verified 2026-12-19: Unirecruit.mt account cannot be opened from Bangladesh (Malta/EU only)."
+bangladeshEligible: "unknown"
 bangladeshEvidence: "Open to third-country nationals; employer applies for the work permit"
 visaSupport: "employer-assisted"
 visaEvidence: "Open to third-country nationals; employer applies for the work permit"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "Malta-তে employer permit apply করে; pre-departure course + Food Handler's Card লাগবে। Document পাঠানোর আগে Jobsplus-এ employer যাচাই করুন; দালালকে টাকা দেবেন না।"
-  en: "Malta employer-applies permit route; pre-departure course + Food Handler's Card required. Verify employer on Jobsplus before sending documents; never pay a dalal."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। Malta-তে employer permit apply করে; pre-departure course + Food Handler's Card লাগবে। Document পাঠানোর আগে Jobsplus-এ employer যাচাই করুন; দালালকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Malta employer-applies permit route; pre-departure course + Food Handler's Card required. Verify employer on Jobsplus before sending documents; never pay a dalal."
 sourceKind: "recognized-platform"
 applicationUrl: "https://www.unirecruit.mt/jobs/2078171"
 salaryEvidence: "EUR 1,100–1,198/month"
@@ -56,8 +56,8 @@ applicationNote:
 deadline: 2027-01-01
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Rabat-তে Veladrians Trading Ltd Kitchen Hand / Kitchen Helper পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —; English লাগবে। অভিজ্ঞতা: কমপক্ষে ১ বছর অভিজ্ঞতা। বেতন: EUR 1,100–1,198/month। আবেদনের শেষ তারিখ: 2027-01-01। Malta-তে employer permit apply করে; pre-departure course + Food Handler's Card লাগবে। Document পাঠানোর আগে Jobsplus-এ employer যাচাই করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Veladrians Trading Ltd is hiring for Kitchen Hand / Kitchen Helper in Rabat. Education: Not stated; English required. Experience: At least 1 year experience. Salary: EUR 1,100–1,198/month. Apply by 2027-01-01. Malta employer-applies permit route; pre-departure course + Food Handler's Card required. Verify employer on Jobsplus before sending documents; never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। Rabat-তে Veladrians Trading Ltd Kitchen Hand / Kitchen Helper পদে লোক নিচ্ছে। শিক্ষা: উল্লেখ নেই —; English লাগবে। অভিজ্ঞতা: কমপক্ষে ১ বছর অভিজ্ঞতা। বেতন: EUR 1,100–1,198/month। আবেদনের শেষ তারিখ: 2027-01-01। Malta-তে employer permit apply করে; pre-departure course + Food Handler's Card লাগবে। Document পাঠানোর আগে Jobsplus-এ employer যাচাই করুন; দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply from Bangladesh — a Unirecruit.mt account can only be opened from Malta/EU, so only Bangladeshis already in Europe can apply. Veladrians Trading Ltd is hiring for Kitchen Hand / Kitchen Helper in Rabat. Education: Not stated; English required. Experience: At least 1 year experience. Salary: EUR 1,100–1,198/month. Apply by 2027-01-01. Malta employer-applies permit route; pre-departure course + Food Handler's Card required. Verify employer on Jobsplus before sending documents; never pay a dalal. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURES/Jobsplus Malta via Unirecruit — Kitchen Hand"
     url: "https://www.unirecruit.mt/jobs/2078171"
@@ -68,6 +68,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-19
 sponsored: false
 ---
