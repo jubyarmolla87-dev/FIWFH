@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Laundry Attendant (2027 Season)"
+  en: "Laundry Attendant (2027 Season)"
+originalTitle: "Laundry Attendant (2027 Season)"
+occupation:
+  bn: "Laundry Attendant (2027 Season)"
+  en: "Laundry Attendant (2027 Season)"
+sector: "hotel-restaurant"
+region: "europe"
+country: "albania"
+city:
+  bn: "Vlorë"
+  en: "Vlorë"
+jobType: "seasonal"
+employerName: "Accor (MGallery hotel)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "Not stated in posting"
+  en: "Not stated in posting"
+experience:
+  bn: "Laundry or similar experience preferred but not mandatory"
+  en: "Laundry or similar experience preferred but not mandatory"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি; শেয়ার্ড অ্যাপার্টমেন্টে থাকা, যাতায়াত ও কাজের দিনে দুই বেলা খাবারের কথা আছে। আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন তারা আলবেনিয়ার বাইরে থেকে, বিশেষ করে বাংলাদেশ থেকে, ওয়ার্ক/রেসিডেন্স পারমিট প্রক্রিয়া করবেন কিনা। দালাল/agent-কে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি; শেয়ার্ড অ্যাপার্টমেন্টে থাকা, যাতায়াত ও কাজের দিনে দুই বেলা খাবারের কথা আছে। আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন তারা আলবেনিয়ার বাইরে থেকে, বিশেষ করে বাংলাদেশ থেকে, ওয়ার্ক/রেসিডেন্স পারমিট প্রক্রিয়া করবেন কিনা।"
+sourceKind: "aggregator"
+applicationUrl: "https://onetapapply.com/jobs/414450"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "No application deadline stated in the posting."
+summary:
+  bn: "albania-এর Vlorë-তে Accor (MGallery hotel) Laundry Attendant (2027 Season) নিচ্ছে। কাজ: হোটেলের লিনেন, তোয়ালে, স্টাফ ইউনিফর্ম ও অতিথিদের কাপড় ধোয়া, শুকানো, ইস্ত্রি, ভাঁজ ও গুছিয়ে রাখা। শিক্ষা: Not stated in posting। অভিজ্ঞতা: Laundry or similar experience preferred but not mandatory। ভাষা: Basic English an advantage। বেতন: not stated। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি; শেয়ার্ড অ্যাপার্টমেন্টে থাকা, যাতায়াত ও কাজের দিনে দুই বেলা খাবারের কথা আছে। আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন তারা আলবেনিয়ার বাইরে থেকে, বিশেষ করে বাংলাদেশ থেকে, ওয়ার্ক/রেসিডেন্স পারমিট প্রক্রিয়া করবেন কিনা। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Accor (MGallery hotel) is hiring Laundry Attendant (2027 Season) in Vlorë, albania. Duties: হোটেলের লিনেন, তোয়ালে, স্টাফ ইউনিফর্ম ও অতিথিদের কাপড় ধোয়া, শুকানো, ইস্ত্রি, ভাঁজ ও গুছিয়ে রাখা। Education: Not stated in posting. Experience: Laundry or similar experience preferred but not mandatory. Language: Basic English an advantage. Salary: not stated. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি; শেয়ার্ড অ্যাপার্টমেন্টে থাকা, যাতায়াত ও কাজের দিনে দুই বেলা খাবারের কথা আছে। আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন তারা আলবেনিয়ার বাইরে থেকে, বিশেষ করে বাংলাদেশ থেকে, ওয়ার্ক/রেসিডেন্স পারমিট প্রক্রিয়া করবেন কিনা। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Accor (MGallery hotel) — Laundry Attendant (2027 Season), Vlorë"
+    url: "https://onetapapply.com/jobs/414450"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
