@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Clerk, Retail"
+  en: "Clerk, Retail"
+originalTitle: "Clerk, Retail"
+occupation:
+  bn: "Clerk, Retail"
+  en: "Clerk, Retail"
+sector: "other"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Dubai"
+  en: "Dubai"
+jobType: "full-time"
+employerName: "Atlantis The Palm (Kerzner International)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল / মাধ্যমিক"
+  en: "High-School / Secondary"
+experience:
+  bn: "বিক্রির কাজে ০–১ বছরের অভিজ্ঞতা"
+  en: "0-1 years' work experience in sales"
+languages:
+  - code: "en"
+    level: "fluent"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "The listing does not state visa sponsorship; confirm work-permit/visa arrangements with the employer before applying. Never pay anyone for a job or visa."
+sourceKind: "aggregator"
+applicationUrl: "https://asliuae.com/jobs/clerk-retail-atlantis-the-palm-atlantis-dubai-dubai-5d3276"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-arab-emirates-এর Dubai-তে Atlantis The Palm (Kerzner International) Clerk, Retail নিচ্ছে। রিসোর্টের খুচরা দোকানগুলোতে পালাক্রমে ক্রেতাদের সেবা দেওয়া, প্রতিদিনের বিক্রির লক্ষ্য পূরণ, দোকান সুন্দর রাখা এবং স্টক-ক্ষতি রোধের নিয়ম মানা। শিক্ষা: হাই স্কুল / মাধ্যমিক। অভিজ্ঞতা: বিক্রির কাজে ০–১ বছরের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Atlantis The Palm (Kerzner International) is hiring Clerk, Retail in Dubai, united-arab-emirates. Serve customers in resort retail outlets on rotation, meet daily sales targets, keep the outlet well presented and follow stock-loss procedures. Education: High-School / Secondary. Experience: 0-1 years' work experience in sales. Language: en fluent. Salary: not stated. No application deadline stated — apply soon. The listing does not state visa sponsorship; confirm work-permit/visa arrangements with the employer before applying. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "ASLI UAE (from Kerzner careers page) — Clerk, Retail, Atlantis The Palm (Kerzner International), Dubai"
+    url: "https://asliuae.com/jobs/clerk-retail-atlantis-the-palm-atlantis-dubai-dubai-5d3276"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

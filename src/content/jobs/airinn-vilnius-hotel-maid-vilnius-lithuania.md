@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Hotel Maid / Room Cleaner (Airport area)"
+  en: "Hotel Maid / Room Cleaner (Airport area)"
+originalTitle: "Hotel Maid / Room Cleaner (Airport area)"
+occupation:
+  bn: "Hotel Maid / Room Cleaner (Airport area)"
+  en: "Hotel Maid / Room Cleaner (Airport area)"
+sector: "hospitality"
+region: "europe"
+country: "lithuania"
+city:
+  bn: "Vilnius"
+  en: "Vilnius"
+jobType: "full-time"
+employerName: "UAB \"AirInn Vilnius\""
+salaryMin: 900
+salaryMax: 900
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "Not stated in the listing"
+experience:
+  bn: "একই ধরনের কাজের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক বলা হয়নি"
+  en: "Experience in similar work is an advantage, not stated as required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa sponsorship/work permit help is NOT stated in the listing. Confirm the legal work-permit route with the employer before applying, and never pay any dalal/agent for this job, visa, interview or medical. Language requirement not stated in the listing."
+sourceKind: "recognized-platform"
+applicationUrl: "https://en.cvbankas.lt/kambarine-is-kambariu-tvarkytoja-as-vilniuje/1-14195718?save_locale=1&translate_ads=1"
+salaryEvidence: "From 900 EUR/month net stated in listing"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "lithuania-এর Vilnius-তে UAB \"AirInn Vilnius\" Hotel Maid / Room Cleaner (Airport area) নিচ্ছে। ভিলনিয়াস এয়ারপোর্টের কাছে হোটেলে গেস্ট রুম পরিষ্কার করা ও জায়গা পরিচ্ছন্ন রাখা; সকাল ৭টা থেকে সন্ধ্যা ৭টা পর্যন্ত ঘূর্ণায়মান শিফট। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: একই ধরনের কাজের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক বলা হয়নি। বেতন: From 900 EUR/month net stated in listing। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "UAB \"AirInn Vilnius\" is hiring Hotel Maid / Room Cleaner (Airport area) in Vilnius, lithuania. Clean guest rooms and keep hotel premises tidy at Rodunios kelias 8 near Vilnius airport, working rotating 7am-7pm shifts. Education: Not stated in the listing. Experience: Experience in similar work is an advantage, not stated as required. Language: not stated. Salary: From 900 EUR/month net stated in listing. No application deadline stated — apply soon. Visa sponsorship/work permit help is NOT stated in the listing. Confirm the legal work-permit route with the employer before applying, and never pay any dalal/agent for this job, visa, interview or medical. Language requirement not stated in the listing. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "CVbankas.lt — Hotel Maid / Room Cleaner (Airport area), UAB \"AirInn Vilnius\", Vilnius"
+    url: "https://en.cvbankas.lt/kambarine-is-kambariu-tvarkytoja-as-vilniuje/1-14195718?save_locale=1&translate_ads=1"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

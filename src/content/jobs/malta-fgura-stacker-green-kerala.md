@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Stacker"
+  en: "Stacker"
+originalTitle: "Stacker"
+occupation:
+  bn: "Stacker"
+  en: "Stacker"
+sector: "other"
+region: "europe"
+country: "malta"
+city:
+  bn: "Fgura"
+  en: "Fgura"
+jobType: "full-time"
+employerName: "Green Kerala Ltd"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "No specific education stated in the source"
+experience:
+  bn: "কমপক্ষে ১ বছরের অভিজ্ঞতা"
+  en: "At least 1 year of experience"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job."
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Open to third-country nationals; in Malta the employer applies for the work permit after offering the job. Non-EU applicants need the Pre-Departure Course (English check) before the first permit. Confirm in writing; never pay any agent or dalal. Visa evidence: \"Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job.\""
+sourceKind: "government"
+applicationUrl: "https://www.unirecruit.mt/jobs/2078321"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-04
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "malta-এর Fgura-তে Green Kerala Ltd Stacker নিচ্ছে। তাকে পণ্য সাজানো ও ভরা, মেয়াদ ও তারিখ অনুযায়ী সঠিকভাবে ঘুরিয়ে রাখা। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছরের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-01-04। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Green Kerala Ltd is hiring Stacker in Fgura, malta. Arrange and replenish products on shelves with correct placement and rotation by shelf life and expiry dates. Education: No specific education stated in the source. Experience: At least 1 year of experience. Language: en basic. Salary: not stated. Application deadline: 2027-01-04. Open to third-country nationals; in Malta the employer applies for the work permit after offering the job. Non-EU applicants need the Pre-Departure Course (English check) before the first permit. Confirm in writing; never pay any agent or dalal. Visa evidence: \"Open to third-country nationals. ... in Malta the employer applies for your work permit after offering you the job.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "EURES/Jobsplus Malta via Unirecruit — Stacker, Green Kerala Ltd, Fgura"
+    url: "https://www.unirecruit.mt/jobs/2078321"
+    type: "government"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
