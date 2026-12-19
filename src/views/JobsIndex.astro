@@ -362,8 +362,12 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
   if (grid || document.getElementById('job-filters')) {
     const PAGE_SIZE = Number(grid?.dataset.pageSize ?? 6);
     const restTpl = document.getElementById('jobs-rest') as HTMLTemplateElement | null;
-    if (grid && restTpl) { grid.appendChild(restTpl.content); restTpl.remove(); }
-    const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]')) : [];
+    // Smoothness: keep the ~3,000 cards DETACHED. Only the 12 shown live in
+    // the DOM; appending the whole template (old code) made scroll/layout
+    // carry thousands of hidden cards.
+    const cards: HTMLElement[] = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-job-card]')) : [];
+    if (restTpl) { cards.push(...Array.from(restTpl.content.querySelectorAll<HTMLElement>('[data-job-card]'))); restTpl.remove(); }
+    for (const c of cards) { c.remove(); c.hidden = false; (c as any)._search = normalize(c.dataset.search ?? ''); }
     const form = document.getElementById('job-filters') as HTMLFormElement | null;
     const countEl = document.querySelector<HTMLElement>('[data-result-count]');
     const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
@@ -418,8 +422,8 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         tok,
         ...((BANGLISH[tok] ?? []).map((e) => normalize(e)).filter(Boolean)),
       ]);
-    const matchesGroups = (haystack: string, groups: string[][]): boolean => {
-      const h = normalize(haystack);
+    const matchesGroups = (card: HTMLElement, groups: string[][]): boolean => {
+      const h = (card as any)._search as string;
       return groups.every((group) => group.some((alt) => h.includes(alt)));
     };
 
@@ -508,13 +512,16 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       'with', 'from', 'that', 'this', 'very', 'will', 'have', 'your', 'their', 'they',
       'them', 'then', 'than', 'into', 'over', 'under', 'about', 'after', 'before',
     ]);
-    const vocab = (() => {
+    let vocab: string[] | null = null;
+    const getVocab = (): string[] => {
+      if (vocab) return vocab;
       const set = new Set<string>();
-      for (const card of cards) for (const tok of (card.dataset.search ?? '').split(' ')) {
+      for (const card of cards) for (const tok of ((card as any)._search as string).split(' ')) {
         if (tok.length >= 4 && !SUGGEST_STOPWORDS.has(tok)) set.add(tok);
       }
-      return [...set];
-    })();
+      vocab = [...set];
+      return vocab;
+    };
     function editDistance(a: string, b: string): number {
       const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
       for (let j = 0; j <= b.length; j++) dp[0][j] = j;
@@ -531,7 +538,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
       if (!token) return;
       let best: string | null = null;
       let bestDist = 3;
-      for (const word of vocab) {
+      for (const word of getVocab()) {
         if (Math.abs(word.length - token.length) > 2) continue;
         const dist = editDistance(token, word);
         if (dist < bestDist) { bestDist = dist; best = word; }
@@ -552,7 +559,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
 
       filtered = cards.filter((card) => {
         const d = card.dataset;
-        if (groups.length && !matchesGroups(d.search ?? '', groups)) return false;
+        if (groups.length && !matchesGroups(card, groups)) return false;
         if (s.country.length && !s.country.includes(d.country ?? '')) return false;
         if (s.sector.length && !s.sector.includes(d.sector ?? '')) return false;
         if (s.language.length) {
@@ -616,7 +623,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         });
       }
 
-      for (const card of cards) card.hidden = true;
+      if (grid) grid.replaceChildren();
       shown = 0;
       renderMore();
 
@@ -658,10 +665,9 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
 
     function renderMore() {
       const next = filtered.slice(shown, shown + PAGE_SIZE);
-      for (const card of next) {
-        card.hidden = false;
-        grid!.appendChild(card);
-      }
+      const frag = document.createDocumentFragment();
+      for (const card of next) frag.appendChild(card);
+      grid!.appendChild(frag);
       shown += next.length;
       if (moreBtn) {
         const remaining = filtered.length - shown;

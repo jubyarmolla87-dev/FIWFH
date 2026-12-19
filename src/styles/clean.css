@@ -327,7 +327,7 @@ body .page-facts .chip:nth-child(2){background:#fff3e0;border-color:#f5b25e;colo
 body .page-facts .chip:nth-child(3){background:#e7f6ec;border-color:#93d3ab;color:#0b6b3a}
 body .section-head h2{color:#123a5c}
 body .panel,body .trust-item{border:1.5px solid rgba(255,255,255,.92);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(238,245,251,.66));box-shadow:0 14px 32px rgba(18,58,92,.11);padding:20px}
-body .guide-card,body .region-card,body .country-card,body .sp-card,body .jc-card,body .job-card{border:1.5px solid rgba(255,255,255,.92)!important;border-radius:20px!important;background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(238,245,251,.72))!important;box-shadow:0 14px 32px rgba(18,58,92,.11)!important;transition:transform .18s ease,box-shadow .18s ease}
+body .guide-card,body .region-card,body .country-card,body .sp-card,body .jc-card,body .job-card{border:1.5px solid rgba(255,255,255,.92)!important;border-radius:20px!important;background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(238,245,251,.72))!important;box-shadow:0 4px 14px rgba(18,58,92,.08)!important;transition:transform .15s ease}
 body .guide-card:hover,body .region-card:hover,body .country-card:hover,body .sp-card:hover,body .jc-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(18,58,92,.16)!important}
 body .guide-card{overflow:hidden;text-decoration:none}
 body .guide-tag{display:inline-flex;padding:3px 12px;border-radius:999px;background:#fff3e0;color:#9a3412;font-weight:800;font-size:.82rem}
@@ -422,7 +422,7 @@ html[data-theme="dark"] .hub-card-text{color:#c7d6e6}
 @media(max-width:640px){.hub-grid{grid-template-columns:1fr 1fr;gap:12px}.hub-card{padding:0 13px 14px!important}.hub-card-scene{margin:0 -13px 4px;padding:16px 13px 12px}.hub-card-emoji{font-size:36px}}
 
 /* ALL pages guide-style colourful polish */
-body .panel,body .card,body .jd-sec,body .jd-box,body .cd-route,body .region-card,body .sp-card,body .channel,body .trust-item,body .pref-group,body .cm-group,body .route-card,body .sector-card,body .occupation-card{position:relative;overflow:hidden;border-radius:22px!important;border:1.5px solid rgba(255,255,255,.92)!important;background:linear-gradient(165deg,rgba(255,255,255,.93),rgba(238,245,251,.72))!important;box-shadow:0 16px 36px rgba(18,58,92,.12)!important;transition:transform .18s ease,box-shadow .18s ease}
+body .panel,body .card,body .jd-sec,body .jd-box,body .cd-route,body .region-card,body .sp-card,body .channel,body .trust-item,body .pref-group,body .cm-group,body .route-card,body .sector-card,body .occupation-card{position:relative;overflow:hidden;border-radius:22px!important;border:1.5px solid rgba(255,255,255,.92)!important;background:linear-gradient(165deg,rgba(255,255,255,.93),rgba(238,245,251,.72))!important;box-shadow:0 4px 14px rgba(18,58,92,.08)!important;transition:transform .15s ease}
 body .panel::before,body .card::before,body .jd-sec::before,body .jd-box::before,body .cd-route::before,body .channel::before,body .trust-item::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,#123a5c,#1d6fb8,#06b6d4)}
 body .panel:nth-of-type(3n+2)::before,body .jd-sec:nth-of-type(3n+2)::before{background:linear-gradient(90deg,#e86a17,#ffb020,#ec4899)}
 body .panel:nth-of-type(3n)::before,body .jd-sec:nth-of-type(3n)::before{background:linear-gradient(90deg,#059669,#22c55e,#84cc16)}
@@ -451,3 +451,7 @@ html[data-theme="dark"] .prose p,html[data-theme="dark"] .prose li{color:#d7e4f2
 
 /* perf 2026-12-19: skip offscreen card rendering */
 body .jc-card{content-visibility:auto;contain-intrinsic-size:auto 430px}
+
+/* smoothness: offscreen sections skip rendering work */
+.ch-features,.ch-section,.ch-support-banner{content-visibility:auto;contain-intrinsic-size:auto 600px}
+img{content-visibility:auto}

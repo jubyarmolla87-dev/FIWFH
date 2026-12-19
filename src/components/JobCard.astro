@@ -303,9 +303,10 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
     border-radius: 14px;
     border: 1px solid #e1ecf5;
     background: #ffffff;
-    box-shadow: 0 6px 18px rgba(18, 58, 92, 0.09);
+    box-shadow: 0 2px 8px rgba(18, 58, 92, 0.07);
+    contain: layout paint;
     color: #152a42;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.15s ease;
   }
   .jc-card:hover { border-color: #a9cdf3; }
   .jc-row { display: flex; align-items: center; gap: 8px; }

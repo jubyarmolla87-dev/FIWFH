@@ -166,7 +166,13 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     {/* One shared public Firebase config for the header auth state and account
         pages. Removing it from individual views avoids duplicate element ids. */}
     <AccountBootstrap lang={lang} />
-      <link rel="stylesheet" href="/css/job-photos.css" />
+      <link rel="preconnect" href="https://flagcdn.com" crossorigin />
+    <link rel="preload" href="/fonts/hind-siliguri-400-bengali.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hind-siliguri-700-bengali.woff2" as="font" type="font/woff2" crossorigin />
+    {/* 763KB of base64 profession photos: load async so it never blocks
+        first paint/scroll; scene background colour shows until it lands. */}
+    <link rel="preload" href="/css/job-photos.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="/css/job-photos.css" /></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'common.skipToContent')}</a>
