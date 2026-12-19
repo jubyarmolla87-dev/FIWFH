@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Farmworker (Vineyard and Nursery)"
+  en: "Farmworker (Vineyard and Nursery)"
+originalTitle: "Farmworker (Vineyard and Nursery)"
+occupation:
+  bn: "Farmworker (Vineyard and Nursery)"
+  en: "Farmworker (Vineyard and Nursery)"
+sector: "agriculture"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Forestville, NY"
+  en: "Forestville, NY"
+jobType: "full-time"
+vacancies: 27
+employerName: "Double A Vineyards, Inc"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "No specific education stated in the source"
+experience:
+  bn: "আঙুর খামারে হাতে কাজের কমপক্ষে ২ মাসের প্রমাণযোগ্য অভিজ্ঞতা; ৬০ পাউন্ড ওঠাতে হবে"
+  en: "Minimum 2 months verifiable vineyard manual-work experience; lift/carry 60 lbs"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "All terms and conditions included in the job order will apply equally to all workers, both U.S. workers and H-2A workers"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "H-2A job order; Bangladeshi eligibility depends on H-2A eligible-country rules and employer process - confirm before applying. Never pay any agent. Visa evidence: \"All terms and conditions included in the job order will apply equally to all workers, both U.S. workers and H-2A workers\""
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-300-26218-150799"
+applicationDestinationType: "source-only"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-states-এর Forestville, NY-তে Double A Vineyards, Inc Farmworker (Vineyard and Nursery) নিচ্ছে। আঙুর ও নার্সারি গাছ ছাঁটাই, রোপণ ও সংগ্রহ, আগাছা পরিষ্কার, চারা টবে লাগানো এবং মাল ওঠানো-নামানো। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: আঙুর খামারে হাতে কাজের কমপক্ষে ২ মাসের প্রমাণযোগ্য অভিজ্ঞতা; ৬০ পাউন্ড ওঠাতে হবে। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Double A Vineyards, Inc is hiring Farmworker (Vineyard and Nursery) in Forestville, NY, united-states. Prune, plant and hand-harvest nursery stock and grapes, weed, maintain trellises, pot seedlings and load/unload products. Education: No specific education stated in the source. Experience: Minimum 2 months verifiable vineyard manual-work experience; lift/carry 60 lbs. Language: not stated. Salary: not stated. No application deadline stated — apply soon. H-2A job order; Bangladeshi eligibility depends on H-2A eligible-country rules and employer process - confirm before applying. Never pay any agent. Visa evidence: \"All terms and conditions included in the job order will apply equally to all workers, both U.S. workers and H-2A workers\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonalJobs.dol.gov (H-2A) — Farmworker (Vineyard and Nursery), Double A Vineyards, Inc, Forestville, NY"
+    url: "https://seasonaljobs.dol.gov/jobs/H-300-26218-150799"
+    type: "government"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Entry-Level Facility Trainee"
+  en: "Entry-Level Facility Trainee"
+originalTitle: "Entry-Level Facility Trainee"
+occupation:
+  bn: "Entry-Level Facility Trainee"
+  en: "Entry-Level Facility Trainee"
+sector: "other"
+region: "middle-east"
+country: "qatar"
+city:
+  bn: "Doha"
+  en: "Doha"
+jobType: "full-time"
+employerName: "Qatar Cleaning Company W.L.L. (QCC)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই; মূল সোর্সে দেখে নিন।"
+  en: "Not stated in the source; check the original listing."
+experience:
+  bn: "আগের অভিজ্ঞতা লাগবে না; নতুনরা আবেদন করতে পারবেন।"
+  en: "No prior experience required; freshers welcome."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Employer says it never charges fees for application, interviews, visa processing or placement. Local QID holders may transfer; overseas eligibility to confirm by email."
+sourceKind: "employer"
+applicationUrl: "https://qatarcleaningco.com/careers"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "qatar-এর Doha-তে Qatar Cleaning Company W.L.L. (QCC) Entry-Level Facility Trainee নিচ্ছে। ফ্যাসিলিটি ম্যানেজমেন্ট ও পরিচ্ছন্নতার কাজের প্রশিক্ষণে যোগ দিয়ে পরিষ্কারের মেশিন ও নিরাপত্তা শেখা; পূর্ণ onboarding ও সার্টিফিকেশন দেওয়া হবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই; মূল সোর্সে দেখে নিন।। অভিজ্ঞতা: আগের অভিজ্ঞতা লাগবে না; নতুনরা আবেদন করতে পারবেন।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Qatar Cleaning Company W.L.L. (QCC) is hiring Entry-Level Facility Trainee in Doha, qatar. Join the operations training programme for facility management and janitorial work, learning cleaning machinery and safety with full onboarding and certification. Education: Not stated in the source; check the original listing.. Experience: No prior experience required; freshers welcome.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Employer says it never charges fees for application, interviews, visa processing or placement. Local QID holders may transfer; overseas eligibility to confirm by email. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Qatar Cleaning Company Careers — Entry-Level Facility Trainee, Qatar Cleaning Company W.L.L. (QCC), Doha"
+    url: "https://qatarcleaningco.com/careers"
+    type: "employer"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
