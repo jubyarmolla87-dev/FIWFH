@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Kitchen Assistant Canteen Part-time (m/w/d)"
+  en: "Kitchen Assistant Canteen Part-time (m/w/d)"
+originalTitle: "Kitchen Assistant Canteen Part-time (m/w/d)"
+occupation:
+  bn: "Kitchen Assistant Canteen Part-time (m/w/d)"
+  en: "Kitchen Assistant Canteen Part-time (m/w/d)"
+sector: "hotel-restaurant"
+region: "europe"
+country: "germany"
+city:
+  bn: "Wasserburg am Inn"
+  en: "Wasserburg am Inn"
+jobType: "part-time"
+employerName: "Multiwork GmbH"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতনের অঙ্ক, আবেদনের শেষ তারিখ, non-EU আবেদন ও visa/permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://www.multiwork.de/en/jobs/kuechenhilfe-kantine-teilzeit-m-w-d-83512-wasserburg-am-inn"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "germany-এর Wasserburg am Inn-তে Multiwork GmbH Kitchen Assistant Canteen Part-time (m/w/d) নিচ্ছে। Company canteen-এ সবজি ধোয়া/কাটা, মাংস কাটা, বাসন ধুয়ে রান্নাঘর পরিষ্কার রাখা, সহজ খাবার তৈরি। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বেতনের অঙ্ক, আবেদনের শেষ তারিখ, non-EU আবেদন ও visa/permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Multiwork GmbH is hiring Kitchen Assistant Canteen Part-time (m/w/d) in Wasserburg am Inn, germany. Prepare ingredients, wash dishes and keep kitchen clean, prepare simple dishes in a company canteen. Education: Not stated in listing. Experience: Not stated in listing. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Multiwork GmbH — Kitchen Assistant Canteen Part-time (m/w/d), Multiwork GmbH, Wasserburg am Inn"
+    url: "https://www.multiwork.de/en/jobs/kuechenhilfe-kantine-teilzeit-m-w-d-83512-wasserburg-am-inn"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

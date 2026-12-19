@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Public Area Attendant"
+  en: "Public Area Attendant"
+originalTitle: "Public Area Attendant"
+occupation:
+  bn: "Public Area Attendant"
+  en: "Public Area Attendant"
+sector: "other"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Tabuk"
+  en: "Tabuk"
+jobType: "full-time"
+vacancies: 1
+employerName: "AccorHotel (Accor)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক/উচ্চমাধ্যমিক শিক্ষা"
+  en: "Secondary / High school education"
+experience:
+  bn: "একই ধরনের কাজে আগের অভিজ্ঞতা"
+  en: "Previous experience in a similar capacity"
+languages:
+  - code: "en"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতন উল্লেখ নেই; আবেদনের শেষ তারিখ 2027-03-11। ভালো ইংরেজি পড়া ও বলা লাগবে। বিদেশি আবেদন/ভিসা সাপোর্ট উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://www.drjobpro.com/saudi-arabia/jobs/public-area-attendant-tabuk-accorhotel-MXJMFATG03ITCGM"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-03-11
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "saudi-arabia-এর Tabuk-তে AccorHotel (Accor) Public Area Attendant নিচ্ছে। হোটেলের লবি, রেস্টুরেন্ট, বাথরুম, হলওয়ে ও অন্যান্য পাবলিক এলাকা পরিষ্কার, ভ্যাকুয়াম, মপ, স্যানিটাইজ ও পলিশ করা এবং হাউসকিপিং সামগ্রী পূরণ করা। শিক্ষা: মাধ্যমিক/উচ্চমাধ্যমিক শিক্ষা। অভিজ্ঞতা: একই ধরনের কাজে আগের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-03-11। বেতন উল্লেখ নেই; আবেদনের শেষ তারিখ 2027-03-11। ভালো ইংরেজি পড়া ও বলা লাগবে। বিদেশি আবেদন/ভিসা সাপোর্ট উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "AccorHotel (Accor) is hiring Public Area Attendant in Tabuk, saudi-arabia. Clean hotel lobbies, restaurants, bathrooms, hallways and other public areas; vacuum, mop, sanitise, polish and restock housekeeping supplies. Education: Secondary / High school education. Experience: Previous experience in a similar capacity. Language: en conversational. Salary: not stated. Application deadline: 2027-03-11. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Dr. Job — Public Area Attendant, AccorHotel (Accor), Tabuk"
+    url: "https://www.drjobpro.com/saudi-arabia/jobs/public-area-attendant-tabuk-accorhotel-MXJMFATG03ITCGM"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

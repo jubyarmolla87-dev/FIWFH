@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Room Attendant - Seasonal"
+  en: "Room Attendant - Seasonal"
+originalTitle: "Room Attendant - Seasonal"
+occupation:
+  bn: "Room Attendant - Seasonal"
+  en: "Room Attendant - Seasonal"
+sector: "hospitality"
+region: "asia"
+country: "maldives"
+city:
+  bn: "Kooddoo"
+  en: "Kooddoo"
+jobType: "seasonal"
+employerName: "Mercure Maldives Kooddoo (Accor)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "প্রাথমিক শিক্ষা"
+  en: "Primary school education"
+experience:
+  bn: "একই কাজের আগের অভিজ্ঞতা থাকলে সুবিধা"
+  en: "Prior experience in the role can be advantageous"
+languages:
+  - code: "en"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ভালো মৌখিক ইংরেজি লাগবে। বেতন, আবেদনের শেষ তারিখ ও visa/permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://careers.accor.com/br/pt/job/room-attendant-seasonal-in-mercure-maldives-kooddoo-resort-mercure-maldives-k-jid-118017"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "maldives-এর Kooddoo-তে Mercure Maldives Kooddoo (Accor) Room Attendant - Seasonal নিচ্ছে। রিসোর্টের রুম ও দায়িত্বের এলাকা পরিষ্কার, অতিথিদের সরঞ্জাম পূরণ, linen/laundry সেবা ও রুমের অবস্থা রিপোর্ট করা। শিক্ষা: প্রাথমিক শিক্ষা। অভিজ্ঞতা: একই কাজের আগের অভিজ্ঞতা থাকলে সুবিধা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ভালো মৌখিক ইংরেজি লাগবে। বেতন, আবেদনের শেষ তারিখ ও visa/permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Mercure Maldives Kooddoo (Accor) is hiring Room Attendant - Seasonal in Kooddoo, maldives. Clean rooms and assigned areas, replenish guest supplies, linen/laundry valet service and report room status. Education: Primary school education. Experience: Prior experience in the role can be advantageous. Language: en conversational. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Accor Careers — Room Attendant - Seasonal, Mercure Maldives Kooddoo (Accor), Kooddoo"
+    url: "https://careers.accor.com/br/pt/job/room-attendant-seasonal-in-mercure-maldives-kooddoo-resort-mercure-maldives-k-jid-118017"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

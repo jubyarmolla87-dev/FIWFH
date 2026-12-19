@@ -1,0 +1,72 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Landscape Laborer"
+  en: "Landscape Laborer"
+originalTitle: "Landscape Laborer"
+occupation:
+  bn: "Landscape Laborer"
+  en: "Landscape Laborer"
+sector: "other"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Missouri City"
+  en: "Missouri City"
+jobType: "seasonal"
+vacancies: 160
+employerName: "Westco Grounds Maintenance LLC"
+salaryMin: 18.08
+salaryMax: 18.08
+currency: "USD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "ন্যূনতম শিক্ষাগত যোগ্যতা লাগবে না"
+  en: "No minimum education required"
+experience:
+  bn: "ন্যূনতম অভিজ্ঞতা লাগবে না; কাজে প্রশিক্ষণ দেওয়া হবে"
+  en: "No minimum experience required; on-the-job training"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "H-2B workers will be reimbursed in the first workweek for all visa, visa processing, border crossing, and other related fees"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতন ঘণ্টায় USD 18.08; আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই, কাজ শুরু 2027-02-01। এটি H-2B জব অর্ডার, বাংলাদেশ regular-cap H-2B যোগ্য হলেও FY2027 supplemental-এ বাংলাদেশ নেই এবং ভিসা নিশ্চিত নয়। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-400-26307-338699"
+salaryEvidence: "$18.08 per hour"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-states-এর Missouri City-তে Westco Grounds Maintenance LLC Landscape Laborer নিচ্ছে। ঘাস বসানো ও কাটা, গাছ-ঝোপ ছাঁটা, সার-মালচ ছড়ানো এবং বাগানের যন্ত্রপাতি রক্ষণাবেক্ষণ। শিক্ষা: ন্যূনতম শিক্ষাগত যোগ্যতা লাগবে না। অভিজ্ঞতা: ন্যূনতম অভিজ্ঞতা লাগবে না; কাজে প্রশিক্ষণ দেওয়া হবে। বেতন: $18.08 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বেতন ঘণ্টায় USD 18.08; আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই, কাজ শুরু 2027-02-01। এটি H-2B জব অর্ডার, বাংলাদেশ regular-cap H-2B যোগ্য হলেও FY2027 supplemental-এ বাংলাদেশ নেই এবং ভিসা নিশ্চিত নয়। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Westco Grounds Maintenance LLC is hiring Landscape Laborer in Missouri City, united-states. Lay sod, mow and trim, plant, spread seed, fertilizer and mulch, and maintain grounds equipment. Education: No minimum education required. Experience: No minimum experience required; on-the-job training. Language: not stated. Salary: $18.08 per hour. No application deadline stated — apply soon. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonalJobs.dol.gov (US DOL) — Landscape Laborer, Westco Grounds Maintenance LLC, Missouri City"
+    url: "https://seasonaljobs.dol.gov/jobs/H-400-26307-338699"
+    type: "government"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

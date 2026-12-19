@@ -1,0 +1,72 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "General Farm Worker - Harvesting"
+  en: "General Farm Worker - Harvesting"
+originalTitle: "General Farm Worker - Harvesting"
+occupation:
+  bn: "General Farm Worker - Harvesting"
+  en: "General Farm Worker - Harvesting"
+sector: "agriculture"
+region: "north-america"
+country: "canada"
+city:
+  bn: "Osoyoos"
+  en: "Osoyoos"
+jobType: "seasonal"
+vacancies: 1
+employerName: "Employer via Job Bank (Osoyoos)"
+salaryMin: 18.25
+salaryMax: 18.25
+currency: "CAD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কোনো ডিগ্রি, সার্টিফিকেট বা ডিপ্লোমা লাগবে না"
+  en: "No degree, certificate or diploma"
+experience:
+  bn: "অভিজ্ঞতা থাকলে সুবিধা"
+  en: "Experience an asset"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ওয়ার্ক পারমিট ছাড়াও আবেদন নেওয়া হয়; ভিসা/পারমিটের নিশ্চয়তা নেই। আবেদনের শেষ তারিখ 2026-12-19 — খুব কাছাকাছি। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "government"
+applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50870337"
+salaryEvidence: "Salary 18.25 hourly / 80 to 100 hours bi-weekly"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2026-12-19
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "canada-এর Osoyoos-তে Employer via Job Bank (Osoyoos) General Farm Worker - Harvesting নিচ্ছে। আপেল, চেরি ও বাগানের ফল তোলা, আগাছা পরিষ্কার, ফসল সংগ্রহ এবং মান যাচাই; থাকার ব্যবস্থা দেওয়া হয়। শিক্ষা: কোনো ডিগ্রি, সার্টিফিকেট বা ডিপ্লোমা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা থাকলে সুবিধা। বেতন: Salary 18.25 hourly / 80 to 100 hours bi-weekly। আবেদনের শেষ তারিখ: 2026-12-19। ওয়ার্ক পারমিট ছাড়াও আবেদন নেওয়া হয়; ভিসা/পারমিটের নিশ্চয়তা নেই। আবেদনের শেষ তারিখ 2026-12-19 — খুব কাছাকাছি। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Employer via Job Bank (Osoyoos) is hiring General Farm Worker - Harvesting in Osoyoos, canada. Pick apples, cherries and orchard fruit, weed, harvest crops and examine product quality; staff accommodation provided. Education: No degree, certificate or diploma. Experience: Experience an asset. Language: en basic. Salary: Salary 18.25 hourly / 80 to 100 hours bi-weekly. Application deadline: 2026-12-19. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Canada Job Bank — General Farm Worker - Harvesting, Employer via Job Bank (Osoyoos), Osoyoos"
+    url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50870337"
+    type: "government"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

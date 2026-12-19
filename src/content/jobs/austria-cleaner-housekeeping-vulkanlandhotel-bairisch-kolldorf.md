@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner – Housekeeping (m/f/d)"
+  en: "Cleaner – Housekeeping (m/f/d)"
+originalTitle: "Cleaner – Housekeeping (m/f/d)"
+occupation:
+  bn: "Cleaner – Housekeeping (m/f/d)"
+  en: "Cleaner – Housekeeping (m/f/d)"
+sector: "hospitality"
+region: "europe"
+country: "austria"
+city:
+  bn: "Bairisch Kölldorf, Styria"
+  en: "Bairisch Kölldorf, Styria"
+jobType: "full-time"
+employerName: "Vulkanlandhotel Legenstein"
+salaryMin: 2096
+salaryMax: 2096
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "Housekeeping অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়"
+  en: "Housekeeping experience welcome but not required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "আবেদনের শেষ তারিখ 22.01.2027। Non-EU আবেদন ও visa/permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://seasonjobs.at/en/positions/reinigungskraft-housekeeping-mwd-bairisch-kolldorf-steiermark-5495/en"
+salaryEvidence: "from €2,096 / per month Gross"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-22
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "austria-এর Bairisch Kölldorf, Styria-তে Vulkanlandhotel Legenstein Cleaner – Housekeeping (m/f/d) নিচ্ছে। হোটেলের রুম ও wellness area পরিষ্কার, public area যাচাই, towel ধোয়া ও শুকানো; সপ্তাহে ৩০–৪০ ঘণ্টা, খাবার included, accommodation নেই। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: Housekeeping অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন: from €2,096 / per month Gross। আবেদনের শেষ তারিখ: 2027-01-22। আবেদনের শেষ তারিখ 22.01.2027। Non-EU আবেদন ও visa/permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Vulkanlandhotel Legenstein is hiring Cleaner – Housekeeping (m/f/d) in Bairisch Kölldorf, Styria, austria. Clean hotel rooms and wellness area, check public areas, wash/dry towels; 30-40 hours/week, meals included, no accommodation. Education: Not stated in listing. Experience: Housekeeping experience welcome but not required. Language: not stated. Salary: from €2,096 / per month Gross. Application deadline: 2027-01-22. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonJobs.at — Cleaner – Housekeeping (m/f/d), Vulkanlandhotel Legenstein, Bairisch Kölldorf, Styria"
+    url: "https://seasonjobs.at/en/positions/reinigungskraft-housekeeping-mwd-bairisch-kolldorf-steiermark-5495/en"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

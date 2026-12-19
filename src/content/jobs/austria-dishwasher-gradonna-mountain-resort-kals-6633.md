@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Dishwasher (m/f/d)"
+  en: "Dishwasher (m/f/d)"
+originalTitle: "Dishwasher (m/f/d)"
+occupation:
+  bn: "Dishwasher (m/f/d)"
+  en: "Dishwasher (m/f/d)"
+sector: "hospitality"
+region: "europe"
+country: "austria"
+city:
+  bn: "Kals am Großglockner"
+  en: "Kals am Großglockner"
+jobType: "seasonal"
+employerName: "Gradonna Mountain Resort"
+salaryMin: 2096
+salaryMax: 2096
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "নবম শ্রেণি পাস"
+  en: "Completed ninth grade of school"
+experience:
+  bn: "উল্লেখ নেই; শেখার আগ্রহ ও নমনীয়তা লাগবে"
+  en: "Not stated; interest, willingness to learn and flexibility required"
+languages:
+  - code: "de"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "German B1 আবশ্যক। থাকার ব্যবস্থা ও duty-তে খাবার আছে। আবেদনের শেষ তারিখ ২০২৭-০২-১৪। Non-EU permit নিয়ে employer-এর সাহায্যের কথা বলা নেই — লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://seasonjobs.at/en/positions/abwascher-mwd-kals-am-grossglockner-tirol-6633/en"
+salaryEvidence: "from €2,096 / per month Gross"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-02-14
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "austria-এর Kals am Großglockner-তে Gradonna Mountain Resort Dishwasher (m/f/d) নিচ্ছে। থালা-বাসন ধোয়া, hygiene নিয়ম মানা এবং রান্নাঘর টিমকে সাহায্য করা। শিক্ষা: নবম শ্রেণি পাস। অভিজ্ঞতা: উল্লেখ নেই; শেখার আগ্রহ ও নমনীয়তা লাগবে। বেতন: from €2,096 / per month Gross। আবেদনের শেষ তারিখ: 2027-02-14। German B1 আবশ্যক। থাকার ব্যবস্থা ও duty-তে খাবার আছে। আবেদনের শেষ তারিখ ২০২৭-০২-১৪। Non-EU permit নিয়ে employer-এর সাহায্যের কথা বলা নেই — লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Gradonna Mountain Resort is hiring Dishwasher (m/f/d) in Kals am Großglockner, austria. Wash dishes, follow hygiene regulations and support the kitchen team. Education: Completed ninth grade of school. Experience: Not stated; interest, willingness to learn and flexibility required. Language: de conversational. Salary: from €2,096 / per month Gross. Application deadline: 2027-02-14. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonJobs.at — Dishwasher (m/f/d), Gradonna Mountain Resort, Kals am Großglockner"
+    url: "https://seasonjobs.at/en/positions/abwascher-mwd-kals-am-grossglockner-tirol-6633/en"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

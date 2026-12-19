@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter/Waitress"
+  en: "Waiter/Waitress"
+originalTitle: "Waiter/Waitress"
+occupation:
+  bn: "Waiter/Waitress"
+  en: "Waiter/Waitress"
+sector: "hotel-restaurant"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Malaysia (location not stated in listing)"
+  en: "Malaysia (location not stated in listing)"
+jobType: "full-time"
+employerName: "RWB Genting Malaysia Berhad (Resorts World Genting)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কমপক্ষে SPM (মাধ্যমিক সমমান)"
+  en: "Minimum SPM"
+experience:
+  bn: "বিজ্ঞপ্তিতে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+  en: "Not stated in listing"
+languages:
+  - code: "en"
+    level: "basic"
+  - code: "ms"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। সহজ ইংরেজি ও Bahasa Malaysia বলতে পারতে হবে। বিদেশি আবেদন/ওয়ার্ক পারমিট সাপোর্ট উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://my.hiredly.com/jobs/jobs-malaysia-resorts-world-genting-job-waiter-waitress-2"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "malaysia-এর Malaysia (location not stated in listing)-তে RWB Genting Malaysia Berhad (Resorts World Genting) Waiter/Waitress নিচ্ছে। টেবিল সাজানো, ক্রেতাদের স্বাগত জানিয়ে মেনু দেওয়া, অর্ডার নিয়ে পরিবেশন, বিল দেওয়া ও টেবিল পরিষ্কার করা। শিক্ষা: কমপক্ষে SPM (মাধ্যমিক সমমান)। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার শর্ত উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বেতন ও আবেদনের শেষ তারিখ উল্লেখ নেই। সহজ ইংরেজি ও Bahasa Malaysia বলতে পারতে হবে। বিদেশি আবেদন/ওয়ার্ক পারমিট সাপোর্ট উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "RWB Genting Malaysia Berhad (Resorts World Genting) is hiring Waiter/Waitress in Malaysia (location not stated in listing), malaysia. Set tables, welcome customers and hand menus, take orders and serve, present bills and clear tables. Education: Minimum SPM. Experience: Not stated in listing. Language: en basic, ms basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hiredly Malaysia — Waiter/Waitress, RWB Genting Malaysia Berhad (Resorts World Genting), Malaysia (location not stated in listing)"
+    url: "https://my.hiredly.com/jobs/jobs-malaysia-resorts-world-genting-job-waiter-waitress-2"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

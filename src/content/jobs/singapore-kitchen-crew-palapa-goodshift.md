@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Crew"
+  en: "Kitchen Crew"
+originalTitle: "Kitchen Crew"
+occupation:
+  bn: "Kitchen Crew"
+  en: "Kitchen Crew"
+sector: "hotel-restaurant"
+region: "asia"
+country: "singapore"
+city:
+  bn: "Singapore"
+  en: "Singapore"
+jobType: "full-time"
+employerName: "Palapa Singapore"
+salaryMin: 1600
+salaryMax: 3000
+currency: "SGD"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "আগের F&B অভিজ্ঞতা থাকলে সুবিধা, তবে বাধ্যতামূলক নয়"
+  en: "Prior F&B experience is preferred, but not required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতন মাসে SGD 1,600–3,000; আবেদনের শেষ তারিখ উল্লেখ নেই। All nationalities are welcomed (subject to available quota) — কোটা/ওয়ার্ক পাস লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.goodshift.sg/jobs/kitchen-crew-9e6ac22b"
+salaryEvidence: "$1,600 - $3,000 SGD monthly"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "singapore-এর Singapore-তে Palapa Singapore Kitchen Crew নিচ্ছে। প্রতিদিন খাবার প্রস্তুতিতে সাহায্য, SOP মেনে চলা ও কিচেন পরিষ্কার রাখা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: আগের F&B অভিজ্ঞতা থাকলে সুবিধা, তবে বাধ্যতামূলক নয়। বেতন: $1,600 - $3,000 SGD monthly। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বেতন মাসে SGD 1,600–3,000; আবেদনের শেষ তারিখ উল্লেখ নেই। All nationalities are welcomed (subject to available quota) — কোটা/ওয়ার্ক পাস লিখিতভাবে নিশ্চিত করুন। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Palapa Singapore is hiring Kitchen Crew in Singapore, singapore. Help with daily food preparation, follow SOPs and keep the kitchen clean. Education: Not stated in listing. Experience: Prior F&B experience is preferred, but not required. Language: not stated. Salary: $1,600 - $3,000 SGD monthly. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Good Shift — Kitchen Crew, Palapa Singapore, Singapore"
+    url: "https://www.goodshift.sg/jobs/kitchen-crew-9e6ac22b"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

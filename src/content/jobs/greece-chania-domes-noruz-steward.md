@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Steward - Domes Noruz Chania"
+  en: "Steward - Domes Noruz Chania"
+originalTitle: "Steward - Domes Noruz Chania"
+occupation:
+  bn: "Steward - Domes Noruz Chania"
+  en: "Steward - Domes Noruz Chania"
+sector: "hotel-restaurant"
+region: "europe"
+country: "greece"
+city:
+  bn: "Chania"
+  en: "Chania"
+jobType: "full-time"
+employerName: "Domes Resorts & Reserves"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উচ্চমাধ্যমিক বা সমমান থাকলে ভালো"
+  en: "High school diploma or equivalent desirable"
+experience:
+  bn: "আগের একই কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়"
+  en: "Previous similar experience desirable, not required"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতন ইন্টারভিউয়ের আগে জানানো হবে বলা আছে; আবেদনের শেষ তারিখ ও ভিসা সহায়তার কথা বিজ্ঞপ্তিতে নেই। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://apply.workable.com/domes-resorts/j/A6A78656AD"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "greece-এর Chania-তে Domes Resorts & Reserves Steward - Domes Noruz Chania নিচ্ছে। থালা-বাসন ও রান্নাঘরের সরঞ্জাম ধোয়া, রান্নাঘর পরিষ্কার রাখা এবং রাঁধুনিদের প্রস্তুতিতে সাহায্য করা। শিক্ষা: উচ্চমাধ্যমিক বা সমমান থাকলে ভালো। অভিজ্ঞতা: আগের একই কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বেতন ইন্টারভিউয়ের আগে জানানো হবে বলা আছে; আবেদনের শেষ তারিখ ও ভিসা সহায়তার কথা বিজ্ঞপ্তিতে নেই। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Domes Resorts & Reserves is hiring Steward - Domes Noruz Chania in Chania, greece. Wash dishes and kitchen equipment, keep kitchen areas clean and help cooks with basic preparation. Education: High school diploma or equivalent desirable. Experience: Previous similar experience desirable, not required. Language: en basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Domes Resorts Workable — Steward - Domes Noruz Chania, Domes Resorts & Reserves, Chania"
+    url: "https://apply.workable.com/domes-resorts/j/A6A78656AD"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
