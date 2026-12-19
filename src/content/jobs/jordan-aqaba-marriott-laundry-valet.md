@@ -32,14 +32,15 @@ languages:
   - code: "en"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "Sponsorship/work-permit support is not stated in the source."
 bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — বিজ্ঞপ্তিতে নিজের work rights/residency লাগবে বা sponsorship নেই বলা আছে; শুধু ওই দেশে থাকার/কাজের অধিকার থাকলেই আবেদন করুন, মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply directly from Bangladesh — the listing requires your own work rights/residency or states no sponsorship; apply only if you already have the right to live/work there, verify at the original source. Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job."
 sourceKind: "aggregator"
 applicationUrl: "https://www.drjobpro.com/jordan/jobs/laundry-valet-aqaba-marriott-hotels-resorts-MXJMGP053PNU6A1"
 applicationDestinationType: "verified-third-party"
@@ -50,8 +51,8 @@ applicationNote:
 deadline: 2027-03-11
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "jordan-এর Aqaba-তে Marriott Hotels & Resorts, Aqaba Laundry Valet নিচ্ছে। অতিথিদের স্বাগত জানানো, জিনিস নামাতে সাহায্য করা, লন্ড্রি ও পোশাক রুমে পৌঁছে দেওয়া এবং ভ্যালে টিকিট ঠিকমতো পূরণ করা। শিক্ষা: উচ্চমাধ্যমিক বা সমমানের সনদ। অভিজ্ঞতা: সংশ্লিষ্ট কাজে কমপক্ষে ১ বছরের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-03-11। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Marriott Hotels & Resorts, Aqaba is hiring Laundry Valet in Aqaba, jordan. Greet guests on arrival, help unload their items, deliver laundry and clothing to guestrooms and complete valet tickets properly. Education: High school diploma or G.E.D. equivalent. Experience: At least 1 year of related work experience. Language: en basic. Salary: not stated. Application deadline: 2027-03-11. Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — বিজ্ঞপ্তিতে নিজের work rights/residency লাগবে বা sponsorship নেই বলা আছে; শুধু ওই দেশে থাকার/কাজের অধিকার থাকলেই আবেদন করুন, মূল সোর্সে যাচাই করুন। jordan-এর Aqaba-তে Marriott Hotels & Resorts, Aqaba Laundry Valet নিচ্ছে। অতিথিদের স্বাগত জানানো, জিনিস নামাতে সাহায্য করা, লন্ড্রি ও পোশাক রুমে পৌঁছে দেওয়া এবং ভ্যালে টিকিট ঠিকমতো পূরণ করা। শিক্ষা: উচ্চমাধ্যমিক বা সমমানের সনদ। অভিজ্ঞতা: সংশ্লিষ্ট কাজে কমপক্ষে ১ বছরের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-03-11। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply directly from Bangladesh — the listing requires your own work rights/residency or states no sponsorship; apply only if you already have the right to live/work there, verify at the original source. Marriott Hotels & Resorts, Aqaba is hiring Laundry Valet in Aqaba, jordan. Greet guests on arrival, help unload their items, deliver laundry and clothing to guestrooms and complete valet tickets properly. Education: High school diploma or G.E.D. equivalent. Experience: At least 1 year of related work experience. Language: en basic. Salary: not stated. Application deadline: 2027-03-11. Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Dr. Job (Marriott listing) — Laundry Valet, Marriott Hotels & Resorts, Aqaba, Aqaba"
     url: "https://www.drjobpro.com/jordan/jobs/laundry-valet-aqaba-marriott-hotels-resorts-MXJMGP053PNU6A1"
