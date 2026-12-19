@@ -290,7 +290,8 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
   }
   .jl-results { font-size: 17.3px; font-weight: 700; color: #123a5c; }
 
-  .jl-grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 8px 16px 0; }
+  .jl-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 8px 16px 0; }
+  @media (min-width: 640px) { .jl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .jl-empty {
     margin: 12px 16px;
     padding: 26px 18px;
@@ -342,7 +343,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
   }
   @media (min-width: 1024px) {
     .jl-head { padding: 20px 28px 12px; }
-    .jl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 28px; }
+    .jl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 28px; }
     .active-filters, .results-bar { padding-inline: 28px; }
     .jl-alert, .jl-empty { margin-inline: 28px; }
   }
