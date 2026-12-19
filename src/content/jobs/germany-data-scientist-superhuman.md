@@ -41,8 +41,8 @@ visaSupport: "employer-assisted"
 visaEvidence: "Arbeitnow listing flagged visa_sponsorship=true"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। গুরুত্বপূর্ণ: Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow. দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। গুরুত্বপূর্ণ: Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow. দালাল/agent-কে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. IMPORTANT: Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow."
 sourceKind: "recognized-platform"
 applicationUrl: "https://www.arbeitnow.com/jobs/companies/superhuman/data-scientist-berlin-499393"
 applicationDestinationType: "verified-third-party"
@@ -55,8 +55,8 @@ deadlineNote:
   bn: "Feed-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline stated in feed."
 summary:
-  bn: "Hub - Berlin-তে Superhuman-এ Data Scientist পদে নিয়োগ। Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow. FIWFH একটি free তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source দিয়ে আবেদন করুন, কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন।"
-  en: "Superhuman is hiring: Data Scientist in Hub - Berlin. Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow. FIWFH is a free information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone. Whether men/women can apply is not stated in the listing; check the original source before applying."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। Hub - Berlin-তে Superhuman-এ Data Scientist পদে নিয়োগ। Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow. FIWFH একটি free তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source দিয়ে আবেদন করুন, কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. Superhuman is hiring: Data Scientist in Hub - Berlin. Listing flagged as offering visa sponsorship; confirm sponsorship + German language needs with employer. Source: Arbeitnow. FIWFH is a free information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone. Whether men/women can apply is not stated in the listing; check the original source before applying."
 sources:
   - title: "Arbeitnow (visa sponsorship filter)"
     url: "https://www.arbeitnow.com/jobs/companies/superhuman/data-scientist-berlin-499393"

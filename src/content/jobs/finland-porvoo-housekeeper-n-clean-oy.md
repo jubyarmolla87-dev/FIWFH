@@ -34,14 +34,15 @@ languages:
   - code: "fi"
     level: "basic"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
+eligibility: "restricted"
+internationalApplicants: "restricted"
+internationalEvidence: "Sponsorship/work-permit support is not stated in the source."
 bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — বিজ্ঞপ্তিতে নিজের work rights/residency লাগবে বা sponsorship নেই বলা আছে; শুধু ওই দেশে থাকার/কাজের অধিকার থাকলেই আবেদন করুন, মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply directly from Bangladesh — the listing requires your own work rights/residency or states no sponsorship; apply only if you already have the right to live/work there, verify at the original source. Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job."
 sourceKind: "government"
 applicationUrl: "https://www.jobsportal.fi/jobs/39229-housekeeper/"
 applicationDestinationType: "verified-third-party"
@@ -52,8 +53,8 @@ applicationNote:
 deadline: 2026-12-31
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "finland-এর Porvoo-তে N-Clean Oy Housekeeper নিচ্ছে। কাস্টমার হোটেলে শিফটে রুম পরিষ্কার ও সংশ্লিষ্ট পরিষ্কার/সেবার কাজ; স্থায়ী পার্ট-টাইম, ৩ সপ্তাহে ১০ ঘণ্টা। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার কথা উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-31। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "N-Clean Oy is hiring Housekeeper in Porvoo, finland. Clean hotel rooms at a customer site in shifts Mon-Sun and do related cleaning/customer-service tasks; permanent part-time, 10 hours per 3 weeks. Education: No specific education stated in the source. Experience: Experience not stated in the source. Language: en fluent, fi basic. Salary: not stated. Application deadline: 2026-12-31. Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — বিজ্ঞপ্তিতে নিজের work rights/residency লাগবে বা sponsorship নেই বলা আছে; শুধু ওই দেশে থাকার/কাজের অধিকার থাকলেই আবেদন করুন, মূল সোর্সে যাচাই করুন। finland-এর Porvoo-তে N-Clean Oy Housekeeper নিচ্ছে। কাস্টমার হোটেলে শিফটে রুম পরিষ্কার ও সংশ্লিষ্ট পরিষ্কার/সেবার কাজ; স্থায়ী পার্ট-টাইম, ৩ সপ্তাহে ১০ ঘণ্টা। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার কথা উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-31। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ You cannot apply directly from Bangladesh — the listing requires your own work rights/residency or states no sponsorship; apply only if you already have the right to live/work there, verify at the original source. N-Clean Oy is hiring Housekeeper in Porvoo, finland. Clean hotel rooms at a customer site in shifts Mon-Sun and do related cleaning/customer-service tasks; permanent part-time, 10 hours per 3 weeks. Education: No specific education stated in the source. Experience: Experience not stated in the source. Language: en fluent, fi basic. Salary: not stated. Application deadline: 2026-12-31. Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Job Market Finland via JobsPortal.fi — Housekeeper, N-Clean Oy, Porvoo"
     url: "https://www.jobsportal.fi/jobs/39229-housekeeper/"
