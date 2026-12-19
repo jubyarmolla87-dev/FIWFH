@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Steward"
+  en: "Steward"
+originalTitle: "Steward"
+occupation:
+  bn: "Steward"
+  en: "Steward"
+sector: "hospitality"
+region: "asia"
+country: "cambodia"
+city:
+  bn: "Phnom Penh"
+  en: "Phnom Penh"
+jobType: "full-time"
+vacancies: 1
+employerName: "Dara Airport City Hotel & Spa & Dara Club Hotel"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "ডিপ্লোমা (কমপক্ষে)"
+  en: "Diploma (minimum)"
+experience:
+  bn: "Entry level; ইতিবাচক মনোভাব ও শেখার আগ্রহ"
+  en: "Entry level; positive attitude, willingness to learn"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ডিপ্লোমা চাওয়া হয়েছে; visa/work permit সহায়তা নেই। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.jobnet.com.kh/zh/job/steward-dara-airport-city-hotel-and-spa-and-dara-club-hotel/7243"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "cambodia-এর Phnom Penh-তে Dara Airport City Hotel & Spa & Dara Club Hotel Steward নিচ্ছে। রান্নাঘর/dishwashing/service area পরিষ্কার-জীবাণুমুক্ত, বাসন ধোয়া, chef-দের হালকা prep-এ সাহায্য, বর্জ্য ফেলা। শিক্ষা: ডিপ্লোমা (কমপক্ষে)। অভিজ্ঞতা: Entry level; ইতিবাচক মনোভাব ও শেখার আগ্রহ। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ডিপ্লোমা চাওয়া হয়েছে; visa/work permit সহায়তা নেই। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Dara Airport City Hotel & Spa & Dara Club Hotel is hiring Steward in Phnom Penh, cambodia. Clean/sanitise kitchen/dishwashing/service areas, wash dishes, support chefs, dispose waste. Education: Diploma (minimum). Experience: Entry level; positive attitude, willingness to learn. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "JobNet Cambodia — Steward, Dara Airport City Hotel & Spa & Dara Club Hotel, Phnom Penh"
+    url: "https://www.jobnet.com.kh/zh/job/steward-dara-airport-city-hotel-and-spa-and-dara-club-hotel/7243"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

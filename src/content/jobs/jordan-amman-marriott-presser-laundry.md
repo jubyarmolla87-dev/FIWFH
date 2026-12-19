@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Presser - Laundry"
+  en: "Presser - Laundry"
+originalTitle: "Presser - Laundry"
+occupation:
+  bn: "Presser - Laundry"
+  en: "Presser - Laundry"
+sector: "hospitality"
+region: "middle-east"
+country: "jordan"
+city:
+  bn: "Amman"
+  en: "Amman"
+jobType: "full-time"
+employerName: "Marriott Hotels & Resorts, Amman"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উচ্চমাধ্যমিক বা সমমানের সার্টিফিকেট লাগবে না"
+  en: "No high school diploma or GED equivalent required"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+  en: "No related work experience required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job."
+sourceKind: "aggregator"
+applicationUrl: "https://jobera.com/job/marriott-hotels-resorts-presser-laundry-b25bdd36/"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "jordan-এর Amman-তে Marriott Hotels & Resorts, Amman Presser - Laundry নিচ্ছে। ময়লা লন্ড্রি আলাদা করা, ওয়াশিং, ড্রাই-ক্লিনিং ও ড্রায়ার মেশিন চালানো, দাগের চিকিৎসা করা ও হিসাব রাখা। শিক্ষা: উচ্চমাধ্যমিক বা সমমানের সার্টিফিকেট লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott Hotels & Resorts, Amman is hiring Presser - Laundry in Amman, jordan. Separate soiled laundry, operate washing, dry-cleaning and drying machines, treat stained items and keep laundry records. Education: No high school diploma or GED equivalent required. Experience: No related work experience required. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Sponsorship/work-permit support is not stated in the source. Confirm with the employer before applying; you will need your own valid work rights/visa route. Never pay any agent or dalal for this job. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Jobera (Marriott listing) — Presser - Laundry, Marriott Hotels & Resorts, Amman, Amman"
+    url: "https://jobera.com/job/marriott-hotels-resorts-presser-laundry-b25bdd36/"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

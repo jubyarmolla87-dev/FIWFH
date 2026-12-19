@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Room Attendants/Laundry Attendants"
+  en: "Room Attendants/Laundry Attendants"
+originalTitle: "Room Attendants/Laundry Attendants"
+occupation:
+  bn: "Room Attendants/Laundry Attendants"
+  en: "Room Attendants/Laundry Attendants"
+sector: "hospitality"
+region: "north-america"
+country: "jamaica"
+city:
+  bn: "Montego Bay"
+  en: "Montego Bay"
+jobType: "full-time"
+employerName: "Half Moon Resort"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "aggregator"
+applicationUrl: "https://builtin.com/job/room-attendants-laundry-attendants/12779080"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "jamaica-এর Montego Bay-তে Half Moon Resort Room Attendants/Laundry Attendants নিচ্ছে। প্রতিদিন ও প্রতিটি নির্ধারিত শিফটে দেওয়া অতিথি-রুম পরিষ্কার ও লন্ড্রির কাজ শেষ করা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Half Moon Resort is hiring Room Attendants/Laundry Attendants in Montego Bay, jamaica. Complete assigned guest-room cleaning and laundry duties each day and during every scheduled shift. Education: Not stated in the listing.. Experience: Not stated in the listing.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Built In — Room Attendants/Laundry Attendants, Half Moon Resort, Montego Bay"
+    url: "https://builtin.com/job/room-attendants-laundry-attendants/12779080"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

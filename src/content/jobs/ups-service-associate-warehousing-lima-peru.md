@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Service Associate I, Warehousing"
+  en: "Service Associate I, Warehousing"
+originalTitle: "Service Associate I, Warehousing"
+occupation:
+  bn: "Service Associate I, Warehousing"
+  en: "Service Associate I, Warehousing"
+sector: "other"
+region: "latin-america"
+country: "peru"
+city:
+  bn: "Lima"
+  en: "Lima"
+jobType: "contract"
+employerName: "UPS"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "আগের প্রাসঙ্গিক প্রশিক্ষণ বা কাজের অভিজ্ঞতা খুব কম লাগবে বা লাগবে না।"
+  en: "Requires little or no prior relevant training or work experience."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/service-associate-i-warehousing-at-ups-4496274844"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "peru-এর Lima-তে UPS Service Associate I, Warehousing নিচ্ছে। ঘনিষ্ঠ তত্ত্বাবধানে বিস্তারিত পদ্ধতি ও নির্দেশনা মেনে গুদামের হাতে-করা কাজ করা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: আগের প্রাসঙ্গিক প্রশিক্ষণ বা কাজের অভিজ্ঞতা খুব কম লাগবে বা লাগবে না।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "UPS is hiring Service Associate I, Warehousing in Lima, peru. Carry out manual warehouse work following detailed methods and tasks, working under close supervision. Education: Not stated in the listing.. Experience: Requires little or no prior relevant training or work experience.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "LinkedIn — Service Associate I, Warehousing, UPS, Lima"
+    url: "https://www.linkedin.com/jobs/view/service-associate-i-warehousing-at-ups-4496274844"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Seasonal Steward"
+  en: "Seasonal Steward"
+originalTitle: "Seasonal Steward"
+occupation:
+  bn: "Seasonal Steward"
+  en: "Seasonal Steward"
+sector: "hospitality"
+region: "middle-east"
+country: "jordan"
+city:
+  bn: "Amman"
+  en: "Amman"
+jobType: "seasonal"
+employerName: "Marriott International (Sheraton Amman)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক সার্টিফিকেট লাগবে না"
+  en: "No high school diploma or G.E.D. equivalent"
+experience:
+  bn: "সংশ্লিষ্ট অভিজ্ঞতা লাগবে না"
+  en: "No related work experience"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। Nationality: Any Nationality লেখা আছে; বেতন/ভিসা সাপোর্ট বলা নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/jordan/jobs/seasonal-steward-660697"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "jordan-এর Amman-তে Marriott International (Sheraton Amman) Seasonal Steward নিচ্ছে। কিচেন, খাবারের জায়গা ও লন্ড্রিতে পরিষ্কার-পরিচ্ছন্নতার কাজে সাহায্য করতে হবে। শিক্ষা: মাধ্যমিক সার্টিফিকেট লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। Nationality: Any Nationality লেখা আছে; বেতন/ভিসা সাপোর্ট বলা নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott International (Sheraton Amman) is hiring Seasonal Steward in Amman, jordan. Support cleaning across kitchen, food and beverage and laundry areas. Education: No high school diploma or G.E.D. equivalent. Experience: No related work experience. Language: not stated. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GulfTalent — Seasonal Steward, Marriott International (Sheraton Amman), Amman"
+    url: "https://www.gulftalent.com/jordan/jobs/seasonal-steward-660697"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

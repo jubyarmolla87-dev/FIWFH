@@ -1,0 +1,64 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Retail Executive - Lautoka"
+  en: "Retail Executive - Lautoka"
+originalTitle: "Retail Executive - Lautoka"
+occupation:
+  bn: "Retail Executive - Lautoka"
+  en: "Retail Executive - Lautoka"
+sector: "other"
+region: "oceania"
+country: "fiji"
+city:
+  bn: "Lautoka"
+  en: "Lautoka"
+jobType: "full-time"
+employerName: "Digicel Pacific"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "Year 13 বা সমমানের পাস"
+  en: "A pass in Year 13 or equivalent"
+experience:
+  bn: "একই ধরনের কাজে এক বছরের অভিজ্ঞতা"
+  en: "One-year working experience in a similar role"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "মেয়ে/ছেলে আবেদন: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। জাতীয়তা, বেতন ও visa/work permit support উল্লেখ নেই — আবেদনের আগে employer-এর কাছে যাচাই করুন। আবেদনের শেষ তারিখ 2026-12-26। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://careers.digicelpacific.com/job/Lautoka-Retail-Executive-Lautoka/1371507766/"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2026-12-26
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "fiji-এর Lautoka-তে Digicel Pacific Retail Executive - Lautoka নিচ্ছে। Digicel store-এ customer-কে সাহায্য করা, পণ্য সম্পর্কে তথ্য দেওয়া, payment নেওয়া ও stock ঠিক রাখতে হবে। শিক্ষা: Year 13 বা সমমানের পাস। অভিজ্ঞতা: একই ধরনের কাজে এক বছরের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-26। মেয়ে/ছেলে আবেদন: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। জাতীয়তা, বেতন ও visa/work permit support উল্লেখ নেই — আবেদনের আগে employer-এর কাছে যাচাই করুন। আবেদনের শেষ তারিখ 2026-12-26। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Digicel Pacific is hiring Retail Executive - Lautoka in Lautoka, fiji. Help customers in a Digicel store, explain products and offers, take payments and keep stock secure. Education: A pass in Year 13 or equivalent. Experience: One-year working experience in a similar role. Language: not stated. Salary: not stated. Application deadline: 2026-12-26. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Digicel Pacific Careers — Retail Executive - Lautoka, Digicel Pacific, Lautoka"
+    url: "https://careers.digicelpacific.com/job/Lautoka-Retail-Executive-Lautoka/1371507766/"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

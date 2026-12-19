@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Housekeeping Attendant (Airport Lounge)"
+  en: "Housekeeping Attendant (Airport Lounge)"
+originalTitle: "Housekeeping Attendant (Airport Lounge)"
+occupation:
+  bn: "Housekeeping Attendant (Airport Lounge)"
+  en: "Housekeeping Attendant (Airport Lounge)"
+sector: "other"
+region: "asia"
+country: "singapore"
+city:
+  bn: "Singapore"
+  en: "Singapore"
+jobType: "full-time"
+employerName: "Accor (Changi Airport lounge)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "অভিজ্ঞতা উল্লেখ নেই; শারীরিক সক্ষমতা লাগবে"
+  en: "Experience not stated; physical stamina required"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit support is not stated in the listing; confirm sponsorship with the employer before applying. Shift work including weekends/public holidays; Singapore work-pass eligibility not stated."
+sourceKind: "aggregator"
+applicationUrl: "https://www.dreamworkhq.com/job/7b83ad04-d238-436d-89e8-124de18c6f38"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "singapore-এর Singapore-তে Accor (Changi Airport lounge) Housekeeping Attendant (Airport Lounge) নিচ্ছে। লাউঞ্জের টয়লেট ও শাওয়ার স্যুট পরিষ্কার ও জীবাণুমুক্ত করা, ঘুমানোর জায়গায় বিছানা তৈরি, শাওয়ার স্যুট বণ্টন সামলানো, অ্যামেনিটি পূরণ ও অতিথিদের অনুরোধে সাড়া দেওয়া। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা উল্লেখ নেই; শারীরিক সক্ষমতা লাগবে। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Accor (Changi Airport lounge) is hiring Housekeeping Attendant (Airport Lounge) in Singapore, singapore. Clean and sanitise lounge toilets and shower suites, make beds in sleeping areas, manage shower-suite allocations, restock amenities and respond to guest requests. Education: Not stated in listing. Experience: Experience not stated; physical stamina required. Language: en basic. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit support is not stated in the listing; confirm sponsorship with the employer before applying. Shift work including weekends/public holidays; Singapore work-pass eligibility not stated. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Dreamwork (Accor listing) — Housekeeping Attendant (Airport Lounge), Accor (Changi Airport lounge), Singapore"
+    url: "https://www.dreamworkhq.com/job/7b83ad04-d238-436d-89e8-124de18c6f38"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

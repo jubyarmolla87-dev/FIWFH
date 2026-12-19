@@ -1,0 +1,65 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Steward"
+  en: "Steward"
+originalTitle: "Steward"
+occupation:
+  bn: "Steward"
+  en: "Steward"
+sector: "hotel-restaurant"
+region: "africa"
+country: "kenya"
+city:
+  bn: "Nairobi"
+  en: "Nairobi"
+jobType: "full-time"
+vacancies: 1
+employerName: "Quad. Bistro"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "KCSE বা সমমানের মৌলিক শিক্ষা; বৈধ ফুড হ্যান্ডলার মেডিকেল সার্টিফিকেট লাগবে"
+  en: "KCSE Certificate or equivalent basic education; valid Food Handler's Medical Certificate required"
+experience:
+  bn: "১২ মাসের অভিজ্ঞতা উল্লেখ আছে; স্টুয়ার্ড/ক্লিনার অভিজ্ঞতা থাকলে ভালো"
+  en: "12 months experience listed; steward/cleaner experience an added advantage"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বিজ্ঞপ্তিতে ছেলে/মেয়ে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Sponsorship/work-permit support is not stated in the listing - confirm with the employer before applying. Never pay anyone for a job offer or visa."
+sourceKind: "aggregator"
+applicationUrl: "https://www.greatkenyanjobs.com/jobs/job-detail/job-Steward-job-at-Quad.-Bistro-185992"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2026-12-30
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "kenya-এর Nairobi-তে Quad. Bistro Steward নিচ্ছে। বাসন, গ্লাস ও সরঞ্জাম ধুয়ে জীবাণুমুক্ত করে গোছানো; রান্নাঘরের মেঝে ও সারফেস পরিষ্কার, বর্জ্য ফেলা, স্টক ডেলিভারি গোছাতে সাহায্য। শিক্ষা: KCSE বা সমমানের মৌলিক শিক্ষা; বৈধ ফুড হ্যান্ডলার মেডিকেল সার্টিফিকেট লাগবে। অভিজ্ঞতা: ১২ মাসের অভিজ্ঞতা উল্লেখ আছে; স্টুয়ার্ড/ক্লিনার অভিজ্ঞতা থাকলে ভালো। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-30। বিজ্ঞপ্তিতে ছেলে/মেয়ে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Quad. Bistro is hiring Steward in Nairobi, kenya. Wash, sanitise and stack dishes, glassware and utensils; clean kitchen floors and surfaces, empty waste bins, help receive and organise stock deliveries. Education: KCSE Certificate or equivalent basic education; valid Food Handler's Medical Certificate required. Experience: 12 months experience listed; steward/cleaner experience an added advantage. Language: not stated. Salary: not stated. Application deadline: 2026-12-30. Sponsorship/work-permit support is not stated in the listing - confirm with the employer before applying. Never pay anyone for a job offer or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Great Kenyan Jobs — Steward, Quad. Bistro, Nairobi"
+    url: "https://www.greatkenyanjobs.com/jobs/job-detail/job-Steward-job-at-Quad.-Bistro-185992"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
