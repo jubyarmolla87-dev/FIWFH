@@ -266,3 +266,13 @@ export function isAllowedFacebookPageUrl(value: string | null): boolean {
 export function facebookPageUrlOrNull(): string | null {
   return isAllowedFacebookPageUrl(FACEBOOK_PAGE.url) ? FACEBOOK_PAGE.url : null;
 }
+
+/** Official social profiles (owner handles, added 2026-12-19). */
+export const SOCIAL_LINKS = [
+  { id:'facebook-group', emoji:'👥', url:'https://www.facebook.com/groups/1469056255387824', nameBn:'FIWFH Facebook গ্রুপ', nameEn:'FIWFH Facebook Group', descBn:'আলোচনা ও অভিজ্ঞতা শেয়ারের গ্রুপ। দালালের বিজ্ঞাপন ও টাকা চাওয়া নিষেধ।', descEn:'Discussion group. No agent ads, no asking for money.', labelBn:'Facebook গ্রুপে যোগ দিন', labelEn:'Join Facebook Group' },
+  { id:'youtube', emoji:'▶️', url:'https://www.youtube.com/@fiwfhjobs', nameBn:'YouTube — @fiwfhjobs', nameEn:'YouTube — @fiwfhjobs', descBn:'চাকরির খবর ও গাইডের ভিডিও।', descEn:'Job news and guide videos.', labelBn:'YouTube চ্যানেল খুলুন', labelEn:'Open YouTube channel' },
+  { id:'tiktok', emoji:'🎵', url:'https://www.tiktok.com/@fiwfhly', nameBn:'TikTok — @fiwfhly', nameEn:'TikTok — @fiwfhly', descBn:'ছোট ভিডিওতে চাকরির খবর ও সতর্কতা।', descEn:'Short videos with job news and warnings.', labelBn:'TikTok খুলুন', labelEn:'Open TikTok' },
+  { id:'instagram', emoji:'📸', url:'https://www.instagram.com/fiwfhly/', nameBn:'Instagram — @fiwfhly', nameEn:'Instagram — @fiwfhly', descBn:'Reels ও পোস্টারে চাকরির খবর।', descEn:'Job news in Reels and posters.', labelBn:'Instagram খুলুন', labelEn:'Open Instagram' },
+  { id:'threads', emoji:'🧵', url:'https://www.threads.net/@fiwfhly', nameBn:'Threads — @fiwfhly', nameEn:'Threads — @fiwfhly', descBn:'ছোট আপডেট ও আলোচনা।', descEn:'Short updates and discussion.', labelBn:'Threads খুলুন', labelEn:'Open Threads' },
+  { id:'pinterest', emoji:'📌', url:'https://www.pinterest.com/fiwfhly/', nameBn:'Pinterest — @fiwfhly', nameEn:'Pinterest — @fiwfhly', descBn:'চাকরির পোস্টার ও গাইডের Pin।', descEn:'Job posters and guide Pins.', labelBn:'Pinterest খুলুন', labelEn:'Open Pinterest' },
+] as const;

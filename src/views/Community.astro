@@ -13,7 +13,7 @@ import type { Lang } from '../data/site';
 import { SITE } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
-import { COMMUNITY_CHANNELS, communityJoinUrl, FACEBOOK_PAGE, facebookPageUrlOrNull } from '../data/community';
+import { COMMUNITY_CHANNELS, communityJoinUrl, FACEBOOK_PAGE, facebookPageUrlOrNull, SOCIAL_LINKS } from '../data/community';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -183,6 +183,17 @@ const rules = [
             </a>
           </article>
         )}
+        {SOCIAL_LINKS.map((s) => (
+          <article class="panel" aria-labelledby={`channel-${s.id}`}>
+            <div class="section-head" style="margin-bottom:10px">
+              <div class="channel-title"><span class="channel-icon" aria-hidden="true">{s.emoji}</span>
+              <h2 id={`channel-${s.id}`} style="font-size:1.1rem;margin:0">{L(s.nameBn, s.nameEn)}</h2></div>
+              <span class="badge badge-a">{L('চালু','Open')}</span>
+            </div>
+            <p>{L(s.descBn, s.descEn)}</p>
+            <a class="btn btn-primary" href={s.url} rel="noopener noreferrer nofollow" target="_blank">{L(s.labelBn, s.labelEn)}</a>
+          </article>
+        ))}
       </div>
     </section>
 
