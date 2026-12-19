@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+originalTitle: "Housekeeping Attendant"
+occupation:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Dubai"
+  en: "Dubai"
+jobType: "full-time"
+employerName: "Avani Palm View Dubai Hotel & Suites"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "Not stated in posting"
+  en: "Not stated in posting"
+experience:
+  bn: "Not stated in posting (entry level)"
+  en: "Not stated in posting (entry level)"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ নিয়োগকর্তার বিজ্ঞপ্তি থেকে অনলাইনে আবেদন করতে হবে (LinkedIn অ্যাকাউন্ট লাগতে পারে)। বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে লেখা নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ নিয়োগকর্তার বিজ্ঞপ্তি থেকে অনলাইনে আবেদন করতে হবে (LinkedIn অ্যাকাউন্ট লাগতে পারে)। বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে লেখা নেই।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/housekeeping-attendant-at-avani-hotels-and-resorts-4502365330"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "No application deadline stated in the posting."
+summary:
+  bn: "uae-এর Dubai-তে Avani Palm View Dubai Hotel & Suites Housekeeping Attendant নিচ্ছে। কাজ: Clean and prepare guest rooms, bathrooms and corridors; make beds, change linen, replenish amenities, report maintenance issues and handle lost-and-found items. শিক্ষা: Not stated in posting। অভিজ্ঞতা: Not stated in posting (entry level)। ভাষা: Not stated in posting। বেতন: Not stated in posting। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ নিয়োগকর্তার বিজ্ঞপ্তি থেকে অনলাইনে আবেদন করতে হবে (LinkedIn অ্যাকাউন্ট লাগতে পারে)। বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে লেখা নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Avani Palm View Dubai Hotel & Suites is hiring Housekeeping Attendant in Dubai, uae. Duties: Clean and prepare guest rooms, bathrooms and corridors; make beds, change linen, replenish amenities, report maintenance issues and handle lost-and-found items. Education: Not stated in posting. Experience: Not stated in posting (entry level). Language: Not stated in posting. Salary: Not stated in posting. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ নিয়োগকর্তার বিজ্ঞপ্তি থেকে অনলাইনে আবেদন করতে হবে (LinkedIn অ্যাকাউন্ট লাগতে পারে)। বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে লেখা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Avani Palm View Dubai Hotel & Suites — Housekeeping Attendant, Dubai"
+    url: "https://www.linkedin.com/jobs/view/housekeeping-attendant-at-avani-hotels-and-resorts-4502365330"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
