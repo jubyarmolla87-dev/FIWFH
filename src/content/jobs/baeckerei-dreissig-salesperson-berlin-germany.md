@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Salesperson (Verkäufer/-in) (m/w/d)"
+  en: "Salesperson (Verkäufer/-in) (m/w/d)"
+originalTitle: "Salesperson (Verkäufer/-in) (m/w/d)"
+occupation:
+  bn: "Salesperson (Verkäufer/-in) (m/w/d)"
+  en: "Salesperson (Verkäufer/-in) (m/w/d)"
+sector: "other"
+region: "europe"
+country: "germany"
+city:
+  bn: "Berlin"
+  en: "Berlin"
+jobType: "full-time"
+employerName: "Bäckerei Dreißig GmbH & Co. KG"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "অভিজ্ঞতা থাকলেও চলবে, না থাকলেও চলবে।"
+  en: "With or without experience."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে উভয়েই আবেদন করতে পারবে বলে বিজ্ঞপ্তিতে উল্লেখ আছে। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "government"
+applicationUrl: "https://www.make-it-in-germany.com/en/working-in-germany/job-listings/job/job-19480-k61686.1427-S"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "germany-এর Berlin-তে Bäckerei Dreißig GmbH & Co. KG Salesperson (Verkäufer/-in) (m/w/d) নিচ্ছে। বেকারির পণ্য বিক্রি, ক্রেতাদের পরামর্শ দেওয়া, তাজা স্ন্যাকস তৈরি, ক্যাশ রেজিস্টার ও দোকানের ওভেন চালানো (শেখানো হবে); সপ্তাহান্ত/ছুটির দিনসহ শিফটের কাজ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: অভিজ্ঞতা থাকলেও চলবে, না থাকলেও চলবে।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে উভয়েই আবেদন করতে পারবে বলে বিজ্ঞপ্তিতে উল্লেখ আছে। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Bäckerei Dreißig GmbH & Co. KG is hiring Salesperson (Verkäufer/-in) (m/w/d) in Berlin, germany. Sell bakery goods, advise customers, prepare fresh snacks, operate the till and in-store oven (training provided); shift work including weekends/holidays. Education: Not stated in the listing.. Experience: With or without experience.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Make it in Germany (Federal Government portal) — Salesperson (Verkäufer/-in) (m/w/d), Bäckerei Dreißig GmbH & Co. KG, Berlin"
+    url: "https://www.make-it-in-germany.com/en/working-in-germany/job-listings/job/job-19480-k61686.1427-S"
+    type: "government"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

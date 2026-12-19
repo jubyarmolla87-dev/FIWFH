@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Electronics Assembler"
+  en: "Electronics Assembler"
+originalTitle: "Electronics Assembler"
+occupation:
+  bn: "Electronics Assembler"
+  en: "Electronics Assembler"
+sector: "manufacturing"
+region: "europe"
+country: "estonia"
+city:
+  bn: "Harjumaa"
+  en: "Harjumaa"
+jobType: "full-time"
+employerName: "Hansavest"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষাগত যোগ্যতা উল্লেখ নেই; সাধারণ কম্পিউটার জানা লাগবে।"
+  en: "Not stated; basic computer skills expected."
+experience:
+  bn: "ইলেকট্রনিক্সে আগের অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে।"
+  en: "No previous electronics experience required; training provided."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "We will help you arrange a work permit and visa."
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Contract directly with Hansavest; accommodation EUR 180/month. Confirm salary and permit steps in writing. Visa evidence: \"We will help you arrange a work permit and visa.\""
+sourceKind: "employer"
+applicationUrl: "https://jobs.hansavest.com/en/?p=989"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "estonia-এর Harjumaa-তে Hansavest Electronics Assembler নিচ্ছে। নির্দেশনা মেনে প্রোডাকশন লাইনে ইলেকট্রনিক যন্ত্র জোড়া লাগানো ও বসানো, তিন শিফটে কাজ। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই; সাধারণ কম্পিউটার জানা লাগবে।। অভিজ্ঞতা: ইলেকট্রনিক্সে আগের অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hansavest is hiring Electronics Assembler in Harjumaa, estonia. Assemble and install electronic devices on a production line following instructions, three-shift work. Education: Not stated; basic computer skills expected.. Experience: No previous electronics experience required; training provided.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Contract directly with Hansavest; accommodation EUR 180/month. Confirm salary and permit steps in writing. Visa evidence: \"We will help you arrange a work permit and visa.\" FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hansavest Jobs — Electronics Assembler, Hansavest, Harjumaa"
+    url: "https://jobs.hansavest.com/en/?p=989"
+    type: "employer"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

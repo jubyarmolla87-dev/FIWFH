@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Weekend Houseperson"
+  en: "Weekend Houseperson"
+originalTitle: "Weekend Houseperson"
+occupation:
+  bn: "Weekend Houseperson"
+  en: "Weekend Houseperson"
+sector: "hospitality"
+region: "oceania"
+country: "new-zealand"
+city:
+  bn: "Christchurch"
+  en: "Christchurch"
+jobType: "contract"
+employerName: "Hind Management"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো, তবে বাধ্যতামূলক নয়।"
+  en: "Prior housekeeping experience preferred but not essential."
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/weekend-houseperson-at-hind-management-4496561868"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "new-zealand-এর Christchurch-তে Hind Management Weekend Houseperson নিচ্ছে। সাধারণ জায়গা, করিডর, লিফট, টয়লেট ও পেছনের কাজের জায়গা পরিষ্কার রাখা, লিনেন সংগ্রহ ও বিতরণ করা, রুম অ্যাটেনড্যান্টদের সাহায্য করা, জিনিসপত্র আবার রাখা এবং রক্ষণাবেক্ষণের প্রয়োজন জানানো। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো, তবে বাধ্যতামূলক নয়।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hind Management is hiring Weekend Houseperson in Christchurch, new-zealand. Keep public areas, corridors, lifts, restrooms and back-of-house areas clean, collect and distribute linen, assist room attendants, replenish supplies, and report maintenance needs. Education: Not stated in the listing.. Experience: Prior housekeeping experience preferred but not essential.. Language: en basic. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "LinkedIn — Weekend Houseperson, Hind Management, Christchurch"
+    url: "https://www.linkedin.com/jobs/view/weekend-houseperson-at-hind-management-4496561868"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

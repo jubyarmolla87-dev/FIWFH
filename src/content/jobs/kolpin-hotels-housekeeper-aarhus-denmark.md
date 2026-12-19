@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Housekeeper"
+  en: "Housekeeper"
+originalTitle: "Housekeeper"
+occupation:
+  bn: "Housekeeper"
+  en: "Housekeeper"
+sector: "hospitality"
+region: "europe"
+country: "denmark"
+city:
+  bn: "Aarhus"
+  en: "Aarhus"
+jobType: "part-time"
+employerName: "Kolpin Hotels (Roberta's Society)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "নির্দিষ্ট অভিজ্ঞতার শর্ত উল্লেখ নেই; খুঁটিনাটিতে মনোযোগী ও দায়িত্বশীল প্রার্থী চাওয়া হয়েছে।"
+  en: "No specific experience requirement stated; a motivated, responsible person with a strong eye for detail is sought."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit support is not stated in the listing; confirm the work-permit route with the employer before accepting. Never pay anyone for this job."
+sourceKind: "aggregator"
+applicationUrl: "https://www.landingvector.com/job/g/300644"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "denmark-এর Aarhus-তে Kolpin Hotels (Roberta's Society) Housekeeper নিচ্ছে। অতিথিদের রুম ও সাধারণ জায়গা হোটেলের মান অনুযায়ী পরিষ্কার রাখা এবং প্রয়োজনে নমনীয় শিফটে কাজ করা। সপ্তাহে ২ শিফট বা ০-ঘণ্টার চুক্তি। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই।। অভিজ্ঞতা: নির্দিষ্ট অভিজ্ঞতার শর্ত উল্লেখ নেই; খুঁটিনাটিতে মনোযোগী ও দায়িত্বশীল প্রার্থী চাওয়া হয়েছে।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Kolpin Hotels (Roberta's Society) is hiring Housekeeper in Aarhus, denmark. Clean and maintain guest rooms and public areas to hotel standards, work flexible shifts depending on operational needs, and collaborate with colleagues. 0-hour contract or 2 shifts a week (7.5 hours per shift). Education: Not stated in the listing.. Experience: No specific experience requirement stated; a motivated, responsible person with a strong eye for detail is sought.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit support is not stated in the listing; confirm the work-permit route with the employer before accepting. Never pay anyone for this job. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "LandingVector — Housekeeper, Kolpin Hotels (Roberta's Society), Aarhus"
+    url: "https://www.landingvector.com/job/g/300644"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

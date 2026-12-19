@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Dishwasher (Abwascher/in)"
+  en: "Dishwasher (Abwascher/in)"
+originalTitle: "Dishwasher (Abwascher/in)"
+occupation:
+  bn: "Dishwasher (Abwascher/in)"
+  en: "Dishwasher (Abwascher/in)"
+sector: "hotel-restaurant"
+region: "europe"
+country: "austria"
+city:
+  bn: "Kitzbühel"
+  en: "Kitzbühel"
+jobType: "full-time"
+employerName: "Alpenhotel Kitzbühel am Schwarzsee"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "সংশ্লিষ্ট কাজের ব্যবহারিক অভিজ্ঞতা লাগবে।"
+  en: "Relevant practical experience is required."
+languages:
+  - code: "de"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে দুজনেই আবেদন করতে পারবে (বিজ্ঞপ্তিতে উল্লেখ আছে)। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "government"
+applicationUrl: "https://jobs.ams.at/public/emps/jobs/34bd0f5a-de97-35f8-99e9-5086f1ac7680"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "austria-এর Kitzbühel-তে Alpenhotel Kitzbühel am Schwarzsee Dishwasher (Abwascher/in) নিচ্ছে। হোটেলের রান্নাঘরে থালাবাসন ও কাঁটা-চামচ ধোয়া এবং ময়লা ফেলা; ফ্রি খাবার ও থাকার ব্যবস্থা আছে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: সংশ্লিষ্ট কাজের ব্যবহারিক অভিজ্ঞতা লাগবে।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে দুজনেই আবেদন করতে পারবে (বিজ্ঞপ্তিতে উল্লেখ আছে)। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Alpenhotel Kitzbühel am Schwarzsee is hiring Dishwasher (Abwascher/in) in Kitzbühel, austria. Wash dishes and cutlery and dispose of waste in the hotel kitchen; free meals and accommodation offered. Education: Not stated in the listing.. Experience: Relevant practical experience is required.. Language: de conversational. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "AMS alle jobs — Dishwasher (Abwascher/in), Alpenhotel Kitzbühel am Schwarzsee, Kitzbühel"
+    url: "https://jobs.ams.at/public/emps/jobs/34bd0f5a-de97-35f8-99e9-5086f1ac7680"
+    type: "government"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Uniform Linen Room Attendant"
+  en: "Uniform Linen Room Attendant"
+originalTitle: "Uniform Linen Room Attendant"
+occupation:
+  bn: "Uniform Linen Room Attendant"
+  en: "Uniform Linen Room Attendant"
+sector: "hospitality"
+region: "asia"
+country: "singapore"
+city:
+  bn: "Singapore"
+  en: "Singapore"
+jobType: "full-time"
+employerName: "JW Marriott Singapore"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/uniform-linen-room-attendant-at-jw-marriott-4494129016"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "singapore-এর Singapore-তে JW Marriott Singapore Uniform Linen Room Attendant নিচ্ছে। হাউসকিপিংয়ের কাজ করা: অতিথিদের চাহিদা পৌঁছে দেওয়া, কার্টে জিনিস মজুত করা এবং রুম ও পাবলিক জায়গা পরিষ্কার করা; ৫০ পাউন্ড পর্যন্ত ওজন তুলতে হতে পারে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "JW Marriott Singapore is hiring Uniform Linen Room Attendant in Singapore, singapore. Carry out housekeeping duties including delivering guest requests, stocking carts, and cleaning rooms and public spaces; the role involves lifting up to 50 lbs. Education: Not stated in the listing.. Experience: Not stated in the listing.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "LinkedIn — Uniform Linen Room Attendant, JW Marriott Singapore, Singapore"
+    url: "https://www.linkedin.com/jobs/view/uniform-linen-room-attendant-at-jw-marriott-4494129016"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

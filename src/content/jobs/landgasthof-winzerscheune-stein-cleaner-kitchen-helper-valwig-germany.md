@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Cleaner / Kitchen Helper (m/w/d)"
+  en: "Cleaner / Kitchen Helper (m/w/d)"
+originalTitle: "Cleaner / Kitchen Helper (m/w/d)"
+occupation:
+  bn: "Cleaner / Kitchen Helper (m/w/d)"
+  en: "Cleaner / Kitchen Helper (m/w/d)"
+sector: "hospitality"
+region: "europe"
+country: "germany"
+city:
+  bn: "Valwig"
+  en: "Valwig"
+jobType: "full-time"
+employerName: "Landgasthof Winzerscheune Stein GbR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে দুজনেই আবেদন করতে পারবে (বিজ্ঞপ্তিতে উল্লেখ আছে)। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "government"
+applicationUrl: "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004117278-S"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "germany-এর Valwig-তে Landgasthof Winzerscheune Stein GbR Cleaner / Kitchen Helper (m/w/d) নিচ্ছে। সকালে হোটেলের রুম ও রেস্টুরেন্টের জায়গা পরিষ্কার করা; ফুল-টাইম হলে সন্ধ্যায় রান্নাঘরে সাহায্যের কাজও থাকতে পারে। কর্মীদের থাকার ব্যবস্থা হতে পারে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে দুজনেই আবেদন করতে পারবে (বিজ্ঞপ্তিতে উল্লেখ আছে)। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Landgasthof Winzerscheune Stein GbR is hiring Cleaner / Kitchen Helper (m/w/d) in Valwig, germany. Clean hotel rooms and restaurant areas in the morning; full-time role can combine with evening kitchen helper work. Staff accommodation can be provided. Education: Not stated in the listing.. Experience: Not stated in the listing.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Bundesagentur für Arbeit Jobsuche — Cleaner / Kitchen Helper (m/w/d), Landgasthof Winzerscheune Stein GbR, Valwig"
+    url: "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1004117278-S"
+    type: "government"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Commis 3"
+  en: "Commis 3"
+originalTitle: "Commis 3"
+occupation:
+  bn: "Commis 3"
+  en: "Commis 3"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Sharjah"
+  en: "Sharjah"
+jobType: "full-time"
+employerName: "DoubleTree by Hilton Sharjah Waterfront Hotel & Residences"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই; Hilton আনুষ্ঠানিক যোগ্যতার বদলে তাদের মূল্যবোধ উল্লেখ করেছে।"
+  en: "Not stated in the listing; Hilton lists its values, not formal qualifications."
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "employer"
+applicationUrl: "https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/job/231992"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-arab-emirates-এর Sharjah-তে DoubleTree by Hilton Sharjah Waterfront Hotel & Residences Commis 3 নিচ্ছে। রেসিপি ও মান অনুযায়ী মেনুর খাবার তৈরি করা, অতিথিদের অর্ডার সামলানো এবং রান্নাঘরের স্টেশন মজুত, পরিষ্কার ও স্বাস্থ্যসম্মত রাখা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই; Hilton আনুষ্ঠানিক যোগ্যতার বদলে তাদের মূল্যবোধ উল্লেখ করেছে।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "DoubleTree by Hilton Sharjah Waterfront Hotel & Residences is hiring Commis 3 in Sharjah, united-arab-emirates. Prepare menu items to recipe and quality standards, handle guest orders, and keep the kitchen station stocked, clean and sanitary. Education: Not stated in the listing.. Experience: Not stated in the listing; Hilton lists its values, not formal qualifications.. Language: not stated. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hilton Careers — Commis 3, DoubleTree by Hilton Sharjah Waterfront Hotel & Residences, Sharjah"
+    url: "https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/job/231992"
+    type: "employer"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

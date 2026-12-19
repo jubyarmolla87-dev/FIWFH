@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter/Waitress - All Day Dining"
+  en: "Waiter/Waitress - All Day Dining"
+originalTitle: "Waiter/Waitress - All Day Dining"
+occupation:
+  bn: "Waiter/Waitress - All Day Dining"
+  en: "Waiter/Waitress - All Day Dining"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Ras Al Khaimah"
+  en: "Ras Al Khaimah"
+jobType: "full-time"
+employerName: "Waldorf Astoria Ras Al Khaimah"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "Not stated in the listing."
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই; নগদ অর্থ ও POS সামলানোর দক্ষতা উল্লেখ আছে।"
+  en: "Not stated in the listing; cash handling and POS skills listed."
+languages:
+  - code: "en"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে উভয়েই আবেদন করতে পারবে বলে বিজ্ঞপ্তিতে উল্লেখ আছে। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa."
+sourceKind: "aggregator"
+applicationUrl: "https://classifiedjobs.ae/job/waldorf-astoria-rak-all-day-dining-waiter/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-arab-emirates-এর Ras Al Khaimah-তে Waldorf Astoria Ras Al Khaimah Waiter/Waitress - All Day Dining নিচ্ছে। সেবার সময় ক্যাপ্টেন বা প্রধান ওয়েটারকে সহায়তা করা, কাটলারি পালিশ ও প্রস্তুতি সাজানো এবং মসলা ও লিনেন পুনরায় মজুত করা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই; নগদ অর্থ ও POS সামলানোর দক্ষতা উল্লেখ আছে।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে উভয়েই আবেদন করতে পারবে বলে বিজ্ঞপ্তিতে উল্লেখ আছে। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Waldorf Astoria Ras Al Khaimah is hiring Waiter/Waitress - All Day Dining in Ras Al Khaimah, united-arab-emirates. Support the captain or head waiter during service, polish cutlery and set up mise en place, and refill condiments and linen. Education: Not stated in the listing.. Experience: Not stated in the listing; cash handling and POS skills listed.. Language: en conversational. Salary: not stated. No application deadline stated — apply soon. Visa/work-permit sponsorship is not stated in the listing; confirm sponsored work visa/permit in writing with the employer before accepting. Never pay anyone for a job or visa. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "ClassifiedJobs.ae — Waiter/Waitress - All Day Dining, Waldorf Astoria Ras Al Khaimah, Ras Al Khaimah"
+    url: "https://classifiedjobs.ae/job/waldorf-astoria-rak-all-day-dining-waiter/"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

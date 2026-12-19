@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Food and Beverage Service Crew"
+  en: "Food and Beverage Service Crew"
+originalTitle: "Food and Beverage Service Crew"
+occupation:
+  bn: "Food and Beverage Service Crew"
+  en: "Food and Beverage Service Crew"
+sector: "hotel-restaurant"
+region: "asia"
+country: "singapore"
+city:
+  bn: "Singapore"
+  en: "Singapore"
+jobType: "full-time"
+employerName: "Talent First Pte. Ltd."
+salaryMin: 2500
+salaryMax: 2800
+currency: "SGD"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "Not stated in the listing"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না"
+  en: "No experience required"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "Sponsorship/work-permit support is not stated; confirm the work-permit route with the employer before applying and never pay any fee to anyone."
+sourceKind: "recognized-platform"
+applicationUrl: "https://sg.jobstreet.com/job/96408343?type=standard&ref=search-standalone&origin=jobCard"
+salaryEvidence: "FULL TIME F&B SERVICE CREW NEEDED! $2500-$2800"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-19
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "singapore-এর Singapore-তে Talent First Pte. Ltd. Food and Beverage Service Crew নিচ্ছে। রেস্তোরাঁর ক্রেতাদের স্বাগত জানানো, খাবার-পানীয়ের অর্ডার নেওয়া, খাবার ও টেকঅ্যাওয়ে পরিবেশন এবং রেস্তোরাঁ পরিষ্কার ও স্বাস্থ্যসম্মত রাখতে হবে। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। বেতন: FULL TIME F&B SERVICE CREW NEEDED! $2500-$2800। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Talent First Pte. Ltd. is hiring Food and Beverage Service Crew in Singapore, singapore. Welcome restaurant customers, take food and drink orders, serve meals and takeaways, and keep the restaurant clean and hygienic while supporting daily operations. Education: Not stated in the listing. Experience: No experience required. Language: not stated. Salary: FULL TIME F&B SERVICE CREW NEEDED! $2500-$2800. No application deadline stated — apply soon. Sponsorship/work-permit support is not stated; confirm the work-permit route with the employer before applying and never pay any fee to anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "JobStreet Singapore — Food and Beverage Service Crew, Talent First Pte. Ltd., Singapore"
+    url: "https://sg.jobstreet.com/job/96408343?type=standard&ref=search-standalone&origin=jobCard"
+    type: "other"
+    accessedAt: 2026-12-19
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-19
+reviewDueAt: 2026-12-26
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
