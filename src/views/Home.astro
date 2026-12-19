@@ -32,7 +32,7 @@ const num = (n: number) => (lang === 'bn' ? toBnDigits(String(n)) : String(n));
 
 const { jobs } = await loadSite();
 const estimates = buildJobEstimates(jobs);
-const latest = jobs.slice(0, Math.min(2, HOME_LATEST_COUNT));
+const latest = jobs.slice(0, 12);
 const officialJobs = jobs.filter((j) => !j.data.demo);
 const jobCountryIds = [...new Set(officialJobs.map((j) => j.data.country))];
 const statCountries = COUNTRIES.filter((c) => jobCountryIds.includes(c.id)).slice(0, 3);
@@ -109,6 +109,11 @@ const features = [
 const countryCounts = new Map<string, number>();
 for (const j of officialJobs) countryCounts.set(j.data.country, (countryCounts.get(j.data.country) ?? 0) + 1);
 const popularCountries = COUNTRIES.filter((c) => countryCounts.has(c.id)).sort((a,b)=>(countryCounts.get(b.id)??0)-(countryCounts.get(a.id)??0)).slice(0,8);
+const sectorCounts = new Map<string, number>();
+for (const j of officialJobs) sectorCounts.set(j.data.sector, (sectorCounts.get(j.data.sector) ?? 0) + 1);
+const sectorLabels: Record<string,[string,string,string]> = {construction:['🏗️','নির্মাণ','Construction'],driving:['🚚','ড্রাইভার','Driving'],manufacturing:['🏭','ফ্যাক্টরি','Factory'],'factory-work':['📦','ফ্যাক্টরি','Factory'],healthcare:['🏥','স্বাস্থ্য','Healthcare'],nursing:['🩺','নার্স','Nursing'],caregiving:['🤝','যত্ন','Care'],hospitality:['🏨','হোটেল','Hotel'],'hotel-restaurant':['👨‍🍳','হোটেল/রেস্টুরেন্ট','Hotel/Restaurant'],agriculture:['🌾','কৃষি','Farm'],'domestic-work':['🏠','গৃহকর্ম','Domestic'],electrical:['⚡','ইলেকট্রিক','Electrical'],welding:['🔥','ওয়েল্ডিং','Welding'],plumbing:['🔧','প্লাম্বিং','Plumbing'],'it-technology':['💻','IT','IT']};
+const topSectors = [...sectorCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8);
+const tickerJobs = latest.slice(0,8);
 
 const GUIDE_SCENES: Record<string,string> = {
  scam:`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><circle cx="340" cy="20" r="70" fill="#ffffff22"/><circle cx="40" cy="140" r="55" fill="#00000018"/><path d="M70 25 L115 40 V80 C115 108 95 124 70 134 C45 124 25 108 25 80 V40 Z" fill="#fff"/><path d="M70 38 L102 49 V80 C102 100 88 112 70 120 C52 112 38 100 38 80 V49 Z" fill="#dc2626"/><text x="70" y="98" font-size="52" text-anchor="middle">⚠️</text><circle cx="205" cy="52" r="26" fill="#fde68a"/><path d="M165 132 C170 92 240 92 245 132 Z" fill="#1f2937"/><rect x="182" y="38" width="46" height="12" rx="6" fill="#111827"/><text x="205" y="62" font-size="26" text-anchor="middle">🕶️</text><rect x="278" y="58" width="86" height="58" rx="10" fill="#fff" transform="rotate(6 321 87)"/><text x="321" y="86" font-size="24" text-anchor="middle">💸</text><path d="M292 104 h58" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/><path d="M292 72 l58 44 M350 72 l-58 44" stroke="#dc2626" stroke-width="6" stroke-linecap="round" opacity=".75"/><text x="150" y="42" font-size="26">🚨</text><text x="330" y="42" font-size="24">✦</text></svg>`,
@@ -185,9 +190,9 @@ const faqs=[
             {statCountries.map((c) => <img src={flagSrc(c.code)} alt="" width="22" height="15" loading="lazy" decoding="async" />)}
           </span>
           <span class="ch-stats-text">
-            <strong>{num(officialJobs.length)}</strong> {L('টি চাকরি', 'jobs')}
+            <strong data-countup={officialJobs.length}>{num(officialJobs.length)}</strong> {L('টি চাকরি', 'jobs')}
             <span aria-hidden="true">·</span>
-            <strong>{num(jobCountryIds.length)}</strong> {L('টি দেশ', 'countries')}
+            <strong data-countup={jobCountryIds.length}>{num(jobCountryIds.length)}</strong> {L('টি দেশ', 'countries')}
           </span>
         </div>
       </div>
@@ -235,9 +240,11 @@ const faqs=[
   <section class="ch-latest" aria-labelledby="ch-latest-title">
     <h2 id="ch-latest-title" data-core="common.latestJobs">{L('নতুন চাকরি', 'New jobs')}</h2>
     {latest.length > 0 ? (
-      <div class="ch-latest-grid">
-        {latest.map((job) => <JobCard job={job} lang={lang} estimates={estimates} />)}
-      </div>
+      <>
+      <div class="ch-ticker" aria-label={L('সর্বশেষ চাকরির খবর','Latest job news')}><span class="ch-ticker-live">🔴 LIVE</span><div class="ch-ticker-track">{[...tickerJobs,...tickerJobs].map((job)=>(<a href={link(`jobs/${job.id}`)}>✨ {lang==='en'?job.data.title.en:job.data.title.bn} — {COUNTRIES.find(c=>c.id===job.data.country)?.[lang==='en'?'nameEn':'nameBn'] ?? job.data.country}</a>))}</div></div>
+      <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{[...latest,...latest].map((job) => <div class="ch-carousel-item"><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
+      <div class="ch-sector-row">{topSectors.map(([sec,count])=>(<a class="ch-sector-chip" href={`${link('jobs')}?sector=${sec}`}>{sectorLabels[sec]?.[0] ?? '💼'} {sectorLabels[sec]?.[lang==='en'?2:1] ?? sec} <strong>{num(count)}</strong></a>))}</div>
+      </>
     ) : (
       <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
     )}
@@ -293,6 +300,12 @@ const faqs=[
       <span>EURES</span>
     </span>
   </section>
+<button class="ch-feedback-btn" type="button" data-feedback-open>💬 {L('মতামত','Feedback')}</button>
+<div class="ch-feedback-panel" data-feedback-panel hidden><strong>{L('কী সমস্যা?','What is the problem?')}</strong>{[L('বাটন/লিংক কাজ করছে না','Button/link not working'),L('চাকরিটা ভুল/ভুয়া মনে হচ্ছে','Job looks wrong/fake'),L('পেজ ধীর','Page is slow'),L('অন্য মতামত','Other feedback')].map(x=>(<a href={`${link('feedback')}?q=${encodeURIComponent(x)}`}>{x}</a>))}<button type="button" data-feedback-close>✕</button></div>
+<script>
+document.querySelectorAll('[data-countup]').forEach(el=>{const end=+el.dataset.countup;let n=0;const step=Math.max(1,Math.ceil(end/40));const bn=document.documentElement.lang.startsWith('bn');const fmt=v=>bn?String(v).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(v);const iv=setInterval(()=>{n+=step;if(n>=end){n=end;clearInterval(iv)}el.textContent=fmt(n)},30)});
+const fb=document.querySelector('[data-feedback-panel]');document.querySelector('[data-feedback-open]')?.addEventListener('click',()=>fb.hidden=!fb.hidden);document.querySelector('[data-feedback-close]')?.addEventListener('click',()=>fb.hidden=true);
+</script>
 </MainLayout>
 
 <style>
@@ -661,6 +674,21 @@ const faqs=[
   .ch-latest { padding: 22px 16px 4px; }
   .ch-latest h2 { margin: 0 0 12px; font-size: 21px; font-weight: 700; color: #123a5c; }
   .ch-latest-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .ch-ticker{display:flex;gap:10px;align-items:center;overflow:hidden;background:#123a5c;color:#fff;border-radius:999px;padding:8px 14px;margin-bottom:14px}
+  .ch-ticker-live{flex:none;font-weight:800;font-size:12px}.ch-ticker-track{display:flex;gap:36px;white-space:nowrap;animation:chTicker 40s linear infinite}
+  .ch-ticker:hover .ch-ticker-track{animation-play-state:paused}.ch-ticker-track a{color:#fff;text-decoration:none;font-weight:600}
+  @keyframes chTicker{to{transform:translateX(-50%)}}
+  .ch-carousel{overflow:hidden}.ch-carousel-track{display:flex;gap:14px;width:max-content;animation:chCarousel 55s linear infinite}
+  .ch-carousel:hover .ch-carousel-track,.ch-carousel:active .ch-carousel-track{animation-play-state:paused}
+  .ch-carousel-item{width:min(84vw,360px);flex:none}
+  @keyframes chCarousel{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ch-carousel-track,.ch-ticker-track{animation:none}}
+  .ch-sector-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .ch-sector-chip{background:#e8f2fb;border:1.5px solid #bcd8f2;color:#123a5c;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700}
+  .ch-feedback-btn{position:fixed;right:14px;bottom:86px;z-index:60;background:#6d28d9;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:pointer}
+  .ch-feedback-panel{position:fixed;right:14px;bottom:138px;z-index:61;background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:16px;display:grid;gap:9px;max-width:300px}
+  .ch-feedback-panel[hidden]{display:none}.ch-feedback-panel a{background:#f3eaff;color:#123a5c;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:700}
+  .ch-feedback-panel button{justify-self:end;border:0;background:none;cursor:pointer;font-size:16px}
   .ch-latest-more { display: flex; justify-content: center; margin: 18px 0 6px; }
   .ch-view-all {
     display: inline-flex; align-items: center; justify-content: center;

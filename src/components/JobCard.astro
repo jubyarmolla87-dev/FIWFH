@@ -185,7 +185,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
       <strong>{locationText}</strong>
     </span>
     <span class="jc-badges">
-      {isNew && !d.demo && <span class="jc-new" data-core="job.newBadge">✨ {t(lang, 'job.newBadge')}</span>}
+      {isNew && !d.demo && <span class="jc-new" data-core="job.newBadge">✨ {t(lang, 'job.newBadge')} · {ageDays<=0?L('আজ','today'):ageDays===1?L('গতকাল','yesterday'):`${lang==='bn'?toBnDigits(String(ageDays)):ageDays} ${L('দিন আগে','days ago')}`}</span>}
       {d.demo ? <span class="jc-verify is-b">DEMO</span> : <VerificationBadge level={d.verification} lang={lang} sourceKind={d.sourceKind} />}
     </span>
   </div>
