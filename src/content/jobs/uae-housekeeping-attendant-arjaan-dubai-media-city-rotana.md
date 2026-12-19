@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+originalTitle: "Housekeeping Attendant"
+occupation:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+sector: "hospitality"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Dubai"
+  en: "Dubai"
+jobType: "full-time"
+vacancies: 1
+employerName: "Arjaan Dubai Media City (Rotana Hotels)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাউসকিপিং প্রশিক্ষণ থাকলে ভালো"
+  en: "Vocational housekeeping training ideal"
+experience:
+  bn: "বছর উল্লেখ নেই"
+  en: "No years stated"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বেতন/ভিসা উল্লেখ নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://jobs.workable.com/view/juqezj5Dou8YfsajKmdapL/housekeeping-attendant-in-dubai-at-rotana-hotels"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "united-arab-emirates-এর Dubai-তে Arjaan Dubai Media City (Rotana Hotels) Housekeeping Attendant নিচ্ছে। সুপারভাইজারের নির্দেশে রুম-বাথরুম পরিষ্কার, বিছানা গোছানো, জিনিসপত্র পূরণ করা ও মেরামতের দরকার হলে জানানো। শিক্ষা: হাউসকিপিং প্রশিক্ষণ থাকলে ভালো। অভিজ্ঞতা: বছর উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। বেতন/ভিসা উল্লেখ নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Arjaan Dubai Media City (Rotana Hotels) is hiring Housekeeping Attendant in Dubai, united-arab-emirates. Clean rooms and bathrooms, make beds, replenish supplies and report repairs. Education: Vocational housekeeping training ideal. Experience: No years stated. Language: en basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Rotana Hotels on Workable — Housekeeping Attendant, Arjaan Dubai Media City (Rotana Hotels), Dubai"
+    url: "https://jobs.workable.com/view/juqezj5Dou8YfsajKmdapL/housekeeping-attendant-in-dubai-at-rotana-hotels"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

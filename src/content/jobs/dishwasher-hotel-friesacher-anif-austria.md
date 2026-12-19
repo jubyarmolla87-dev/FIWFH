@@ -1,0 +1,72 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Dishwasher (m/f/d)"
+  en: "Dishwasher (m/f/d)"
+originalTitle: "Dishwasher (m/f/d)"
+occupation:
+  bn: "Dishwasher (m/f/d)"
+  en: "Dishwasher (m/f/d)"
+sector: "hotel-restaurant"
+region: "europe"
+country: "austria"
+city:
+  bn: "Anif (near Salzburg)"
+  en: "Anif (near Salzburg)"
+jobType: "full-time"
+vacancies: 1
+employerName: "Friesacher Gastronomie — Hotel Friesacher"
+salaryMin: 12
+salaryMax: 12
+currency: "EUR"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "No formal education stated"
+experience:
+  bn: "বাসন ধোয়ার অভিজ্ঞতা থাকলে সুবিধা, কঠোরভাবে বাধ্যতামূলক নয়"
+  en: "Dishwasher/similar experience an advantage, not strictly required"
+languages:
+  - code: "en"
+    level: "none"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "থাকা ও খাবার দেওয়ার কথা আছে; নন-EUদের আলাদা ওয়ার্ক পারমিট লাগতে পারে — ভিসা সহায়তা নিশ্চিত করা হয়নি। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://seasonjobs.at/en/positions/abwascherin-mwd-anif-salzburg-6692/en"
+salaryEvidence: "From EUR 12 per hour gross, collective-agreement base"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-02-14
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "austria-এর Anif (near Salzburg)-তে Friesacher Gastronomie — Hotel Friesacher Dishwasher (m/f/d) নিচ্ছে। বাসন, গ্লাস ও রান্নাঘরের সরঞ্জাম ধোয়া, ডিশওয়াশার চালানো ও বর্জ্য ফেলা। শিক্ষা: নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: বাসন ধোয়ার অভিজ্ঞতা থাকলে সুবিধা, কঠোরভাবে বাধ্যতামূলক নয়। বেতন: From EUR 12 per hour gross, collective-agreement base। আবেদনের শেষ তারিখ: 2027-02-14। থাকা ও খাবার দেওয়ার কথা আছে; নন-EUদের আলাদা ওয়ার্ক পারমিট লাগতে পারে — ভিসা সহায়তা নিশ্চিত করা হয়নি। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Friesacher Gastronomie — Hotel Friesacher is hiring Dishwasher (m/f/d) in Anif (near Salzburg), austria. Wash dishes/glasses/utensils, operate dishwashers, dispose of waste, clean public areas. Education: No formal education stated. Experience: Dishwasher/similar experience an advantage, not strictly required. Language: en none. Salary: From EUR 12 per hour gross, collective-agreement base. Application deadline: 2027-02-14. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeasonJobs.at — Dishwasher (m/f/d), Friesacher Gastronomie — Hotel Friesacher, Anif (near Salzburg)"
+    url: "https://seasonjobs.at/en/positions/abwascherin-mwd-anif-salzburg-6692/en"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

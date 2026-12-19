@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter/Waitress"
+  en: "Waiter/Waitress"
+originalTitle: "Waiter/Waitress"
+occupation:
+  bn: "Waiter/Waitress"
+  en: "Waiter/Waitress"
+sector: "hospitality"
+region: "asia"
+country: "georgia"
+city:
+  bn: "Tbilisi"
+  en: "Tbilisi"
+jobType: "full-time"
+vacancies: 1
+employerName: "ART Riverfront Hotel Tbilisi"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উল্লেখ নেই"
+  en: "Not stated"
+experience:
+  bn: "হোটেল/রেস্টুরেন্টে ওয়েটার হিসেবে আগের অভিজ্ঞতা"
+  en: "Previous waiter/waitress experience in hospitality"
+languages:
+  - code: "en"
+    level: "conversational"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "ইংরেজি ভালো জানতে হবে; জর্জিয়ান চাওয়া হয়নি, তবু ওয়ার্ক পারমিট নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "aggregator"
+applicationUrl: "https://www.jobs.ge/en/?view=jobs&id=775044"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "georgia-এর Tbilisi-তে ART Riverfront Hotel Tbilisi Waiter/Waitress নিচ্ছে। খাবার-পানীয়ের অর্ডার নেওয়া, গেস্টকে পরিবেশন, টেবিল সাজানো, বিল করা। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: হোটেল/রেস্টুরেন্টে ওয়েটার হিসেবে আগের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। ইংরেজি ভালো জানতে হবে; জর্জিয়ান চাওয়া হয়নি, তবু ওয়ার্ক পারমিট নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "ART Riverfront Hotel Tbilisi is hiring Waiter/Waitress in Tbilisi, georgia. Take food/drink orders, serve guests and prepare tables. Education: Not stated. Experience: Previous waiter/waitress experience in hospitality. Language: en conversational. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Jobs.ge — Waiter/Waitress, ART Riverfront Hotel Tbilisi, Tbilisi"
+    url: "https://www.jobs.ge/en/?view=jobs&id=775044"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

@@ -1,0 +1,73 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter / Waitress"
+  en: "Waiter / Waitress"
+originalTitle: "Waiter / Waitress"
+occupation:
+  bn: "Waiter / Waitress"
+  en: "Waiter / Waitress"
+sector: "hospitality"
+region: "europe"
+country: "malta"
+city:
+  bn: "Mellieha"
+  en: "Mellieha"
+jobType: "full-time"
+vacancies: 1
+employerName: "K & M Partners"
+salaryMin: 12000
+salaryMax: 16000
+currency: "EUR"
+salaryPeriod: "year"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "কমপক্ষে ১ বছর"
+  en: "At least 1 year"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "Open to third-country nationals; in Malta the employer applies for your work permit after offering you the job"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "তৃতীয় দেশের নাগরিকদের জন্য খোলা; অফারের পর নিয়োগকর্তা work permit-এর আবেদন করেন। Pre-Departure Course (ইংরেজি যাচাইসহ), Food Handler's Card ও Hospitality Skills Pass লাগবে, কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.unirecruit.mt/jobs/2078784"
+salaryEvidence: "EUR 12,000-16,000/year in listing"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2027-01-08
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "malta-এর Mellieha-তে K & M Partners Waiter / Waitress নিচ্ছে। ছোট রেস্তোরাঁয় টেবিল সার্ভিস, অর্ডার নেওয়া এবং খাবার-পানীয় পরিবেশন। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: EUR 12,000-16,000/year in listing। আবেদনের শেষ তারিখ: 2027-01-08। তৃতীয় দেশের নাগরিকদের জন্য খোলা; অফারের পর নিয়োগকর্তা work permit-এর আবেদন করেন। Pre-Departure Course (ইংরেজি যাচাইসহ), Food Handler's Card ও Hospitality Skills Pass লাগবে, কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "K & M Partners is hiring Waiter / Waitress in Mellieha, malta. Table service in a small restaurant: taking orders and serving food and drinks. Education: Not stated in listing. Experience: At least 1 year. Language: en basic. Salary: EUR 12,000-16,000/year in listing. Application deadline: 2027-01-08. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Unirecruit (EURES / Jobsplus Malta) — Waiter / Waitress, K & M Partners, Mellieha"
+    url: "https://www.unirecruit.mt/jobs/2078784"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

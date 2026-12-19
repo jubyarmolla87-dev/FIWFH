@@ -1,0 +1,73 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner"
+  en: "Cleaner"
+originalTitle: "Cleaner"
+occupation:
+  bn: "Cleaner"
+  en: "Cleaner"
+sector: "other"
+region: "europe"
+country: "malta"
+city:
+  bn: "Mellieha"
+  en: "Mellieha"
+jobType: "full-time"
+vacancies: 9
+employerName: "S.r.g.n. Co Ltd"
+salaryMin: 1100
+salaryMax: 1100
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "কমপক্ষে ১ বছরের অভিজ্ঞতা"
+  en: "At least 1 year"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "Open to third-country nationals; in Malta the employer applies for the work permit after offering the job"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "তৃতীয় দেশের নাগরিকদের জন্য খোলা; Pre-Departure Course লাগতে পারে। আবেদনের শেষ তারিখ ২৯ ডিসেম্বর ২০২৬, কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না।"
+  en: "Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone."
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.unirecruit.mt/jobs/2077962"
+salaryEvidence: "EUR 1,100/month in listing"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadline: 2026-12-29
+deadlineTimezone: "Asia/Dhaka"
+summary:
+  bn: "malta-এর Mellieha-তে S.r.g.n. Co Ltd Cleaner নিচ্ছে। নির্ধারিত জায়গা পরিষ্কার ও স্বাস্থ্যসম্মত রাখা; ৯টি পদ। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছরের অভিজ্ঞতা। বেতন: EUR 1,100/month in listing। আবেদনের শেষ তারিখ: 2026-12-29। তৃতীয় দেশের নাগরিকদের জন্য খোলা; Pre-Departure Course লাগতে পারে। আবেদনের শেষ তারিখ ২৯ ডিসেম্বর ২০২৬, কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "S.r.g.n. Co Ltd is hiring Cleaner in Mellieha, malta. Keeping assigned areas clean and hygienic, maintaining a safe welcoming environment; 9 posts. Education: Not stated in listing. Experience: At least 1 year. Language: en basic. Salary: EUR 1,100/month in listing. Application deadline: 2026-12-29. Employer-assisted visa/permit support is stated in the listing (evidence below); still confirm in writing before applying and never pay anyone. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Unirecruit (EURES/Jobsplus Malta) — Cleaner, S.r.g.n. Co Ltd, Mellieha"
+    url: "https://www.unirecruit.mt/jobs/2077962"
+    type: "other"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---

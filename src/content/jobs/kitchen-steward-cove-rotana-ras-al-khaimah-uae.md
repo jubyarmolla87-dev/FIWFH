@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "A"
+demo: false
+title:
+  bn: "Kitchen Steward"
+  en: "Kitchen Steward"
+originalTitle: "Kitchen Steward"
+occupation:
+  bn: "Kitchen Steward"
+  en: "Kitchen Steward"
+sector: "hospitality"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Ras Al Khaimah"
+  en: "Ras Al Khaimah"
+jobType: "full-time"
+vacancies: 1
+employerName: "The Cove Rotana Resort (Rotana Hotels)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "Not stated in listing"
+experience:
+  bn: "নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই"
+  en: "No specific experience stated"
+languages:
+  - code: "en"
+    level: "basic"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "visa/work-permit সহায়তার কথা বিজ্ঞপ্তিতে নেই — আবেদনের আগে লিখিতভাবে নিশ্চিত হোন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+sourceKind: "employer"
+applicationUrl: "https://jobs.workable.com/view/1cVKXHSpXSvqH5ynufTZSu/kitchen-steward-in-ras-al-khaimah-at-rotana-hotels"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-18
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
+  en: "No application deadline is stated on the listing."
+summary:
+  bn: "uae-এর Ras Al Khaimah-তে The Cove Rotana Resort (Rotana Hotels) Kitchen Steward নিচ্ছে। রিসোর্টের রান্নাঘর, স্টোর ও ফ্রিজ পরিষ্কার রাখা, বাসনপত্র ও যন্ত্রপাতি ধোয়া এবং শিফট অনুযায়ী স্টুয়ার্ডিংয়ের কাজ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — দ্রুত আবেদন করুন। visa/work-permit সহায়তার কথা বিজ্ঞপ্তিতে নেই — আবেদনের আগে লিখিতভাবে নিশ্চিত হোন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "The Cove Rotana Resort (Rotana Hotels) is hiring Kitchen Steward in Ras Al Khaimah, uae. Clean kitchen, storage and fridge areas, wash utensils and equipment, stewarding tasks on shift. Education: Not stated in listing. Experience: No specific experience stated. Language: en basic. Salary: not stated. No application deadline stated — apply soon. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Workable (Rotana Hotels) — Kitchen Steward, The Cove Rotana Resort (Rotana Hotels), Ras Al Khaimah"
+    url: "https://jobs.workable.com/view/1cVKXHSpXSvqH5ynufTZSu/kitchen-steward-in-ras-al-khaimah-at-rotana-hotels"
+    type: "employer"
+    accessedAt: 2026-12-18
+    claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-18
+reviewDueAt: 2026-12-25
+ownerApproved: true
+publishedAt: 2026-12-19
+lastUpdatedAt: 2026-12-19
+sponsored: false
+---
