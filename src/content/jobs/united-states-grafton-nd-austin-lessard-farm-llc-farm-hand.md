@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Farm Hand"
+  en: "Farm Hand"
+originalTitle: "Farm Hand"
+occupation:
+  bn: "Farm Hand"
+  en: "Farm Hand"
+sector: "agriculture"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Grafton, ND"
+  en: "Grafton, ND"
+jobType: "full-time"
+employerName: "Austin Lessard Farm LLC"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল ডিপ্লোমা/GED লাগবে না"
+  en: "হাই স্কুল ডিপ্লোমা/GED লাগবে না"
+experience:
+  bn: "কমপক্ষে ২ মাসের অভিজ্ঞতা"
+  en: "কমপক্ষে ২ মাসের অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-300-26336-399890"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-20
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "গম ও সুগারবিট চাষে ট্রাক্টর ও খামারের যন্ত্র চালানো, বপন-সেচ-ফসল তোলা ও যন্ত্র মেরামতের কাজ। কাজ শুরুর দুই মাসের মধ্যে ড্রাইভিং লাইসেন্স নিতে হবে। শিক্ষা: হাই স্কুল ডিপ্লোমা/GED লাগবে না। অভিজ্ঞতা: কমপক্ষে ২ মাসের অভিজ্ঞতা। ভাষা: সোর্সে ভাষার শর্ত উল্লেখ নেই। বেতন: $17.71 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Austin Lessard Farm LLC is hiring Farm Hand in Grafton, ND, united-states. বেতন: $17.71 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Austin Lessard Farm LLC — Farm Hand, Grafton, ND"
+    url: "https://seasonaljobs.dol.gov/jobs/H-300-26336-399890"
+    type: "government"
+    accessedAt: 2026-12-20
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-20
+reviewDueAt: 2026-12-27
+ownerApproved: true
+publishedAt: 2026-12-20
+lastUpdatedAt: 2026-12-20
+sponsored: false
+---
