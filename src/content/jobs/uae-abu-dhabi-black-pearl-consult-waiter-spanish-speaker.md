@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter (Spanish Speaker)"
+  en: "Waiter (Spanish Speaker)"
+originalTitle: "Waiter (Spanish Speaker)"
+occupation:
+  bn: "Waiter (Spanish Speaker)"
+  en: "Waiter (Spanish Speaker)"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Abu Dhabi"
+  en: "Abu Dhabi"
+jobType: "full-time"
+employerName: "Black Pearl Consult"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "রেস্তোরাঁ, ক্যাফে বা হোটেলে ওয়েটার হিসেবে আগের অভিজ্ঞতা থাকলে ভালো"
+  en: "রেস্তোরাঁ, ক্যাফে বা হোটেলে ওয়েটার হিসেবে আগের অভিজ্ঞতা থাকলে ভালো"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবুধাবিতে স্থানান্তরিত হতে ইচ্ছুক প্রার্থীর কথা বলা হলেও জাতীয়তা বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট বলা হয়নি এবং ভিসা স্পনসরশিপ উল্লেখ নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবুধাবিতে স্থানান্তরিত হতে ইচ্ছুক প্রার্থীর কথা বলা হলেও জাতীয়তা বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট বলা হয়নি এবং ভিসা স্পনসরশিপ উল্লেখ নেই।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.bayt.com/en/uae/jobs/waiter-spanish-speaker-abu-dhabi-5515394/"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-20
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "No application deadline stated in the posting."
+summary:
+  bn: "uae-এর Abu Dhabi-তে Black Pearl Consult Waiter (Spanish Speaker) নিচ্ছে। কাজ: আবুধাবির রেস্তোরাঁয় অতিথিদের স্বাগত জানানো, মেনু বুঝিয়ে অর্ডার নেওয়া ও খাবার-পানীয় পরিবেশন করা। টেবিল সাজানো, বিল সামলানো ও পরিচ্ছন্নতা বজায় রাখা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: রেস্তোরাঁ, ক্যাফে বা হোটেলে ওয়েটার হিসেবে আগের অভিজ্ঞতা থাকলে ভালো। ভাষা: পদের নামে স্প্যানিশ ভাষী চাওয়া হয়েছে; ইংরেজিতে ভালো দখলও লাগবে। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবুধাবিতে স্থানান্তরিত হতে ইচ্ছুক প্রার্থীর কথা বলা হলেও জাতীয়তা বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট বলা হয়নি এবং ভিসা স্পনসরশিপ উল্লেখ নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Black Pearl Consult is hiring Waiter (Spanish Speaker) in Abu Dhabi, uae. Duties: আবুধাবির রেস্তোরাঁয় অতিথিদের স্বাগত জানানো, মেনু বুঝিয়ে অর্ডার নেওয়া ও খাবার-পানীয় পরিবেশন করা। টেবিল সাজানো, বিল সামলানো ও পরিচ্ছন্নতা বজায় রাখা। Education: বিজ্ঞপ্তিতে উল্লেখ নেই. Experience: রেস্তোরাঁ, ক্যাফে বা হোটেলে ওয়েটার হিসেবে আগের অভিজ্ঞতা থাকলে ভালো. Language: পদের নামে স্প্যানিশ ভাষী চাওয়া হয়েছে; ইংরেজিতে ভালো দখলও লাগবে. Salary: বেতন সোর্সে দেখুন. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবুধাবিতে স্থানান্তরিত হতে ইচ্ছুক প্রার্থীর কথা বলা হলেও জাতীয়তা বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট বলা হয়নি এবং ভিসা স্পনসরশিপ উল্লেখ নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Black Pearl Consult — Waiter (Spanish Speaker), Abu Dhabi"
+    url: "https://www.bayt.com/en/uae/jobs/waiter-spanish-speaker-abu-dhabi-5515394/"
+    type: "other"
+    accessedAt: 2026-12-20
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-20
+reviewDueAt: 2026-12-27
+ownerApproved: true
+publishedAt: 2026-12-20
+lastUpdatedAt: 2026-12-20
+sponsored: false
+---
