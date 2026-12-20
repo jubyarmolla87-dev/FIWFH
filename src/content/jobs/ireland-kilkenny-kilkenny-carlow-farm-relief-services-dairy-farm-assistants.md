@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Dairy Farm Assistants"
+  en: "Dairy Farm Assistants"
+originalTitle: "Dairy Farm Assistants"
+occupation:
+  bn: "Dairy Farm Assistants"
+  en: "Dairy Farm Assistants"
+sector: "agriculture"
+region: "europe"
+country: "ireland"
+city:
+  bn: "Kilkenny"
+  en: "Kilkenny"
+jobType: "full-time"
+employerName: "Kilkenny Carlow Farm Relief Services"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "গবাদিপশু পালনের অভিজ্ঞতা"
+  en: "গবাদিপশু পালনের অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আয়ারল্যান্ডে কাজের অনুমতি নিজে যাচাই করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আয়ারল্যান্ডে কাজের অনুমতি নিজে যাচাই করুন। দালাল/agent-কে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://ie.jobmonitor.com/job/dairy-farm-assistants-j3Njj/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-20
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-26
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-26।"
+  en: "আবেদনের শেষ তারিখ 2026-12-26।"
+summary:
+  bn: "আয়ারল্যান্ডের ডেইরি খামারে দুধ দোহন, বাছুর পালন, পশুখাদ্য ও ট্র্যাক্টর-যন্ত্রপাতির কাজ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: গবাদিপশু পালনের অভিজ্ঞতা। ভাষা: ইংরেজি B1 (মাঝারি স্তর)। বেতন: €36,605 per year। আবেদনের শেষ তারিখ 2026-12-26। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আয়ারল্যান্ডে কাজের অনুমতি নিজে যাচাই করুন। দালাল/agent-কে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Kilkenny Carlow Farm Relief Services is hiring Dairy Farm Assistants in Kilkenny, ireland. বেতন: €36,605 per year। আবেদনের শেষ তারিখ 2026-12-26। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আয়ারল্যান্ডে কাজের অনুমতি নিজে যাচাই করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Kilkenny Carlow Farm Relief Services — Dairy Farm Assistants, Kilkenny"
+    url: "https://ie.jobmonitor.com/job/dairy-farm-assistants-j3Njj/"
+    type: "other"
+    accessedAt: 2026-12-20
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-20
+reviewDueAt: 2026-12-27
+ownerApproved: true
+publishedAt: 2026-12-20
+lastUpdatedAt: 2026-12-20
+sponsored: false
+---
