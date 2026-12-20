@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Guest Environment Expert"
+  en: "Guest Environment Expert"
+originalTitle: "Guest Environment Expert"
+occupation:
+  bn: "Guest Environment Expert"
+  en: "Guest Environment Expert"
+sector: "hospitality"
+region: "north-america"
+country: "mexico"
+city:
+  bn: "Cancún"
+  en: "Cancún"
+jobType: "full-time"
+employerName: "Marriott International"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "not stated"
+  en: "not stated"
+experience:
+  bn: "not stated"
+  en: "not stated"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এই তালিকায় বিদেশি প্রার্থী, work permit বা visa sponsorship নিয়ে কিছু বলা হয়নি। দালাল/agent-কে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এই তালিকায় বিদেশি প্রার্থী, work permit বা visa sponsorship নিয়ে কিছু বলা হয়নি।"
+sourceKind: "aggregator"
+applicationUrl: "https://simplify.jobs/p/11064196-1a85-4c06-aa84-e9f912a01eb7/Guest-Environment-Expert"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-20
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "No application deadline stated in the posting."
+summary:
+  bn: "mexico-এর Cancún-তে Marriott International Guest Environment Expert নিচ্ছে। কাজ: হোটেলের কক্ষ ও সাধারণ জায়গা পরিষ্কার, অতিথিদের অনুরোধ পৌঁছে দেওয়া এবং পরিষ্কারের গাড়িতে সরবরাহ সাজানো। শিক্ষা: not stated। অভিজ্ঞতা: not stated। ভাষা: not stated। বেতন: not stated। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এই তালিকায় বিদেশি প্রার্থী, work permit বা visa sponsorship নিয়ে কিছু বলা হয়নি। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Marriott International is hiring Guest Environment Expert in Cancún, mexico. Duties: হোটেলের কক্ষ ও সাধারণ জায়গা পরিষ্কার, অতিথিদের অনুরোধ পৌঁছে দেওয়া এবং পরিষ্কারের গাড়িতে সরবরাহ সাজানো। Education: not stated. Experience: not stated. Language: not stated. Salary: not stated. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এই তালিকায় বিদেশি প্রার্থী, work permit বা visa sponsorship নিয়ে কিছু বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Marriott International — Guest Environment Expert, Cancún"
+    url: "https://simplify.jobs/p/11064196-1a85-4c06-aa84-e9f912a01eb7/Guest-Environment-Expert"
+    type: "other"
+    accessedAt: 2026-12-20
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-20
+reviewDueAt: 2026-12-27
+ownerApproved: true
+publishedAt: 2026-12-20
+lastUpdatedAt: 2026-12-20
+sponsored: false
+---
