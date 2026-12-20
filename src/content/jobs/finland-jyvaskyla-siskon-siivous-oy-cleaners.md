@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaners"
+  en: "Cleaners"
+originalTitle: "Cleaners"
+occupation:
+  bn: "Cleaners"
+  en: "Cleaners"
+sector: "other"
+region: "europe"
+country: "finland"
+city:
+  bn: "Jyväskylä"
+  en: "Jyväskylä"
+jobType: "full-time"
+employerName: "Siskon Siivous Oy"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "cleaning industry-তে অভিজ্ঞতা চাওয়া হয়েছে"
+  en: "cleaning industry-তে অভিজ্ঞতা চাওয়া হয়েছে"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; sponsorship-এর কথা নেই এবং কাজ part-time/substitute ধরনের। দালাল/agent-কে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; sponsorship-এর কথা নেই এবং কাজ part-time/substitute ধরনের। দালাল/agent-কে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.jobsportal.fi/jobs/39242-cleaners/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-20
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "Client site-এর সাধারণ পরিষ্কার-পরিচ্ছন্নতা ও গোছগাছ রাখা। একটি পদ সপ্তাহে ৭.৫ ঘণ্টা, অন্যটি প্রয়োজন অনুযায়ী ০–৩৭.৫ ঘণ্টা। শিক্ষা: নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: cleaning industry-তে অভিজ্ঞতা চাওয়া হয়েছে। ভাষা: Finnish বা English-এ সাবলীল। বেতন: €12.59/hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; sponsorship-এর কথা নেই এবং কাজ part-time/substitute ধরনের। দালাল/agent-কে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Siskon Siivous Oy is hiring Cleaners in Jyväskylä, finland. বেতন: €12.59/hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; sponsorship-এর কথা নেই এবং কাজ part-time/substitute ধরনের। দালাল/agent-কে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Siskon Siivous Oy — Cleaners, Jyväskylä"
+    url: "https://www.jobsportal.fi/jobs/39242-cleaners/"
+    type: "other"
+    accessedAt: 2026-12-20
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-20
+reviewDueAt: 2026-12-27
+ownerApproved: true
+publishedAt: 2026-12-20
+lastUpdatedAt: 2026-12-20
+sponsored: false
+---
