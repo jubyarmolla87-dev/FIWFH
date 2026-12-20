@@ -149,9 +149,10 @@ const SCENES: Record<string, { icon: string; bg: string; ground: string; hat: st
 };
 const scene = SCENES[d.sector] ?? { icon: '💼', bg: 'linear-gradient(135deg,#e8f2fb,#dbe6f0)', ground: '#a9c2d8', hat: '#123a5c', labelBn: 'কাজ', labelEn: 'Work' };
 const sceneLabel = lang === 'en' ? scene.labelEn : scene.labelBn;
-/* AI-generated modest worker image per profession (2026-12-19 owner
-   request): women in modest long-sleeve uniform/hijab, head fully
-   visible, worker doing the job. Title decides first, sector fallback. */
+/* AI-generated combined man+woman worker image per profession
+   (2026-12-20 owner request): both together doing the same job,
+   woman modest in long-sleeve uniform/hijab, heads fully visible.
+   Title decides first, sector fallback. */
 const PROFESSION_RULES: [RegExp, string][] = [
   [/cleaner|cleaning|housekeep|janitor|ক্লিনার|পরিষ্কার/, 'cleaner'],
   [/kitchen steward|stewarding|dishwasher|dish ?wash|kitchen helper|kitchen assistant|kitchen hand|kitchen porter|commis/, 'kitchen-helper'],
@@ -182,11 +183,7 @@ const PROFESSION_RULES: [RegExp, string][] = [
 const SECTOR_PROFESSION: Record<string,string> = {construction:'construction',electrical:'electrical',welding:'welding',plumbing:'plumbing',driving:'driving',manufacturing:'factory','factory-work':'factory',healthcare:'nurse',nursing:'nurse',caregiving:'caregiver','domestic-work':'caregiver',hospitality:'waiter','hotel-restaurant':'waiter',agriculture:'agriculture','it-technology':'it'};
 const titleForPhoto = `${d.title.en} ${d.title.bn}`.toLowerCase();
 const profession = PROFESSION_RULES.find(([re]) => re.test(titleForPhoto))?.[1] ?? SECTOR_PROFESSION[d.sector] ?? 'construction';
-/* Appropriate gender per job (2026-12-19 owner correction): not women
-   everywhere. Female-only job -> modest woman, male-only -> man,
-   otherwise profession-appropriate default. */
-const FEMALE_DEFAULT = new Set(['caregiver','nurse','cleaner','tailor','cashier','barista']);
-const photoGender = d.gender === 'female' ? 'f' : d.gender === 'male' ? (profession==='nurse'||profession==='caregiver' ? 'f' : 'm') : (FEMALE_DEFAULT.has(profession) ? 'f' : 'm');
+/* Combined image for every card: no single-gender photo. */
 
 const jobUrl = localePath(lang, `jobs/${job.id}`);
 const applyHostText = `${d.applicationUrl ?? ''} ${(d.sources ?? []).map((x) => x.url).join(' ')}`;
@@ -229,7 +226,7 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   </div>
 
   <figure class="jc-scene" style={`background:${scene.bg}`} aria-hidden="true">
-    <div class={`jc-scene-img jc-prof-${profession}-${photoGender}`}></div>
+    <div class={`jc-scene-img jc-prof-${profession}-both`}></div>
     <span class="jc-scene-chip">{scene.icon} {sceneLabel}</span>
     <figcaption class="jc-scene-note">{L('ছবি শুধু বোঝানোর জন্য', 'Illustrative image only')}</figcaption>
   </figure>
