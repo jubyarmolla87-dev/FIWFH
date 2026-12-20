@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Steward"
+  en: "Steward"
+originalTitle: "Steward"
+occupation:
+  bn: "Steward"
+  en: "Steward"
+sector: "other"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Kota Kinabalu"
+  en: "Kota Kinabalu"
+jobType: "full-time"
+employerName: "Sheraton Kota Kinabalu (Marriott)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল ডিপ্লোমা লাগবে না"
+  en: "হাই স্কুল ডিপ্লোমা লাগবে না"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+  en: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Marriott careers পোর্টালে অনলাইনে আবেদন; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপ নিয়ে এই বিজ্ঞপ্তিতে কিছু বলা নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Marriott careers পোর্টালে অনলাইনে আবেদন; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপ নিয়ে এই বিজ্ঞপ্তিতে কিছু বলা নেই।"
+sourceKind: "employer"
+applicationUrl: "https://careers.marriott.com/steward-sheraton-kota-kinabalu/job/P1-7967845-0"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-20
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "No application deadline stated in the posting."
+summary:
+  bn: "malaysia-এর Kota Kinabalu-তে Sheraton Kota Kinabalu (Marriott) Steward নিচ্ছে। কাজ: রান্নাঘর ও খাবার বিভাগে পরিষ্কার-পরিচ্ছন্নতা, ডিশওয়াশিং সরঞ্জাম চালানো, থালাবাসন পরিবহন ও মৌলিক প্রস্তুতিতে সাহায্য। শিক্ষা: হাই স্কুল ডিপ্লোমা লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না। ভাষা: বিজ্ঞপ্তিতে স্পষ্ট উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Marriott careers পোর্টালে অনলাইনে আবেদন; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপ নিয়ে এই বিজ্ঞপ্তিতে কিছু বলা নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Sheraton Kota Kinabalu (Marriott) is hiring Steward in Kota Kinabalu, malaysia. Duties: রান্নাঘর ও খাবার বিভাগে পরিষ্কার-পরিচ্ছন্নতা, ডিশওয়াশিং সরঞ্জাম চালানো, থালাবাসন পরিবহন ও মৌলিক প্রস্তুতিতে সাহায্য। Education: হাই স্কুল ডিপ্লোমা লাগবে না. Experience: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না. Language: বিজ্ঞপ্তিতে স্পষ্ট উল্লেখ নেই. Salary: বেতন সোর্সে দেখুন. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Marriott careers পোর্টালে অনলাইনে আবেদন; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপ নিয়ে এই বিজ্ঞপ্তিতে কিছু বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Sheraton Kota Kinabalu (Marriott) — Steward, Kota Kinabalu"
+    url: "https://careers.marriott.com/steward-sheraton-kota-kinabalu/job/P1-7967845-0"
+    type: "employer"
+    accessedAt: 2026-12-20
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-20
+reviewDueAt: 2026-12-27
+ownerApproved: true
+publishedAt: 2026-12-20
+lastUpdatedAt: 2026-12-20
+sponsored: false
+---
