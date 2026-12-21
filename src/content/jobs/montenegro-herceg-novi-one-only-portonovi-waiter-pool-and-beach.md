@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter, Pool and Beach"
+  en: "Waiter, Pool and Beach"
+originalTitle: "Waiter, Pool and Beach"
+occupation:
+  bn: "Waiter, Pool and Beach"
+  en: "Waiter, Pool and Beach"
+sector: "hospitality"
+region: "europe"
+country: "montenegro"
+city:
+  bn: "Herceg-Novi"
+  en: "Herceg-Novi"
+jobType: "full-time"
+employerName: "One&Only Portonovi"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "রেস্টুরেন্ট বা ক্যাটারিংয়ে কমপক্ষে ১ বছর"
+  en: "রেস্টুরেন্ট বা ক্যাটারিংয়ে কমপক্ষে ১ বছর"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/waiter-pool-and-beach-at-one-only-resorts-4495401112"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "মন্টেনেগ্রোর রিসোর্টে পুল ও বিচে অতিথিদের খাবার-পানীয় সার্ভ করা এবং বিচ এরিয়া পরিষ্কার রাখার ফুল-টাইম এন্ট্রি-লেভেল কাজ। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: রেস্টুরেন্ট বা ক্যাটারিংয়ে কমপক্ষে ১ বছর। ভাষা: ভালো যোগাযোগের দক্ষতা দরকার, ভাষা স্পষ্টভাবে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "One&Only Portonovi is hiring Waiter, Pool and Beach in Herceg-Novi, montenegro. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "One&Only Portonovi — Waiter, Pool and Beach, Herceg-Novi"
+    url: "https://www.linkedin.com/jobs/view/waiter-pool-and-beach-at-one-only-resorts-4495401112"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
