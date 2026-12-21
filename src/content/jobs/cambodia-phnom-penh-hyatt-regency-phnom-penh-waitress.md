@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waitress"
+  en: "Waitress"
+originalTitle: "Waitress"
+occupation:
+  bn: "Waitress"
+  en: "Waitress"
+sector: "hotel-restaurant"
+region: "asia"
+country: "cambodia"
+city:
+  bn: "Phnom Penh"
+  en: "Phnom Penh"
+jobType: "full-time"
+employerName: "Hyatt Regency Phnom Penh"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হসপিটালিটি বা ট্যুরিজম ম্যানেজমেন্টে ডিগ্রি/ডিপ্লোমা থাকলে ভালো"
+  en: "হসপিটালিটি বা ট্যুরিজম ম্যানেজমেন্টে ডিগ্রি/ডিপ্লোমা থাকলে ভালো"
+experience:
+  bn: "হোটেল অপারেশনে কমপক্ষে ২ বছর"
+  en: "হোটেল অপারেশনে কমপক্ষে ২ বছর"
+gender: "female"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ আবেদন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ আবেদন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/waitress-at-hyatt-regency-4504128257"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "রেস্টুরেন্টে অতিথিদের সেবা দেওয়া, অর্ডার ও পেমেন্ট সামলানো। শিক্ষা: হসপিটালিটি বা ট্যুরিজম ম্যানেজমেন্টে ডিগ্রি/ডিপ্লোমা থাকলে ভালো। অভিজ্ঞতা: হোটেল অপারেশনে কমপক্ষে ২ বছর। ভাষা: ভালো যোগাযোগ দক্ষতা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ আবেদন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি। শুধু মেয়েরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hyatt Regency Phnom Penh is hiring Waitress in Phnom Penh, cambodia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। LinkedIn-এ আবেদন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hyatt Regency Phnom Penh — Waitress, Phnom Penh"
+    url: "https://www.linkedin.com/jobs/view/waitress-at-hyatt-regency-4504128257"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---

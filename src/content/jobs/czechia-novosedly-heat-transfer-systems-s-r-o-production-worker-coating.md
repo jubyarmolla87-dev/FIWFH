@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Production Worker - Coating"
+  en: "Production Worker - Coating"
+originalTitle: "Production Worker - Coating"
+occupation:
+  bn: "Production Worker - Coating"
+  en: "Production Worker - Coating"
+sector: "factory-work"
+region: "europe"
+country: "czechia"
+city:
+  bn: "Novosedly"
+  en: "Novosedly"
+jobType: "full-time"
+vacancies: 1
+employerName: "Heat Transfer Systems s.r.o."
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কোনো যোগ্যতা লাগবে না বলে সোর্সে বলা হয়েছে"
+  en: "কোনো যোগ্যতা লাগবে না বলে সোর্সে বলা হয়েছে"
+experience:
+  bn: "সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+  en: "সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে।"
+internationalApplicants: "open"
+internationalEvidence: "বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে।"
+bangladeshEligible: "yes"
+bangladeshEvidence: "বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে।"
+visaSupport: "employer-assisted"
+visaEvidence: "বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে।"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে।"
+  en: "বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://inawork.com/en/production-worker-coating"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "তিন শিফটে কোটিং বিভাগের মেশিন চালানো ও হিট এক্সচেঞ্জারে কোটিংয়ের কাজ করতে হবে। Ina.work পেজ থেকে অনলাইনে আবেদন করতে হবে। শিক্ষা: কোনো যোগ্যতা লাগবে না বলে সোর্সে বলা হয়েছে। অভিজ্ঞতা: সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই। ভাষা: সোর্সে ভাষার শর্ত উল্লেখ নেই। বেতন: Kč 27,500/mo। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Heat Transfer Systems s.r.o. is hiring Production Worker - Coating in Novosedly, czechia. বেতন: Kč 27,500/mo। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। বাংলাদেশসহ EU-এর বাইরের প্রার্থীদের জন্য কোম্পানি ওয়ার্ক পারমিটের ব্যবস্থা করে বলে সোর্সে বলা হয়েছে; employee card পেতে কয়েক মাস লাগতে পারে। অনলাইনে Ina.work দিয়ে আবেদন করা যায়, আবেদনে কোনো টাকা লাগে না বলে সোর্সে বলা হয়েছে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Heat Transfer Systems s.r.o. — Production Worker - Coating, Novosedly"
+    url: "https://inawork.com/en/production-worker-coating"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
