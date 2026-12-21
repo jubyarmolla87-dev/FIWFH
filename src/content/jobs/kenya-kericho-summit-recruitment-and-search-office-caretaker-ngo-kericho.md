@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Office Caretaker (NGO) - Kericho"
+  en: "Office Caretaker (NGO) - Kericho"
+originalTitle: "Office Caretaker (NGO) - Kericho"
+occupation:
+  bn: "Office Caretaker (NGO) - Kericho"
+  en: "Office Caretaker (NGO) - Kericho"
+sector: "other"
+region: "africa"
+country: "kenya"
+city:
+  bn: "Kericho"
+  en: "Kericho"
+jobType: "full-time"
+vacancies: 1
+employerName: "Summit Recruitment and Search"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "KCSE (মাধ্যমিক) কমপক্ষে D+ গ্রেড"
+  en: "KCSE (মাধ্যমিক) কমপক্ষে D+ গ্রেড"
+experience:
+  bn: "অফিস পরিষ্কার, কাগজপত্র ও মেসেঞ্জার কাজের অভিজ্ঞতা"
+  en: "অফিস পরিষ্কার, কাগজপত্র ও মেসেঞ্জার কাজের অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.greatkenyanjobs.com/jobs/job-detail/job-Office-Caretaker-NGO-–-Kericho-job-at-Summit-Recruitment-and-Search-186416"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-29
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-29।"
+  en: "আবেদনের শেষ তারিখ 2026-12-29।"
+summary:
+  bn: "কেরিচোতে এনজিও প্রকল্প অফিস, মিটিং রুম ও সাধারণ জায়গা পরিষ্কার-গোছানো রাখা, চিঠি-কাগজ পৌঁছানো, মিটিংয়ের প্রস্তুতি ও অফিসের ছোটখাটো রক্ষণাবেক্ষণের কাজ। শিক্ষা: KCSE (মাধ্যমিক) কমপক্ষে D+ গ্রেড। অভিজ্ঞতা: অফিস পরিষ্কার, কাগজপত্র ও মেসেঞ্জার কাজের অভিজ্ঞতা। ভাষা: সোয়াহিলিতে সাবলীল ও কাজ চালানোর মতো ইংরেজি। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-29। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Summit Recruitment and Search is hiring Office Caretaker (NGO) - Kericho in Kericho, kenya. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-29। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Summit Recruitment and Search — Office Caretaker (NGO) - Kericho, Kericho"
+    url: "https://www.greatkenyanjobs.com/jobs/job-detail/job-Office-Caretaker-NGO-–-Kericho-job-at-Summit-Recruitment-and-Search-186416"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
