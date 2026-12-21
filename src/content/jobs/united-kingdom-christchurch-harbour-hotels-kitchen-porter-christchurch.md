@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Porter - Christchurch"
+  en: "Kitchen Porter - Christchurch"
+originalTitle: "Kitchen Porter - Christchurch"
+occupation:
+  bn: "Kitchen Porter - Christchurch"
+  en: "Kitchen Porter - Christchurch"
+sector: "hotel-restaurant"
+region: "europe"
+country: "united-kingdom"
+city:
+  bn: "Christchurch"
+  en: "Christchurch"
+jobType: "full-time"
+employerName: "Harbour Hotels"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বিজ্ঞপ্তিতে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে না — শুধু UK-তে কাজের যোগ্যতা বা বৈধ UK ওয়ার্ক পারমিট/ভিসা থাকা ব্যক্তিদের বিবেচনা করা হবে; UK-তে বৈধভাবে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। ভিসা স্পনসরশিপের কথা বলা হয়নি।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে না — শুধু UK-তে কাজের যোগ্যতা বা বৈধ UK ওয়ার্ক পারমিট/ভিসা থাকা ব্যক্তিদের বিবেচনা করা হবে; UK-তে বৈধভাবে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। ভিসা স্পনসরশিপের কথা বলা হয়নি।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.leisurejobs.com/job/5192585/kitchen-porter-christchurch"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-12
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-12।"
+  en: "আবেদনের শেষ তারিখ 2027-01-12।"
+summary:
+  bn: "Christchurch-এর হোটেলের রান্নাঘরে বাসনপত্র ধোয়া, ডিশওয়াশার চালানো, মালামাল গোছানো ও মেঝে পরিষ্কারের কাজ; ডিউটিতে খাবার দেওয়া হবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার শর্ত উল্লেখ নেই। ভাষা: ভালো ইংরেজি আবশ্যক। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-12। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে না — শুধু UK-তে কাজের যোগ্যতা বা বৈধ UK ওয়ার্ক পারমিট/ভিসা থাকা ব্যক্তিদের বিবেচনা করা হবে; UK-তে বৈধভাবে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। ভিসা স্পনসরশিপের কথা বলা হয়নি। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Harbour Hotels is hiring Kitchen Porter - Christchurch in Christchurch, united-kingdom. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-12। বাংলাদেশ থেকে আবেদন করা যাবে না — শুধু UK-তে কাজের যোগ্যতা বা বৈধ UK ওয়ার্ক পারমিট/ভিসা থাকা ব্যক্তিদের বিবেচনা করা হবে; UK-তে বৈধভাবে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। ভিসা স্পনসরশিপের কথা বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Harbour Hotels — Kitchen Porter - Christchurch, Christchurch"
+    url: "https://www.leisurejobs.com/job/5192585/kitchen-porter-christchurch"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---

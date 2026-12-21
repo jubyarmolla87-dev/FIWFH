@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Landscape Laborer"
+  en: "Landscape Laborer"
+originalTitle: "Landscape Laborer"
+occupation:
+  bn: "Landscape Laborer"
+  en: "Landscape Laborer"
+sector: "other"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Waldorf, MD"
+  en: "Waldorf, MD"
+jobType: "full-time"
+employerName: "Wilkinson Landscaping"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "কমপক্ষে ৩ মাসের অভিজ্ঞতা; ৫০ পাউন্ড তুলতে হবে"
+  en: "কমপক্ষে ৩ মাসের অভিজ্ঞতা; ৫০ পাউন্ড তুলতে হবে"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না।"
+internationalApplicants: "open"
+internationalEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না।"
+bangladeshEligible: "yes"
+bangladeshEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না।"
+visaSupport: "employer-assisted"
+visaEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না।"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://perkumi.com/jobs/src_8cf489b9279fb49743a486d072718a255a69406641e9860ba689a756f89b2270"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-03-02
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-03-02।"
+  en: "আবেদনের শেষ তারিখ 2027-03-02।"
+summary:
+  bn: "মেরিল্যান্ডে লন-বাগান পরিচর্যা: কাটা, ছাঁটাই, সেচ, মালচ, আগাছা তোলা ও যন্ত্রপাতি চালানো। মেয়াদ 2 Mar–4 Dec 2027, সপ্তাহে ৪০ ঘণ্টা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ৩ মাসের অভিজ্ঞতা; ৫০ পাউন্ড তুলতে হবে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: USD 22.03 per hour। আবেদনের শেষ তারিখ 2027-03-02। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Wilkinson Landscaping is hiring Landscape Laborer in Waldorf, MD, united-states. বেতন: USD 22.03 per hour। আবেদনের শেষ তারিখ 2027-03-02। বাংলাদেশ থেকে আবেদন করা যাবে — US H-2B মৌসুমি চাকরি বিদেশি কর্মীর জন্য; 17 Jan 2025 থেকে জাতীয়তার তালিকা নেই, বাংলাদেশি অযোগ্য নন। নিয়োগকর্তার পিটিশন ও দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত। ফি দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Wilkinson Landscaping — Landscape Laborer, Waldorf, MD"
+    url: "https://perkumi.com/jobs/src_8cf489b9279fb49743a486d072718a255a69406641e9860ba689a756f89b2270"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
