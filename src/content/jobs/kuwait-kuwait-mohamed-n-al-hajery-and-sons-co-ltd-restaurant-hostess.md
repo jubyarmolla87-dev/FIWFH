@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Restaurant Hostess"
+  en: "Restaurant Hostess"
+originalTitle: "Restaurant Hostess"
+occupation:
+  bn: "Restaurant Hostess"
+  en: "Restaurant Hostess"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "kuwait"
+city:
+  bn: "Kuwait"
+  en: "Kuwait"
+jobType: "full-time"
+employerName: "Mohamed N. Al Hajery and Sons Co. LTD"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হসপিটালিটি বা সংশ্লিষ্ট ক্ষেত্রে পোস্ট-সেকেন্ডারি ডিপ্লোমা (পছন্দের প্রার্থী: হাই স্কুল বা সমমান)"
+  en: "হসপিটালিটি বা সংশ্লিষ্ট ক্ষেত্রে পোস্ট-সেকেন্ডারি ডিপ্লোমা (পছন্দের প্রার্থী: হাই স্কুল বা সমমান)"
+experience:
+  bn: "একই বা সংশ্লিষ্ট ক্ষেত্রে কমপক্ষে ১-২ বছরের অভিজ্ঞতা"
+  en: "একই বা সংশ্লিষ্ট ক্ষেত্রে কমপক্ষে ১-২ বছরের অভিজ্ঞতা"
+gender: "female"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Bayt.com-এ অ্যাকাউন্ট খুলে আবেদন করতে হয়; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে নিয়োগকর্তার কাছে ওয়ার্ক পারমিটের ব্যবস্থা যাচাই করুন।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Bayt.com-এ অ্যাকাউন্ট খুলে আবেদন করতে হয়; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে নিয়োগকর্তার কাছে ওয়ার্ক পারমিটের ব্যবস্থা যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.bayt.com/en/kuwait/jobs/restaurant-hostess-5358120/"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "রেস্টুরেন্টে অতিথিদের স্বাগত জানানো, রিজার্ভেশন ও ফোন কল নেওয়া এবং টেবিলে বসানোর ব্যবস্থা করার কাজ। টেবিল প্রস্তুত ও মেনু দেওয়াও দায়িত্বের মধ্যে পড়ে। শিক্ষা: হসপিটালিটি বা সংশ্লিষ্ট ক্ষেত্রে পোস্ট-সেকেন্ডারি ডিপ্লোমা (পছন্দের প্রার্থী: হাই স্কুল বা সমমান)। অভিজ্ঞতা: একই বা সংশ্লিষ্ট ক্ষেত্রে কমপক্ষে ১-২ বছরের অভিজ্ঞতা। ভাষা: ইংরেজি ও আরবি ভাষায় দক্ষতা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Bayt.com-এ অ্যাকাউন্ট খুলে আবেদন করতে হয়; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে নিয়োগকর্তার কাছে ওয়ার্ক পারমিটের ব্যবস্থা যাচাই করুন। শুধু মেয়েরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Mohamed N. Al Hajery and Sons Co. LTD is hiring Restaurant Hostess in Kuwait, kuwait. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Bayt.com-এ অ্যাকাউন্ট খুলে আবেদন করতে হয়; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে নিয়োগকর্তার কাছে ওয়ার্ক পারমিটের ব্যবস্থা যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Mohamed N. Al Hajery and Sons Co. LTD — Restaurant Hostess, Kuwait"
+    url: "https://www.bayt.com/en/kuwait/jobs/restaurant-hostess-5358120/"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
