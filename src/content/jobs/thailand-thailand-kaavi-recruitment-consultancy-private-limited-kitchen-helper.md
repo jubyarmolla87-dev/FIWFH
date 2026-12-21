@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+originalTitle: "Kitchen Helper"
+occupation:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+sector: "hotel-restaurant"
+region: "asia"
+country: "thailand"
+city:
+  bn: "Thailand"
+  en: "Thailand"
+jobType: "full-time"
+employerName: "Kaavi Recruitment Consultancy Private Limited"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "দ্বাদশ পাস / অ্যাসোসিয়েট ডিগ্রি উল্লেখ আছে"
+  en: "দ্বাদশ পাস / অ্যাসোসিয়েট ডিগ্রি উল্লেখ আছে"
+experience:
+  bn: "১-২ বছর অভিজ্ঞতা"
+  en: "১-২ বছর অভিজ্ঞতা"
+gender: "male"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভারতভিত্তিক রিক্রুটমেন্ট কনসালট্যান্সির বিজ্ঞপ্তি; ডিউটি মিল, থাকা ও টিপসের কথা আছে, কিন্তু বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা স্পষ্টভাবে বলা হয়নি।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভারতভিত্তিক রিক্রুটমেন্ট কনসালট্যান্সির বিজ্ঞপ্তি; ডিউটি মিল, থাকা ও টিপসের কথা আছে, কিন্তু বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা স্পষ্টভাবে বলা হয়নি।"
+sourceKind: "aggregator"
+applicationUrl: "https://kaavirecruit.org/job/kaavi-recruitment-consutancy-prviate-limited-thailand-full-time-kitchen-helper-thailand/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-15
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-15।"
+  en: "আবেদনের শেষ তারিখ 2027-01-15।"
+summary:
+  bn: "রান্নাঘরে সবজি ধোয়া-কাটা, বাসন ধোয়া, পরিষ্কার-পরিচ্ছন্নতা ও মালামাল গোছানোর কাজে সাহায্য করতে হবে। শিক্ষা: দ্বাদশ পাস / অ্যাসোসিয়েট ডিগ্রি উল্লেখ আছে। অভিজ্ঞতা: ১-২ বছর অভিজ্ঞতা। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-15। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভারতভিত্তিক রিক্রুটমেন্ট কনসালট্যান্সির বিজ্ঞপ্তি; ডিউটি মিল, থাকা ও টিপসের কথা আছে, কিন্তু বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা স্পষ্টভাবে বলা হয়নি। শুধু ছেলেরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Kaavi Recruitment Consultancy Private Limited is hiring Kitchen Helper in Thailand, thailand. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-15। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভারতভিত্তিক রিক্রুটমেন্ট কনসালট্যান্সির বিজ্ঞপ্তি; ডিউটি মিল, থাকা ও টিপসের কথা আছে, কিন্তু বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা স্পষ্টভাবে বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Kaavi Recruitment Consultancy Private Limited — Kitchen Helper, Thailand"
+    url: "https://kaavirecruit.org/job/kaavi-recruitment-consutancy-prviate-limited-thailand-full-time-kitchen-helper-thailand/"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---

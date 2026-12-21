@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Floor Supervisor"
+  en: "Floor Supervisor"
+originalTitle: "Floor Supervisor"
+occupation:
+  bn: "Floor Supervisor"
+  en: "Floor Supervisor"
+sector: "hotel-restaurant"
+region: "asia"
+country: "turkey"
+city:
+  bn: "Izmir"
+  en: "Izmir"
+jobType: "full-time"
+employerName: "Accor"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "একই ধরনের পদে কমপক্ষে ২ বছরের অভিজ্ঞতা"
+  en: "একই ধরনের পদে কমপক্ষে ২ বছরের অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদন Accor-এর ক্যারিয়ার সাইট দিয়ে করতে হয় এবং অ্যাকাউন্ট লাগতে পারে; তুরস্কে কাজের জন্য নিয়োগকর্তার ওয়ার্ক পারমিট লাগে, কিন্তু এই বিজ্ঞপ্তিতে স্পনসরশিপের কথা বলা নেই।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদন Accor-এর ক্যারিয়ার সাইট দিয়ে করতে হয় এবং অ্যাকাউন্ট লাগতে পারে; তুরস্কে কাজের জন্য নিয়োগকর্তার ওয়ার্ক পারমিট লাগে, কিন্তু এই বিজ্ঞপ্তিতে স্পনসরশিপের কথা বলা নেই।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.hospitalityjobsuk.com/job/floor-supervisor-416467"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "ইজমিরের হোটেলে হাউসকিপিং কাজ ঠিকমতো ও সময়মতো হচ্ছে কিনা তদারকি, কর্মীদের শিডিউল সাজানো ও অতিথিদের অনুরোধ-অভিযোগ সামলানোর কাজ। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: একই ধরনের পদে কমপক্ষে ২ বছরের অভিজ্ঞতা। ভাষা: ইংরেজিতে ভালো দখল। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদন Accor-এর ক্যারিয়ার সাইট দিয়ে করতে হয় এবং অ্যাকাউন্ট লাগতে পারে; তুরস্কে কাজের জন্য নিয়োগকর্তার ওয়ার্ক পারমিট লাগে, কিন্তু এই বিজ্ঞপ্তিতে স্পনসরশিপের কথা বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Accor is hiring Floor Supervisor in Izmir, turkey. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদন Accor-এর ক্যারিয়ার সাইট দিয়ে করতে হয় এবং অ্যাকাউন্ট লাগতে পারে; তুরস্কে কাজের জন্য নিয়োগকর্তার ওয়ার্ক পারমিট লাগে, কিন্তু এই বিজ্ঞপ্তিতে স্পনসরশিপের কথা বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Accor — Floor Supervisor, Izmir"
+    url: "https://www.hospitalityjobsuk.com/job/floor-supervisor-416467"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
