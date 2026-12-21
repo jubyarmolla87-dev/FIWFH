@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner/Substitute"
+  en: "Cleaner/Substitute"
+originalTitle: "Cleaner/Substitute"
+occupation:
+  bn: "Cleaner/Substitute"
+  en: "Cleaner/Substitute"
+sector: "other"
+region: "europe"
+country: "sweden"
+city:
+  bn: "Lund and Malmö"
+  en: "Lund and Malmö"
+jobType: "full-time"
+employerName: "Städpulsen"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বাড়ি পরিষ্কার বা ফ্যাসিলিটি রক্ষণাবেক্ষণের পূর্ব অভিজ্ঞতা চাওয়া হয়েছে"
+  en: "বাড়ি পরিষ্কার বা ফ্যাসিলিটি রক্ষণাবেক্ষণের পূর্ব অভিজ্ঞতা চাওয়া হয়েছে"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি, আবেদনের আগে নিয়োগকর্তার কাছে কাজের অনুমতি সম্পর্কে নিশ্চিত হোন। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি, আবেদনের আগে নিয়োগকর্তার কাছে কাজের অনুমতি সম্পর্কে নিশ্চিত হোন। কাউকে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://statsskuld.se/en/lediga-jobs/943729/hemstadare-till-lund-och-malmo"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "লুন্ড ও মালমোতে ব্যক্তিগত গ্রাহকদের বাড়ি পরিষ্কারের বদলি (substitute) কাজ, প্রয়োজন অনুযায়ী ডাক পেলে কাজ। বেতন যৌথ চুক্তি অনুযায়ী। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বাড়ি পরিষ্কার বা ফ্যাসিলিটি রক্ষণাবেক্ষণের পূর্ব অভিজ্ঞতা চাওয়া হয়েছে। ভাষা: সুইডিশ অথবা ইংরেজি বলতে পারতে হবে। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি, আবেদনের আগে নিয়োগকর্তার কাছে কাজের অনুমতি সম্পর্কে নিশ্চিত হোন। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Städpulsen is hiring Cleaner/Substitute in Lund and Malmö, sweden. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি, আবেদনের আগে নিয়োগকর্তার কাছে কাজের অনুমতি সম্পর্কে নিশ্চিত হোন। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Städpulsen — Cleaner/Substitute, Lund and Malmö"
+    url: "https://statsskuld.se/en/lediga-jobs/943729/hemstadare-till-lund-och-malmo"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
