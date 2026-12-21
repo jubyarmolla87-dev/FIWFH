@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Housemaid"
+  en: "Housemaid"
+originalTitle: "Housemaid"
+occupation:
+  bn: "Housemaid"
+  en: "Housemaid"
+sector: "domestic-work"
+region: "asia"
+country: "nepal"
+city:
+  bn: "Kathmandu"
+  en: "Kathmandu"
+jobType: "full-time"
+employerName: "Household in Sitapaila (via Sahara Job Nepal)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+  en: "সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+gender: "female"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। শুধু নারী প্রার্থী চাওয়া হয়েছে; লিভ-ইন, খাবার ও থাকার সুবিধাসহ।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। শুধু নারী প্রার্থী চাওয়া হয়েছে; লিভ-ইন, খাবার ও থাকার সুবিধাসহ।"
+sourceKind: "aggregator"
+applicationUrl: "https://esaharajobs.com/job/housemaid-8/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-09
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-09।"
+  en: "আবেদনের শেষ তারিখ 2027-01-09।"
+summary:
+  bn: "কাঠমান্ডুর সিতাপাইলায় একটি বাসায় থাকা-খাওয়াসহ দৈনন্দিন ঘর পরিষ্কার ও গৃহস্থালি কাজে সহায়তা করতে হবে। আগ্রহী নারী প্রার্থীরা বিজ্ঞপ্তির মাধ্যমে যোগাযোগ করবেন। শিক্ষা: সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই। ভাষা: সোর্সে ভাষার শর্ত উল্লেখ নেই। বেতন: Negotiable / Month। আবেদনের শেষ তারিখ 2027-01-09। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। শুধু নারী প্রার্থী চাওয়া হয়েছে; লিভ-ইন, খাবার ও থাকার সুবিধাসহ। শুধু মেয়েরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Household in Sitapaila (via Sahara Job Nepal) is hiring Housemaid in Kathmandu, nepal. বেতন: Negotiable / Month। আবেদনের শেষ তারিখ 2027-01-09। বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। শুধু নারী প্রার্থী চাওয়া হয়েছে; লিভ-ইন, খাবার ও থাকার সুবিধাসহ। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Household in Sitapaila (via Sahara Job Nepal) — Housemaid, Kathmandu"
+    url: "https://esaharajobs.com/job/housemaid-8/"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---

@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner"
+  en: "Cleaner"
+originalTitle: "Cleaner"
+occupation:
+  bn: "Cleaner"
+  en: "Cleaner"
+sector: "other"
+region: "asia"
+country: "nepal"
+city:
+  bn: "Kathmandu"
+  en: "Kathmandu"
+jobType: "full-time"
+employerName: "A reputed organization (via Sahara Job Nepal)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+  en: "সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। ইমেইল/ফোনে যোগাযোগ করে আবেদন করতে বলা হয়েছে; খাবার ও থাকার সুবিধা উল্লেখ আছে।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। ইমেইল/ফোনে যোগাযোগ করে আবেদন করতে বলা হয়েছে; খাবার ও থাকার সুবিধা উল্লেখ আছে।"
+sourceKind: "aggregator"
+applicationUrl: "https://esaharajobs.com/job/cleaner-35/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-10
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-10।"
+  en: "আবেদনের শেষ তারিখ 2027-01-10।"
+summary:
+  bn: "কাঠমান্ডুর মাছাপোখরিতে রুম, মেঝে, ওয়াশরুম ও সাধারণ জায়গা পরিষ্কার রাখার কাজ। আগ্রহীরা বিজ্ঞপ্তির ইমেইল বা ফোনে যোগাযোগ করে আবেদন করবেন। শিক্ষা: সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: সোর্সে অভিজ্ঞতার শর্ত উল্লেখ নেই। ভাষা: সোর্সে ভাষার শর্ত উল্লেখ নেই। বেতন: Negotiable / Month। আবেদনের শেষ তারিখ 2027-01-10। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। ইমেইল/ফোনে যোগাযোগ করে আবেদন করতে বলা হয়েছে; খাবার ও থাকার সুবিধা উল্লেখ আছে। ছেলে-মেয়ে উভয়েই আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "A reputed organization (via Sahara Job Nepal) is hiring Cleaner in Kathmandu, nepal. বেতন: Negotiable / Month। আবেদনের শেষ তারিখ 2027-01-10। বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে স্পষ্ট নয় — আবেদনের আগে মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা সোর্সে উল্লেখ নেই। ইমেইল/ফোনে যোগাযোগ করে আবেদন করতে বলা হয়েছে; খাবার ও থাকার সুবিধা উল্লেখ আছে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "A reputed organization (via Sahara Job Nepal) — Cleaner, Kathmandu"
+    url: "https://esaharajobs.com/job/cleaner-35/"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
