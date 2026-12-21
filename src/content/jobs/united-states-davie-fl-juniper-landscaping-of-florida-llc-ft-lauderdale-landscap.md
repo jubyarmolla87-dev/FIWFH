@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Landscape Laborer (H-2B)"
+  en: "Landscape Laborer (H-2B)"
+originalTitle: "Landscape Laborer (H-2B)"
+occupation:
+  bn: "Landscape Laborer (H-2B)"
+  en: "Landscape Laborer (H-2B)"
+sector: "other"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Davie, FL"
+  en: "Davie, FL"
+jobType: "full-time"
+vacancies: 54
+employerName: "Juniper Landscaping of Florida, LLC. (Ft Lauderdale)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না"
+  en: "অভিজ্ঞতা লাগবে না"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না।"
+internationalApplicants: "open"
+internationalEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না।"
+bangladeshEligible: "yes"
+bangladeshEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না।"
+visaSupport: "employer-assisted"
+visaEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না।"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না।"
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-400-26336-398454"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
+summary:
+  bn: "যুক্তরাষ্ট্রের Florida-তে ল্যান্ডস্কেপিংয়ের মৌসুমি কাজ: ঘাস লাগানো ও কাটা, ছাঁটাই, গাছ লাগানো, পানি ও সার দেওয়া, খোঁড়াখুঁড়ি ও স্প্রিংকলার রক্ষণাবেক্ষণ। মৌসুম ২ মার্চ–৩০ অক্টোবর ২০২৭, সপ্তাহে ৪০ ঘণ্টা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত স্পষ্টভাবে উল্লেখ নেই; কাজের নির্দেশ বোঝার মতো ইংরেজি লাগতে পারে। বেতন: USD 19.28/hour, 40 hours/week। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Juniper Landscaping of Florida, LLC. (Ft Lauderdale) is hiring Landscape Laborer (H-2B) in Davie, FL, united-states. বেতন: USD 19.28/hour, 40 hours/week। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে ইমেইলে আবেদনের ঠিকানা দেওয়া আছে এবং এটি H-2B মৌসুমি কাজ; ১৭ জানুয়ারি ২০২৫ থেকে বাংলাদেশিরা জাতীয়তার কারণে H-2-এর জন্য অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন ও ভিসা অনুমোদনই চূড়ান্ত। ওয়ার্ক পারমিট/ভিসা দেওয়া না দেওয়ার সিদ্ধান্ত সরকারের। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Juniper Landscaping of Florida, LLC. (Ft Lauderdale) — Landscape Laborer (H-2B), Davie, FL"
+    url: "https://seasonaljobs.dol.gov/jobs/H-400-26336-398454"
+    type: "government"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-21
+lastUpdatedAt: 2026-12-21
+sponsored: false
+---
