@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner"
+  en: "Cleaner"
+originalTitle: "Cleaner"
+occupation:
+  bn: "Cleaner"
+  en: "Cleaner"
+sector: "hospitality"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Dubai"
+  en: "Dubai"
+jobType: "full-time"
+employerName: "ORO24 Facilities Management"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সোর্সে উল্লেখ নেই"
+  en: "সোর্সে উল্লেখ নেই"
+experience:
+  bn: "একই কাজে UAE-তে আগের অভিজ্ঞতা বাধ্যতামূলক; ভিজিট/ক্যান্সেল ভিসাধারী ও দ্রুত যোগ দিতে পারা প্রার্থীদের অগ্রাধিকার"
+  en: "একই কাজে UAE-তে আগের অভিজ্ঞতা বাধ্যতামূলক; ভিজিট/ক্যান্সেল ভিসাধারী ও দ্রুত যোগ দিতে পারা প্রার্থীদের অগ্রাধিকার"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "employer-assisted"
+visaEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে না — দুবাইয়ে সরাসরি সাক্ষাৎকার এবং UAE অভিজ্ঞতা বাধ্যতামূলক, তাই শুধু UAE-তে থাকা বাংলাদেশিরা পারবেন"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে না — দুবাইয়ে সরাসরি সাক্ষাৎকার এবং UAE অভিজ্ঞতা বাধ্যতামূলক, তাই শুধু UAE-তে থাকা বাংলাদেশিরা পারবেন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে না — দুবাইয়ে সরাসরি সাক্ষাৎকার এবং UAE অভিজ্ঞতা বাধ্যতামূলক, তাই শুধু UAE-তে থাকা বাংলাদেশিরা পারবেন"
+sourceKind: "aggregator"
+applicationUrl: "https://skillveta.com/walk-in/oro24-walk-in-interview-dubai-cleaner-23-december/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-23
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-23।"
+  en: "আবেদনের শেষ তারিখ 2026-12-23।"
+summary:
+  bn: "দুবাইয়ে কোম্পানির ভবন ও কমিউনিটিতে পরিষ্কার-পরিচ্ছন্নতার কাজ। ২৩ ডিসেম্বর সকাল ১০টা–দুপুর ১টা Umm Al Sheif-এর ORO24 প্রধান কার্যালয়ে সরাসরি সাক্ষাৎকার; থাকা, ভিসা, মেডিকেল ও ওভারটাইমের কথা বিজ্ঞপ্তিতে আছে। শিক্ষা: সোর্সে উল্লেখ নেই। অভিজ্ঞতা: একই কাজে UAE-তে আগের অভিজ্ঞতা বাধ্যতামূলক; ভিজিট/ক্যান্সেল ভিসাধারী ও দ্রুত যোগ দিতে পারা প্রার্থীদের অগ্রাধিকার। ভাষা: সোর্সে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-23। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে না — দুবাইয়ে সরাসরি সাক্ষাৎকার এবং UAE অভিজ্ঞতা বাধ্যতামূলক, তাই শুধু UAE-তে থাকা বাংলাদেশিরা পারবেন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "ORO24 Facilities Management is hiring Cleaner in Dubai, uae. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-23। বাংলাদেশ থেকে আবেদন করা যাবে না — দুবাইয়ে সরাসরি সাক্ষাৎকার এবং UAE অভিজ্ঞতা বাধ্যতামূলক, তাই শুধু UAE-তে থাকা বাংলাদেশিরা পারবেন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "ORO24 Facilities Management — Cleaner, Dubai"
+    url: "https://skillveta.com/walk-in/oro24-walk-in-interview-dubai-cleaner-23-december/"
+    type: "other"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---

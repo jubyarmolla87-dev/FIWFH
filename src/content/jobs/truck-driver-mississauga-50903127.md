@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Truck Driver"
+  en: "Truck Driver"
+originalTitle: "Truck Driver"
+occupation:
+  bn: "Truck Driver"
+  en: "Truck Driver"
+sector: "driving"
+region: "north-america"
+country: "canada"
+city:
+  bn: "Mississauga, ON"
+  en: "Mississauga, ON"
+jobType: "full-time"
+employerName: "Private employer (Job Bank #3741844)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক (হাই স্কুল) সার্টিফিকেট"
+  en: "মাধ্যমিক (হাই স্কুল) সার্টিফিকেট"
+experience:
+  bn: "১ বছর থেকে ২ বছরের কম অভিজ্ঞতা; AZ/Class 1 লাইসেন্স লাগবে"
+  en: "১ বছর থেকে ২ বছরের কম অভিজ্ঞতা; AZ/Class 1 লাইসেন্স লাগবে"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "yes"
+bangladeshEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে—নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট থাকা বা না থাকা অন্য প্রার্থীদের আবেদনও নিচ্ছেন বলে Job Bank-এ উল্লেখ আছে। তবে কানাডার Class 1/AZ ড্রাইভিং লাইসেন্স লাগবে এবং ওয়ার্ক পারমিট/LMIA অনুমোদন নিশ্চিত নয়। কাউকে টাকা দেবেন না।"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে—নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট থাকা বা না থাকা অন্য প্রার্থীদের আবেদনও নিচ্ছেন বলে Job Bank-এ উল্লেখ আছে। তবে কানাডার Class 1/AZ ড্রাইভিং লাইসেন্স লাগবে এবং ওয়ার্ক পারমিট/LMIA অনুমোদন নিশ্চিত নয়। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে—নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট থাকা বা না থাকা অন্য প্রার্থীদের আবেদনও নিচ্ছেন বলে Job Bank-এ উল্লেখ আছে। তবে কানাডার Class 1/AZ ড্রাইভিং লাইসেন্স লাগবে এবং ওয়ার্ক পারমিট/LMIA অনুমোদন নিশ্চিত নয়।"
+sourceKind: "government"
+applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50903127"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-01
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-01।"
+  en: "আবেদনের শেষ তারিখ 2027-01-01।"
+summary:
+  bn: "ট্রাক চালিয়ে পণ্য পরিবহন ও গাড়ির অবস্থা পরীক্ষা করতে হবে। যাত্রার আগে-পরে পরিদর্শন ও রেকর্ড রাখাও কাজের অংশ। শিক্ষা: মাধ্যমিক (হাই স্কুল) সার্টিফিকেট। অভিজ্ঞতা: ১ বছর থেকে ২ বছরের কম অভিজ্ঞতা; AZ/Class 1 লাইসেন্স লাগবে। ভাষা: ইংরেজি। বেতন: ঘণ্টায় ৩৮.৫০ কানাডীয় ডলার, সপ্তাহে ৫০ ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-01। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে—নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট থাকা বা না থাকা অন্য প্রার্থীদের আবেদনও নিচ্ছেন বলে Job Bank-এ উল্লেখ আছে। তবে কানাডার Class 1/AZ ড্রাইভিং লাইসেন্স লাগবে এবং ওয়ার্ক পারমিট/LMIA অনুমোদন নিশ্চিত নয়। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Private employer (Job Bank #3741844) is hiring Truck Driver in Mississauga, ON, canada. বেতন: ঘণ্টায় ৩৮.৫০ কানাডীয় ডলার, সপ্তাহে ৫০ ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-01। বাংলাদেশ থেকে আবেদন করা যাবে—নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট থাকা বা না থাকা অন্য প্রার্থীদের আবেদনও নিচ্ছেন বলে Job Bank-এ উল্লেখ আছে। তবে কানাডার Class 1/AZ ড্রাইভিং লাইসেন্স লাগবে এবং ওয়ার্ক পারমিট/LMIA অনুমোদন নিশ্চিত নয়। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Private employer (Job Bank #3741844) — Truck Driver, Mississauga, ON"
+    url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50903127"
+    type: "government"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
