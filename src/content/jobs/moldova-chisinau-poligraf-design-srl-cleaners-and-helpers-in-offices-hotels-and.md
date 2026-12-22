@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaners and Helpers in Offices, Hotels and Other Establishments"
+  en: "Cleaners and Helpers in Offices, Hotels and Other Establishments"
+originalTitle: "Cleaners and Helpers in Offices, Hotels and Other Establishments"
+occupation:
+  bn: "Cleaners and Helpers in Offices, Hotels and Other Establishments"
+  en: "Cleaners and Helpers in Offices, Hotels and Other Establishments"
+sector: "other"
+region: "europe"
+country: "moldova"
+city:
+  bn: "Chisinau"
+  en: "Chisinau"
+jobType: "full-time"
+employerName: "POLIGRAF-DESIGN SRL"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "সোর্সে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই"
+  en: "সোর্সে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা উল্লেখ নেই; দ্রুত উত্তরের জন্য ANOFM-এর অফিসিয়াল পেজেও আবেদন করতে বলা হয়েছে। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা উল্লেখ নেই; দ্রুত উত্তরের জন্য ANOFM-এর অফিসিয়াল পেজেও আবেদন করতে বলা হয়েছে। কাউকে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://jobsur.com/md-en/job/anofm-md-ea604710-980e-4df9-b74a-b128062617ee"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-21
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+summary:
+  bn: "মলদোভার চিশিনাউতে অফিস, কর্মক্ষেত্র ও সাধারণ কক্ষ প্রতিদিন পরিষ্কার করার কাজ; কর্মসংস্থান চুক্তির কথা উল্লেখ আছে। মূল বিজ্ঞপ্তি মলদোভার জাতীয় কর্মসংস্থান সংস্থা ANOFM-এর পোর্টালে প্রকাশিত। শিক্ষা: সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: সোর্সে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই। ভাষা: সোর্সে ভাষার শর্ত উল্লেখ নেই। বেতন: মাসে 10,000 MDL গ্রস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা উল্লেখ নেই; দ্রুত উত্তরের জন্য ANOFM-এর অফিসিয়াল পেজেও আবেদন করতে বলা হয়েছে। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "POLIGRAF-DESIGN SRL is hiring Cleaners and Helpers in Offices, Hotels and Other Establishments in Chisinau, moldova. বেতন: মাসে 10,000 MDL গ্রস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন: বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা উল্লেখ নেই; দ্রুত উত্তরের জন্য ANOFM-এর অফিসিয়াল পেজেও আবেদন করতে বলা হয়েছে। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "POLIGRAF-DESIGN SRL — Cleaners and Helpers in Offices, Hotels and Other Establishments, Chisinau"
+    url: "https://jobsur.com/md-en/job/anofm-md-ea604710-980e-4df9-b74a-b128062617ee"
+    type: "other"
+    accessedAt: 2026-12-21
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-21
+reviewDueAt: 2026-12-28
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
