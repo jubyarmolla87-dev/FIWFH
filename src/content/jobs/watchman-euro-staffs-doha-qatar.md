@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Watchman"
+  en: "Watchman"
+originalTitle: "Watchman"
+occupation:
+  bn: "Watchman"
+  en: "Watchman"
+sector: "other"
+region: "middle-east"
+country: "qatar"
+city:
+  bn: "Doha"
+  en: "Doha"
+jobType: "full-time"
+employerName: "Euro Staffs"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "ওয়াচম্যান বা সিকিউরিটি গার্ডের আগের অভিজ্ঞতা থাকলে ভালো"
+  en: "ওয়াচম্যান বা সিকিউরিটি গার্ডের আগের অভিজ্ঞতা থাকলে ভালো"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাজটি দোহায় সরাসরি উপস্থিত হয়ে করতে হবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাজটি দোহায় সরাসরি উপস্থিত হয়ে করতে হবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://eurostaffs.org/job/watchman"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+summary:
+  bn: "দোহায় রিয়েল এস্টেট কোম্পানির ভবনের প্রবেশ-প্রস্থান নিয়ন্ত্রণ, টহল ও পরিদর্শনের কাজ। দৈনিক লগবুক রাখা এবং জরুরি অবস্থায় দ্রুত জানানোও দায়িত্বের মধ্যে পড়ে। রাত ও ছুটির দিনসহ শিফটে কাজ করতে হতে পারে। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: ওয়াচম্যান বা সিকিউরিটি গার্ডের আগের অভিজ্ঞতা থাকলে ভালো। ভাষা: মৌলিক যোগাযোগ দক্ষতা। বেতন: মাসে QAR ১,৫০০–১,৮০০। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাজটি দোহায় সরাসরি উপস্থিত হয়ে করতে হবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Euro Staffs is hiring Watchman in Doha, qatar. বেতন: মাসে QAR ১,৫০০–১,৮০০। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। কাজটি দোহায় সরাসরি উপস্থিত হয়ে করতে হবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Euro Staffs — Watchman, Doha"
+    url: "https://eurostaffs.org/job/watchman"
+    type: "other"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
