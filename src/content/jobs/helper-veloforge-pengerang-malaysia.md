@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Helper"
+  en: "Helper"
+originalTitle: "Helper"
+occupation:
+  bn: "Helper"
+  en: "Helper"
+sector: "manufacturing"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Pengerang"
+  en: "Pengerang"
+jobType: "full-time"
+employerName: "Veloforge"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সোর্সে উল্লেখ নেই"
+  en: "সোর্সে উল্লেখ নেই"
+experience:
+  bn: "শিল্প বা নির্মাণ সাইটের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক নয়"
+  en: "শিল্প বা নির্মাণ সাইটের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক নয়"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। LinkedIn-এ অনলাইনে আবেদন করা যায়, কিন্তু বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। LinkedIn-এ অনলাইনে আবেদন করা যায়, কিন্তু বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/helper-4501858981"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+summary:
+  bn: "শিল্প সাইটে দক্ষ শ্রমিকদের সাহায্য করা, মালামাল সরানো, কাজের জায়গা প্রস্তুত করা এবং সরঞ্জাম পরিষ্কার ও গুছিয়ে রাখতে হবে। শারীরিক পরিশ্রমের কাজ, নিরাপত্তা নিয়ম ও PPE ব্যবহার বাধ্যতামূলক। শিক্ষা: সোর্সে উল্লেখ নেই। অভিজ্ঞতা: শিল্প বা নির্মাণ সাইটের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক নয়। ভাষা: মৌলিক যোগাযোগ দক্ষতা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। LinkedIn-এ অনলাইনে আবেদন করা যায়, কিন্তু বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Veloforge is hiring Helper in Pengerang, malaysia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। LinkedIn-এ অনলাইনে আবেদন করা যায়, কিন্তু বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Veloforge — Helper, Pengerang"
+    url: "https://www.linkedin.com/jobs/view/helper-4501858981"
+    type: "other"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
