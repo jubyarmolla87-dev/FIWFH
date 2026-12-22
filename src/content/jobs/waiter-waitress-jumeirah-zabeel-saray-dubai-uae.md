@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter/Waitress - F&B Service"
+  en: "Waiter/Waitress - F&B Service"
+originalTitle: "Waiter/Waitress - F&B Service"
+occupation:
+  bn: "Waiter/Waitress - F&B Service"
+  en: "Waiter/Waitress - F&B Service"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Dubai"
+  en: "Dubai"
+jobType: "full-time"
+employerName: "Jumeirah Zabeel Saray"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাইস্কুল ডিপ্লোমা বা সমমান"
+  en: "হাইস্কুল ডিপ্লোমা বা সমমান"
+experience:
+  bn: "একই ধরনের খাবার-পানীয় সেবায় কমপক্ষে ১ বছরের অভিজ্ঞতা, পাঁচতারা বা বিলাসবহুল হোটেলে হলে ভালো"
+  en: "একই ধরনের খাবার-পানীয় সেবায় কমপক্ষে ১ বছরের অভিজ্ঞতা, পাঁচতারা বা বিলাসবহুল হোটেলে হলে ভালো"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি, আবেদনের শেষ তারিখ ২০ জানুয়ারি ২০২৭। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি, আবেদনের শেষ তারিখ ২০ জানুয়ারি ২০২৭।"
+sourceKind: "aggregator"
+applicationUrl: "https://jobs.rqmbooks.com/job/f90cf686-a13f-40c8-8200-335446218fd8"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-20
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-20।"
+  en: "আবেদনের শেষ তারিখ 2027-01-20।"
+summary:
+  bn: "পাম জুমেইরার রিসোর্টের রেস্তোরাঁয় অতিথিদের খাবার-পানীয় পরিবেশন, অর্ডার নেওয়া ও টেবিল সাজানো-গোছানো করতে হবে। পরিচ্ছন্নতা ও খাদ্য-নিরাপত্তার নিয়ম মেনে দ্রুত সেবা দিতে হবে। শিক্ষা: হাইস্কুল ডিপ্লোমা বা সমমান। অভিজ্ঞতা: একই ধরনের খাবার-পানীয় সেবায় কমপক্ষে ১ বছরের অভিজ্ঞতা, পাঁচতারা বা বিলাসবহুল হোটেলে হলে ভালো। ভাষা: ভালো যোগাযোগের দক্ষতা; নির্দিষ্ট ভাষার নাম উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-20। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি, আবেদনের শেষ তারিখ ২০ জানুয়ারি ২০২৭। ছেলে-মেয়ে উভয়েই আবেদন করতে পারবেন (বিজ্ঞপ্তিতে স্পষ্ট বলা হয়েছে)। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Jumeirah Zabeel Saray is hiring Waiter/Waitress - F&B Service in Dubai, uae. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-20। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি, আবেদনের শেষ তারিখ ২০ জানুয়ারি ২০২৭। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Jumeirah Zabeel Saray — Waiter/Waitress - F&B Service, Dubai"
+    url: "https://jobs.rqmbooks.com/job/f90cf686-a13f-40c8-8200-335446218fd8"
+    type: "other"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
