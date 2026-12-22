@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Home Care Assistant"
+  en: "Home Care Assistant"
+originalTitle: "Home Care Assistant"
+occupation:
+  bn: "Home Care Assistant"
+  en: "Home Care Assistant"
+sector: "caregiving"
+region: "europe"
+country: "united-kingdom"
+city:
+  bn: "Coventry"
+  en: "Coventry"
+jobType: "full-time"
+employerName: "Home Instead"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না; প্রশিক্ষণ ও সহায়তা দেওয়া হবে"
+  en: "অভিজ্ঞতা লাগবে না; প্রশিক্ষণ ও সহায়তা দেওয়া হবে"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; DBS যাচাই লাগবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; DBS যাচাই লাগবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://topnottinghamshirecareers.co.uk/jobs/home-care-assistant-coventry-midlands/3130933145-2/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+summary:
+  bn: "ক্লায়েন্টদের সঙ্গ দেওয়া, ব্যক্তিগত যত্ন, খাবার রান্না ও কেনাকাটায় সাহায্য করতে হবে। প্রয়োজনে অ্যাপয়েন্টমেন্ট বা বাইরে যাওয়ার সময় সঙ্গে থাকতে হতে পারে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; প্রশিক্ষণ ও সহায়তা দেওয়া হবে। ভাষা: ইংরেজিতে দক্ষতা ও চমৎকার যোগাযোগের ক্ষমতা। বেতন: সাপ্তাহিক ছুটির দিনে 14.50–15.50 পর্যন্ত (মুদ্রা ও একক বিজ্ঞপ্তিতে স্পষ্ট নয়)। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; DBS যাচাই লাগবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Home Instead is hiring Home Care Assistant in Coventry, united-kingdom. বেতন: সাপ্তাহিক ছুটির দিনে 14.50–15.50 পর্যন্ত (মুদ্রা ও একক বিজ্ঞপ্তিতে স্পষ্ট নয়)। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; DBS যাচাই লাগবে, ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Home Instead — Home Care Assistant, Coventry"
+    url: "https://topnottinghamshirecareers.co.uk/jobs/home-care-assistant-coventry-midlands/3130933145-2/"
+    type: "other"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
