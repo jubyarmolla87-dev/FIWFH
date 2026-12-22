@@ -1,0 +1,68 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "General Farmworker"
+  en: "General Farmworker"
+originalTitle: "General Farmworker"
+occupation:
+  bn: "General Farmworker"
+  en: "General Farmworker"
+sector: "agriculture"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Tetonia, ID"
+  en: "Tetonia, ID"
+jobType: "full-time"
+employerName: "Triple R Farms, LLC"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "সাধারণ খামার কাজে 20 দিনের অভিজ্ঞতা ও একজন রেফারেন্সের তথ্য"
+  en: "সাধারণ খামার কাজে 20 দিনের অভিজ্ঞতা ও একজন রেফারেন্সের তথ্য"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "yes"
+bangladeshEvidence: "বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2A মৌসুমি job order; বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার petition ও মার্কিন ভিসা অনুমোদনই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। কাউকে টাকা দেবেন না।"
+visaSupport: "employer-assisted"
+visaEvidence: "H-2A wage $11.60 stated in official SeasonalJobs job order H-300-26343-418978"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2A মৌসুমি job order; বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার petition ও মার্কিন ভিসা অনুমোদনই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2A মৌসুমি job order; বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার petition ও মার্কিন ভিসা অনুমোদনই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই।"
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-300-26343-418978"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন।"
+summary:
+  bn: "বীজ আলু, শস্য ও খড় উৎপাদনের নানা খামার কাজ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: সাধারণ খামার কাজে 20 দিনের অভিজ্ঞতা ও একজন রেফারেন্সের তথ্য। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: ঘণ্টায় 13.34 মার্কিন ডলার (H-2A মজুরি ঘণ্টায় 11.60 ডলার উল্লেখ আছে), সপ্তাহে 48 ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2A মৌসুমি job order; বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার petition ও মার্কিন ভিসা অনুমোদনই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Triple R Farms, LLC is hiring General Farmworker in Tetonia, ID, united-states. বেতন: ঘণ্টায় 13.34 মার্কিন ডলার (H-2A মজুরি ঘণ্টায় 11.60 ডলার উল্লেখ আছে), সপ্তাহে 48 ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই — মূল সোর্সে দেখে নিন। বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2A মৌসুমি job order; বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার petition ও মার্কিন ভিসা অনুমোদনই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Triple R Farms, LLC — General Farmworker, Tetonia, ID"
+    url: "https://seasonaljobs.dol.gov/jobs/H-300-26343-418978"
+    type: "government"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
