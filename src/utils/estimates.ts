@@ -56,7 +56,23 @@ function dominantGroup(groups: Map<string, SalaryGroup>): SalaryGroup | undefine
   return best && best.count >= minSamples ? best : undefined;
 }
 
+/*
+ * Memoized by records-array identity (2026-12-22 deploy timeout fix).
+ * JobDetail called this on every one of ~16,000 generated pages, each time
+ * scanning all 8,000+ jobs. loadSite() now returns the same array for the
+ * whole build, so the estimates are computed once and reused.
+ */
+const estimatesCache = new WeakMap<JobRecord[], JobEstimates>();
+
 export function buildJobEstimates(records: JobRecord[]): JobEstimates {
+  const cached = estimatesCache.get(records);
+  if (cached) return cached;
+  const result = computeJobEstimates(records);
+  estimatesCache.set(records, result);
+  return result;
+}
+
+function computeJobEstimates(records: JobRecord[]): JobEstimates {
   const pool = records.filter(
     (r) => r.data.status === 'published' && !r.data.demo && r.data.ownerApproved && r.data.verification !== 'C',
   );
@@ -86,7 +102,9 @@ export function buildJobEstimates(records: JobRecord[]): JobEstimates {
     const d = r.data;
     if (d.bdtEstimate) {
       const key = `${d.country}|${d.sector}`;
-      bdtGroups.set(key, [...(bdtGroups.get(key) ?? []), d.bdtEstimate]);
+      const arr = bdtGroups.get(key) ?? [];
+      arr.push(d.bdtEstimate);
+      bdtGroups.set(key, arr);
     }
     if (hasPublishedSalaryEvidence(d) && d.currency && d.salaryMin !== undefined) {
       const groupKey = `${d.currency}|${d.salaryPeriod}`;

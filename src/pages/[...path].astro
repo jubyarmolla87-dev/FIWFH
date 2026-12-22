@@ -62,6 +62,42 @@ export const getStaticPaths = (async () => {
     routes.push({ params: { path }, props: { lang, ...props } });
   };
 
+  /*
+   * Related jobs, indexed once (2026-12-22 deploy timeout fix).
+   * The old code ran three full scans of all jobs for every job in every
+   * language (8,000+ jobs -> ~400M comparisons plus huge intermediate
+   * arrays). Same ordering as before: same country+sector first, then same
+   * country, then same sector elsewhere; jobs stay in newest-first order
+   * because each bucket is filled in jobs order.
+   */
+  const byCountrySector = new Map<string, typeof jobs>();
+  const byCountry = new Map<string, typeof jobs>();
+  const bySector = new Map<string, typeof jobs>();
+  const pushTo = (map: Map<string, typeof jobs>, key: string, job: (typeof jobs)[number]) => {
+    const arr = map.get(key) ?? [];
+    arr.push(job);
+    map.set(key, arr);
+  };
+  for (const job of jobs) {
+    pushTo(byCountrySector, `${job.data.country}|${job.data.sector}`, job);
+    pushTo(byCountry, job.data.country, job);
+    pushTo(bySector, job.data.sector, job);
+  }
+  const relatedByJobId = new Map<string, typeof jobs>();
+  for (const job of jobs) {
+    const related: typeof jobs = [];
+    const take = (bucket: typeof jobs | undefined, keep: (j: (typeof jobs)[number]) => boolean) => {
+      for (const j of bucket ?? []) {
+        if (related.length >= 3) return;
+        if (j.id !== job.id && keep(j)) related.push(j);
+      }
+    };
+    take(byCountrySector.get(`${job.data.country}|${job.data.sector}`), () => true);
+    take(byCountry.get(job.data.country), (j) => j.data.sector !== job.data.sector);
+    take(bySector.get(job.data.sector), (j) => j.data.country !== job.data.country);
+    relatedByJobId.set(job.id, related);
+  }
+
   for (const lang of LANGS) {
     /* home: English is served by /src/pages/index.astro, so only the Bengali
        root is generated here. */
@@ -70,14 +106,7 @@ export const getStaticPaths = (async () => {
     add(lang, 'jobs', { page: 'jobs' });
 
     for (const job of jobs) {
-      /* Same-country jobs first (owner redesign); same-sector only fills. */
-      const sameBoth = jobs.filter((j) => j.id !== job.id && j.data.country === job.data.country && j.data.sector === job.data.sector);
-      const sameCountry = jobs.filter((j) => j.id !== job.id && j.data.country === job.data.country && j.data.sector !== job.data.sector);
-      const sameSector = jobs.filter(
-        (j) => j.id !== job.id && j.data.country !== job.data.country && j.data.sector === job.data.sector,
-      );
-      const related = [...sameBoth, ...sameCountry, ...sameSector].slice(0, 3);
-      add(lang, `jobs/${job.id}`, { page: 'job', job, related });
+      add(lang, `jobs/${job.id}`, { page: 'job', job, related: relatedByJobId.get(job.id) ?? [] });
     }
 
     /* Career discovery: only verified occupation identities and publishable
