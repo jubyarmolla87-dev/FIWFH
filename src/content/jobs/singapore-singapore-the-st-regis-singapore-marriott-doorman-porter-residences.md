@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Doorman/Porter (Residences)"
+  en: "Doorman/Porter (Residences)"
+originalTitle: "Doorman/Porter (Residences)"
+occupation:
+  bn: "Doorman/Porter (Residences)"
+  en: "Doorman/Porter (Residences)"
+sector: "hospitality"
+region: "asia"
+country: "singapore"
+city:
+  bn: "Singapore"
+  en: "Singapore"
+jobType: "full-time"
+employerName: "The St. Regis Singapore (Marriott)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল ডিপ্লোমা বা GED সমমানের শিক্ষা"
+  en: "হাই স্কুল ডিপ্লোমা বা GED সমমানের শিক্ষা"
+experience:
+  bn: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না; কোনো লাইসেন্স বা সার্টিফিকেটও লাগবে না"
+  en: "সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না; কোনো লাইসেন্স বা সার্টিফিকেটও লাগবে না"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; সিঙ্গাপুরের ওয়ার্ক পাস বা স্পন্সরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; সিঙ্গাপুরের ওয়ার্ক পাস বা স্পন্সরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই।"
+sourceKind: "employer"
+applicationUrl: "https://careers.marriott.com/doorman-porter-residences-the-st-regis-singapore/job/P1-7804817-0"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-22
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "অতিথিদের আসা-যাওয়ায় সাহায্য করা, তাদের অনুরোধ মেটানো এবং হোটেলের আশপাশের এলাকা সম্পর্কে জানানো। বেশিরভাগ সময় দাঁড়িয়ে কাজ করতে হবে। শিক্ষা: হাই স্কুল ডিপ্লোমা বা GED সমমানের শিক্ষা। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না; কোনো লাইসেন্স বা সার্টিফিকেটও লাগবে না। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; সিঙ্গাপুরের ওয়ার্ক পাস বা স্পন্সরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "The St. Regis Singapore (Marriott) is hiring Doorman/Porter (Residences) in Singapore, singapore. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন; সিঙ্গাপুরের ওয়ার্ক পাস বা স্পন্সরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "The St. Regis Singapore (Marriott) — Doorman/Porter (Residences), Singapore"
+    url: "https://careers.marriott.com/doorman-porter-residences-the-st-regis-singapore/job/P1-7804817-0"
+    type: "employer"
+    accessedAt: 2026-12-22
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-22
+reviewDueAt: 2026-12-29
+ownerApproved: true
+publishedAt: 2026-12-22
+lastUpdatedAt: 2026-12-22
+sponsored: false
+---
