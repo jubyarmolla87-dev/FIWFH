@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Production Operator"
+  en: "Production Operator"
+originalTitle: "Production Operator"
+occupation:
+  bn: "Production Operator"
+  en: "Production Operator"
+sector: "manufacturing"
+region: "europe"
+country: "serbia"
+city:
+  bn: "Kraljevo"
+  en: "Kraljevo"
+jobType: "full-time"
+employerName: "Bimbo Adria (Don Don)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বেকারিতে কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক বলা হয়নি"
+  en: "বেকারিতে কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক বলা হয়নি"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://serbiahub.com/en/detail/jobs/54365"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "উৎপাদন প্ল্যান্টে সহায়ক কাজ, পণ্য প্যাকেজিং ও বাছাই, মেশিন ব্যবহার এবং কর্মস্থল পরিষ্কার রাখা; শিফট ও নাইট শিফটে কাজের ইচ্ছা থাকতে হবে। বিজ্ঞপ্তিতে Kraljevo, Leskovac, Niš, Novi Sad, Paraćinসহ একাধিক স্থান উল্লেখ আছে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বেকারিতে কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক বলা হয়নি ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Bimbo Adria (Don Don) is hiring Production Operator in Kraljevo, serbia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Bimbo Adria (Don Don) — Production Operator, Kraljevo"
+    url: "https://serbiahub.com/en/detail/jobs/54365"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
