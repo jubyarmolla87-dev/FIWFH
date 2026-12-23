@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter / Steward"
+  en: "Waiter / Steward"
+originalTitle: "Waiter / Steward"
+occupation:
+  bn: "Waiter / Steward"
+  en: "Waiter / Steward"
+sector: "hotel-restaurant"
+region: "asia"
+country: "india"
+city:
+  bn: "Delhi"
+  en: "Delhi"
+jobType: "full-time"
+employerName: "AKASH HOSPITALITY"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "দশম শ্রেণির নিচে (< 10th Pass)"
+  en: "দশম শ্রেণির নিচে (< 10th Pass)"
+experience:
+  bn: "ফ্রেশার (অভিজ্ঞতা লাগবে না)"
+  en: "ফ্রেশার (অভিজ্ঞতা লাগবে না)"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.workindia.in/jobs/waiter_steward-chandni_chowk-delhi-12247971/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "খাবার ও পানীয় পরিবেশন, টেবিল সাজাতে সাহায্য এবং রান্নাঘরের কর্মীদের খাবার তৈরি ও পরিষ্কারে সহায়তা করা। শিক্ষা: দশম শ্রেণির নিচে (< 10th Pass) অভিজ্ঞতা: ফ্রেশার (অভিজ্ঞতা লাগবে না) ভাষা: ইংরেজি লাগবে না বেতন: Rs. 18,000 - Rs. 20,000। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে ও মেয়ে উভয়ই আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "AKASH HOSPITALITY is hiring Waiter / Steward in Delhi, india. বেতন: Rs. 18,000 - Rs. 20,000। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "AKASH HOSPITALITY — Waiter / Steward, Delhi"
+    url: "https://www.workindia.in/jobs/waiter_steward-chandni_chowk-delhi-12247971/"
+    type: "employer"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
