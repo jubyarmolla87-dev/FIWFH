@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Garson (Waiter)"
+  en: "Garson (Waiter)"
+originalTitle: "Garson (Waiter)"
+occupation:
+  bn: "Garson (Waiter)"
+  en: "Garson (Waiter)"
+sector: "hotel-restaurant"
+region: "asia"
+country: "turkey"
+city:
+  bn: "Istanbul"
+  en: "Istanbul"
+jobType: "full-time"
+employerName: "Pelit Pastacılık ve Gıda San. A.Ş."
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কমপক্ষে প্রাথমিক শিক্ষা শেষ করা থাকতে হবে।"
+  en: "কমপক্ষে প্রাথমিক শিক্ষা শেষ করা থাকতে হবে।"
+experience:
+  bn: "অভিজ্ঞ বা অনভিজ্ঞ দুজনই আবেদন করতে পারবেন; ক্যাফে/রেস্তোরাঁয় গারসন হিসেবে অভিজ্ঞতা থাকলে ভালো।"
+  en: "অভিজ্ঞ বা অনভিজ্ঞ দুজনই আবেদন করতে পারবেন; ক্যাফে/রেস্তোরাঁয় গারসন হিসেবে অভিজ্ঞতা থাকলে ভালো।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.kariyer.net/is-ilani/pelit-pastacilik-ve-gida-san-a-s-garson-pelit-ortakoy-4618285"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "ইস্তাম্বুলের ওরতাকয় শাখায় অতিথিদের স্বাগত জানানো, অর্ডার নেওয়া ও খাবার পরিবেশন করা এবং টেবিল-সার্ভিস এলাকা পরিষ্কার রাখার কাজ। শিক্ষা: কমপক্ষে প্রাথমিক শিক্ষা শেষ করা থাকতে হবে। অভিজ্ঞতা: অভিজ্ঞ বা অনভিজ্ঞ দুজনই আবেদন করতে পারবেন; ক্যাফে/রেস্তোরাঁয় গারসন হিসেবে অভিজ্ঞতা থাকলে ভালো। ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Pelit Pastacılık ve Gıda San. A.Ş. is hiring Garson (Waiter) in Istanbul, turkey. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Pelit Pastacılık ve Gıda San. A.Ş. — Garson (Waiter), Istanbul"
+    url: "https://www.kariyer.net/is-ilani/pelit-pastacilik-ve-gida-san-a-s-garson-pelit-ortakoy-4618285"
+    type: "employer"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
