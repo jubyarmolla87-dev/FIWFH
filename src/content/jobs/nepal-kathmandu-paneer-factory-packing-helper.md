@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Packing Helper"
+  en: "Packing Helper"
+originalTitle: "Packing Helper"
+occupation:
+  bn: "Packing Helper"
+  en: "Packing Helper"
+sector: "manufacturing"
+region: "asia"
+country: "nepal"
+city:
+  bn: "Kathmandu"
+  en: "Kathmandu"
+jobType: "full-time"
+employerName: "Paneer Factory"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "SLC/SEE (দশম শ্রেণি) পাস"
+  en: "SLC/SEE (দশম শ্রেণি) পাস"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+gender: "male"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে ভিসা স্পনসরশিপের কথা উল্লেখ নেই। বয়স ২০ বছরের বেশি হতে হবে এবং বেতন আলোচনা সাপেক্ষে বলা হয়েছে। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে ভিসা স্পনসরশিপের কথা উল্লেখ নেই। বয়স ২০ বছরের বেশি হতে হবে এবং বেতন আলোচনা সাপেক্ষে বলা হয়েছে।"
+sourceKind: "aggregator"
+applicationUrl: "https://allnepaljob.com/hot-job/packing-helper-713"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-25
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-25।"
+  en: "আবেদনের শেষ তারিখ 2027-01-25।"
+summary:
+  bn: "কাঠমান্ডুর নারানথানে পনির কারখানায় প্যাকিং সহায়কের কাজ, সকাল ৬টা থেকে সন্ধ্যা ৭টা পর্যন্ত ডিউটি। থাকা, খাবার ও চিকিৎসা খরচ দেওয়ার কথা বলা হয়েছে। আবেদনের শেষ তারিখ ২৫ জানুয়ারি ২০২৭। শিক্ষা: SLC/SEE (দশম শ্রেণি) পাস অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-25। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে ভিসা স্পনসরশিপের কথা উল্লেখ নেই। বয়স ২০ বছরের বেশি হতে হবে এবং বেতন আলোচনা সাপেক্ষে বলা হয়েছে। ছেলেরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Paneer Factory is hiring Packing Helper in Kathmandu, nepal. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-25। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে ভিসা স্পনসরশিপের কথা উল্লেখ নেই। বয়স ২০ বছরের বেশি হতে হবে এবং বেতন আলোচনা সাপেক্ষে বলা হয়েছে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Paneer Factory — Packing Helper, Kathmandu"
+    url: "https://allnepaljob.com/hot-job/packing-helper-713"
+    type: "agency"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
