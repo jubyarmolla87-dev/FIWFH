@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Assistant (M/W)"
+  en: "Kitchen Assistant (M/W)"
+originalTitle: "Kitchen Assistant (M/W)"
+occupation:
+  bn: "Kitchen Assistant (M/W)"
+  en: "Kitchen Assistant (M/W)"
+sector: "hotel-restaurant"
+region: "europe"
+country: "greece"
+city:
+  bn: "Club Med Resorts Greece"
+  en: "Club Med Resorts Greece"
+jobType: "full-time"
+employerName: "Club Med"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে স্পষ্ট উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে স্পষ্ট উল্লেখ নেই"
+experience:
+  bn: "সৃজনশীল, গোছানো, দলগত কাজে ভালো ও স্বাস্থ্যবিধিতে নিখুঁত হতে হবে।"
+  en: "সৃজনশীল, গোছানো, দলগত কাজে ভালো ও স্বাস্থ্যবিধিতে নিখুঁত হতে হবে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "employer"
+applicationUrl: "https://www.clubmedjobs.com/en/job/greece/kitchen-assistant-m-w/2748/10369254784"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "খাবার ঠিকভাবে সাজানো আছে কিনা দেখা, বুফে সাজানো-আকর্ষণীয় রাখা ও পূরণ করা (প্রতি সার্ভিসে ৬০০–১০০০ অতিথি), বুফেতে প্লেট সাজিয়ে দেওয়া, স্বাস্থ্য ও নিরাপত্তা বিধি মেনে চলা। নির্দিষ্ট মেয়াদের চুক্তি; রিসোর্টে থাকা-খাওয়া নির্দিষ্ট ফিতে অন্তর্ভুক্ত। শিক্ষা: বিজ্ঞপ্তিতে স্পষ্ট উল্লেখ নেই অভিজ্ঞতা: সৃজনশীল, গোছানো, দলগত কাজে ভালো ও স্বাস্থ্যবিধিতে নিখুঁত হতে হবে। ভাষা: বিজ্ঞপ্তিতে স্পষ্ট উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Club Med is hiring Kitchen Assistant (M/W) in Club Med Resorts Greece, greece. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Club Med — Kitchen Assistant (M/W), Club Med Resorts Greece"
+    url: "https://www.clubmedjobs.com/en/job/greece/kitchen-assistant-m-w/2748/10369254784"
+    type: "employer"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
