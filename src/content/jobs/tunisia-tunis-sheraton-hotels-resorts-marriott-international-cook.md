@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cook"
+  en: "Cook"
+originalTitle: "Cook"
+occupation:
+  bn: "Cook"
+  en: "Cook"
+sector: "hotel-restaurant"
+region: "africa"
+country: "tunisia"
+city:
+  bn: "Tunis"
+  en: "Tunis"
+jobType: "full-time"
+employerName: "Sheraton Hotels & Resorts (Marriott International)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল ডিপ্লোমা বা সমমান (GED)"
+  en: "হাই স্কুল ডিপ্লোমা বা সমমান (GED)"
+experience:
+  bn: "সংশ্লিষ্ট কাজে কমপক্ষে ১ বছরের অভিজ্ঞতা"
+  en: "সংশ্লিষ্ট কাজে কমপক্ষে ১ বছরের অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.linkedin.com/jobs/view/4483695872"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "রান্নার উপকরণ তৈরি, রেসিপি ও মান অনুযায়ী খাবার রান্না, ঠান্ডা খাবার তৈরি, চুলা/ওভেন/গ্রিল চালানো এবং রান্নাঘর ধোয়া-জীবাণুমুক্ত করা। শিক্ষা: হাই স্কুল ডিপ্লোমা বা সমমান (GED) অভিজ্ঞতা: সংশ্লিষ্ট কাজে কমপক্ষে ১ বছরের অভিজ্ঞতা ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Sheraton Hotels & Resorts (Marriott International) is hiring Cook in Tunis, tunisia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Sheraton Hotels & Resorts (Marriott International) — Cook, Tunis"
+    url: "https://www.linkedin.com/jobs/view/4483695872"
+    type: "employer"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
