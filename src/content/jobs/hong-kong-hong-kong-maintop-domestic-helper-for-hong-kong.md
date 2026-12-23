@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Domestic Helper for Hong Kong"
+  en: "Domestic Helper for Hong Kong"
+originalTitle: "Domestic Helper for Hong Kong"
+occupation:
+  bn: "Domestic Helper for Hong Kong"
+  en: "Domestic Helper for Hong Kong"
+sector: "other"
+region: "asia"
+country: "hong-kong"
+city:
+  bn: "Hong Kong"
+  en: "Hong Kong"
+jobType: "full-time"
+employerName: "Maintop"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কমপক্ষে হাই স্কুল পাস"
+  en: "কমপক্ষে হাই স্কুল পাস"
+experience:
+  bn: "কমপক্ষে ১ বছরের অভিজ্ঞতা; বয়স কমপক্ষে ২৪ বছর"
+  en: "কমপক্ষে ১ বছরের অভিজ্ঞতা; বয়স কমপক্ষে ২৪ বছর"
+gender: "any"
+eligibility: "restricted"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে এই রুটে আবেদন করা যাবে না—এটি ফিলিপাইনের DMW-নিবন্ধিত এজেন্সির মাধ্যমে ফিলিপিনো কর্মীদের জন্য দেওয়া বিজ্ঞপ্তি। বাংলাদেশি আবেদনকারীদের জন্য আলাদা বৈধ রুট মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে এই রুটে আবেদন করা যাবে না—এটি ফিলিপাইনের DMW-নিবন্ধিত এজেন্সির মাধ্যমে ফিলিপিনো কর্মীদের জন্য দেওয়া বিজ্ঞপ্তি। বাংলাদেশি আবেদনকারীদের জন্য আলাদা বৈধ রুট মূল সোর্সে যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.workabroad.ph/job/3402109"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-13
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-13।"
+  en: "আবেদনের শেষ তারিখ 2027-01-13।"
+summary:
+  bn: "বাসাবাড়ি পরিষ্কার, কোন পরিষ্কারের পণ্য কোথায় ব্যবহার হয় তা জানা এবং ডিশওয়াশার, ওয়াশিং মেশিন, ভ্যাকুয়াম চালানো। প্লেসমেন্ট ফি নেই বলে বলা আছে। শিক্ষা: কমপক্ষে হাই স্কুল পাস অভিজ্ঞতা: কমপক্ষে ১ বছরের অভিজ্ঞতা; বয়স কমপক্ষে ২৪ বছর ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত উল্লেখ নেই বেতন: HKD 5,100-5,220 per month। আবেদনের শেষ তারিখ 2027-01-13। আবেদন/যোগ্যতা: বাংলাদেশ থেকে এই রুটে আবেদন করা যাবে না—এটি ফিলিপাইনের DMW-নিবন্ধিত এজেন্সির মাধ্যমে ফিলিপিনো কর্মীদের জন্য দেওয়া বিজ্ঞপ্তি। বাংলাদেশি আবেদনকারীদের জন্য আলাদা বৈধ রুট মূল সোর্সে যাচাই করুন। ছেলে ও মেয়ে উভয়ই আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Maintop is hiring Domestic Helper for Hong Kong in Hong Kong, hong-kong. বেতন: HKD 5,100-5,220 per month। আবেদনের শেষ তারিখ 2027-01-13। বাংলাদেশ থেকে এই রুটে আবেদন করা যাবে না—এটি ফিলিপাইনের DMW-নিবন্ধিত এজেন্সির মাধ্যমে ফিলিপিনো কর্মীদের জন্য দেওয়া বিজ্ঞপ্তি। বাংলাদেশি আবেদনকারীদের জন্য আলাদা বৈধ রুট মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Maintop — Domestic Helper for Hong Kong, Hong Kong"
+    url: "https://www.workabroad.ph/job/3402109"
+    type: "agency"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
