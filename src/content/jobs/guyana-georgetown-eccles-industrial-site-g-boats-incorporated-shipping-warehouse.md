@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Shipping/Warehouse Clerk"
+  en: "Shipping/Warehouse Clerk"
+originalTitle: "Shipping/Warehouse Clerk"
+occupation:
+  bn: "Shipping/Warehouse Clerk"
+  en: "Shipping/Warehouse Clerk"
+sector: "other"
+region: "latin-america"
+country: "guyana"
+city:
+  bn: "Georgetown (Eccles Industrial Site)"
+  en: "Georgetown (Eccles Industrial Site)"
+jobType: "full-time"
+employerName: "G-Boats Incorporated"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই"
+  en: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই"
+experience:
+  bn: "যোগাযোগ, গণিত ও সময় ব্যবস্থাপনার দক্ষতা চাওয়া হয়েছে"
+  en: "যোগাযোগ, গণিত ও সময় ব্যবস্থাপনার দক্ষতা চাওয়া হয়েছে"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা work permit sponsorship-এর কথা বলা নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা work permit sponsorship-এর কথা বলা নেই।"
+sourceKind: "aggregator"
+applicationUrl: "https://guyanesejobs.com/work/11047-shipping-warehouse-clerk-g-boats-incorporated"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-31
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-31।"
+  en: "আবেদনের শেষ তারিখ 2026-12-31।"
+summary:
+  bn: "Warehouse-এ মালামাল গ্রহণ, সংরক্ষণ ও বিতরণ এবং shipping-এর হিসাব রাখার কাজ। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই। অভিজ্ঞতা: যোগাযোগ, গণিত ও সময় ব্যবস্থাপনার দক্ষতা চাওয়া হয়েছে। ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত স্পষ্ট বলা নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা work permit sponsorship-এর কথা বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "G-Boats Incorporated is hiring Shipping/Warehouse Clerk in Georgetown (Eccles Industrial Site), guyana. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা work permit sponsorship-এর কথা বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "G-Boats Incorporated — Shipping/Warehouse Clerk, Georgetown (Eccles Industrial Site)"
+    url: "https://guyanesejobs.com/work/11047-shipping-warehouse-clerk-g-boats-incorporated"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
