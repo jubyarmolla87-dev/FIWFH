@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter / Waitress"
+  en: "Waiter / Waitress"
+originalTitle: "Waiter / Waitress"
+occupation:
+  bn: "Waiter / Waitress"
+  en: "Waiter / Waitress"
+sector: "hotel-restaurant"
+region: "africa"
+country: "egypt"
+city:
+  bn: "Cairo"
+  en: "Cairo"
+jobType: "full-time"
+employerName: "AccorHotel (Sofitel Cairo Downtown Nile)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "ডিপ্লোমা সার্টিফিকেট"
+  en: "ডিপ্লোমা সার্টিফিকেট"
+experience:
+  bn: "ওয়েটার/ওয়েট্রেস হিসেবে প্রমাণিত অভিজ্ঞতা (০–৫ বছর)"
+  en: "ওয়েটার/ওয়েট্রেস হিসেবে প্রমাণিত অভিজ্ঞতা (০–৫ বছর)"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "Nationality, Any Nationality"
+internationalApplicants: "open"
+internationalEvidence: "Nationality, Any Nationality"
+bangladeshEligible: "yes"
+bangladeshEvidence: "Nationality, Any Nationality"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে যেকোনো জাতীয়তার প্রার্থী বলা হয়েছে। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে যেকোনো জাতীয়তার প্রার্থী বলা হয়েছে। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.naukrigulf.com/waiter-waitress-jobs-in-cairo-egypt-in-accorhotel-0-to-5-years-n-cd-10050787-jid-041226500229"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "রেস্তোরাঁয় অতিথি সেবা, খাবার-পানীয় পরিবেশন ও ডাইনিং এলাকা পরিষ্কার রাখা। শিক্ষা: ডিপ্লোমা সার্টিফিকেট অভিজ্ঞতা: ওয়েটার/ওয়েট্রেস হিসেবে প্রমাণিত অভিজ্ঞতা (০–৫ বছর) ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে যেকোনো জাতীয়তার প্রার্থী বলা হয়েছে। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "AccorHotel (Sofitel Cairo Downtown Nile) is hiring Waiter / Waitress in Cairo, egypt. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে যেকোনো জাতীয়তার প্রার্থী বলা হয়েছে। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে উল্লেখ নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "AccorHotel (Sofitel Cairo Downtown Nile) — Waiter / Waitress, Cairo"
+    url: "https://www.naukrigulf.com/waiter-waitress-jobs-in-cairo-egypt-in-accorhotel-0-to-5-years-n-cd-10050787-jid-041226500229"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
