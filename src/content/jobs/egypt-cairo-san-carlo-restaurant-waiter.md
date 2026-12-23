@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter"
+  en: "Waiter"
+originalTitle: "Waiter"
+occupation:
+  bn: "Waiter"
+  en: "Waiter"
+sector: "hotel-restaurant"
+region: "africa"
+country: "egypt"
+city:
+  bn: "Cairo"
+  en: "Cairo"
+jobType: "full-time"
+employerName: "San Carlo Restaurant"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "রেস্টুরেন্ট শিল্পে আগের অভিজ্ঞতা থাকলে অগ্রাধিকার; ভালো যোগাযোগ ও অতিথি-সেবার দক্ষতা, পরিপাটি উপস্থিতি, সময়ানুবর্তিতা ও চাপে কাজের ক্ষমতা।"
+  en: "রেস্টুরেন্ট শিল্পে আগের অভিজ্ঞতা থাকলে অগ্রাধিকার; ভালো যোগাযোগ ও অতিথি-সেবার দক্ষতা, পরিপাটি উপস্থিতি, সময়ানুবর্তিতা ও চাপে কাজের ক্ষমতা।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://egypt.tanqeeb.com/jobs-in-egypt/all/jobs/021554567.html?tkr=invtml"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "পশ্চিম কায়রোর শেখ জায়েদে পূর্ণকালীন ওয়েটারের কাজ: অতিথিদের স্বাগত জানানো ও টেবিলে বসানো, মেনু দেওয়া, অর্ডার নেওয়া, খাবার-পানীয় পরিবেশন, টেবিল পরিষ্কার ও প্রস্তুত রাখা, রান্নাঘরের সঙ্গে সমন্বয়। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: রেস্টুরেন্ট শিল্পে আগের অভিজ্ঞতা থাকলে অগ্রাধিকার; ভালো যোগাযোগ ও অতিথি-সেবার দক্ষতা, পরিপাটি উপস্থিতি, সময়ানুবর্তিতা ও চাপে কাজের ক্ষমতা। ভাষা: ইংরেজিতে দক্ষতা থাকলে বাড়তি সুবিধা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "San Carlo Restaurant is hiring Waiter in Cairo, egypt. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "San Carlo Restaurant — Waiter, Cairo"
+    url: "https://egypt.tanqeeb.com/jobs-in-egypt/all/jobs/021554567.html?tkr=invtml"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
