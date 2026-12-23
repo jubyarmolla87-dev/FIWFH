@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Truck Driver"
+  en: "Truck Driver"
+originalTitle: "Truck Driver"
+occupation:
+  bn: "Truck Driver"
+  en: "Truck Driver"
+sector: "driving"
+region: "middle-east"
+country: "uae"
+city:
+  bn: "Dubai"
+  en: "Dubai"
+jobType: "full-time"
+employerName: "The Design House"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "নিরাপদে ট্রাক চালাতে পারতে হবে; বিজ্ঞপ্তিতে নির্দিষ্ট বছরের অভিজ্ঞতা বা লাইসেন্সের ধরন উল্লেখ নেই"
+  en: "নিরাপদে ট্রাক চালাতে পারতে হবে; বিজ্ঞপ্তিতে নির্দিষ্ট বছরের অভিজ্ঞতা বা লাইসেন্সের ধরন উল্লেখ নেই"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাজ দুবাইয়ে সশরীরে, কিন্তু বাংলাদেশ থেকে আবেদন করা যাবে কিনা বা ভিসা দেওয়া হবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাজ দুবাইয়ে সশরীরে, কিন্তু বাংলাদেশ থেকে আবেদন করা যাবে কিনা বা ভিসা দেওয়া হবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই।"
+sourceKind: "aggregator"
+applicationUrl: "https://dubaitweet.com/jobs/truck-driver-the-design-house-dubai/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-02-18
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-02-18।"
+  en: "আবেদনের শেষ তারিখ 2027-02-18।"
+summary:
+  bn: "দুবাইয়ে কোম্পানির ট্রাক চালিয়ে নির্ধারিত রুটে মাল পৌঁছে দেওয়া, ডেলিভারির কাগজ যাচাই, মাল ঠিকমতো বাঁধা ও প্রতিদিন গাড়ি পরীক্ষা করা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: নিরাপদে ট্রাক চালাতে পারতে হবে; বিজ্ঞপ্তিতে নির্দিষ্ট বছরের অভিজ্ঞতা বা লাইসেন্সের ধরন উল্লেখ নেই। ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত উল্লেখ নেই। বেতন: AED 1,600-4,500 per month। আবেদনের শেষ তারিখ 2027-02-18। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাজ দুবাইয়ে সশরীরে, কিন্তু বাংলাদেশ থেকে আবেদন করা যাবে কিনা বা ভিসা দেওয়া হবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "The Design House is hiring Truck Driver in Dubai, uae. বেতন: AED 1,600-4,500 per month। আবেদনের শেষ তারিখ 2027-02-18। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাজ দুবাইয়ে সশরীরে, কিন্তু বাংলাদেশ থেকে আবেদন করা যাবে কিনা বা ভিসা দেওয়া হবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "The Design House — Truck Driver, Dubai"
+    url: "https://dubaitweet.com/jobs/truck-driver-the-design-house-dubai/"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
