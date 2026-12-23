@@ -1,0 +1,71 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Alliances & Channels Leader"
+  en: "Alliances & Channels Leader"
+originalTitle: "Alliances & Channels Leader"
+occupation:
+  bn: "Alliances & Channels Leader"
+  en: "Alliances & Channels Leader"
+sector: "it-technology"
+region: "remote"
+country: "remote"
+city:
+  bn: "Remote (worldwide)"
+  en: "Remote (worldwide)"
+jobType: "full-time"
+employerName: "Canonical"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "Not stated"
+  en: "Not stated"
+experience:
+  bn: "Not stated"
+  en: "Not stated"
+languages:
+  - code: "en"
+    level: "conversational"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "Jobicy geo filter: worldwide"
+internationalApplicants: "open"
+internationalEvidence: "Jobicy geo filter: worldwide"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Remote/worldwide বিজ্ঞপ্তি হলেও বাংলাদেশ থেকে নিয়োগ ও payment হবে কিনা employer-এর কাছে নিশ্চিত করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Remote/worldwide বিজ্ঞপ্তি হলেও বাংলাদেশ থেকে নিয়োগ ও payment হবে কিনা employer-এর কাছে নিশ্চিত করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://jobicy.com/jobs/151015-alliances-channels-leader-2"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
+  en: "Apply only through the original listing linked here."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "Remote (worldwide)-তে Canonical-এ Alliances & Channels Leader পদে নিয়োগ (feed থেকে সংগৃহীত)। শিক্ষা/অভিজ্ঞতা: Not stated। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Remote/worldwide বিজ্ঞপ্তি হলেও বাংলাদেশ থেকে নিয়োগ ও payment হবে কিনা employer-এর কাছে নিশ্চিত করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Remote (worldwide)-তে Canonical-এ Alliances & Channels Leader পদে নিয়োগ (feed থেকে সংগৃহীত)। শিক্ষা/অভিজ্ঞতা: Not stated। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। Remote/worldwide বিজ্ঞপ্তি হলেও বাংলাদেশ থেকে নিয়োগ ও payment হবে কিনা employer-এর কাছে নিশ্চিত করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+sources:
+  - title: "Jobicy remote jobs"
+    url: "https://jobicy.com/jobs/151015-alliances-channels-leader-2"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, salary/deadline/requirements where stated in feed."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---

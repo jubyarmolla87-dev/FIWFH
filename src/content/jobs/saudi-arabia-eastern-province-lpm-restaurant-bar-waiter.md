@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter"
+  en: "Waiter"
+originalTitle: "Waiter"
+occupation:
+  bn: "Waiter"
+  en: "Waiter"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Eastern Province"
+  en: "Eastern Province"
+jobType: "full-time"
+employerName: "LPM Restaurant & Bar"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হোটেল ম্যানেজমেন্ট ডিপ্লোমা বলা হয়েছে।"
+  en: "হোটেল ম্যানেজমেন্ট ডিপ্লোমা বলা হয়েছে।"
+experience:
+  bn: "আগের অভিজ্ঞতা চাওয়া হয়নি বলা হয়েছে (বিজ্ঞপ্তিতে ০–৫ বছর)।"
+  en: "আগের অভিজ্ঞতা চাওয়া হয়নি বলা হয়েছে (বিজ্ঞপ্তিতে ০–৫ বছর)।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে Any Nationality বলা আছে, কিন্তু ভিসা স্পনসরশিপ বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট করে কিছু বলা নেই; Naukrigulf অ্যাকাউন্ট দিয়ে আবেদন করতে হবে। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে Any Nationality বলা আছে, কিন্তু ভিসা স্পনসরশিপ বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট করে কিছু বলা নেই; Naukrigulf অ্যাকাউন্ট দিয়ে আবেদন করতে হবে।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.naukrigulf.com/waiter-jobs-in-dammam-khobar-eastern-province-saudi-arabia-in-lpm-restaurant-bar-0-to-5-years-n-cd-40002767-jid-091026501358"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "রেস্তোরাঁয় নিজের টেবিলের অতিথিদের অর্ডার নেওয়া, খাবার পরিবেশন ও যত্ন নেওয়ার কাজ। প্রথম স্বাগত থেকে বিদায় পর্যন্ত অতিথির অভিজ্ঞতা ভালো রাখতে হবে। শিক্ষা: হোটেল ম্যানেজমেন্ট ডিপ্লোমা বলা হয়েছে।। অভিজ্ঞতা: আগের অভিজ্ঞতা চাওয়া হয়নি বলা হয়েছে (বিজ্ঞপ্তিতে ০–৫ বছর)।। ভাষা: ইংরেজি অবশ্যই জানতে হবে; ফরাসি বা অন্য ইউরোপীয় ভাষা জানলে আরও ভালো।। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে Any Nationality বলা আছে, কিন্তু ভিসা স্পনসরশিপ বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট করে কিছু বলা নেই; Naukrigulf অ্যাকাউন্ট দিয়ে আবেদন করতে হবে। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "LPM Restaurant & Bar is hiring Waiter in Eastern Province, saudi-arabia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে Any Nationality বলা আছে, কিন্তু ভিসা স্পনসরশিপ বা বাংলাদেশ থেকে আবেদনের বিষয়ে স্পষ্ট করে কিছু বলা নেই; Naukrigulf অ্যাকাউন্ট দিয়ে আবেদন করতে হবে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "LPM Restaurant & Bar — Waiter, Eastern Province"
+    url: "https://www.naukrigulf.com/waiter-jobs-in-dammam-khobar-eastern-province-saudi-arabia-in-lpm-restaurant-bar-0-to-5-years-n-cd-40002767-jid-091026501358"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---

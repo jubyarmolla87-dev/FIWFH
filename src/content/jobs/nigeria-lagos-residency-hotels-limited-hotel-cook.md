@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Hotel Cook"
+  en: "Hotel Cook"
+originalTitle: "Hotel Cook"
+occupation:
+  bn: "Hotel Cook"
+  en: "Hotel Cook"
+sector: "hotel-restaurant"
+region: "africa"
+country: "nigeria"
+city:
+  bn: "Lagos"
+  en: "Lagos"
+jobType: "full-time"
+employerName: "Residency Hotels Limited"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কুলিনারি স্কুলের সার্টিফিকেশন বা সমমানের অভিজ্ঞতা"
+  en: "কুলিনারি স্কুলের সার্টিফিকেশন বা সমমানের অভিজ্ঞতা"
+experience:
+  bn: "২-৪ বছর অভিজ্ঞতা"
+  en: "২-৪ বছর অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বাংলাদেশ থেকে আবেদন করা যাবে কি না বা ভিসা স্পনসরশিপের কথা স্পষ্ট বলা নেই; আবেদনের পথ সোর্সে দেওয়া আছে, আবেদনের আগে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বাংলাদেশ থেকে আবেদন করা যাবে কি না বা ভিসা স্পনসরশিপের কথা স্পষ্ট বলা নেই; আবেদনের পথ সোর্সে দেওয়া আছে, আবেদনের আগে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.myjobmag.com/job/hotel-cook-residency-hotels-limited-4"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-30
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-30।"
+  en: "আবেদনের শেষ তারিখ 2026-12-30।"
+summary:
+  bn: "আফ্রিকান ও কন্টিনেন্টাল খাবার তৈরি, রান্নাঘর পরিষ্কার ও খাদ্য নিরাপত্তা শিক্ষা: কুলিনারি স্কুলের সার্টিফিকেশন বা সমমানের অভিজ্ঞতা। অভিজ্ঞতা: ২-৪ বছর অভিজ্ঞতা। ভাষা: সোর্সে ভাষার নির্দিষ্ট শর্ত উল্লেখ নেই। বেতন: ₦100,000 - ₦150,000/month (সোর্সে 100k to 120k-ও বলা আছে)। আবেদনের শেষ তারিখ 2026-12-30। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বাংলাদেশ থেকে আবেদন করা যাবে কি না বা ভিসা স্পনসরশিপের কথা স্পষ্ট বলা নেই; আবেদনের পথ সোর্সে দেওয়া আছে, আবেদনের আগে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Residency Hotels Limited is hiring Hotel Cook in Lagos, nigeria. বেতন: ₦100,000 - ₦150,000/month (সোর্সে 100k to 120k-ও বলা আছে)। আবেদনের শেষ তারিখ 2026-12-30। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বাংলাদেশ থেকে আবেদন করা যাবে কি না বা ভিসা স্পনসরশিপের কথা স্পষ্ট বলা নেই; আবেদনের পথ সোর্সে দেওয়া আছে, আবেদনের আগে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Residency Hotels Limited — Hotel Cook, Lagos"
+    url: "https://www.myjobmag.com/job/hotel-cook-residency-hotels-limited-4"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
