@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Salesman"
+  en: "Salesman"
+originalTitle: "Salesman"
+occupation:
+  bn: "Salesman"
+  en: "Salesman"
+sector: "other"
+region: "middle-east"
+country: "oman"
+city:
+  bn: "Muscat"
+  en: "Muscat"
+jobType: "full-time"
+employerName: "Nada Market"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উচ্চমাধ্যমিক/দ্বাদশ শ্রেণি পাস থাকতে হবে (বিজ্ঞপ্তির মূল অংশ অনুযায়ী)।"
+  en: "উচ্চমাধ্যমিক/দ্বাদশ শ্রেণি পাস থাকতে হবে (বিজ্ঞপ্তির মূল অংশ অনুযায়ী)।"
+experience:
+  bn: "খুচরা বিক্রি/সুপারমার্কেটে কমপক্ষে ১ বছরের অভিজ্ঞতা; ভারত বা আরব দেশের অভিজ্ঞতা থাকলে ভালো।"
+  en: "খুচরা বিক্রি/সুপারমার্কেটে কমপক্ষে ১ বছরের অভিজ্ঞতা; ভারত বা আরব দেশের অভিজ্ঞতা থাকলে ভালো।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়; আবেদনের আগে মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়; আবেদনের আগে মূল সোর্সে যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulfjobs.com/job/salesman-97961"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "মার্কেটে বিক্রয়কর্মী হিসেবে ক্রেতাদের সেবা দেওয়া ও পণ্য বিক্রির কাজ। শিক্ষা: উচ্চমাধ্যমিক/দ্বাদশ শ্রেণি পাস থাকতে হবে (বিজ্ঞপ্তির মূল অংশ অনুযায়ী)। অভিজ্ঞতা: খুচরা বিক্রি/সুপারমার্কেটে কমপক্ষে ১ বছরের অভিজ্ঞতা; ভারত বা আরব দেশের অভিজ্ঞতা থাকলে ভালো। ভাষা: ক্রেতাদের সঙ্গে ভালোভাবে কথা বলার দক্ষতা থাকতে হবে; নির্দিষ্ট ভাষার নাম উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়; আবেদনের আগে মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Nada Market is hiring Salesman in Muscat, oman. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়; আবেদনের আগে মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Nada Market — Salesman, Muscat"
+    url: "https://www.gulfjobs.com/job/salesman-97961"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
