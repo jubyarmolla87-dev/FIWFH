@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Food Worker"
+  en: "Food Worker"
+originalTitle: "Food Worker"
+occupation:
+  bn: "Food Worker"
+  en: "Food Worker"
+sector: "hotel-restaurant"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Gibsonton"
+  en: "Gibsonton"
+jobType: "full-time"
+employerName: "Griff's Catering, Inc."
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষা লাগবে না, কাজের প্রশিক্ষণ দেওয়া হবে।"
+  en: "শিক্ষা লাগবে না, কাজের প্রশিক্ষণ দেওয়া হবে।"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না।"
+  en: "অভিজ্ঞতা লাগবে না।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "ACTIVE; such as an H-2B worker visa for foreign workers"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশিরা জাতীয়তার কারণে US H-2A/H-2B থেকে বাদ নন (১৭ জানুয়ারি ২০২৫ থেকে), তবে নিয়োগকর্তার petition ও ভিসা অনুমোদনই শেষ সিদ্ধান্ত। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশিরা জাতীয়তার কারণে US H-2A/H-2B থেকে বাদ নন (১৭ জানুয়ারি ২০২৫ থেকে), তবে নিয়োগকর্তার petition ও ভিসা অনুমোদনই শেষ সিদ্ধান্ত। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই।"
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-400-26292-308405"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "মেলার খাবারের স্টলে রান্না, অর্ডার নেওয়া, খাবার পরিবেশন, পরিষ্কার ও ট্রেলার বসানো-খোলার কাজ, সপ্তাহে প্রায় ৩৫ ঘণ্টা। শিক্ষা: শিক্ষা লাগবে না, কাজের প্রশিক্ষণ দেওয়া হবে। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। ভাষা: ভাষার শর্ত বিজ্ঞপ্তিতে বলা নেই। বেতন: USD 13.23-17.85 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশিরা জাতীয়তার কারণে US H-2A/H-2B থেকে বাদ নন (১৭ জানুয়ারি ২০২৫ থেকে), তবে নিয়োগকর্তার petition ও ভিসা অনুমোদনই শেষ সিদ্ধান্ত। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Griff's Catering, Inc. is hiring Food Worker in Gibsonton, united-states. বেতন: USD 13.23-17.85 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশিরা জাতীয়তার কারণে US H-2A/H-2B থেকে বাদ নন (১৭ জানুয়ারি ২০২৫ থেকে), তবে নিয়োগকর্তার petition ও ভিসা অনুমোদনই শেষ সিদ্ধান্ত। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Griff's Catering, Inc. — Food Worker, Gibsonton"
+    url: "https://seasonaljobs.dol.gov/jobs/H-400-26292-308405"
+    type: "government"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
