@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Skladník (M/Ž)"
+  en: "Skladník (M/Ž)"
+originalTitle: "Skladník (M/Ž)"
+occupation:
+  bn: "Skladník (M/Ž)"
+  en: "Skladník (M/Ž)"
+sector: "other"
+region: "europe"
+country: "slovakia"
+city:
+  bn: "Prešov"
+  en: "Prešov"
+jobType: "full-time"
+employerName: "GI Group Slovakia (client employer)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক শিক্ষা শেষ"
+  en: "মাধ্যমিক শিক্ষা শেষ"
+experience:
+  bn: "ওয়্যারহাউস অভিজ্ঞতা থাকলে ভালো; বৈধ ফর্কলিফট (VZV) লাইসেন্স ও মৌলিক কম্পিউটার লাগবে।"
+  en: "ওয়্যারহাউস অভিজ্ঞতা থাকলে ভালো; বৈধ ফর্কলিফট (VZV) লাইসেন্স ও মৌলিক কম্পিউটার লাগবে।"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; আবেদন মূল সোর্সের মাধ্যমে করতে হবে। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; আবেদন মূল সোর্সের মাধ্যমে করতে হবে।"
+sourceKind: "aggregator"
+applicationUrl: "https://sk.gigroup.com/podrobnosti-pracovne-ponuky/presov-okres-presov-skladnik-m-z/1005250/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "পণ্য গ্রহণ, যাচাই ও বিতরণ, উৎপাদন ও পাঠানোর জন্য উপকরণ প্রস্তুত, লোড-আনলোড ও মজুত যাচাই। শিক্ষা: মাধ্যমিক শিক্ষা শেষ। অভিজ্ঞতা: ওয়্যারহাউস অভিজ্ঞতা থাকলে ভালো; বৈধ ফর্কলিফট (VZV) লাইসেন্স ও মৌলিক কম্পিউটার লাগবে।। ভাষা: স্লোভাক ভাষায় সিভি পাঠাতে বলা হয়েছে, থাকলে ইংরেজি সিভিও।। বেতন: 1000 - 1035 (মুদ্রা/সময় বিজ্ঞপ্তিতে যেভাবে দেওয়া)। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; আবেদন মূল সোর্সের মাধ্যমে করতে হবে। ছেলে-মেয়ে উভয়েই আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে বলা আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "GI Group Slovakia (client employer) is hiring Skladník (M/Ž) in Prešov, slovakia. বেতন: 1000 - 1035 (মুদ্রা/সময় বিজ্ঞপ্তিতে যেভাবে দেওয়া)। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; আবেদন মূল সোর্সের মাধ্যমে করতে হবে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "GI Group Slovakia (client employer) — Skladník (M/Ž), Prešov"
+    url: "https://sk.gigroup.com/podrobnosti-pracovne-ponuky/presov-okres-presov-skladnik-m-z/1005250/"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
