@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+originalTitle: "Housekeeping Attendant"
+occupation:
+  bn: "Housekeeping Attendant"
+  en: "Housekeeping Attendant"
+sector: "hospitality"
+region: "middle-east"
+country: "jordan"
+city:
+  bn: "Amman"
+  en: "Amman"
+jobType: "full-time"
+employerName: "AccorHotel (Amman)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "যেকোনো স্নাতক (Any Graduation)"
+  en: "যেকোনো স্নাতক (Any Graduation)"
+experience:
+  bn: "হোটেল হাউসকিপিং বিভাগে আগের অভিজ্ঞতা পছন্দনীয়"
+  en: "হোটেল হাউসকিপিং বিভাগে আগের অভিজ্ঞতা পছন্দনীয়"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "Nationality, Any Nationality"
+internationalApplicants: "open"
+internationalEvidence: "Nationality, Any Nationality"
+bangladeshEligible: "yes"
+bangladeshEvidence: "Nationality, Any Nationality"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে সব জাতীয়তার প্রার্থী বলা হয়েছে; তবে ভিসা স্পনসরশিপ আলাদা করে বলা হয়নি, আবেদনের আগে নিশ্চিত করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে সব জাতীয়তার প্রার্থী বলা হয়েছে; তবে ভিসা স্পনসরশিপ আলাদা করে বলা হয়নি, আবেদনের আগে নিশ্চিত করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.naukrigulf.com/housekeeping-attendant-jobs-in-amman-jordan-in-accorhotel-0-to-5-years-n-cd-10050787-jid-141226500341"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "হোটেলের গেস্ট ফ্লোর, প্যান্ট্রি ও করিডোর পরিষ্কার রাখা, ময়লা লিনেন লিনেন রুমে পৌঁছে দেওয়া এবং হাউসকিপিং অফিস গুছিয়ে রাখার কাজ। শিক্ষা: যেকোনো স্নাতক (Any Graduation)। অভিজ্ঞতা: হোটেল হাউসকিপিং বিভাগে আগের অভিজ্ঞতা পছন্দনীয়। ভাষা: মৌখিক ইংরেজিতে দক্ষতা আবশ্যক। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে সব জাতীয়তার প্রার্থী বলা হয়েছে; তবে ভিসা স্পনসরশিপ আলাদা করে বলা হয়নি, আবেদনের আগে নিশ্চিত করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "AccorHotel (Amman) is hiring Housekeeping Attendant in Amman, jordan. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে সব জাতীয়তার প্রার্থী বলা হয়েছে; তবে ভিসা স্পনসরশিপ আলাদা করে বলা হয়নি, আবেদনের আগে নিশ্চিত করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "AccorHotel (Amman) — Housekeeping Attendant, Amman"
+    url: "https://www.naukrigulf.com/housekeeping-attendant-jobs-in-amman-jordan-in-accorhotel-0-to-5-years-n-cd-10050787-jid-141226500341"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
