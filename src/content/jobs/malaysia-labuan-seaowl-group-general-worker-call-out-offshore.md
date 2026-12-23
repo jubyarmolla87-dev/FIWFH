@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "General Worker (Call-Out, Offshore)"
+  en: "General Worker (Call-Out, Offshore)"
+originalTitle: "General Worker (Call-Out, Offshore)"
+occupation:
+  bn: "General Worker (Call-Out, Offshore)"
+  en: "General Worker (Call-Out, Offshore)"
+sector: "construction"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Labuan"
+  en: "Labuan"
+jobType: "full-time"
+employerName: "SeaOwl Group"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "ন্যূনতম SRP/PMR বা সমমান"
+  en: "ন্যূনতম SRP/PMR বা সমমান"
+experience:
+  bn: "মেকানিক্যাল, প্রসেস, ইন্সট্রুমেন্ট বা ইলেকট্রিক্যাল কাজে ন্যূনতম ৩ বছরের অভিজ্ঞতা।"
+  en: "মেকানিক্যাল, প্রসেস, ইন্সট্রুমেন্ট বা ইলেকট্রিক্যাল কাজে ন্যূনতম ৩ বছরের অভিজ্ঞতা।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "employer"
+applicationUrl: "https://jobs.seaowlgroup.com/1922-6748aa8274f36fd/apply"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "অফশোর রক্ষণাবেক্ষণ দলকে সহায়তা, কাজের জায়গা পরিষ্কার, মাল ও যন্ত্রপাতি সরানো এবং স্ক্যাফোল্ডিং-রং-পরিষ্কারে সাহায্য করা। শিক্ষা: ন্যূনতম SRP/PMR বা সমমান অভিজ্ঞতা: মেকানিক্যাল, প্রসেস, ইন্সট্রুমেন্ট বা ইলেকট্রিক্যাল কাজে ন্যূনতম ৩ বছরের অভিজ্ঞতা। ভাষা: ইংরেজি ও বাহাসা মালয়েশিয়ায় ভালো দখল (কথা ও লেখা) চাওয়া হয়েছে। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "SeaOwl Group is hiring General Worker (Call-Out, Offshore) in Labuan, malaysia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SeaOwl Group — General Worker (Call-Out, Offshore), Labuan"
+    url: "https://jobs.seaowlgroup.com/1922-6748aa8274f36fd/apply"
+    type: "employer"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---

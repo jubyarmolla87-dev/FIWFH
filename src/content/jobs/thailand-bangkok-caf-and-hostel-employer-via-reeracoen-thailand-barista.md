@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Barista"
+  en: "Barista"
+originalTitle: "Barista"
+occupation:
+  bn: "Barista"
+  en: "Barista"
+sector: "hotel-restaurant"
+region: "asia"
+country: "thailand"
+city:
+  bn: "Bangkok"
+  en: "Bangkok"
+jobType: "full-time"
+employerName: "Café and hostel employer (via Reeracoen Thailand)"
+salaryMin: 14000
+salaryMax: 15000
+currency: "THB"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বারিস্তা হিসেবে কমপক্ষে ২ বছরের অভিজ্ঞতা লাগবে।"
+  en: "বারিস্তা হিসেবে কমপক্ষে ২ বছরের অভিজ্ঞতা লাগবে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.reeracoen.co.th/en/jobs/78267"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "ক্যাফে ও হোস্টেলে কফি, পানীয় ও হালকা খাবার তৈরি ও পরিবেশন, এসপ্রেসো মেশিন চালানো, POS লেনদেন, পরিষ্কার-পরিচ্ছন্নতা ও মজুত দেখা এবং প্রয়োজনে অতিথিদের চেক-ইনে সহায়তা করা। মাসে ৬ দিন ছুটি, খাবার ভাতা ও সার্ভিস চার্জের ভাগ আছে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বারিস্তা হিসেবে কমপক্ষে ২ বছরের অভিজ্ঞতা লাগবে। ভাষা: আন্তর্জাতিক অতিথিদের সঙ্গে কথা বলার মতো ভালো ইংরেজি লাগবে। বেতন: THB 14,000–15,000 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Café and hostel employer (via Reeracoen Thailand) is hiring Barista in Bangkok, thailand. বেতন: THB 14,000–15,000 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Café and hostel employer (via Reeracoen Thailand) — Barista, Bangkok"
+    url: "https://www.reeracoen.co.th/en/jobs/78267"
+    type: "agency"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
