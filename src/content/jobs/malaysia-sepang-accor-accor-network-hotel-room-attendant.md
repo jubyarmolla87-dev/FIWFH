@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Room Attendant"
+  en: "Room Attendant"
+originalTitle: "Room Attendant"
+occupation:
+  bn: "Room Attendant"
+  en: "Room Attendant"
+sector: "hospitality"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Sepang"
+  en: "Sepang"
+jobType: "full-time"
+employerName: "Accor (Accor network hotel)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কমপক্ষে SPM বা সমমান/TVET"
+  en: "কমপক্ষে SPM বা সমমান/TVET"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না, নতুনদের উৎসাহ দেওয়া হয়েছে"
+  en: "অভিজ্ঞতা লাগবে না, নতুনদের উৎসাহ দেওয়া হয়েছে"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://rolejob.com/jobs/0bd3d756/room-attendant-0bd3d756"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-24
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "হোটেলের অতিথি কক্ষ, শ্যালে ও করিডর পরিষ্কার করা, বিছানা তৈরি, লিনেন ও অ্যামেনিটির ট্রলি গোছানো। ফুল-টাইম অনসাইট। শিক্ষা: কমপক্ষে SPM বা সমমান/TVET অভিজ্ঞতা: অভিজ্ঞতা লাগবে না, নতুনদের উৎসাহ দেওয়া হয়েছে ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Accor (Accor network hotel) is hiring Room Attendant in Sepang, malaysia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Accor (Accor network hotel) — Room Attendant, Sepang"
+    url: "https://rolejob.com/jobs/0bd3d756/room-attendant-0bd3d756"
+    type: "other"
+    accessedAt: 2026-12-24
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-24
+reviewDueAt: 2026-12-31
+ownerApproved: true
+publishedAt: 2026-12-24
+lastUpdatedAt: 2026-12-24
+sponsored: false
+---
