@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Spa Attendant"
+  en: "Spa Attendant"
+originalTitle: "Spa Attendant"
+occupation:
+  bn: "Spa Attendant"
+  en: "Spa Attendant"
+sector: "hospitality"
+region: "asia"
+country: "nepal"
+city:
+  bn: "Kathmandu"
+  en: "Kathmandu"
+jobType: "full-time"
+employerName: "Hotel Yak And Yeti"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই"
+  en: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই"
+experience:
+  bn: "মিড-লেভেল পদ, বিজ্ঞপ্তিতে অভিজ্ঞতার বিস্তারিত শর্ত বলা নেই।"
+  en: "মিড-লেভেল পদ, বিজ্ঞপ্তিতে অভিজ্ঞতার বিস্তারিত শর্ত বলা নেই।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://nepalijob.com/job/73976/spa-attendant-fb-service-hostess-ac-technician-electrician-in-kathmandu"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-13
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-13।"
+  en: "আবেদনের শেষ তারিখ 2027-01-13।"
+summary:
+  bn: "পাঁচতারা হোটেলের স্পা বিভাগে অ্যাটেনড্যান্টের কাজ, অতিথি সেবায় সহায়তা করা। পূর্ণকালীন। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই। অভিজ্ঞতা: মিড-লেভেল পদ, বিজ্ঞপ্তিতে অভিজ্ঞতার বিস্তারিত শর্ত বলা নেই।। ভাষা: বিজ্ঞপ্তিতে ভাষার নির্দিষ্ট শর্ত বলা নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-13। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hotel Yak And Yeti is hiring Spa Attendant in Kathmandu, nepal. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-13। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hotel Yak And Yeti — Spa Attendant, Kathmandu"
+    url: "https://nepalijob.com/job/73976/spa-attendant-fb-service-hostess-ac-technician-electrician-in-kathmandu"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
