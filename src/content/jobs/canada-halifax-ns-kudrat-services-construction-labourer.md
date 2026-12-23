@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Construction Labourer"
+  en: "Construction Labourer"
+originalTitle: "Construction Labourer"
+occupation:
+  bn: "Construction Labourer"
+  en: "Construction Labourer"
+sector: "construction"
+region: "north-america"
+country: "canada"
+city:
+  bn: "Halifax, NS"
+  en: "Halifax, NS"
+jobType: "full-time"
+employerName: "Kudrat Services"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক স্কুল শেষ করার সনদ চাওয়া হয়েছে।"
+  en: "মাধ্যমিক স্কুল শেষ করার সনদ চাওয়া হয়েছে।"
+experience:
+  bn: "১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা চাওয়া হয়েছে।"
+  en: "১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা চাওয়া হয়েছে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বলা হয়েছে নিয়োগকর্তা বৈধ কানাডীয় ওয়ার্ক পারমিটসহ অথবা ছাড়া অন্য প্রার্থীদেরও বিবেচনা করবেন, কিন্তু স্পনসরশিপ, LMIA বা ওয়ার্ক পারমিটের পথের প্রতিশ্রুতি দেওয়া হয়নি এবং বাংলাদেশের কথা আলাদাভাবে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বলা হয়েছে নিয়োগকর্তা বৈধ কানাডীয় ওয়ার্ক পারমিটসহ অথবা ছাড়া অন্য প্রার্থীদেরও বিবেচনা করবেন, কিন্তু স্পনসরশিপ, LMIA বা ওয়ার্ক পারমিটের পথের প্রতিশ্রুতি দেওয়া হয়নি এবং বাংলাদেশের কথা আলাদাভাবে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://visahiring.com/jobs/construction-labourer-kudrat-services-e03c9c01c3bf/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-23
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-03
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-03।"
+  en: "আবেদনের শেষ তারিখ 2027-01-03।"
+summary:
+  bn: "২টি পদে নির্মাণসামগ্রী ওঠানো-নামানো ও বহন, ফর্ম, ভারা, র‍্যাম্প, ক্যাটওয়াক ও ব্যারিকেড তৈরি, কংক্রিট ও অ্যাসফল্টের কাজ, দেয়াল ও ছাদের ফ্রেমিং, পেভিং, রক্ষণাবেক্ষণ, ধ্বংসাবশেষ ও আবর্জনা সরানো এবং নির্মাণ যন্ত্র ও সরঞ্জাম দেখাশোনার কাজ। শিক্ষা: মাধ্যমিক স্কুল শেষ করার সনদ চাওয়া হয়েছে।। অভিজ্ঞতা: ১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা চাওয়া হয়েছে।। ভাষা: ইংরেজি ভাষা চাওয়া হয়েছে।। বেতন: CAD 18.00 an hour। আবেদনের শেষ তারিখ 2027-01-03। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বলা হয়েছে নিয়োগকর্তা বৈধ কানাডীয় ওয়ার্ক পারমিটসহ অথবা ছাড়া অন্য প্রার্থীদেরও বিবেচনা করবেন, কিন্তু স্পনসরশিপ, LMIA বা ওয়ার্ক পারমিটের পথের প্রতিশ্রুতি দেওয়া হয়নি এবং বাংলাদেশের কথা আলাদাভাবে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Kudrat Services is hiring Construction Labourer in Halifax, NS, canada. বেতন: CAD 18.00 an hour। আবেদনের শেষ তারিখ 2027-01-03। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে বলা হয়েছে নিয়োগকর্তা বৈধ কানাডীয় ওয়ার্ক পারমিটসহ অথবা ছাড়া অন্য প্রার্থীদেরও বিবেচনা করবেন, কিন্তু স্পনসরশিপ, LMIA বা ওয়ার্ক পারমিটের পথের প্রতিশ্রুতি দেওয়া হয়নি এবং বাংলাদেশের কথা আলাদাভাবে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Kudrat Services — Construction Labourer, Halifax, NS"
+    url: "https://visahiring.com/jobs/construction-labourer-kudrat-services-e03c9c01c3bf/"
+    type: "other"
+    accessedAt: 2026-12-23
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
+ownerApproved: true
+publishedAt: 2026-12-23
+lastUpdatedAt: 2026-12-23
+sponsored: false
+---
