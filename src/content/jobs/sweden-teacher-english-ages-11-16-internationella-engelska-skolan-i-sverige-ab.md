@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-20
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Täby-তে Internationella Engelska Skolan i Sverige AB-এ Teacher, English, Ages 11 - 16 পদে নিয়োগ। Swedish work permit requires job offer; Swedish language often required — check listing. Source: Arbetsförmedlingen. FIWFH একটি free তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source দিয়ে আবেদন করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-18
-lastUpdatedAt: 2026-12-18
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

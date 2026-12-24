@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -55,6 +55,7 @@ applicationUrlCheckedAt: 2026-12-17
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
   bn: "Feed-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
@@ -72,6 +73,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

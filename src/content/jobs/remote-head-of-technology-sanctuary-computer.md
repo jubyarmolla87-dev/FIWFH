@@ -39,8 +39,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Confirm Bangladesh eligibility/payment. Source: We Work Remotely. দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Confirm Bangladesh eligibility/payment. Source: We Work Remotely."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। গুরুত্বপূর্ণ: Confirm Bangladesh eligibility/payment. Source: We Work Remotely. দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. IMPORTANT: Confirm Bangladesh eligibility/payment. Source: We Work Remotely."
 sourceKind: "recognized-platform"
 applicationUrl: "https://weworkremotely.com/remote-jobs/sanctuary-computer-head-of-technology-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs"
 applicationDestinationType: "verified-third-party"
@@ -53,8 +53,8 @@ deadlineNote:
   bn: "Feed-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline stated in feed."
 summary:
-  bn: "Anywhere in the World-তে Sanctuary Computer-এ Head of Technology পদে নিয়োগ। Confirm Bangladesh eligibility/payment. Source: We Work Remotely. FIWFH একটি free তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source দিয়ে আবেদন করুন, কাউকে টাকা দেবেন না।"
-  en: "Sanctuary Computer is hiring: Head of Technology in Anywhere in the World. Confirm Bangladesh eligibility/payment. Source: We Work Remotely. FIWFH is a free information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। Anywhere in the World-তে Sanctuary Computer-এ Head of Technology পদে নিয়োগ। Confirm Bangladesh eligibility/payment. Source: We Work Remotely. FIWFH একটি free তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source দিয়ে আবেদন করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Sanctuary Computer is hiring: Head of Technology in Anywhere in the World. Confirm Bangladesh eligibility/payment. Source: We Work Remotely. FIWFH is a free information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "We Work Remotely"
     url: "https://weworkremotely.com/remote-jobs/sanctuary-computer-head-of-technology-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs"
@@ -65,6 +65,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-18
-lastUpdatedAt: 2026-12-18
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

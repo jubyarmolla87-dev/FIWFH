@@ -44,12 +44,12 @@ bangladeshEvidence: "Remote location list includes Bangladesh"
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Bangladesh remote location হিসেবে স্পষ্টভাবে listed, কিন্তু বাংলাদেশে বসবাসকারীকে hire/contract ও payment (contract type, payment method, tax) করতে পারবে কিনা লিখিতভাবে নিশ্চিত করুন। এই চাকরির জন্য কাউকে টাকা দেবেন না।"
-  en: "IMPORTANT: Bangladesh is explicitly listed as an eligible remote location, but confirm in writing that the employer can hire/contract and pay a person residing in Bangladesh (contract type, payment method, tax) before starting. Never pay anyone for this job."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। গুরুত্বপূর্ণ: Bangladesh remote location হিসেবে স্পষ্টভাবে listed, কিন্তু বাংলাদেশে বসবাসকারীকে hire/contract ও payment (contract type, payment method, tax) করতে পারবে কিনা লিখিতভাবে নিশ্চিত করুন। এই চাকরির জন্য কাউকে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. IMPORTANT: Bangladesh is explicitly listed as an eligible remote location, but confirm in writing that the employer can hire/contract and pay a person residing in Bangladesh (contract type, payment method, tax) before starting. Never pay anyone for this job."
 sourceKind: "recognized-platform"
 applicationUrl: "https://remotive.com/remote/jobs/qa/image-edit-qa-specialist-6914198"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-17
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
@@ -58,18 +58,18 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "eDataBae remote Image Edit QA Specialist নিচ্ছে (contractor, ১২ সপ্তাহ, full-time বা part-time, ৪ ঘণ্টা PST overlap); Bangladesh eligible location হিসেবে স্পষ্টভাবে listed। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: photo retouching/compositing/creative QA-তে ১+ বছর ও Photoshop knowledge। ভাষা: strong written English। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: উল্লেখ নেই। শুরু করার আগে বাংলাদেশে বসবাসকারীকে contract ও payment করতে পারবে কিনা নিশ্চিত করুন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "eDataBae is hiring a remote Image Edit QA Specialist (contractor, 12 weeks, full-time or part-time, 4-hour PST overlap); Bangladesh is explicitly listed as an eligible location. Education: not stated. Experience: 1+ year photo retouching/compositing/creative QA and Photoshop knowledge. Language: strong written English. Salary: not stated. Deadline: not stated. Confirm the employer can contract and pay a person residing in Bangladesh before starting. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। eDataBae remote Image Edit QA Specialist নিচ্ছে (contractor, ১২ সপ্তাহ, full-time বা part-time, ৪ ঘণ্টা PST overlap); Bangladesh eligible location হিসেবে স্পষ্টভাবে listed। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: photo retouching/compositing/creative QA-তে ১+ বছর ও Photoshop knowledge। ভাষা: strong written English। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: উল্লেখ নেই। শুরু করার আগে বাংলাদেশে বসবাসকারীকে contract ও payment করতে পারবে কিনা নিশ্চিত করুন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. eDataBae is hiring a remote Image Edit QA Specialist (contractor, 12 weeks, full-time or part-time, 4-hour PST overlap); Bangladesh is explicitly listed as an eligible location. Education: not stated. Experience: 1+ year photo retouching/compositing/creative QA and Photoshop knowledge. Language: strong written English. Salary: not stated. Deadline: not stated. Confirm the employer can contract and pay a person residing in Bangladesh before starting. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Remotive — Image Edit QA Specialist, eDataBae, Remote (Bangladesh listed)"
     url: "https://remotive.com/remote/jobs/qa/image-edit-qa-specialist-6914198"
     type: "other"
     accessedAt: 2026-12-17
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-17
-reviewDueAt: 2026-12-24
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

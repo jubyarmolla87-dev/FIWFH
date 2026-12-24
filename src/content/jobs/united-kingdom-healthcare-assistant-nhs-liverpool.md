@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -56,6 +56,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "UK-র Liverpool-এ Liverpool University Hospitals NHS Foundation Trust Band 3 Healthcare Assistant নিচ্ছে (Ward 5C, Royal Liverpool University Hospital), permanent full-time, night rotation আছে। শিক্ষা: NVQ Level 3 করার ইচ্ছা/সক্ষমতা। অভিজ্ঞতা: কমপক্ষে ১ বছর Band 2 surgical এবং/অথবা Level 3 NVQ চলমান। ভাষা: excellent communication skills। বেতন: বছরে GBP 25,760-27,476। আবেদনের শেষ তারিখ: 2026-12-21। Advert-এ Skilled Worker sponsorship দরকার এমন প্রার্থী welcome বলেছে, কিন্তু Band 3 বেতন অনেক নতুন overseas প্রার্থীর জন্য বর্তমান Skilled Worker salary threshold-এর নিচে হতে পারে — আবেদনের আগে GOV.UK-তে eligibility দেখুন; sponsorship-এর guarantee নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -70,6 +71,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-18
-lastUpdatedAt: 2026-12-18
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

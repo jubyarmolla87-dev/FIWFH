@@ -35,12 +35,12 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
 sourceKind: "employer"
 applicationUrl: "https://radissoncareers.com/job/kitchen-steward-in-dubai-uae-jid-32347"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-17
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
@@ -49,18 +49,18 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "UAE-র Dubai-তে Radisson Blu Hotel, Dubai Media City Kitchen Steward নিচ্ছে — হাঁড়ি-পাতিল ধোয়া ও HACCP মানে রান্নাঘর পরিষ্কারের কাজ। শিক্ষা: High School বা সমমান। অভিজ্ঞতা ও ভাষা: উল্লেখ নেই। বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। Sponsorship/work permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Radisson Blu Hotel, Dubai Media City is hiring a Kitchen Steward in Dubai, UAE, for pot/utensil washing and kitchen cleaning to HACCP standards. Education: High School or equivalent. Experience and language: not stated. Salary and deadline: not stated. Sponsorship/work-permit support is NOT stated — confirm in writing. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। UAE-র Dubai-তে Radisson Blu Hotel, Dubai Media City Kitchen Steward নিচ্ছে — হাঁড়ি-পাতিল ধোয়া ও HACCP মানে রান্নাঘর পরিষ্কারের কাজ। শিক্ষা: High School বা সমমান। অভিজ্ঞতা ও ভাষা: উল্লেখ নেই। বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। Sponsorship/work permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Radisson Blu Hotel, Dubai Media City is hiring a Kitchen Steward in Dubai, UAE, for pot/utensil washing and kitchen cleaning to HACCP standards. Education: High School or equivalent. Experience and language: not stated. Salary and deadline: not stated. Sponsorship/work-permit support is NOT stated — confirm in writing. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Radisson Careers — Kitchen Steward, Radisson Blu Dubai Media City"
     url: "https://radissoncareers.com/job/kitchen-steward-in-dubai-uae-jid-32347"
     type: "employer"
     accessedAt: 2026-12-17
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-17
-reviewDueAt: 2026-12-24
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

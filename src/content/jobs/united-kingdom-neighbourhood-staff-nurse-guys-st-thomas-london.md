@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-20
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "London-এ Guy's and St Thomas' NHS Foundation Trust অভিজ্ঞ Neighbourhood Staff Nurse (Band 5) নিচ্ছে (Lambeth ও Southwark community team), permanent full-time ৩৭.৫ ঘণ্টা/সপ্তাহ। শিক্ষা: active PIN-সহ বর্তমান NMC registration (adult) আবশ্যক। অভিজ্ঞতা: community setting-এ ব্যাপক অভিজ্ঞতা। বেতন: HCA-সহ GBP 38,488–46,852/year। আবেদনের শেষ তারিখ 2026-12-20। Skilled Worker sponsorship-এর আবেদন স্বাগত, কিন্তু active NMC registration ছাড়া এই পদ নেওয়া যাবে না। NHS job-এর জন্য agent/dalal-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-18
-lastUpdatedAt: 2026-12-18
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -38,8 +38,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
 sourceKind: "employer"
 applicationUrl: "https://aa115.taleo.net/careersection/QA_External_CS/jobapply.ftl?lang=en&job=2600005R"
 applicationDestinationType: "verified-third-party"
@@ -50,8 +50,8 @@ applicationNote:
 deadline: 2026-12-31
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Qatar-এর Doha-তে (Hamad International Airport) Qatar Duty Free (Qatar Airways Group) Sales Assistant নিচ্ছে, full-time। শিক্ষা/অভিজ্ঞতা: high school + কমপক্ষে ১ বছর প্রাসঙ্গিক অভিজ্ঞতা, অথবা bachelor's degree থাকলে অভিজ্ঞতা ছাড়াই। ভাষা: কার্যকর written ও spoken English। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-31। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Qatar Duty Free (Qatar Airways Group) is hiring Sales Assistants in Doha, Qatar (Hamad International Airport), full-time. Education/experience: high school + minimum 1 year job-related experience, or bachelor's degree with no prior experience. Language: effective written and spoken English. Salary: not stated. Deadline: 2026-12-31. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। Qatar-এর Doha-তে (Hamad International Airport) Qatar Duty Free (Qatar Airways Group) Sales Assistant নিচ্ছে, full-time। শিক্ষা/অভিজ্ঞতা: high school + কমপক্ষে ১ বছর প্রাসঙ্গিক অভিজ্ঞতা, অথবা bachelor's degree থাকলে অভিজ্ঞতা ছাড়াই। ভাষা: কার্যকর written ও spoken English। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-31। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Qatar Duty Free (Qatar Airways Group) is hiring Sales Assistants in Doha, Qatar (Hamad International Airport), full-time. Education/experience: high school + minimum 1 year job-related experience, or bachelor's degree with no prior experience. Language: effective written and spoken English. Salary: not stated. Deadline: 2026-12-31. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Qatar Airways Group careers Ref 2600005R — Sales Assistant, Qatar Duty Free, Doha"
     url: "https://aa115.taleo.net/careersection/QA_External_CS/jobapply.ftl?lang=en&job=2600005R"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-18
-lastUpdatedAt: 2026-12-18
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
