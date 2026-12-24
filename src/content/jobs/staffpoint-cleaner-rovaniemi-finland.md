@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -48,11 +48,12 @@ sourceKind: "aggregator"
 applicationUrl: "https://findjobsinfinland.fi/jobs/cleaning-and-facility-services/cleaner-rovaniemi-51a5e237"
 salaryEvidence: "€13.22/hour"
 applicationDestinationType: "aggregator-listing"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। finland-এর Rovaniemi-তে StaffPoint Oy Cleaner নিচ্ছে। পার্ট-টাইম অস্থায়ী মৌসুমি পরিষ্কারের কাজ: অফিস পরিষ্কার, উৎপাদন এলাকায় বর্জ্য সরানো ও সাধারণ ধোয়ার কাজ; প্রশিক্ষণ/পরিচিতি দেওয়া হবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: আগের পরিষ্কারের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক নয়। বেতন: €13.22/hour। আবেদনের শেষ তারিখ: 2026-12-23। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,10 +64,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

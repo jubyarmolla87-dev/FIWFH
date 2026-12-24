@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -46,11 +46,12 @@ sourceKind: "aggregator"
 applicationUrl: "https://www.unirecruit.mt/jobs/2077538"
 salaryEvidence: "€994.91 a month"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। malta-এর Mosta-তে Ax Hotel Operations Plc Kitchen Porter নিচ্ছে। হোটেলের রান্নাঘরে সাহায্য করা, বাসনপত্র প্রস্তুত রাখা, মালামাল গুছিয়ে রাখা ও স্বাস্থ্যবিধি মানা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছরের অভিজ্ঞতা লাগবে।। বেতন: €994.91 a month। আবেদনের শেষ তারিখ: 2026-12-23। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -61,10 +62,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-31
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Winnipeg-তে LAUNDRY WORLD Laundry Worker নিচ্ছে। স্থায়ী ফুল-টাইম কাজ, সপ্তাহে ৪০ ঘণ্টা: ডিটারজেন্ট, রং, ব্লিচ, স্টার্চ ও অন্যান্য দ্রবণ মেশানো/দেওয়া, সোয়েড/চামড়ার পোশাকের মেশিন চালানো এবং ধোয়া/ড্রাই-ক্লিন করা জিনিস মান অনুযায়ী হয়েছে কিনা যাচাই। শারীরিক পরিশ্রমের, একই ধরনের ও দ্রুতগতির কাজ। ভাষা: ইংরেজি। শিক্ষা: মাধ্যমিক (হাই স্কুল) সনদ। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না (প্রশিক্ষণ দেওয়া হবে)। বেতন: 18.50 hourly / 40 hours per week। আবেদনের শেষ তারিখ: 2026-12-31। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -45,6 +45,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-27
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। mauritius-এর Flacq-তে AURAM INVESTMENTS LIMITED Cleaner নিচ্ছে। হোটেলের লবি, রেস্টুরেন্ট, পুলের পাশ, টয়লেট ও স্টাফ এলাকা পরিষ্কার করা: ধুলো মোছা, ভ্যাকুয়াম, মোছা, ময়লা ফেলা, বাথরুম জীবাণুমুক্ত করা এবং সমস্যা জানানো। শিক্ষা: FORM 3 যোগ্যতা লাগবে।। অভিজ্ঞতা: ১২ মাসের কম অভিজ্ঞতা লাগবে।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-27। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -59,6 +60,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
