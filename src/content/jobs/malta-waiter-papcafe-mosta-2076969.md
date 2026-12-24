@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -55,6 +55,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-19
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। malta-এর Mosta-তে Papcafe Ltd Waiter নিচ্ছে। অতিথি স্বাগত, খাবার-পানীয়ের order নেওয়া ও পরিবেশন, টেবিল পরিষ্কার করে সাজানো। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: উল্লেখ নেই। বেতন: €1,000–€1,400 per month। আবেদনের শেষ তারিখ: 2026-12-19। আবেদনের শেষ তারিখ ২০২৬-১২-১৯ — জরুরি। Food Handler Card ও Hospitality Skills Pass লাগবে। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -69,6 +70,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

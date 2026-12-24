@@ -48,7 +48,7 @@ sourceKind: "employer"
 applicationUrl: "https://apply.workable.com/j/13F1415008"
 salaryEvidence: "€1,500/month gross; fixed-term until 2027-03-31, extension possible"
 applicationDestinationType: "employer-career-page"
-applicationUrlCheckedAt: 2026-12-18
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
@@ -65,10 +65,10 @@ sources:
     type: "employer"
     accessedAt: 2026-12-18
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-18
-reviewDueAt: 2026-12-25
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-20
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Magnetawan, ON-তে Employer not shown in Job Bank listing (Magnetawan) Kitchen Helper নিচ্ছে। বাসন ধোয়া, সহজ খাবার তৈরি, kitchen পরিষ্কার ও stock গোছানো। শিক্ষা: কোনো ডিগ্রি/সার্টিফিকেট/ডিপ্লোমা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা থাকলে সুবিধা। বেতন: CAD 17.95–19.35 per hour, 30–44 hours per week। আবেদনের শেষ তারিখ: 2026-12-20। আবেদনের শেষ তারিখ ২০২৬-১২-২০ — জরুরি। Work permit ছাড়া আবেদন নেওয়ার কথা আছে, LMIA উল্লেখ নেই। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -47,6 +47,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-19
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। oman-এর Muscat-তে CAPRI (CAPRI Italian Fine Dining) Kitchen Steward নিচ্ছে। থালা-বাসন ও সরঞ্জাম ধোয়া-জীবাণুমুক্ত, রান্নাঘর/স্টোর পরিষ্কার, ময়লা ফেলা, মাল সরানো-গোছানো। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ২ বছর stewarding; restaurant/hotel kitchen হলে ভালো। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-19। আবেদনের শেষ তারিখ ২০২৬-১২-১৯ — খুব জরুরি। থাকা, খাবার, যাতায়াত, visa, air ticket, health insurance included বলা আছে; বেতন বলা নেই। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -61,6 +62,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

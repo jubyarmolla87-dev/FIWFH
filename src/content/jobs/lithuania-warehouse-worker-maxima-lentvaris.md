@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2027-01-05
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। lithuania-এর Lentvaris-তে MAXIMA LT, UAB Warehouse Worker নিচ্ছে। গুদামে পণ্য লোড-আনলোডের র‍্যাম্পে কাজ করা, ইলেকট্রিক ফর্কলিফট চালানো এবং কর্মস্থল গুছিয়ে রাখা; রাতের শিফটসহ নমনীয় সময়সূচি। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: ইলেকট্রিক ফর্কলিফটের অভিজ্ঞতা; নতুনদের প্রশিক্ষণের কথা বলা হয়েছে। বেতন: 1640–1820 €/month before tax। আবেদনের শেষ তারিখ: 2027-01-05। স্পনসরশিপের কথা বলা হয়নি — বাংলাদেশ থেকে আবেদন ও ওয়ার্ক পারমিটের ব্যবস্থা আগে লিখিতভাবে নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
