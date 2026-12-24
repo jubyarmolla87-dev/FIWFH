@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -40,11 +40,12 @@ restrictionNote:
 sourceKind: "aggregator"
 applicationUrl: "https://khaleejrozgar.com/jobs/storekeeper-sheraton-bahrain-hotel-manama"
 applicationDestinationType: "aggregator-listing"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। bahrain-এর Manama-তে Sheraton Bahrain Hotel Storekeeper নিচ্ছে। হোটেলের পণ্য ও পচনশীল খাবার গ্রহণ, যাচাই, সংরক্ষণ করে বিভিন্ন বিভাগে পৌঁছে দিতে হবে। স্টক ঘোরানো, রিকুইজিশন ফর্ম পূরণ এবং সংরক্ষণের জায়গা পরিষ্কার ও গোছানো রাখতে হবে। শিক্ষা: হাই স্কুল ডিপ্লোমা বা সমমানের G.E.D.। অভিজ্ঞতা: সংশ্লিষ্ট কাজের অভিজ্ঞতা লাগবে না; কোনো লাইসেন্স বা সার্টিফিকেটও লাগবে না। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-23। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -55,10 +56,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

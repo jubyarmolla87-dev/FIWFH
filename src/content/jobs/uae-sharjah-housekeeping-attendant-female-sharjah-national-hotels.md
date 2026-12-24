@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -43,11 +43,12 @@ restrictionNote:
 sourceKind: "aggregator"
 applicationUrl: "https://khaleejrozgar.com/jobs/housekeeping-attendant-female-sharjah-national-hotels-sharjah"
 applicationDestinationType: "aggregator-listing"
-applicationUrlCheckedAt: 2026-12-18
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। united-arab-emirates-এর Sharjah-তে Sharjah National Hotels Housekeeping Attendant (Female) নিচ্ছে। শারজাহর হোটেলে অতিথির রুম ও সাধারণ এলাকা পরিষ্কার ও প্রস্তুত করা, বিছানা করা, লিনেন ও জিনিসপত্র আবার সাজানো, রক্ষণাবেক্ষণ ও হারানো জিনিস জানানো, অতিথির অনুরোধ সামলানো। শিফট, সপ্তাহান্ত ও ছুটির দিনে কাজের নমনীয়তা লাগবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: হোটেলে আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো; যোগ্য প্রার্থীকে প্রশিক্ষণ দেওয়া হবে। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-23। শুধু মেয়েদের জন্য (Female); ছেলেরা আবেদন করতে পারবে না। জাতীয়তা, visa/work permit ও বেতন উল্লেখ নেই — লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৬-১২-২৩। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -58,10 +59,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-18
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-18
-reviewDueAt: 2026-12-25
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

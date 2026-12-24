@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। mauritius-এর Pamplemousses-তে SUNNEE MUSLIM SOCIETY (AL-BAYANN MASJID) Cleaner নিচ্ছে। floor-carpet ঝাড়ু-mop-vacuum, classroom ও common area পরিষ্কার, toilet-washroom জীবাণুমুক্ত করা, window-door-furniture পরিষ্কার এবং ময়লা ফেলতে হবে। শিক্ষা: CPE। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই; বয়স 25-45। বেতন: 18001 - 20000 (Mauritian Rupees); period not stated on listing page। আবেদনের শেষ তারিখ: 2026-12-23। মেয়ে/ছেলে আবেদন: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। জাতীয়তা ও visa/work permit support উল্লেখ নেই — আবেদনের আগে employer-এর কাছে যাচাই করুন। বেতন 18001-20000 Mauritian Rupees (listing-এ period উল্লেখ নেই), বয়স 25-45, আবেদনের শেষ তারিখ 2026-12-23। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

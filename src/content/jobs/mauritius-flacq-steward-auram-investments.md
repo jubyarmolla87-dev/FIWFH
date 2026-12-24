@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -45,6 +45,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-29
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। mauritius-এর Flacq-তে AURAM INVESTMENTS LIMITED Steward / Stewarding Technician নিচ্ছে। মরিশাসের Flacq হোটেলে প্লেট-কাটলারি-হাঁড়ি-গ্লাস ধুয়ে জীবাণুমুক্ত ও পলিশ করা, ডিশওয়াশার চালানো, মেঝে-ড্রেন-দেয়াল ও প্রস্তুতির জায়গা পরিষ্কার, buffet/banquet station গোছানো, ময়লা ফেলা ও delivery ওঠানো-নামানোতে সাহায্য। বেতন MUR 20,001-22,000 উল্লেখ আছে (সময়কাল স্পষ্ট নয়)। শিক্ষা: Form 3 (মাধ্যমিক পর্যায়)। অভিজ্ঞতা: ১২ মাসের কম অভিজ্ঞতা; বয়স ২০-৪০। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-29। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। জাতীয়তা ও visa/work permit উল্লেখ নেই — আবেদনের আগে employer-এর কাছে লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৬-১২-২৯। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -59,6 +60,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
