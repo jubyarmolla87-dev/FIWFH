@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -48,11 +48,12 @@ sourceKind: "government"
 applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50853107"
 salaryEvidence: "$18.50 hourly"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-18
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Canmore, AB-তে Employer not named in Job Bank listing Light Duty Cleaner নিচ্ছে। মেঝে ঝাড়ু/মোছা/পলিশ, আসবাবের ধুলো মোছা, ভ্যাকুয়াম, রান্নাঘর-বাথরুম জীবাণুমুক্ত ও আবর্জনা ফেলা। শিক্ষা: কোনো ডিগ্রি/সার্টিফিকেট/ডিপ্লোমা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে। বেতন: $18.50 hourly। আবেদনের শেষ তারিখ: 2026-12-23। Anyone, with or without a valid Canadian work permit উল্লেখ আছে। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,10 +64,10 @@ sources:
     type: "government"
     accessedAt: 2026-12-18
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-18
-reviewDueAt: 2026-12-25
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

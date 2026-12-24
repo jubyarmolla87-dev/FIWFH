@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -52,6 +52,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। united-kingdom-এর King's Lynn-তে The Queen Elizabeth Hospital King's Lynn NHS Foundation Trust Healthcare Assistant (Band 3) নিচ্ছে। Registered Nurse-এর তত্ত্বাবধানে হাসপাতালের রোগীদের personal care ও সহায়তা দেওয়া। শিক্ষা: Functional Skills Level 1 Maths/English; National Care Certificate; Level 2 clinical health care যোগ্যতা। অভিজ্ঞতা: Healthcare প্রতিষ্ঠান/পরিবেশে অভিজ্ঞতা। বেতন: GBP 25,760 to 27,476 a year pro rata। আবেদনের শেষ তারিখ: 2026-12-21। Sponsorship-এর কথা বিজ্ঞপ্তিতে নেই; in-person interview লাগবে। আবেদনের শেষ তারিখ ২০২৬-১২-২১। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -66,6 +67,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

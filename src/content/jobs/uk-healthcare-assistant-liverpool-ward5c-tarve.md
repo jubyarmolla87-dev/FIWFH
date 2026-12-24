@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। united-kingdom-এর Liverpool-তে Liverpool University Hospitals NHS Foundation Trust Healthcare Assistant - Ward 5C নিচ্ছে। Ward 5C-তে রোগীর ব্যক্তিগত যত্ন, খাবার, চলাফেরা ও অর্পিত clinical কাজে নার্সিং কর্মীদের সাহায্য করা। শিক্ষা: NVQ Level 3 করার ইচ্ছা; Level 3 সম্পন্ন বা চলমান। অভিজ্ঞতা: কমপক্ষে ১ বছর Band 2 surgical অভিজ্ঞতা এবং/বা Level 3 NVQ। বেতন: £25,760 to £27,476 a year। আবেদনের শেষ তারিখ: 2026-12-21। URGENT: আবেদনের শেষ তারিখ ২০২৬-১২-২১। Sponsorship প্রয়োজন এমনদের স্বাগত জানানো হয়েছে; লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

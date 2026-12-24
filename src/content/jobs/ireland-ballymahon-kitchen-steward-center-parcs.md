@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। ireland-এর Ballymahon-তে Center Parcs UK & Ireland (Longford Forest) Kitchen Steward / Porter - Main Kitchen নিচ্ছে। রান্নাঘরের বর্জ্য ফেলা, deep cleaning, ঝাড়ু-মোছা ও pot-washing machine চালানো। শিক্ষা: শিক্ষা উল্লেখ নেই। অভিজ্ঞতা: আগের অভিজ্ঞতা লাগবে না। বেতন: €14.35 per hour। আবেদনের শেষ তারিখ: 2026-12-21। আবেদনের শেষ তারিখ খুব কাছে; ৪ সপ্তাহে কমপক্ষে ৯০ ঘণ্টা, public transport-এ পৌঁছানো কঠিন বলে সোর্সে সতর্ক করা হয়েছে। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

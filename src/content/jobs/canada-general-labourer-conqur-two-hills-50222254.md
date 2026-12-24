@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -49,11 +49,12 @@ sourceKind: "government"
 applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50222254"
 salaryEvidence: "Salary 23.50 hourly / 35 to 44 hours per week"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-18
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Two Hills-তে CONQUR INDUSTRIES INC General Labourer - Manufacturing নিচ্ছে। কারখানায় কাঁচামাল ও তৈরি পণ্য সরানো, ওজন দেখা, বাছাই-প্যাকিং, মেশিন অপারেটরকে সাহায্য ও জায়গা পরিষ্কারের কাজ। শিক্ষা: কোনো ডিগ্রি, সনদ বা ডিপ্লোমা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না, প্রশিক্ষণ দেওয়া হবে। বেতন: Salary 23.50 hourly / 35 to 44 hours per week। আবেদনের শেষ তারিখ: 2026-12-23। নিয়োগকর্তা LMIA-র জন্য আবেদন করেছেন, আবেদনটি পর্যালোচনাধীন—অনুমোদনের গ্যারান্টি নেই। আবেদনের শেষ তারিখ ২০২৬-১২-২৩। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -64,10 +65,10 @@ sources:
     type: "government"
     accessedAt: 2026-12-18
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-18
-reviewDueAt: 2026-12-25
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -54,6 +54,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Leduc-তে Employer via Job Bank (Leduc) Construction Labourer নিচ্ছে। নির্মাণসাইটে মালামাল ওঠানো-নামানো ও পরিবহন, ধ্বংসাবশেষ সরানো, মেশিনে সাহায্য এবং ট্রাফিক নিয়ন্ত্রণ; ভারী ওজন তুলতে হয়। শিক্ষা: কোনো ডিগ্রি, সার্টিফিকেট বা ডিপ্লোমা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না (প্রশিক্ষণ দেওয়া হবে)। বেতন: Salary 28.00 hourly / 30 to 35 hours per week। আবেদনের শেষ তারিখ: 2026-12-21। LMIA-র জন্য আবেদন করা হয়েছে (পর্যালোচনাধীন) এবং ওয়ার্ক পারমিট ছাড়াও আবেদন নেওয়া হয়; ভিসা/পারমিটের নিশ্চয়তা নেই। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -68,6 +69,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Spruce View-তে Employer via Job Bank (Spruce View) Food Counter Attendant নিচ্ছে। কাউন্টারে ক্রেতা সেবা, সহজ খাবার তৈরি ও গরম করা, টেক-আউট প্যাকেজ, সবজি ধোয়া-কাটা এবং রান্নাঘর পরিষ্কার। শিক্ষা: কোনো ডিগ্রি, সার্টিফিকেট বা ডিপ্লোমা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না (প্রশিক্ষণ দেওয়া হবে)। বেতন: Salary 16.00 hourly / 40 hours per week। আবেদনের শেষ তারিখ: 2026-12-21। ওয়ার্ক পারমিট ছাড়াও আবেদন নেওয়া হয়; ভিসা/পারমিটের নিশ্চয়তা নেই। আবেদনের শেষ তারিখ 2026-12-21। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

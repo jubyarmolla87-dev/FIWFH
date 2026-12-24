@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -44,11 +44,12 @@ restrictionNote:
 sourceKind: "aggregator"
 applicationUrl: "https://khaleejrozgar.com/jobs/assistant-storekeeper-al-ghalia-bahrain"
 applicationDestinationType: "aggregator-listing"
-applicationUrlCheckedAt: 2026-12-18
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। bahrain-এর Bahrain-তে Al Ghalia Assistant Storekeeper নিচ্ছে। মাল গ্রহণ ও দেওয়া, inventory রেকর্ড রাখা এবং chiller/fridgeসহ নিরাপদ সংরক্ষণ দেখা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর storekeeper/assistant storekeeper অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-23। আবেদনের শেষ তারিখ ২০২৬-১২-২৩, দ্রুত আবেদন করুন। বেতন আলোচনা সাপেক্ষে। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -59,10 +60,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-18
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-18
-reviewDueAt: 2026-12-25
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

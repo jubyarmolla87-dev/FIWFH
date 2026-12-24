@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -52,6 +52,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2027-02-03
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। austria-এর Neustift im Stubaital-তে Explorer Hotel Stubaital Waitstaff (m/f/d) নিচ্ছে। বারে অতিথি সেবা, টেবিল পরিষ্কার, অতিথি এলাকা ও মেশিন পরিষ্কার, ইনভেন্টরি ও পানীয়-স্ন্যাকস প্রস্তুত করা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: উল্লেখ নেই; সেবা ও ক্রেতা-মনোযোগ লাগবে। বেতন: from €2,096 / per month Gross। আবেদনের শেষ তারিখ: 2027-02-03। জার্মান B1/খুব ভালো জার্মান লাগবে; শেষ তারিখ ২০২৭-০২-০৩। Permit support উল্লেখ নেই — লিখিতভাবে নিশ্চিত করুন, কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -66,6 +67,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

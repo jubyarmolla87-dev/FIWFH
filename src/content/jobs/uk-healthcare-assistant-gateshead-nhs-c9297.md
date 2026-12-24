@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-22
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। united-kingdom-এর Gateshead-তে Gateshead Health NHS Foundation Trust Healthcare Assistant (Band 3) নিচ্ছে। রোগীর সাধারণ যত্ন (ধোয়া/পোশাক/খাওয়ায় সাহায্য), ward পরিষ্কার ও মজুত, registered nurseদের সাহায্য করা। শিক্ষা: GCSE English/Maths grade C বা সমমান; health and social care vocational যোগ্যতা। অভিজ্ঞতা: মানুষের সঙ্গে কাজ/যোগাযোগের অভিজ্ঞতা (হাসপাতাল/care হলে ভালো)। বেতন: £25,760 to £27,476 a year pro rata। আবেদনের শেষ তারিখ: 2026-12-22। Part-time — visa বেতন-যোগ্যতায় প্রভাব ফেলতে পারে, আগে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৬-১২-২২। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
