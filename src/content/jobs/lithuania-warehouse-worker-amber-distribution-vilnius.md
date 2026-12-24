@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -50,6 +50,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-26
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। lithuania-এর Vilnius-তে AMBER DISTRIBUTION LITHUANIA, UAB Warehouse Worker নিচ্ছে। স্ক্যানার দিয়ে অর্ডার অনুযায়ী পণ্য বাছাই, pallet-এ তোলা, warehouse-এ শৃঙ্খলা ও নিরাপত্তা বজায় রাখা এবং inventory গণনায় অংশ নিতে হবে। শিক্ষা: শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: একই ধরনের কাজের অভিজ্ঞতা থাকলে সুবিধা। বেতন: EUR 1200-1400 net/month stated। আবেদনের শেষ তারিখ: 2026-12-26। জাতীয়তা বা ভিসা সহায়তার কথা উল্লেখ নেই; আবেদনের আগে লিখিতভাবে নিশ্চিত করুন। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -64,6 +65,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

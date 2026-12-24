@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-20
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Magnetawan, ON-তে MAGNETAWAN GRILL AND GROCERY Supermarket cashier নিচ্ছে। সুপারমার্কেটে ক্যাশ রেজিস্টার চালানো, পেমেন্ট নেওয়া, তাকে পণ্য সাজানো ও ক্রেতা সেবা। শিক্ষা: মাধ্যমিক পাস বা সমমানের অভিজ্ঞতা। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না, প্রশিক্ষণ দেবে। বেতন: Salary 17.95 to 20.35 hourly / 30 to 40 hours per week। আবেদনের শেষ তারিখ: 2026-12-20। আবেদনের শেষ তারিখ ২০ ডিসেম্বর ২০২৬; work permit ছাড়াও আবেদন নেবে বলা আছে, LMIA প্রতিশ্রুতি নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

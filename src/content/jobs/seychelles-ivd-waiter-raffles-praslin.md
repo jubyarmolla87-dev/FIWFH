@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-20
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। seychelles-এর Praslin-তে Raffles Seychelles IVD Waiter নিচ্ছে। রিসোর্টে in-villa dining-এর waiter হিসেবে অতিথিদের খাবার ও পানীয় পরিবেশন করা। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-20। ভাষার শর্ত উল্লেখ নেই; colleague accommodation, পরিবহন, uniform, খাবার ও Praslin/Mahé নৌকার টিকিটের কথা আছে। আবেদনের শেষ তারিখ 20/12/2026। Visa support উল্লেখ নেই। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -52,6 +52,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Vars, ON-তে Employer not shown in Job Bank listing Dairy Farm Labourer নিচ্ছে। ডেইরি খামারে গরু ও খামারের দৈনন্দিন কাজে সাহায্য করতে হবে, ভোর-সন্ধ্যা ও সাপ্তাহিক ছুটির দিনেও শিফট থাকতে পারে। শিক্ষা: কোনো ডিগ্রি, সার্টিফিকেট বা ডিপ্লোমা লাগবে না। অভিজ্ঞতা: ১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা। বেতন: CAD 17.95 per hour, 65 hours/week। আবেদনের শেষ তারিখ: 2026-12-21। নিয়োগকর্তা বিদেশি কর্মী নেওয়ার জন্য LMIA-এর আবেদন করেছেন, সেটি এখনো পর্যালোচনায় আছে; সপ্তাহে ৬৫ ঘণ্টা কাজের কথা বলা আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -66,6 +67,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

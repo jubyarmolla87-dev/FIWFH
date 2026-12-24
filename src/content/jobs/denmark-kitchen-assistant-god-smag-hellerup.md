@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-22
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। denmark-এর Hellerup-তে GOD SMAG ApS Kitchen Assistant (Evening Work) নিচ্ছে। সোমবার থেকে শুক্রবার সন্ধ্যায় রান্নাঘরে সহায়তা করা, যার বড় অংশই পরিষ্কার-পরিচ্ছন্নতার কাজ। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: রান্নাঘরের অভিজ্ঞতা অবশ্যই থাকতে হবে। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-22। বেতন দক্ষতা অনুযায়ী বলা হয়েছে, নির্দিষ্ট অঙ্ক দেওয়া হয়নি; ভিসা সহায়তার কথাও উল্লেখ নেই। আবেদনের শেষ তারিখ ২২ ডিসেম্বর ২০২৬। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

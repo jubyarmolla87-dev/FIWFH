@@ -49,7 +49,7 @@ sourceKind: "government"
 applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-400-26309-345157"
 salaryEvidence: "SeasonalJobs job order: $15.00-$20.25 per hour, 35 hours/week"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-18
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
@@ -66,10 +66,10 @@ sources:
     type: "government"
     accessedAt: 2026-12-18
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-18
-reviewDueAt: 2026-12-25
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

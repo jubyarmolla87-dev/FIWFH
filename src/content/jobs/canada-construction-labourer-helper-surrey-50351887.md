@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -54,6 +54,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Surrey, BC-তে Employer not shown in Job Bank listing Construction Labourer and Helper নিচ্ছে। নির্মাণসাইটে মালামাল ওঠানো-নামানো ও বহন, ধ্বংসাবশেষ সরানো এবং সাধারণ রক্ষণাবেক্ষণের কাজ করতে হবে। শিক্ষা: মাধ্যমিক/উচ্চমাধ্যমিক শেষের সার্টিফিকেট। অভিজ্ঞতা: ১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা। বেতন: Salary 26.00 hourly / 30 to 40 hours per week। আবেদনের শেষ তারিখ: 2026-12-21। আবেদনের শেষ তারিখ ২১ ডিসেম্বর ২০২৬ — খুব কাছে। LMIA চলমান, ভিসা নিশ্চিত নয়। কাউকে টাকা দেবেন না। Employer-assisted visa/permit support বিজ্ঞপ্তিতে উল্লেখ আছে (প্রমাণ নিচে); তবু আবেদনের আগে লিখিতভাবে নিশ্চিত করুন এবং কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -68,6 +69,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

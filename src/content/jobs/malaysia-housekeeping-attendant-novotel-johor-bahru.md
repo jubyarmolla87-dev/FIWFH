@@ -50,7 +50,7 @@ sourceKind: "employer"
 applicationUrl: "https://careers.accor.com/es/es/job/en-housekeeping-attendant-in-novotel-johor-bahru-city-centre-johor-bahru-malays-jid-119998"
 salaryEvidence: "RM2,500 – RM2,900 per month"
 applicationDestinationType: "employer-career-page"
-applicationUrlCheckedAt: 2026-12-18
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
@@ -67,10 +67,10 @@ sources:
     type: "employer"
     accessedAt: 2026-12-18
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-18
-reviewDueAt: 2026-12-25
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
