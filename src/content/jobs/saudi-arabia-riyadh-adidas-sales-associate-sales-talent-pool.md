@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Sales Associate (Sales Talent Pool)"
+  en: "Sales Associate (Sales Talent Pool)"
+originalTitle: "Sales Associate (Sales Talent Pool)"
+occupation:
+  bn: "Sales Associate (Sales Talent Pool)"
+  en: "Sales Associate (Sales Talent Pool)"
+sector: "other"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Riyadh"
+  en: "Riyadh"
+jobType: "full-time"
+employerName: "adidas"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সদ্য স্নাতক হলেও চলবে"
+  en: "সদ্য স্নাতক হলেও চলবে"
+experience:
+  bn: "অভিজ্ঞতা ছাড়া সদ্য স্নাতক, অথবা বিক্রিতে ১ বছরের অভিজ্ঞতা"
+  en: "অভিজ্ঞতা ছাড়া সদ্য স্নাতক, অথবা বিক্রিতে ১ বছরের অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://www.upliftgcc.com/jobs/adidas-sales-talent-pool-riyadh-d960ae"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-24
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "রিয়াদে adidas দোকানে বিক্রির কাজের জন্য প্রার্থী তালিকায় নেওয়া হচ্ছে। সদ্য স্নাতক অভিজ্ঞতা ছাড়াও আবেদন করতে পারবেন। শিক্ষা: সদ্য স্নাতক হলেও চলবে অভিজ্ঞতা: অভিজ্ঞতা ছাড়া সদ্য স্নাতক, অথবা বিক্রিতে ১ বছরের অভিজ্ঞতা ভাষা: আরবি বলা ও লেখায় সাবলীল হতে হবে বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "adidas is hiring Sales Associate (Sales Talent Pool) in Riyadh, saudi-arabia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "adidas — Sales Associate (Sales Talent Pool), Riyadh"
+    url: "https://www.upliftgcc.com/jobs/adidas-sales-talent-pool-riyadh-d960ae"
+    type: "other"
+    accessedAt: 2026-12-24
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-24
+reviewDueAt: 2026-12-31
+ownerApproved: true
+publishedAt: 2026-12-24
+lastUpdatedAt: 2026-12-24
+sponsored: false
+---
