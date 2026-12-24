@@ -1,0 +1,73 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Landscape Laborer"
+  en: "Landscape Laborer"
+originalTitle: "Landscape Laborer"
+occupation:
+  bn: "Landscape Laborer"
+  en: "Landscape Laborer"
+sector: "other"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Coral Springs, FL"
+  en: "Coral Springs, FL"
+jobType: "full-time"
+employerName: "Landscape Service Professionals LLC"
+salaryMin: 19.28
+salaryMax: 19.28
+currency: "USD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "Opened 2026-12-24: 'This is an H-2B job order, which means the employer has already applied to hire workers from outside the United States for it.' Filed 2026-12-21."
+internationalApplicants: "open"
+internationalEvidence: "Opened 2026-12-24: 'This is an H-2B job order, which means the employer has already applied to hire workers from outside the United States for it.' Filed 2026-12-21."
+bangladeshEligible: "yes"
+bangladeshEvidence: "Opened 2026-12-24: 'This is an H-2B job order, which means the employer has already applied to hire workers from outside the United States for it.' Filed 2026-12-21."
+visaSupport: "employer-assisted"
+visaEvidence: "Opened 2026-12-24: 'This is an H-2B job order, which means the employer has already applied to hire workers from outside the United States for it.' Filed 2026-12-21."
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজ; বাংলাদেশিরা ১৭ জানুয়ারি ২০২৫ থেকে জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন অনুমোদন ও মার্কিন দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত, চাকরি/ভিসার গ্যারান্টি নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজ; বাংলাদেশিরা ১৭ জানুয়ারি ২০২৫ থেকে জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন অনুমোদন ও মার্কিন দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত, চাকরি/ভিসার গ্যারান্টি নেই।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.workmerica.com/open-jobs/job/H-400-26349-432490"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-24
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "২০টি পদ, মৌসুম ১৫ মার্চ–১ অক্টোবর ২০২৭, সপ্তাহে ৪০ ঘণ্টা। লন কাটা, ছাঁটা, গাছ লাগানো, আগাছা পরিষ্কার, পানি দেওয়া, গর্ত খোঁড়া ও বাগান রক্ষণাবেক্ষণ; ড্রাইভিং লাইসেন্স বাধ্যতামূলক নয়। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে দেওয়া নেই। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: USD 19.28 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজ; বাংলাদেশিরা ১৭ জানুয়ারি ২০২৫ থেকে জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন অনুমোদন ও মার্কিন দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত, চাকরি/ভিসার গ্যারান্টি নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Landscape Service Professionals LLC is hiring Landscape Laborer in Coral Springs, FL, united-states. বেতন: USD 19.28 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজ; বাংলাদেশিরা ১৭ জানুয়ারি ২০২৫ থেকে জাতীয়তার কারণে অযোগ্য নন, তবে নিয়োগকর্তার পিটিশন অনুমোদন ও মার্কিন দূতাবাসের ভিসা সিদ্ধান্তই চূড়ান্ত, চাকরি/ভিসার গ্যারান্টি নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Landscape Service Professionals LLC — Landscape Laborer, Coral Springs, FL"
+    url: "https://www.workmerica.com/open-jobs/job/H-400-26349-432490"
+    type: "other"
+    accessedAt: 2026-12-24
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-24
+reviewDueAt: 2026-12-31
+ownerApproved: true
+publishedAt: 2026-12-24
+lastUpdatedAt: 2026-12-24
+sponsored: false
+---
