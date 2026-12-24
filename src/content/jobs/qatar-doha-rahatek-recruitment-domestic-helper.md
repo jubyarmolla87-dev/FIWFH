@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে।"
 sourceKind: "aggregator"
 applicationUrl: "https://newjobsdiscovery.com/rahatek-domestic-helper-jobs-in-qatar/"
 applicationDestinationType: "aggregator-listing"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2027-01-09।"
   en: "Application deadline 2027-01-09."
 summary:
-  bn: "qatar-এর Doha-তে RAHATEK RECRUITMENT Domestic Helper নিচ্ছে। কাজ: বাসা পরিষ্কার রাখা, খাবার তৈরি, কাপড় ধোয়া ও জিনিসপত্রের হিসাব রাখা। বাথরুম-রান্নাঘর পরিষ্কার, বিছানার চাদর বদলানো ও বাসন ধোয়ার কাজও আছে। শিক্ষা: At least a high school graduate, aged 24 years and above। অভিজ্ঞতা: Minimum 2 years of working experience। ভাষা: উল্লেখ নেই। বেতন: USD 400 per month। আবেদনের শেষ তারিখ 2027-01-09। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "RAHATEK RECRUITMENT is hiring Domestic Helper in Doha, qatar. Duties: বাসা পরিষ্কার রাখা, খাবার তৈরি, কাপড় ধোয়া ও জিনিসপত্রের হিসাব রাখা। বাথরুম-রান্নাঘর পরিষ্কার, বিছানার চাদর বদলানো ও বাসন ধোয়ার কাজও আছে। Education: At least a high school graduate, aged 24 years and above. Experience: Minimum 2 years of working experience. Language: উল্লেখ নেই. Salary: USD 400 per month. আবেদনের শেষ তারিখ 2027-01-09। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। qatar-এর Doha-তে RAHATEK RECRUITMENT Domestic Helper নিচ্ছে। কাজ: বাসা পরিষ্কার রাখা, খাবার তৈরি, কাপড় ধোয়া ও জিনিসপত্রের হিসাব রাখা। বাথরুম-রান্নাঘর পরিষ্কার, বিছানার চাদর বদলানো ও বাসন ধোয়ার কাজও আছে। শিক্ষা: At least a high school graduate, aged 24 years and above। অভিজ্ঞতা: Minimum 2 years of working experience। ভাষা: উল্লেখ নেই। বেতন: USD 400 per month। আবেদনের শেষ তারিখ 2027-01-09। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. RAHATEK RECRUITMENT is hiring Domestic Helper in Doha, qatar. Duties: বাসা পরিষ্কার রাখা, খাবার তৈরি, কাপড় ধোয়া ও জিনিসপত্রের হিসাব রাখা। বাথরুম-রান্নাঘর পরিষ্কার, বিছানার চাদর বদলানো ও বাসন ধোয়ার কাজও আছে। Education: At least a high school graduate, aged 24 years and above. Experience: Minimum 2 years of working experience. Language: উল্লেখ নেই. Salary: USD 400 per month. আবেদনের শেষ তারিখ 2027-01-09। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। নিয়োগটি ফিলিপাইনের একটি ম্যানপাওয়ার এজেন্সির মাধ্যমে বলা হয়েছে এবং ভিসা বা বাংলাদেশি প্রার্থী নেওয়ার কথা বিজ্ঞপ্তিতে স্পষ্ট নয়; placement fee নেই বলে উল্লেখ আছে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "RAHATEK RECRUITMENT — Domestic Helper, Doha"
     url: "https://newjobsdiscovery.com/rahatek-domestic-helper-jobs-in-qatar/"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-20
 reviewDueAt: 2026-12-27
 ownerApproved: true
 publishedAt: 2026-12-20
-lastUpdatedAt: 2026-12-20
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

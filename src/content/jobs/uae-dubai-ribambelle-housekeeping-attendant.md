@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই।"
 sourceKind: "aggregator"
 applicationUrl: "https://ae.indeed.com/viewjob?from=social_facebook&jk=73ecd4daa4ff6c92"
 applicationDestinationType: "aggregator-listing"
@@ -49,8 +49,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "No application deadline stated in the posting."
 summary:
-  bn: "uae-এর Dubai-তে Ribambelle Housekeeping Attendant নিচ্ছে। কাজ: অতিথি এলাকা, ওয়াশরুম, অফিস ও ব্যাক-অফ-হাউস পরিষ্কার, সরঞ্জাম পূরণ এবং ইভেন্টের আগে-পরে সাজানো ও পরিষ্কারে সহায়তা করা। শিক্ষা: Not stated in posting। অভিজ্ঞতা: Housekeeping or cleaning experience preferred। ভাষা: Basic English। বেতন: AED 2,500 per month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Ribambelle is hiring Housekeeping Attendant in Dubai, uae. Duties: অতিথি এলাকা, ওয়াশরুম, অফিস ও ব্যাক-অফ-হাউস পরিষ্কার, সরঞ্জাম পূরণ এবং ইভেন্টের আগে-পরে সাজানো ও পরিষ্কারে সহায়তা করা। Education: Not stated in posting. Experience: Housekeeping or cleaning experience preferred. Language: Basic English. Salary: AED 2,500 per month. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। uae-এর Dubai-তে Ribambelle Housekeeping Attendant নিচ্ছে। কাজ: অতিথি এলাকা, ওয়াশরুম, অফিস ও ব্যাক-অফ-হাউস পরিষ্কার, সরঞ্জাম পূরণ এবং ইভেন্টের আগে-পরে সাজানো ও পরিষ্কারে সহায়তা করা। শিক্ষা: Not stated in posting। অভিজ্ঞতা: Housekeeping or cleaning experience preferred। ভাষা: Basic English। বেতন: AED 2,500 per month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Ribambelle is hiring Housekeeping Attendant in Dubai, uae. Duties: অতিথি এলাকা, ওয়াশরুম, অফিস ও ব্যাক-অফ-হাউস পরিষ্কার, সরঞ্জাম পূরণ এবং ইভেন্টের আগে-পরে সাজানো ও পরিষ্কারে সহায়তা করা। Education: Not stated in posting. Experience: Housekeeping or cleaning experience preferred. Language: Basic English. Salary: AED 2,500 per month. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের স্পষ্ট তথ্য নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Ribambelle — Housekeeping Attendant, Dubai"
     url: "https://ae.indeed.com/viewjob?from=social_facebook&jk=73ecd4daa4ff6c92"
@@ -61,6 +61,6 @@ lastVerifiedAt: 2026-12-20
 reviewDueAt: 2026-12-27
 ownerApproved: true
 publishedAt: 2026-12-20
-lastUpdatedAt: 2026-12-20
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

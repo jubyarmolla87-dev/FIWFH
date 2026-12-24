@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই।"
 sourceKind: "employer"
 applicationUrl: "https://radissoncareers.com/job/rooms-division-allrounder-rooms-based-in-ash-shimasiyah-saudi-arabia-jid-32427"
 applicationDestinationType: "employer-career-page"
@@ -49,8 +49,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "No application deadline stated in the posting."
 summary:
-  bn: "সৌদি আরবের হোটেলে রুম অ্যাটেনড্যান্ট/বেলবয় ধরনের কাজ: হাউসকিপিং সহায়তা, অতিথি চেক-ইন/আউট ও সেবা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: একই ধরনের কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। ভাষা: ভালো মৌখিক যোগাযোগ দক্ষতা (ভাষা নির্দিষ্ট করে বলা নেই)। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Radisson Hotel Group is hiring Rooms Division Allrounder (Room Attendant / Bellboy) in Ash Shimasiyah, saudi-arabia. Education: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই. Experience: একই ধরনের কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়. Language: ভালো মৌখিক যোগাযোগ দক্ষতা (ভাষা নির্দিষ্ট করে বলা নেই). Salary: বেতন সোর্সে দেখুন. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। সৌদি আরবের হোটেলে রুম অ্যাটেনড্যান্ট/বেলবয় ধরনের কাজ: হাউসকিপিং সহায়তা, অতিথি চেক-ইন/আউট ও সেবা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: একই ধরনের কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়। ভাষা: ভালো মৌখিক যোগাযোগ দক্ষতা (ভাষা নির্দিষ্ট করে বলা নেই)। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Radisson Hotel Group is hiring Rooms Division Allrounder (Room Attendant / Bellboy) in Ash Shimasiyah, saudi-arabia. Education: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই. Experience: একই ধরনের কাজের অভিজ্ঞতা থাকলে ভালো, বাধ্যতামূলক নয়. Language: ভালো মৌখিক যোগাযোগ দক্ষতা (ভাষা নির্দিষ্ট করে বলা নেই). Salary: বেতন সোর্সে দেখুন. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সব ব্যাকগ্রাউন্ডের আবেদনকারী স্বাগত বলা হয়েছে, তবে ভিসা স্পনসরশিপের কথা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Radisson Hotel Group — Rooms Division Allrounder (Room Attendant / Bellboy), Ash Shimasiyah"
     url: "https://radissoncareers.com/job/rooms-division-allrounder-rooms-based-in-ash-shimasiyah-saudi-arabia-jid-32427"
@@ -61,6 +61,6 @@ lastVerifiedAt: 2026-12-20
 reviewDueAt: 2026-12-27
 ownerApproved: true
 publishedAt: 2026-12-20
-lastUpdatedAt: 2026-12-20
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -36,8 +36,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন।"
 sourceKind: "aggregator"
 applicationUrl: "https://khaleejrozgar.com/jobs/store-keeper-nass-riffa"
 applicationDestinationType: "aggregator-listing"
@@ -51,8 +51,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2026-12-24।"
   en: "আবেদনের শেষ তারিখ 2026-12-24।"
 summary:
-  bn: "রিফার সেন্ট্রাল গ্যারেজে খুচরা যন্ত্রাংশ, টুলস ও ওয়ার্কশপ সামগ্রী গ্রহণ, সংরক্ষণ, ইস্যু ও ইনভেন্টরি হিসাব রাখার কাজ। স্টক গণনা ও রেকর্ড হালনাগাদও করতে হবে। শিক্ষা: হাই স্কুল ডিপ্লোমা বা সমমানের শিক্ষা। অভিজ্ঞতা: স্টোর কিপার হিসেবে কমপক্ষে ২-৩ বছরের অভিজ্ঞতা, গ্যারেজ/ওয়ার্কশপ/শিল্প পরিবেশে হলে ভালো। ভাষা: ইংরেজিতে ভালো যোগাযোগ দক্ষতা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-24। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Nass Corporation (Nass Contracting Central Garage) is hiring Store Keeper in Riffa, bahrain. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-24। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। রিফার সেন্ট্রাল গ্যারেজে খুচরা যন্ত্রাংশ, টুলস ও ওয়ার্কশপ সামগ্রী গ্রহণ, সংরক্ষণ, ইস্যু ও ইনভেন্টরি হিসাব রাখার কাজ। স্টক গণনা ও রেকর্ড হালনাগাদও করতে হবে। শিক্ষা: হাই স্কুল ডিপ্লোমা বা সমমানের শিক্ষা। অভিজ্ঞতা: স্টোর কিপার হিসেবে কমপক্ষে ২-৩ বছরের অভিজ্ঞতা, গ্যারেজ/ওয়ার্কশপ/শিল্প পরিবেশে হলে ভালো। ভাষা: ইংরেজিতে ভালো যোগাযোগ দক্ষতা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-24। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Nass Corporation (Nass Contracting Central Garage) is hiring Store Keeper in Riffa, bahrain. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-24। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। পেজের আবেদন লিংক দিয়ে সরাসরি নিয়োগকর্তার কাছে আবেদন করতে বলা হয়েছে; ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা নেই, আবেদনের আগে ওয়ার্ক পারমিটের ব্যবস্থা লিখিতভাবে নিশ্চিত করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Nass Corporation (Nass Contracting Central Garage) — Store Keeper, Riffa"
     url: "https://khaleejrozgar.com/jobs/store-keeper-nass-riffa"
@@ -63,6 +63,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না।"
 sourceKind: "aggregator"
 applicationUrl: "https://dutchhoteljobs.com/jobs/medewerker-facilitaire-dienst-grand-hotel-amstelveen"
 applicationDestinationType: "aggregator-listing"
@@ -49,8 +49,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
 summary:
-  bn: "আমস্টেলভিনের হোটেলে সাধারণ জায়গা পরিষ্কার ও নির্দিষ্ট সময়ে রুম পরিষ্কারের পার্ট-টাইম কাজ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। ভাষা: ডাচ ভাষার উপর জোর দেওয়া হয়েছে, আবেদনের আগে যাচাই করুন। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Grand Hotel Amstelveen is hiring Facility Service Employee / Housekeeping in Amstelveen, netherlands. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। আমস্টেলভিনের হোটেলে সাধারণ জায়গা পরিষ্কার ও নির্দিষ্ট সময়ে রুম পরিষ্কারের পার্ট-টাইম কাজ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই। ভাষা: ডাচ ভাষার উপর জোর দেওয়া হয়েছে, আবেদনের আগে যাচাই করুন। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Grand Hotel Amstelveen is hiring Facility Service Employee / Housekeeping in Amstelveen, netherlands. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপ বা নেদারল্যান্ডসে কাজের অনুমতির কথা বিজ্ঞপ্তিতে বলা হয়নি; সপ্তাহে ২৭.৫ ঘণ্টা পার্ট-টাইম কাজ। দালাল/agent-কে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Grand Hotel Amstelveen — Facility Service Employee / Housekeeping, Amstelveen"
     url: "https://dutchhoteljobs.com/jobs/medewerker-facilitaire-dienst-grand-hotel-amstelveen"
@@ -61,6 +61,6 @@ lastVerifiedAt: 2026-12-20
 reviewDueAt: 2026-12-27
 ownerApproved: true
 publishedAt: 2026-12-20
-lastUpdatedAt: 2026-12-20
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

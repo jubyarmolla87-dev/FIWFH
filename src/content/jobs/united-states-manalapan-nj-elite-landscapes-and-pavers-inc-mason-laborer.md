@@ -29,15 +29,18 @@ experience:
   bn: "অভিজ্ঞতা লাগবে না"
   en: "অভিজ্ঞতা লাগবে না"
 gender: "unknown"
-eligibility: "unclear"
-internationalApplicants: "unknown"
-bangladeshEligible: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "USCIS verified 2026-12-19: since 2025-01-17 DHS no longer requires designated eligible-country nationality for H-2A/H-2B; employer petition and visa still required."
+internationalApplicants: "open"
+internationalEvidence: "USCIS verified 2026-12-19: since 2025-01-17 DHS no longer requires designated eligible-country nationality for H-2A/H-2B; employer petition and visa still required."
+bangladeshEligible: "yes"
+bangladeshEvidence: "USCIS verified 2026-12-19: since 2025-01-17 DHS no longer requires designated eligible-country nationality for H-2A/H-2B; employer petition and visa still required."
 visaSupport: "employer-assisted"
 visaEvidence: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — তবে employer-কে petition করতে হবে, ভিসা লাগবে, কোনো fee দেবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — but the employer must file a petition, a visa is required, and never pay any fee. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না।"
 sourceKind: "government"
 applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-400-26335-394260"
 applicationDestinationType: "verified-third-party"
@@ -50,8 +53,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
 summary:
-  bn: "ইটের পেভিং ও কংক্রিটের কাজে রাজমিস্ত্রিদের সহায়তা, মালামাল বহন ও সাইট পরিষ্কার রাখার কাজ। সপ্তাহে ৪০ ঘণ্টা, ৮০ পাউন্ড পর্যন্ত তুলতে হতে পারে। শিক্ষা: সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। ভাষা: সোর্সে ভাষার শর্ত উল্লেখ নেই। বেতন: $34.58 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Elite Landscapes and Pavers Inc. is hiring Mason Laborer in Manalapan, NJ, united-states. বেতন: $34.58 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — তবে employer-কে petition করতে হবে, ভিসা লাগবে, কোনো fee দেবেন না। ইটের পেভিং ও কংক্রিটের কাজে রাজমিস্ত্রিদের সহায়তা, মালামাল বহন ও সাইট পরিষ্কার রাখার কাজ। সপ্তাহে ৪০ ঘণ্টা, ৮০ পাউন্ড পর্যন্ত তুলতে হতে পারে। শিক্ষা: সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। ভাষা: সোর্সে ভাষার শর্ত উল্লেখ নেই। বেতন: $34.58 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — but the employer must file a petition, a visa is required, and never pay any fee. Elite Landscapes and Pavers Inc. is hiring Mason Laborer in Manalapan, NJ, united-states. বেতন: $34.58 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। এটি H-2 সরকারি জব অর্ডার; ১৭ জানুয়ারি ২০২৫ থেকে DHS-এর eligible-country তালিকা আর লাগে না, তাই বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন—তবে নিয়োগকর্তার petition ও দূতাবাসের ভিসাই চূড়ান্ত সিদ্ধান্ত নেবে, কোনো গ্যারান্টি নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Elite Landscapes and Pavers Inc. — Mason Laborer, Manalapan, NJ"
     url: "https://seasonaljobs.dol.gov/jobs/H-400-26335-394260"
@@ -62,6 +65,6 @@ lastVerifiedAt: 2026-12-20
 reviewDueAt: 2026-12-27
 ownerApproved: true
 publishedAt: 2026-12-20
-lastUpdatedAt: 2026-12-20
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

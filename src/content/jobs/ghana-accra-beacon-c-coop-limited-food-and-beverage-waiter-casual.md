@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন।"
-  en: "স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন।"
 sourceKind: "aggregator"
 applicationUrl: "https://jobhubgh.com/jobs/food-and-beverage-waiter-casual-at-beacon-c-coop-limited"
 applicationDestinationType: "aggregator-listing"
@@ -49,8 +49,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
 summary:
-  bn: "আক্রার একটি বিলাসবহুল হোটেলে ক্যাজুয়াল শিফটে খাবার-পানীয় পরিবেশনের কাজ, একটি স্টাফিং এজেন্সির মাধ্যমে নিয়োগ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: আগের ওয়েটার/রেস্টুরেন্ট সার্ভিসের অভিজ্ঞতা লাগবে (বছর উল্লেখ নেই)। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Beacon C Coop Limited is hiring Food and Beverage Waiter (Casual) in Accra, ghana. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। আক্রার একটি বিলাসবহুল হোটেলে ক্যাজুয়াল শিফটে খাবার-পানীয় পরিবেশনের কাজ, একটি স্টাফিং এজেন্সির মাধ্যমে নিয়োগ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: আগের ওয়েটার/রেস্টুরেন্ট সার্ভিসের অভিজ্ঞতা লাগবে (বছর উল্লেখ নেই)। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Beacon C Coop Limited is hiring Food and Beverage Waiter (Casual) in Accra, ghana. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশ থেকে আবেদন বা ওয়ার্ক পারমিট/ভিসা সহায়তার কথা বলা হয়নি; ইমেইলে সিভি পাঠানোর আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Beacon C Coop Limited — Food and Beverage Waiter (Casual), Accra"
     url: "https://jobhubgh.com/jobs/food-and-beverage-waiter-casual-at-beacon-c-coop-limited"
@@ -61,6 +61,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

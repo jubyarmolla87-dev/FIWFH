@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন।"
 sourceKind: "aggregator"
 applicationUrl: "https://www.mycareers.co.za/job/general-worker-jobs-2026-clover-queensburgh-kwazulu-natal/"
 applicationDestinationType: "aggregator-listing"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2026-12-30।"
   en: "Application deadline 2026-12-30."
 summary:
-  bn: "south-africa-এর Queensburgh-তে Clover South Africa General Worker নিচ্ছে। কাজ: পাউডার ফ্যাক্টরিতে সাধারণ কাজ, শ্রিঙ্ক-র্যাপিং, ক্ষতিগ্রস্ত পণ্য বাছাই, লোডিং ও পরিষ্কার। শিফট/সাপ্তাহিক ছুটিতে কাজ লাগতে পারে। শিক্ষা: Grade 12 / NQF Level 4 সমমান। অভিজ্ঞতা: পূর্ব অভিজ্ঞতা উল্লেখ নেই। ভাষা: সাবলীল বিজনেস ইংরেজি। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-30। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Clover South Africa is hiring General Worker in Queensburgh, south-africa. Duties: পাউডার ফ্যাক্টরিতে সাধারণ কাজ, শ্রিঙ্ক-র্যাপিং, ক্ষতিগ্রস্ত পণ্য বাছাই, লোডিং ও পরিষ্কার। শিফট/সাপ্তাহিক ছুটিতে কাজ লাগতে পারে। Education: Grade 12 / NQF Level 4 সমমান. Experience: পূর্ব অভিজ্ঞতা উল্লেখ নেই. Language: সাবলীল বিজনেস ইংরেজি. Salary: বেতন সোর্সে দেখুন. আবেদনের শেষ তারিখ 2026-12-30। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। south-africa-এর Queensburgh-তে Clover South Africa General Worker নিচ্ছে। কাজ: পাউডার ফ্যাক্টরিতে সাধারণ কাজ, শ্রিঙ্ক-র্যাপিং, ক্ষতিগ্রস্ত পণ্য বাছাই, লোডিং ও পরিষ্কার। শিফট/সাপ্তাহিক ছুটিতে কাজ লাগতে পারে। শিক্ষা: Grade 12 / NQF Level 4 সমমান। অভিজ্ঞতা: পূর্ব অভিজ্ঞতা উল্লেখ নেই। ভাষা: সাবলীল বিজনেস ইংরেজি। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-30। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Clover South Africa is hiring General Worker in Queensburgh, south-africa. Duties: পাউডার ফ্যাক্টরিতে সাধারণ কাজ, শ্রিঙ্ক-র্যাপিং, ক্ষতিগ্রস্ত পণ্য বাছাই, লোডিং ও পরিষ্কার। শিফট/সাপ্তাহিক ছুটিতে কাজ লাগতে পারে। Education: Grade 12 / NQF Level 4 সমমান. Experience: পূর্ব অভিজ্ঞতা উল্লেখ নেই. Language: সাবলীল বিজনেস ইংরেজি. Salary: বেতন সোর্সে দেখুন. আবেদনের শেষ তারিখ 2026-12-30। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে নিশ্চিত করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Clover South Africa — General Worker, Queensburgh"
     url: "https://www.mycareers.co.za/job/general-worker-jobs-2026-clover-queensburgh-kwazulu-natal/"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-20
 reviewDueAt: 2026-12-27
 ownerApproved: true
 publishedAt: 2026-12-20
-lastUpdatedAt: 2026-12-20
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
