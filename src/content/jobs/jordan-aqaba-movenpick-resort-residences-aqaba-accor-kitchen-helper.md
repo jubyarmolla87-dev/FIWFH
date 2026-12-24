@@ -35,12 +35,12 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি।"
 sourceKind: "aggregator"
 applicationUrl: "https://www.drjobpro.com/jordan/jobs/kitchen-helper-movenpick-resort-residences-aqaba-aqaba-accorhotel-MX5BY6IO3PUWM3K"
 applicationDestinationType: "aggregator-listing"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
   en: "Apply only through the original listing linked here. Never pay anyone."
@@ -50,18 +50,18 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2027-03-01।"
   en: "Application deadline 2027-03-01."
 summary:
-  bn: "jordan-এর Aqaba-তে Mövenpick Resort & Residences Aqaba (Accor) Kitchen Helper নিচ্ছে। কাজ: খাবার প্রস্তুত ও পরিবেশনে সাহায্য, খাদ্য নিরাপত্তা মেনে রান্নাঘর পরিষ্কার রাখা এবং মজুত সামগ্রী দেখাশোনা। শিক্ষা: Diplomas/certifications if needed (not specified)। অভিজ্ঞতা: Not specified; able to work under pressure। ভাষা: Good interpersonal and communication skills। বেতন: Not provided by employer। আবেদনের শেষ তারিখ 2027-03-01। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Mövenpick Resort & Residences Aqaba (Accor) is hiring Kitchen Helper in Aqaba, jordan. Duties: খাবার প্রস্তুত ও পরিবেশনে সাহায্য, খাদ্য নিরাপত্তা মেনে রান্নাঘর পরিষ্কার রাখা এবং মজুত সামগ্রী দেখাশোনা। Education: Diplomas/certifications if needed (not specified). Experience: Not specified; able to work under pressure. Language: Good interpersonal and communication skills. Salary: Not provided by employer. আবেদনের শেষ তারিখ 2027-03-01। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। jordan-এর Aqaba-তে Mövenpick Resort & Residences Aqaba (Accor) Kitchen Helper নিচ্ছে। কাজ: খাবার প্রস্তুত ও পরিবেশনে সাহায্য, খাদ্য নিরাপত্তা মেনে রান্নাঘর পরিষ্কার রাখা এবং মজুত সামগ্রী দেখাশোনা। শিক্ষা: Diplomas/certifications if needed (not specified)। অভিজ্ঞতা: Not specified; able to work under pressure। ভাষা: Good interpersonal and communication skills। বেতন: Not provided by employer। আবেদনের শেষ তারিখ 2027-03-01। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Mövenpick Resort & Residences Aqaba (Accor) is hiring Kitchen Helper in Aqaba, jordan. Duties: খাবার প্রস্তুত ও পরিবেশনে সাহায্য, খাদ্য নিরাপত্তা মেনে রান্নাঘর পরিষ্কার রাখা এবং মজুত সামগ্রী দেখাশোনা। Education: Diplomas/certifications if needed (not specified). Experience: Not specified; able to work under pressure. Language: Good interpersonal and communication skills. Salary: Not provided by employer. আবেদনের শেষ তারিখ 2027-03-01। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তার সীমা বা বিদেশি কর্মীর ওয়ার্ক পারমিট স্পনসরশিপ স্পষ্ট করা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Mövenpick Resort & Residences Aqaba (Accor) — Kitchen Helper, Aqaba"
     url: "https://www.drjobpro.com/jordan/jobs/kitchen-helper-movenpick-resort-residences-aqaba-aqaba-accorhotel-MX5BY6IO3PUWM3K"
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
