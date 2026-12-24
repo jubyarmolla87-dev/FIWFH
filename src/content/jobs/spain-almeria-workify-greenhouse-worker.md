@@ -51,7 +51,7 @@ sourceKind: "recognized-platform"
 applicationUrl: "https://workify.agency/en-job-18.html?lang=fr"
 salaryEvidence: "€1,300–1,450 gross per month"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা agency-র কাছে লিখিত নিশ্চিত করুন — seasonal permit employer করবে বলা আছে, কিন্তু বাংলাদেশির জন্য file হবে কিনা স্পষ্ট নয়; টাকা দেবেন না।"
   en: "You can apply online from Bangladesh. Visa/work-permit sponsorship is not guaranteed in the listing unless stated — confirm in writing with the employer and never pay anyone."
@@ -68,10 +68,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

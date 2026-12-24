@@ -44,7 +44,7 @@ restrictionNote:
 sourceKind: "employer"
 applicationUrl: "https://careers.accor.com/fr/fr/job/en-housekeeping-attendant-in-rixos-marina-abu-dhabi-abu-dhabi-united-arab-emira-jid-120694"
 applicationDestinationType: "direct-employer-vacancy"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "বাংলাদেশ থেকে online আবেদন করা যাবে — তবে visa/work permit employer দেবে কিনা বিজ্ঞপ্তিতে নিশ্চিত বলা নেই, offer পেলে লিখিত নিশ্চয়তা নিন, কাউকে টাকা দেবেন না।"
   en: "You can apply online from Bangladesh. Visa/work-permit sponsorship is not guaranteed in the listing unless stated — confirm in writing with the employer and never pay anyone."
@@ -61,10 +61,10 @@ sources:
     type: "employer"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

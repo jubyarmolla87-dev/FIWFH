@@ -43,7 +43,7 @@ restrictionNote:
 sourceKind: "aggregator"
 applicationUrl: "https://kraftjob.dk/job/rengoringsmedarbejdere-soges-til-produktionsvirksomhed-i-kalundborg?locale=en"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "সতর্কতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয় — বিদেশি/বাংলাদেশি প্রার্থী ও work permit সম্পর্কে employer-এর কাছে নিশ্চিত না হয়ে আবেদন করবেন না, কাউকে টাকা দেবেন না।"
   en: "Warning: the listing does not clearly say whether applicants from Bangladesh are accepted or whether a work permit is sponsored — confirm with the employer before applying and never pay anyone."
@@ -60,10 +60,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

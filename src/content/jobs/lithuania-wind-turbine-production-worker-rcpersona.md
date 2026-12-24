@@ -48,7 +48,7 @@ sourceKind: "aggregator"
 applicationUrl: "https://rcpersona.com/vacancies/production-worker-wind-turbine-components-factory/"
 salaryEvidence: "€6 NET/hour; approximately €1,020–€1,300 NET per month"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "সতর্কতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা নিশ্চিত নয় — TRP-এর কথা থাকলেও biometrics ও বেতন/quota শর্ত যাচাই ছাড়া টাকা দেবেন না।"
   en: "Warning: the listing does not clearly say whether applicants from Bangladesh are accepted or whether a work permit is sponsored — confirm with the employer before applying and never pay anyone."
@@ -65,10 +65,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

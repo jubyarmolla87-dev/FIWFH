@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। south-africa-এর Glen-তে Free State Department of Agriculture, Rural Development and Environmental Affairs Farm Aid নিচ্ছে। ফসলের কাজ (সেচ, মাটি প্রস্তুত, স্প্রে, ফসল তোলা, বাছাই, প্যাক), পশুর যত্ন/খাবার/দুধ দোহন, স্থাপনা পরিষ্কার, বেড়া/রাস্তা রক্ষণাবেক্ষণ, লোড/আনলোড। শিক্ষা: সাধারণ পড়া-লেখা ও হিসাব (ABET লেভেল ২)।। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার মেয়াদ উল্লেখ নেই।। বেতন: Salary: R144 024 per annum (Level 02)। আবেদনের শেষ তারিখ: 2026-12-23। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

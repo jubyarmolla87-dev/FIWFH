@@ -46,7 +46,7 @@ sourceKind: "aggregator"
 applicationUrl: "https://www.unirecruit.mt/jobs/2077838"
 salaryEvidence: "€1,000 (period not stated in listing)"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt account শুধু Malta/EU থেকে খোলা যায়; ইউরোপে থাকা বাংলাদেশিরাই আবেদন করতে পারবেন।"
   en: "You cannot apply for this job from Bangladesh — see the Bengali note for who can apply (Bangladeshis already in the destination/Europe with work rights). Do not pay anyone."
@@ -61,10 +61,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

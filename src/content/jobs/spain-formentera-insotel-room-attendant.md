@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2027-05-04
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। spain-এর Formentera-তে Insotel Hotel Group Room Attendant (Camarero/a de Pisos) নিচ্ছে। হোটেলের রুম পরিষ্কার ও প্রস্তুত করা (চেক-আউট, অতিথি থাকা রুম ও আবার গুছিয়ে দেওয়া) এবং সাধারণ জায়গা পরিষ্কার করা, রুমের অবস্থা যাচাই করা, হাউসকিপিং কার্ট ও লিনেন প্রস্তুত করা, অতিথিদের অনুরোধে সাড়া দেওয়া এবং বিশেষ পরিস্থিতি গভর্ন্যান্টকে জানানো; গ্রীষ্ম মৌসুমের ফিক্সড-ডিসকন্টিনিউয়াস চুক্তি, ফুল-টাইম। শিক্ষা: মূল বিজ্ঞপ্তিতে উল্লেখ নেই; মূল সোর্সে দেখে নিন।। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-05-04। বিজ্ঞপ্তিতে Camarero/a de Pisos লেখা আছে — ছেলে ও মেয়ে উভয়েই আবেদন করতে পারবেন বলে বোঝা যায়; তবু আবেদনের আগে মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

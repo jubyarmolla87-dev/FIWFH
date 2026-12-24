@@ -49,7 +49,7 @@ sourceKind: "aggregator"
 applicationUrl: "https://visajob.us/jobs/8388964-seasonal-steward-discovery-land-company"
 salaryEvidence: "$17.68 - $21.00 USD per hour"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "বাংলাদেশ থেকে আবেদন করা যাবে — H-2B sponsorship বলা আছে, বাংলাদেশিরা জাতীয়তার কারণে অযোগ্য নন; employer petition ও ভিসা লাগবে, টাকা দেবেন না।"
   en: "You can apply online from Bangladesh. Visa/work-permit sponsorship is not guaranteed in the listing unless stated — confirm in writing with the employer and never pay anyone."
@@ -64,10 +64,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

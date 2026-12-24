@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -40,11 +40,12 @@ restrictionNote:
 sourceKind: "aggregator"
 applicationUrl: "https://jobco.lk/jobs/machine-operator-unitum-food-solutions-pvt-ltd"
 applicationDestinationType: "source-only"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। sri-lanka-এর Ja-Ela-তে Unitum Food Solutions (Pvt) Ltd Machine Operator (Food Factory) নিচ্ছে। উৎপাদন ও প্যাকিং মেশিন চালানো, মেশিনের কাজ দেখা, মান ও পরিচ্ছন্নতা বজায় রাখা এবং মেশিন পরিষ্কার করা। শিক্ষা: G.C.E. O/L বা সমমান। অভিজ্ঞতা: কারখানা/প্যাকিংয়ের অভিজ্ঞতা থাকলে সুবিধা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-23। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -55,10 +56,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

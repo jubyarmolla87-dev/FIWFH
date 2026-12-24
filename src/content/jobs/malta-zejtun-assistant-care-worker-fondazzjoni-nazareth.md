@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -50,11 +50,12 @@ sourceKind: "government"
 applicationUrl: "https://www.unirecruit.mt/jobs/2077591"
 salaryEvidence: "€16,235–€17,701 a year stated."
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। malta-এর Zejtun-তে Fondazzjoni Nazareth Assistant Care Worker নিচ্ছে। প্রতিবন্ধী বাসিন্দাদের দৈনন্দিন কাজ, ব্যক্তিগত যত্ন ও ভালো থাকায় সহায়তা; full-time নির্দিষ্ট মেয়াদ, স্থায়ী হতে পারে। শিক্ষা: Care-home মান অনুযায়ী care qualification লাগবে। অভিজ্ঞতা: কমপক্ষে ১ বছরের অভিজ্ঞতা। বেতন: €16,235–€17,701 a year stated.। আবেদনের শেষ তারিখ: 2026-12-23। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন — ছেলে ও মেয়ে কারা আবেদন করতে পারবেন মূল সোর্সে নিশ্চিত হোন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -65,10 +66,10 @@ sources:
     type: "government"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -43,11 +43,12 @@ restrictionNote:
 sourceKind: "government"
 applicationUrl: "https://jobs.khansland.com.bd/jobs/1524016"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-24
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। croatia-এর Zagreb-তে Business Empire j.d.o.o. Construction Worker নিচ্ছে। সংস্কার ও নতুন ভবন প্রকল্পে কাজ; সাইটে ফিনিশিং ও সহায়ক নির্মাণ কাজ দলগতভাবে করা। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই।। অভিজ্ঞতা: একই বা কাছাকাছি কাজের অভিজ্ঞতা পছন্দনীয়; ক্যাটাগরি B লাইসেন্স থাকলে সুবিধা।। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-23। বিজ্ঞপ্তির শিরোনামে ছেলে ও মেয়ে উভয়ের কথা (RADNIK/CA) উল্লেখ আছে। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -58,10 +59,10 @@ sources:
     type: "government"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-24
 sponsored: false
 ---

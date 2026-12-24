@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -44,6 +44,7 @@ applicationUrlCheckedAt: 2026-12-19
 applicationNote:
   bn: "সতর্কতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয় — বিদেশি/বাংলাদেশি প্রার্থী ও work permit সম্পর্কে employer-এর কাছে নিশ্চিত না হয়ে আবেদন করবেন না, কাউকে টাকা দেবেন না।"
   en: "Warning: the listing does not clearly say whether applicants from Bangladesh are accepted or whether a work permit is sponsored — confirm with the employer before applying and never pay anyone."
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
@@ -61,6 +62,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
