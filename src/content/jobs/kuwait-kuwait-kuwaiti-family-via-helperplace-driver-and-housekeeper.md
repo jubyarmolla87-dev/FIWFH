@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Driver and Housekeeper"
+  en: "Driver and Housekeeper"
+originalTitle: "Driver and Housekeeper"
+occupation:
+  bn: "Driver and Housekeeper"
+  en: "Driver and Housekeeper"
+sector: "driving"
+region: "middle-east"
+country: "kuwait"
+city:
+  bn: "Kuwait"
+  en: "Kuwait"
+jobType: "full-time"
+employerName: "Kuwaiti family (via HelperPlace)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "২–৪০ বছরের অভিজ্ঞতা চাওয়া হয়েছে; ড্রাইভিং লাইসেন্স থাকতে হবে।"
+  en: "২–৪০ বছরের অভিজ্ঞতা চাওয়া হয়েছে; ড্রাইভিং লাইসেন্স থাকতে হবে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://www.helperplace.com/job/state-of-kuwait/domestic-helper/driver-and-housekeeper/93732"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-24
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "আরব দেশ কুয়েতে একটি পরিবারের সদস্যদের গাড়ি চালিয়ে নিয়ে যাওয়া, ছোটখাটো কাজে যাওয়া, কাজ না থাকলে হালকা ঘরের কাজ ও গোছগাছে সাহায্য করা এবং গাড়ি পরিষ্কার রাখার কাজ। আলাদা রুমসহ বাড়িতে থাকার ব্যবস্থা উল্লেখ আছে। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: ২–৪০ বছরের অভিজ্ঞতা চাওয়া হয়েছে; ড্রাইভিং লাইসেন্স থাকতে হবে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Kuwaiti family (via HelperPlace) is hiring Driver and Housekeeper in Kuwait, kuwait. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Kuwaiti family (via HelperPlace) — Driver and Housekeeper, Kuwait"
+    url: "https://www.helperplace.com/job/state-of-kuwait/domestic-helper/driver-and-housekeeper/93732"
+    type: "other"
+    accessedAt: 2026-12-24
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-24
+reviewDueAt: 2026-12-31
+ownerApproved: true
+publishedAt: 2026-12-24
+lastUpdatedAt: 2026-12-24
+sponsored: false
+---
