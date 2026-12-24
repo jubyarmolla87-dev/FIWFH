@@ -175,10 +175,10 @@ export const STATIC_PAGES: StaticPage[] = [
     titleEn: 'Privacy Policy',
     descriptionBn: 'FIWFH কী তথ্য সংগ্রহ করে, কী করে না এবং আপনার তথ্য কীভাবে ব্যবহৃত হয়।',
     descriptionEn: 'What data FIWFH collects, what it does not collect, and how your information is used.',
-    updatedAt: '2026-11-19',
+    updatedAt: '2026-12-24',
     bodyBn: `
 <h2>১. সংক্ষেপে</h2>
-<p>FIWFH-তে কোনো পাসওয়ার্ড-ভিত্তিক অ্যাকাউন্ট নেই। /profile/ পেজে শুধু Google দিয়ে সাইন-ইন করা যায়; এতে চাকরি সেভ করা, পছন্দের তালিকা, ড্যাশবোর্ড, পছন্দের দেশ ও পেশা এবং ক্যারিয়ার প্রস্তুতির তথ্য নিজের জন্য রাখা যায়। Google আমাদের আপনার নাম, ইমেইল ঠিকানা ও প্রোফাইল ছবি দেয়। আপনার ব্যক্তিগত তথ্য Firebase Authentication-এ থাকে এবং Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে (/users/{UID}) সংরক্ষিত হয়—অন্য ব্যবহারকারী সেটি দেখতে বা বদলাতে পারে না। এই তথ্য বিজ্ঞাপন বা বিশ্লেষণে পাঠানো হয় না। আমরা পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা সিভি সংগ্রহ করি না।</p>
+<p>FIWFH-তে কোনো পাসওয়ার্ড-ভিত্তিক অ্যাকাউন্ট নেই। /profile/ পেজে শুধু Google দিয়ে সাইন-ইন করা যায়; এতে চাকরি সেভ করা, পছন্দের তালিকা, ড্যাশবোর্ড, পছন্দের দেশ ও পেশা এবং ক্যারিয়ার প্রস্তুতির তথ্য নিজের জন্য রাখা যায়। Google আমাদের আপনার নাম, ইমেইল ঠিকানা ও প্রোফাইল ছবি দেয়। আপনার ব্যক্তিগত তথ্য Firebase Authentication-এ থাকে এবং Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে (/users/{UID}) সংরক্ষিত হয়—অন্য ব্যবহারকারী সেটি দেখতে বা বদলাতে পারে না। আপনার অ্যাকাউন্টের এই তথ্য বিজ্ঞাপনে পাঠানো হয় না; বিজ্ঞাপন কুকি কীভাবে কাজ করে তা ৫ নম্বর অংশে বলা আছে। আমরা পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা সিভি সংগ্রহ করি না।</p>
 
 <h2>২. আমরা যা সংগ্রহ করি না</h2>
 <ul>
@@ -196,27 +196,31 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>৪. বিশ্লেষণ (analytics)</h2>
 <p>সাইটটি কতজন ব্যবহার করছেন তা বোঝার জন্য আমরা Google Analytics 4 (G-MH19HFP8FF) ব্যবহার করি। ট্যাগটি শুধু পাবলিক পেজে একবার লোড হয়; প্রোফাইল, ড্যাশবোর্ড, সংরক্ষিত চাকরি, পছন্দ, অ্যালার্ট ও ক্যারিয়ার প্রস্তুতির মতো ব্যক্তিগত পেজে এটি লোড হয় না। আমরা GA4-এ সংরক্ষণ (storage) বন্ধ রেখেছি, Google সিগন্যাল ও বিজ্ঞাপন-ব্যক্তিগতকরণ সিগন্যাল পাঠাই না, এবং কোনো ইমেইল, নাম, UID, অ্যাকাউন্ট তথ্য বা ফর্মের তথ্য পাঠাই না। কোনো কাস্টম ইভেন্ট বা কনভার্জন ট্র্যাকিং সেট করা নেই। ঐচ্ছিক কুকি-মুক্ত Cloudflare Web Analytics beacon-ও থাকতে পারে; সেটিও শুধু ট্র্যাফিক পরিমাপ করে।</p>
 
-<h2>৫. বাহ্যিক লিংক</h2>
+<h2>৫. বিজ্ঞাপন (Google AdSense) ও তৃতীয় পক্ষের কুকি</h2>
+<p>সাইট চালানোর খরচ মেটাতে আমরা Google AdSense-এর মাধ্যমে বিজ্ঞাপন দেখাতে পারি। Googleসহ তৃতীয় পক্ষের বিজ্ঞাপনদাতারা (third-party vendors) কুকি ব্যবহার করে আপনার এই সাইটে বা অন্য সাইটে আগের ভিজিটের ভিত্তিতে বিজ্ঞাপন দেখাতে পারে। Google-এর বিজ্ঞাপন কুকি (যেমন DART কুকি) ব্যবহারের মাধ্যমে Google ও তার অংশীদাররা আপনার ভিজিটের ভিত্তিতে বিজ্ঞাপন দেখাতে পারে।</p>
+<p>আপনি চাইলে ব্যক্তিগতকৃত বিজ্ঞাপন বন্ধ করতে পারেন: Google-এর <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Ads Settings</a> থেকে, অথবা <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">aboutads.info</a>-তে গিয়ে তৃতীয় পক্ষের বিজ্ঞাপনদাতাদের কুকি বন্ধ করে। এছাড়া ব্রাউজারের সেটিংস থেকে কুকি বন্ধ বা মুছে ফেলতে পারেন; তাতে সাইটের মূল সেবা ব্যবহারে সমস্যা হবে না। বিজ্ঞাপনদাতারা আপনার অ্যাকাউন্টের তথ্য (নাম, ইমেইল, সংরক্ষিত চাকরি) পায় না।</p>
+
+<h2>৬. বাহ্যিক লিংক</h2>
 <p>চাকরির “আবেদন করুন” বাটনে ক্লিক করলে আপনি মূল সোর্সের ওয়েবসাইটে চলে যাবেন। সেখানে আপনার তথ্য কীভাবে ব্যবহৃত হয়, তা সেই সাইটের নীতিতে নির্ধারিত। আমরা সেই তথ্য পাই না।</p>
 
-<h2>৬. শিশুদের তথ্য</h2>
+<h2>৭. শিশুদের তথ্য</h2>
 <p>এই সাইট ১৮ বছরের কম বয়সীদের জন্য নয় এবং আমরা শিশুদের কাছ থেকে সচেতনভাবে কোনো তথ্য সংগ্রহ করি না।</p>
 
-<h2>৭. আপনার অধিকার</h2>
+<h2>৮. আপনার অধিকার</h2>
 <p>আপনি যদি ইমেইলে কিছু পাঠিয়ে থাকেন এবং সেটি মুছে ফেলতে চান, আমাদের ইমেইলে জানান। আমরা যুক্তিসঙ্গত সময়ের মধ্যে সেই বার্তা মুছে ফেলার চেষ্টা করব।</p>
 
-<h2>৮. প্রথম-দর্শনের স্বাগতম বার্তা</h2>
+<h2>৯. প্রথম-দর্শনের স্বাগতম বার্তা</h2>
 <p>প্রথমবার সাইটে এলে আমরা একটি স্বাগতম ডায়ালগ দেখাই, যাতে Google দিয়ে অ্যাকাউন্ট তৈরি বা সাইন-ইন করা সহজ হয়। আপনি “লগইন ছাড়াই ওয়েবসাইট দেখুন”, বন্ধ বা Escape দিয়ে এটি বন্ধ করতে পারেন। “একবার দেখা” পছন্দটি আপনার ব্রাউজারে <code>fiwfh_welcome_seen</code> নামক একটি সাধারণ flag হিসেবে রাখা হয়। এতে কোনো UID, ইমেইল বা ব্যক্তিগত তথ্য থাকে না। কোনো ব্যক্তিগত কাজের সময় আপনি সাইন-ইন বাটনে চাপ দিলে একই ডায়ালগ আবার খোলে, কিন্তু স্বয়ংক্রিয়ভাবে নয়।</p>
 
-<h2>৯. অ্যাকাউন্ট তৈরি, সার্ভিস প্রদানকারী ও ডেটা রাখা</h2>
-<p>Google দিয়ে Continue করলে Google নতুন ব্যবহারকারীর জন্য অ্যাকাউন্ট তৈরি করে এবং পুরনো ব্যবহারকারীকে একই UID দিয়ে সাইন-ইন করে। FIWFH কখনো আপনার Google পাসওয়ার্ড পায় না। অ্যাকাউন্টের তথ্য Firebase Authentication-এ, আর আপনার সংরক্ষিত চাকরি, পছন্দ ও ক্যারিয়ার তথ্য Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে রাখা হয়। আমরা Google, Firebase (Google Cloud) এবং GA4-এর মতো তৃতীয় পক্ষের সেবা ব্যবহার করি; এছাড়া ঐচ্ছিক Cloudflare Analytics থাকতে পারে। স্বয়ংক্রিয় ডেটা মুছে ফেলার ব্যবস্থা এখনো তৈরি নেই; অ্যাকাউন্ট বা ডেটা মুছে ফেলার অনুরোধের জন্য আমাদের ইমেইল করুন। GA4-এর জন্য প্রয়োজনীয় consent/privacy সিদ্ধান্ত এখনো পর্যালোচনার অপেক্ষায় আছে; আমরা কোনো ভুয়া consent ব্যানার দেখাই না। নির্দিষ্ট এখতিয়ারে আইনি প্রয়োজনীয়তা সম্পর্কে qualified privacy/legal review প্রয়োজন।</p>
+<h2>১০. অ্যাকাউন্ট তৈরি, সার্ভিস প্রদানকারী ও ডেটা রাখা</h2>
+<p>Google দিয়ে Continue করলে Google নতুন ব্যবহারকারীর জন্য অ্যাকাউন্ট তৈরি করে এবং পুরনো ব্যবহারকারীকে একই UID দিয়ে সাইন-ইন করে। FIWFH কখনো আপনার Google পাসওয়ার্ড পায় না। অ্যাকাউন্টের তথ্য Firebase Authentication-এ, আর আপনার সংরক্ষিত চাকরি, পছন্দ ও ক্যারিয়ার তথ্য Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে রাখা হয়। আমরা Google, Firebase (Google Cloud), GA4 এবং বিজ্ঞাপনের জন্য Google AdSense-এর মতো তৃতীয় পক্ষের সেবা ব্যবহার করি; এছাড়া ঐচ্ছিক Cloudflare Analytics থাকতে পারে। স্বয়ংক্রিয় ডেটা মুছে ফেলার ব্যবস্থা এখনো তৈরি নেই; অ্যাকাউন্ট বা ডেটা মুছে ফেলার অনুরোধের জন্য আমাদের ইমেইল করুন। GA4-এর জন্য প্রয়োজনীয় consent/privacy সিদ্ধান্ত এখনো পর্যালোচনার অপেক্ষায় আছে; আমরা কোনো ভুয়া consent ব্যানার দেখাই না। নির্দিষ্ট এখতিয়ারে আইনি প্রয়োজনীয়তা সম্পর্কে qualified privacy/legal review প্রয়োজন।</p>
 
-<h2>১০. পরিবর্তন</h2>
+<h2>১১. পরিবর্তন</h2>
 <p>এই নীতি সময় সময় আপডেট হতে পারে। উল্লেখযোগ্য পরিবর্তন হলে সাইটে জানানো হবে।</p>
 `,
     bodyEn: `
 <h2>1. In short</h2>
-<p>FIWFH has no password account. /profile/ offers Google sign-in only. It lets you save jobs, keep a separate favourites list, use a dashboard, store preferred countries and occupations, and keep career-readiness information. Google provides your display name, email address and profile picture. Your identity is held in Firebase Authentication; the data you save is stored in Cloud Firestore only under your own UID (/users/{UID}) and cannot be read or changed by another user. None of it is sent to advertising or analytics. We do not collect passports, national ID cards, bank details or CVs.</p>
+<p>FIWFH has no password account. /profile/ offers Google sign-in only. It lets you save jobs, keep a separate favourites list, use a dashboard, store preferred countries and occupations, and keep career-readiness information. Google provides your display name, email address and profile picture. Your identity is held in Firebase Authentication; the data you save is stored in Cloud Firestore only under your own UID (/users/{UID}) and cannot be read or changed by another user. None of this account data is sent to advertising; how advertising cookies work is explained in section 5 below. We do not collect passports, national ID cards, bank details or CVs.</p>
 
 <h2>2. What we do not collect</h2>
 <ul>
@@ -234,22 +238,26 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>4. Analytics</h2>
 <p>We use Google Analytics 4 (G-MH19HFP8FF) to understand how many people use the site. The tag loads once on public pages only; it is never loaded on private account pages (profile, dashboard, saved jobs, favourites, preferences, alerts and career readiness). Storage is disabled, Google signals and ad-personalisation signals are off, and we send no email address, name, Firebase UID, account data or form input. No custom events or conversion tracking are configured. An optional cookie-free Cloudflare Web Analytics beacon may also be present; it measures traffic only.</p>
 
-<h2>5. External links</h2>
+<h2>5. Advertising (Google AdSense) and third-party cookies</h2>
+<p>To cover running costs we may show advertising through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies (such as the DART cookie) enables Google and its partners to serve ads based on your visits to this site and other sites on the internet.</p>
+<p>You may opt out of personalised advertising by visiting <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>, or opt out of third-party vendor cookies at <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">aboutads.info</a>. You can also block or delete cookies in your browser settings; the core service will still work. Advertisers do not receive your account data (name, email or saved jobs).</p>
+
+<h2>6. External links</h2>
 <p>Clicking “Apply at original source” takes you to another website. How your information is handled there is governed by that site’s policy. We do not receive it.</p>
 
-<h2>6. Children</h2>
+<h2>7. Children</h2>
 <p>This site is not intended for anyone under 18, and we do not knowingly collect information from children.</p>
 
-<h2>7. Your rights</h2>
+<h2>8. Your rights</h2>
 <p>If you have emailed us and want your message deleted, tell us and we will make a reasonable effort to remove it.</p>
 
-<h2>8. First-visit welcome</h2>
+<h2>9. First-visit welcome</h2>
 <p>On a first visit we show a welcome dialog that makes it easy to create an account or sign in with Google. You can close it, press Escape, or choose “Explore without signing in”. The one-time dismissal is stored in your browser as a simple <code>fiwfh_welcome_seen</code> flag; it contains no UID, email or personal data. Clicking a Sign in control later opens the same dialog, but it never reappears automatically.</p>
 
-<h2>9. Account creation, service providers and retention</h2>
-<p>Google handles account creation for new users and sign-in for returning users under the same Firebase UID. FIWFH never receives your Google password. Identity data is held by Firebase Authentication; saved jobs, favourites, preferences and career information are held in Cloud Firestore only under your own UID. Third-party providers include Google, Firebase (Google Cloud) and GA4; an optional Cloudflare analytics beacon may also be present. Automatic data deletion is not implemented yet — contact us by email if you want account data removed. The consent/privacy decision needed for GA4 is still under owner review; we do not show a placeholder consent banner. Jurisdiction-specific legal questions require qualified privacy/legal review.</p>
+<h2>10. Account creation, service providers and retention</h2>
+<p>Google handles account creation for new users and sign-in for returning users under the same Firebase UID. FIWFH never receives your Google password. Identity data is held by Firebase Authentication; saved jobs, favourites, preferences and career information are held in Cloud Firestore only under your own UID. Third-party providers include Google, Firebase (Google Cloud), GA4 and Google AdSense for advertising; an optional Cloudflare analytics beacon may also be present. Automatic data deletion is not implemented yet — contact us by email if you want account data removed. The consent/privacy decision needed for GA4 is still under owner review; we do not show a placeholder consent banner. Jurisdiction-specific legal questions require qualified privacy/legal review.</p>
 
-<h2>10. Changes</h2>
+<h2>11. Changes</h2>
 <p>This policy may be updated from time to time. Significant changes will be announced on the site.</p>
 `,
   },
@@ -261,7 +269,7 @@ export const STATIC_PAGES: StaticPage[] = [
     titleEn: 'Terms and Conditions',
     descriptionBn: 'FIWFH ব্যবহারের শর্ত।',
     descriptionEn: 'Terms for using FIWFH.',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-24',
     bodyBn: `
 <h2>১. সম্মতি</h2>
 <p>এই ওয়েবসাইট ব্যবহার করার অর্থ আপনি এই শর্তাবলিতে সম্মত হয়েছেন। সম্মত না হলে সাইটটি ব্যবহার করা থেকে বিরত থাকুন।</p>
@@ -287,10 +295,10 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>৬. রিপোর্ট</h2>
 <p>ভুল বা সন্দেহজনক তথ্য পেলে আমাদের জানান। যাচাইয়ের পর আমরা সংশোধন, সতর্কতা যোগ বা অপসারণ করতে পারি।</p>
 
-<h2>৮. পাবলিক ব্যবহার ও অ্যাকাউন্ট</h2>
+<h2>৭. পাবলিক ব্যবহার ও অ্যাকাউন্ট</h2>
 <p>হোমপেজ, চাকরি খোঁজা, চাকরির বিবরণ, দেশ, পেশা, গাইড ও কমিউনিটি সহ সব পাবলিক তথ্য কোনো অ্যাকাউন্ট ছাড়াই দেখা যায়। Google দিয়ে অ্যাকাউন্ট তৈরি বা সাইন-ইন করা সম্পূর্ণ ঐচ্ছিক; এটি শুধু চাকরি সংরক্ষণ, পছন্দের তালিকা, ড্যাশবোর্ড ও ব্যক্তিগত পছন্দের মতো ব্যক্তিগতকৃত সুবিধার জন্য। প্রথম দর্শনে দেখা স্বাগতম বার্তা বন্ধ করে বা “লগইন ছাড়াই ওয়েবসাইট দেখুন” বেছে পাবলিক ব্যবহার চালিয়ে নেওয়া যায়।</p>
 
-<h2>৯. পরিবর্তন</h2>
+<h2>৮. পরিবর্তন</h2>
 <p>শর্তাবলি যেকোনো সময় পরিবর্তিত হতে পারে। পরিবর্তনের পর সাইট ব্যবহার চালিয়ে গেলে নতুন শর্ত প্রযোজ্য হবে।</p>
 `,
     bodyEn: `
@@ -318,10 +326,10 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>6. Reports</h2>
 <p>If you find incorrect or suspicious information, tell us. After review we may correct, annotate or remove it.</p>
 
-<h2>8. Public use and accounts</h2>
+<h2>7. Public use and accounts</h2>
 <p>All public information — the homepage, job search, job details, countries, occupations, guides and community pages — stays available without an account. Creating an account or signing in with Google is entirely optional and is only needed for personalised features such as saved jobs, favourites, the dashboard and personal preferences. You can close the first-visit welcome dialog or choose “Explore without signing in” and keep browsing freely.</p>
 
-<h2>9. Changes</h2>
+<h2>8. Changes</h2>
 <p>These terms may change at any time. Continued use after a change means you accept the new terms.</p>
 `,
   },

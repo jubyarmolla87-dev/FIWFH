@@ -1,0 +1,1 @@
+# ads.txt - publisher ID to be added after AdSense approval
