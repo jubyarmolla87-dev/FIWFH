@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -52,6 +52,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-22
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। malta-এর Paceville-তে Employer via Jobsplus Malta (Ref 460732) Crew Member (Fast Food) নিচ্ছে। খাবার ও পানীয় তৈরি ও পরিবেশনে সাহায্য, অর্ডার নেওয়া, পার্সেল গোছানো এবং রান্নাঘর ও খাবার জায়গা পরিষ্কার রাখা। শিক্ষা: শিক্ষা উল্লেখ নেই; ভাষার প্রোফাইলে ইংরেজি/স্প্যানিশ/ইতালীয়। অভিজ্ঞতা: ফাস্ট ফুডে ক্রু মেম্বার হিসেবে আগের অভিজ্ঞতা (বিজ্ঞপ্তি অনুযায়ী)। বেতন: €1,000.00 - €1,300.00 month। আবেদনের শেষ তারিখ: 2026-12-22। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -66,6 +67,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

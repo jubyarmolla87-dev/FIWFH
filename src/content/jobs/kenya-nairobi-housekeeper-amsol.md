@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -48,6 +48,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। kenya-এর Nairobi-তে Africa Management Solutions Limited (AMSOL) - private household client Housekeeper নিচ্ছে। নাইরোবিতে ব্যক্তিগত বাসা পরিষ্কার ও গোছানো রাখা, কাপড় ধোয়া-ইস্ত্রি ও পোশাকের যত্ন, বাসার নির্দেশ মেনে কম তত্ত্বাবধানে কাজ এবং বাসার গোপনীয়তা রক্ষা করা। শিক্ষা: কমপক্ষে KCSE (Form Four) সার্টিফিকেট। অভিজ্ঞতা: হাউসকিপিংয়ের প্রমাণিত অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-21। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। জাতীয়তা, visa/work permit ও বেতন উল্লেখ নেই; recruitment firm-এর মাধ্যমে ব্যক্তিগত বাসার কাজ — কোনো টাকা না দিয়ে employer, বেতন ও work permit লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৬-১২-২১। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -62,6 +63,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2027-01-11
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। mauritius-এর Black River-তে MAVENCI LTD Cleaner, Building/Office নিচ্ছে। অফিস, ওয়াশরুম ও কর্মীদের মেস পরিষ্কার; কারখানা, উঠান ও বাগান দেখাশোনা; কোম্পানির গাড়ি পরিষ্কার; স্টোর, মালামাল ও ভিতরের ডেলিভারিতে সাহায্য করা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই।। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার কথা উল্লেখ নেই।। বেতন: MUR 22,001-24,000। আবেদনের শেষ তারিখ: 2027-01-11। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -52,6 +52,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2027-01-19
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। austria-এর Wernstein am Inn-তে Landhotel Mariensäule Housekeeper / Room Attendant (m/f/d) নিচ্ছে। গ্রামাঞ্চলের হোটেলে হাউসকিপিং, আলোচনা অনুযায়ী ফুল-টাইম বা সপ্তাহে ১০, ২০ বা ৩০ ঘণ্টা পার্ট-টাইম, স্থায়ী পদ হিসেবে দেওয়া। থাকা-খাওয়া অন্তর্ভুক্ত নয়। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: উল্লেখ নেই; আগ্রহ ও নির্ভরযোগ্যতা লাগবে। বেতন: from €12 / per hour Gross। আবেদনের শেষ তারিখ: 2027-01-19। বিজ্ঞপ্তিতে (m/f/d) লেখা আছে, অর্থাৎ ছেলে ও মেয়ে উভয়েই আবেদন করতে পারবে। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -66,6 +67,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

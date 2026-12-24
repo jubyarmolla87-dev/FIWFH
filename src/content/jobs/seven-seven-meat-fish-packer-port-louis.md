@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -49,6 +49,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-25
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। mauritius-এর Port Louis-তে SEVEN SEVEN CO LTD Meat and Fish Packer নিচ্ছে। মাংস ও মাছ বাছাই, ওজন, ভাগ ও প্যাক করা; মোড়ানো, সিল ও লেবেল; দাম, ওজন ও তারিখ দেখা; সতেজতা যাচাই; ফ্রিজে রাখা, FIFO অনুযায়ী স্টক ঘোরানো, কর্মস্থল পরিষ্কার ও খাদ্য-নিরাপত্তা মেনে চলা। শিক্ষা: CPE (প্রাথমিক) যোগ্যতা উল্লেখ আছে; বয়স ২১-৪৫।। অভিজ্ঞতা: বিজ্ঞপ্তিতে অভিজ্ঞতার কথা উল্লেখ নেই।। বেতন: MUR 18,001-20,000। আবেদনের শেষ তারিখ: 2026-12-25। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -63,6 +64,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

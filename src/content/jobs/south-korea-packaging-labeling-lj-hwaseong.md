@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -52,6 +52,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-23
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। south-korea-এর Hwaseong, Gyeonggi-তে LJ Co., Ltd. (주식회사 엘제이) Packaging and Labeling Staff নিচ্ছে। কারখানায় পণ্য প্যাকেজিং ও লেবেল লাগানোর কাজ করতে হবে। প্যাকেজিং, পরীক্ষা, উৎপাদন ও অ্যাসেম্বলি কাজে সহায়তাও করতে হবে। শিক্ষা: শিক্ষাগত যোগ্যতা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; নতুন ও বিদেশি আবেদনকারী স্বাগত। বেতন: KRW 10,320 per hour; ₩1,788,456/month। আবেদনের শেষ তারিখ: 2026-12-23। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -66,6 +67,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -45,6 +45,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। zambia-এর Copperbelt-তে National Milling Corporation Limited (NMC) General Worker নিচ্ছে। কাঁচামাল ওঠানো-নামানো, মজুত থেকে উৎপাদন এলাকায় মাল পাঠানো এবং ঝাড়ু দিয়ে জায়গা পরিষ্কারের কাজ। শিক্ষা: কমপক্ষে Grade 9 পাসের সনদ। অভিজ্ঞতা: একই ধরনের কাজে কমপক্ষে ২ বছর; ৫০ কেজি পর্যন্ত ওজন তোলার সক্ষমতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-21। বেতন ও ভিসা/ওয়ার্ক পারমিটের কথা উল্লেখ নেই—লিখিতভাবে নিশ্চিত করুন। আবেদনের শেষ তারিখ ২০২৬-১২-২১। কাউকে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -59,6 +60,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

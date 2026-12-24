@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -48,6 +48,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-22
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। ghana-এর Ghana (city not stated)-তে Sovereign House GH International School School House Keeper নিচ্ছে। ঘানার আন্তর্জাতিক স্কুলে শ্রেণিকক্ষ, অফিস, বাথরুম ও খাবার জায়গা পরিষ্কার: ঝাড়ু, মপ, ধুলো মোছা, জীবাণুমুক্ত করা; খাবার তৈরি ও পরিবেশনে সাহায্য, রান্নাঘরের বাসন ধোয়া, ময়লা ফেলা ও পরিষ্কারের জিনিসের হিসাব রাখা। শিক্ষা: কমপক্ষে প্রাথমিক শিক্ষা (BECE/JHS বা সমমান থাকলে ভালো)। অভিজ্ঞতা: হাউসকিপিং, পরিষ্কার বা একই ধরনের আগের অভিজ্ঞতা। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-22। মেয়ে/ছেলে আবেদন: সোর্সে যাচাই করুন। জাতীয়তা, visa/work permit ও বেতন উল্লেখ নেই — আবেদনের আগে employer-এর কাছে লিখিতভাবে যাচাই করুন। আবেদনের শেষ তারিখ ২০২৬-১২-২২। দালাল/agent-কে টাকা দেবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -62,6 +63,6 @@ lastVerifiedAt: 2026-12-18
 reviewDueAt: 2026-12-25
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
