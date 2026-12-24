@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-24
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। canada-এর Banff-তে A Banff Boutique Inn Housekeeping Room Attendant নিচ্ছে। গেস্ট রুম ও বাথরুম পরিষ্কার করা, বিছানা গোছানো ও চাদর বদলানো, তোয়ালে ও প্রয়োজনীয় জিনিস সাজানো, ভ্যাকুয়াম ও ধুলো পরিষ্কার করা এবং অতিথির চাহিদা অনুযায়ী জিনিস দেওয়া। শিক্ষা: মাধ্যমিক পাসের সার্টিফিকেট বা সমমানের অভিজ্ঞতা; WHMIS সার্টিফিকেটের কথা উল্লেখ আছে। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না, প্রশিক্ষণ দেওয়া হবে।। বেতন: Earnings $21.00 hourly। আবেদনের শেষ তারিখ: 2026-12-24। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

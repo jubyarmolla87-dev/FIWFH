@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -48,6 +48,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2027-01-11
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। united-kingdom-এর Barrow-in-Furness-তে RBH Hospitality Management Kitchen Porter নিচ্ছে। রান্নাঘরের সরঞ্জাম ও জায়গা পরিষ্কার-গোছানো, হাঁড়ি-বাসন ধুয়ে জীবাণুমুক্ত করা, সহজ খাবার তৈরিতে সাহায্য, ময়লা ও delivery সামলাতে হবে। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: উল্লেখ নেই। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-01-11। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -62,6 +63,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

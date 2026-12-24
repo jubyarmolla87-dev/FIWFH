@@ -51,7 +51,7 @@ sourceKind: "aggregator"
 applicationUrl: "https://perkumi.com/jobs/src_7378a4433ba12d6fc6ef84f43f4198114b2fea64a2e37d5c967f59c22405c818"
 salaryEvidence: "H-2A workers who use employer-provided housing at no cost, will be offered a wage rate of $16.78 per hour"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-19
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
@@ -66,10 +66,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-19
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-19
-reviewDueAt: 2026-12-26
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -45,6 +45,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2027-01-03
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। lithuania-এর Plungė-তে UAB \"Biuro\" Production Worker (salmon processing) নিচ্ছে। বাক্সে পণ্য pack করা, salmon-এর টুকরো ভাগ করে ওজন করা, salmon পণ্য বাছাই এবং মাছ process করতে হবে। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেওয়া হবে। বয়স ১৮+, দায়িত্বশীল ও শারীরিকভাবে সক্ষম হতে হবে। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-01-03। বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন ভিসা/work permit সম্পর্কে মূল সোর্সে নিশ্চিত হয়ে নিন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -59,6 +60,6 @@ lastVerifiedAt: 2026-12-19
 reviewDueAt: 2026-12-26
 ownerApproved: true
 publishedAt: 2026-12-19
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

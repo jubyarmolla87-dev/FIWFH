@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই। দালাল/agent-কে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই।"
 sourceKind: "employer"
 applicationUrl: "https://careers.pageuppeople.com/739/hiw/en/job/580218/warehouse-storeperson"
 applicationDestinationType: "employer-career-page"
@@ -49,8 +49,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "No application deadline stated in the posting."
 summary:
-  bn: "australia-এর Erina-তে Harvey Norman Warehouse Storeperson নিচ্ছে। কাজ: ওয়্যারহাউসে মাল গ্রহণ ও পাঠানো, ডেলিভারি শিট যাচাই, ট্রাক লোড ও গ্রাহকসেবা। শিক্ষা: Not stated in posting। অভিজ্ঞতা: Experience checking delivery sheets; forklift/drivers/pickers licence preferred। ভাষা: Excellent verbal and written communication skills। বেতন: Guaranteed base earnings; amount not stated। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Harvey Norman is hiring Warehouse Storeperson in Erina, australia. Duties: ওয়্যারহাউসে মাল গ্রহণ ও পাঠানো, ডেলিভারি শিট যাচাই, ট্রাক লোড ও গ্রাহকসেবা। Education: Not stated in posting. Experience: Experience checking delivery sheets; forklift/drivers/pickers licence preferred. Language: Excellent verbal and written communication skills. Salary: Guaranteed base earnings; amount not stated. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। australia-এর Erina-তে Harvey Norman Warehouse Storeperson নিচ্ছে। কাজ: ওয়্যারহাউসে মাল গ্রহণ ও পাঠানো, ডেলিভারি শিট যাচাই, ট্রাক লোড ও গ্রাহকসেবা। শিক্ষা: Not stated in posting। অভিজ্ঞতা: Experience checking delivery sheets; forklift/drivers/pickers licence preferred। ভাষা: Excellent verbal and written communication skills। বেতন: Guaranteed base earnings; amount not stated। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Harvey Norman is hiring Warehouse Storeperson in Erina, australia. Duties: ওয়্যারহাউসে মাল গ্রহণ ও পাঠানো, ডেলিভারি শিট যাচাই, ট্রাক লোড ও গ্রাহকসেবা। Education: Not stated in posting. Experience: Experience checking delivery sheets; forklift/drivers/pickers licence preferred. Language: Excellent verbal and written communication skills. Salary: Guaranteed base earnings; amount not stated. আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। Apply/eligibility: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সোর্সে work rights, visa sponsorship বা কোন দেশ থেকে আবেদন করা যাবে তা বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Harvey Norman — Warehouse Storeperson, Erina"
     url: "https://careers.pageuppeople.com/739/hiw/en/job/580218/warehouse-storeperson"
@@ -61,6 +61,6 @@ lastVerifiedAt: 2026-12-20
 reviewDueAt: 2026-12-27
 ownerApproved: true
 publishedAt: 2026-12-20
-lastUpdatedAt: 2026-12-20
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

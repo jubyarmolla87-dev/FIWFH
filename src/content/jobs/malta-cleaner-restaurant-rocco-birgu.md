@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -56,6 +56,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "⚠️ বাংলাদেশ থেকে আবেদন করা যাবে না — Unirecruit.mt-এ account শুধু Malta/EU থেকে খোলা যায়, তাই শুধু ইউরোপে থাকা বাংলাদেশিরা আবেদন করতে পারবেন। Malta-র Birgu-তে Rocco Ltd তার seafood ও Mediterranean restaurant-এর জন্য Cleaner নিচ্ছে, full-time, fixed term থেকে permanent হতে পারে। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ১ বছর। বেতন: EUR 1,000–1,500/month। আবেদনের শেষ তারিখ 2026-12-21। Third-country nationals-দের জন্য open; job offer-এর পর employer work permit-এর আবেদন করে, প্রথম permit-এর আগে Malta pre-departure course লাগবে। Agency/dalal-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -70,6 +71,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-18
-lastUpdatedAt: 2026-12-19
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
