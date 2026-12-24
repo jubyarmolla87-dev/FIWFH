@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -56,6 +56,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Alberta-র Red Deer-এ SHARE-A-TEA temporary full-time Food Service Supervisor নিচ্ছে (১টি পদ), ঘণ্টায় CAD 19.50, দুই সপ্তাহে ৪০-৪৪ ঘণ্টা। Secondary school certificate ও ১ থেকে ২ বছরের কম অভিজ্ঞতা; food safety certificate লাগবে। Employer LMIA-র আবেদন করেছে, তা এখনো review-তে, অনুমোদিত নয়; Canadian work permit থাকা বা না-থাকা প্রার্থীর আবেদন নেয় — এটি permit-এর নিশ্চয়তা নয়। আবেদনের শেষ তারিখ ২১ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -70,6 +71,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-14
-lastUpdatedAt: 2026-12-14
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

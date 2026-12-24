@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -54,6 +54,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-15
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Helsinki-তে University of Helsinki Doctoral Researcher (MSCA INFLUENCE) পদে লোক নিচ্ছে। শিক্ষা: সংশ্লিষ্ট Master's; আগের doctorate থাকা যাবে না; excellent English। অভিজ্ঞতা: Selection criteria অনুযায়ী research profile। বেতন: EUR 3,639.85/month living allowance + mobility। আবেদনের শেষ তারিখ: 2026-12-15। সম্পূর্ণ funded MSCA, Oct 2027 থেকে ৩৬ মাস। DEADLINE ১৫ ডিসেম্বর ২০২৬ রাত ১১:৫৯ (Helsinki) — এখনই apply করুন। কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -68,6 +69,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

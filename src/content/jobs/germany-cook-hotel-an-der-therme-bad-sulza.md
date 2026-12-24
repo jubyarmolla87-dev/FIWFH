@@ -38,8 +38,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Visa/relocation support উল্লেখ নেই — German work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Visa/relocation support is not stated — confirm the German work-permit route in writing before accepting. Never pay a dalal/agent."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। গুরুত্বপূর্ণ: Visa/relocation support উল্লেখ নেই — German work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. IMPORTANT: Visa/relocation support is not stated — confirm the German work-permit route in writing before accepting. Never pay a dalal/agent."
 sourceKind: "government"
 applicationUrl: "https://www.make-it-in-germany.com/en/working-in-germany/job-listings/job/job-10001-1002829465-S"
 applicationDestinationType: "verified-third-party"
@@ -52,8 +52,8 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "Germany-র Bad Sulza-তে Hotel an der Therme / Resort Schloss Auerstedt Cook নিচ্ছে, full-time সপ্তাহে ৪০ ঘণ্টা, ৫ দিন। শিক্ষা: সম্ভব হলে cook training এবং/অথবা অভিজ্ঞতা। ভাষা: স্পষ্টভাবে উল্লেখ নেই; বিজ্ঞাপন German ভাষায়, তাই German জানা বাস্তবে লাগবে। বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। Visa/relocation support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Hotel an der Therme / Resort Schloss Auerstedt is hiring a Cook in Bad Sulza, Germany, full-time 40 hours/week, 5-day week. Education: ideally completed cook training and/or experience. Language: not stated explicitly; the advert is in German, so German ability is practically needed. Salary and deadline: not stated. Visa/relocation support is not stated — confirm the work-permit route in writing; never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। Germany-র Bad Sulza-তে Hotel an der Therme / Resort Schloss Auerstedt Cook নিচ্ছে, full-time সপ্তাহে ৪০ ঘণ্টা, ৫ দিন। শিক্ষা: সম্ভব হলে cook training এবং/অথবা অভিজ্ঞতা। ভাষা: স্পষ্টভাবে উল্লেখ নেই; বিজ্ঞাপন German ভাষায়, তাই German জানা বাস্তবে লাগবে। বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। Visa/relocation support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন; দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Hotel an der Therme / Resort Schloss Auerstedt is hiring a Cook in Bad Sulza, Germany, full-time 40 hours/week, 5-day week. Education: ideally completed cook training and/or experience. Language: not stated explicitly; the advert is in German, so German ability is practically needed. Salary and deadline: not stated. Visa/relocation support is not stated — confirm the work-permit route in writing; never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Make it in Germany — Cook, Hotel an der Therme, Bad Sulza"
     url: "https://www.make-it-in-germany.com/en/working-in-germany/job-listings/job/job-10001-1002829465-S"
@@ -64,6 +64,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

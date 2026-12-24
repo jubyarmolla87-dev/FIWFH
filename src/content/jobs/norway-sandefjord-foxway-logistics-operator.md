@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন।"
 sourceKind: "employer"
 applicationUrl: "https://jobs.foxway.com/jobs/8868791-logistics-operator"
 applicationDestinationType: "employer-career-page"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2027-01-10।"
   en: "আবেদনের শেষ তারিখ 2027-01-10।"
 summary:
-  bn: "নরওয়ের Sandefjord-এ গুদামে পুরনো আইটি ডিভাইস বাছাই, পরিষ্কার, গ্রেডিং ও প্যাকিংয়ের পূর্ণকালীন কাজ। প্রশিক্ষণ দেওয়া হবে, কিছু ভারী জিনিস তুলতে হতে পারে। শিক্ষা: সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: আইটি সরঞ্জামের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক নয়; ফর্কলিফট লাইসেন্স থাকলে ভালো বা নিতে রাজি থাকতে হবে। ভাষা: ভালো ইংরেজি যোগাযোগ; নরওয়েজীয় জানলে সুবিধা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-10। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Foxway is hiring Logistics Operator in Sandefjord, norway. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-10। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। নরওয়ের Sandefjord-এ গুদামে পুরনো আইটি ডিভাইস বাছাই, পরিষ্কার, গ্রেডিং ও প্যাকিংয়ের পূর্ণকালীন কাজ। প্রশিক্ষণ দেওয়া হবে, কিছু ভারী জিনিস তুলতে হতে পারে। শিক্ষা: সোর্সে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: আইটি সরঞ্জামের অভিজ্ঞতা থাকলে সুবিধা, বাধ্যতামূলক নয়; ফর্কলিফট লাইসেন্স থাকলে ভালো বা নিতে রাজি থাকতে হবে। ভাষা: ভালো ইংরেজি যোগাযোগ; নরওয়েজীয় জানলে সুবিধা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-10। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Foxway is hiring Logistics Operator in Sandefjord, norway. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-10। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বিদেশি প্রার্থী বা ভিসা/ওয়ার্ক পারমিট স্পনসরশিপের কথা বলা নেই; আবেদনের আগে নিয়োগকর্তার কাছে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Foxway — Logistics Operator, Sandefjord"
     url: "https://jobs.foxway.com/jobs/8868791-logistics-operator"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

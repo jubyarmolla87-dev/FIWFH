@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -59,6 +59,7 @@ applicationNote:
   bn: "শুধু Canada Job Bank দিয়ে আবেদন করুন।"
   en: "Apply only through Canada Job Bank."
 deadline: 2026-12-17
+closedAt: 2026-12-23
 deadlineTimezone: "America/Whitehorse"
 summary:
   bn: "Canada-র Yukon-এর Whitehorse-এ Sushiman Japanese Restaurant term/contract ভিত্তিতে full-time Kitchen Helper নিচ্ছে; সপ্তাহে ৪০ ঘণ্টা, বেতন ঘণ্টায় CAD 20। Secondary school certificate ও ১ থেকে ৭ মাসের কম অভিজ্ঞতা লাগবে। আবেদনের শেষ তারিখ: ১৭ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -73,6 +74,6 @@ lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-15
 ownerApproved: true
 publishedAt: 2026-12-13
-lastUpdatedAt: 2026-12-13
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

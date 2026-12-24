@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -56,6 +56,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-15
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "BC-র Monte Lake-এ Vossloh Tie Technologies Canada, ULC manufacturing/warehouse কাজে ৩ জন General Labourer নিচ্ছে, ঘণ্টায় CAD 23.00, সপ্তাহে ৩০-৪০ ঘণ্টা, term/contract full-time। Degree লাগবে না; অভিজ্ঞতা থাকলে সুবিধা। Employer LMIA-র আবেদন করেছে, তা এখনো review-তে, অনুমোদিত হয়নি; Canadian work permit থাকা বা না-থাকা প্রার্থী আবেদন করতে পারবে, তবে এটি permit-এর নিশ্চয়তা নয়। জরুরি: আবেদনের শেষ তারিখ ১৫ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -70,6 +71,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-14
-lastUpdatedAt: 2026-12-14
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

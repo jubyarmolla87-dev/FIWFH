@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই।"
 sourceKind: "aggregator"
 applicationUrl: "https://www.jobtop.uz/en/jobs/13560"
 applicationDestinationType: "aggregator-listing"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2027-01-07।"
   en: "আবেদনের শেষ তারিখ 2027-01-07।"
 summary:
-  bn: "খাদ্য কারখানার ওয়্যারহাউসে মাল গ্রহণ ও রাখা, অর্ডার সাজানো, সাধারণ হিসাব রাখা ও শৃঙ্খলা বজায় রাখার কাজ; সপ্তাহে ৫ দিন। শিক্ষা: মাধ্যমিক শিক্ষা। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; কাজে প্রশিক্ষণ দেওয়া হবে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই। শুধু ছেলেরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Liwayway Food LLC is hiring Warehouse Employee in Kibray, uzbekistan. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। খাদ্য কারখানার ওয়্যারহাউসে মাল গ্রহণ ও রাখা, অর্ডার সাজানো, সাধারণ হিসাব রাখা ও শৃঙ্খলা বজায় রাখার কাজ; সপ্তাহে ৫ দিন। শিক্ষা: মাধ্যমিক শিক্ষা। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; কাজে প্রশিক্ষণ দেওয়া হবে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই। শুধু ছেলেরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Liwayway Food LLC is hiring Warehouse Employee in Kibray, uzbekistan. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ফোনে যোগাযোগ করে আবেদন; পুরুষ ১৮-৩৫ বছর (ওয়্যারহাউস), উজবেকিস্তানের শ্রম আইনে অফিসিয়াল নিয়োগ বলা আছে, কিন্তু বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Liwayway Food LLC — Warehouse Employee, Kibray"
     url: "https://www.jobtop.uz/en/jobs/13560"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

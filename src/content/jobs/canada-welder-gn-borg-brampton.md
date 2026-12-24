@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -56,6 +56,7 @@ applicationNote:
   bn: "শুধু Canada Job Bank দিয়ে আবেদন করুন।"
   en: "Apply only through Canada Job Bank."
 deadline: 2026-12-16
+closedAt: 2026-12-23
 deadlineTimezone: "America/Toronto"
 summary:
   bn: "Canada-র Ontario-র Brampton-এ GN BORG TRUCK & TRAILER CENTRE INC. একজন permanent full-time Welder নিচ্ছে; সপ্তাহে ৩২ ঘণ্টা, বেতন ঘণ্টায় CAD 37। ১ বছর থেকে ২ বছরের কম অভিজ্ঞতা ও secondary school certificate লাগবে। আবেদনের শেষ তারিখ: ১৬ ডিসেম্বর ২০২৬। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -70,6 +71,6 @@ lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-15
 ownerApproved: true
 publishedAt: 2026-12-13
-lastUpdatedAt: 2026-12-13
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

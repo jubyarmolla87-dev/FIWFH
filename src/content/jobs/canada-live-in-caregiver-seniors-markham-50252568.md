@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-15
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Markham, Ontario-তে Private household employer in Markham (Job Bank #3667354) Live-in Caregiver – Seniors পদে লোক নিচ্ছে। শিক্ষা: Secondary (high) school graduation certificate অথবা সমমানের অভিজ্ঞতা। অভিজ্ঞতা: ১ বছর থেকে ২ বছরের কম; সপ্তাহে ৩০–৪০ ঘণ্টা। বেতন: CAD 19.00–22.00/hour (to be negotiated), 30–40 hrs/week। আবেদনের শেষ তারিখ: 2026-12-15। Employer valid Canadian work permit সহ বা ছাড়া candidate নেবে — এটা LMIA/permit-এর guarantee নয়; LMIA শুধু requested/under review, approved নয়। Deadline আজই ১৫ ডিসেম্বর। LMIA/job offer-এর জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-15
 reviewDueAt: 2026-12-22
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না।"
-  en: "স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না।"
 sourceKind: "employer"
 applicationUrl: "https://jobs.smartrecruiters.com/ConstanceHospitalityManagement/744000150496999-room-attendant-"
 applicationDestinationType: "employer-career-page"
@@ -49,8 +49,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
 summary:
-  bn: "মরিশাসের কনস্ট্যান্স লে শালান রিসোর্টে অতিথি রুম পরিষ্কার, লিনেন বদলানো, বাথরুমের জিনিস সাজানো ও অতিথি সেবার কাজ। শিক্ষা: মাধ্যমিক শিক্ষা; সংশ্লিষ্ট প্রশিক্ষণ/সার্টিফিকেট থাকলে সুবিধা। অভিজ্ঞতা: হোটেল শিল্পে কমপক্ষে ১ বছরের অভিজ্ঞতা। ভাষা: ইংরেজি বা অন্য ভাষায় সাবলীল (লিখিত ও মৌখিক)। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Constance Hospitality Management (Constance Le Chaland) is hiring Room Attendant in Plaine Magnien, mauritius. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। মরিশাসের কনস্ট্যান্স লে শালান রিসোর্টে অতিথি রুম পরিষ্কার, লিনেন বদলানো, বাথরুমের জিনিস সাজানো ও অতিথি সেবার কাজ। শিক্ষা: মাধ্যমিক শিক্ষা; সংশ্লিষ্ট প্রশিক্ষণ/সার্টিফিকেট থাকলে সুবিধা। অভিজ্ঞতা: হোটেল শিল্পে কমপক্ষে ১ বছরের অভিজ্ঞতা। ভাষা: ইংরেজি বা অন্য ভাষায় সাবলীল (লিখিত ও মৌখিক)। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Constance Hospitality Management (Constance Le Chaland) is hiring Room Attendant in Plaine Magnien, mauritius. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। বিদেশি আবেদন বা ওয়ার্ক পারমিট স্পনসরশিপের কথা বিজ্ঞপ্তিতে বলা হয়নি; আবেদনের আগে নিয়োগকর্তাকে জিজ্ঞেস করুন। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Constance Hospitality Management (Constance Le Chaland) — Room Attendant, Plaine Magnien"
     url: "https://jobs.smartrecruiters.com/ConstanceHospitalityManagement/744000150496999-room-attendant-"
@@ -61,6 +61,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

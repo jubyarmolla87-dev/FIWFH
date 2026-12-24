@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -52,6 +52,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-22
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Bonnyville, Alberta-এ MASTER CATERERS 2005 LTD Kitchen Helper (রান্নাঘরের সহকারী) নিচ্ছে। শিক্ষা: Degree লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা থাকলে বাড়তি সুবিধা। ভাষা: English। বেতন: CAD 16.50/hour, সপ্তাহে ৪০ ঘণ্টা। আবেদনের শেষ তারিখ: 2026-12-22। গুরুত্বপূর্ণ: Employer work permit ছাড়াও আবেদন নেবে বলেছে — এটা LMIA বা sponsorship-এর প্রতিশ্রুতি নয়, work permit-এর guarantee-ও নয়; approved LMIA বলা নেই। Job offer, LMIA বা work permit-এর জন্য কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -66,6 +67,6 @@ lastVerifiedAt: 2026-12-16
 reviewDueAt: 2026-12-23
 ownerApproved: true
 publishedAt: 2026-12-16
-lastUpdatedAt: 2026-12-16
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

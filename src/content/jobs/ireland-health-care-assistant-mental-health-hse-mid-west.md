@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -45,6 +45,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Limerick/Clare/Tipperary North-তে HSE Mid West Health Care Assistant, Mental Health Services পদে লোক নিচ্ছে। শিক্ষা: HSE বিজ্ঞাপনের সারাংশে উল্লেখ নেই —। অভিজ্ঞতা: HSE বিজ্ঞাপনের সারাংশে উল্লেখ নেই — আবেদনের আগে পুরো job specification দেখুন। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: 2026-12-21। Sponsorship/permit বলা নেই। Ireland General Employment Permit employer-নির্ভর এবং care পদের বেতন/যোগ্যতার শর্ত আছে — আবেদনের আগে HSE Mid West-কে লিখিতভাবে জিজ্ঞেস করুন Bangladeshi-র জন্য permit support দেবে কিনা। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -59,6 +60,6 @@ lastVerifiedAt: 2026-12-15
 reviewDueAt: 2026-12-22
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

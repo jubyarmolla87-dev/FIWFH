@@ -36,8 +36,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
 sourceKind: "aggregator"
 applicationUrl: "https://www.iajob.ro/en/jobs/job-angajam-operator-productie/brasov/22c0cs"
 applicationDestinationType: "aggregator-listing"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
   en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই।"
 summary:
-  bn: "অটোমোটিভ কারখানায় সাব-অ্যাসেম্বলি জোড়া লাগানোর কাজ, তিন শিফটে কাজ করতে হবে। খাবারের টিকিট ও যাতায়াতের ব্যবস্থা বলা হয়েছে। শিক্ষা: কমপক্ষে ৮ ক্লাস। অভিজ্ঞতা: কারখানার অভিজ্ঞতা চাওয়া হয়েছে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: 3500 RON net/month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Alexandra via iajob.ro (automotive factory) is hiring Operator Productie / Montator Subansamble in Brașov, romania. বেতন: 3500 RON net/month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। অটোমোটিভ কারখানায় সাব-অ্যাসেম্বলি জোড়া লাগানোর কাজ, তিন শিফটে কাজ করতে হবে। খাবারের টিকিট ও যাতায়াতের ব্যবস্থা বলা হয়েছে। শিক্ষা: কমপক্ষে ৮ ক্লাস। অভিজ্ঞতা: কারখানার অভিজ্ঞতা চাওয়া হয়েছে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: 3500 RON net/month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Alexandra via iajob.ro (automotive factory) is hiring Operator Productie / Montator Subansamble in Brașov, romania. বেতন: 3500 RON net/month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Alexandra via iajob.ro (automotive factory) — Operator Productie / Montator Subansamble, Brașov"
     url: "https://www.iajob.ro/en/jobs/job-angajam-operator-productie/brasov/22c0cs"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

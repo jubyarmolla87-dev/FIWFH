@@ -45,12 +45,12 @@ bangladeshEvidence: "You may be of any nationality."
 visaSupport: "not-stated"
 experienceLevel: "mid"
 restrictionNote:
-  bn: "যেকোনো nationality আবেদন করতে পারবে, কিন্তু MSCA mobility rule প্রযোজ্য: আগের ৩৬ মাসে Denmark-এ ১২ মাসের বেশি থাকা বা প্রধান কাজ করা যাবে না এবং আগে doctoral degree থাকা যাবে না। বেতনের পরিমাণ উল্লেখ নেই; Danish state academics agreement অনুযায়ী শর্ত। Visa support উল্লেখ নেই।"
-  en: "Any nationality may apply, but the MSCA mobility rule applies: no residence or main activity in Denmark for more than 12 months in the previous 36 months, and no existing doctoral degree. Salary figure is not stated; terms follow the Danish state academics agreement. Visa support is not stated."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। যেকোনো nationality আবেদন করতে পারবে, কিন্তু MSCA mobility rule প্রযোজ্য: আগের ৩৬ মাসে Denmark-এ ১২ মাসের বেশি থাকা বা প্রধান কাজ করা যাবে না এবং আগে doctoral degree থাকা যাবে না। বেতনের পরিমাণ উল্লেখ নেই; Danish state academics agreement অনুযায়ী শর্ত। Visa support উল্লেখ নেই।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. Any nationality may apply, but the MSCA mobility rule applies: no residence or main activity in Denmark for more than 12 months in the previous 36 months, and no existing doctoral degree. Salary figure is not stated; terms follow the Danish state academics agreement. Visa support is not stated."
 sourceKind: "recognized-platform"
 applicationUrl: "https://euraxess.ec.europa.eu/jobs/479620"
 applicationDestinationType: "verified-third-party"
-applicationUrlCheckedAt: 2026-12-13
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "মূল EURAXESS / University of Copenhagen listing এবং সেখানে দেওয়া application link দিয়ে আবেদন করুন।"
   en: "Apply through the original EURAXESS / University of Copenhagen listing and the application link shown there."
@@ -60,18 +60,18 @@ deadlineNote:
   bn: "GMT+1 রাত ১১:৫৯-এ আবেদন বন্ধ হবে।"
   en: "Applications close at 23:59 GMT+1."
 summary:
-  bn: "University of Copenhagen AI-driven plant metabolic pathways বিষয়ে দুটি MSCA PhD fellowship (DC7 knowledge graphs, DC8 multi-omics networks) দিচ্ছে। যেকোনো nationality আবেদন করতে পারবে; সংশ্লিষ্ট master's-সমমান degree লাগবে। আবেদনের শেষ তারিখ: ৩১ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "The University of Copenhagen is offering two MSCA PhD fellowships (DC7 knowledge graphs, DC8 multi-omics networks) in AI-driven discovery of plant metabolic pathways. Any nationality may apply; a relevant master's-equivalent degree is required. Deadline: 31 January 2027. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। University of Copenhagen AI-driven plant metabolic pathways বিষয়ে দুটি MSCA PhD fellowship (DC7 knowledge graphs, DC8 multi-omics networks) দিচ্ছে। যেকোনো nationality আবেদন করতে পারবে; সংশ্লিষ্ট master's-সমমান degree লাগবে। আবেদনের শেষ তারিখ: ৩১ জানুয়ারি ২০২৭। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. The University of Copenhagen is offering two MSCA PhD fellowships (DC7 knowledge graphs, DC8 multi-omics networks) in AI-driven discovery of plant metabolic pathways. Any nationality may apply; a relevant master's-equivalent degree is required. Deadline: 31 January 2027. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "EURAXESS — Two PhD fellowships (MSCA), University of Copenhagen"
     url: "https://euraxess.ec.europa.eu/jobs/479620"
     type: "other"
     accessedAt: 2026-12-13
     claims: "Vacancies, deadline, nationality, MSCA mobility, education and start dates; verified against the university's own listing."
-lastVerifiedAt: 2026-12-13
-reviewDueAt: 2026-12-20
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-13
-lastUpdatedAt: 2026-12-13
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

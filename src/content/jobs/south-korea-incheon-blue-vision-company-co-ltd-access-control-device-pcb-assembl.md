@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না।"
 sourceKind: "aggregator"
 applicationUrl: "https://miiree.com/jobs/en/4587e1f3-bb89-456e-b3fb-1b0e82abb648"
 applicationDestinationType: "aggregator-listing"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2027-01-03।"
   en: "আবেদনের শেষ তারিখ 2027-01-03।"
 summary:
-  bn: "অ্যাক্সেস কন্ট্রোল ডিভাইস ও PCB জোড়া লাগানো, মান পরীক্ষা ও প্যাকেজিংয়ের কাজ। নতুন ও বিদেশি প্রার্থীরা আবেদন করতে পারবেন বলে বলা হয়েছে। শিক্ষা: নির্দিষ্ট শিক্ষাগত যোগ্যতা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না, বেতনসহ প্রশিক্ষণ। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: ₩2,800,000 / month। আবেদনের শেষ তারিখ 2027-01-03। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Blue Vision Company Co., Ltd. is hiring Access Control Device & PCB Assembly, Inspection, and Packaging Worker in Incheon, south-korea. বেতন: ₩2,800,000 / month। আবেদনের শেষ তারিখ 2027-01-03। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। অ্যাক্সেস কন্ট্রোল ডিভাইস ও PCB জোড়া লাগানো, মান পরীক্ষা ও প্যাকেজিংয়ের কাজ। নতুন ও বিদেশি প্রার্থীরা আবেদন করতে পারবেন বলে বলা হয়েছে। শিক্ষা: নির্দিষ্ট শিক্ষাগত যোগ্যতা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না, বেতনসহ প্রশিক্ষণ। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: ₩2,800,000 / month। আবেদনের শেষ তারিখ 2027-01-03। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Blue Vision Company Co., Ltd. is hiring Access Control Device & PCB Assembly, Inspection, and Packaging Worker in Incheon, south-korea. বেতন: ₩2,800,000 / month। আবেদনের শেষ তারিখ 2027-01-03। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা স্পনসরশিপের কথা বিজ্ঞপ্তিতে স্পষ্টভাবে বলা হয়নি। কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Blue Vision Company Co., Ltd. — Access Control Device & PCB Assembly, Inspection, and Packaging Worker, Incheon"
     url: "https://miiree.com/jobs/en/4587e1f3-bb89-456e-b3fb-1b0e82abb648"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-22
 reviewDueAt: 2026-12-29
 ownerApproved: true
 publishedAt: 2026-12-22
-lastUpdatedAt: 2026-12-22
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

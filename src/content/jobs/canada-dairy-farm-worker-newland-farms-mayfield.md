@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Mayfield, Prince Edward Island-এ Newland Farms Inc. Dairy Farm Worker পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; সপ্তাহে ৪৪ ঘণ্টা; staff accommodation আছে। বেতন: CAD 17.60/hour, 44 hours/week। আবেদনের শেষ তারিখ 2026-12-21। LMIA requested ও under review — approved নয়। Work permit ছাড়া আবেদন নেওয়া মানে LMIA/sponsorship-এর প্রতিশ্রুতি নয়, work permit-এর guarantee-ও নয়। LMIA বা job offer-এর জন্য কাউকে টাকা দেবেন না। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-14
-lastUpdatedAt: 2026-12-14
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

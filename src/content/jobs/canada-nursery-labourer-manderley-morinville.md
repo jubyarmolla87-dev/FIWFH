@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -54,6 +54,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-21
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Morinville, Alberta-তে Manderley Turf Products Inc. Nursery Labourer পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English; valid driver's licence লাগবে। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; সপ্তাহে ৬০ ঘণ্টা; থাকা + health plan। বেতন: CAD 22.00/hour, 60 hrs/week। আবেদনের শেষ তারিখ: 2026-12-21। APPROVED LMIA — permit-এর guarantee নয়। Driver's licence ও নিজের transport লাগবে। LMIA-র জন্য টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -68,6 +69,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

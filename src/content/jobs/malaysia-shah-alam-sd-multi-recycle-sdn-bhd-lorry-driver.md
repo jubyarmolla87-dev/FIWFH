@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি।"
-  en: "স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি।"
 sourceKind: "aggregator"
 applicationUrl: "https://kerja0.my/listing/2201242725-lorry-driver/"
 applicationDestinationType: "aggregator-listing"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2027-01-18।"
   en: "আবেদনের শেষ তারিখ 2027-01-18।"
 summary:
-  bn: "শাহ আলমে লরি চালানোর পাশাপাশি স্ক্র্যাপ ধাতব মালামাল ওঠানো-নামানোতে সাহায্য করার পূর্ণকালীন কাজ। দলগত কাজ ও কর্মস্থলের নিরাপত্তা সম্পর্কে প্রাথমিক সচেতনতা লাগবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই; শারীরিক সক্ষমতা ও মাল ওঠানো-নামানোতে সাহায্য করার সামর্থ্য লাগবে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-18। আবেদন/যোগ্যতা: স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "SD MULTI RECYCLE SDN BHD is hiring Lorry Driver in Shah Alam, malaysia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-18। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। শাহ আলমে লরি চালানোর পাশাপাশি স্ক্র্যাপ ধাতব মালামাল ওঠানো-নামানোতে সাহায্য করার পূর্ণকালীন কাজ। দলগত কাজ ও কর্মস্থলের নিরাপত্তা সম্পর্কে প্রাথমিক সচেতনতা লাগবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই; শারীরিক সক্ষমতা ও মাল ওঠানো-নামানোতে সাহায্য করার সামর্থ্য লাগবে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-18। আবেদন/যোগ্যতা: স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. SD MULTI RECYCLE SDN BHD is hiring Lorry Driver in Shah Alam, malaysia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-18। স্পষ্ট নয় — মূল সোর্সে যাচাই করুন। মালয়েশিয়ার তালিকায় বেতন প্রকাশ করা হয়নি এবং বিদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "SD MULTI RECYCLE SDN BHD — Lorry Driver, Shah Alam"
     url: "https://kerja0.my/listing/2201242725-lorry-driver/"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

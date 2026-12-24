@@ -35,8 +35,8 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই।"
-  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই।"
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই।"
 sourceKind: "recognized-platform"
 applicationUrl: "https://jobqatar.qa/job/room-attendant-lusail-qatar-velero-hotel/"
 applicationDestinationType: "verified-third-party"
@@ -50,8 +50,8 @@ deadlineNote:
   bn: "আবেদনের শেষ তারিখ 2027-01-12।"
   en: "আবেদনের শেষ তারিখ 2027-01-12।"
 summary:
-  bn: "লুসাইলের হোটেলে অতিথি রুম পরিষ্কার ও প্রস্তুত করা, বিছানা ও লিনেন বদলানো এবং বাথরুম পরিষ্কারের কাজ। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-12। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Velero Hotel is hiring Room Attendant in Lusail, qatar. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-12। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। লুসাইলের হোটেলে অতিথি রুম পরিষ্কার ও প্রস্তুত করা, বিছানা ও লিনেন বদলানো এবং বাথরুম পরিষ্কারের কাজ। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-12। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. Velero Hotel is hiring Room Attendant in Lusail, qatar. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-12। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। JobQatar.qa পেজের Apply বাটন দিয়ে CV পাঠাতে বলা হয়েছে; ভিসা স্পনসরশিপ বা জাতীয়তার শর্ত বিজ্ঞপ্তিতে বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Velero Hotel — Room Attendant, Lusail"
     url: "https://jobqatar.qa/job/room-attendant-lusail-qatar-velero-hotel/"
@@ -62,6 +62,6 @@ lastVerifiedAt: 2026-12-21
 reviewDueAt: 2026-12-28
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

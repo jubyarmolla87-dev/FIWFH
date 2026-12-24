@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -54,6 +54,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-16
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Kingsville, Ontario-এ GrowCo Greenhouse Worker পদে লোক নিচ্ছে। শিক্ষা: Degree/certificate/diploma লাগবে না; English। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; training দেবে; সপ্তাহে ৪৫–৫৫ ঘণ্টা। বেতন: CAD 17.98/hour, 45-55 hours/week। আবেদনের শেষ তারিখ 2026-12-16। Employer-এর APPROVED LMIA আছে এবং work permit ছাড়াও আবেদন নেবে — তবু work permit-এর guarantee নয়; সিদ্ধান্ত সরকারের। Deadline খুব কাছে (১৬ ডিসেম্বর ২০২৬)। LMIA বা job offer-এর জন্য কাউকে টাকা দেবেন না। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -68,6 +69,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-14
-lastUpdatedAt: 2026-12-14
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
