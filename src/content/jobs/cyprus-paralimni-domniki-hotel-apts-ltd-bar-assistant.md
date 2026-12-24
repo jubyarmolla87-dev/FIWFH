@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Bar Assistant"
+  en: "Bar Assistant"
+originalTitle: "Bar Assistant"
+occupation:
+  bn: "Bar Assistant"
+  en: "Bar Assistant"
+sector: "hotel-restaurant"
+region: "europe"
+country: "cyprus"
+city:
+  bn: "Paralimni"
+  en: "Paralimni"
+jobType: "full-time"
+employerName: "DOMNIKI HOTEL APTS LTD"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "নিম্ন মাধ্যমিক স্তরের শিক্ষা"
+  en: "নিম্ন মাধ্যমিক স্তরের শিক্ষা"
+experience:
+  bn: "২ বছরের অভিজ্ঞতা; আতিথেয়তা বা গ্রাহক সেবার অভিজ্ঞতা থাকলে সুবিধা"
+  en: "২ বছরের অভিজ্ঞতা; আতিথেয়তা বা গ্রাহক সেবার অভিজ্ঞতা থাকলে সুবিধা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিটি EURES-এর মাধ্যমে এসেছে; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিটি EURES-এর মাধ্যমে এসেছে; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি।"
+sourceKind: "aggregator"
+applicationUrl: "https://europeos.es/empleo/bar-assistant.42/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-24
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "পারালিমনির হোটেলে বার সহকারী হিসেবে পানীয় তৈরি ও পরিবেশনে সাহায্য, বার এলাকা পরিষ্কার-গোছানো রাখা এবং অতিথিদের তথ্য দিতে হবে। মোট ২টি পদ রয়েছে। শিক্ষা: নিম্ন মাধ্যমিক স্তরের শিক্ষা অভিজ্ঞতা: ২ বছরের অভিজ্ঞতা; আতিথেয়তা বা গ্রাহক সেবার অভিজ্ঞতা থাকলে সুবিধা ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিটি EURES-এর মাধ্যমে এসেছে; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "DOMNIKI HOTEL APTS LTD is hiring Bar Assistant in Paralimni, cyprus. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিটি EURES-এর মাধ্যমে এসেছে; বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "DOMNIKI HOTEL APTS LTD — Bar Assistant, Paralimni"
+    url: "https://europeos.es/empleo/bar-assistant.42/"
+    type: "other"
+    accessedAt: 2026-12-24
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-24
+reviewDueAt: 2026-12-31
+ownerApproved: true
+publishedAt: 2026-12-24
+lastUpdatedAt: 2026-12-24
+sponsored: false
+---

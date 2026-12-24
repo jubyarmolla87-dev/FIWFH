@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Warehouse Worker (Food Plant)"
+  en: "Warehouse Worker (Food Plant)"
+originalTitle: "Warehouse Worker (Food Plant)"
+occupation:
+  bn: "Warehouse Worker (Food Plant)"
+  en: "Warehouse Worker (Food Plant)"
+sector: "manufacturing"
+region: "asia"
+country: "japan"
+city:
+  bn: "Fukushima"
+  en: "Fukushima"
+jobType: "full-time"
+employerName: "Meat Companion Fukushima Factory"
+salaryMin: 220000
+salaryMax: 270000
+currency: "JPY"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উচ্চমাধ্যমিক বা তার বেশি"
+  en: "উচ্চমাধ্যমিক বা তার বেশি"
+experience:
+  bn: "গুদাম/মজুত নিয়ন্ত্রণের অভিজ্ঞতা পছন্দনীয়"
+  en: "গুদাম/মজুত নিয়ন্ত্রণের অভিজ্ঞতা পছন্দনীয়"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/বসবাসের অনুমতির সহায়তা স্পষ্ট নয়। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/বসবাসের অনুমতির সহায়তা স্পষ্ট নয়।"
+sourceKind: "aggregator"
+applicationUrl: "https://stayworksnow.com/en/jobs/meat-companion-fukushima-warehouse-14208361"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-24
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-31
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-31।"
+  en: "আবেদনের শেষ তারিখ 2026-12-31।"
+summary:
+  bn: "খাদ্য কারখানায় ঠান্ডা/হিমায়িত জায়গায় মাল আনা-নেওয়া, প্যাকিং ও মজুত নিয়ন্ত্রণের কাজ। শিক্ষা: উচ্চমাধ্যমিক বা তার বেশি অভিজ্ঞতা: গুদাম/মজুত নিয়ন্ত্রণের অভিজ্ঞতা পছন্দনীয় ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: JPY 220,000–270,000 / মাস। আবেদনের শেষ তারিখ 2026-12-31। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/বসবাসের অনুমতির সহায়তা স্পষ্ট নয়। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Meat Companion Fukushima Factory is hiring Warehouse Worker (Food Plant) in Fukushima, japan. বেতন: JPY 220,000–270,000 / মাস। আবেদনের শেষ তারিখ 2026-12-31। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ভিসা/বসবাসের অনুমতির সহায়তা স্পষ্ট নয়। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Meat Companion Fukushima Factory — Warehouse Worker (Food Plant), Fukushima"
+    url: "https://stayworksnow.com/en/jobs/meat-companion-fukushima-warehouse-14208361"
+    type: "other"
+    accessedAt: 2026-12-24
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-24
+reviewDueAt: 2026-12-31
+ownerApproved: true
+publishedAt: 2026-12-24
+lastUpdatedAt: 2026-12-24
+sponsored: false
+---
