@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -46,6 +46,7 @@ applicationUrlCheckedAt: 2026-12-14
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Amsterdam-তে Optiver Data Visualization Engineer পদে লোক নিচ্ছে। শিক্ষা: CS বা সংশ্লিষ্ট degree; English CV + motivation letter বাধ্যতামূলক। অভিজ্ঞতা: Data visualization/UI, Python, Plotly Dash/Bokeh/React/SQL। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Sponsorship স্পষ্ট; Netherlands highly-skilled-migrant salary threshold প্রযোজ্য। খুবই competitive। কাউকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -60,6 +61,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

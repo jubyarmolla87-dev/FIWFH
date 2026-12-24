@@ -41,8 +41,8 @@ bangladeshEvidence: "Application citizenship options include: Citizen of an Asia
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Valamar-এর application form-এ Bangladesh-সহ Asian/African দেশের নাগরিকদের option স্পষ্ট আছে, কিন্তু non-EU কর্মীর Croatian work/residence permit লাগবেই এবং sponsorship-এর শর্ত বলা নেই। Permit, বেতন, থাকা ও contract-এর তারিখ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Valamar's application form explicitly includes citizens of Asian/African countries including Bangladesh, but a Croatian work/residence permit is still required for non-EU workers and sponsorship terms are not stated. Confirm permit, salary, housing and contract dates in writing before accepting. Never pay a dalal/agent."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। গুরুত্বপূর্ণ: Valamar-এর application form-এ Bangladesh-সহ Asian/African দেশের নাগরিকদের option স্পষ্ট আছে, কিন্তু non-EU কর্মীর Croatian work/residence permit লাগবেই এবং sponsorship-এর শর্ত বলা নেই। Permit, বেতন, থাকা ও contract-এর তারিখ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. IMPORTANT: Valamar's application form explicitly includes citizens of Asian/African countries including Bangladesh, but a Croatian work/residence permit is still required for non-EU workers and sponsorship terms are not stated. Confirm permit, salary, housing and contract dates in writing before accepting. Never pay a dalal/agent."
 sourceKind: "employer"
 applicationUrl: "https://valamar.csod.com/ux/ats/careersite/4/home/requisition/9503?c=valamar"
 salaryEvidence: "Peak season earnings between EUR 1,000 and EUR 1,400 net"
@@ -56,8 +56,8 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "Croatia-তে Valamar Riviera Cleaning lady/Cleaner application নিচ্ছে (Poreč, Rabac, Krk, Dubrovnik, Rab, Makarska), seasonal বা year-round: public ও common area, corridor, সিঁড়ি ও sanitary facility পরিষ্কার। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: লাগবে না, training দেওয়া হবে। ভাষা: listing-এ উল্লেখ নেই। বেতন: peak season-এ net EUR 1,000-1,400, গরম খাবার ও থাকা অথবা ভাড়া ভাতা। আবেদনের শেষ তারিখ: উল্লেখ নেই (open application)। Form-এ বাংলাদেশিদের option স্পষ্ট আছে, কিন্তু non-EU work/residence permit লাগবেই এবং sponsorship-এর শর্ত বলা নেই — লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Valamar Riviera is accepting Cleaning lady/Cleaner applications in Croatia (Poreč, Rabac, Krk, Dubrovnik, Rab, Makarska), seasonal or year-round: cleaning public and common areas, corridors, staircases and sanitary facilities. Education: not stated. Experience: not required, training provided. Language: not stated on the listing. Pay: EUR 1,000-1,400 net in peak season, with hot meals and accommodation provided or a rental allowance. Deadline: not stated (open application). The application form explicitly includes Bangladeshi citizens, but a non-EU work/residence permit is still required and sponsorship terms are not stated — confirm in writing. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। Croatia-তে Valamar Riviera Cleaning lady/Cleaner application নিচ্ছে (Poreč, Rabac, Krk, Dubrovnik, Rab, Makarska), seasonal বা year-round: public ও common area, corridor, সিঁড়ি ও sanitary facility পরিষ্কার। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: লাগবে না, training দেওয়া হবে। ভাষা: listing-এ উল্লেখ নেই। বেতন: peak season-এ net EUR 1,000-1,400, গরম খাবার ও থাকা অথবা ভাড়া ভাতা। আবেদনের শেষ তারিখ: উল্লেখ নেই (open application)। Form-এ বাংলাদেশিদের option স্পষ্ট আছে, কিন্তু non-EU work/residence permit লাগবেই এবং sponsorship-এর শর্ত বলা নেই — লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. Valamar Riviera is accepting Cleaning lady/Cleaner applications in Croatia (Poreč, Rabac, Krk, Dubrovnik, Rab, Makarska), seasonal or year-round: cleaning public and common areas, corridors, staircases and sanitary facilities. Education: not stated. Experience: not required, training provided. Language: not stated on the listing. Pay: EUR 1,000-1,400 net in peak season, with hot meals and accommodation provided or a rental allowance. Deadline: not stated (open application). The application form explicitly includes Bangladeshi citizens, but a non-EU work/residence permit is still required and sponsorship terms are not stated — confirm in writing. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "Valamar Riviera — Cleaning lady/Cleaner, Croatia (open application)"
     url: "https://valamar.csod.com/ux/ats/careersite/4/home/requisition/9503?c=valamar"
@@ -68,6 +68,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

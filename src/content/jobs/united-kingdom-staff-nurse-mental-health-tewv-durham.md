@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -53,6 +53,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-17
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Durham-তে Tees, Esk and Wear Valleys NHS Foundation Trust Staff Nurse – Inpatient (Mental Health) পদে লোক নিচ্ছে। শিক্ষা: বর্তমান UK NMC registration (RNMH/RNLD) অবশ্যই লাগবে। অভিজ্ঞতা: Mental health/learning disability MDT কাজ। বেতন: GBP 32,073–39,043/year pro rata। আবেদনের শেষ তারিখ: 2026-12-17। NMC registration অবশ্যই লাগবে — UK NMC PIN ছাড়া শুরু করা যাবে না। UK Register of Licensed Sponsors-এ trust যাচাই করুন। Deadline ১৭ ডিসেম্বর, আগেও বন্ধ হতে পারে। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

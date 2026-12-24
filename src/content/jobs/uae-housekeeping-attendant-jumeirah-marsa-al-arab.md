@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -44,6 +44,7 @@ applicationUrlCheckedAt: 2026-12-14
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Dubai-তে Jumeirah Marsa Al Arab Housekeeping Attendant পদে লোক নিচ্ছে। শিক্ষা: HSC/diploma বা certificate। অভিজ্ঞতা: ১ বছর hospitality অভিজ্ঞতা। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: উল্লেখ নেই —। Sponsorship বলা নেই; চাকরি ছাড়া বা যাত্রার আগে employer UAE work permit করবে কিনা confirm করুন। দালালকে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -58,6 +59,6 @@ lastVerifiedAt: 2026-12-14
 reviewDueAt: 2026-12-21
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-15
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

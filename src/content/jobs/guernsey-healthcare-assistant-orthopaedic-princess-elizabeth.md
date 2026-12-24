@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -50,6 +50,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-22
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "অবস্থান: Guernsey (United Kingdom-এর অধীনে তালিকাভুক্ত)। Guernsey-তে States of Guernsey Princess Elizabeth Hospital-এর Orthopaedic Ward-এর জন্য Healthcare Assistant (Band 3) নিচ্ছে, ৩৭.৫ ঘণ্টা/সপ্তাহ। শিক্ষা: সংশ্লিষ্ট healthcare qualification (বা অর্জনের ইচ্ছা); VQ Level 3 বা সমমান healthcare অভিজ্ঞতা। বেতন: GBP 30,434–35,627/year। আবেদনের শেষ তারিখ 2026-12-22। Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -64,6 +65,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-18
-lastUpdatedAt: 2026-12-18
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

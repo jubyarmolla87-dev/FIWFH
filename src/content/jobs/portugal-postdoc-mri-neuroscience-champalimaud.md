@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "A"
 demo: false
 title:
@@ -59,6 +59,7 @@ applicationNote:
   bn: "মূল EURAXESS listing এবং সেখানে দেওয়া application form দিয়ে আবেদন করুন, reference Postdoc_MRI2026 উল্লেখ করে।"
   en: "Apply through the original EURAXESS listing and the application form shown there, quoting reference Postdoc_MRI2026."
 deadline: 2026-12-22
+closedAt: 2026-12-23
 deadlineTimezone: "Europe/Lisbon"
 deadlineNote:
   bn: "Lisbon সময় বিকেল ৫টায় আবেদন বন্ধ হবে।"
@@ -76,6 +77,6 @@ lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
 ownerApproved: true
 publishedAt: 2026-12-13
-lastUpdatedAt: 2026-12-13
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

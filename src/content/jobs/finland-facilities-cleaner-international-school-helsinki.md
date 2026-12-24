@@ -39,30 +39,30 @@ bangladeshEligible: "unknown"
 visaSupport: "not-stated"
 experienceLevel: "entry"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent."
 sourceKind: "aggregator"
 applicationUrl: "https://findjobsinfinland.fi/jobs/cleaning-and-facility-services/facilities-team-member-and-cleaner-helsinki-878fd19a"
 applicationDestinationType: "aggregator-listing"
-applicationUrlCheckedAt: 2026-12-17
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-31
 deadlineTimezone: "Asia/Dhaka"
 summary:
-  bn: "Finland-এর Helsinki-তে International School of Helsinki Facilities Team Member and Cleaner নিচ্ছে, full-time permanent (১টি পদ)। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: cleaning কাজের ভালো জ্ঞান; Finland-এ আগে cleaner কাজ থাকলে ভালো, আবশ্যক নয়। ভাষা: spoken ও written English-এ proficiency। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-31। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "International School of Helsinki is hiring a Facilities Team Member and Cleaner in Helsinki, Finland, full-time permanent (1 vacancy). Education: not stated. Experience: good knowledge of cleaning work; past cleaner employment in Finland is an advantage only. Language: proficiency in spoken and written English. Salary: not stated. Deadline: 2026-12-31. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "⚠️ আবেদনের আগে মূল সোর্সে যাচাই করুন — বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট নয়, sponsorship/work permit নিশ্চিত না হয়ে এগোবেন না। Finland-এর Helsinki-তে International School of Helsinki Facilities Team Member and Cleaner নিচ্ছে, full-time permanent (১টি পদ)। শিক্ষা: উল্লেখ নেই। অভিজ্ঞতা: cleaning কাজের ভালো জ্ঞান; Finland-এ আগে cleaner কাজ থাকলে ভালো, আবশ্যক নয়। ভাষা: spoken ও written English-এ proficiency। বেতন: উল্লেখ নেই। আবেদনের শেষ তারিখ: 2026-12-31। গুরুত্বপূর্ণ: Sponsorship/work permit support উল্লেখ নেই — work permit-এর পথ লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "⚠️ Verify at the original source before applying — the listing does not clearly say whether you can apply from Bangladesh; do not proceed until sponsorship/work permit is confirmed. International School of Helsinki is hiring a Facilities Team Member and Cleaner in Helsinki, Finland, full-time permanent (1 vacancy). Education: not stated. Experience: good knowledge of cleaning work; past cleaner employment in Finland is an advantage only. Language: proficiency in spoken and written English. Salary: not stated. Deadline: 2026-12-31. IMPORTANT: Sponsorship/work-permit support is NOT stated — confirm the work-permit route in writing before accepting. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "FindJobsInFinland — Facilities Team Member and Cleaner, International School of Helsinki"
     url: "https://findjobsinfinland.fi/jobs/cleaning-and-facility-services/facilities-team-member-and-cleaner-helsinki-878fd19a"
     type: "other"
     accessedAt: 2026-12-17
     claims: "Employer, title, location, education/experience/language requirements, salary/deadline where stated, and eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-17
-reviewDueAt: 2026-12-24
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

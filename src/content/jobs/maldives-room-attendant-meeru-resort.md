@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -45,6 +45,7 @@ applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
 deadline: 2026-12-17
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Meeru Maldives Resort Island-তে Meeru Maldives Resort Island নিয়োগ দিচ্ছে: Room Attendant (রুম পরিচর্যাকারী)। Guest villa পরিষ্কার/রক্ষণাবেক্ষণ, amenities পূরণ, maintenance report। শিক্ষা: উল্লেখ নেই —। অভিজ্ঞতা: আগের একই কাজের অভিজ্ঞতা, luxury resort হলে ভালো। ভাষা: ভালো যোগাযোগ দক্ষতা। বেতন: উল্লেখ নেই —। আবেদনের শেষ তারিখ: 2026-12-17। গুরুত্বপূর্ণ: Listing-এ বাংলাদেশি আবেদনকারীর জন্য visa/work-permit sponsorship বলা নেই — টাকা দেওয়ার বা যাত্রার আগে employer-sponsored work visa ও পুরো contract লিখিতভাবে নিশ্চিত করুন। দালাল/agent-কে কখনো টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -59,6 +60,6 @@ lastVerifiedAt: 2026-12-15
 reviewDueAt: 2026-12-22
 ownerApproved: true
 publishedAt: 2026-12-16
-lastUpdatedAt: 2026-12-16
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

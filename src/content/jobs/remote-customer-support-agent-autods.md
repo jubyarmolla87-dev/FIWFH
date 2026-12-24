@@ -46,7 +46,7 @@ restrictionNote:
 sourceKind: "recognized-platform"
 applicationUrl: "https://remotive.com/remote/jobs/customer-service/customer-support-agent-6732409"
 applicationDestinationType: "aggregator-listing"
-applicationUrlCheckedAt: 2026-12-14
+applicationUrlCheckedAt: 2026-12-23
 applicationNote:
   bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন।"
   en: "Apply only through the original listing linked here."
@@ -63,10 +63,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-14
     claims: "Employer, title, location, requirements and eligibility/sponsorship wording as stated in the listing; salary/deadline recorded only where the listing states them."
-lastVerifiedAt: 2026-12-14
-reviewDueAt: 2026-12-21
+lastVerifiedAt: 2026-12-23
+reviewDueAt: 2026-12-30
 ownerApproved: true
 publishedAt: 2026-12-14
-lastUpdatedAt: 2026-12-14
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

@@ -39,8 +39,8 @@ visaSupport: "employer-assisted"
 visaEvidence: "Eligible candidate will be provided visa to have work permit required as per the local law."
 experienceLevel: "entry"
 restrictionNote:
-  bn: "গুরুত্বপূর্ণ: Any nationality ও যোগ্যদের work permit visa-র কথা বলা আছে, তবে approval-এর guarantee নেই। দালাল/agent-কে টাকা দেবেন না।"
-  en: "IMPORTANT: Any nationality and visa for work permit stated for eligible candidates, but approval is never guaranteed. Never pay a dalal/agent."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। গুরুত্বপূর্ণ: Any nationality ও যোগ্যদের work permit visa-র কথা বলা আছে, তবে approval-এর guarantee নেই। দালাল/agent-কে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. IMPORTANT: Any nationality and visa for work permit stated for eligible candidates, but approval is never guaranteed. Never pay a dalal/agent."
 sourceKind: "recognized-platform"
 applicationUrl: "https://www.gulftalent.com/saudi-arabia/jobs/dry-cleaning-attendant-263672"
 applicationDestinationType: "verified-third-party"
@@ -53,8 +53,8 @@ deadlineNote:
   bn: "Listing-এ আবেদনের শেষ তারিখ উল্লেখ নেই।"
   en: "No application deadline is stated on the listing."
 summary:
-  bn: "Saudi Arabia-র Riyadh-এ Fairmont Dry Cleaning Attendant নিচ্ছে, full-time। শিক্ষা: high school diploma/G.E.D. লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। ভাষা: উল্লেখ নেই। বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। Any nationality; যোগ্য প্রার্থীকে স্থানীয় আইন অনুযায়ী work permit-এর visa দেওয়া হবে বলেছে — approval-এর guarantee নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
-  en: "Fairmont Hotels & Resorts is hiring a Dry Cleaning Attendant in Riyadh, Saudi Arabia, full-time. Education: no high school diploma/G.E.D. required. Experience: no related experience required. Language: not stated. Salary and deadline: not stated. Any nationality; eligible candidates will be provided a visa for the work permit required under local law — approval is never guaranteed. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+  bn: "✅ বাংলাদেশ থেকে আবেদন করা যাবে — বিজ্ঞপ্তিতে visa sponsorship/worldwide আবেদনের কথা আছে; তবু আবেদনের আগে মূল সোর্সে সব শর্ত যাচাই করুন। Saudi Arabia-র Riyadh-এ Fairmont Dry Cleaning Attendant নিচ্ছে, full-time। শিক্ষা: high school diploma/G.E.D. লাগবে না। অভিজ্ঞতা: সংশ্লিষ্ট অভিজ্ঞতা লাগবে না। ভাষা: উল্লেখ নেই। বেতন ও আবেদনের শেষ তারিখ: উল্লেখ নেই। Any nationality; যোগ্য প্রার্থীকে স্থানীয় আইন অনুযায়ী work permit-এর visa দেওয়া হবে বলেছে — approval-এর guarantee নেই। দালাল/agent-কে টাকা দেবেন না। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "✅ You can apply from Bangladesh — the listing mentions visa sponsorship/worldwide applications; still verify all conditions at the original source before applying. Fairmont Hotels & Resorts is hiring a Dry Cleaning Attendant in Riyadh, Saudi Arabia, full-time. Education: no high school diploma/G.E.D. required. Experience: no related experience required. Language: not stated. Salary and deadline: not stated. Any nationality; eligible candidates will be provided a visa for the work permit required under local law — approval is never guaranteed. Never pay a dalal/agent. FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
 sources:
   - title: "GulfTalent — Dry Cleaning Attendant, Fairmont, Riyadh"
     url: "https://www.gulftalent.com/saudi-arabia/jobs/dry-cleaning-attendant-263672"
@@ -65,6 +65,6 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

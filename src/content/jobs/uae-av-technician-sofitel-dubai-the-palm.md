@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -50,6 +50,7 @@ applicationUrlCheckedAt: 2026-12-13
 applicationNote:
   bn: "শুধু Accor Careers দিয়ে আবেদন করুন।"
   en: "Apply only through Accor Careers."
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 deadlineNote:
   bn: "কোনো আবেদনের শেষ তারিখ উল্লেখ নেই; পদ পূরণ হলে listing বন্ধ হতে পারে।"
@@ -67,6 +68,6 @@ lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
 ownerApproved: true
 publishedAt: 2026-12-13
-lastUpdatedAt: 2026-12-13
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---

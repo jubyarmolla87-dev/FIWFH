@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -48,6 +48,7 @@ applicationNote:
   bn: "মূল Jobicy listing দিয়ে আবেদন করুন, সেখান থেকে employer website-এ যাওয়া যাবে।"
   en: "Apply through the original Jobicy listing, which continues to the employer website."
 deadline: 2027-01-07
+closedAt: 2026-12-23
 deadlineTimezone: "Asia/Dhaka"
 summary:
   bn: "Supabase fully remote SDK Engineer (Python) নিচ্ছে; বাংলাদেশসহ যেকোনো জায়গা থেকে আবেদন করা যাবে। বেতন প্রকাশ করা হয়নি। ৭ জানুয়ারি ২০২৭-এর আগে আবেদন করুন। FIWFH তথ্যের platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
@@ -62,6 +63,6 @@ lastVerifiedAt: 2026-12-13
 reviewDueAt: 2026-12-20
 ownerApproved: true
 publishedAt: 2026-12-13
-lastUpdatedAt: 2026-12-13
+lastUpdatedAt: 2026-12-23
 sponsored: false
 ---
