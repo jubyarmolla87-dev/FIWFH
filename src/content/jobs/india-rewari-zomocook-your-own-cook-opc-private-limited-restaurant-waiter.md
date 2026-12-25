@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Restaurant Waiter"
+  en: "Restaurant Waiter"
+originalTitle: "Restaurant Waiter"
+occupation:
+  bn: "Restaurant Waiter"
+  en: "Restaurant Waiter"
+sector: "hotel-restaurant"
+region: "asia"
+country: "india"
+city:
+  bn: "Rewari"
+  en: "Rewari"
+jobType: "full-time"
+employerName: "Zomocook - Your Own Cook (OPC) Private Limited"
+salaryMin: 15000
+salaryMax: 16000
+currency: "INR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "দশম শ্রেণি পাস"
+  en: "দশম শ্রেণি পাস"
+experience:
+  bn: "নতুন (ফ্রেশার) হলেও আবেদন করা যাবে"
+  en: "নতুন (ফ্রেশার) হলেও আবেদন করা যাবে"
+gender: "male"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.workindia.in/jobs/restaurant_waiter-rewari-rewari-12259475/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-25
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "খাবার ও পানীয় পরিবেশন, টেবিল সাজাতে সাহায্য এবং রান্নাঘরের কর্মীদের খাবার তৈরি ও পরিষ্কারের কাজে সহায়তা করা। শিক্ষা: দশম শ্রেণি পাস অভিজ্ঞতা: নতুন (ফ্রেশার) হলেও আবেদন করা যাবে ভাষা: অল্প ইংরেজি বলতে পারলে চলবে বেতন: INR 15,000–16,000 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলেরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Zomocook - Your Own Cook (OPC) Private Limited is hiring Restaurant Waiter in Rewari, india. বেতন: INR 15,000–16,000 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Zomocook - Your Own Cook (OPC) Private Limited — Restaurant Waiter, Rewari"
+    url: "https://www.workindia.in/jobs/restaurant_waiter-rewari-rewari-12259475/"
+    type: "other"
+    accessedAt: 2026-12-25
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-25
+reviewDueAt: 2027-01-01
+ownerApproved: true
+publishedAt: 2026-12-25
+lastUpdatedAt: 2026-12-25
+sponsored: false
+---
