@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Helper"
+  en: "Helper"
+originalTitle: "Helper"
+occupation:
+  bn: "Helper"
+  en: "Helper"
+sector: "other"
+region: "asia"
+country: "pakistan"
+city:
+  bn: "Lahore"
+  en: "Lahore"
+jobType: "full-time"
+employerName: "Chiyoda Auto Lamp"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "আনুষ্ঠানিক শিক্ষা জরুরি নয়; মৌলিক পড়া-লেখা ও গণনা জানতে হবে।"
+  en: "আনুষ্ঠানিক শিক্ষা জরুরি নয়; মৌলিক পড়া-লেখা ও গণনা জানতে হবে।"
+experience:
+  bn: "হেলপার/খুচরা/স্টকরুম/গুদামের অভিজ্ঞতা থাকলে সুবিধা।"
+  en: "হেলপার/খুচরা/স্টকরুম/গুদামের অভিজ্ঞতা থাকলে সুবিধা।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://www.mustakbil.com/jobs/job/1437025"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-25
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "গাড়ির লাইটের মাল গ্রহণ, নামানো, সাজানো, লেবেল করা, অর্ডার গোছানো ও কাজের জায়গা পরিষ্কার রাখা। নারী-পুরুষ কারা আবেদন করতে পারবেন বিজ্ঞপ্তিতে উল্লেখ নেই। শিক্ষা: আনুষ্ঠানিক শিক্ষা জরুরি নয়; মৌলিক পড়া-লেখা ও গণনা জানতে হবে। অভিজ্ঞতা: হেলপার/খুচরা/স্টকরুম/গুদামের অভিজ্ঞতা থাকলে সুবিধা। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Chiyoda Auto Lamp is hiring Helper in Lahore, pakistan. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Chiyoda Auto Lamp — Helper, Lahore"
+    url: "https://www.mustakbil.com/jobs/job/1437025"
+    type: "other"
+    accessedAt: 2026-12-25
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-25
+reviewDueAt: 2027-01-01
+ownerApproved: true
+publishedAt: 2026-12-25
+lastUpdatedAt: 2026-12-25
+sponsored: false
+---
