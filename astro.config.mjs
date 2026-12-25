@@ -84,12 +84,16 @@ export default defineConfig({
     enabled: false,
   },
   /*
-   * 8,000+ jobs x 2 languages = 16,000+ static pages. Rendering them one at
+   * 13,000+ jobs x 2 languages = 26,000+ static pages. Rendering them one at
    * a time on a single core exceeded Vercel's 45-minute build limit
    * (2026-12-22). Parallel prerendering spreads page rendering across CPU
-   * cores; workers capped at 4 to bound build memory.
+   * cores, but each worker loads its own copy of the whole job collection
+   * (loadSite memoization is per worker), so memory grows with worker count.
+   * At 4 workers the production build ran out of memory and was SIGKILLed
+   * (2026-12-25, commit 40c5547); capped at 2 to halve peak build memory
+   * while staying well inside the build time limit.
    */
   experimental: {
-    parallelPrerender: { workers: 4 },
+    parallelPrerender: { workers: 2 },
   },
 });
