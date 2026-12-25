@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "General Helper"
+  en: "General Helper"
+originalTitle: "General Helper"
+occupation:
+  bn: "General Helper"
+  en: "General Helper"
+sector: "other"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Dammam"
+  en: "Dammam"
+jobType: "full-time"
+employerName: "Confidential Company"
+salaryMin: 800
+salaryMax: 800
+currency: "SAR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://ksalist.com/jobs/general-helper-dammam-7d554e96"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-24
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "সাধারণ শ্রমের কাজ, বিভিন্ন বিভাগে সহায়তা, পরিষ্কার ও রক্ষণাবেক্ষণে সাহায্য; ২ বছরের চুক্তি। বিনামূল্যে খাবার ও থাকা, ওভারটাইম ঘণ্টায় ৩.৫ রিয়াল। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: SAR 800 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Confidential Company is hiring General Helper in Dammam, saudi-arabia. বেতন: SAR 800 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Confidential Company — General Helper, Dammam"
+    url: "https://ksalist.com/jobs/general-helper-dammam-7d554e96"
+    type: "other"
+    accessedAt: 2026-12-24
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-24
+reviewDueAt: 2026-12-31
+ownerApproved: true
+publishedAt: 2026-12-24
+lastUpdatedAt: 2026-12-24
+sponsored: false
+---
