@@ -1,0 +1,73 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Farmworkers and Laborers, Crop, Nursery, and Greenhouse"
+  en: "Farmworkers and Laborers, Crop, Nursery, and Greenhouse"
+originalTitle: "Farmworkers and Laborers, Crop, Nursery, and Greenhouse"
+occupation:
+  bn: "Farmworkers and Laborers, Crop, Nursery, and Greenhouse"
+  en: "Farmworkers and Laborers, Crop, Nursery, and Greenhouse"
+sector: "agriculture"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Williamsburg, MI"
+  en: "Williamsburg, MI"
+jobType: "full-time"
+employerName: "Interwater Farms Inc."
+salaryMin: 15
+salaryMax: 15
+currency: "USD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই।"
+  en: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই।"
+experience:
+  bn: "অভিজ্ঞতা প্রয়োজন নেই বলে উল্লেখ আছে; দীর্ঘক্ষণ দাঁড়িয়ে ঝুঁকে কাজ করার শারীরিক সক্ষমতা লাগবে।"
+  en: "অভিজ্ঞতা প্রয়োজন নেই বলে উল্লেখ আছে; দীর্ঘক্ষণ দাঁড়িয়ে ঝুঁকে কাজ করার শারীরিক সক্ষমতা লাগবে।"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "ACTIVE; Begin date: 2/19/2027 End date: 12/17/2027; Experience Required: No; 'The H2A wage rate offer will be $15.00 per hour.'; ETA Case Number: H-300-26342-415775"
+internationalApplicants: "open"
+internationalEvidence: "ACTIVE; Begin date: 2/19/2027 End date: 12/17/2027; Experience Required: No; 'The H2A wage rate offer will be $15.00 per hour.'; ETA Case Number: H-300-26342-415775"
+bangladeshEligible: "yes"
+bangladeshEvidence: "ACTIVE; Begin date: 2/19/2027 End date: 12/17/2027; Experience Required: No; 'The H2A wage rate offer will be $15.00 per hour.'; ETA Case Number: H-300-26342-415775"
+visaSupport: "employer-assisted"
+visaEvidence: "ACTIVE; Begin date: 2/19/2027 End date: 12/17/2027; Experience Required: No; 'The H2A wage rate offer will be $15.00 per hour.'; ETA Case Number: H-300-26342-415775"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে (H-2 পথে) তবে নিয়োগকর্তার পিটিশন ও ভিসার সিদ্ধান্তই চূড়ান্ত, গ্যারান্টি নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে (H-2 পথে) তবে নিয়োগকর্তার পিটিশন ও ভিসার সিদ্ধান্তই চূড়ান্ত, গ্যারান্টি নেই।"
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-300-26342-415775"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-25
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "মৌসুমি কৃষিকাজ: শস্য, সবজি ও ফল রোপণ-পরিচর্যা-ফসল তোলা ও প্যাক করা, চেরি-পিচ-আপেলসহ ফল পাড়া, আগাছা পরিষ্কার, সেচ ও খামারের সাধারণ রক্ষণাবেক্ষণ। সপ্তাহে ৪০ ঘণ্টা, সকাল ৮টা থেকে বিকেল ৪টা। কাজের মৌসুম ১৯ ফেব্রুয়ারি ২০২৭ থেকে ১৭ ডিসেম্বর ২০২৭; বিজ্ঞপ্তিতে আবেদনের শেষ তারিখ দেওয়া নেই। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই। অভিজ্ঞতা: অভিজ্ঞতা প্রয়োজন নেই বলে উল্লেখ আছে; দীর্ঘক্ষণ দাঁড়িয়ে ঝুঁকে কাজ করার শারীরিক সক্ষমতা লাগবে। ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত উল্লেখ নেই। বেতন: USD 15.0 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে (H-2 পথে) তবে নিয়োগকর্তার পিটিশন ও ভিসার সিদ্ধান্তই চূড়ান্ত, গ্যারান্টি নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Interwater Farms Inc. is hiring Farmworkers and Laborers, Crop, Nursery, and Greenhouse in Williamsburg, MI, united-states. বেতন: USD 15.0 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে (H-2 পথে) তবে নিয়োগকর্তার পিটিশন ও ভিসার সিদ্ধান্তই চূড়ান্ত, গ্যারান্টি নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Interwater Farms Inc. — Farmworkers and Laborers, Crop, Nursery, and Greenhouse, Williamsburg, MI"
+    url: "https://seasonaljobs.dol.gov/jobs/H-300-26342-415775"
+    type: "government"
+    accessedAt: 2026-12-25
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-25
+reviewDueAt: 2027-01-01
+ownerApproved: true
+publishedAt: 2026-12-25
+lastUpdatedAt: 2026-12-25
+sponsored: false
+---
