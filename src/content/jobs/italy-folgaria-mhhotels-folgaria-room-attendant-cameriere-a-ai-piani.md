@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Room Attendant (Cameriere/a ai Piani)"
+  en: "Room Attendant (Cameriere/a ai Piani)"
+originalTitle: "Room Attendant (Cameriere/a ai Piani)"
+occupation:
+  bn: "Room Attendant (Cameriere/a ai Piani)"
+  en: "Room Attendant (Cameriere/a ai Piani)"
+sector: "hotel-restaurant"
+region: "europe"
+country: "italy"
+city:
+  bn: "Folgaria"
+  en: "Folgaria"
+jobType: "full-time"
+employerName: "MHHOTELS Folgaria"
+salaryMin: 1648
+salaryMax: 1648
+currency: "EUR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "government"
+applicationUrl: "https://www.sil.provincia.tn.it/offerte-lavoro/trento/cameriere-folgaria/254231"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-25
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-16
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-16।"
+  en: "আবেদনের শেষ তারিখ 2027-01-16।"
+summary:
+  bn: "হোটেলের রুম পরিষ্কার ও সাজানোর কাজ, খাবার ও থাকা দেওয়া হবে। আবেদনের শেষ তারিখ ১৬ জানুয়ারি ২০২৭। শিক্ষা: বিজ্ঞপ্তিতে নির্দিষ্ট শিক্ষাগত যোগ্যতা উল্লেখ নেই অভিজ্ঞতা: বিজ্ঞপ্তিতে নির্দিষ্ট অভিজ্ঞতা উল্লেখ নেই ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত উল্লেখ নেই বেতন: EUR 1,648 / মাস। আবেদনের শেষ তারিখ 2027-01-16। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে ও মেয়ে উভয়ই আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "MHHOTELS Folgaria is hiring Room Attendant (Cameriere/a ai Piani) in Folgaria, italy. বেতন: EUR 1,648 / মাস। আবেদনের শেষ তারিখ 2027-01-16। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "MHHOTELS Folgaria — Room Attendant (Cameriere/a ai Piani), Folgaria"
+    url: "https://www.sil.provincia.tn.it/offerte-lavoro/trento/cameriere-folgaria/254231"
+    type: "government"
+    accessedAt: 2026-12-25
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-25
+reviewDueAt: 2027-01-01
+ownerApproved: true
+publishedAt: 2026-12-25
+lastUpdatedAt: 2026-12-25
+sponsored: false
+---
