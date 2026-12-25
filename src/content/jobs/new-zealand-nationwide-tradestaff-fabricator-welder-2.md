@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Fabricator/Welder"
+  en: "Fabricator/Welder"
+originalTitle: "Fabricator/Welder"
+occupation:
+  bn: "Fabricator/Welder"
+  en: "Fabricator/Welder"
+sector: "welding"
+region: "oceania"
+country: "new-zealand"
+city:
+  bn: "Nationwide"
+  en: "Nationwide"
+jobType: "full-time"
+employerName: "Tradestaff"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "সংশ্লিষ্ট ট্রেড যোগ্যতা অথবা সমমানের ব্যবহারিক অভিজ্ঞতা।"
+  en: "সংশ্লিষ্ট ট্রেড যোগ্যতা অথবা সমমানের ব্যবহারিক অভিজ্ঞতা।"
+experience:
+  bn: "ইঞ্জিনিয়ারিং/মেকানিক্যাল ট্রেডে প্রমাণিত অভিজ্ঞতা লাগবে; নির্দিষ্ট মেয়াদ উল্লেখ নেই।"
+  en: "ইঞ্জিনিয়ারিং/মেকানিক্যাল ট্রেডে প্রমাণিত অভিজ্ঞতা লাগবে; নির্দিষ্ট মেয়াদ উল্লেখ নেই।"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "Tradestaff is an accredited employer, and we welcome applications from suitably qualified overseas candidates. For eligible applicants, visa sponsorship may be available"
+internationalApplicants: "open"
+internationalEvidence: "Tradestaff is an accredited employer, and we welcome applications from suitably qualified overseas candidates. For eligible applicants, visa sponsorship may be available"
+bangladeshEligible: "yes"
+bangladeshEvidence: "Tradestaff is an accredited employer, and we welcome applications from suitably qualified overseas candidates. For eligible applicants, visa sponsorship may be available"
+visaSupport: "employer-assisted"
+visaEvidence: "Tradestaff is an accredited employer, and we welcome applications from suitably qualified overseas candidates. For eligible applicants, visa sponsorship may be available"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে বলে সোর্সে প্রমাণ আছে; তবে চূড়ান্ত সিদ্ধান্ত ভিসা/ওয়ার্ক পারমিট অনুমোদনের ওপর নির্ভর করবে। আবেদনের জন্য কাউকে টাকা দেবেন না। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে বলে সোর্সে প্রমাণ আছে; তবে চূড়ান্ত সিদ্ধান্ত ভিসা/ওয়ার্ক পারমিট অনুমোদনের ওপর নির্ভর করবে। আবেদনের জন্য কাউকে টাকা দেবেন না।"
+sourceKind: "aggregator"
+applicationUrl: "https://staging.visasponsor.jobs/job/fabricator-welder-3"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-25
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "নিউজিল্যান্ডজুড়ে বিভিন্ন প্রতিষ্ঠানে ইঞ্জিনিয়ারিং, ম্যানুফ্যাকচারিং ও ফ্যাব্রিকেশন প্রকল্পে ফ্যাব্রিকেটর/ওয়েল্ডার হিসেবে দীর্ঘমেয়াদি কাজ; বেতন দক্ষতা ও অভিজ্ঞতা অনুযায়ী, নির্দিষ্ট অঙ্ক বিজ্ঞপ্তিতে দেওয়া নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে দেওয়া নেই। শিক্ষা: সংশ্লিষ্ট ট্রেড যোগ্যতা অথবা সমমানের ব্যবহারিক অভিজ্ঞতা। অভিজ্ঞতা: ইঞ্জিনিয়ারিং/মেকানিক্যাল ট্রেডে প্রমাণিত অভিজ্ঞতা লাগবে; নির্দিষ্ট মেয়াদ উল্লেখ নেই। ভাষা: ভালো যোগাযোগ দক্ষতা লাগবে; নির্দিষ্ট ভাষা পরীক্ষার কথা উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে বলে সোর্সে প্রমাণ আছে; তবে চূড়ান্ত সিদ্ধান্ত ভিসা/ওয়ার্ক পারমিট অনুমোদনের ওপর নির্ভর করবে। আবেদনের জন্য কাউকে টাকা দেবেন না। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Tradestaff is hiring Fabricator/Welder in Nationwide, new-zealand. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে বলে সোর্সে প্রমাণ আছে; তবে চূড়ান্ত সিদ্ধান্ত ভিসা/ওয়ার্ক পারমিট অনুমোদনের ওপর নির্ভর করবে। আবেদনের জন্য কাউকে টাকা দেবেন না। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Tradestaff — Fabricator/Welder, Nationwide"
+    url: "https://staging.visasponsor.jobs/job/fabricator-welder-3"
+    type: "other"
+    accessedAt: 2026-12-25
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-25
+reviewDueAt: 2027-01-01
+ownerApproved: true
+publishedAt: 2026-12-25
+lastUpdatedAt: 2026-12-25
+sponsored: false
+---

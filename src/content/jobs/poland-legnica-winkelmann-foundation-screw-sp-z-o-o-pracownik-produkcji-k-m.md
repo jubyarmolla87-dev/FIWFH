@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Pracownik produkcji (k/m)"
+  en: "Pracownik produkcji (k/m)"
+originalTitle: "Pracownik produkcji (k/m)"
+occupation:
+  bn: "Pracownik produkcji (k/m)"
+  en: "Pracownik produkcji (k/m)"
+sector: "manufacturing"
+region: "europe"
+country: "poland"
+city:
+  bn: "Legnica"
+  en: "Legnica"
+jobType: "full-time"
+employerName: "Winkelmann Foundation Screw Sp. z o.o."
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তির দৃশ্যমান অংশে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তির দৃশ্যমান অংশে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "উৎপাদন বা অ্যাসেম্বলি কাজের অভিজ্ঞতা চাওয়া হয়েছে"
+  en: "উৎপাদন বা অ্যাসেম্বলি কাজের অভিজ্ঞতা চাওয়া হয়েছে"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; নিয়োগকর্তা ওয়ার্ক পারমিটে সাহায্য করবেন কি না আবেদনের আগে জেনে নিন, ভিসা নিশ্চিত নয়। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; নিয়োগকর্তা ওয়ার্ক পারমিটে সাহায্য করবেন কি না আবেদনের আগে জেনে নিন, ভিসা নিশ্চিত নয়।"
+sourceKind: "aggregator"
+applicationUrl: "https://jobs.khansland.com.bd/jobs/1665366"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-25
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-11
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-11।"
+  en: "আবেদনের শেষ তারিখ 2027-01-11।"
+summary:
+  bn: "নির্দেশনা অনুযায়ী উৎপাদনের কাজ, মেশিন চালনা, মান পরীক্ষা ও কর্মস্থল পরিষ্কার রাখা, পূর্ণকালীন। আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭। শিক্ষা: বিজ্ঞপ্তির দৃশ্যমান অংশে শিক্ষাগত যোগ্যতা উল্লেখ নেই অভিজ্ঞতা: উৎপাদন বা অ্যাসেম্বলি কাজের অভিজ্ঞতা চাওয়া হয়েছে ভাষা: বিজ্ঞপ্তির দৃশ্যমান অংশে ভাষার শর্ত উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-11। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; নিয়োগকর্তা ওয়ার্ক পারমিটে সাহায্য করবেন কি না আবেদনের আগে জেনে নিন, ভিসা নিশ্চিত নয়। ছেলে ও মেয়ে উভয়ই আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Winkelmann Foundation Screw Sp. z o.o. is hiring Pracownik produkcji (k/m) in Legnica, poland. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-11। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা হয়নি; নিয়োগকর্তা ওয়ার্ক পারমিটে সাহায্য করবেন কি না আবেদনের আগে জেনে নিন, ভিসা নিশ্চিত নয়। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Winkelmann Foundation Screw Sp. z o.o. — Pracownik produkcji (k/m), Legnica"
+    url: "https://jobs.khansland.com.bd/jobs/1665366"
+    type: "other"
+    accessedAt: 2026-12-25
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-25
+reviewDueAt: 2027-01-01
+ownerApproved: true
+publishedAt: 2026-12-25
+lastUpdatedAt: 2026-12-25
+sponsored: false
+---
