@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Warehouse Worker"
+  en: "Warehouse Worker"
+originalTitle: "Warehouse Worker"
+occupation:
+  bn: "Warehouse Worker"
+  en: "Warehouse Worker"
+sector: "other"
+region: "europe"
+country: "sweden"
+city:
+  bn: "Göteborg"
+  en: "Göteborg"
+jobType: "full-time"
+employerName: "VascoWork (client company)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই।"
+  en: "নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই।"
+experience:
+  bn: "গুদামে আগের পেশাদার অভিজ্ঞতা ও ফর্কলিফট সার্টিফিকেট আবশ্যক।"
+  en: "গুদামে আগের পেশাদার অভিজ্ঞতা ও ফর্কলিফট সার্টিফিকেট আবশ্যক।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://vascowork.com/en/offer/VW19713"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-26
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "অর্ডার বাছাই-প্যাক, ইনকামিং-আউটগোয়িং চালান সামলানো, ফর্কলিফটে মাল সরানো ও সিস্টেমে মজুত হালনাগাদ; পূর্ণকালীন, ৩–৫ মাসের অ্যাসাইনমেন্ট, বেতন আলোচনা সাপেক্ষে। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। শিক্ষা: নির্দিষ্ট শিক্ষাগত যোগ্যতা বলা নেই। অভিজ্ঞতা: গুদামে আগের পেশাদার অভিজ্ঞতা ও ফর্কলিফট সার্টিফিকেট আবশ্যক। ভাষা: সুইডিশ ভাষায় ভালো দখল (বলা ও লেখা) আবশ্যক। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "VascoWork (client company) is hiring Warehouse Worker in Göteborg, sweden. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "VascoWork (client company) — Warehouse Worker, Göteborg"
+    url: "https://vascowork.com/en/offer/VW19713"
+    type: "other"
+    accessedAt: 2026-12-26
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-26
+reviewDueAt: 2027-01-02
+ownerApproved: true
+publishedAt: 2026-12-26
+lastUpdatedAt: 2026-12-26
+sponsored: false
+---
