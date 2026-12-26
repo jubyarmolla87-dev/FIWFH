@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Spa Therapist (Female)"
+  en: "Spa Therapist (Female)"
+originalTitle: "Spa Therapist (Female)"
+occupation:
+  bn: "Spa Therapist (Female)"
+  en: "Spa Therapist (Female)"
+sector: "hospitality"
+region: "asia"
+country: "maldives"
+city:
+  bn: "South Ari Atoll"
+  en: "South Ari Atoll"
+jobType: "full-time"
+employerName: "Nova Maldives"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+gender: "female"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ওয়ার্ক পাস/স্পনসরশিপের কথা স্পষ্ট বলা নেই কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ওয়ার্ক পাস/স্পনসরশিপের কথা স্পষ্ট বলা নেই"
+sourceKind: "aggregator"
+applicationUrl: "https://islandgazette.mv/listing/nova/11330/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-25
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-31
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-31।"
+  en: "আবেদনের শেষ তারিখ 2026-12-31।"
+summary:
+  bn: "রিসোর্টে স্পা থেরাপিস্টের কাজ; বেতন প্যাকেজ ও সার্ভিস চার্জের কথা বলা হয়েছে, পরিমাণ সোর্সে দেখুন। আবেদনের শেষ তারিখ: ৩১ ডিসেম্বর ২০২৬। শুধু নারীরা আবেদন করতে পারবেন। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ওয়ার্ক পাস/স্পনসরশিপের কথা স্পষ্ট বলা নেই মেয়েরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Nova Maldives is hiring Spa Therapist (Female) in South Ari Atoll, maldives. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ওয়ার্ক পাস/স্পনসরশিপের কথা স্পষ্ট বলা নেই FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Nova Maldives — Spa Therapist (Female), South Ari Atoll"
+    url: "https://islandgazette.mv/listing/nova/11330/"
+    type: "employer"
+    accessedAt: 2026-12-25
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-25
+reviewDueAt: 2027-01-01
+ownerApproved: true
+publishedAt: 2026-12-25
+lastUpdatedAt: 2026-12-25
+sponsored: false
+---
