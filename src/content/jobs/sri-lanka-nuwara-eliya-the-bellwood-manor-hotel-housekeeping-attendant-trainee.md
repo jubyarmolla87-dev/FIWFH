@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Housekeeping Attendant (Trainee)"
+  en: "Housekeeping Attendant (Trainee)"
+originalTitle: "Housekeeping Attendant (Trainee)"
+occupation:
+  bn: "Housekeeping Attendant (Trainee)"
+  en: "Housekeeping Attendant (Trainee)"
+sector: "hotel-restaurant"
+region: "asia"
+country: "sri-lanka"
+city:
+  bn: "Nuwara Eliya"
+  en: "Nuwara Eliya"
+jobType: "full-time"
+employerName: "The Bellwood Manor Hotel"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো"
+  en: "আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://jobportal.com.lk/job/housekeeping-attendant-trainee-nuwara-eliya"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-26
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-04
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-04।"
+  en: "আবেদনের শেষ তারিখ 2027-01-04।"
+summary:
+  bn: "বুটিক হোটেলে হাউসকিপিং প্রশিক্ষণার্থী হিসেবে কক্ষ পরিষ্কার ও প্রস্তুত রাখা। পূর্ণকালীন। আবেদনের শেষ তারিখ ৪ জানুয়ারি ২০২৭। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: আগের হাউসকিপিং অভিজ্ঞতা থাকলে ভালো ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: প্রতিযোগিতামূলক বেতন ও থাকার ব্যবস্থা বলে উল্লেখ, অঙ্ক বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদনের শেষ তারিখ 2027-01-04। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "The Bellwood Manor Hotel is hiring Housekeeping Attendant (Trainee) in Nuwara Eliya, sri-lanka. বেতন: প্রতিযোগিতামূলক বেতন ও থাকার ব্যবস্থা বলে উল্লেখ, অঙ্ক বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদনের শেষ তারিখ 2027-01-04। বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "The Bellwood Manor Hotel — Housekeeping Attendant (Trainee), Nuwara Eliya"
+    url: "https://jobportal.com.lk/job/housekeeping-attendant-trainee-nuwara-eliya"
+    type: "other"
+    accessedAt: 2026-12-26
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-26
+reviewDueAt: 2027-01-02
+ownerApproved: true
+publishedAt: 2026-12-26
+lastUpdatedAt: 2026-12-26
+sponsored: false
+---
