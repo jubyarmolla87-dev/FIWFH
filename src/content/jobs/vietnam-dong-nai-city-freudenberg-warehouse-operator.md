@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Warehouse Operator"
+  en: "Warehouse Operator"
+originalTitle: "Warehouse Operator"
+occupation:
+  bn: "Warehouse Operator"
+  en: "Warehouse Operator"
+sector: "manufacturing"
+region: "asia"
+country: "vietnam"
+city:
+  bn: "Dong Nai City"
+  en: "Dong Nai City"
+jobType: "full-time"
+employerName: "Freudenberg"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "উচ্চমাধ্যমিক (হাই স্কুল) সার্টিফিকেট।"
+  en: "উচ্চমাধ্যমিক (হাই স্কুল) সার্টিফিকেট।"
+experience:
+  bn: "কমপক্ষে ৩ বছরের অভিজ্ঞতা ও ফর্কলিফট চালানোর লাইসেন্স।"
+  en: "কমপক্ষে ৩ বছরের অভিজ্ঞতা ও ফর্কলিফট চালানোর লাইসেন্স।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://applicationtrackingsystem.com/vacancy/ats-warehouse-operator-dong-nai-city-freudenberg-636356326779651975-vietnam/"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-26
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-02-01
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-02-01।"
+  en: "আবেদনের শেষ তারিখ 2027-02-01।"
+summary:
+  bn: "আমদানি পণ্য ও উৎপাদন সামগ্রী সংরক্ষণ, মাল ওঠানো-নামানো, ডেলিভারির জন্য পণ্য প্রস্তুত ও মজুত যাচাইয়ের কাজ। আবেদনের শেষ তারিখ 2027-02-01। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। শিক্ষা: উচ্চমাধ্যমিক (হাই স্কুল) সার্টিফিকেট। অভিজ্ঞতা: কমপক্ষে ৩ বছরের অভিজ্ঞতা ও ফর্কলিফট চালানোর লাইসেন্স। ভাষা: সাধারণ Microsoft Word/Excel ব্যবহার জানতে হবে। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-02-01। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Freudenberg is hiring Warehouse Operator in Dong Nai City, vietnam. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-02-01। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Freudenberg — Warehouse Operator, Dong Nai City"
+    url: "https://applicationtrackingsystem.com/vacancy/ats-warehouse-operator-dong-nai-city-freudenberg-636356326779651975-vietnam/"
+    type: "other"
+    accessedAt: 2026-12-26
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-26
+reviewDueAt: 2027-01-02
+ownerApproved: true
+publishedAt: 2026-12-26
+lastUpdatedAt: 2026-12-26
+sponsored: false
+---
