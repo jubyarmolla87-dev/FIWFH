@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Room Attendant/Housekeeper"
+  en: "Room Attendant/Housekeeper"
+originalTitle: "Room Attendant/Housekeeper"
+occupation:
+  bn: "Room Attendant/Housekeeper"
+  en: "Room Attendant/Housekeeper"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "kuwait"
+city:
+  bn: "Salmiya"
+  en: "Salmiya"
+jobType: "full-time"
+employerName: "Hilton Worldwide Holdings"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "হাউসকিপিংয়ে কমপক্ষে ১ বছর; রুম অ্যাটেনড্যান্টের অভিজ্ঞতা থাকলে ভালো"
+  en: "হাউসকিপিংয়ে কমপক্ষে ১ বছর; রুম অ্যাটেনড্যান্টের অভিজ্ঞতা থাকলে ভালো"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://jobsdato.com/job/room-attendant-housekeeper-at-hilton-worldwide-holdings-6b223b7dc6e3a43526f55358"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-26
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "হোটেলের কক্ষ পরিষ্কার ও গুছিয়ে রাখার কাজ। বেতন ও থাকার কথা বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: হাউসকিপিংয়ে কমপক্ষে ১ বছর; রুম অ্যাটেনড্যান্টের অভিজ্ঞতা থাকলে ভালো ভাষা: সাধারণ ইংরেজি; অন্য ভাষা জানলে সুবিধা বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hilton Worldwide Holdings is hiring Room Attendant/Housekeeper in Salmiya, kuwait. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hilton Worldwide Holdings — Room Attendant/Housekeeper, Salmiya"
+    url: "https://jobsdato.com/job/room-attendant-housekeeper-at-hilton-worldwide-holdings-6b223b7dc6e3a43526f55358"
+    type: "other"
+    accessedAt: 2026-12-26
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-26
+reviewDueAt: 2027-01-02
+ownerApproved: true
+publishedAt: 2026-12-26
+lastUpdatedAt: 2026-12-26
+sponsored: false
+---
