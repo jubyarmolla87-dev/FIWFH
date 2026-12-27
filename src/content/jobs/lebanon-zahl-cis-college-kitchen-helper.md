@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+originalTitle: "Kitchen Helper"
+occupation:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "lebanon"
+city:
+  bn: "Zahlé"
+  en: "Zahlé"
+jobType: "full-time"
+employerName: "CIS College"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হসপিটালিটিতে BT/TS ডিগ্রি চাওয়া হয়েছে।"
+  en: "হসপিটালিটিতে BT/TS ডিগ্রি চাওয়া হয়েছে।"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না বলে বিজ্ঞপ্তিতে বলা আছে।"
+  en: "অভিজ্ঞতা লাগবে না বলে বিজ্ঞপ্তিতে বলা আছে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://jobopportunitiesapi.org/job/kitchen-helper-132891b2"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "রান্নাঘরে খাবার প্রস্তুতিতে সাহায্য, পণ্য গ্রহণ ও সংরক্ষণ, পরিবেশনায় সহায়তা, বর্জ্য ব্যবস্থাপনা এবং দিন শেষে পরিষ্কার করে বন্ধ করার কাজ। খাদ্য নিরাপত্তা ও পরিচ্ছন্নতার নিয়ম মানতে হবে। পূর্ণকালীন কাজ, শহর হিসেবে Zahlé দেখানো হয়েছে। শিক্ষা: হসপিটালিটিতে BT/TS ডিগ্রি চাওয়া হয়েছে। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না বলে বিজ্ঞপ্তিতে বলা আছে। ভাষা: মৌলিক ইংরেজি জানতে হবে। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "CIS College is hiring Kitchen Helper in Zahlé, lebanon. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "CIS College — Kitchen Helper, Zahlé"
+    url: "https://jobopportunitiesapi.org/job/kitchen-helper-132891b2"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
