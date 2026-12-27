@@ -18970,6 +18970,24 @@
         "united-kingdom-sheffield-back-to-work-kitchen-assistant"
       ],
       "approvedAt": "2026-12-27"
+    },
+    {
+      "id": "bulk20261227-1801-part3",
+      "title": "FIWFH owner-approved jobs Space 18:01 run bulk20261227-1801 part 3 (8 jobs)",
+      "submittedAt": "2026-12-27",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "united-kingdom-stogursey-somerset-larder-kitchen-porter",
+        "united-states-amenia-silo-ridge-field-club-sr-staffing-services-llc-landscape-la",
+        "united-states-boerne-san-juan-lawn-care-landscape-laborer",
+        "united-states-new-port-richey-landscape-workshop-llc-landscape-laborer",
+        "united-states-romulus-schwartz-s-greenhouse-greenhouse-nursery-laborer",
+        "united-states-roseville-lucia-landscaping-inc-landscape-laborer",
+        "uzbekistan-tashkent-bardak-ay-caf-waiter",
+        "uzbekistan-tashkent-bellissimo-pizza-cleaning-staff"
+      ],
+      "approvedAt": "2026-12-27"
     }
   ]
 }
