@@ -19362,6 +19362,25 @@
         "united-states-morristown-strangle-leaf-ag-farm-worker"
       ],
       "approvedAt": "2026-12-27"
+    },
+    {
+      "id": "bulk20261227-2031-part3",
+      "title": "FIWFH owner-approved jobs Space 20:31 run bulk20261227-2031 part 3 (9 jobs)",
+      "submittedAt": "2026-12-27",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "united-states-voss-michael-short-farms-farm-worker-laborer",
+        "uzbekistan-andijan-cafe-in-andijan-jobtop-listing-dishwashing-and-cleaning-staff",
+        "uzbekistan-karshi-mazza-teahouse-waiter-waitress",
+        "uzbekistan-tashkent-golden-fork-restaurant-dishwasher-cleaning-staff",
+        "uzbekistan-tashkent-tashkent-restaurant-employer-jobtop-listing-waiter",
+        "vietnam-hoi-an-anantara-hoi-an-resort-minor-hotels-housekeeping-attendant",
+        "vietnam-phu-quoc-moxy-hotels-marriott-international-room-attendant",
+        "zambia-chambishi-hua-ding-engineering-company-limited-ce-driver",
+        "zambia-chingola-shebah-vision-investments-limited-assistant-chef"
+      ],
+      "approvedAt": "2026-12-27"
     }
   ]
 }
