@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Car Wash Attendant"
+  en: "Car Wash Attendant"
+originalTitle: "Car Wash Attendant"
+occupation:
+  bn: "Car Wash Attendant"
+  en: "Car Wash Attendant"
+sector: "other"
+region: "africa"
+country: "kenya"
+city:
+  bn: "Nairobi"
+  en: "Nairobi"
+jobType: "full-time"
+employerName: "Denovo Motors"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে BA/BSc/HND লেখা আছে।"
+  en: "বিজ্ঞপ্তিতে BA/BSc/HND লেখা আছে।"
+experience:
+  bn: "গাড়ি ধোয়া বা ডিটেইলিংয়ের আগের অভিজ্ঞতা লাগবে।"
+  en: "গাড়ি ধোয়া বা ডিটেইলিংয়ের আগের অভিজ্ঞতা লাগবে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.myjobmag.co.ke/job/car-wash-attendant-denovo-motors"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "গ্রাহকের গাড়ি ভেতরে-বাইরে ধোয়া, ভ্যাকুয়াম করা, জানালা ও চাকা পরিষ্কার করা এবং ওয়াশ বে গুছিয়ে রাখার কাজ। শিক্ষা: বিজ্ঞপ্তিতে BA/BSc/HND লেখা আছে। অভিজ্ঞতা: গাড়ি ধোয়া বা ডিটেইলিংয়ের আগের অভিজ্ঞতা লাগবে। ভাষা: ইংরেজি ও কিসোয়াহিলিতে ভালো যোগাযোগ লাগবে। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Denovo Motors is hiring Car Wash Attendant in Nairobi, kenya. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Denovo Motors — Car Wash Attendant, Nairobi"
+    url: "https://www.myjobmag.co.ke/job/car-wash-attendant-denovo-motors"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
