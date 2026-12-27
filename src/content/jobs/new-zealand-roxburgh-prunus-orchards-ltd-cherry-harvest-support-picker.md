@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cherry Harvest Support / Picker"
+  en: "Cherry Harvest Support / Picker"
+originalTitle: "Cherry Harvest Support / Picker"
+occupation:
+  bn: "Cherry Harvest Support / Picker"
+  en: "Cherry Harvest Support / Picker"
+sector: "agriculture"
+region: "oceania"
+country: "new-zealand"
+city:
+  bn: "Roxburgh"
+  en: "Roxburgh"
+jobType: "full-time"
+employerName: "Prunus Orchards Ltd"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "সব স্তরের অভিজ্ঞতা চলবে; full training দেওয়া হবে। মইয়ে কাজ ও নিজের যাতায়াতের ব্যবস্থা লাগবে"
+  en: "সব স্তরের অভিজ্ঞতা চলবে; full training দেওয়া হবে। মইয়ে কাজ ও নিজের যাতায়াতের ব্যবস্থা লাগবে"
+gender: "unknown"
+eligibility: "restricted"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — New Zealand-এ কাজের legal right থাকতে হবে; যাদের ইতিমধ্যে NZ work visa/working holiday visa আছে তারাই পারবেন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — New Zealand-এ কাজের legal right থাকতে হবে; যাদের ইতিমধ্যে NZ work visa/working holiday visa আছে তারাই পারবেন।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.backpackerboard.co.nz/work_jobs/job-quick-view.php?jobid=120423"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "Cherry বাগানে harvest support ও ফল পাড়া, বাইরে মইয়ে কাজ। জানুয়ারির শেষ পর্যন্ত harvest, full-time। বিনামূল্যে camping থাকার ব্যবস্থা আছে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: সব স্তরের অভিজ্ঞতা চলবে; full training দেওয়া হবে। মইয়ে কাজ ও নিজের যাতায়াতের ব্যবস্থা লাগবে ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: NZD 5–12 / বালতি (piece rate), কমপক্ষে adult minimum wage নিশ্চিত। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — New Zealand-এ কাজের legal right থাকতে হবে; যাদের ইতিমধ্যে NZ work visa/working holiday visa আছে তারাই পারবেন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Prunus Orchards Ltd is hiring Cherry Harvest Support / Picker in Roxburgh, new-zealand. বেতন: NZD 5–12 / বালতি (piece rate), কমপক্ষে adult minimum wage নিশ্চিত। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে সরাসরি আবেদন করা যাবে না — New Zealand-এ কাজের legal right থাকতে হবে; যাদের ইতিমধ্যে NZ work visa/working holiday visa আছে তারাই পারবেন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Prunus Orchards Ltd — Cherry Harvest Support / Picker, Roxburgh"
+    url: "https://www.backpackerboard.co.nz/work_jobs/job-quick-view.php?jobid=120423"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
