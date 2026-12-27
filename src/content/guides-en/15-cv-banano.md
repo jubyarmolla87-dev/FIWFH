@@ -32,3 +32,7 @@ Fill in your own information in this structure. If you need help, ask an educate
 ## Last word
 
 A CV's job is to pass on information, not to guarantee a job. A truthful, clear and tidy CV is the first step of an application.
+
+## A free CV-making website
+
+👉 **[Reactive Resume (rxresu.me)](https://rxresu.me/)** — open a free account, enter your details, and download a clean CV as PDF: no watermark, no charge. See more: [5 free websites to know before going abroad](/en/guides/17-free-websites/). This is not a promotion; FIWFH takes money from nobody.
