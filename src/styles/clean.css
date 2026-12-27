@@ -175,8 +175,10 @@ body {
   font-size: 16px;
   line-height: 1.5;
   background-color: #f7fbfe;
-  background-image: linear-gradient(180deg, #ffffff 0, #f2f7fb 420px, #f7fbfe 100%);
-  background-size: 100% 100%;
+  background-image:
+    radial-gradient(rgba(29, 111, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff 0, #eef5fb 420px, #f7fbfe 100%);
+  background-size: 18px 18px, 100% 100%;
   background-repeat: repeat, no-repeat;
   background-attachment: scroll;
 }
@@ -453,10 +455,3 @@ body .jc-card{content-visibility:auto;contain-intrinsic-size:auto 430px}
 /* smoothness: offscreen sections skip rendering work */
 .ch-features,.ch-section,.ch-support-banner{content-visibility:auto;contain-intrinsic-size:auto 600px}
 img{content-visibility:auto}
-
-
-/* De-AI polish (2026-12-27): quieter, hand-finished feel.
-   Approved colours, logo and hero are untouched. */
-h1, h2, h3 { letter-spacing: -0.01em; }
-p { text-wrap: pretty; }
-::selection { background: #cfe3f5; color: #123a5c; }

@@ -280,7 +280,7 @@ const faqs=[
   </section>
 
   <section class="ch-section" aria-labelledby="ch-faq-title">
-    <h2 id="ch-faq-title">{L('সাধারণ প্রশ্ন','Common questions')}</h2>
+    <h2 id="ch-faq-title">❓ {L('সাধারণ প্রশ্ন','Common questions')}</h2>
     <div class="ch-faq">
       {faqs.map((f)=>(<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
     </div>
@@ -785,36 +785,36 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
 
 .ch-support-banner{padding:34px 30px;background:linear-gradient(120deg,#123a5c,#1d6fb8,#e91e63,#e86a17);border:3px solid rgba(255,255,255,.65)}
 @keyframes chSupGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.ch-sup-heart{font-size:54px;display:block;animation:chSupBeat 2.8s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+.ch-sup-heart{font-size:54px;display:block;animation:chSupBeat 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
 @keyframes chSupBeat{0%,100%{transform:scale(1)}30%{transform:scale(1.14)}45%{transform:scale(1.05)}}
 .ch-support-banner h2{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.25}
 .ch-support-banner p{font-size:17px;max-width:640px}
-.ch-support-banner a{font-size:18px;padding:16px 30px;animation:chSupPulse 3.2s ease-in-out infinite}
+.ch-support-banner a{font-size:18px;padding:16px 30px;animation:chSupPulse 2s ease-in-out infinite}
 @keyframes chSupPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 @media(prefers-reduced-motion:reduce){.ch-support-banner,.ch-sup-heart,.ch-support-banner a{animation:none}}
 
-.ch-feature-card.is-support{position:relative;overflow:hidden;padding:26px!important;min-height:150px;background:linear-gradient(120deg,#123a5c,#1d6fb8)!important;border:1px solid #dbe6f0!important;box-shadow:0 8px 20px rgba(18,58,92,.14)!important;color:#fff!important}
+.ch-feature-card.is-support{position:relative;overflow:hidden;padding:26px!important;min-height:150px;background:linear-gradient(120deg,#123a5c,#1d6fb8,#e91e63,#e86a17)!important;border:3px solid rgba(255,255,255,.7)!important;box-shadow:0 24px 48px rgba(233,30,99,.32)!important;color:#fff!important}
 .ch-feature-card.is-support strong{font-size:clamp(24px,3.4vw,34px)!important;color:#fff!important;line-height:1.2}
 .ch-feature-card.is-support>span:nth-child(3){font-size:17px!important;color:#fff!important;max-width:560px;line-height:1.55}
-.ch-feature-card.is-support .ch-feature-ico{font-size:52px!important;padding:16px!important;border-radius:22px!important;background:rgba(255,255,255,.24)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)!important;animation:chSupBeat 2.8s ease-in-out infinite}
-.ch-feature-card.is-support .ch-feature-arrow{width:52px!important;height:52px!important;font-size:22px;background:#fff!important;color:#c2185b!important;animation:chSupPulse 3.2s ease-in-out infinite}
+.ch-feature-card.is-support .ch-feature-ico{font-size:52px!important;padding:16px!important;border-radius:22px!important;background:rgba(255,255,255,.24)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)!important;animation:chSupBeat 1.6s ease-in-out infinite}
+.ch-feature-card.is-support .ch-feature-arrow{width:52px!important;height:52px!important;font-size:22px;background:#fff!important;color:#c2185b!important;animation:chSupPulse 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ch-feature-card.is-support,.ch-feature-card.is-support .ch-feature-ico,.ch-feature-card.is-support .ch-feature-arrow{animation:none}}
 
 /* reorder: colorful feature cards */
 .ch-features{padding-top:14px}
-.ch-feature-card{position:relative;overflow:hidden;border:1px solid rgba(18,58,92,.14)!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(18,58,92,.10)!important;color:#fff!important}
-.ch-feature-card::after{content:none}
+.ch-feature-card{position:relative;overflow:hidden;border:2px solid #fff!important;box-shadow:0 16px 34px rgba(18,58,92,.18)!important;color:#fff!important}
+.ch-feature-card::after{content:"";position:absolute;right:-30px;top:-40px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18)}
 .ch-feature-card strong{color:#fff!important;font-size:19px}
 .ch-feature-card>span:nth-child(3){color:rgba(255,255,255,.95)!important;font-weight:600}
 .ch-feature-sub{color:rgba(255,255,255,.9)!important}
 .ch-feature-ico{background:rgba(255,255,255,.92)!important;font-size:30px!important;box-shadow:0 8px 18px rgba(0,0,0,.18)!important}
 .ch-feature-arrow{background:#fff!important;color:#123a5c!important;box-shadow:0 6px 14px rgba(0,0,0,.2)}
-.ch-feature-card.is-scholar{background:linear-gradient(160deg,#d97706,#c2410c)}
-.ch-feature-card.is-match{background:linear-gradient(160deg,#1d6fb8,#123a5c)}
-.ch-feature-card.is-alert{background:linear-gradient(160deg,#be123c,#9f1239)}
-.ch-feature-card.is-guide{background:linear-gradient(160deg,#6d28d9,#4c1d95)}
-.ch-feature-card.is-country{background:linear-gradient(160deg,#0f766e,#115e59)}
-.ch-feature-card.is-community{background:linear-gradient(160deg,#be185d,#831843)}
+.ch-feature-card.is-scholar{background:linear-gradient(130deg,#f59e0b,#e86a17 55%,#be185d)}
+.ch-feature-card.is-match{background:linear-gradient(130deg,#38bdf8,#1d6fb8 55%,#123a5c)}
+.ch-feature-card.is-alert{background:linear-gradient(130deg,#fb7185,#e11d48 55%,#9f1239)}
+.ch-feature-card.is-guide{background:linear-gradient(130deg,#a78bfa,#7c3aed 55%,#4c1d95)}
+.ch-feature-card.is-country{background:linear-gradient(130deg,#2dd4bf,#0d9488 55%,#115e59)}
+.ch-feature-card.is-community{background:linear-gradient(130deg,#f472b6,#db2777 55%,#831843)}
 .ch-paths-section{padding:6px 0 14px;background:#fff}
 </style>
 
