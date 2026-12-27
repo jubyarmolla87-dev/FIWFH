@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Sales Associate - Safra"
+  en: "Sales Associate - Safra"
+originalTitle: "Sales Associate - Safra"
+occupation:
+  bn: "Sales Associate - Safra"
+  en: "Sales Associate - Safra"
+sector: "other"
+region: "middle-east"
+country: "lebanon"
+city:
+  bn: "Safra"
+  en: "Safra"
+jobType: "full-time"
+employerName: "Rifai"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাইস্কুল ডিপ্লোমা বা সমমান"
+  en: "হাইস্কুল ডিপ্লোমা বা সমমান"
+experience:
+  bn: "retail sales বা customer service অভিজ্ঞতা থাকলে সুবিধা"
+  en: "retail sales বা customer service অভিজ্ঞতা থাকলে সুবিধা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সপ্তাহে 6 দিন, দিনে 8 ঘণ্টা; weekend-এ নমনীয় হতে হবে। ভিসা সহায়তার কথা উল্লেখ নেই। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সপ্তাহে 6 দিন, দিনে 8 ঘণ্টা; weekend-এ নমনীয় হতে হবে। ভিসা সহায়তার কথা উল্লেখ নেই।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://huntinglebanese.com/en/careers/jobs/show/14065/sales-associate-safra"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-04-17
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-04-17।"
+  en: "আবেদনের শেষ তারিখ 2027-04-17।"
+summary:
+  bn: "ক্রেতাকে পণ্য বেছে নিতে সাহায্য করা, tasting করানো, grinding, packaging ও payment নেওয়া। ডিসপ্লে, স্টক গণনা, POS ও hygiene নিয়ম মানতে হবে। শিক্ষা: হাইস্কুল ডিপ্লোমা বা সমমান অভিজ্ঞতা: retail sales বা customer service অভিজ্ঞতা থাকলে সুবিধা ভাষা: আরবি ও ইংরেজিতে সাবলীল বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-04-17। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সপ্তাহে 6 দিন, দিনে 8 ঘণ্টা; weekend-এ নমনীয় হতে হবে। ভিসা সহায়তার কথা উল্লেখ নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Rifai is hiring Sales Associate - Safra in Safra, lebanon. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-04-17। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। সপ্তাহে 6 দিন, দিনে 8 ঘণ্টা; weekend-এ নমনীয় হতে হবে। ভিসা সহায়তার কথা উল্লেখ নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Rifai — Sales Associate - Safra, Safra"
+    url: "https://huntinglebanese.com/en/careers/jobs/show/14065/sales-associate-safra"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
