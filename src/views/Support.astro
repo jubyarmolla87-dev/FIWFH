@@ -1,6 +1,6 @@
 ---
 /**
- * Support page — voluntary support information. The bKash Bangla QR below
+ * Support page, voluntary support information. The bKash Bangla QR below
  * is owner-supplied (2026-12-22) for website-maintenance support only;
  * no phone number is shown on the page. The form opens the visitor's email app with a
  * prefilled message to SITE.email.
@@ -42,8 +42,8 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
       <h1>❤️ {title}</h1>
       <p class="page-lede">
         {L(
-          'আমরা সম্পূর্ণ free service দিই। ভালো লাগলে support করতে পারো — website চালাতে খরচ হয়। এটা job-এর জন্য কোনো টাকা না, job পাওয়ার কোনো guarantee-ও না।',
-          'We provide a completely free service. If it helps you, you can support us — running the website costs money. This is not a fee for a job, and not a guarantee of getting a job.',
+          'আমরা সম্পূর্ণ free service দিই। ভালো লাগলে support করতে পারো, website চালাতে খরচ হয়। এটা job-এর জন্য কোনো টাকা না, job পাওয়ার কোনো guarantee-ও না।',
+          'We provide a completely free service. If it helps you, you can support us, running the website costs money. This is not a fee for a job, and not a guarantee of getting a job.',
         )}
       </p>
       <div class="sup-hearts" aria-hidden="true"><span>❤️</span><span>💙</span><span>🧡</span><span>💛</span><span>💚</span></div>
@@ -72,9 +72,9 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
         data-no-en="No"
       >
         <div class="fb-field">
-          <label for="sup-benefit">{L('আমাদের থেকে কী উপকার পেয়েছো? — বাছুন', 'How did we help you? — select')}</label>
+          <label for="sup-benefit">{L('আমাদের থেকে কী উপকার পেয়েছো?, বাছুন', 'How did we help you?, select')}</label>
           <select id="sup-benefit" name="benefit">
-            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option value="">{L(', বাছুন,',', Select,')}</option>
             <option>{L('চাকরি খুঁজে পেয়েছি','Found a job')}</option>
             <option>{L('আবেদন করতে পেরেছি','Could apply')}</option>
             <option>{L('দালালের হাত থেকে বেঁচেছি','Avoided a scam/agent')}</option>
@@ -87,14 +87,14 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
         <div class="fb-field">
           <label for="sup-country">{L('কোন দেশে গেছো?', 'Which country did you go to?')}</label>
           <select id="sup-country" name="country">
-            <option value="">{L('— বাছুন / এখনো যাইনি —','— Select / not yet —')}</option>
+            <option value="">{L(', বাছুন / এখনো যাইনি,',', Select / not yet,')}</option>
             {COUNTRIES.map((c)=>(<option value={lang==='en'?c.nameEn:c.nameBn}>{lang==='en'?c.nameEn:c.nameBn}</option>))}
           </select>
         </div>
         <div class="fb-field">
           <label for="sup-applied">{L('এখান থেকে apply করেছিলে?', 'Did you apply from here?')}</label>
           <select id="sup-applied" name="applied">
-            <option value="">{L('— বাছুন —', '— Select —')}</option>
+            <option value="">{L(', বাছুন,', ', Select,')}</option>
             <option value="yes">{L('হ্যাঁ', 'Yes')}</option>
             <option value="no">{L('না', 'No')}</option>
           </select>
@@ -102,7 +102,7 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
         <div class="fb-field">
           <label for="sup-amount">{L('কত সাপোর্ট করতে চান? (ঐচ্ছিক, সম্পূর্ণ স্বেচ্ছায়)','Support amount (optional, fully voluntary)')}</label>
           <select id="sup-amount" name="amount">
-            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option value="">{L(', বাছুন,',', Select,')}</option>
             <option>৳50</option><option>৳100</option><option>৳200</option><option>৳500</option><option>৳1000</option>
             <option>{L('অন্য পরিমাণ','Other amount')}</option>
           </select>
@@ -112,8 +112,8 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
         </button>
         <p class="muted small" style="margin-top:12px">
           {L(
-            'পাঠালে আপনার ইমেইল অ্যাপ খুলবে — সেখান থেকে পাঠিয়ে দিন।',
-            'Sending opens your email app — send it from there.',
+            'পাঠালে আপনার ইমেইল অ্যাপ খুলবে, সেখান থেকে পাঠিয়ে দিন।',
+            'Sending opens your email app, send it from there.',
           )}
         </p>
       </form>
@@ -122,9 +122,9 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
     <section class="panel glass-panel sup-pay" aria-labelledby="sup-pay-title">
       <h2 id="sup-pay-title">📱 {L('টাকা পাঠানোর মাধ্যম', 'How to send money')}</h2>
       <p class="sup-pay-note" role="note">{t(lang, 'support.payNote')}</p>
-      <p class="sup-pay-note" role="note">❤️ {L('সাপোর্ট সম্পূর্ণ স্বেচ্ছায়। সাপোর্ট করলে চাকরি/ভিসা পাওয়া যাবে না, না করলেও কোনো ক্ষতি নেই — সব চাকরি সবার জন্য ফ্রি।','Support is completely voluntary. Supporting does not get you a job or visa, and not supporting causes no harm — every job is free for everyone.')}</p>
+      <p class="sup-pay-note" role="note">❤️ {L('সাপোর্ট সম্পূর্ণ স্বেচ্ছায়। সাপোর্ট করলে চাকরি/ভিসা পাওয়া যাবে না, না করলেও কোনো ক্ষতি নেই, সব চাকরি সবার জন্য ফ্রি।','Support is completely voluntary. Supporting does not get you a job or visa, and not supporting causes no harm, every job is free for everyone.')}</p>
       <figure class="sup-qr">
-        <img src={BKASH_QR} width="624" height="625" alt={L('বিকাশ বাংলা QR কোড — scan করে সেন্ড মানি করুন','bKash Bangla QR code — scan to send money')} loading="lazy" />
+        <img src={BKASH_QR} width="624" height="625" alt={L('বিকাশ বাংলা QR কোড, scan করে সেন্ড মানি করুন','bKash Bangla QR code, scan to send money')} loading="lazy" />
         <figcaption>
           <strong>🩷 {L('bKash (বিকাশ)','bKash')} (আব্দুল্লাহ)</strong>
           <span>{L('বিকাশ বা ব্যাংক অ্যাপ দিয়ে QR code scan করে সেন্ড মানি করুন।','Scan the QR code with the bKash or your bank app to send money.')}</span>
@@ -210,16 +210,16 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
     const appliedEl = document.getElementById('sup-applied');
     const benefitSel = benefitEl instanceof HTMLSelectElement ? benefitEl.value.trim() : '';
     const extraEl = document.getElementById('sup-benefit-extra');
-    const benefit = [benefitSel, extraEl instanceof HTMLTextAreaElement ? extraEl.value.trim() : ''].filter(Boolean).join(' — ');
+    const benefit = [benefitSel, extraEl instanceof HTMLTextAreaElement ? extraEl.value.trim() : ''].filter(Boolean).join(', ');
     const country = countryEl instanceof HTMLSelectElement ? countryEl.value.trim() : '';
     const applied = appliedEl instanceof HTMLSelectElement ? appliedEl.value : '';
     const bn = lang === 'bn';
     const pick = (bnValue, enValue) => (bn ? bnValue : enValue) ?? '';
     const lines = [
-      `${pick(form.dataset.benefitBn, form.dataset.benefitEn)}: ${benefit || '—'}`,
-      `${pick(form.dataset.countryBn, form.dataset.countryEn)}: ${country || '—'}`,
-      `${pick(form.dataset.appliedBn, form.dataset.appliedEn)}: ${applied === 'yes' ? pick(form.dataset.yesBn, form.dataset.yesEn) : applied === 'no' ? pick(form.dataset.noBn, form.dataset.noEn) : '—'}`,
-      `Support amount: ${document.getElementById('sup-amount')?.value || '—'}`,
+      `${pick(form.dataset.benefitBn, form.dataset.benefitEn)}: ${benefit || ', '}`,
+      `${pick(form.dataset.countryBn, form.dataset.countryEn)}: ${country || ', '}`,
+      `${pick(form.dataset.appliedBn, form.dataset.appliedEn)}: ${applied === 'yes' ? pick(form.dataset.yesBn, form.dataset.yesEn) : applied === 'no' ? pick(form.dataset.noBn, form.dataset.noEn) : ', '}`,
+      `Support amount: ${document.getElementById('sup-amount')?.value || ', '}`,
     ];
     const subject = pick(form.dataset.subjectBn, form.dataset.subjectEn);
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;

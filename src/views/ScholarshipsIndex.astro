@@ -49,7 +49,7 @@ const visibleScholarships = SCHOLARSHIPS.filter((s) => !s.deadline || s.deadline
         <option value="phd">🔬 PhD</option>
       </select>
     </div>
-    <p class="empty-state" data-sp-empty hidden>{lang === 'en' ? 'No scholarship matches — try All.' : 'মিলছে না — “সব” বেছে দেখুন।'}</p>
+    <p class="empty-state" data-sp-empty hidden>{lang === 'en' ? 'No scholarship matches, try All.' : 'মিলছে না, “সব” বেছে দেখুন।'}</p>
     <div class="sp-grid">
       {visibleScholarships.map((s) => <ScholarshipCard scholarship={s} lang={lang} />)}
     </div>

@@ -97,8 +97,8 @@ const JAPAN_SSW: WorkRoute = {
   kind: 'work-visa',
   status: 'verified',
   name: {
-    bn: 'SSW — নির্দিষ্ট দক্ষ কর্মী (Specified Skilled Worker)',
-    en: 'SSW — Specified Skilled Worker',
+    bn: 'SSW, নির্দিষ্ট দক্ষ কর্মী (Specified Skilled Worker)',
+    en: 'SSW, Specified Skilled Worker',
   },
   shortName: { bn: 'SSW', en: 'SSW' },
   summary: {
@@ -114,8 +114,8 @@ const JAPAN_SSW: WorkRoute = {
     en: 'Age 18 or over, a pass in the skills test for the chosen field, a pass in a Japanese language test (usually JFT-Basic or JPT), and a contract with a registered employer.',
   },
   education: {
-    bn: 'নির্দিষ্ট শিক্ষাগত যোগ্যতা বাধ্যতামূলক নয় — দক্ষতা পরীক্ষাই মূল শর্ত। তবে নিয়োগকর্তা কাজের জন্য প্রাসঙ্গিক অভিজ্ঞতা চাইতে পারেন।',
-    en: 'No single academic qualification is mandatory — the skills test is the gate. Individual employers may still ask for relevant experience.',
+    bn: 'নির্দিষ্ট শিক্ষাগত যোগ্যতা বাধ্যতামূলক নয়, দক্ষতা পরীক্ষাই মূল শর্ত। তবে নিয়োগকর্তা কাজের জন্য প্রাসঙ্গিক অভিজ্ঞতা চাইতে পারেন।',
+    en: 'No single academic qualification is mandatory, the skills test is the gate. Individual employers may still ask for relevant experience.',
   },
   language: {
     bn: 'সাধারণত জাপানি ভাষার A2 (প্রাথমিক) সমান স্তর, JFT-Basic বা JPT দিয়ে প্রমাণ করতে হয়। কিছু ক্ষেত্রে আরও বেশি ভাষা দরকার হতে পারে।',
@@ -214,7 +214,7 @@ const JAPAN_SSW: WorkRoute = {
       },
     },
     {
-      name: { bn: 'জাপান পররাষ্ট্র মন্ত্রণালয় — ভিসা', en: 'Ministry of Foreign Affairs — visa' },
+      name: { bn: 'জাপান পররাষ্ট্র মন্ত্রণালয়, ভিসা', en: 'Ministry of Foreign Affairs, visa' },
       url: 'https://www.mofa.go.jp/j_info/visit/visa/index.html',
       covers: { bn: 'ভিসার আবেদন ও দূতাবাসের তথ্য।', en: 'Visa applications and embassy information.' },
     },
@@ -243,8 +243,8 @@ const JAPAN_TITP: WorkRoute = {
   kind: 'training-programme',
   status: 'verified',
   name: {
-    bn: 'TITP — কারিগরি ইন্টার্ন প্রশিক্ষণ কর্মসূচি (Technical Intern Training Program)',
-    en: 'TITP — Technical Intern Training Program',
+    bn: 'TITP, কারিগরি ইন্টার্ন প্রশিক্ষণ কর্মসূচি (Technical Intern Training Program)',
+    en: 'TITP, Technical Intern Training Program',
   },
   shortName: { bn: 'TITP', en: 'TITP' },
   summary: {
@@ -252,7 +252,7 @@ const JAPAN_TITP: WorkRoute = {
     en: 'A government training programme for learning skills in Japan, run through a sending organization in your country and a supervising organization in Japan.',
   },
   nature: {
-    bn: 'এটি একটি প্রশিক্ষণ কর্মসূচি — সাধারণ ওয়ার্ক ভিসা নয়। রেসিডেন্স স্ট্যাটাস “Technical Intern Training”, এবং এটি স্থায়ী বসবাসের পথ নয়।',
+    bn: 'এটি একটি প্রশিক্ষণ কর্মসূচি, সাধারণ ওয়ার্ক ভিসা নয়। রেসিডেন্স স্ট্যাটাস “Technical Intern Training”, এবং এটি স্থায়ী বসবাসের পথ নয়।',
     en: 'This is a training programme, not a general work visa. The residence status is “Technical Intern Training”, and it is not a route to permanent residence.',
   },
   eligibility: {
@@ -329,7 +329,7 @@ const JAPAN_TITP: WorkRoute = {
   ],
   sources: [
     {
-      name: { bn: 'OTIT — কারিগরি ইন্টার্ন প্রশিক্ষণ সংস্থা', en: 'OTIT — Organization for Technical Intern Training' },
+      name: { bn: 'OTIT, কারিগরি ইন্টার্ন প্রশিক্ষণ সংস্থা', en: 'OTIT, Organization for Technical Intern Training' },
       url: 'https://www.otit.go.jp/',
       covers: {
         bn: 'কর্মসূচির নিয়ম, তত্ত্বাবধায়ক সংস্থা ও অভিযোগ জানানোর ব্যবস্থা।',
@@ -345,7 +345,7 @@ const JAPAN_TITP: WorkRoute = {
       },
     },
     {
-      name: { bn: 'জাপান পররাষ্ট্র মন্ত্রণালয় — ভিসা', en: 'Ministry of Foreign Affairs — visa' },
+      name: { bn: 'জাপান পররাষ্ট্র মন্ত্রণালয়, ভিসা', en: 'Ministry of Foreign Affairs, visa' },
       url: 'https://www.mofa.go.jp/j_info/visit/visa/index.html',
       covers: { bn: 'ভিসার আবেদন প্রক্রিয়া।', en: 'The visa application process.' },
     },
@@ -356,12 +356,12 @@ const JAPAN_TITP: WorkRoute = {
       en: 'TITP only runs through approved sending organizations. Never pay a large sum to an individual broker or a “job placement” agency.',
     },
     {
-      bn: 'TITP শেষ হলেই স্বয়ংক্রিয়ভাবে ওয়ার্ক ভিসা পাওয়া যায় না — পরবর্তী ধাপ আলাদাভাবে আবেদন করতে হয়।',
+      bn: 'TITP শেষ হলেই স্বয়ংক্রিয়ভাবে ওয়ার্ক ভিসা পাওয়া যায় না, পরবর্তী ধাপ আলাদাভাবে আবেদন করতে হয়।',
       en: 'Finishing TITP does not automatically grant a work visa; any next step is a separate application.',
     },
     {
-      bn: 'প্রশিক্ষণের নামে কৃষি বা নির্মাণের বাইরে অন্য কাজ করানো হলে তা নিয়মবিরোধী — OTIT-এ জানান।',
-      en: 'Being made to do work outside the training plan is a rule violation — report it to OTIT.',
+      bn: 'প্রশিক্ষণের নামে কৃষি বা নির্মাণের বাইরে অন্য কাজ করানো হলে তা নিয়মবিরোধী, OTIT-এ জানান।',
+      en: 'Being made to do work outside the training plan is a rule violation, report it to OTIT.',
     },
   ],
   lastCheckedAt: '2026-11-14',
@@ -377,7 +377,7 @@ const GERMANY_AUSBILDUNG: WorkRoute = {
   country: 'germany',
   kind: 'training-programme',
   status: 'verified',
-  name: { bn: 'Ausbildung — দ্বৈত পেশাগত প্রশিক্ষণ', en: 'Ausbildung — dual vocational training' },
+  name: { bn: 'Ausbildung, দ্বৈত পেশাগত প্রশিক্ষণ', en: 'Ausbildung, dual vocational training' },
   shortName: { bn: 'Ausbildung', en: 'Ausbildung' },
   summary: {
     bn: '২–৩.৫ বছরের দ্বৈত প্রশিক্ষণ: একদিকে কোম্পানিতে বাস্তব কাজ, অন্যদিকে ভোকেশনাল স্কুলে পড়াশোনা। শেষে স্বীকৃত পেশাগত যোগ্যতা পাওয়া যায়।',
@@ -408,8 +408,8 @@ const GERMANY_AUSBILDUNG: WorkRoute = {
     en: 'The training allowance (Ausbildungsvergütung) is set in the contract and rises each year; it varies by sector and region, so there is no single national figure.',
   },
   permit: {
-    bn: 'প্রশিক্ষণ চুক্তির ভিত্তিতে ভোকেশনাল প্রশিক্ষণের রেসিডেন্স পারমিট (§16a)। প্রশিক্ষণ শেষে যোগ্য কাজ খোঁজার জন্য আলাদা পারমিটের আবেদন করা যায় — শর্ত বিদেশি দপ্তর (Ausländerbehörde) থেকে নিশ্চিত করুন।',
-    en: 'A residence permit for vocational training (§16a) based on the training contract. After finishing, a separate permit to look for qualified work may be available — confirm the terms with the local foreigners authority.',
+    bn: 'প্রশিক্ষণ চুক্তির ভিত্তিতে ভোকেশনাল প্রশিক্ষণের রেসিডেন্স পারমিট (§16a)। প্রশিক্ষণ শেষে যোগ্য কাজ খোঁজার জন্য আলাদা পারমিটের আবেদন করা যায়, শর্ত বিদেশি দপ্তর (Ausländerbehörde) থেকে নিশ্চিত করুন।',
+    en: 'A residence permit for vocational training (§16a) based on the training contract. After finishing, a separate permit to look for qualified work may be available, confirm the terms with the local foreigners authority.',
   },
   steps: [
     {
@@ -457,7 +457,7 @@ const GERMANY_AUSBILDUNG: WorkRoute = {
   ],
   sources: [
     {
-      name: { bn: 'Make it in Germany — Ausbildung', en: 'Make it in Germany — Ausbildung' },
+      name: { bn: 'Make it in Germany, Ausbildung', en: 'Make it in Germany, Ausbildung' },
       url: 'https://www.make-it-in-germany.com/en/visa-residence/types/ausbildung',
       covers: { bn: 'প্রশিক্ষণের ভিসার শর্ত ও আবেদন প্রক্রিয়া।', en: 'Visa conditions and the application process for training.' },
     },
@@ -474,7 +474,7 @@ const GERMANY_AUSBILDUNG: WorkRoute = {
   ],
   warnings: [
     {
-      bn: 'Ausbildung একটি প্রশিক্ষণ — পূর্ণ বেতনের চাকরি নয়। “প্রশিক্ষণের সুযোগ কিনে দেওয়া” দাবি করা এজেন্সি সাধারণত প্রতারণা।',
+      bn: 'Ausbildung একটি প্রশিক্ষণ, পূর্ণ বেতনের চাকরি নয়। “প্রশিক্ষণের সুযোগ কিনে দেওয়া” দাবি করা এজেন্সি সাধারণত প্রতারণা।',
       en: 'Ausbildung is training, not a full-salary job. Agencies selling a “guaranteed training place” are usually a scam.',
     },
     {
@@ -491,15 +491,15 @@ const GERMANY_SKILLED_WORKER: WorkRoute = {
   country: 'germany',
   kind: 'work-visa',
   status: 'verified',
-  name: { bn: 'Skilled Worker — দক্ষ কর্মীর ওয়ার্ক ভিসা', en: 'Skilled Worker — work visa for qualified professionals' },
+  name: { bn: 'Skilled Worker, দক্ষ কর্মীর ওয়ার্ক ভিসা', en: 'Skilled Worker, work visa for qualified professionals' },
   shortName: { bn: 'Skilled Worker', en: 'Skilled Worker' },
   summary: {
     bn: 'স্বীকৃত পেশাগত বা একাডেমিক যোগ্যতা ও জার্মানির একটি চাকরির প্রস্তাব থাকলে দক্ষ কর্মী হিসেবে কাজের অনুমতি পাওয়া যায়; উচ্চ বেতনের ক্ষেত্রে EU Blue Card।',
     en: 'With a recognised vocational or academic qualification and a job offer in Germany you can get a work permit as a skilled worker; higher-paid roles can use the EU Blue Card.',
   },
   nature: {
-    bn: 'এটি একটি ওয়ার্ক ভিসা/রেসিডেন্স পারমিট — প্রশিক্ষণ বা স্বেচ্ছাসেবা নয়।',
-    en: 'This is a work visa / residence permit — not training and not volunteer service.',
+    bn: 'এটি একটি ওয়ার্ক ভিসা/রেসিডেন্স পারমিট, প্রশিক্ষণ বা স্বেচ্ছাসেবা নয়।',
+    en: 'This is a work visa / residence permit, not training and not volunteer service.',
   },
   eligibility: {
     bn: 'জার্মানিতে স্বীকৃত যোগ্যতা, নির্দিষ্ট পেশার চাকরির প্রস্তাব, এবং পেশা অনুযায়ী ভাষার প্রমাণ। নিয়ন্ত্রিত পেশায় (যেমন নার্সিং) স্বীকৃতি বাধ্যতামূলক।',
@@ -510,16 +510,16 @@ const GERMANY_SKILLED_WORKER: WorkRoute = {
     en: 'A recognised vocational qualification or a university degree.',
   },
   language: {
-    bn: 'কাজভেদে ভিন্ন — সাধারণত জার্মান B1/B2; কিছু আইটি ও প্রকৌশল পদে ইংরেজি চলতে পারে।',
-    en: 'Varies by job — usually German B1/B2; some IT and engineering roles run in English.',
+    bn: 'কাজভেদে ভিন্ন, সাধারণত জার্মান B1/B2; কিছু আইটি ও প্রকৌশল পদে ইংরেজি চলতে পারে।',
+    en: 'Varies by job, usually German B1/B2; some IT and engineering roles run in English.',
   },
   age: {
     bn: 'ওয়ার্ক ভিসার জন্য নির্দিষ্ট বয়সসীমা নেই।',
     en: 'There is no fixed age limit for the work visa.',
   },
   salary: {
-    bn: 'বেতন নিয়োগকর্তা ঠিক করেন; Blue Card-এর জন্য বছরে একটি সর্বনিম্ন বেতনসীমা থাকে যা প্রতি বছর বদলায় — সর্বশেষ সংখ্যা সরকারি পোর্টালে দেখুন।',
-    en: 'The employer sets the salary; the Blue Card requires an annual minimum threshold that changes every year — check the current figure on the official portal.',
+    bn: 'বেতন নিয়োগকর্তা ঠিক করেন; Blue Card-এর জন্য বছরে একটি সর্বনিম্ন বেতনসীমা থাকে যা প্রতি বছর বদলায়, সর্বশেষ সংখ্যা সরকারি পোর্টালে দেখুন।',
+    en: 'The employer sets the salary; the Blue Card requires an annual minimum threshold that changes every year, check the current figure on the official portal.',
   },
   permit: {
     bn: 'চাকরির চুক্তি ও স্বীকৃতির ভিত্তিতে §18a/§18b রেসিডেন্স পারমিট, অথবা Blue Card। মেয়াদ ও নবায়ন চুক্তি ও পারমিটের ধরনের উপর নির্ভর করে।',
@@ -571,12 +571,12 @@ const GERMANY_SKILLED_WORKER: WorkRoute = {
   ],
   sources: [
     {
-      name: { bn: 'Make it in Germany — Skilled Worker', en: 'Make it in Germany — Skilled Worker' },
+      name: { bn: 'Make it in Germany, Skilled Worker', en: 'Make it in Germany, Skilled Worker' },
       url: 'https://www.make-it-in-germany.com/en/visa-residence/types/skilled-worker',
       covers: { bn: 'ওয়ার্ক ভিসার শর্ত ও আবেদন।', en: 'Work visa conditions and the application.' },
     },
     {
-      name: { bn: 'Make it in Germany — EU Blue Card', en: 'Make it in Germany — EU Blue Card' },
+      name: { bn: 'Make it in Germany, EU Blue Card', en: 'Make it in Germany, EU Blue Card' },
       url: 'https://www.make-it-in-germany.com/en/visa-residence/types/blue-card',
       covers: { bn: 'Blue Card-এর বর্তমান বেতনসীমা ও শর্ত।', en: 'The current Blue Card salary threshold and conditions.' },
     },
@@ -588,8 +588,8 @@ const GERMANY_SKILLED_WORKER: WorkRoute = {
   ],
   warnings: [
     {
-      bn: 'কোনো এজেন্সি “স্বীকৃতি গ্যারান্টি” দিতে পারে না — স্বীকৃতি সংশ্লিষ্ট কর্তৃপক্ষই দেয়।',
-      en: 'No agency can guarantee recognition — only the competent authority decides.',
+      bn: 'কোনো এজেন্সি “স্বীকৃতি গ্যারান্টি” দিতে পারে না, স্বীকৃতি সংশ্লিষ্ট কর্তৃপক্ষই দেয়।',
+      en: 'No agency can guarantee recognition, only the competent authority decides.',
     },
     {
       bn: 'Blue Card-এর বেতনসীমা প্রতি বছর বদলায়; পুরোনো ব্লগের সংখ্যা বিশ্বাস করবেন না।',
@@ -605,15 +605,15 @@ const GERMANY_FSJ: WorkRoute = {
   country: 'germany',
   kind: 'volunteer-service',
   status: 'verified',
-  name: { bn: 'FSJ — স্বেচ্ছাসেবী সামাজিক বছর (Freiwilliges Soziales Jahr)', en: 'FSJ — Voluntary Social Year (Freiwilliges Soziales Jahr)' },
+  name: { bn: 'FSJ, স্বেচ্ছাসেবী সামাজিক বছর (Freiwilliges Soziales Jahr)', en: 'FSJ, Voluntary Social Year (Freiwilliges Soziales Jahr)' },
   shortName: { bn: 'FSJ', en: 'FSJ' },
   summary: {
-    bn: 'তরুণদের জন্য সাধারণত ১২ মাসের (৬–১৮ মাসও সম্ভব) স্বেচ্ছাসেবী সামাজিক সেবা — বৃদ্ধাশ্রম, হাসপাতাল, কিন্ডারগার্টেন বা প্রতিবন্ধী সহায়তা কেন্দ্রে।',
+    bn: 'তরুণদের জন্য সাধারণত ১২ মাসের (৬–১৮ মাসও সম্ভব) স্বেচ্ছাসেবী সামাজিক সেবা, বৃদ্ধাশ্রম, হাসপাতাল, কিন্ডারগার্টেন বা প্রতিবন্ধী সহায়তা কেন্দ্রে।',
     en: 'A voluntary social service year for young people, usually 12 months (6–18 possible), in care homes, hospitals, kindergartens or disability support.',
   },
   nature: {
-    bn: 'এটি স্বেচ্ছাসেবা (ভলান্টিয়ার সার্ভিস) — চাকরি বা সাধারণ ওয়ার্ক ভিসা নয়। ভিসা হয় স্বেচ্ছাসেবা কর্মসূচির জন্য, এবং এটি দক্ষ কর্মীর ভিসার বিকল্প নয়।',
-    en: 'This is volunteer service — not a job and not a standard work visa. The visa is issued for the voluntary service, and it is not a substitute for a skilled worker visa.',
+    bn: 'এটি স্বেচ্ছাসেবা (ভলান্টিয়ার সার্ভিস), চাকরি বা সাধারণ ওয়ার্ক ভিসা নয়। ভিসা হয় স্বেচ্ছাসেবা কর্মসূচির জন্য, এবং এটি দক্ষ কর্মীর ভিসার বিকল্প নয়।',
+    en: 'This is volunteer service, not a job and not a standard work visa. The visa is issued for the voluntary service, and it is not a substitute for a skilled worker visa.',
   },
   eligibility: {
     bn: 'সাধারণত ১৬–২৬ বছর (কিছু প্রদানকারী ২৭ পর্যন্ত), স্কুল শেষ, এবং জার্মান ভাষায় যোগাযোগের সামর্থ্য। নির্দিষ্ট বয়সসীমা প্রদানকারী সংস্থাই ঠিক করে।',
@@ -632,8 +632,8 @@ const GERMANY_FSJ: WorkRoute = {
     en: 'Usually 16 to 26; it varies by provider.',
   },
   salary: {
-    bn: 'বেতন নয় — মাসিক পকেট মানি, থাকা-খাওয়া ও যাতায়াতের ব্যবস্থা বা ভাতা পাওয়া যায়।',
-    en: 'Not a salary — you receive monthly pocket money plus accommodation, meals and transport or allowances.',
+    bn: 'বেতন নয়, মাসিক পকেট মানি, থাকা-খাওয়া ও যাতায়াতের ব্যবস্থা বা ভাতা পাওয়া যায়।',
+    en: 'Not a salary, you receive monthly pocket money plus accommodation, meals and transport or allowances.',
   },
   permit: {
     bn: 'স্বেচ্ছাসেবা কর্মসূচির জন্য রেসিডেন্স পারমিট; আবাসন ও চুক্তি প্রদানকারী সংস্থা দেয়। শর্ত জার্মান দূতাবাস/দূতাবাসের সাইটে দেখুন।',
@@ -673,26 +673,26 @@ const GERMANY_FSJ: WorkRoute = {
     {
       id: 'hospital',
       name: { bn: 'হাসপাতাল সহায়তা', en: 'Hospital support' },
-      note: { bn: 'ওয়ার্ডে সহায়ক কাজ — চিকিৎসা সেবা নয়।', en: 'Ward support work — not medical treatment.' },
+      note: { bn: 'ওয়ার্ডে সহায়ক কাজ, চিকিৎসা সেবা নয়।', en: 'Ward support work, not medical treatment.' },
       sectorIds: ['healthcare'],
     },
   ],
   sources: [
     {
-      name: { bn: 'Bundesfreiwilligendienst — স্বেচ্ছাসেবা বিভাগ', en: 'Federal volunteer services (BMFSFJ)' },
+      name: { bn: 'Bundesfreiwilligendienst, স্বেচ্ছাসেবা বিভাগ', en: 'Federal volunteer services (BMFSFJ)' },
       url: 'https://www.bmbfsfj.bund.de/',
       covers: { bn: 'FSJ/BFD-এর জাতীয় নিয়ম ও আইনি ভিত্তি।', en: 'The national rules and legal basis for FSJ/BFD.' },
     },
     {
-      name: { bn: 'Make it in Germany — ভাষা ও প্রস্তুতি', en: 'Make it in Germany — language and preparation' },
+      name: { bn: 'Make it in Germany, ভাষা ও প্রস্তুতি', en: 'Make it in Germany, language and preparation' },
       url: 'https://www.make-it-in-germany.com/en/living-in-germany/learn-german',
       covers: { bn: 'জার্মান ভাষার প্রয়োজনীয়তা ও শেখার উপায়।', en: 'German language requirements and how to learn.' },
     },
   ],
   warnings: [
     {
-      bn: 'FSJ একটি স্বেচ্ছাসেবা কর্মসূচি — এটি দিয়ে দক্ষ কর্মীর ভিসা বা স্থায়ী বসবাসের দাবি করা যায় না।',
-      en: 'FSJ is a volunteer programme — it does not lead to a skilled worker visa or permanent residence by itself.',
+      bn: 'FSJ একটি স্বেচ্ছাসেবা কর্মসূচি, এটি দিয়ে দক্ষ কর্মীর ভিসা বা স্থায়ী বসবাসের দাবি করা যায় না।',
+      en: 'FSJ is a volunteer programme, it does not lead to a skilled worker visa or permanent residence by itself.',
     },
     {
       bn: 'FSJ প্লেসমেন্টের জন্য কোনো বড় ফি দেবেন না; প্রদানকারী সংস্থা সরাসরি আবেদন নেয়।',
@@ -708,15 +708,15 @@ const GERMANY_BFD: WorkRoute = {
   country: 'germany',
   kind: 'volunteer-service',
   status: 'verified',
-  name: { bn: 'BFD — ফেডারেল স্বেচ্ছাসেবী সেবা (Bundesfreiwilligendienst)', en: 'BFD — Federal Volunteer Service (Bundesfreiwilligendienst)' },
+  name: { bn: 'BFD, ফেডারেল স্বেচ্ছাসেবী সেবা (Bundesfreiwilligendienst)', en: 'BFD, Federal Volunteer Service (Bundesfreiwilligendienst)' },
   shortName: { bn: 'BFD', en: 'BFD' },
   summary: {
     bn: '১৬ বছর থেকে সব বয়সের জন্য উন্মুক্ত ফেডারেল স্বেচ্ছাসেবা, সাধারণত ১২ মাস (৬–২৪ মাস), সামাজিক, পরিবেশ, সংস্কৃতি বা ক্রীড়া সংস্থায়।',
     en: 'A federal volunteer service open from age 16 with no upper limit, usually 12 months (6–24), in social, environmental, cultural or sports organisations.',
   },
   nature: {
-    bn: 'এটি স্বেচ্ছাসেবা (ভলান্টিয়ার সার্ভিস) — চাকরি নয় এবং সাধারণ ওয়ার্ক ভিসা নয়।',
-    en: 'This is volunteer service — not a job and not a standard work visa.',
+    bn: 'এটি স্বেচ্ছাসেবা (ভলান্টিয়ার সার্ভিস), চাকরি নয় এবং সাধারণ ওয়ার্ক ভিসা নয়।',
+    en: 'This is volunteer service, not a job and not a standard work visa.',
   },
   eligibility: {
     bn: 'কমপক্ষে ১৬ বছর, কোনো সর্বোচ্চ বয়সসীমা নেই, এবং জার্মান ভাষায় যোগাযোগের সামর্থ্য।',
@@ -735,8 +735,8 @@ const GERMANY_BFD: WorkRoute = {
     en: '16 or over; there is no upper limit.',
   },
   salary: {
-    bn: 'বেতন নয় — পকেট মানি, থাকা-খাওয়া ও যাতায়াতের ভাতা।',
-    en: 'Not a salary — pocket money plus accommodation, meals and transport allowances.',
+    bn: 'বেতন নয়, পকেট মানি, থাকা-খাওয়া ও যাতায়াতের ভাতা।',
+    en: 'Not a salary, pocket money plus accommodation, meals and transport allowances.',
   },
   permit: {
     bn: 'স্বেচ্ছাসেবার জন্য রেসিডেন্স পারমিট; চুক্তি ও আবাসন প্রদানকারী প্রতিষ্ঠান (Einsatzstelle) দেয়।',
@@ -777,20 +777,20 @@ const GERMANY_BFD: WorkRoute = {
   ],
   sources: [
     {
-      name: { bn: 'Bundesfreiwilligendienst — অফিসিয়াল সাইট', en: 'Bundesfreiwilligendienst — official site' },
+      name: { bn: 'Bundesfreiwilligendienst, অফিসিয়াল সাইট', en: 'Bundesfreiwilligendienst, official site' },
       url: 'https://www.bundesfreiwilligendienst.de/',
       covers: { bn: 'BFD-এর শর্ত, হোস্ট প্রতিষ্ঠান ও আবেদন।', en: 'BFD conditions, host organisations and applications.' },
     },
     {
-      name: { bn: 'Bundesfreiwilligendienst — স্বেচ্ছাসেবা বিভাগ', en: 'Federal volunteer services (BMFSFJ)' },
+      name: { bn: 'Bundesfreiwilligendienst, স্বেচ্ছাসেবা বিভাগ', en: 'Federal volunteer services (BMFSFJ)' },
       url: 'https://www.bmbfsfj.bund.de/',
       covers: { bn: 'জাতীয় নিয়ম ও আইনি ভিত্তি।', en: 'National rules and the legal basis.' },
     },
   ],
   warnings: [
     {
-      bn: 'BFD কোনো চাকরি নয় — এটি দিয়ে কাজের অভিজ্ঞতা হয়, কিন্তু ওয়ার্ক ভিসা পাওয়া যায় না।',
-      en: 'BFD is not a job — it gives experience, but it does not grant a work visa.',
+      bn: 'BFD কোনো চাকরি নয়, এটি দিয়ে কাজের অভিজ্ঞতা হয়, কিন্তু ওয়ার্ক ভিসা পাওয়া যায় না।',
+      en: 'BFD is not a job, it gives experience, but it does not grant a work visa.',
     },
     {
       bn: 'হোস্ট প্রতিষ্ঠানের নাম ও ঠিকানা নিজে যাচাই করুন।',
@@ -810,7 +810,7 @@ const SOUTH_KOREA_EPS: WorkRoute = {
   country: 'south-korea',
   kind: 'work-visa',
   status: 'verified',
-  name: { bn: 'EPS — Employment Permit System (E-9 ভিসা)', en: 'EPS — Employment Permit System (E-9 visa)' },
+  name: { bn: 'EPS, Employment Permit System (E-9 ভিসা)', en: 'EPS, Employment Permit System (E-9 visa)' },
   shortName: { bn: 'EPS', en: 'EPS' },
   summary: {
     bn: 'সরকার-থেকে-সরকার কর্মসূচি: কোরিয়ান ভাষার পরীক্ষা (EPS-TOPIK) পাশ করে প্রোফাইল জমা দিলে সরকার নিয়োগকর্তার সঙ্গে মিলিয়ে দেয়। বাংলাদেশ এই কর্মসূচিতে অংশগ্রহণ করে।',
@@ -818,7 +818,7 @@ const SOUTH_KOREA_EPS: WorkRoute = {
   },
   nature: {
     bn: 'এটি একটি ওয়ার্ক ভিসা (E-9, অ-পেশাদার কর্মসংস্থান), প্রশিক্ষণ বা স্বেচ্ছাসেবা নয়।',
-    en: 'This is a work visa (E-9, non-professional employment) — not training and not volunteer service.',
+    en: 'This is a work visa (E-9, non-professional employment), not training and not volunteer service.',
   },
   eligibility: {
     bn: 'সাধারণত আবেদনের সময় ১৮–৩৯ বছর, EPS-TOPIK পাশ, স্বাস্থ্য পরীক্ষা ও অপরাধমুক্ত সনদ; আবেদন BOESL/HRD Korea-এর নির্ধারিত প্রক্রিয়ায়।',
@@ -829,8 +829,8 @@ const SOUTH_KOREA_EPS: WorkRoute = {
     en: 'No specific academic qualification is mandatory; basic literacy and participation in training are required.',
   },
   language: {
-    bn: 'কোরিয়ান ভাষা — EPS-TOPIK পরীক্ষা পাশ করতে হয়।',
-    en: 'Korean — you must pass the EPS-TOPIK test.',
+    bn: 'কোরিয়ান ভাষা, EPS-TOPIK পরীক্ষা পাশ করতে হয়।',
+    en: 'Korean, you must pass the EPS-TOPIK test.',
   },
   age: {
     bn: 'সাধারণত ১৮–৩৯ বছর; সর্বশেষ সরকারি বিজ্ঞপ্তিতে সংখ্যাটি যাচাই করুন।',
@@ -888,12 +888,12 @@ const SOUTH_KOREA_EPS: WorkRoute = {
     {
       id: 'fishing',
       name: { bn: 'মাছ ধরার কাজ', en: 'Fishing' },
-      note: { bn: 'জাহাজে মাছ ধরার কাজ — শারীরিক পরিশ্রম বেশি।', en: 'Work on fishing vessels — physically demanding.' },
+      note: { bn: 'জাহাজে মাছ ধরার কাজ, শারীরিক পরিশ্রম বেশি।', en: 'Work on fishing vessels, physically demanding.' },
     },
   ],
   sources: [
     {
-      name: { bn: 'EPS — অফিসিয়াল সাইট (ইংরেজি)', en: 'EPS — official site (English)' },
+      name: { bn: 'EPS, অফিসিয়াল সাইট (ইংরেজি)', en: 'EPS, official site (English)' },
       url: 'https://www.eps.go.kr/eo/main.eo',
       covers: { bn: 'কর্মসূচির নিয়ম, পরীক্ষা ও আবেদন।', en: 'Programme rules, the test and applications.' },
     },
@@ -903,15 +903,15 @@ const SOUTH_KOREA_EPS: WorkRoute = {
       covers: { bn: 'EPS-TOPIK ও প্রশিক্ষণ।', en: 'EPS-TOPIK and training.' },
     },
     {
-      name: { bn: 'EPS — কর্মীর তথ্য', en: 'EPS — worker information' },
+      name: { bn: 'EPS, কর্মীর তথ্য', en: 'EPS, worker information' },
       url: 'https://www.eps.go.kr/eo/eps/worker/workerInfo.eo',
       covers: { bn: 'কর্মীর অধিকার ও চুক্তির নিয়ম।', en: 'Worker rights and contract rules.' },
     },
   ],
   warnings: [
     {
-      bn: 'EPS-এ কোনো দালাল নেই — সরকারি তালিকা ও পরীক্ষাই একমাত্র পথ। “গ্যারান্টি চাকরি” বলে টাকা নেওয়া প্রতারণা।',
-      en: 'There are no brokers in EPS — the official roster and test are the only route. “Guaranteed job” payments are fraud.',
+      bn: 'EPS-এ কোনো দালাল নেই, সরকারি তালিকা ও পরীক্ষাই একমাত্র পথ। “গ্যারান্টি চাকরি” বলে টাকা নেওয়া প্রতারণা।',
+      en: 'There are no brokers in EPS, the official roster and test are the only route. “Guaranteed job” payments are fraud.',
     },
     {
       bn: 'নিয়োগকর্তা পরিবর্তন ও পুনর্নিবেশনের নিয়ম সরকারি; মুখে বলা কথায় বিশ্বাস করবেন না।',
@@ -932,8 +932,8 @@ const CANADA_TFWP: WorkRoute = {
   kind: 'employer-sponsored',
   status: 'verified',
   name: {
-    bn: 'TFWP — অস্থায়ী বিদেশি কর্মী কর্মসূচি (LMIA-ভিত্তিক ওয়ার্ক পারমিট)',
-    en: 'TFWP — Temporary Foreign Worker Program (LMIA-based work permit)',
+    bn: 'TFWP, অস্থায়ী বিদেশি কর্মী কর্মসূচি (LMIA-ভিত্তিক ওয়ার্ক পারমিট)',
+    en: 'TFWP, Temporary Foreign Worker Program (LMIA-based work permit)',
   },
   shortName: { bn: 'TFWP', en: 'TFWP' },
   summary: {
@@ -941,16 +941,16 @@ const CANADA_TFWP: WorkRoute = {
     en: 'An employer-specific work permit: the Canadian employer obtains an LMIA or an LMIA-exempt offer, and the worker applies to IRCC.',
   },
   nature: {
-    bn: 'এটি একটি অস্থায়ী, নিয়োগকর্তা-নির্দিষ্ট ওয়ার্ক পারমিট — স্থায়ী বসবাস (PR) নয়। নিয়োগকর্তা বদলাতে নতুন অনুমতি লাগতে পারে।',
-    en: 'This is a temporary, employer-specific work permit — not permanent residence. Changing employer can require a new permit.',
+    bn: 'এটি একটি অস্থায়ী, নিয়োগকর্তা-নির্দিষ্ট ওয়ার্ক পারমিট, স্থায়ী বসবাস (PR) নয়। নিয়োগকর্তা বদলাতে নতুন অনুমতি লাগতে পারে।',
+    en: 'This is a temporary, employer-specific work permit, not permanent residence. Changing employer can require a new permit.',
   },
   eligibility: {
     bn: 'কানাডার নিয়োগকর্তার চাকরির প্রস্তাব, নিয়োগকর্তার LMIA বা LMIA-মুক্ত প্রস্তাব, চাকরির শর্ত পূরণ এবং কানাডায় প্রবেশের যোগ্যতা।',
     en: 'A job offer from a Canadian employer, the employer’s LMIA or an LMIA-exempt offer, meeting the job’s requirements, and admissibility to Canada.',
   },
   education: {
-    bn: 'চাকরি অনুযায়ী ভিন্ন — Job Bank বিজ্ঞপ্তিতেই শিক্ষাগত শর্ত লেখা থাকে।',
-    en: 'Varies by job — the Job Bank posting states the education requirement.',
+    bn: 'চাকরি অনুযায়ী ভিন্ন, Job Bank বিজ্ঞপ্তিতেই শিক্ষাগত শর্ত লেখা থাকে।',
+    en: 'Varies by job, the Job Bank posting states the education requirement.',
   },
   language: {
     bn: 'ইংরেজি বা ফরাসি; কিছু পদে ভাষা পরীক্ষার স্কোর চাওয়া হয়।',
@@ -1014,12 +1014,12 @@ const CANADA_TFWP: WorkRoute = {
   ],
   sources: [
     {
-      name: { bn: 'IRCC — কানাডায় কাজ', en: 'IRCC — Work in Canada' },
+      name: { bn: 'IRCC, কানাডায় কাজ', en: 'IRCC, Work in Canada' },
       url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html',
       covers: { bn: 'ওয়ার্ক পারমিটের ধরন ও আবেদন।', en: 'Work permit types and applications.' },
     },
     {
-      name: { bn: 'ESDC — অস্থায়ী বিদেশি কর্মী', en: 'ESDC — Temporary foreign workers' },
+      name: { bn: 'ESDC, অস্থায়ী বিদেশি কর্মী', en: 'ESDC, Temporary foreign workers' },
       url: 'https://www.canada.ca/en/employment-social-development/services/foreign-workers.html',
       covers: { bn: 'LMIA ও নিয়োগকর্তার দায়িত্ব।', en: 'LMIA and employer obligations.' },
     },
@@ -1031,8 +1031,8 @@ const CANADA_TFWP: WorkRoute = {
   ],
   warnings: [
     {
-      bn: 'LMIA-এর খরচ নিয়োগকর্তা বহন করেন — চাকরির জন্য কোনো রিক্রুটারকে টাকা দেবেন না।',
-      en: 'The employer pays for the LMIA — never pay a recruiter for a job.',
+      bn: 'LMIA-এর খরচ নিয়োগকর্তা বহন করেন, চাকরির জন্য কোনো রিক্রুটারকে টাকা দেবেন না।',
+      en: 'The employer pays for the LMIA, never pay a recruiter for a job.',
     },
     {
       bn: 'বিজ্ঞপ্তিতে “কানাডার বাইরের প্রার্থীরা আবেদন করতে পারবেন” স্পষ্ট না থাকলে ধরে নেবেন না।',
@@ -1059,7 +1059,7 @@ const UK_SKILLED_WORKER: WorkRoute = {
   name: { bn: 'Skilled Worker ভিসা (যুক্তরাজ্য)', en: 'Skilled Worker visa (United Kingdom)' },
   shortName: { bn: 'Skilled Worker', en: 'Skilled Worker' },
   summary: {
-    bn: 'অনুমোদিত স্পনসর নিয়োগকর্তার চাকরির প্রস্তাব, Certificate of Sponsorship, ইংরেজি B1 এবং নির্ধারিত বেতনসীমা — এই শর্তে যুক্তরাজ্যে কাজের ভিসা।',
+    bn: 'অনুমোদিত স্পনসর নিয়োগকর্তার চাকরির প্রস্তাব, Certificate of Sponsorship, ইংরেজি B1 এবং নির্ধারিত বেতনসীমা, এই শর্তে যুক্তরাজ্যে কাজের ভিসা।',
     en: 'A work visa for the UK with a job offer from a licensed sponsor, a Certificate of Sponsorship, English at B1 and the required salary threshold.',
   },
   nature: {
@@ -1075,7 +1075,7 @@ const UK_SKILLED_WORKER: WorkRoute = {
     en: 'Varies by occupation; many roles need a degree or equivalent experience.',
   },
   language: {
-    bn: 'ইংরেজি B1 (পড়া, লেখা, শোনা ও বলা) — অনুমোদিত পরীক্ষা বা যোগ্যতা দিয়ে প্রমাণ।',
+    bn: 'ইংরেজি B1 (পড়া, লেখা, শোনা ও বলা), অনুমোদিত পরীক্ষা বা যোগ্যতা দিয়ে প্রমাণ।',
     en: 'English B1 (reading, writing, speaking and listening), shown with an approved test or qualification.',
   },
   age: {
@@ -1083,8 +1083,8 @@ const UK_SKILLED_WORKER: WorkRoute = {
     en: 'At least 18 at the time of application.',
   },
   salary: {
-    bn: 'সাধারণ বেতনসীমা বা পেশার going rate — যেটি বেশি, সেটি পূরণ করতে হয়; সংখ্যা প্রতি বছর বদলায়, gov.uk-এ দেখুন।',
-    en: 'The general threshold or the occupation’s going rate, whichever is higher; the figures change yearly — check gov.uk.',
+    bn: 'সাধারণ বেতনসীমা বা পেশার going rate, যেটি বেশি, সেটি পূরণ করতে হয়; সংখ্যা প্রতি বছর বদলায়, gov.uk-এ দেখুন।',
+    en: 'The general threshold or the occupation’s going rate, whichever is higher; the figures change yearly, check gov.uk.',
   },
   permit: {
     bn: 'Certificate of Sponsorship-এর ভিত্তিতে ভিসা, সাধারণত সর্বোচ্চ ৫ বছর পর্যন্ত; নির্দিষ্ট শর্তে স্থায়ী বসবাসের (settlement) পথ আছে।',
@@ -1136,20 +1136,20 @@ const UK_SKILLED_WORKER: WorkRoute = {
   ],
   sources: [
     {
-      name: { bn: 'GOV.UK — Skilled Worker visa', en: 'GOV.UK — Skilled Worker visa' },
+      name: { bn: 'GOV.UK, Skilled Worker visa', en: 'GOV.UK, Skilled Worker visa' },
       url: 'https://www.gov.uk/skilled-worker-visa',
       covers: { bn: 'শর্ত, বেতনসীমা, ফি ও আবেদন।', en: 'Conditions, salary threshold, fees and the application.' },
     },
     {
-      name: { bn: 'GOV.UK — চাকরির শর্ত', en: 'GOV.UK — your job' },
+      name: { bn: 'GOV.UK, চাকরির শর্ত', en: 'GOV.UK, your job' },
       url: 'https://www.gov.uk/skilled-worker-visa/your-job',
       covers: { bn: 'যোগ্য পেশা ও স্পনসরের শর্ত।', en: 'Eligible occupations and sponsor requirements.' },
     },
   ],
   warnings: [
     {
-      bn: 'স্পনসরশিপ মানে চাকরি নিশ্চিত নয় — ভিসা ও চাকরি দুটোই আলাদা সিদ্ধান্ত।',
-      en: 'Sponsorship is not a guarantee — the visa and the job are separate decisions.',
+      bn: 'স্পনসরশিপ মানে চাকরি নিশ্চিত নয়, ভিসা ও চাকরি দুটোই আলাদা সিদ্ধান্ত।',
+      en: 'Sponsorship is not a guarantee, the visa and the job are separate decisions.',
     },
     {
       bn: 'Certificate of Sponsorship-এর জন্য কাউকে টাকা দেবেন না; নিয়োগকর্তা আইনত ফি নিতে পারেন না।',

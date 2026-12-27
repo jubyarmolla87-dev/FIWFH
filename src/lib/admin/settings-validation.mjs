@@ -2,7 +2,7 @@
  * Site settings editable from /admin/: the homepage announcement (EN+BN)
  * and the four community invite URLs. The invite rules here mirror
  * `isAllowedCommunityUrl()` in `src/data/community.ts` exactly (same hosts,
- * same invite-shaped paths) — `tests/admin.test.mjs` runs both against the
+ * same invite-shaped paths), `tests/admin.test.mjs` runs both against the
  * same cases so they cannot drift apart. Plain ESM, shared by the browser
  * form, the Vercel function and the tests.
  */

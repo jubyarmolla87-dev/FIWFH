@@ -28,7 +28,7 @@ export const SITE = {
   taglineEn: 'Finding overseas work is now simple and completely free.',
 
   descriptionBn:
-    'বাংলাদেশিদের জন্য যাচাই করা বিদেশের চাকরি — বেতন, যোগ্যতা, আবেদনের শেষ তারিখ ও মূল সোর্স এক জায়গায়। সম্পূর্ণ ফ্রি, আমরা agency না।',
+    'বাংলাদেশিদের জন্য যাচাই করা বিদেশের চাকরি, বেতন, যোগ্যতা, আবেদনের শেষ তারিখ ও মূল সোর্স এক জায়গায়। সম্পূর্ণ ফ্রি, আমরা agency না।',
   descriptionEn:
     'Find overseas job details, salaries, requirements, application procedures and verification evidence in one place.',
 

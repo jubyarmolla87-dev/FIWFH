@@ -107,7 +107,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
         name="q"
         type="search"
         form="job-filters"
-        placeholder={L('কাজ/দেশ লিখুন — বাংলা, English বা Banglish (driver, Malaysia)', 'Search jobs or countries — Bangla, English or Banglish (driver, Malaysia)')}
+        placeholder={L('কাজ/দেশ লিখুন, বাংলা, English বা Banglish (driver, Malaysia)', 'Search jobs or countries, Bangla, English or Banglish (driver, Malaysia)')}
         data-core-ph="common.searchPlaceholder"
         autocomplete="off"
       />
@@ -679,7 +679,7 @@ const heroTitle = L('বিদেশের চাকরি', 'Jobs abroad');
     // Restore state from the URL (repeated keys = several pills on).
     // The search box (#f-q) sits OUTSIDE the <form> element and is only
     // linked to it with form="job-filters", so form.querySelector('[name=q]')
-    // never found it — a shared ?q=driver link opened unfiltered. Look the
+    // never found it, a shared ?q=driver link opened unfiltered. Look the
     // search box up by id (and accept ?search= as an alias), and fall back
     // to a document-wide lookup for any other externally-linked control.
     const params = new URLSearchParams(location.search);

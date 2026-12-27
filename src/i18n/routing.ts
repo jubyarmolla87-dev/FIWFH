@@ -6,9 +6,9 @@ import type { Lang } from '../data/site';
  * Bengali is the default (Batch 43, 2026-12-15, owner decision): a visitor
  * with no stored preference who opens any English URL is taken to its
  * Bengali twin under `/bn/`. English URLs stay live at the root prefix
- * (`/jobs/` is the English jobs page) for readers who chose English — that
+ * (`/jobs/` is the English jobs page) for readers who chose English, that
  * choice is remembered in localStorage (`fiwfh_lang`) and honoured on every
- * page. There is no third "bilingual" mode — v1.9.0 retired it so that no
+ * page. There is no third "bilingual" mode, v1.9.0 retired it so that no
  * page can render two interface languages at once.
  */
 export const LANGS: Lang[] = ['en', 'bn'];
@@ -17,7 +17,7 @@ export const DEFAULT_LANG: Lang = 'bn';
 
 /**
  * Where (if anywhere) a page load should redirect for language preference.
- * Pure mirror of the inline head script in MainLayout — keep both in sync
+ * Pure mirror of the inline head script in MainLayout, keep both in sync
  * (tests/language-default.test.mjs pins the script markers).
  * `preferred` is the stored choice ('en' | 'bn' | null); unset means the
  * Bengali default. Returns the redirect target path or null to stay.
@@ -25,7 +25,7 @@ export const DEFAULT_LANG: Lang = 'bn';
 export function defaultLanguageRedirect(pathname: string, preferred: string | null): string | null {
   if (/\/404\/?$/.test(pathname)) return null;
   const onBn = pathname === '/bn' || pathname.startsWith('/bn/');
-  // Owner correction: an explicit /bn/ URL always opens Bengali — a stored
+  // Owner correction: an explicit /bn/ URL always opens Bengali, a stored
   // English preference never bounces a /bn/ link back to English. The
   // stored choice only decides where plain (non-/bn/) URLs land.
   if (onBn) return null;

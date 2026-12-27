@@ -12,7 +12,7 @@
 
 ## What you must do
 
-**Keep copies.** Two copies of every document — one in your own bag, one with your family.
+**Keep copies.** Two copies of every document, one in your own bag, one with your family.
 
 **Digital copies.** Photograph them onto your phone, but never share a photo of your passport with anyone.
 

@@ -26,7 +26,7 @@ export interface Occupation {
   localTitles?: { countryId: string; titles: string[]; evidence: EvidenceSet }[];
   sectorAssociations: SectorAssociation[];
   related: RelatedOccupation[];
-  /** Global identity evidence — deliberately separate from country-level facts. */
+  /** Global identity evidence, deliberately separate from country-level facts. */
   identity: EvidenceSet;
   overview?: { value: BilingualText; evidence: EvidenceSet };
   schemaVersion: 1;

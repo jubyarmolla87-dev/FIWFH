@@ -35,7 +35,7 @@ if (document.getElementById('auth-config')) {
       delete banner.dataset.authDiagnostic;
       return;
     }
-    // Stable allow-listed code only — never a message, token or account value.
+    // Stable allow-listed code only, never a message, token or account value.
     banner.dataset.authError = code;
     banner.textContent = strings[code] ?? strings.unknown ?? 'Sign-in could not be completed.';
     if (diagnostic) {
@@ -54,7 +54,7 @@ if (document.getElementById('auth-config')) {
     // getRedirectResult() is single-consumption: retrying after a success (or
     // after a real error) reads null and would replace the truth with a false
     // "result not found" banner. Retry only when the first read was genuinely
-    // empty — no user and no error.
+    // empty, no user and no error.
     if (outcome.user || outcome.error || redirectResultSettled()) return;
     // The redirect result can arrive slightly after page load, or the page can
     // be restored from bfcache. Retry within a bounded window before reporting

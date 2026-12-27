@@ -24,10 +24,10 @@ export const STATIC_PAGES: StaticPage[] = [
     descriptionEn: 'What FIWFH is, why it exists and the principles we follow.',
     updatedAt: '2026-12-19',
     bodyBn: `
-<p><strong>FIWFH</strong> (Free International Work Finding Helper, বাংলায় “ফিউফ”) একটি ফ্রি তথ্যপ্ল্যাটফর্ম। এর একমাত্র কাজ — বিদেশে কাজ করতে ইচ্ছুক বাংলাদেশিদের জন্য বিভিন্ন দেশের চাকরির তথ্য এক জায়গায়, বাংলায়, গুছিয়ে দেওয়া।</p>
+<p><strong>FIWFH</strong> (Free International Work Finding Helper, বাংলায় “ফিউফ”) একটি ফ্রি তথ্যপ্ল্যাটফর্ম। এর একমাত্র কাজ, বিদেশে কাজ করতে ইচ্ছুক বাংলাদেশিদের জন্য বিভিন্ন দেশের চাকরির তথ্য এক জায়গায়, বাংলায়, গুছিয়ে দেওয়া।</p>
 
 <h2>পরিচালনায়</h2>
-<p>FIWFH পরিচালনা করেন <strong>আব্দুল্লাহ</strong>। এটি একটি সম্পূর্ণ ফ্রি সেবা — আমরা কোনো এজেন্সি নই, চাকরি বা ভিসার জন্য কারো কাছ থেকে টাকা নিই না এবং কোনো নিশ্চয়তাও দিই না।</p>
+<p>FIWFH পরিচালনা করেন <strong>আব্দুল্লাহ</strong>। এটি একটি সম্পূর্ণ ফ্রি সেবা, আমরা কোনো এজেন্সি নই, চাকরি বা ভিসার জন্য কারো কাছ থেকে টাকা নিই না এবং কোনো নিশ্চয়তাও দিই না।</p>
 <p>📍 ঠিকানা: কালাচাঁদপুর, গুলশান-২, ঢাকা-১২১২</p>
 
 <h2>কেন এই সাইট</h2>
@@ -52,18 +52,18 @@ export const STATIC_PAGES: StaticPage[] = [
 </ul>
 
 <h2>যোগাযোগ</h2>
-<p>ইমেইল: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a> — ভুল তথ্য, সন্দেহজনক চাকরি বা প্রতারণার খবর জানাতে এই ঠিকানায় লিখুন, অথবা <a href="/bn/contact/">যোগাযোগ পেজ</a> ব্যবহার করুন।</p>
+<p>ইমেইল: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a>, ভুল তথ্য, সন্দেহজনক চাকরি বা প্রতারণার খবর জানাতে এই ঠিকানায় লিখুন, অথবা <a href="/bn/contact/">যোগাযোগ পেজ</a> ব্যবহার করুন।</p>
 <h2>কেউ আমাদের নামে টাকা চাইলে</h2>
 <p>FIWFH কখনো চাকরি/ভিসার জন্য টাকা চায় না। কেউ আমাদের নাম, লোগো বা ছবি ব্যবহার করে টাকা চাইলে টাকা দেবেন না। সঙ্গে সঙ্গে <a href="/bn/report/">রিপোর্ট করুন</a> এবং প্রয়োজনে BMET (জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো), BOESL (বাংলাদেশ ওভারসিজ এমপ্লয়মেন্ট অ্যান্ড সার্ভিসেস লিমিটেড) বা নিকটস্থ থানায় অভিযোগ করুন। এজেন্সির লাইসেন্স যাচাই করুন BMET-এর অফিসিয়াল সাইটে, সরকারি চাকরির খবর দেখুন BOESL-এর অফিসিয়াল সাইটে।</p>
 <h2>আমাদের নীতি</h2>
 <p>সাইট চালানোর খরচ ভবিষ্যতে বিজ্ঞাপন বা স্পন্সরড লিস্টিং থেকে উঠতে পারে। সেক্ষেত্রে স্পষ্টভাবে “Sponsored” লেবেল দেওয়া হবে। স্পন্সরশিপ কখনোই যাচাইয়ের ফলাফল বদলাবে না।</p>
-<p>কোনো তথ্যে ভুল পেলে বা সন্দেহ হলে আমাদের জানান — আমরা যাচাই করে সংশোধন করব।</p>
+<p>কোনো তথ্যে ভুল পেলে বা সন্দেহ হলে আমাদের জানান, আমরা যাচাই করে সংশোধন করব।</p>
 `,
     bodyEn: `
 <p><strong>FIWFH</strong> (Free International Work Finding Helper) is a free information platform. Its only purpose is to collect overseas job information for Bangladeshi job seekers and present it in one place, in Bengali, in a structured way.</p>
 
 <h2>Who runs FIWFH</h2>
-<p>FIWFH is run by <strong>আব্দুল্লাহ</strong>. It is a completely free service — we are not an agency, we never take money for a job or visa, and we give no guarantee.</p>
+<p>FIWFH is run by <strong>আব্দুল্লাহ</strong>. It is a completely free service, we are not an agency, we never take money for a job or visa, and we give no guarantee.</p>
 <p>📍 Location: Kalachandpur, Gulshan-2, Dhaka-1212</p>
 
 <h2>Why this site exists</h2>
@@ -88,7 +88,7 @@ export const STATIC_PAGES: StaticPage[] = [
 </ul>
 
 <h2>Contact</h2>
-<p>Email: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a> — write to report wrong information, a suspicious job or a scam, or use the <a href="/contact/">contact page</a>.</p>
+<p>Email: <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a>, write to report wrong information, a suspicious job or a scam, or use the <a href="/contact/">contact page</a>.</p>
 <h2>If someone asks for money in our name</h2>
 <p>FIWFH never asks for money for a job or visa. If anyone uses our name, logo or photos to ask for money, do not pay. <a href="/report/">Report it to us</a> at once, and if needed complain to BMET (Bureau of Manpower, Employment and Training), BOESL (Bangladesh Overseas Employment and Services Ltd) or your nearest police station. Verify agency licences on BMET's official site and check government job notices on BOESL's official site.</p>
 <h2>Our principles</h2>
@@ -112,10 +112,10 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>FIWFH একটি তথ্যসেবা। আমরা প্রকাশ্যে পাওয়া চাকরির বিজ্ঞপ্তি সংগ্রহ করি, যাচাইয়ের চেষ্টা করি এবং মূল সোর্সের লিংকসহ প্রকাশ করি। আমরা কোনো চাকরির আবেদন গ্রহণ, প্রক্রিয়াকরণ বা সুপারিশ করি না।</p>
 
 <h2>২. কোনো টাকা নেওয়া হয় না</h2>
-<p>এই সাইটের কোনো তথ্য দেখার জন্য, আবেদন করতে সাহায্যের জন্য বা কোনো চাকরি পাওয়ার জন্য আমরা ইউজারদের কাছ থেকে কোনো টাকা, উপহার বা সুবিধা নিই না। কেউ যদি FIWFH-এর নাম ব্যবহার করে টাকা চায়, সেটি প্রতারণা — আমাদের জানান।</p>
+<p>এই সাইটের কোনো তথ্য দেখার জন্য, আবেদন করতে সাহায্যের জন্য বা কোনো চাকরি পাওয়ার জন্য আমরা ইউজারদের কাছ থেকে কোনো টাকা, উপহার বা সুবিধা নিই না। কেউ যদি FIWFH-এর নাম ব্যবহার করে টাকা চায়, সেটি প্রতারণা, আমাদের জানান।</p>
 
 <h2>৩. যাচাই মানে নিশ্চয়তা নয়</h2>
-<p>“স্তর A” বা “স্তর B” মানে আমরা পাওয়া সোর্স ও তথ্য যাচাই করেছি — এতটুকুই। এর অর্থ এই নয় যে:</p>
+<p>“স্তর A” বা “স্তর B” মানে আমরা পাওয়া সোর্স ও তথ্য যাচাই করেছি, এতটুকুই। এর অর্থ এই নয় যে:</p>
 <ul>
   <li>চাকরিটি এখনো খালি আছে,</li>
   <li>আপনি নির্বাচিত হবেন,</li>
@@ -128,7 +128,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>আমরা সর্বোচ্চ চেষ্টা করি তথ্য সঠিক রাখতে। তবে সোর্সে ভুল থাকলে, বিজ্ঞপ্তি বদলে গেলে বা সময়ের সাথে পরিস্থিতি বদলালে আমরা দায়ী থাকব না। আবেদনের আগে অবশ্যই মূল সোর্সে গিয়ে সব তথ্য নিজে যাচাই করুন।</p>
 
 <h2>৫. টাকা ও কাগজপত্র</h2>
-<p>কোনো চাকরি বা ভিসার জন্য কাউকে অগ্রিম টাকা দেবেন না, পাসপোর্ট জমা দেবেন না — যতক্ষণ না আপনি নিজে এজেন্সির লাইসেন্স ও চুক্তি যাচাই করেছেন। এ বিষয়ে সিদ্ধান্ত সম্পূর্ণ আপনার নিজের।</p>
+<p>কোনো চাকরি বা ভিসার জন্য কাউকে অগ্রিম টাকা দেবেন না, পাসপোর্ট জমা দেবেন না, যতক্ষণ না আপনি নিজে এজেন্সির লাইসেন্স ও চুক্তি যাচাই করেছেন। এ বিষয়ে সিদ্ধান্ত সম্পূর্ণ আপনার নিজের।</p>
 
 <h2>৬. তৃতীয় পক্ষের সাইট</h2>
 <p>আমাদের পেজে থাকা লিংকগুলো বাইরের ওয়েবসাইটে নিয়ে যায়। সেই সাইটগুলোর কনটেন্ট, নিরাপত্তা বা নীতির জন্য আমরা দায়ী নই।</p>
@@ -146,10 +146,10 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>FIWFH is an information service. We collect publicly available job advertisements, try to verify them, and publish them with links to the original source. We do not accept, process or endorse applications.</p>
 
 <h2>2. We never take money</h2>
-<p>We do not charge job seekers for viewing information, for help applying, or for getting a job. If anyone asks for money in the name of FIWFH, that is fraud — please report it.</p>
+<p>We do not charge job seekers for viewing information, for help applying, or for getting a job. If anyone asks for money in the name of FIWFH, that is fraud, please report it.</p>
 
 <h2>3. Verification is not a guarantee</h2>
-<p>“Level A” or “Level B” means we checked the available sources and information — nothing more. It does not mean the vacancy is still open, that you will be selected, that a visa will be granted, that the employer will behave properly, or that any cost is lawful.</p>
+<p>“Level A” or “Level B” means we checked the available sources and information, nothing more. It does not mean the vacancy is still open, that you will be selected, that a visa will be granted, that the employer will behave properly, or that any cost is lawful.</p>
 
 <h2>4. Accuracy</h2>
 <p>We try hard to keep information accurate, but we are not liable if a source is wrong, an advertisement changes, or circumstances change. Always confirm everything on the original source before applying.</p>
@@ -178,12 +178,12 @@ export const STATIC_PAGES: StaticPage[] = [
     updatedAt: '2026-12-24',
     bodyBn: `
 <h2>১. সংক্ষেপে</h2>
-<p>FIWFH-তে কোনো পাসওয়ার্ড-ভিত্তিক অ্যাকাউন্ট নেই। /profile/ পেজে শুধু Google দিয়ে সাইন-ইন করা যায়; এতে চাকরি সেভ করা, পছন্দের তালিকা, ড্যাশবোর্ড, পছন্দের দেশ ও পেশা এবং ক্যারিয়ার প্রস্তুতির তথ্য নিজের জন্য রাখা যায়। Google আমাদের আপনার নাম, ইমেইল ঠিকানা ও প্রোফাইল ছবি দেয়। আপনার ব্যক্তিগত তথ্য Firebase Authentication-এ থাকে এবং Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে (/users/{UID}) সংরক্ষিত হয়—অন্য ব্যবহারকারী সেটি দেখতে বা বদলাতে পারে না। আপনার অ্যাকাউন্টের এই তথ্য বিজ্ঞাপনে পাঠানো হয় না; বিজ্ঞাপন কুকি কীভাবে কাজ করে তা ৫ নম্বর অংশে বলা আছে। আমরা পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা সিভি সংগ্রহ করি না।</p>
+<p>FIWFH-তে কোনো পাসওয়ার্ড-ভিত্তিক অ্যাকাউন্ট নেই। /profile/ পেজে শুধু Google দিয়ে সাইন-ইন করা যায়; এতে চাকরি সেভ করা, পছন্দের তালিকা, ড্যাশবোর্ড, পছন্দের দেশ ও পেশা এবং ক্যারিয়ার প্রস্তুতির তথ্য নিজের জন্য রাখা যায়। Google আমাদের আপনার নাম, ইমেইল ঠিকানা ও প্রোফাইল ছবি দেয়। আপনার ব্যক্তিগত তথ্য Firebase Authentication-এ থাকে এবং Firebase Firestore-এ শুধু আপনার নিজের UID-এর অধীনে (/users/{UID}) সংরক্ষিত হয়, অন্য ব্যবহারকারী সেটি দেখতে বা বদলাতে পারে না। আপনার অ্যাকাউন্টের এই তথ্য বিজ্ঞাপনে পাঠানো হয় না; বিজ্ঞাপন কুকি কীভাবে কাজ করে তা ৫ নম্বর অংশে বলা আছে। আমরা পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা সিভি সংগ্রহ করি না।</p>
 
 <h2>২. আমরা যা সংগ্রহ করি না</h2>
 <ul>
   <li>ঠিকানা বা ফোন নম্বর (যোগাযোগ ফর্মে আপনি নিজে না দিলে)</li>
-  <li>নাম বা ইমেইল — শুধু তখনই পাই, যদি আপনি Google দিয়ে সাইন-ইন করেন বা নিজে ইমেইল করেন</li>
+  <li>নাম বা ইমেইল, শুধু তখনই পাই, যদি আপনি Google দিয়ে সাইন-ইন করেন বা নিজে ইমেইল করেন</li>
   <li>পাসপোর্ট বা জাতীয় পরিচয়পত্রের তথ্য</li>
   <li>ব্যাংক বা মোবাইল ব্যাংকিং তথ্য</li>
   <li>সিভি বা ছবি</li>
@@ -225,7 +225,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <h2>2. What we do not collect</h2>
 <ul>
   <li>Your address or phone number (unless you choose to send it)</li>
-  <li>Your name or email — only if you sign in with Google or email us yourself</li>
+  <li>Your name or email, only if you sign in with Google or email us yourself</li>
   <li>Passport or national ID information</li>
   <li>Bank or mobile banking details</li>
   <li>CVs or photographs</li>
@@ -255,7 +255,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>On a first visit we show a welcome dialog that makes it easy to create an account or sign in with Google. You can close it, press Escape, or choose “Explore without signing in”. The one-time dismissal is stored in your browser as a simple <code>fiwfh_welcome_seen</code> flag; it contains no UID, email or personal data. Clicking a Sign in control later opens the same dialog, but it never reappears automatically.</p>
 
 <h2>10. Account creation, service providers and retention</h2>
-<p>Google handles account creation for new users and sign-in for returning users under the same Firebase UID. FIWFH never receives your Google password. Identity data is held by Firebase Authentication; saved jobs, favourites, preferences and career information are held in Cloud Firestore only under your own UID. Third-party providers include Google, Firebase (Google Cloud), GA4 and Google AdSense for advertising; an optional Cloudflare analytics beacon may also be present. Automatic data deletion is not implemented yet — contact us by email if you want account data removed. The consent/privacy decision needed for GA4 is still under owner review; we do not show a placeholder consent banner. Jurisdiction-specific legal questions require qualified privacy/legal review.</p>
+<p>Google handles account creation for new users and sign-in for returning users under the same Firebase UID. FIWFH never receives your Google password. Identity data is held by Firebase Authentication; saved jobs, favourites, preferences and career information are held in Cloud Firestore only under your own UID. Third-party providers include Google, Firebase (Google Cloud), GA4 and Google AdSense for advertising; an optional Cloudflare analytics beacon may also be present. Automatic data deletion is not implemented yet, contact us by email if you want account data removed. The consent/privacy decision needed for GA4 is still under owner review; we do not show a placeholder consent banner. Jurisdiction-specific legal questions require qualified privacy/legal review.</p>
 
 <h2>11. Changes</h2>
 <p>This policy may be updated from time to time. Significant changes will be announced on the site.</p>
@@ -327,7 +327,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>If you find incorrect or suspicious information, tell us. After review we may correct, annotate or remove it.</p>
 
 <h2>7. Public use and accounts</h2>
-<p>All public information — the homepage, job search, job details, countries, occupations, guides and community pages — stays available without an account. Creating an account or signing in with Google is entirely optional and is only needed for personalised features such as saved jobs, favourites, the dashboard and personal preferences. You can close the first-visit welcome dialog or choose “Explore without signing in” and keep browsing freely.</p>
+<p>All public information, the homepage, job search, job details, countries, occupations, guides and community pages, stays available without an account. Creating an account or signing in with Google is entirely optional and is only needed for personalised features such as saved jobs, favourites, the dashboard and personal preferences. You can close the first-visit welcome dialog or choose “Explore without signing in” and keep browsing freely.</p>
 
 <h2>8. Changes</h2>
 <p>These terms may change at any time. Continued use after a change means you accept the new terms.</p>
@@ -347,7 +347,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>না। আমরা কোনো চাকরি দিই না, আবেদন করিয়ে দিই না। আমরা শুধু তথ্য খুঁজে সাজিয়ে দিই, আর আপনি মূল সোর্সে নিজে আবেদন করেন।</p>
 
 <h2>এটা কি সত্যিই ফ্রি?</h2>
-<p>হ্যাঁ। তথ্য দেখা, সার্চ করা বা আমাদের সাথে যোগাযোগ করা — সবকিছু ফ্রি। আমরা ইউজারদের কাছ থেকে কোনো টাকা নিই না।</p>
+<p>হ্যাঁ। তথ্য দেখা, সার্চ করা বা আমাদের সাথে যোগাযোগ করা, সবকিছু ফ্রি। আমরা ইউজারদের কাছ থেকে কোনো টাকা নিই না।</p>
 
 <h2>“স্তর A” আর “স্তর B” কী?</h2>
 <p>এগুলো আমাদের যাচাইয়ের মাত্রা। স্তর A মানে তথ্যটি সরাসরি প্রাথমিক সোর্স (যেমন নিয়োগকর্তার অফিসিয়াল পেজ বা সরকারি পোর্টাল) থেকে পাওয়া। স্তর B মানে অনুমোদিত সোর্স ও অতিরিক্ত প্রমাণ দিয়ে মিলিয়ে দেখা হয়েছে। বিস্তারিত <a href="/verified/">যাচাই নীতি</a> পেজে।</p>
@@ -356,7 +356,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>আবেদনের শেষ তারিখ পার হলে চাকরিটি তালিকা থেকে সরে যায়। সরাসরি লিংকে ঢুকলে “মেয়াদ শেষ” লেখা দেখাবে।</p>
 
 <h2>আমার চাকরি কীভাবে যোগ করাব?</h2>
-<p>আমাদের ইমেইলে মূল বিজ্ঞপ্তির লিংক পাঠান। আমরা যাচাই করে দেখব — যাচাইযোগ্য হলে সাইটে যোগ করা হবে। কোনো টাকা লাগবে না।</p>
+<p>আমাদের ইমেইলে মূল বিজ্ঞপ্তির লিংক পাঠান। আমরা যাচাই করে দেখব, যাচাইযোগ্য হলে সাইটে যোগ করা হবে। কোনো টাকা লাগবে না।</p>
 
 <h2>কেউ টাকা চাইছে, কী করব?</h2>
 <p>টাকা দেবেন না। এজেন্সির লাইসেন্স BMET-এ যাচাই করুন। প্রতারণার শিকার হলে আমাদের <a href="/report/">রিপোর্ট</a> পেজে জানান।</p>
@@ -365,7 +365,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>দেশ ও ভিসার ধরন অনুযায়ী খরচ আলাদা এবং সরকার সময় সময় পরিবর্তন করে। চাকরিতে বেতন না থাকলে একই দেশ ও কাজের চাকরি থেকে স্পষ্ট 'আনুমানিক' লিখে ধারণা দেওয়া হয়; খরচের সংখ্যা অনুমান করা হয় না। সঠিক তথ্যের জন্য BMET ও সংশ্লিষ্ট দূতাবাসের অফিসিয়াল সোর্স দেখুন।</p>
 
 <h2>আমার তথ্য কি নিরাপদ?</h2>
-<p>চাকরি দেখতে অ্যাকাউন্ট লাগে না — সব পাবলিক তথ্য সাইন-ইন ছাড়াই দেখা যায়। চাইলে Google দিয়ে সাইন-ইন করে চাকরি সেভসহ ব্যক্তিগত সুবিধা ব্যবহার করা যায়; এতে আলাদা পাসওয়ার্ড লাগে না এবং FIWFH কখনো আপনার Google পাসওয়ার্ড পায় না। আমরা পাসপোর্টের তথ্য সংগ্রহ করি না। বিস্তারিত <a href="/privacy/">প্রাইভেসি নীতি</a>-তে।</p>
+<p>চাকরি দেখতে অ্যাকাউন্ট লাগে না, সব পাবলিক তথ্য সাইন-ইন ছাড়াই দেখা যায়। চাইলে Google দিয়ে সাইন-ইন করে চাকরি সেভসহ ব্যক্তিগত সুবিধা ব্যবহার করা যায়; এতে আলাদা পাসওয়ার্ড লাগে না এবং FIWFH কখনো আপনার Google পাসওয়ার্ড পায় না। আমরা পাসপোর্টের তথ্য সংগ্রহ করি না। বিস্তারিত <a href="/privacy/">প্রাইভেসি নীতি</a>-তে।</p>
 `,
     bodyEn: `
 <h2>Does FIWFH give jobs?</h2>
@@ -390,7 +390,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>Costs vary by country and visa type and change over time. Salary figures not stated in a job are shown only as a clearly labelled estimate from similar published jobs in the same country and sector; costs are never guessed. Check BMET and the relevant embassy’s official source.</p>
 
 <h2>Is my information safe?</h2>
-<p>You do not need an account to browse jobs — all public information is available without signing in. If you want, you can sign in with Google to save jobs and use personal features; there is no separate password, and FIWFH never receives your Google password. We do not collect passport data. See the <a href="/privacy/">privacy policy</a>.</p>
+<p>You do not need an account to browse jobs, all public information is available without signing in. If you want, you can sign in with Google to save jobs and use personal features; there is no separate password, and FIWFH never receives your Google password. We do not collect passport data. See the <a href="/privacy/">privacy policy</a>.</p>
 `,
   },
 
@@ -403,7 +403,7 @@ export const STATIC_PAGES: StaticPage[] = [
     descriptionEn: 'How to contact FIWFH.',
     updatedAt: '2026-11-11',
     bodyBn: `
-<p>যেকোনো সময় মেসেজ পাঠাতে পারেন — আমরা লাইনে থাকলে উত্তর দেব। সাধারণত ২৪ ঘণ্টার মধ্যে সাড়া দেওয়ার চেষ্টা করি, তবে এটি কোনো নিশ্চয়তা নয়।</p>
+<p>যেকোনো সময় মেসেজ পাঠাতে পারেন, আমরা লাইনে থাকলে উত্তর দেব। সাধারণত ২৪ ঘণ্টার মধ্যে সাড়া দেওয়ার চেষ্টা করি, তবে এটি কোনো নিশ্চয়তা নয়।</p>
 
 <h2>কী নিয়ে লিখতে পারেন</h2>
 <ul>
@@ -482,7 +482,7 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <div class="alert alert-info">
   <strong>জরুরি নিরাপত্তা ঝুঁকি</strong>
-  <p>কেউ যদি আপনাকে আটকে রাখে, পাসপোর্ট কেড়ে নেয় বা জোর করে কাজ করায় — সাথে সাথে স্থানীয় পুলিশ ও বাংলাদেশ দূতাবাসে যোগাযোগ করুন। এই সাইটের রিপোর্ট ফর্ম জরুরি সহায়তার বিকল্প নয়।</p>
+  <p>কেউ যদি আপনাকে আটকে রাখে, পাসপোর্ট কেড়ে নেয় বা জোর করে কাজ করায়, সাথে সাথে স্থানীয় পুলিশ ও বাংলাদেশ দূতাবাসে যোগাযোগ করুন। এই সাইটের রিপোর্ট ফর্ম জরুরি সহায়তার বিকল্প নয়।</p>
 </div>
 `,
     bodyEn: `
@@ -503,7 +503,7 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <div class="alert alert-info">
   <strong>Immediate safety risk</strong>
-  <p>If you are being held, your passport has been taken, or you are being forced to work — contact local police and the Bangladesh embassy immediately. This report form is not a substitute for emergency help.</p>
+  <p>If you are being held, your passport has been taken, or you are being forced to work, contact local police and the Bangladesh embassy immediately. This report form is not a substitute for emergency help.</p>
 </div>
 `,
   },
@@ -517,9 +517,9 @@ export const STATIC_PAGES: StaticPage[] = [
     descriptionEn: 'The FIWFH verification policy: levels A, B, C and the human approval rule.',
     updatedAt: '2026-11-11',
     bodyBn: `
-<p>এই পেজটি FIWFH-এর সবচেয়ে গুরুত্বপূর্ণ নীতি ব্যাখ্যা করে। আমরা “১০০% নিরাপদ” বলে কিছু দাবি করি না — আমরা শুধু দেখাই কতটুকু যাচাই করা হয়েছে।</p>
+<p>এই পেজটি FIWFH-এর সবচেয়ে গুরুত্বপূর্ণ নীতি ব্যাখ্যা করে। আমরা “১০০% নিরাপদ” বলে কিছু দাবি করি না, আমরা শুধু দেখাই কতটুকু যাচাই করা হয়েছে।</p>
 
-<h2>স্তর A — প্রাথমিক সোর্স</h2>
+<h2>স্তর A, প্রাথমিক সোর্স</h2>
 <p>চাকরিটি সরাসরি প্রাথমিক সোর্সে পাওয়া গেছে, যেমন:</p>
 <ul>
   <li>নিয়োগকর্তার নিজের অফিসিয়াল careers পেজ,</li>
@@ -528,11 +528,11 @@ export const STATIC_PAGES: StaticPage[] = [
 </ul>
 <p>এই ক্ষেত্রে আমরা রেকর্ড করি ঠিক কোন কোন তথ্য দেখা হয়েছে।</p>
 
-<h2>স্তর B — সমর্থিত অনুমোদিত সোর্স</h2>
+<h2>স্তর B, সমর্থিত অনুমোদিত সোর্স</h2>
 <p>যখন সোর্সটি স্বীকৃত ও যথাযথভাবে অনুমোদিত, এবং চাকরির গুরুত্বপূর্ণ তথ্য অন্য প্রমাণের সাথে মিলিয়ে দেখা গেছে। বাংলাদেশি রিক্রুটিং এজেন্সির ক্ষেত্রে লাইসেন্স সরকারি সোর্সে যাচাই করা হয়।</p>
-<p><strong>মনে রাখবেন:</strong> শুধু বৈধ লাইসেন্স থাকা মানে ওই নির্দিষ্ট চাকরিটি সত্যি — এমন নয়।</p>
+<p><strong>মনে রাখবেন:</strong> শুধু বৈধ লাইসেন্স থাকা মানে ওই নির্দিষ্ট চাকরিটি সত্যি, এমন নয়।</p>
 
-<h2>স্তর C — পর্যাপ্ত প্রমাণ নেই</h2>
+<h2>স্তর C, পর্যাপ্ত প্রমাণ নেই</h2>
 <p>সোর্স নিশ্চিত করা যায়নি, তথ্য অসম্পূর্ণ বা পরস্পরবিরোধী, নিয়োগকর্তার পরিচয় স্পষ্ট নয়, বা আবেদনের ঠিকানা সন্দেহজনক। <strong>স্তর C কখনো সাইটে প্রকাশ করা হয় না।</strong></p>
 
 <h2>মানব অনুমোদন বাধ্যতামূলক</h2>
@@ -542,22 +542,22 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>স্তর A হলেও এর অর্থ এই নয় যে চাকরিটি এখনো খালি, আপনি নির্বাচিত হবেন, ভিসা পাবেন, বা নিয়োগকর্তা সঠিকভাবে আচরণ করবেন।</p>
 
 <h2>সরকারি সোর্স</h2>
-<p>আমরা BMET, BOESL ও সংশ্লিষ্ট দপ্তরের অফিসিয়াল তথ্য ব্যবহার করি। কোনো লিংক আমরা অনুমান করি না — যাচাই করার পরই প্রকাশ করি।</p>
+<p>আমরা BMET, BOESL ও সংশ্লিষ্ট দপ্তরের অফিসিয়াল তথ্য ব্যবহার করি। কোনো লিংক আমরা অনুমান করি না, যাচাই করার পরই প্রকাশ করি।</p>
 
 <h2>কীভাবে আমাদের সাহায্য করবেন</h2>
 <p>কোনো তথ্য ভুল মনে হলে <a href="/report/">রিপোর্ট করুন</a>। একটি রিপোর্ট আমাদের যাচাই প্রক্রিয়াকে দ্রুত করে।</p>
 `,
     bodyEn: `
-<p>This page explains the most important FIWFH policy. We never claim that anything is “100% safe” — we show how much has been verified.</p>
+<p>This page explains the most important FIWFH policy. We never claim that anything is “100% safe”, we show how much has been verified.</p>
 
-<h2>Level A — Primary source</h2>
+<h2>Level A, Primary source</h2>
 <p>The vacancy was found directly on a primary source, such as the employer’s official careers page, a government recruitment portal, or an officially authorised portal publishing that vacancy. We record exactly which claims were checked.</p>
 
-<h2>Level B — Corroborated authorised source</h2>
+<h2>Level B, Corroborated authorised source</h2>
 <p>The source is recognised and appropriately authorised, and important vacancy details were cross-checked against supporting evidence. For Bangladeshi recruiting agencies, the licence is checked through an official source.</p>
 <p><strong>Remember:</strong> a valid licence does not prove that a particular vacancy is genuine.</p>
 
-<h2>Level C — Insufficient evidence</h2>
+<h2>Level C, Insufficient evidence</h2>
 <p>The source could not be confirmed, details were missing or contradictory, the employer identity was unclear, or the application destination looked suspicious. <strong>Level C is never published.</strong></p>
 
 <h2>Human approval is mandatory</h2>
@@ -567,7 +567,7 @@ export const STATIC_PAGES: StaticPage[] = [
 <p>Even Level A does not mean the vacancy is still open, that you will be selected, that a visa will be granted, or that the employer will behave properly.</p>
 
 <h2>Official sources</h2>
-<p>We use official information from BMET, BOESL and relevant authorities. We never guess a URL — we publish it only after checking.</p>
+<p>We use official information from BMET, BOESL and relevant authorities. We never guess a URL, we publish it only after checking.</p>
 
 <h2>How you can help</h2>
 <p>If something looks wrong, <a href="/report/">report it</a>. A single report makes our review faster.</p>
@@ -587,32 +587,32 @@ export const STATIC_PAGES: StaticPage[] = [
     descriptionEn: 'Every FIWFH support page in one place: verification policy, guides, help, reporting and contact.',
     updatedAt: '2026-11-12',
     bodyBn: `
-<p>এই পাতাটি একটি সূচি। নিচের প্রতিটি লিংক সাইটের অন্য একটি পাতায় নিয়ে যায় — এখানে নতুন কোনো দাবি বা তথ্য যোগ করা হয়নি।</p>
+<p>এই পাতাটি একটি সূচি। নিচের প্রতিটি লিংক সাইটের অন্য একটি পাতায় নিয়ে যায়, এখানে নতুন কোনো দাবি বা তথ্য যোগ করা হয়নি।</p>
 
 <h2>শুরু করার আগে</h2>
 <ul>
-  <li><a href="/verified/">আমরা কীভাবে যাচাই করি</a> — স্তর A, B, C এবং মানব অনুমোদনের নিয়ম।</li>
-  <li><a href="/guides/">সব গাইড</a> — খরচ, কাগজপত্র, এজেন্সির লাইসেন্স, ভিসার ধরন ও প্রতারণা চেনা।</li>
-  <li><a href="/help/">সাহায্য ও সাধারণ প্রশ্ন</a> — সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের উত্তর।</li>
+  <li><a href="/verified/">আমরা কীভাবে যাচাই করি</a>, স্তর A, B, C এবং মানব অনুমোদনের নিয়ম।</li>
+  <li><a href="/guides/">সব গাইড</a>, খরচ, কাগজপত্র, এজেন্সির লাইসেন্স, ভিসার ধরন ও প্রতারণা চেনা।</li>
+  <li><a href="/help/">সাহায্য ও সাধারণ প্রশ্ন</a>, সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের উত্তর।</li>
 </ul>
 
 <h2>চাকরি খোঁজা</h2>
 <ul>
-  <li><a href="/jobs/">সব চাকরির তালিকা</a> — দেশ, পেশা, ভাষা ও বেতন অনুযায়ী ফিল্টার।</li>
-  <li><a href="/countries/">দেশ অনুযায়ী</a> — প্রতিটি গন্তব্য দেশ ও তাদের কাজের ভাষা।</li>
-  <li><a href="/sectors/">পেশা অনুযায়ী</a> — নির্মাণ, স্বাস্থ্যসেবা, হোটেল-রেস্তোরাঁসহ সব পেশা।</li>
+  <li><a href="/jobs/">সব চাকরির তালিকা</a>, দেশ, পেশা, ভাষা ও বেতন অনুযায়ী ফিল্টার।</li>
+  <li><a href="/countries/">দেশ অনুযায়ী</a>, প্রতিটি গন্তব্য দেশ ও তাদের কাজের ভাষা।</li>
+  <li><a href="/sectors/">পেশা অনুযায়ী</a>, নির্মাণ, স্বাস্থ্যসেবা, হোটেল-রেস্তোরাঁসহ সব পেশা।</li>
 </ul>
 
 <h2>সমস্যা হলে</h2>
 <ul>
-  <li><a href="/report/">কিছু রিপোর্ট করুন</a> — ভুল তথ্য, মেয়াদোত্তীর্ণ বিজ্ঞপ্তি বা সন্দেহজনক চাকরি।</li>
-  <li><a href="/contact/">যোগাযোগ</a> — ইমেইলে লিখুন।</li>
-  <li><a href="/privacy/">প্রাইভেসি নীতি</a> — আমরা কী তথ্য সংগ্রহ করি না।</li>
+  <li><a href="/report/">কিছু রিপোর্ট করুন</a>, ভুল তথ্য, মেয়াদোত্তীর্ণ বিজ্ঞপ্তি বা সন্দেহজনক চাকরি।</li>
+  <li><a href="/contact/">যোগাযোগ</a>, ইমেইলে লিখুন।</li>
+  <li><a href="/privacy/">প্রাইভেসি নীতি</a>, আমরা কী তথ্য সংগ্রহ করি না।</li>
 </ul>
 
 <div class="alert alert-info">
   <strong>জরুরি নিরাপত্তা ঝুঁকি</strong>
-  <p>কেউ যদি আপনাকে আটকে রাখে, পাসপোর্ট কেড়ে নেয় বা জোর করে কাজ করায় — সাথে সাথে স্থানীয় পুলিশ ও বাংলাদেশ দূতাবাসে যোগাযোগ করুন।</p>
+  <p>কেউ যদি আপনাকে আটকে রাখে, পাসপোর্ট কেড়ে নেয় বা জোর করে কাজ করায়, সাথে সাথে স্থানীয় পুলিশ ও বাংলাদেশ দূতাবাসে যোগাযোগ করুন।</p>
 </div>
 `,
     bodyEn: `
@@ -620,28 +620,28 @@ export const STATIC_PAGES: StaticPage[] = [
 
 <h2>Before you start</h2>
 <ul>
-  <li><a href="/verified/">How we verify</a> — levels A, B, C and the human approval rule.</li>
-  <li><a href="/guides/">All guides</a> — costs, documents, agency licences, visa types and scam awareness.</li>
-  <li><a href="/help/">Help and FAQ</a> — answers to the most common questions.</li>
+  <li><a href="/verified/">How we verify</a>, levels A, B, C and the human approval rule.</li>
+  <li><a href="/guides/">All guides</a>, costs, documents, agency licences, visa types and scam awareness.</li>
+  <li><a href="/help/">Help and FAQ</a>, answers to the most common questions.</li>
 </ul>
 
 <h2>Finding work</h2>
 <ul>
-  <li><a href="/jobs/">All jobs</a> — filter by country, occupation, language and salary.</li>
-  <li><a href="/countries/">By country</a> — every destination country and its working languages.</li>
-  <li><a href="/sectors/">By occupation</a> — construction, healthcare, hospitality and more.</li>
+  <li><a href="/jobs/">All jobs</a>, filter by country, occupation, language and salary.</li>
+  <li><a href="/countries/">By country</a>, every destination country and its working languages.</li>
+  <li><a href="/sectors/">By occupation</a>, construction, healthcare, hospitality and more.</li>
 </ul>
 
 <h2>If something is wrong</h2>
 <ul>
-  <li><a href="/report/">Report an issue</a> — wrong information, expired listings or suspicious jobs.</li>
-  <li><a href="/contact/">Contact</a> — write to us by email.</li>
-  <li><a href="/privacy/">Privacy policy</a> — what we do not collect.</li>
+  <li><a href="/report/">Report an issue</a>, wrong information, expired listings or suspicious jobs.</li>
+  <li><a href="/contact/">Contact</a>, write to us by email.</li>
+  <li><a href="/privacy/">Privacy policy</a>, what we do not collect.</li>
 </ul>
 
 <div class="alert alert-info">
   <strong>Immediate safety risk</strong>
-  <p>If you are being held, your passport has been taken, or you are being forced to work — contact local police and the Bangladesh embassy immediately.</p>
+  <p>If you are being held, your passport has been taken, or you are being forced to work, contact local police and the Bangladesh embassy immediately.</p>
 </div>
 `,
   },

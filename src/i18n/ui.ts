@@ -42,7 +42,7 @@ const D = {
   'nav.signInGoogle': ['Google দিয়ে সাইন ইন করুন', 'Sign in with Google'],
   'nav.myProfile': ['আমার প্রোফাইল', 'My Profile'],
   'nav.signOut': ['সাইন আউট', 'Sign out'],
-  'strip.text': ['🌍 বাংলাদেশিদের জন্য যাচাই করা বিদেশের চাকরি — সম্পূর্ণ ফ্রি, আমরা agency না। বিশ্বের বিভিন্ন সোর্স থেকে verified চাকরি এনে দিই, যাতে দালাল ছাড়া নিজে apply করে প্রতারিত না হয়ে বিদেশ যেতে পারেন ✨', '🌍 Verified jobs abroad for Bangladeshis — completely free, we are not an agency. We bring verified jobs from sources around the world so you can apply yourself, without a middleman, and go abroad without being cheated ✨'],
+  'strip.text': ['🌍 বাংলাদেশিদের জন্য যাচাই করা বিদেশের চাকরি, সম্পূর্ণ ফ্রি, আমরা agency না। বিশ্বের বিভিন্ন সোর্স থেকে verified চাকরি এনে দিই, যাতে দালাল ছাড়া নিজে apply করে প্রতারিত না হয়ে বিদেশ যেতে পারেন ✨', '🌍 Verified jobs abroad for Bangladeshis, completely free, we are not an agency. We bring verified jobs from sources around the world so you can apply yourself, without a middleman, and go abroad without being cheated ✨'],
   'nav.study': ['পড়াশোনা', 'Study'],
   'nav.careerShort': ['আমার জন্য চাকরি', 'Jobs for me'],
   'bottomNav.more': ['আরো', 'More'],
@@ -69,8 +69,8 @@ const D = {
   'home.featCommunity': ['Community', 'Community'],
   'home.featCommunityText': ['অন্য বাংলাদেশিদের সঙ্গে যোগাযোগ', 'Connect with other Bangladeshis'],
   'home.heroShort': [
-    'বিদেশের যাচাই করা চাকরি — বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি। আমরা agency না, টাকা নিই না।',
-    'Verified jobs abroad — for Bangladeshis, completely free. We are not an agency, and we take no money.',
+    'বিদেশের যাচাই করা চাকরি, বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি। আমরা agency না, টাকা নিই না।',
+    'Verified jobs abroad, for Bangladeshis, completely free. We are not an agency, and we take no money.',
   ],
   'home.heroJobsCount': ['টি যাচাই করা চাকরি', 'verified jobs'],
   'home.heroCountriesCount': ['টি দেশে চাকরি আছে', 'countries with jobs'],
@@ -90,8 +90,8 @@ const D = {
   'footer.support': ['সাপোর্ট', 'Support'],
   'footer.feedback': ['মতামত দিন', 'Feedback'],
   'home.heroLedeShort': [
-    'সাইন ইন ছাড়াই সব চাকরি দেখা ও পড়া যাবে — সেভ করতে চাইলে Google দিয়ে অ্যাকাউন্ট খুলুন।',
-    'You can browse and read every job without signing in — open a Google account only if you want to save jobs.',
+    'সাইন ইন ছাড়াই সব চাকরি দেখা ও পড়া যাবে, সেভ করতে চাইলে Google দিয়ে অ্যাকাউন্ট খুলুন।',
+    'You can browse and read every job without signing in, open a Google account only if you want to save jobs.',
   ],
 
   /* The one-line description the reference layout prints beside the brand
@@ -196,15 +196,15 @@ const D = {
 
   // ---------------------------------------------------------- verification
   'verify.title': ['যাচাইয়ের স্তর', 'Verification level'],
-  'verify.levelA': ['স্তর A — প্রাথমিক সোর্স', 'Level A — Primary source'],
-  'verify.levelB': ['স্তর B — সমর্থিত অনুমোদিত সোর্স', 'Level B — Corroborated authorised source'],
-  'verify.levelC': ['স্তর C — পর্যাপ্ত প্রমাণ নেই', 'Level C — Insufficient evidence'],
+  'verify.levelA': ['স্তর A, প্রাথমিক সোর্স', 'Level A, Primary source'],
+  'verify.levelB': ['স্তর B, সমর্থিত অনুমোদিত সোর্স', 'Level B, Corroborated authorised source'],
+  'verify.levelC': ['স্তর C, পর্যাপ্ত প্রমাণ নেই', 'Level C, Insufficient evidence'],
   'verify.lastVerified': ['সর্বশেষ যাচাই', 'Last verified'],
   'verify.reviewDue': ['পরবর্তী যাচাই', 'Review due'],
   'verify.sources': ['সোর্স', 'Sources'],
   'verify.whatChecked': ['কী যাচাই করা হয়েছে', 'What was checked'],
   'verify.disclaimer': [
-    'যাচাই মানে নিশ্চয়তা নয়। আমরা শুধু পাওয়া তথ্য ও সোর্স যাচাই করি — চাকরি পাওয়া, ভিসা অনুমোদন বা নিয়োগকর্তার আচরণের গ্যারান্টি আমরা দিতে পারি না।',
+    'যাচাই মানে নিশ্চয়তা নয়। আমরা শুধু পাওয়া তথ্য ও সোর্স যাচাই করি, চাকরি পাওয়া, ভিসা অনুমোদন বা নিয়োগকর্তার আচরণের গ্যারান্টি আমরা দিতে পারি না।',
     'Verification is not a guarantee. We check available information and sources only. We cannot guarantee selection, visa approval or employer conduct.',
   ],
 
@@ -215,8 +215,8 @@ const D = {
     'Job details, salaries, requirements, application procedures and verification evidence from many countries, in one place.',
   ],
   'home.freeNotice': [
-    'সম্পূর্ণ ফ্রি — ইউজারদের কাছ থেকে কোনো টাকা নেওয়া হয় না।',
-    'Completely free — we never charge job seekers.',
+    'সম্পূর্ণ ফ্রি, ইউজারদের কাছ থেকে কোনো টাকা নেওয়া হয় না।',
+    'Completely free, we never charge job seekers.',
   ],
   'home.regionsTitle': ['অঞ্চল অনুযায়ী খুঁজুন', 'Browse by region'],
   'home.howTitle': ['কীভাবে কাজ করে', 'How It Works'],
@@ -247,8 +247,8 @@ const D = {
   ],
   'home.step6': ['সরকারি ভিসা প্রক্রিয়া অনুসরণ করুন', 'Follow the official visa process'],
   'home.step6Text': [
-    'ওয়ার্ক পারমিট ও ভিসার ধাপ সরকারি কর্তৃপক্ষের মাধ্যমে — এই সাইটের মাধ্যমে নয়।',
-    'Work permit and visa steps go through the government authority — never through this site.',
+    'ওয়ার্ক পারমিট ও ভিসার ধাপ সরকারি কর্তৃপক্ষের মাধ্যমে, এই সাইটের মাধ্যমে নয়।',
+    'Work permit and visa steps go through the government authority, never through this site.',
   ],
   'home.howNote': [
     'FIWFH একটি স্বতন্ত্র তথ্য প্ল্যাটফর্ম, কোনো রিক্রুটমেন্ট এজেন্সি নয়।',
@@ -328,8 +328,8 @@ const D = {
   'home.statsSectors': ['কাজের ধরন', 'Job categories'],
   'home.statsNoFee': ['আবেদন ফি নেই', 'No application fee'],
   'home.statsNote': [
-    'প্রতিটি সংখ্যা এই সাইটের নিজের রেকর্ড থেকে গোনা — কোনো প্রচারমূলক দাবি নয়।',
-    'Every number is counted from this site’s own records — no promotional claims.',
+    'প্রতিটি সংখ্যা এই সাইটের নিজের রেকর্ড থেকে গোনা, কোনো প্রচারমূলক দাবি নয়।',
+    'Every number is counted from this site’s own records, no promotional claims.',
   ],
 
   /* The bold-number strip under the destinations row (reference layout). Each
@@ -347,7 +347,7 @@ const D = {
   'home.stripLanguagesText': ['চাকরির ভাষার দ্রুত ফিল্টার', 'Quick language filters'],
 
   /* The quick-tools bar under the destination row (reference layout). Every
-     tile links to a page that really exists — no alert service or saved-jobs
+     tile links to a page that really exists, no alert service or saved-jobs
      storage exists yet, so those tiles point at the community and account
      pages instead of pretending. */
   'home.toolAlert': ['চাকরির খবর', 'Job Alert'],
@@ -381,8 +381,8 @@ const D = {
   'home.factVerified': ['সোর্স যাচাই করা', 'Sources checked'],
   'home.factSource': ['মূল সোর্সের লিংক', 'Original source links'],
   'home.photoCaption': [
-    'চিত্র: AI-নির্মিত প্রতীকী ছবি — নির্দিষ্ট কোনো ব্যক্তি বা নিয়োগকর্তা নয়।',
-    'Illustration: AI-generated — not a specific person or employer.',
+    'চিত্র: AI-নির্মিত প্রতীকী ছবি, নির্দিষ্ট কোনো ব্যক্তি বা নিয়োগকর্তা নয়।',
+    'Illustration: AI-generated, not a specific person or employer.',
   ],
   'home.regionLink': ['সুযোগ দেখুন', 'View opportunities'],
   'home.sectorsTitle': ['জনপ্রিয় পেশা', 'Popular job sectors'],
@@ -396,7 +396,7 @@ const D = {
     'Newest and most recently checked listings first.',
   ],
   'home.howSub': [
-    'আমরা চাকরি দিই না — তথ্য খুঁজে পাওয়া, যাচাই করা ও সরাসরি আবেদন করা সহজ করি।',
+    'আমরা চাকরি দিই না, তথ্য খুঁজে পাওয়া, যাচাই করা ও সরাসরি আবেদন করা সহজ করি।',
     'We do not place workers. We make it easier to find, check and apply directly.',
   ],
   'home.trustSub': [
@@ -405,11 +405,11 @@ const D = {
   ],
   'home.guidesTitle': ['মাইগ্রেশন গাইড', 'Migration guides'],
   'home.guidesSub': [
-    'আবেদনের আগে পড়ে নিন — এজেন্সি যাচাই, খরচ, কাগজপত্র ও প্রতারণা চেনার উপায়।',
-    'Read before you apply — agency checks, official costs, documents and scam warning signs.',
+    'আবেদনের আগে পড়ে নিন, এজেন্সি যাচাই, খরচ, কাগজপত্র ও প্রতারণা চেনার উপায়।',
+    'Read before you apply, agency checks, official costs, documents and scam warning signs.',
   ],
   'home.guidesAll': ['সব গাইড', 'All guides'],
-  'home.ctaTitle': ['আজই শুরু করুন — সম্পূর্ণ ফ্রি', 'Start today, completely free'],
+  'home.ctaTitle': ['আজই শুরু করুন, সম্পূর্ণ ফ্রি', 'Start today, completely free'],
   'home.ctaText': [
     'চাকরি দেখুন, যাচাইয়ের নিয়ম বুঝে নিন, আর প্রতারণা এড়াতে গাইড পড়ুন। কোনো নিবন্ধন বা অ্যাকাউন্ট লাগবে না।',
     'Browse the jobs, understand how verification works, and read the safety guides. No sign-up and no account needed.',
@@ -442,7 +442,7 @@ const D = {
     'Every country we currently cover. More countries are added as verified listings appear.',
   ],
   'page.regionsIntro': [
-    'একটি অঞ্চল বেছে নিন — কোন দেশগুলো আছে এবং এখন কী কী চাকরি প্রকাশিত আছে দেখুন।',
+    'একটি অঞ্চল বেছে নিন, কোন দেশগুলো আছে এবং এখন কী কী চাকরি প্রকাশিত আছে দেখুন।',
     'Choose a region to see the countries we cover and the jobs currently published.',
   ],
   'page.sectorsIntro': [
@@ -464,7 +464,7 @@ const D = {
   // ------------------------------------------------------------ job detail
   'job.demoEmployer': ['নমুনা নিয়োগকর্তা (ডেমো)', 'Sample employer (demo)'],
   'job.demoBanner': [
-    'এটি একটি ডেমো রেকর্ড — আসল চাকরির বিজ্ঞপ্তি নয়। কোনো আবেদন লিংক নেই এবং যাচাইয়ের স্তর দেখানো হয়েছে শুধু পরীক্ষার জন্য।',
+    'এটি একটি ডেমো রেকর্ড, আসল চাকরির বিজ্ঞপ্তি নয়। কোনো আবেদন লিংক নেই এবং যাচাইয়ের স্তর দেখানো হয়েছে শুধু পরীক্ষার জন্য।',
     'This is a demo record, not a real vacancy. There is no application link and the verification level is shown for testing only.',
   ],
   'job.detailsTitle': ['চাকরির বিবরণ', 'Job details'],
@@ -482,7 +482,7 @@ const D = {
   ],
   'job.applyAtSource': ['মূল সোর্সে আবেদন করুন', 'Apply at original source'],
   'job.applyCareerPageNote': [
-    'এই লিংকটি নিয়োগকর্তার ক্যারিয়ার পেজ — সরাসরি এই পদের আবেদন ফর্ম নয়।',
+    'এই লিংকটি নিয়োগকর্তার ক্যারিয়ার পেজ, সরাসরি এই পদের আবেদন ফর্ম নয়।',
     'This link is the employer career page, not a direct application form for this vacancy.',
   ],
   'job.coreFacts': ['মূল তথ্য', 'Key facts'],
@@ -501,7 +501,7 @@ const D = {
     'This link could not be verified as a direct application page. Check the application process on the original source.',
   ],
   'job.noLink': ['আবেদনের লিংক এখন পাওয়া যাচ্ছে না', 'Application link currently unavailable'],
-  'job.demoNoLink': ['ডেমো রেকর্ড — আবেদন লিংক নেই', 'Demo record — no application link'],
+  'job.demoNoLink': ['ডেমো রেকর্ড, আবেদন লিংক নেই', 'Demo record, no application link'],
   'job.applyNow': ['এখনই আবেদন করুন', 'Apply Now'],
   'job.noFee': [
     'এই তথ্যের জন্য আমরা কোনো টাকা নিই না।',
@@ -554,8 +554,8 @@ const D = {
   'jobs.clearLanguage': ['ভাষা ফিল্টার মুছুন', 'Clear the language filter'],
   /* "A" and "B" alone told a first-time visitor nothing, so the options spell
      out what the level means. */
-  'filter.verifyA': ['লেভেল A — সরকারি বা নিয়োগকর্তার সোর্স', 'Level A — official source'],
-  'filter.verifyB': ['লেভেল B — একাধিক সোর্সে মিলেছে', 'Level B — cross-checked'],
+  'filter.verifyA': ['লেভেল A, সরকারি বা নিয়োগকর্তার সোর্স', 'Level A, official source'],
+  'filter.verifyB': ['লেভেল B, একাধিক সোর্সে মিলেছে', 'Level B, cross-checked'],
   'filter.international': ['আন্তর্জাতিক আবেদন', 'International applicants'],
   'filter.internationalOpen': ['বিদেশি আবেদনকারী গ্রহণযোগ্য', 'Open to international applicants'],
   'filter.internationalRestricted': ['সীমিত (স্থানীয় অধিকার আবশ্যক)', 'Restricted (local rights required)'],
@@ -578,7 +578,7 @@ const D = {
   ],
   'filter.salaryHint': [
     'বেতন পরিসীমা কাজ করাতে আগে মুদ্রা বেছে নিন।',
-    'Choose a currency first — a salary range only compares one currency at a time.',
+    'Choose a currency first, a salary range only compares one currency at a time.',
   ],
   // -------------------------------------------------------------- languages
   'language.required': ['ভাষার শর্ত', 'Language requirement'],
@@ -606,8 +606,8 @@ const D = {
   'home.heroTitleLead': ['যাচাই করা বিদেশি চাকরি খুঁজুন,', 'Find Verified Foreign Jobs & Build'],
   'home.heroTitleAccent': ['গড়ুন আপনার বৈশ্বিক ক্যারিয়ার', 'Your Global Career'],
   'home.heroLede': [
-    'নতুন চাকরির খবর, আবেদনের গাইড, ভিসার তথ্য ও দেশভিত্তিক পরামর্শ — বাংলাদেশিদের জন্য সব এক জায়গায়।',
-    'Trusted job updates, application guides, visa information and country insights — all in one place for Bangladeshis.',
+    'নতুন চাকরির খবর, আবেদনের গাইড, ভিসার তথ্য ও দেশভিত্তিক পরামর্শ, বাংলাদেশিদের জন্য সব এক জায়গায়।',
+    'Trusted job updates, application guides, visa information and country insights, all in one place for Bangladeshis.',
   ],
   'home.heroTrustSources': ['যাচাই করা সোর্স', 'Verified Sources'],
   'home.heroTrustGuides': ['বাংলাদেশিদের জন্য সহায়ক গাইড', 'Bangladeshi-Friendly Guides'],
@@ -633,7 +633,7 @@ const D = {
   ],
   'home.featureGuides': ['গাইড ও রিসোর্স', 'Guides & Resources'],
   'home.featureGuidesText': [
-    'খরচ, কাগজপত্র ও প্রক্রিয়া — ধাপে ধাপে লেখা গাইড।',
+    'খরচ, কাগজপত্র ও প্রক্রিয়া, ধাপে ধাপে লেখা গাইড।',
     'Costs, documents and procedures, written step by step.',
   ],
   'home.featureVisa': ['ভিসা ও অভিবাসন', 'Visa & Immigration'],
@@ -648,13 +648,13 @@ const D = {
   ],
   'home.featureCommunity': ['কমিউনিটিতে যোগ দিন', 'Join Community'],
   'home.featureCommunityText': [
-    'প্রশ্ন করুন, অভিজ্ঞতা ভাগ করুন — গ্রুপ লিংক আসলে যোগ হবে।',
-    'Ask questions and share experience — real group links when they exist.',
+    'প্রশ্ন করুন, অভিজ্ঞতা ভাগ করুন, গ্রুপ লিংক আসলে যোগ হবে।',
+    'Ask questions and share experience, real group links when they exist.',
   ],
   'home.featureSupport': ['FIWFH-কে সহায়তা করুন', 'Support FIWFH'],
   'home.featureSupportText': [
-    'আমরা সম্পূর্ণ free service দিই। ভালো লাগলে support করতে পারো — website চালাতে খরচ হয়।',
-    'We provide a completely free service. If it helps you, you can support us — running the website costs money.',
+    'আমরা সম্পূর্ণ free service দিই। ভালো লাগলে support করতে পারো, website চালাতে খরচ হয়।',
+    'We provide a completely free service. If it helps you, you can support us, running the website costs money.',
   ],
   'home.supportTag': ['স্বেচ্ছায় সাপোর্ট', 'Voluntary support'],
   'home.stepFind': ['সুযোগ খুঁজুন', 'Find Opportunities'],
@@ -669,8 +669,8 @@ const D = {
   ],
   'home.stepApply': ['সরাসরি আবেদন করুন', 'Apply Directly'],
   'home.stepApplyText': [
-    'নিয়োগকর্তা বা সরকারি পোর্টালে আবেদন করুন — FIWFH কোনো ফি নেয় না।',
-    'Apply to the employer or official portal — FIWFH takes no fee.',
+    'নিয়োগকর্তা বা সরকারি পোর্টালে আবেদন করুন, FIWFH কোনো ফি নেয় না।',
+    'Apply to the employer or official portal, FIWFH takes no fee.',
   ],
   'home.visaTitle': ['ভিসা ও অভিবাসন রিসোর্স', 'Visa & migration resources'],
   'home.visaSub': [
@@ -679,8 +679,8 @@ const D = {
   ],
   'home.regionsLede': ['অঞ্চল বেছে নিন', 'Or start from a region'],
   'home.communityText': [
-    'কমিউনিটিতে যোগ দিন — আমাদের WhatsApp ও Telegram গ্রুপে প্রশ্ন করুন আর চাকরির আপডেট পান।',
-    'Join the community — ask questions and get job updates in our WhatsApp and Telegram groups.',
+    'কমিউনিটিতে যোগ দিন, আমাদের WhatsApp ও Telegram গ্রুপে প্রশ্ন করুন আর চাকরির আপডেট পান।',
+    'Join the community, ask questions and get job updates in our WhatsApp and Telegram groups.',
   ],
   'home.communityNote': [
     'গ্রুপগুলো WhatsApp ও Telegram-এ চলে; FIWFH সেগুলো মডারেট করে না এবং প্রতিটি বার্তা পড়তে পারে না।',
@@ -715,8 +715,8 @@ const D = {
     'Only listings checked against this route and still open are shown.',
   ],
   'route.noJobs': [
-    'এই কর্মপথে এখন কোনো যাচাইকৃত চাকরি খোলা নেই। নতুন বিজ্ঞপ্তি যাচাই হলে এখানে দেখা যাবে — জায়গা ভরাতে কোনো ভুয়া চাকরি যোগ করা হয় না।',
-    'No verified vacancy is open on this route right now. Checked listings appear here when they exist — no fake jobs are added to fill the space.',
+    'এই কর্মপথে এখন কোনো যাচাইকৃত চাকরি খোলা নেই। নতুন বিজ্ঞপ্তি যাচাই হলে এখানে দেখা যাবে, জায়গা ভরাতে কোনো ভুয়া চাকরি যোগ করা হয় না।',
+    'No verified vacancy is open on this route right now. Checked listings appear here when they exist, no fake jobs are added to fill the space.',
   ],
   'route.sources': ['সরকারি তথ্যসূত্র', 'Official information'],
   'route.sourcesNote': [
@@ -804,16 +804,16 @@ const D = {
     'This is a preview version of FIWFH. Your feedback will help us improve.',
   ],
   'notice.demo': [
-    'ডেমো তথ্য — এটি কোনো আসল চাকরির বিজ্ঞপ্তি নয়।',
-    'Demo data — this is not a real job advertisement.',
+    'ডেমো তথ্য, এটি কোনো আসল চাকরির বিজ্ঞপ্তি নয়।',
+    'Demo data, this is not a real job advertisement.',
   ],
   'notice.expired': [
     'এই চাকরির আবেদনের সময়সীমা শেষ হয়েছে।',
     'The application deadline for this job has passed.',
   ],
   'notice.reviewNeeded': [
-    'এই চাকরির তথ্য পুরোনো হতে পারে — পুনরায় যাচাই বাকি।',
-    'This listing may be out of date — re-verification is pending.',
+    'এই চাকরির তথ্য পুরোনো হতে পারে, পুনরায় যাচাই বাকি।',
+    'This listing may be out of date, re-verification is pending.',
   ],
   'notice.emptySection': [
     'এই অংশে এখনো কোনো যাচাইকৃত তথ্য প্রকাশ করা হয়নি।',
@@ -872,7 +872,7 @@ const D = {
   ],
   'auth.signInTitle': ['Google দিয়ে সাইন ইন করুন', 'Sign in with Google'],
   'auth.signInWhy': [
-    'কেন অ্যাকাউন্ট? ভবিষ্যতে পছন্দের চাকরি সেভ করা, আবেদনের ইতিহাস রাখা এবং আবেদনের শেষ তারিখের সতর্কতা — সবকিছুর জন্য একটি পরিচয় দরকার। আজকের সব চাকরি ও গাইড অ্যাকাউন্ট ছাড়াই দেখা যায়।',
+    'কেন অ্যাকাউন্ট? ভবিষ্যতে পছন্দের চাকরি সেভ করা, আবেদনের ইতিহাস রাখা এবং আবেদনের শেষ তারিখের সতর্কতা, সবকিছুর জন্য একটি পরিচয় দরকার। আজকের সব চাকরি ও গাইড অ্যাকাউন্ট ছাড়াই দেখা যায়।',
     'Why an account? Saved jobs, an application history and deadline reminders all need a way to recognise you. Every job and guide on the site stays readable without one.',
   ],
   'auth.cta': ['Continue with Google', 'Continue with Google'],
@@ -946,8 +946,8 @@ const D = {
   ],
   'auth.unconfiguredTitle': ['Google সাইন-ইন এখনো চালু হয়নি', 'Google sign-in is not configured yet'],
   'auth.unconfiguredText': [
-    'এই ডিপ্লয়মেন্টে Firebase কনফিগারেশন নেই, তাই বাটনটি নিষ্ক্রিয়। মালিক Firebase প্রজেক্ট ও Google প্রোভাইডার যোগ করলে এটি চালু হবে — কোনো ভুয়া লগইন দেখানো হয় না।',
-    'This deployment has no Firebase configuration, so the button is disabled. It starts working once the owner adds the Firebase project and the Google provider — nothing is simulated in the meantime.',
+    'এই ডিপ্লয়মেন্টে Firebase কনফিগারেশন নেই, তাই বাটনটি নিষ্ক্রিয়। মালিক Firebase প্রজেক্ট ও Google প্রোভাইডার যোগ করলে এটি চালু হবে, কোনো ভুয়া লগইন দেখানো হয় না।',
+    'This deployment has no Firebase configuration, so the button is disabled. It starts working once the owner adds the Firebase project and the Google provider, nothing is simulated in the meantime.',
   ],
   // ------------------------------------------------------- welcome / onboarding
   'welcome.title': ['FIWFH-এ স্বাগতম', 'Welcome to FIWFH'],
@@ -977,7 +977,7 @@ const D = {
   'welcome.intro': ['বিশ্বজুড়ে ক্যারিয়ারের সুযোগ খুঁজুন এবং পছন্দের চাকরি প্রোফাইলে সেভ করুন।', 'Explore global career opportunities and save jobs to your profile.'],
   'welcome.or': ['অথবা', 'or'],
   'welcome.free': [
-    'চাকরি দেখা সবসময় বিনামূল্য — কোনো অ্যাকাউন্টের প্রয়োজন নেই।',
+    'চাকরি দেখা সবসময় বিনামূল্য, কোনো অ্যাকাউন্টের প্রয়োজন নেই।',
     'Browsing jobs is always free and does not require an account.',
   ],
   'welcome.secure': ['আপনার Google অ্যাকাউন্ট দিয়ে নিরাপদে সাইন ইন করুন।', 'Sign in securely with your Google account.'],
@@ -1054,22 +1054,22 @@ const D = {
   'user.selectOccupation': ['বিশ্লেষণ দেখতে অন্তত একটি লক্ষ্য পেশা নির্বাচন করুন', 'Select at least one target occupation to see the analysis'],
   'user.textTooLong': ['এক বা একাধিক ঘরে লেখা অনেক দীর্ঘ। সংক্ষিপ্ত করে আবার চেষ্টা করুন।', 'One or more fields are too long. Shorten them and try again.'],
   'user.alertsOff': ['খবর বন্ধ আছে', 'Alerts are off'],
-  'user.alertsOnNoDelivery': ['পছন্দ সংরক্ষিত হয়েছে — ইমেইল চালু হলে খবর পাবেন', 'Preferences saved — you will get emails once sending starts'],
+  'user.alertsOnNoDelivery': ['পছন্দ সংরক্ষিত হয়েছে, ইমেইল চালু হলে খবর পাবেন', 'Preferences saved, you will get emails once sending starts'],
   'user.alertVisitorTitle': ['ইমেইলে নতুন চাকরির খবর নিন', 'Get job alerts by email'],
-  'user.alertVisitorHelp': ['নতুন চাকরি এলে আপনার বাছাই করা দেশ বা কাজের ধরনের সঙ্গে মিললে ইমেইলে খবর পাবেন। Google অ্যাকাউন্ট লাগবে না — শুধু ইমেইল দিন।', 'When a new job is published that matches a country or sector you pick, you get a daily digest email. No Google account needed — just your email.'],
+  'user.alertVisitorHelp': ['নতুন চাকরি এলে আপনার বাছাই করা দেশ বা কাজের ধরনের সঙ্গে মিললে ইমেইলে খবর পাবেন। Google অ্যাকাউন্ট লাগবে না, শুধু ইমেইল দিন।', 'When a new job is published that matches a country or sector you pick, you get a daily digest email. No Google account needed, just your email.'],
   'user.alertEmail': ['ইমেইল ঠিকানা', 'Email address'],
   'user.alertSubscribe': ['খবর পেতে নাম লিখুন', 'Subscribe'],
-  'user.alertSubscribed': ['নাম লেখা হয়েছে — মিললে নতুন চাকরির খবর ইমেইলে পাবেন।', 'Subscribed — matching new jobs will be emailed to you.'],
+  'user.alertSubscribed': ['নাম লেখা হয়েছে, মিললে নতুন চাকরির খবর ইমেইলে পাবেন।', 'Subscribed, matching new jobs will be emailed to you.'],
   'user.alertInvalidEmail': ['সঠিক ইমেইল ঠিকানা দিন।', 'Please enter a valid email address.'],
   'user.alertSubscribeError': ['এখন নাম লেখা গেল না। আবার চেষ্টা করুন।', 'Could not subscribe right now. Please try again.'],
   'user.alertUnsubscribed': ['খবর বন্ধ করা হয়েছে। আর ইমেইল পাবেন না।', 'Alerts turned off. You will not receive more emails.'],
   'user.alertUnsubscribeError': ['লিংকটি কাজ করল না। আবার চেষ্টা করুন বা আমাদের জানান।', 'That link did not work. Please try again or let us know.'],
-  'user.alertDeliveryOn': ['ইমেইলে খবর চালু আছে — নতুন মিললে খবর পাবেন।', 'Email digest is on — matching new jobs will be emailed.'],
+  'user.alertDeliveryOn': ['ইমেইলে খবর চালু আছে, নতুন মিললে খবর পাবেন।', 'Email digest is on, matching new jobs will be emailed.'],
   'user.alertDeliveryOff': ['আপনার নাম লেখা আছে: ইমেইল পাঠানো চালু হলে নতুন চাকরির খবর পাবেন। এখনো ইমেইল যাচ্ছে না।', 'You are on the waitlist: once email sending starts you will get new-job emails. No email is being sent yet.'],
   'nav.scholarships': ['স্কলারশিপ', 'Scholarships'],
   'nav.careerMatching': ['ক্যারিয়ার ম্যাচিং', 'Career matching'],
   'scholarships.title': ['স্কলারশিপ', 'Scholarships'],
-  'scholarships.intro': ['বিভিন্ন দেশের সরকারি ও আন্তর্জাতিক scholarship programme-এর যাচাই করা তালিকা। প্রতিটি তথ্য official source থেকে নেওয়া — আবেদনের আগে মূল পেজে তারিখ ও যোগ্যতা আবার যাচাই করুন।', 'A verified list of government and international scholarship programmes. Every fact comes from the official source — re-check dates and eligibility on the official page before applying.'],
+  'scholarships.intro': ['বিভিন্ন দেশের সরকারি ও আন্তর্জাতিক scholarship programme-এর যাচাই করা তালিকা। প্রতিটি তথ্য official source থেকে নেওয়া, আবেদনের আগে মূল পেজে তারিখ ও যোগ্যতা আবার যাচাই করুন।', 'A verified list of government and international scholarship programmes. Every fact comes from the official source, re-check dates and eligibility on the official page before applying.'],
   'scholarships.deadline': ['আবেদনের শেষ তারিখ', 'Application deadline'],
   'scholarships.eligibility': ['যোগ্যতা', 'Eligibility'],
   'scholarships.covers': ['কী কী কভার করে', 'What it covers'],
@@ -1081,9 +1081,9 @@ const D = {
   'support.copied': ['কপি হয়েছে', 'Copied'],
   'support.payNote': ['এটা স্বেচ্ছায় website maintenance support। চাকরি পাওয়ার জন্য কোনো টাকা নয়, কোনো guarantee নেই। Support না করলেও FIWFH-এর সব সার্ভিস সম্পূর্ণ free থাকবে।', 'This is voluntary support for website maintenance. It is not a fee for a job and comes with no guarantee. Everything on FIWFH stays completely free whether you support us or not.'],
   'support.numberCopied': ['নম্বর কপি হয়েছে', 'Number copied'],
-  'scholarships.disclaimer': ['FIWFH scholarship দেয় না এবং আবেদনও করে না — এটি শুধু তথ্য সংগ্রহ। কোনো scholarship-এই জায়গা বা নির্বাচনের গ্যারান্টি নেই।', 'FIWFH does not offer or apply for scholarships — this is information only. No scholarship guarantees a place or selection.'],
+  'scholarships.disclaimer': ['FIWFH scholarship দেয় না এবং আবেদনও করে না, এটি শুধু তথ্য সংগ্রহ। কোনো scholarship-এই জায়গা বা নির্বাচনের গ্যারান্টি নেই।', 'FIWFH does not offer or apply for scholarships, this is information only. No scholarship guarantees a place or selection.'],
   'careerMatch.title': ['ক্যারিয়ার ম্যাচিং', 'Career matching'],
-  'careerMatch.intro': ['আপনার শিক্ষা, অভিজ্ঞতা, ভাষা ও দক্ষতা লিখুন — সাইটের প্রকাশিত চাকরিগুলোর লেখা শর্তের সঙ্গে মিলিয়ে দেখাব কোনগুলো আপনার তথ্যের সঙ্গে বেশি মিলে, আর ভবিষ্যতে কোন যোগ্যতা বাড়ালে মিল বাড়তে পারে।', 'Write your education, experience, languages and skills — we compare them with the written requirements of published jobs on this site, show which ones line up best, and what to build next time.'],
+  'careerMatch.intro': ['আপনার শিক্ষা, অভিজ্ঞতা, ভাষা ও দক্ষতা লিখুন, সাইটের প্রকাশিত চাকরিগুলোর লেখা শর্তের সঙ্গে মিলিয়ে দেখাব কোনগুলো আপনার তথ্যের সঙ্গে বেশি মিলে, আর ভবিষ্যতে কোন যোগ্যতা বাড়ালে মিল বাড়তে পারে।', 'Write your education, experience, languages and skills, we compare them with the written requirements of published jobs on this site, show which ones line up best, and what to build next time.'],
   'careerMatch.education': ['সর্বোচ্চ শিক্ষা', 'Highest education'],
   'careerMatch.years': ['কাজের অভিজ্ঞতা (বছর)', 'Work experience (years)'],
   'careerMatch.languages': ['যে ভাষাগুলো জানেন', 'Languages you know'],
@@ -1096,7 +1096,7 @@ const D = {
   'careerMatch.adviceTitle': ['ভবিষ্যতের জন্য পরামর্শ', 'What to build next'],
   'careerMatch.deadline': ['আবেদনের শেষ তারিখ', 'Application deadline'],
   'careerMatch.viewJob': ['চাকরি দেখুন', 'View job'],
-  'careerMatch.noResults': ['কোনো চাকরি পাওয়া যায়নি — পছন্দ বদলে আবার চেষ্টা করুন।', 'No jobs found — try different choices.'],
+  'careerMatch.noResults': ['কোনো চাকরি পাওয়া যায়নি, পছন্দ বদলে আবার চেষ্টা করুন।', 'No jobs found, try different choices.'],
   'careerMatch.seeAllJobs': ['সব চাকরি দেখুন', 'See all jobs'],
   'careerMatch.eduAligned': ['শিক্ষার যোগ্যতা মিলেছে', 'Education lines up'],
   'careerMatch.expAligned': ['অভিজ্ঞতার স্তর মিলেছে', 'Experience level lines up'],
@@ -1106,8 +1106,8 @@ const D = {
   'careerMatch.langMissing': ['এই ভাষা চাওয়া হয়েছে', 'Language asked for'],
   'careerMatch.langWeaker': ['এই ভাষায় স্তর বাড়ানো দরকার', 'This language needs a higher level'],
   'careerMatch.skillsMatched': ['মিলেছে এমন দক্ষতা', 'Matching skills'],
-  'user.storageCloud': ['সংরক্ষণ: আপনার অ্যাকাউন্টে — অন্য ডিভাইসে দেখা যাবে', 'Storage: in your account — visible on other devices'],
-  'user.storageLocal': ['সংরক্ষণ: শুধু এই ব্রাউজারে — অন্য ডিভাইসে দেখা যাবে না', 'Storage: this browser only — not visible on other devices'],
+  'user.storageCloud': ['সংরক্ষণ: আপনার অ্যাকাউন্টে, অন্য ডিভাইসে দেখা যাবে', 'Storage: in your account, visible on other devices'],
+  'user.storageLocal': ['সংরক্ষণ: শুধু এই ব্রাউজারে, অন্য ডিভাইসে দেখা যাবে না', 'Storage: this browser only, not visible on other devices'],
   'user.storageMigrated': ['পুরনো ব্রাউজার তথ্য ক্লাউডে সরানো হয়েছে', 'Previous browser data was moved to the cloud'],
   'user.preferencesTitle': ['দেশ ও ভাষার পছন্দ', 'Country and language preferences'],
   'user.preferencesIntro': ['আপনার পছন্দের দেশ ও পেশা সংরক্ষিত হয় এবং ড্যাশবোর্ডে দেখানো হয়।', 'Your preferred countries and occupations are saved and shown on the dashboard.'],
@@ -1116,20 +1116,20 @@ const D = {
   'user.savedRemovedShort': ['সরানো হয়েছে', 'Removed'],
   'page.dashboardDesc': ['আপনার FIWFH অ্যাকাউন্টের সারসংক্ষেপ। মালিক স্থায়ী ডেটা স্টোর কনফিগার না করলে তথ্য ব্রাউজারেই থাকে।', 'Your FIWFH account summary. Your data stays in your browser unless a persistent store is configured by the site owner.'],
   'page.savedDesc': ['আপনি পরে দেখার জন্য সংরক্ষণ করা চাকরি। নিজের তালিকা দেখতে সাইন ইন করুন।', 'Jobs you saved for later. Sign in to see your own list.'],
-  'page.favoritesDesc': ['আপনার পছন্দের চাকরি — সংরক্ষিত চাকরি থেকে আলাদা একটি তালিকা।', 'Your favorite jobs, kept separately from saved jobs.'],
+  'page.favoritesDesc': ['আপনার পছন্দের চাকরি, সংরক্ষিত চাকরি থেকে আলাদা একটি তালিকা।', 'Your favorite jobs, kept separately from saved jobs.'],
   'account.availableNow': ['এখন ব্যবহার করতে পারেন', 'Available now'],
   'account.availableIntro': ['নিচের কাজগুলো আপনার অ্যাকাউন্টে এখনই করা যায়।', 'These things work in your account now.'],
-  'account.savedNow': ['চাকরি সংরক্ষণ ও পছন্দের তালিকা — আলাদা দুটি তালিকা, সাইন ইন করা প্রতিটি ব্যবহারকারীর জন্য আলাদা।', 'Save jobs and keep a separate list of favorites, each private to the signed-in user.'],
+  'account.savedNow': ['চাকরি সংরক্ষণ ও পছন্দের তালিকা, আলাদা দুটি তালিকা, সাইন ইন করা প্রতিটি ব্যবহারকারীর জন্য আলাদা।', 'Save jobs and keep a separate list of favorites, each private to the signed-in user.'],
   'account.dashboardNow': ['ড্যাশবোর্ডে প্রোফাইল, সংরক্ষিত চাকরি এবং পছন্দের এক ঝলক।', 'A dashboard with your profile, saved jobs and favorites at a glance.'],
   'account.prefsNow': ['দেশ ও পেশার পছন্দ সংরক্ষণ করা যায়।', 'You can save preferred countries and occupations.'],
   'account.alertsNow': ['অ্যালার্টের পছন্দ সংরক্ষিত হয়; ইমেইল পাঠানো চালু না হওয়া পর্যন্ত কোনো বার্তা পাঠানো হয় না।', 'Alert preferences are saved; no message is sent until email sending starts.'],
-  'account.careerNow': ['ক্যারিয়ার প্রস্তুতি যাচাইকৃত প্রমাণের সাথে তুলনা করে — কোনো যোগ্যতার সিদ্ধান্ত নয়।', 'Career readiness compares your information with verified evidence — it is not an eligibility decision.'],
+  'account.careerNow': ['ক্যারিয়ার প্রস্তুতি যাচাইকৃত প্রমাণের সাথে তুলনা করে, কোনো যোগ্যতার সিদ্ধান্ত নয়।', 'Career readiness compares your information with verified evidence, it is not an eligibility decision.'],
   'account.stillPlanned': ['এখনো পরিকল্পনা', 'Still planned'],
   'account.plannedIntro': ['নিচের দুটি এখনো তৈরি হয়নি। কোনো তারিখ প্রতিশ্রুতি দেওয়া হয় না।', 'The two items below are not built yet. No date is promised.'],
   'account.plannedHistory': ['আবেদনের ইতিহাস', 'Application history'],
   'account.plannedHistoryText': ['কোথায় কবে আবেদন করেছেন, নিজের জন্য লিখে রাখার ব্যবস্থা।', 'A way to record where and when you applied, for your own reference.'],
   'account.plannedReminders': ['মেয়াদ শেষের সতর্কতা', 'Deadline reminders'],
-  'account.plannedRemindersText': ['শুধু আপনি চাইলে আবেদনের শেষ তারিখের আগে মনে করিয়ে দেওয়া — বিতরণ পরিষেবা ছাড়া এটি সম্ভব নয়।', 'A reminder before a deadline, only if you ask — this needs a delivery service first.'],
+  'account.plannedRemindersText': ['শুধু আপনি চাইলে আবেদনের শেষ তারিখের আগে মনে করিয়ে দেওয়া, বিতরণ পরিষেবা ছাড়া এটি সম্ভব নয়।', 'A reminder before a deadline, only if you ask, this needs a delivery service first.'],
   'account.hubIntro': ['আপনার FIWFH অ্যাকাউন্ট, সংরক্ষিত চাকরি ও পছন্দ এক জায়গায় পরিচালনা করুন।', 'Manage your FIWFH account, saved jobs and preferences from one place.'],
   'account.cardProfileDesc': ['আপনার Google প্রোফাইল তথ্য ও নাম দেখুন এবং সম্পাদনা করুন।', 'View and edit the name and details Google provides.'],
   'account.cardFavoritesDesc': ['আপনার পছন্দের চাকরি আলাদা তালিকায় রাখুন।', 'Keep the jobs you favour in a separate list.'],

@@ -34,7 +34,7 @@ export const REGIONS: Region[] = [
     shortBn: 'মধ্যপ্রাচ্য',
     shortEn: 'Middle East',
     descriptionBn:
-      'সৌদি আরব, সংযুক্ত আরব আমিরাত, কাতার, কুয়েত, ওমান ও বাহরাইন — বাংলাদেশি কর্মীদের জন্য সবচেয়ে বড় গন্তব্য অঞ্চল। এখানে নির্মাণ, ড্রাইভিং, হোটেল, নিরাপত্তা ও কারখানার কাজ বেশি দেখা যায়।',
+      'সৌদি আরব, সংযুক্ত আরব আমিরাত, কাতার, কুয়েত, ওমান ও বাহরাইন, বাংলাদেশি কর্মীদের জন্য সবচেয়ে বড় গন্তব্য অঞ্চল। এখানে নির্মাণ, ড্রাইভিং, হোটেল, নিরাপত্তা ও কারখানার কাজ বেশি দেখা যায়।',
     descriptionEn:
       'Saudi Arabia, the United Arab Emirates, Qatar, Kuwait, Oman and Bahrain are the largest destinations for Bangladeshi workers. Construction, driving, hospitality, security and factory work are most common here.',
     order: 1,
@@ -58,7 +58,7 @@ export const REGIONS: Region[] = [
     shortBn: 'এশিয়া',
     shortEn: 'Asia',
     descriptionBn:
-      'জাপান, দক্ষিণ কোরিয়া, মালয়েশিয়া ও সিঙ্গাপুর — দক্ষতা ও ভাষা শিখে যাওয়ার সুযোগ বেশি। কোরিয়া ও জাপানে সরকারি কর্মসূচির মাধ্যমে যাওয়া যায়।',
+      'জাপান, দক্ষিণ কোরিয়া, মালয়েশিয়া ও সিঙ্গাপুর, দক্ষতা ও ভাষা শিখে যাওয়ার সুযোগ বেশি। কোরিয়া ও জাপানে সরকারি কর্মসূচির মাধ্যমে যাওয়া যায়।',
     descriptionEn:
       'Japan, South Korea, Malaysia and Singapore offer strong routes for workers who invest in skills and language. Korea and Japan have government-run programmes.',
     order: 3,
@@ -118,7 +118,7 @@ export const REGIONS: Region[] = [
     shortBn: 'রিমোট',
     shortEn: 'Remote',
     descriptionBn:
-      'রিমোট কাজ কোনো নির্দিষ্ট গন্তব্য দেশের সঙ্গে যুক্ত নয় — নিয়োগকর্তা একাধিক দেশ থেকে লোক নেন, আর যোগ্যতার নিয়ম আসে নিয়োগকর্তার নিজের দেশের শ্রম ও ভিসা আইন থেকে। আবেদনের আগে কাজের সময় অঞ্চল (টাইম জোন), পেমেন্টের মাধ্যম এবং বাংলাদেশ থেকে কাজ করার অনুমতি আছে কি না তা নিয়োগকর্তার কাছেই লিখিতভাবে নিশ্চিত করুন।',
+      'রিমোট কাজ কোনো নির্দিষ্ট গন্তব্য দেশের সঙ্গে যুক্ত নয়, নিয়োগকর্তা একাধিক দেশ থেকে লোক নেন, আর যোগ্যতার নিয়ম আসে নিয়োগকর্তার নিজের দেশের শ্রম ও ভিসা আইন থেকে। আবেদনের আগে কাজের সময় অঞ্চল (টাইম জোন), পেমেন্টের মাধ্যম এবং বাংলাদেশ থেকে কাজ করার অনুমতি আছে কি না তা নিয়োগকর্তার কাছেই লিখিতভাবে নিশ্চিত করুন।',
     descriptionEn:
       'Remote roles are not tied to one destination country: an employer hires across borders, and the eligibility rules come from the employer’s own country and its labour and tax law. Before applying, confirm in writing the working time zone, how you are paid, and whether the employer accepts applicants working from Bangladesh.',
     order: 8,

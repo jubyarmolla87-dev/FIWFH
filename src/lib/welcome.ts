@@ -1,4 +1,4 @@
-/** First-visit welcome policy — pure and testable, with no personal data. */
+/** First-visit welcome policy, pure and testable, with no personal data. */
 
 export const WELCOME_SEEN_KEY = 'fiwfh_welcome_seen';
 /** A public page URL saved when a signed-out visitor tries a private action. */

@@ -1,5 +1,5 @@
 /**
- * Visitor job-alert subscriptions — pure validation/matching logic shared by
+ * Visitor job-alert subscriptions, pure validation/matching logic shared by
  * the subscribe form (browser) and mirrored by the digest sender in
  * `api/_lib/alerts/`. No Firebase and no network code lives here, so the
  * rules that decide "who gets which email" are unit-testable offline.
@@ -147,7 +147,7 @@ export function buildSubscriptionDoc(
 
 /** Unsubscribe URL path (relative) for a subscription, used in every email.
  *  The alerts account page lives at /alerts/ (and /bn/alerts/), like the
- *  other account sub-pages — there is no /profile/alerts/ route. */
+ *  other account sub-pages, there is no /profile/alerts/ route. */
 export function unsubscribePath(lang: AlertLang, subscriptionId: string, token: string): string {
   const prefix = lang === 'bn' ? '/bn' : '';
   const query = new URLSearchParams({ unsub: subscriptionId, t: token });

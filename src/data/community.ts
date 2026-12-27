@@ -47,7 +47,7 @@ export const ALLOWED_COMMUNITY_HOSTS = ['wa.me', 'chat.whatsapp.com', 'whatsapp.
  * A hostname alone is not enough: `https://whatsapp.com/` (the marketing site)
  * or `https://t.me/` would open the wrong destination and still pass a
  * host-only check. Each host therefore also has to carry an invite-shaped path.
- * `whatsapp.com` is the widest host, so it is pinned to `/channel/<id>` — that
+ * `whatsapp.com` is the widest host, so it is pinned to `/channel/<id>`, that
  * is the only form the official WhatsApp Channel uses.
  */
 const ALLOWED_COMMUNITY_PATHS: Record<(typeof ALLOWED_COMMUNITY_HOSTS)[number], RegExp> = {
@@ -64,9 +64,9 @@ export const COMMUNITY_CHANNELS: CommunityChannel[] = [
     nameEn: 'FIWFH Official Channel',
     nameBn: 'FIWFH অফিসিয়াল চ্যানেল',
     descriptionEn:
-      'Official announcements about new verified jobs, guides and corrections. Read-only updates — no job applications or personal messages.',
+      'Official announcements about new verified jobs, guides and corrections. Read-only updates, no job applications or personal messages.',
     descriptionBn:
-      'নতুন যাচাইকৃত চাকরি, গাইড ও সংশোধনী নিয়ে অফিসিয়াল ঘোষণা। শুধু পড়ার জন্য আপডেট — চাকরির আবেদন বা ব্যক্তিগত বার্তা নয়।',
+      'নতুন যাচাইকৃত চাকরি, গাইড ও সংশোধনী নিয়ে অফিসিয়াল ঘোষণা। শুধু পড়ার জন্য আপডেট, চাকরির আবেদন বা ব্যক্তিগত বার্তা নয়।',
     joinLabelEn: 'Open Telegram channel',
     joinLabelBn: 'Telegram চ্যানেল খুলুন',
     lastCheckedAt: '2026-11-21',
@@ -232,12 +232,12 @@ export function communityJoinUrl(channel: CommunityChannel): string | null {
 /**
  * Official Facebook Page (owner-supplied 2026-12-12). This is a public Page,
  * not a community invite, so it is deliberately NOT part of
- * COMMUNITY_CHANNELS or the invite allowlist above — it renders as its own
+ * COMMUNITY_CHANNELS or the invite allowlist above, it renders as its own
  * card on the Community page and only through `facebookPageUrlOrNull()`.
  */
 export const FACEBOOK_PAGE = {
   url: 'https://www.facebook.com/fiwfhly',
-  nameEn: 'Fiwfhly — Overseas Job News',
+  nameEn: 'Fiwfhly, Overseas Job News',
   nameBn: 'Fiwfhly বিদেশে চাকরির খবর',
   descriptionEn:
     'Official FIWFH Facebook Page for overseas job news, guide updates and scam warnings.',
@@ -270,9 +270,9 @@ export function facebookPageUrlOrNull(): string | null {
 /** Official social profiles (owner handles, added 2026-12-19). */
 export const SOCIAL_LINKS = [
   { id:'facebook-group', emoji:'👥', url:'https://www.facebook.com/groups/1469056255387824', nameBn:'FIWFH Facebook গ্রুপ', nameEn:'FIWFH Facebook Group', descBn:'আলোচনা ও অভিজ্ঞতা শেয়ারের গ্রুপ। দালালের বিজ্ঞাপন ও টাকা চাওয়া নিষেধ।', descEn:'Discussion group. No agent ads, no asking for money.', labelBn:'Facebook গ্রুপে যোগ দিন', labelEn:'Join Facebook Group' },
-  { id:'youtube', emoji:'▶️', url:'https://www.youtube.com/@fiwfhjobs', nameBn:'YouTube — @fiwfhjobs', nameEn:'YouTube — @fiwfhjobs', descBn:'চাকরির খবর ও গাইডের ভিডিও।', descEn:'Job news and guide videos.', labelBn:'YouTube চ্যানেল খুলুন', labelEn:'Open YouTube channel' },
-  { id:'tiktok', emoji:'🎵', url:'https://www.tiktok.com/@fiwfhly', nameBn:'TikTok — @fiwfhly', nameEn:'TikTok — @fiwfhly', descBn:'ছোট ভিডিওতে চাকরির খবর ও সতর্কতা।', descEn:'Short videos with job news and warnings.', labelBn:'TikTok খুলুন', labelEn:'Open TikTok' },
-  { id:'instagram', emoji:'📸', url:'https://www.instagram.com/fiwfhly/', nameBn:'Instagram — @fiwfhly', nameEn:'Instagram — @fiwfhly', descBn:'Reels ও পোস্টারে চাকরির খবর।', descEn:'Job news in Reels and posters.', labelBn:'Instagram খুলুন', labelEn:'Open Instagram' },
-  { id:'threads', emoji:'🧵', url:'https://www.threads.net/@fiwfhly', nameBn:'Threads — @fiwfhly', nameEn:'Threads — @fiwfhly', descBn:'ছোট আপডেট ও আলোচনা।', descEn:'Short updates and discussion.', labelBn:'Threads খুলুন', labelEn:'Open Threads' },
-  { id:'pinterest', emoji:'📌', url:'https://www.pinterest.com/fiwfhly/', nameBn:'Pinterest — @fiwfhly', nameEn:'Pinterest — @fiwfhly', descBn:'চাকরির পোস্টার ও গাইডের Pin।', descEn:'Job posters and guide Pins.', labelBn:'Pinterest খুলুন', labelEn:'Open Pinterest' },
+  { id:'youtube', emoji:'▶️', url:'https://www.youtube.com/@fiwfhjobs', nameBn:'YouTube, @fiwfhjobs', nameEn:'YouTube, @fiwfhjobs', descBn:'চাকরির খবর ও গাইডের ভিডিও।', descEn:'Job news and guide videos.', labelBn:'YouTube চ্যানেল খুলুন', labelEn:'Open YouTube channel' },
+  { id:'tiktok', emoji:'🎵', url:'https://www.tiktok.com/@fiwfhly', nameBn:'TikTok, @fiwfhly', nameEn:'TikTok, @fiwfhly', descBn:'ছোট ভিডিওতে চাকরির খবর ও সতর্কতা।', descEn:'Short videos with job news and warnings.', labelBn:'TikTok খুলুন', labelEn:'Open TikTok' },
+  { id:'instagram', emoji:'📸', url:'https://www.instagram.com/fiwfhly/', nameBn:'Instagram, @fiwfhly', nameEn:'Instagram, @fiwfhly', descBn:'Reels ও পোস্টারে চাকরির খবর।', descEn:'Job news in Reels and posters.', labelBn:'Instagram খুলুন', labelEn:'Open Instagram' },
+  { id:'threads', emoji:'🧵', url:'https://www.threads.net/@fiwfhly', nameBn:'Threads, @fiwfhly', nameEn:'Threads, @fiwfhly', descBn:'ছোট আপডেট ও আলোচনা।', descEn:'Short updates and discussion.', labelBn:'Threads খুলুন', labelEn:'Open Threads' },
+  { id:'pinterest', emoji:'📌', url:'https://www.pinterest.com/fiwfhly/', nameBn:'Pinterest, @fiwfhly', nameEn:'Pinterest, @fiwfhly', descBn:'চাকরির পোস্টার ও গাইডের Pin।', descEn:'Job posters and guide Pins.', labelBn:'Pinterest খুলুন', labelEn:'Open Pinterest' },
 ] as const;

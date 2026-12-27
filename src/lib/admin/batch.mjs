@@ -31,7 +31,7 @@ export function emptyManifest() {
 }
 
 /** Parse manifest file text. Null/empty means no batches yet. Throws on
- *  corrupt JSON or shape — callers must never silently overwrite it. */
+ *  corrupt JSON or shape, callers must never silently overwrite it. */
 export function parseManifest(text) {
   if (text === null || text === undefined || String(text).trim() === '') return emptyManifest();
   let parsed;
@@ -120,8 +120,7 @@ export function slugifyBatchId(title, today) {
  *  - `[{id, job}, …]`
  *  - `{id|batchId, title, jobs: [{id, job} | {…flat job fields, id}]}`
  *  - a single flat job object
- * Returns `{batchId, title, entries: [{id, job}]}` (values may be missing —
- * validation downstream reports what is wrong, per job).
+ * Returns `{batchId, title, entries: [{id, job}]}` (values may be missing, * validation downstream reports what is wrong, per job).
  */
 export function parseBatchImport(input) {
   let data = input;
@@ -174,7 +173,7 @@ export function prepareBatchJobs(entries, registries, today) {
       job.reviewDueAt = addDays(job.lastVerifiedAt, 7);
     }
     if (job.demo === true) push('demo', 'Demo records cannot be imported into a publish batch');
-    if (job.verification === 'C') push('verification', 'Verification level C can never be published — do not import it');
+    if (job.verification === 'C') push('verification', 'Verification level C can never be published, do not import it');
     for (const e of validateJob(job, registries)) push(e.field, e.message);
     jobs.push({ id, job });
   });

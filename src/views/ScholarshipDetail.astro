@@ -22,7 +22,7 @@ const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 <MainLayout
   lang={lang}
   path={`scholarships/${s.id}`}
-  title={`${s.name} — ${countryName}`}
+  title={`${s.name}, ${countryName}`}
   description={s.eligibility[lang]}
 >
   <div class="container">
@@ -55,7 +55,7 @@ const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
           {s.deadline
             ? <strong>{formatDate(s.deadline, lang)}</strong>
             : <span>{L('এই মুহূর্তে নির্দিষ্ট তারিখ নেই', 'No fixed date right now')}</span>}
-          <span class="muted"> — {s.deadlineNote[lang]}</span>
+          <span class="muted">, {s.deadlineNote[lang]}</span>
         </p>
       </section>
 

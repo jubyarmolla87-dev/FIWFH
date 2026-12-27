@@ -75,7 +75,7 @@ if (root) {
     li.appendChild(link);
     const meta = document.createElement('span');
     meta.className = 'muted small';
-    meta.textContent = ` — ${job.employer}, ${job.countryName}`;
+    meta.textContent = `, ${job.employer}, ${job.countryName}`;
     li.appendChild(meta);
     if (job.deadline && job.deadline < dateInZone(OPERATIONAL_TIMEZONE)) {
       const badge = document.createElement('span');
@@ -107,7 +107,7 @@ if (root) {
       const job = catalog.find((j) => j.id === id);
       if (!job) {
         const li = document.createElement('li');
-        li.textContent = `${id} — ${strings.unavailable ?? 'No longer available'}`;
+        li.textContent = `${id}, ${strings.unavailable ?? 'No longer available'}`;
         ul.appendChild(li);
       } else {
         ul.appendChild(jobItem(job));
@@ -157,7 +157,7 @@ if (root) {
       if (statusText) {
         const badge = document.createElement('span');
         badge.className = 'muted small';
-        badge.textContent = ` — ${statusText}`;
+        badge.textContent = `, ${statusText}`;
         li.appendChild(badge);
       }
       if (item.evidenceUrl) {

@@ -1,5 +1,5 @@
 /**
- * Job-alert delivery preparation — provider-independent and offline.
+ * Job-alert delivery preparation, provider-independent and offline.
  *
  * Nothing here sends a message. A real provider is a *future* implementation
  * of `NotificationProvider`; with no provider the result is an honest

@@ -3,7 +3,7 @@ import { hasPublishedSalaryEvidence, formatAmount, currencySymbol, PREFIX_CURREN
 import { toBnDigits } from './dates.ts';
 
 /**
- * Honest "typical" values derived from other published jobs — used only
+ * Honest "typical" values derived from other published jobs, used only
  * where a job itself does not state a salary, education or experience level.
  * Every estimate is computed from real, evidence-backed sibling records and
  * is always labelled আনুমানিক / Estimated or সাধারণত / Usually, so it can
@@ -37,14 +37,15 @@ function quantile(v:number[],q:number){const a=[...v].sort((x,y)=>x-y);return a[
 
 /**
  * Strip a leading missing-information prefix some records carry from their
- * authored text (e.g. "Qualification উল্লেখ নেই —; food safety জ্ঞান"), so
+ * authored text (e.g. "Qualification উল্লেখ নেই,; food safety জ্ঞান"), so
  * the reader sees the actual requirement, never the broken placeholder.
  * Returns '' when nothing remains after the prefix.
  */
 export function cleanStatedText(text: string): string {
   return text
+    .replace(/\s*\u2014\s*/g, ', ')
     .trim()
-    .replace(/^(?:Qualification\s+)?(?:উল্লেখ নেই|তথ্য দেওয়া হয়নি|Not mentioned|Not stated)\s*[-—:;।.,]*\s*/i, '')
+    .replace(/^(?:Qualification\s+)?(?:উল্লেখ নেই|তথ্য দেওয়া হয়নি|Not mentioned|Not stated)\s*[-\u2014:;।.,]*\s*/i, '')
     .trim();
 }
 
@@ -114,7 +115,7 @@ function computeJobEstimates(records: JobRecord[]): JobEstimates {
       addTo(cGroups, d.country, groupKey, min, max);
     }
     if (d.education) {
-      // Count only the cleaned requirement text — a record whose education
+      // Count only the cleaned requirement text, a record whose education
       // is just a missing-info prefix must never become the "typical" text.
       const bn = cleanStatedText(d.education.bn);
       const en = cleanStatedText(d.education.en);

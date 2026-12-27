@@ -33,7 +33,7 @@ interface Props {
   endingCounts: { week: number };
   womenCount?: number;
   /** Data-driven options (only values present in live jobs, with counts).
-      "Unknown / not stated" is its own option — never merged into a
+      "Unknown / not stated" is its own option, never merged into a
       positive claim. */
   visaOptions?: FilterOption[];
   salaryOptions?: FilterOption[];
@@ -181,8 +181,8 @@ const expLabel: Record<string, string> = {
       </div>
       <p class="jf-note">
         {L(
-          'শুধু বিজ্ঞপ্তিতে স্পষ্ট লেখা থাকলেই "আছে" ধরা হয়েছে। উল্লেখ না থাকলে সেটা আলাদা করে দেখানো হয়েছে — অনুমান করা হয়নি।',
-          'Counted as "yes" only when the advertisement says so. Not stated is shown separately — never guessed.',
+          'শুধু বিজ্ঞপ্তিতে স্পষ্ট লেখা থাকলেই "আছে" ধরা হয়েছে। উল্লেখ না থাকলে সেটা আলাদা করে দেখানো হয়েছে, অনুমান করা হয়নি।',
+          'Counted as "yes" only when the advertisement says so. Not stated is shown separately, never guessed.',
         )}
       </p>
     </details>

@@ -19,7 +19,7 @@ const { lang, jobs } = Astro.props;
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 
 /* Client-side catalog: only the fields matching is allowed to compare.
-   Nothing private is involved — every field here is already public. */
+   Nothing private is involved, every field here is already public. */
 const catalog: MatchJob[] = jobs.map((job) => {
   const d = job.data;
   const country = getCountry(d.country);
@@ -95,9 +95,9 @@ const strings = {
   strongCount: L('ভালো মিল', 'Good matches'),
   partialCount: L('আংশিক মিল / কিছু ঘাটতি আছে', 'Partial matches / some gaps'),
   betterTitle: L('আরো ভালো চাকরি পেতে কী করবেন', 'How to get a better job'),
-  betterSkills: L('🛠️ দক্ষতা: উপরে বারবার চাওয়া দক্ষতাগুলোর প্রশিক্ষণ/সার্টিফিকেট নিন — একটা কাজ ভালোভাবে শিখলে বেতন ও সুযোগ দুটোই বাড়ে।', '🛠️ Skills: train or certify in the skills asked for again and again above — mastering one trade raises both pay and chances.'),
+  betterSkills: L('🛠️ দক্ষতা: উপরে বারবার চাওয়া দক্ষতাগুলোর প্রশিক্ষণ/সার্টিফিকেট নিন, একটা কাজ ভালোভাবে শিখলে বেতন ও সুযোগ দুটোই বাড়ে।', '🛠️ Skills: train or certify in the skills asked for again and again above, mastering one trade raises both pay and chances.'),
   betterLanguage: L('🗣️ ভাষা: যে দেশে যেতে চান, সেই দেশের ভাষার basic কথাবার্তা শিখুন; English conversational হলেও অনেক চাকরিতে এগিয়ে থাকবেন।', '🗣️ Language: learn basic conversation in your target country\'s language; even conversational English puts you ahead for many jobs.'),
-  betterExperience: L('🧰 অভিজ্ঞতা: দেশে হোক বা বিদেশে, একই কাজে ২+ বছরের অভিজ্ঞতার প্রমাণ (experience letter) জোগাড় করুন — mid স্তরের চাকরির দরজা খুলবে।', '🧰 Experience: collect proof (experience letters) of 2+ years in the same trade, at home or abroad — it opens mid-level jobs.'),
+  betterExperience: L('🧰 অভিজ্ঞতা: দেশে হোক বা বিদেশে, একই কাজে ২+ বছরের অভিজ্ঞতার প্রমাণ (experience letter) জোগাড় করুন, mid স্তরের চাকরির দরজা খুলবে।', '🧰 Experience: collect proof (experience letters) of 2+ years in the same trade, at home or abroad, it opens mid-level jobs.'),
   betterDocs: L('📄 কাগজপত্র: পাসপোর্ট, সার্টিফিকেট ও CV ঠিকঠাক রাখুন, আর আবেদনের শেষ তারিখের আগেই মূল সোর্সে আবেদন করুন। কাউকে চাকরির জন্য টাকা দেবেন না।', '📄 Documents: keep passport, certificates and CV ready, and apply at the original source before the deadline. Never pay anyone for a job.'),
 };
 ---
@@ -167,7 +167,7 @@ const strings = {
         </fieldset>
 
         <fieldset class="cm-group">
-          <legend>🛠️ {t(lang, 'careerMatch.skills')} — {L('ট্যাপ করে বাছুন','tap to select')}</legend>
+          <legend>🛠️ {t(lang, 'careerMatch.skills')}, {L('ট্যাপ করে বাছুন','tap to select')}</legend>
           <div class="cm-chips">
             {skillChips.map((o)=>(<label class="cm-chip"><input type="checkbox" name="cm-skill" value={o.v} /><span>{lang==='en'?o.en:o.bn}</span></label>))}
           </div>

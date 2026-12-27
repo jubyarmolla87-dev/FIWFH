@@ -55,9 +55,9 @@ export function isDirectApplication(
 /**
  * How the call-to-action should be worded for this destination.
  *
- * `apply`     — a real vacancy page: "Apply Now".
- * `career`    — the employer's own career site: say so, do not imply a form.
- * `source`    — aggregator, article or unverified link: "Apply at original source".
+ * `apply`, a real vacancy page: "Apply Now".
+ * `career`, the employer's own career site: say so, do not imply a form.
+ * `source`, aggregator, article or unverified link: "Apply at original source".
  *
  * This only chooses wording. The link, UTM parameters and destination are never
  * changed, and a non-apply destination can never be presented as a vacancy.

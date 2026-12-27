@@ -94,7 +94,7 @@ export function analyseCareer(
       const cp = countryProfiles.find((p) => p.occupationId === occupationId && p.countryId === countryId);
       if (!cp) {
         gaps.push({
-          label: `${countryName} — ${lang === 'bn' ? occupation.name.bn : occupation.name.en}`,
+          label: `${countryName}, ${lang === 'bn' ? occupation.name.bn : occupation.name.en}`,
           value: L('এই দেশে পেশার কোনো যাচাইকৃত তথ্য FIWFH-এ নেই', 'No verified FIWFH occupation information for this country'),
           status: 'unknown',
         });
@@ -109,19 +109,19 @@ export function analyseCareer(
       for (const [key, labelText] of fields) {
         const field = cp[key];
         if (!field) {
-          gaps.push({ label: `${countryName} — ${labelText}`, value: L('প্রমাণ নেই', 'No evidence'), status: 'unknown' });
+          gaps.push({ label: `${countryName}, ${labelText}`, value: L('প্রমাণ নেই', 'No evidence'), status: 'unknown' });
           continue;
         }
         const status = deriveClaimSet(field.evidence, REVIEW_POLICIES[field.policyId], today);
         if (status === 'verified' || status === 'corroborated') {
           matched.push({
-            label: `${countryName} — ${labelText}`,
+            label: `${countryName}, ${labelText}`,
             value: typeof field.value === 'string' ? field.value : JSON.stringify(field.value),
             status: 'verified',
             ...(field.evidence.refs[0] ? { evidenceUrl: field.evidence.refs[0].url } : {}),
           });
         } else {
-          gaps.push({ label: `${countryName} — ${labelText}`, value: L('যাচাই করা হয়নি', 'Not verified'), status: 'not-verified' });
+          gaps.push({ label: `${countryName}, ${labelText}`, value: L('যাচাই করা হয়নি', 'Not verified'), status: 'not-verified' });
         }
       }
     }

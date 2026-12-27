@@ -31,7 +31,7 @@ interface Props {
   breadcrumbItems?: { label: string; href?: string }[];
 }
 
-const {
+let {
   lang,
   path,
   title,
@@ -42,6 +42,9 @@ const {
   breadcrumbItems,
 } = Astro.props;
 
+const cleanDash = (s: string) => s.replace(/\s*\u2014\s*/g, ', ');
+title = cleanDash(title);
+description = cleanDash(description);
 const canonical = `${SITE_URL}${localePath(lang, path)}`;
 const alts = alternates(path);
 const htmlLang = lang === 'en' ? 'en' : 'bn';
@@ -51,7 +54,7 @@ const htmlLang = lang === 'en' ? 'en' : 'bn';
 const { languageCounts } = await loadSite();
 const fullTitle =
   path === ''
-    ? `${SITE.brand} — ${lang === 'en' ? SITE.taglineEn : SITE.taglineBn}`
+    ? `${SITE.brand}, ${lang === 'en' ? SITE.taglineEn : SITE.taglineBn}`
     : `${title} · ${SITE.brand}`;
 const robots =
   INDEXING_ENABLED && !IS_PREVIEW && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
@@ -109,7 +112,7 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
         reader opening an English URL is taken to its /bn/ twin; an explicit
         earlier choice ('fiwfh_lang' = 'en' | 'bn', set by the ENG/BN switch)
         is honoured on every page. Mirrors defaultLanguageRedirect() in
-        src/i18n/routing.ts — keep the two in sync. Runs before first paint
+        src/i18n/routing.ts, keep the two in sync. Runs before first paint
         so the wrong-language page never flashes. */}
     <script is:inline>
       (() => {
@@ -150,7 +153,7 @@ const allJsonLd = [jsonLd, breadcrumbJsonLd].flat().filter(Boolean);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.brand} — Jobs`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.brand}, Jobs`} href="/rss.xml" />
 
     {/* `</script>` inside a title would end the block early, so `<` is escaped.
         \u003c is a valid JSON escape, so parsers read the same value. */}

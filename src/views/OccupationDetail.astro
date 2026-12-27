@@ -43,7 +43,7 @@ const breadcrumbItems = [
             {getSector(a.sectorId)?.nameEn ?? a.sectorId}{a.role === 'secondary' ? ` (${lang === 'en' ? 'secondary' : 'গৌণ'})` : ''}
           </a>
         ))}
-        <span class="chip">{lang === 'en' ? 'Identity checked' : 'পরিচয় যাচাইকৃত'}: {lastCheckedAt(occupation.identity) ?? '—'}</span>
+        <span class="chip">{lang === 'en' ? 'Identity checked' : 'পরিচয় যাচাইকৃত'}: {lastCheckedAt(occupation.identity) ?? ', '}</span>
       </div>
     </div>
 

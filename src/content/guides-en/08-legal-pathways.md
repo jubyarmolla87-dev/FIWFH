@@ -7,13 +7,13 @@ The government itself contracts with a foreign employer and sends workers. There
 The agency must hold a BMET licence, and the job's demand letter must be government-approved. Verifying the licence first is mandatory.
 
 **3. The employer's own website**
-Large international companies advertise on their own careers pages. Applying directly avoids an intermediary's cost — but you have to understand the visa and work-permit process yourself.
+Large international companies advertise on their own careers pages. Applying directly avoids an intermediary's cost, but you have to understand the visa and work-permit process yourself.
 
 ## Routes to avoid
 
-- Working on a tourist visa — unlawful and risky.
+- Working on a tourist visa, unlawful and risky.
 - An unlicensed broker.
-- "No papers needed" — offers of that kind.
+- "No papers needed", offers of that kind.
 - Sending money to an unknown social-media page.
 
 ## Preparation that pays off

@@ -47,7 +47,7 @@ export interface CountryOccupation {
   experience?: EvidencedField<BilingualText>;
   language?: EvidencedField<{ code: string; level: string }[]>;
   licensing?: EvidencedField<BilingualText>;
-  /** Plain FK to WorkRoute.id — route facts are never copied here. */
+  /** Plain FK to WorkRoute.id, route facts are never copied here. */
   workRouteId?: string;
   routeApplicability?: EvidencedField<BilingualText>;
   visaNote?: EvidencedField<BilingualText>;

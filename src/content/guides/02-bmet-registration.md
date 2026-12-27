@@ -5,8 +5,8 @@ title:
   bn: "BMET রেজিস্ট্রেশন কী এবং কেন দরকার"
   en: "What BMET registration is and why it matters"
 description:
-  bn: "বিদেশে যাওয়ার আগে সরকারি নিবন্ধন, স্মার্ট কার্ড ও অনুমোদন — সহজ ভাষায়।"
-  en: "Government registration, smart card and approvals before going abroad — explained simply."
+  bn: "বিদেশে যাওয়ার আগে সরকারি নিবন্ধন, স্মার্ট কার্ড ও অনুমোদন, সহজ ভাষায়।"
+  en: "Government registration, smart card and approvals before going abroad, explained simply."
 lastCheckedAt: 2026-11-11
 updatedAt: 2026-11-11
 sources:
@@ -19,7 +19,7 @@ sources:
 
 ## BMET কী
 
-BMET (জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো) হলো বিদেশে কর্মী পাঠানোর সরকারি নিয়ন্ত্রক সংস্থা। কে বৈধভাবে কর্মী পাঠাতে পারবে, কোন দেশে কী শর্তে যাওয়া যাবে — এসব নিয়ম এখানেই নির্ধারিত হয়।
+BMET (জনশক্তি কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো) হলো বিদেশে কর্মী পাঠানোর সরকারি নিয়ন্ত্রক সংস্থা। কে বৈধভাবে কর্মী পাঠাতে পারবে, কোন দেশে কী শর্তে যাওয়া যাবে, এসব নিয়ম এখানেই নির্ধারিত হয়।
 
 ## কেন রেজিস্ট্রেশন জরুরি
 

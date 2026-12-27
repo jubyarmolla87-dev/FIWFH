@@ -64,9 +64,9 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
             {isContact && (
               <form id="ct-quick" style="margin-bottom:18px">
                 <div class="ct-field">
-                  <label for="ct-topic">{lang==='en'?'What is it about? — select':'কোন বিষয়ে যোগাযোগ? — বাছুন'}</label>
+                  <label for="ct-topic">{lang==='en'?'What is it about?, select':'কোন বিষয়ে যোগাযোগ?, বাছুন'}</label>
                   <select id="ct-topic" required>
-                    <option value="">{lang==='en'?'— Select —':'— বাছুন —'}</option>
+                    <option value="">{lang==='en'?', Select,':', বাছুন,'}</option>
                     <option>{lang==='en'?'💼 Question about a job':'💼 চাকরি নিয়ে প্রশ্ন'}</option>
                     <option>{lang==='en'?'🚨 Report a scam / fake agent':'🚨 ভুয়া দালাল / প্রতারণা জানাই'}</option>
                     <option>{lang==='en'?'🐛 Website problem':'🐛 ওয়েবসাইটে সমস্যা'}</option>
@@ -109,8 +109,8 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(mailSubject)}&
                   <strong>{lang === 'en' ? '✉️ Email us directly' : '✉️ সরাসরি ইমেইল করুন'}</strong>
                   <p>
                     {lang === 'en'
-                      ? 'The fastest way to reach us is email — we read every message.'
-                      : 'আমাদের কাছে পৌঁছানোর সবচেয়ে সহজ উপায় ইমেইল — প্রতিটি বার্তা আমরা পড়ি।'}
+                      ? 'The fastest way to reach us is email, we read every message.'
+                      : 'আমাদের কাছে পৌঁছানোর সবচেয়ে সহজ উপায় ইমেইল, প্রতিটি বার্তা আমরা পড়ি।'}
                   </p>
                 </div>
                 <a class="btn btn-primary" href={mailto}>{lang === 'en' ? 'Send an email' : 'ইমেইল পাঠান'}</a>

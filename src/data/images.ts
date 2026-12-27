@@ -28,7 +28,7 @@ export const PHOTOS: Record<string, Photo> = {
    * Approved AI-generated hero photograph from `docs/new images/new hero image.png`:
    * a young traveller with a backpack in an airport terminal under a Departures
    * sign. The old landmark collage is no longer part of the site. Not a stock
-   * photograph and not CC0 — see `docs/IMAGE_ASSET_SOURCES.md`. The alt text
+   * photograph and not CC0, see `docs/IMAGE_ASSET_SOURCES.md`. The alt text
    * describes the scene only; it must never suggest the person is a FIWFH worker,
    * client or success story.
    */
@@ -78,7 +78,7 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [480, 800],
     ratio: 4 / 3,
     alt: {
-      bn: 'টরন্টোর আকাশরেখা — সিএন টাওয়ারসহ, উত্তর আমেরিকার গন্তব্যস্থলের প্রতীকী ছবি',
+      bn: 'টরন্টোর আকাশরেখা, সিএন টাওয়ারসহ, উত্তর আমেরিকার গন্তব্যস্থলের প্রতীকী ছবি',
       en: 'Toronto skyline with the CN Tower, an illustrative view of a North American destination',
     },
   },
@@ -88,7 +88,7 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [480, 800],
     ratio: 4 / 3,
     alt: {
-      bn: 'অকল্যান্ডের বন্দর ও আকাশরেখা, স্কাই টাওয়ারসহ — ওশেনিয়ার গন্তব্যস্থলের প্রতীকী ছবি',
+      bn: 'অকল্যান্ডের বন্দর ও আকাশরেখা, স্কাই টাওয়ারসহ, ওশেনিয়ার গন্তব্যস্থলের প্রতীকী ছবি',
       en: 'Auckland harbour and skyline with the Sky Tower, an illustrative view of an Oceania destination',
     },
   },
@@ -98,7 +98,7 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [480, 800],
     ratio: 4 / 3,
     alt: {
-      bn: 'টেবিল মাউন্টেনের পটভূমিতে কেপ টাউন সিটি হল — আফ্রিকার গন্তব্যস্থলের প্রতীকী ছবি',
+      bn: 'টেবিল মাউন্টেনের পটভূমিতে কেপ টাউন সিটি হল, আফ্রিকার গন্তব্যস্থলের প্রতীকী ছবি',
       en: 'Cape Town City Hall with Table Mountain behind it, an illustrative view of an African destination',
     },
   },
@@ -108,7 +108,7 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [480, 800],
     ratio: 4 / 3,
     alt: {
-      bn: 'সাও পাওলোর শহরকেন্দ্রের আকাশরেখা ও প্রধান সড়ক — লাতিন আমেরিকার গন্তব্যস্থলের প্রতীকী ছবি',
+      bn: 'সাও পাওলোর শহরকেন্দ্রের আকাশরেখা ও প্রধান সড়ক, লাতিন আমেরিকার গন্তব্যস্থলের প্রতীকী ছবি',
       en: 'Downtown São Paulo skyline above a main avenue, an illustrative view of a Latin American destination',
     },
   },
@@ -288,7 +288,7 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: 'উঁচু থেকে তোলা রিয়াদ শহরের ছবি — সৌদি আরবের রাজধানী',
+      bn: 'উঁচু থেকে তোলা রিয়াদ শহরের ছবি, সৌদি আরবের রাজধানী',
       en: 'Aerial view over Riyadh, the capital of Saudi Arabia',
     },
   },
@@ -399,8 +399,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "কুয়েত টাওয়ার ও আকাশরেখা — কুয়েত",
-      en: "Kuwait Towers skyline — Kuwait",
+      bn: "কুয়েত টাওয়ার ও আকাশরেখা, কুয়েত",
+      en: "Kuwait Towers skyline, Kuwait",
     },
   },
   'country-bahrain': {
@@ -409,8 +409,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "মানামা আকাশরেখা — বাহরাইন",
-      en: "Manama skyline — Bahrain",
+      bn: "মানামা আকাশরেখা, বাহরাইন",
+      en: "Manama skyline, Bahrain",
     },
   },
   'country-poland': {
@@ -419,8 +419,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ওয়ারশ পুরনো শহর — পোল্যান্ড",
-      en: "Warsaw Old Town — Poland",
+      bn: "ওয়ারশ পুরনো শহর, পোল্যান্ড",
+      en: "Warsaw Old Town, Poland",
     },
   },
   'country-romania': {
@@ -429,8 +429,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "বুখারেস্ট আকাশরেখা — রোমানিয়া",
-      en: "Bucharest skyline — Romania",
+      bn: "বুখারেস্ট আকাশরেখা, রোমানিয়া",
+      en: "Bucharest skyline, Romania",
     },
   },
   'country-croatia': {
@@ -439,8 +439,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "দুব্রোভনিক পুরনো শহর — ক্রোয়েশিয়া",
-      en: "Dubrovnik old town — Croatia",
+      bn: "দুব্রোভনিক পুরনো শহর, ক্রোয়েশিয়া",
+      en: "Dubrovnik old town, Croatia",
     },
   },
   'country-italy': {
@@ -449,8 +449,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "রোমের কলোসিয়াম — ইতালি",
-      en: "Colosseum, Rome — Italy",
+      bn: "রোমের কলোসিয়াম, ইতালি",
+      en: "Colosseum, Rome, Italy",
     },
   },
   'country-greece': {
@@ -459,8 +459,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "এথেন্সের পার্থেনন — গ্রিস",
-      en: "Parthenon, Athens — Greece",
+      bn: "এথেন্সের পার্থেনন, গ্রিস",
+      en: "Parthenon, Athens, Greece",
     },
   },
   'country-netherlands': {
@@ -469,8 +469,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "আমস্টারডামের খাল — নেদারল্যান্ডস",
-      en: "Amsterdam canals — Netherlands",
+      bn: "আমস্টারডামের খাল, নেদারল্যান্ডস",
+      en: "Amsterdam canals, Netherlands",
     },
   },
   'country-belgium': {
@@ -479,8 +479,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ব্রাসেলসের গ্র্যান্ড প্লেস — বেলজিয়াম",
-      en: "Grand-Place, Brussels — Belgium",
+      bn: "ব্রাসেলসের গ্র্যান্ড প্লেস, বেলজিয়াম",
+      en: "Grand-Place, Brussels, Belgium",
     },
   },
   'country-france': {
@@ -489,8 +489,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "প্যারিসের আইফেল টাওয়ার — ফ্রান্স",
-      en: "Eiffel Tower, Paris — France",
+      bn: "প্যারিসের আইফেল টাওয়ার, ফ্রান্স",
+      en: "Eiffel Tower, Paris, France",
     },
   },
   'country-austria': {
@@ -499,8 +499,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ভিয়েনার শোনব্রুন প্রাসাদ — অস্ট্রিয়া",
-      en: "Schönbrunn Palace, Vienna — Austria",
+      bn: "ভিয়েনার শোনব্রুন প্রাসাদ, অস্ট্রিয়া",
+      en: "Schönbrunn Palace, Vienna, Austria",
     },
   },
   'country-hungary': {
@@ -509,8 +509,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "বুদাপেস্টের পার্লামেন্ট ভবন — হাঙ্গেরি",
-      en: "Hungarian Parliament, Budapest — Hungary",
+      bn: "বুদাপেস্টের পার্লামেন্ট ভবন, হাঙ্গেরি",
+      en: "Hungarian Parliament, Budapest, Hungary",
     },
   },
   'country-czechia': {
@@ -519,8 +519,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ভোরে প্রাগের আকাশরেখা — চেক প্রজাতন্ত্র",
-      en: "Prague skyline at dawn — Czechia",
+      bn: "ভোরে প্রাগের আকাশরেখা, চেক প্রজাতন্ত্র",
+      en: "Prague skyline at dawn, Czechia",
     },
   },
   'country-sweden': {
@@ -529,8 +529,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "স্টকহোম ওয়াটারফ্রন্ট — সুইডেন",
-      en: "Stockholm waterfront — Sweden",
+      bn: "স্টকহোম ওয়াটারফ্রন্ট, সুইডেন",
+      en: "Stockholm waterfront, Sweden",
     },
   },
   'country-norway': {
@@ -539,8 +539,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "অসলো আকাশরেখা — নরওয়ে",
-      en: "Oslo skyline — Norway",
+      bn: "অসলো আকাশরেখা, নরওয়ে",
+      en: "Oslo skyline, Norway",
     },
   },
   'country-denmark': {
@@ -549,8 +549,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "কোপেনহেগেনের নিহাভন — ডেনমার্ক",
-      en: "Nyhavn, Copenhagen — Denmark",
+      bn: "কোপেনহেগেনের নিহাভন, ডেনমার্ক",
+      en: "Nyhavn, Copenhagen, Denmark",
     },
   },
   'country-finland': {
@@ -559,8 +559,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "হেলসিঙ্কি ক্যাথেড্রাল — ফিনল্যান্ড",
-      en: "Helsinki Cathedral — Finland",
+      bn: "হেলসিঙ্কি ক্যাথেড্রাল, ফিনল্যান্ড",
+      en: "Helsinki Cathedral, Finland",
     },
   },
   'country-switzerland': {
@@ -569,8 +569,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "জার্মাট থেকে ম্যাটারহর্ন — সুইজারল্যান্ড",
-      en: "Matterhorn from Zermatt — Switzerland",
+      bn: "জার্মাট থেকে ম্যাটারহর্ন, সুইজারল্যান্ড",
+      en: "Matterhorn from Zermatt, Switzerland",
     },
   },
   'country-ireland': {
@@ -579,8 +579,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "স্পায়ারের সাথে ডাবলিন — আয়ারল্যান্ড",
-      en: "Dublin with the Spire — Ireland",
+      bn: "স্পায়ারের সাথে ডাবলিন, আয়ারল্যান্ড",
+      en: "Dublin with the Spire, Ireland",
     },
   },
   'country-lithuania': {
@@ -589,8 +589,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ভিলনিউস পুরনো শহরের রাস্তা — লিথুয়ানিয়া",
-      en: "Vilnius old town street — Lithuania",
+      bn: "ভিলনিউস পুরনো শহরের রাস্তা, লিথুয়ানিয়া",
+      en: "Vilnius old town street, Lithuania",
     },
   },
   'country-latvia': {
@@ -599,8 +599,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "রিগা আকাশরেখা — লাটভিয়া",
-      en: "Riga skyline — Latvia",
+      bn: "রিগা আকাশরেখা, লাটভিয়া",
+      en: "Riga skyline, Latvia",
     },
   },
   'country-turkey': {
@@ -609,8 +609,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "সূর্যাস্তে ইস্তাম্বুল আকাশরেখা — তুরস্ক",
-      en: "Istanbul skyline at sunset — Türkiye",
+      bn: "সূর্যাস্তে ইস্তাম্বুল আকাশরেখা, তুরস্ক",
+      en: "Istanbul skyline at sunset, Türkiye",
     },
   },
   'country-vietnam': {
@@ -619,8 +619,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "হা লং উপসাগর — ভিয়েতনাম",
-      en: "Ha Long Bay — Vietnam",
+      bn: "হা লং উপসাগর, ভিয়েতনাম",
+      en: "Ha Long Bay, Vietnam",
     },
   },
   'country-indonesia': {
@@ -629,8 +629,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "বোরোবুদুর মন্দির — ইন্দোনেশিয়া",
-      en: "Borobudur Temple — Indonesia",
+      bn: "বোরোবুদুর মন্দির, ইন্দোনেশিয়া",
+      en: "Borobudur Temple, Indonesia",
     },
   },
   'country-thailand': {
@@ -639,8 +639,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ব্যাংককের ওয়াট অরুণ মন্দির — থাইল্যান্ড",
-      en: "Wat Arun, Bangkok — Thailand",
+      bn: "ব্যাংককের ওয়াট অরুণ মন্দির, থাইল্যান্ড",
+      en: "Wat Arun, Bangkok, Thailand",
     },
   },
   'country-china': {
@@ -649,8 +649,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "মুতিয়ানিউয়ে মহাপ্রাচীর — চীন",
-      en: "Great Wall at Mutianyu — China",
+      bn: "মুতিয়ানিউয়ে মহাপ্রাচীর, চীন",
+      en: "Great Wall at Mutianyu, China",
     },
   },
   'country-georgia': {
@@ -659,8 +659,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "তিবিলিসির নারিকালা দুর্গ — জর্জিয়া",
-      en: "Narikala Fortress, Tbilisi — Georgia",
+      bn: "তিবিলিসির নারিকালা দুর্গ, জর্জিয়া",
+      en: "Narikala Fortress, Tbilisi, Georgia",
     },
   },
   'country-maldives': {
@@ -669,8 +669,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "উপর থেকে মালদ্বীপের দ্বীপ — মালদ্বীপ",
-      en: "Maldives island from above — Maldives",
+      bn: "উপর থেকে মালদ্বীপের দ্বীপ, মালদ্বীপ",
+      en: "Maldives island from above, Maldives",
     },
   },
   'country-spain': {
@@ -679,8 +679,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "বার্সেলোনার সাগ্রাদা ফ্যামিলিয়া — স্পেন",
-      en: "Sagrada Familia, Barcelona — Spain",
+      bn: "বার্সেলোনার সাগ্রাদা ফ্যামিলিয়া, স্পেন",
+      en: "Sagrada Familia, Barcelona, Spain",
     },
   },
   'country-portugal': {
@@ -689,8 +689,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "লিসবনের সাও ভিসেন্তে মঠ — পর্তুগাল",
-      en: "São Vicente de Fora Monastery, Lisbon — Portugal",
+      bn: "লিসবনের সাও ভিসেন্তে মঠ, পর্তুগাল",
+      en: "São Vicente de Fora Monastery, Lisbon, Portugal",
     },
   },
   'country-slovakia': {
@@ -699,8 +699,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ব্রাটিস্লাভা ক্যাসল — স্লোভাকিয়া",
-      en: "Bratislava Castle — Slovakia",
+      bn: "ব্রাটিস্লাভা ক্যাসল, স্লোভাকিয়া",
+      en: "Bratislava Castle, Slovakia",
     },
   },
   'country-slovenia': {
@@ -709,8 +709,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ব্লেড হ্রদ — স্লোভেনিয়া",
-      en: "Lake Bled — Slovenia",
+      bn: "ব্লেড হ্রদ, স্লোভেনিয়া",
+      en: "Lake Bled, Slovenia",
     },
   },
   'country-malta': {
@@ -719,8 +719,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "গ্র্যান্ড হারবার ও ভ্যালেটা — মাল্টা",
-      en: "Grand Harbour and Valletta — Malta",
+      bn: "গ্র্যান্ড হারবার ও ভ্যালেটা, মাল্টা",
+      en: "Grand Harbour and Valletta, Malta",
     },
   },
   'country-luxembourg': {
@@ -729,8 +729,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "লুক্সেমবার্গ সিটি হল — লুক্সেমবার্গ",
-      en: "Luxembourg City Hall — Luxembourg",
+      bn: "লুক্সেমবার্গ সিটি হল, লুক্সেমবার্গ",
+      en: "Luxembourg City Hall, Luxembourg",
     },
   },
   'country-iceland': {
@@ -739,8 +739,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "রেইকিয়াভিকের হালগ্রিমস্কির্কা — আইসল্যান্ড",
-      en: "Hallgrímskirkja, Reykjavik — Iceland",
+      bn: "রেইকিয়াভিকের হালগ্রিমস্কির্কা, আইসল্যান্ড",
+      en: "Hallgrímskirkja, Reykjavik, Iceland",
     },
   },
   'country-estonia': {
@@ -749,8 +749,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "টালিন পুরনো শহর — এস্তোনিয়া",
-      en: "Tallinn old town — Estonia",
+      bn: "টালিন পুরনো শহর, এস্তোনিয়া",
+      en: "Tallinn old town, Estonia",
     },
   },
   'country-bulgaria': {
@@ -759,8 +759,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "সোফিয়ার আলেকজান্ডার নেভস্কি ক্যাথেড্রাল — বুলগেরিয়া",
-      en: "Alexander Nevsky Cathedral, Sofia — Bulgaria",
+      bn: "সোফিয়ার আলেকজান্ডার নেভস্কি ক্যাথেড্রাল, বুলগেরিয়া",
+      en: "Alexander Nevsky Cathedral, Sofia, Bulgaria",
     },
   },
   'country-cyprus': {
@@ -769,8 +769,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "লিমাসল মেরিনা প্রমিনেড — সাইপ্রাস",
-      en: "Limassol marina promenade — Cyprus",
+      bn: "লিমাসল মেরিনা প্রমিনেড, সাইপ্রাস",
+      en: "Limassol marina promenade, Cyprus",
     },
   },
   'country-united-states': {
@@ -779,8 +779,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "স্ট্যাচু অব লিবার্টি ও ম্যানহাটন আকাশরেখা — যুক্তরাষ্ট্র",
-      en: "Statue of Liberty and Manhattan skyline — United States",
+      bn: "স্ট্যাচু অব লিবার্টি ও ম্যানহাটন আকাশরেখা, যুক্তরাষ্ট্র",
+      en: "Statue of Liberty and Manhattan skyline, United States",
     },
   },
   'country-brunei': {
@@ -789,8 +789,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "সুলতান ওমর আলি সাইফুদ্দিন মসজিদ — ব্রুনাই",
-      en: "Sultan Omar Ali Saifuddien Mosque — Brunei",
+      bn: "সুলতান ওমর আলি সাইফুদ্দিন মসজিদ, ব্রুনাই",
+      en: "Sultan Omar Ali Saifuddien Mosque, Brunei",
     },
   },
   'country-hong-kong': {
@@ -799,8 +799,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "হংকং আকাশরেখা — হংকং",
-      en: "Hong Kong skyline — Hong Kong",
+      bn: "হংকং আকাশরেখা, হংকং",
+      en: "Hong Kong skyline, Hong Kong",
     },
   },
   'country-taiwan': {
@@ -809,8 +809,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "তাইপে ১০১ — তাইওয়ান",
-      en: "Taipei 101 — Taiwan",
+      bn: "তাইপে ১০১, তাইওয়ান",
+      en: "Taipei 101, Taiwan",
     },
   },
   'country-kazakhstan': {
@@ -819,8 +819,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "আস্তানায় বায়টেরেক টাওয়ার থেকে দৃশ্য — কাজাখস্তান",
-      en: "View from Bayterek Tower, Astana — Kazakhstan",
+      bn: "আস্তানায় বায়টেরেক টাওয়ার থেকে দৃশ্য, কাজাখস্তান",
+      en: "View from Bayterek Tower, Astana, Kazakhstan",
     },
   },
   'country-philippines': {
@@ -829,8 +829,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "বানাউয়ে ধানক্ষেতের সিঁড়ি — ফিলিপাইন",
-      en: "Banaue Rice Terraces — Philippines",
+      bn: "বানাউয়ে ধানক্ষেতের সিঁড়ি, ফিলিপাইন",
+      en: "Banaue Rice Terraces, Philippines",
     },
   },
   'country-australia': {
@@ -839,8 +839,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "সিডনি অপেরা হাউস — অস্ট্রেলিয়া",
-      en: "Sydney Opera House — Australia",
+      bn: "সিডনি অপেরা হাউস, অস্ট্রেলিয়া",
+      en: "Sydney Opera House, Australia",
     },
   },
   'country-new-zealand': {
@@ -849,8 +849,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "ওয়েলিংটন ওয়াটারফ্রন্ট — নিউজিল্যান্ড",
-      en: "Wellington waterfront — New Zealand",
+      bn: "ওয়েলিংটন ওয়াটারফ্রন্ট, নিউজিল্যান্ড",
+      en: "Wellington waterfront, New Zealand",
     },
   },
   'country-mauritius': {
@@ -859,8 +859,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "লে মর্ন ব্রাবান্ট — মরিশাস",
-      en: "Le Morne Brabant — Mauritius",
+      bn: "লে মর্ন ব্রাবান্ট, মরিশাস",
+      en: "Le Morne Brabant, Mauritius",
     },
   },
   'country-seychelles': {
@@ -869,8 +869,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "সেশেলসের ইল কোকো দ্বীপ — সেশেলস",
-      en: "Île Coco, Seychelles — Seychelles",
+      bn: "সেশেলসের ইল কোকো দ্বীপ, সেশেলস",
+      en: "Île Coco, Seychelles, Seychelles",
     },
   },
   'country-south-africa': {
@@ -879,8 +879,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "কেপ টাউনের টেবিল মাউন্টেন — দক্ষিণ আফ্রিকা",
-      en: "Table Mountain, Cape Town — South Africa",
+      bn: "কেপ টাউনের টেবিল মাউন্টেন, দক্ষিণ আফ্রিকা",
+      en: "Table Mountain, Cape Town, South Africa",
     },
   },
   'country-chile': {
@@ -889,8 +889,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "সান্তিয়াগো আকাশরেখা — চিলি",
-      en: "Santiago skyline — Chile",
+      bn: "সান্তিয়াগো আকাশরেখা, চিলি",
+      en: "Santiago skyline, Chile",
     },
   },
   'country-panama': {
@@ -899,8 +899,8 @@ export const PHOTOS: Record<string, Photo> = {
     widths: [320, 640],
     ratio: 16 / 10,
     alt: {
-      bn: "পানামা খালের প্রবেশপথ — পানামা",
-      en: "Panama Canal entrance — Panama",
+      bn: "পানামা খালের প্রবেশপথ, পানামা",
+      en: "Panama Canal entrance, Panama",
     },
   },
 };
@@ -1033,7 +1033,7 @@ function photoOr(id: string | undefined): Photo {
   return (id && PHOTOS[id]) || FALLBACK;
 }
 
-/** Plain `src` — the widest variant, used as the fallback. */
+/** Plain `src`, the widest variant, used as the fallback. */
 export function photoSrc(photo: Photo): string {
   return `/images/${photo.group}/${photo.id}.webp`;
 }
@@ -1099,7 +1099,7 @@ export function guideArt(guideSlug: string): string {
 const FLAG_PNG = new Set([
   /* original 14 */
   'ae', 'bh', 'de', 'hr', 'jp', 'kr', 'kw', 'my', 'om', 'pl', 'qa', 'ro', 'sa', 'sg',
-  /* v1.8.0 expansion — public-domain PNGs from flagcdn.com (see
+  /* v1.8.0 expansion, public-domain PNGs from flagcdn.com (see
      docs/IMAGE_ASSET_SOURCES.md) */
   'au', 'bg', 'bn', 'ca', 'cl', 'cy', 'ee', 'es', 'gb', 'hk', 'is', 'kz', 'lu', 'mt',
   'mu', 'nz', 'pa', 'pt', 'sc', 'si', 'sk', 'tw', 'us', 'za',

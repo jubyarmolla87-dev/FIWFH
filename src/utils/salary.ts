@@ -133,7 +133,7 @@ export interface MonthlyBdtFigures {
  * src/data/exchange-rates.ts (a per-record reviewed `exchangeRate`, when the
  * record carries one, takes precedence). A reviewed monthly `bdtEstimate` is
  * the fallback when the currency is not in the snapshot. Returns null when
- * the salary currency/period cannot be converted — never a guess.
+ * the salary currency/period cannot be converted, never a guess.
  * A BDT monthly salary needs no conversion and returns null (no duplicate).
  */
 export function monthlyBdtFigures(data: MonthlyBdtData, hoursPerWeek?: number): MonthlyBdtFigures | null {
@@ -169,7 +169,7 @@ export function lakhText(amount: number): string {
 
 /**
  * Range text for a monthly BDT figure pair. At or above one lakh the amount
- * is rounded and shown in lakh ("২.৪৭ লাখ" / "2.47 lakh") — the owner spec
+ * is rounded and shown in lakh ("২.৪৭ লাখ" / "2.47 lakh"), the owner spec
  * forbids the full-digit form there. Below one lakh the exact grouped
  * figure stays. Returns { text, lakh } so callers add the unit word once.
  */
@@ -195,8 +195,8 @@ export function bdtRangeText(
 
 /**
  * "≈ ৳২.৪৭ লাখ/মাস (আনুমানিক)" / "≈ ৳2.47 lakh/month (approximate)".
- * Always labelled approximate/আনুমানিক — also when the snapshot in
- * exchange-rates.ts is fresh — because a snapshot rate and any
+ * Always labelled approximate/আনুমানিক, also when the snapshot in
+ * exchange-rates.ts is fresh, because a snapshot rate and any
  * period→monthly assumption are never exact.
  */
 export function formatMonthlyBdt(
@@ -273,7 +273,7 @@ export function salaryMatchesFilter(
  * Monthly BDT value used by the jobs-list salary-range filter and salary
  * sort: the highest stated figure (max, else min) converted to monthly BDT.
  * Null when there is no published salary evidence or the figure cannot be
- * converted — the filter shows those jobs under an explicit "not stated"
+ * converted, the filter shows those jobs under an explicit "not stated"
  * option instead of guessing a range for them. A BDT monthly salary needs
  * no conversion, so it is returned directly (monthlyBdtFigures returns null
  * there only to avoid a duplicate display line).

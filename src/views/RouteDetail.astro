@@ -66,7 +66,7 @@ const pagePath = category
   ? `countries/${country.slug}/routes/${route.slug}/${category.id}`
   : `countries/${country.slug}/routes/${route.slug}`;
 
-const title = category ? `${heading} — ${routeShort}` : routeName;
+const title = category ? `${heading}, ${routeShort}` : routeName;
 const description = category ? `${L(category.note)} ${L(route.summary)}` : L(route.summary);
 ---
 

@@ -155,7 +155,7 @@ if (dialog && typeof dialog.showModal === 'function') {
 
   void currentUserWithTimeout().then((user) => {
     // The first event can be the pre-restoration `null`. A redirect result (or
-    // a later auth event) may already have supplied the real user — never let
+    // a later auth event) may already have supplied the real user, never let
     // that transient null overwrite a successful authentication.
     if (user) currentUser = user;
     if (redirectPending) return; // boot() decides after the shared redirect owner settles

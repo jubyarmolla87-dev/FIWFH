@@ -27,7 +27,7 @@ const { Content, headings } = await render(body as CollectionEntry<'guides'>);
 
 /**
  * English readers of an untranslated guide get an explicit notice instead of a
- * silent language switch — the article itself is still shown, because hiding it
+ * silent language switch, the article itself is still shown, because hiding it
  * would help nobody.
  */
 const showLanguageNotice = lang === 'en' && !guideEn;
@@ -77,7 +77,7 @@ const crumbs = [
   {
     toc.length >= 3 && (
       <nav class="gd-toc no-print" aria-label={lang === 'en' ? 'Contents' : 'সূচিপত্র'}>
-        <strong>🧭 {lang === 'en' ? 'Contents — tap to jump' : 'সূচিপত্র — ট্যাপ করে যান'}</strong>
+        <strong>🧭 {lang === 'en' ? 'Contents, tap to jump' : 'সূচিপত্র, ট্যাপ করে যান'}</strong>
         <ul class="gd-toc-list">
           {toc.map((h) => (
             <li>

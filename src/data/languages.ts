@@ -5,7 +5,7 @@
  * are listed. The list is deliberately small: it drives a filter, a homepage
  * section and per-job chips, so every entry has to earn its place.
  *
- * `native` is the language's own name — it is the same in every interface
+ * `native` is the language's own name, it is the same in every interface
  * language, which is what a reader who speaks it actually recognises.
  */
 export interface Language {
@@ -110,7 +110,7 @@ export function compareLanguages(a: JobLanguage, b: JobLanguage): number {
   return LEVEL_WEIGHT[b.level] - LEVEL_WEIGHT[a.level] || a.code.localeCompare(b.code);
 }
 
-/** Codes used by published jobs, most common first — drives the homepage. */
+/** Codes used by published jobs, most common first, drives the homepage. */
 export function popularLanguages(codes: string[], limit = 8): { language: Language; count: number }[] {
   const counts = new Map<string, number>();
   for (const code of codes) counts.set(code, (counts.get(code) ?? 0) + 1);

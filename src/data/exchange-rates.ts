@@ -1,5 +1,5 @@
 /**
- * Exchange rates to Bangladeshi taka (BDT) — a dated snapshot, not a live feed.
+ * Exchange rates to Bangladeshi taka (BDT), a dated snapshot, not a live feed.
  *
  * Source: ExchangeRate-API open endpoint (https://open.er-api.com/v6/latest/USD),
  * fetched 2026-12-15. Each value below is BDT per 1 unit of the currency
@@ -7,8 +7,8 @@
  *
  * Refresh: re-fetch the endpoint, recompute, and update both the values and
  * EXCHANGE_RATES_AS_OF together. The UI always labels conversions
- * "আনুমানিক" / "estimated" — including when this snapshot goes stale
- * (see isExchangeRateStale) — because a snapshot rate is never exact.
+ * "আনুমানিক" / "estimated", including when this snapshot goes stale
+ * (see isExchangeRateStale), because a snapshot rate is never exact.
  *
  * Monthly conversion assumptions (documented, applied in src/utils/salary.ts):
  *  - hour: stated hours/week from the job text when present, else 40/week,
@@ -62,7 +62,7 @@ export function bdtPerUnit(currency: string | undefined): number | null {
   return typeof value === 'number' && value > 0 ? value : null;
 }
 
-/** True when the snapshot is older than maxAgeDays — display stays labelled either way. */
+/** True when the snapshot is older than maxAgeDays, display stays labelled either way. */
 export function isExchangeRateStale(asOf: string, today: string, maxAgeDays = 30): boolean {
   const days = Math.round((Date.parse(today) - Date.parse(asOf)) / 86_400_000);
   return Number.isFinite(days) && days > maxAgeDays;

@@ -38,7 +38,7 @@ const d = job.data;
 const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 const SEE_SOURCE = L('সোর্সে দেখুন', 'See source');
 const SALARY_FALLBACK = L('বেতন সোর্সে দেখুন', 'See source for salary');
-const OPEN_TEXT = L('খোলা আছে — তাড়াতাড়ি আবেদন করো', 'Open — apply soon');
+const OPEN_TEXT = L('খোলা আছে, তাড়াতাড়ি আবেদন করো', 'Open, apply soon');
 const { jobs: allPublicJobs } = await loadSite();
 const estimates = buildJobEstimates(allPublicJobs);
 
@@ -47,8 +47,8 @@ const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) 
 const cityRaw = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const city = /উল্লেখ নেই|not mentioned/i.test(cityRaw) ? '' : cityRaw;
 const title = lang === 'en' ? d.title.en : d.title.bn;
-const pageTitle = `${title} — ${d.employerName}, ${countryName}`;
-const summary = lang === 'en' ? d.summary.en : d.summary.bn;
+const pageTitle = `${title}, ${d.employerName}, ${countryName}`;
+const summary = cleanStatedText(lang === 'en' ? d.summary.en : d.summary.bn);
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
 const langs = sortedLanguages(d.languages);
 
@@ -92,9 +92,9 @@ const rateNote =
       ? `${t(lang, 'job.exchangeRate')}: 1 ${d.currency?.toUpperCase()} = ৳${configRate} · ${formatDate(EXCHANGE_RATES_AS_OF, lang)} · ${L('আনুমানিক', 'approximate')}`
       : null;
 
-/* 1 — What the job is: the record's own summary, in full. */
+/* 1, What the job is: the record's own summary, in full. */
 
-/* 2 — Working hours / weekly day off: only an explicit stated pattern in the
+/* 2, Working hours / weekly day off: only an explicit stated pattern in the
    contract note counts. Nothing is derived from hours (e.g. 40h/week does
    not invent a days-off count). */
 const contractText = `${d.contractNote?.en ?? ''} ${d.contractNote?.bn ?? ''}`;
@@ -113,9 +113,9 @@ const daysOffText = daysOffMatch
     ? L('সাপ্তাহিক ছুটি আছে (সোর্সে লেখা)', 'Weekly day off (as stated)')
     : SEE_SOURCE;
 
-/* 3 — Who can apply: exactly what the source asks for. */
+/* 3, Who can apply: exactly what the source asks for. */
 /* Stated-only (owner redesign): exactly what the source asks for, or
-   "বিজ্ঞপ্তিতে উল্লেখ নেই" — never a sibling-derived "usually". */
+   "বিজ্ঞপ্তিতে উল্লেখ নেই", never a sibling-derived "usually". */
 const NOT_STATED = t(lang, 'common.notSpecified');
 const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
 const educationText = educationRaw
@@ -134,11 +134,11 @@ const salaryEstimate = !salary && !hasPublishedSalaryEvidence(d) ? salaryEstimat
 const languageText = d.languageRequirement
   ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
   : null;
-const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? '—'}–${d.ageMax ?? '—'} ${L('বছর', 'years')}` : SEE_SOURCE;
-const womenText = d.gender==='female' ? L('👩 মেয়েরা আবেদন করতে পারবেন','👩 Women can apply') : d.gender==='male' ? L('👩 মেয়েরা আবেদন করতে পারবেন না (সোর্সে শুধু পুরুষ)','👩 Women cannot apply (male only in source)') : L('👩 মেয়েরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👩 Women — not stated in the notice, check the original source before applying');
-const menText = d.gender==='male' ? L('👨 ছেলেরা আবেদন করতে পারবেন','👨 Men can apply') : d.gender==='female' ? L('👨 ছেলেরা আবেদন করতে পারবেন না (সোর্সে শুধু মহিলা)','👨 Men cannot apply (female only in source)') : L('👨 ছেলেরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👨 Men — not stated in the notice, check the original source before applying');
+const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? ', '}–${d.ageMax ?? ', '} ${L('বছর', 'years')}` : SEE_SOURCE;
+const womenText = d.gender==='female' ? L('👩 মেয়েরা আবেদন করতে পারবেন','👩 Women can apply') : d.gender==='male' ? L('👩 মেয়েরা আবেদন করতে পারবেন না (সোর্সে শুধু পুরুষ)','👩 Women cannot apply (male only in source)') : L('👩 মেয়েরা: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👩 Women: not stated in the notice, check the original source before applying');
+const menText = d.gender==='male' ? L('👨 ছেলেরা আবেদন করতে পারবেন','👨 Men can apply') : d.gender==='female' ? L('👨 ছেলেরা আবেদন করতে পারবেন না (সোর্সে শুধু মহিলা)','👨 Men cannot apply (female only in source)') : L('👨 ছেলেরা: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👨 Men: not stated in the notice, check the original source before applying');
 
-/* 4 — Benefits: only rows the source actually states. */
+/* 4, Benefits: only rows the source actually states. */
 const benefitRow = (value: { label: string; value: string } | null) => value;
 const accommodationLabel: Record<string, string> =
   lang === 'en'
@@ -163,12 +163,12 @@ const benefits = [
   ),
 ].filter(Boolean) as { label: string; value: string }[];
 
-/* 6 — Apply: destination-truthful wording (direct vacancy vs employer career
+/* 6, Apply: destination-truthful wording (direct vacancy vs employer career
    page vs original source), chosen once here. */
 const applyUrl = d.applicationUrl && isSafeExternalUrl(d.applicationUrl) ? withUtm(d.applicationUrl, job.id) : null;
 const applyHost = applyUrl ? externalHost(applyUrl) : '';
 const bdBlocked = /unirecruit\.mt/i.test(`${d.applicationUrl ?? ''} ${(d.sources ?? []).map((x) => x.url).join(' ')}`);
-const bdApplyText = bdBlocked ? L('বাংলাদেশ থেকে আবেদন করা যাবে না — ইউরোপে/মাল্টায় থাকা বাংলাদেশিরা পারবেন','Cannot apply from Bangladesh — Bangladeshis in Europe/Malta can') : (d.bangladeshEligible === 'yes' || d.visaSupport === 'employer-assisted') ? L('বাংলাদেশ থেকে আবেদন করা যাবে','Can apply from Bangladesh') : L('বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Not stated in the notice, check the original source before applying');
+const bdApplyText = bdBlocked ? L('বাংলাদেশ থেকে আবেদন করা যাবে না, ইউরোপে/মাল্টায় থাকা বাংলাদেশিরা পারবেন','Cannot apply from Bangladesh, Bangladeshis in Europe/Malta can') : (d.bangladeshEligible === 'yes' || d.visaSupport === 'employer-assisted') ? L('বাংলাদেশ থেকে আবেদন করা যাবে','Can apply from Bangladesh') : L('বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Not stated in the notice, check the original source before applying');
 const declaredType =
   d.applicationDestinationType === 'source-only' ? undefined : d.applicationDestinationType;
 const directApply = isDirectApplication(d.applicationUrl, declaredType);
@@ -183,11 +183,11 @@ const applyLabel =
       : t(lang, 'job.applyAtSource');
 const applySteps = [
   L('নিচের সবুজ বোতামে চাপ দিন।', 'Tap the big green button below.'),
-  L('আসল বিজ্ঞপ্তিটি খুলে আবার পড়ুন — চাকরিটি এখনো আছে কি না দেখুন।', 'Open the original posting and read it again — check the job is still open.'),
+  L('আসল বিজ্ঞপ্তিটি খুলে আবার পড়ুন, চাকরিটি এখনো আছে কি না দেখুন।', 'Open the original posting and read it again, check the job is still open.'),
   L('সেখান থেকে আবেদন করুন।', 'Apply from there.'),
 ];
 
-/* "What you need before applying" — only stated items, never invented. */
+/* "What you need before applying", only stated items, never invented. */
 const checklistItems: string[] = [
   ...d.documents.map((doc) => (lang === 'en' ? doc.en : doc.bn)),
   ...(educationRaw || d.qualificationLevel ? [`${t(lang, 'job.education')}: ${educationText}`] : []),
@@ -214,7 +214,7 @@ const jsonLd = structuredDataEligible
       '@context': 'https://schema.org',
       '@type': 'JobPosting',
       title: lang === 'bn' ? d.title.bn : d.title.en,
-      description: lang === 'bn' ? d.summary.bn : d.summary.en,
+      description: summary,
       identifier: { '@type': 'PropertyValue', name: 'FIWFH', value: job.id },
       datePosted: d.publishedAt,
       ...(d.deadline ? { validThrough: `${d.deadline}T23:59:59+06:00` } : {}),
@@ -379,7 +379,7 @@ const breadcrumbItems = [
                 {checklistItems.map((item) => <li><span class="jd-check-dot" aria-hidden="true">✓</span><span>{item}</span></li>)}
               </ul>
             ) : (
-              <p class="jd-body-text">{NOT_STATED} — {L('আবেদনের আগে মূল বিজ্ঞপ্তিটি পড়ুন।', 'Read the original posting before applying.')}</p>
+              <p class="jd-body-text">{NOT_STATED}, {L('আবেদনের আগে মূল বিজ্ঞপ্তিটি পড়ুন।', 'Read the original posting before applying.')}</p>
             )}
           </section>
 
@@ -462,7 +462,7 @@ const breadcrumbItems = [
             <details class="jd-side-share">
               <summary>↗ <span data-core="common.share">{L('শেয়ার', 'Share')}</span></summary>
               <div>
-                <a href={`https://wa.me/?text=${encodeURIComponent(`${title} — ${pageUrl}`)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href={`https://wa.me/?text=${encodeURIComponent(`${title}, ${pageUrl}`)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener noreferrer">Facebook</a>
                 <a href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer">Telegram</a>
               </div>

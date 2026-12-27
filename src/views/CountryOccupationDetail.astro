@@ -17,7 +17,7 @@ const profile = getCountryOccupation(countryId, occupationId)!;
 const occupation = getOccupation(occupationId)!;
 const country = getCountry(countryId);
 const route = profile.workRouteId ? getWorkRoute(profile.workRouteId) : undefined;
-const title = `${lang === 'en' ? occupation.name.en : occupation.name.bn} — ${country?.nameEn ?? countryId}`;
+const title = `${lang === 'en' ? occupation.name.en : occupation.name.bn}, ${country?.nameEn ?? countryId}`;
 const today = new Date().toISOString().slice(0, 10);
 const breadcrumbItems = [
   { label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') },

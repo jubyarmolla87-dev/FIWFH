@@ -4,7 +4,7 @@ import type { ReviewPolicy, ReviewPolicyId } from './evidence.ts';
  * Review cadences. Only the job-vacancy policy has a documented interval in the
  * repository (src/utils/policy.ts, REVIEW_INTERVAL_DAYS = 7). All other
  * intervals stay null until the owner supplies a written, documented basis.
- * Null means no automatic expiry — a conflict or an owner flag still demotes a
+ * Null means no automatic expiry, a conflict or an owner flag still demotes a
  * claim, but a missing interval must never be invented as proof of freshness.
  */
 export const REVIEW_POLICIES: Record<ReviewPolicyId, ReviewPolicy> = {

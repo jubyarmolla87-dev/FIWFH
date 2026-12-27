@@ -29,7 +29,7 @@ export interface EvidenceRef {
 }
 
 export interface EvidenceConflict {
-  /** IDs from EvidenceSet.refs — no duplicated evidence objects. */
+  /** IDs from EvidenceSet.refs, no duplicated evidence objects. */
   refIds: string[];
   resolution: 'pending' | 'owner-decided' | 'range-presented';
   /** Only used when resolution is owner-decided. */

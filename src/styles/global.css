@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FIWFH — global design system
+   FIWFH, global design system
    --------------------------------------------------------------------------
    One light, editorial design language shared by all three language modes.
    Everything visual is expressed through the custom properties in :root, so
@@ -1238,7 +1238,7 @@ summary.nav-link::marker {
 
 /* Pressed: the button sits back down and loses its lift. The background stays on
    the hover shade, which is the darker orange in the light theme and the lighter
-   one in the dark theme — both keep the label above 4.5:1. */
+   one in the dark theme, both keep the label above 4.5:1. */
 .btn-accent:active {
   background: var(--brand-orange-600);
   color: var(--btn-accent-ink);
@@ -4401,7 +4401,7 @@ body.drawer-open {
 
 /* ------------------------------------------------- final UX polish (jobs) */
 
-/* Compact job cards on small phones. Every field stays on the card — only the
+/* Compact job cards on small phones. Every field stays on the card, only the
    vertical rhythm and type sizes are tightened. This is what kept a single card
    at ~360px tall at 390px: an 18px shell, a 3-line title and an 84px footer
    where the deadline wrapped and the action dropped to a second row. */
@@ -5345,7 +5345,7 @@ body.drawer-open {
 }
 
 /* ==========================================================================
-   24. Final visual phase — reference palette tokens
+   24. Final visual phase, reference palette tokens
    --------------------------------------------------------------------------
    The exact colours from the supplied FIWFH reference brief. This block is
    additive: the contrast-tuned tokens above are deliberately left untouched so

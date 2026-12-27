@@ -4,7 +4,7 @@
  * Bengali is the default (Batch 43): the inline head script in MainLayout
  * sends readers with no stored choice to the /bn/ twin of any page, and
  * honours a stored choice on every page. This module records that choice
- * whenever any ENG/BN control is activated — the header switch, the footer
+ * whenever any ENG/BN control is activated, the header switch, the footer
  * switch and the language drawer's site-language links all carry
  * `data-lang-switch="<code>"`. The click is recorded before navigation,
  * so the destination page's redirect check already sees the new choice

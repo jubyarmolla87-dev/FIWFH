@@ -102,7 +102,7 @@ const features = [
   { emoji: '📖', title: L('গাইড', 'Guides'), text: L('নিয়ম ও সতর্কতা', 'Rules and warnings'), href: link('guides'), tone: 'guide' },
   { emoji: '🌍', title: L('দেশ অনুযায়ী চাকরি', 'Jobs by country'), text: L('পছন্দের দেশ বেছে দেখুন', 'Pick a country to explore'), href: link('countries'), tone: 'country' },
   { emoji: '💬', title: 'Community', text: 'WhatsApp/Telegram/Facebook group', href: link('community'), tone: 'community' },
-  { emoji: '❤️', title: L('সাপোর্ট', 'Support'), text: L('ওয়েবসাইট চালু রাখতে স্বেচ্ছায় সাহায্য — চাকরির জন্য টাকা নয়', 'Voluntary help to keep the site running — never money for a job'), href: link('support'), tone: 'support' },
+  { emoji: '❤️', title: L('সাপোর্ট', 'Support'), text: L('ওয়েবসাইট চালু রাখতে স্বেচ্ছায় সাহায্য, চাকরির জন্য টাকা নয়', 'Voluntary help to keep the site running, never money for a job'), href: link('support'), tone: 'support' },
 ];
 
 const countryCounts = new Map<string, number>();
@@ -127,13 +127,13 @@ const GUIDE_SCENES: Record<string,string> = {
 
 const guidePreview = [
  {icon:'🚨',tone:'red',scene:'scam',title:L('ভুয়া দালাল ও প্রতারণা চেনার ১০ লক্ষণ','10 signs of a fake agent or scam'),text:L('চাকরি বা ভিসার নামে প্রতারণার লক্ষণ এক নজরে।','Spot job and visa scams at a glance.'),href:link('guides/04-scam-signs')},
- {icon:'💰',tone:'orange',scene:'cost',title:L('বিদেশে যাওয়ার সরকারি খরচ কীভাবে যাচাই করবেন','How to verify official migration costs'),text:L('কোন খরচ সরকারি, কোনটা বাড়তি — চেনার সহজ পদ্ধতি।','Tell official costs from extra charges.'),href:link('guides/01-official-cost-check')},
- {icon:'🏛️',tone:'blue',scene:'gov',title:L('BOESL দিয়ে আবেদন — সরকারি চ্যানেলে বিদেশ যাওয়া','Apply through BOESL, the government channel'),text:L('সরকারি চ্যানেলে আবেদনের ধাপ, কাগজপত্র আর সতর্কতা।','Steps, documents and warnings for the government route.'),href:link('guides/13-boesl-application')},
+ {icon:'💰',tone:'orange',scene:'cost',title:L('বিদেশে যাওয়ার সরকারি খরচ কীভাবে যাচাই করবেন','How to verify official migration costs'),text:L('কোন খরচ সরকারি, কোনটা বাড়তি, চেনার সহজ পদ্ধতি।','Tell official costs from extra charges.'),href:link('guides/01-official-cost-check')},
+ {icon:'🏛️',tone:'blue',scene:'gov',title:L('BOESL দিয়ে আবেদন, সরকারি চ্যানেলে বিদেশ যাওয়া','Apply through BOESL, the government channel'),text:L('সরকারি চ্যানেলে আবেদনের ধাপ, কাগজপত্র আর সতর্কতা।','Steps, documents and warnings for the government route.'),href:link('guides/13-boesl-application')},
 ];
 const faqs=[
  {q:L('চাকরি দেখতে টাকা লাগবে?','Does it cost money to see jobs?'),a:L('না। সব চাকরি দেখা সম্পূর্ণ ফ্রি। আমরা কোনো টাকা নিই না।','No. Seeing every job is completely free. We take no money.')},
  {q:L('আপনারা কি agency?','Are you an agency?'),a:L('না, আমরা agency না। আমরা শুধু যাচাই করা চাকরির খবর এক জায়গায় দিই। চাকরি বা ভিসার guarantee দিই না।','No, we are not an agency. We only collect verified job listings in one place and give no job or visa guarantee.')},
- {q:L('আবেদন কোথায় করবো?','Where do I apply?'),a:L('প্রতিটা চাকরির পেজে Apply বোতামে চাপ দিলে মূল কোম্পানি বা সরকারি সোর্সে যাবেন — আবেদন সেখানেই।','Tap Apply on a job page to go to the original company or government source — apply there.')},
+ {q:L('আবেদন কোথায় করবো?','Where do I apply?'),a:L('প্রতিটা চাকরির পেজে Apply বোতামে চাপ দিলে মূল কোম্পানি বা সরকারি সোর্সে যাবেন, আবেদন সেখানেই।','Tap Apply on a job page to go to the original company or government source, apply there.')},
  {q:L('Account খুলতে হবে?','Do I need an account?'),a:L('না, account ছাড়াই সব চাকরি দেখতে পারবেন। সেভ করা বা alert চাইলে account কাজে লাগতে পারে।','No, you can see all jobs without an account. An account only helps for saving jobs or alerts.')},
  {q:L('কেউ FIWFH-এর নামে টাকা চাইলে?','What if someone asks for money in our name?'),a:L('টাকা দেবেন না। আমরা কখনো চাকরির জন্য টাকা চাই না। সন্দেহ হলে গাইড পড়ুন আর যাচাই করুন।','Do not pay. We never ask for money for a job. Read the guides and verify first.')},
 ];
@@ -153,14 +153,14 @@ const faqs=[
         <svg class="ch-rings ch-rings-back" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingBack"><rect x="0" y="0" width="61" height="90.9"/></clipPath></defs><g clip-path="url(#chRingBack)" fill="none" stroke-width=".38" stroke-linecap="round" opacity=".95"><ellipse cx="61" cy="51" rx="6.2" ry="14.6" stroke="#e86a17" transform="rotate(-14 61 51)"/></g></svg><div class="ch-hero-art"></div><span class="ch-plane-live">✈️</span><span class="ch-flag-live"></span><svg class="ch-rings ch-rings-front" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="chRingFront"><rect x="0" width="100" y="0" height="90.9" fill="#fff"/><ellipse cx="61" cy="51" rx="9.2" ry="16.2" fill="#000"/></mask></defs><g mask="url(#chRingFront)" fill="none" stroke-width=".38" stroke-linecap="round" opacity=".95"><ellipse cx="61" cy="51" rx="6.2" ry="14.6" stroke="#e86a17" transform="rotate(-14 61 51)"/></g></svg><span class="ch-plane-orbit"><span class="ch-plane">✈️</span></span><span class="ch-flag-pop ch-fp1">🇸🇦</span><span class="ch-flag-pop ch-fp2">🇦🇪</span><span class="ch-flag-pop ch-fp3">🇲🇾</span><span class="ch-flag-pop ch-fp4">🇬🇧</span><span class="ch-flag-pop ch-fp5">🇺🇸</span><span class="ch-flag-pop ch-fp6">🇩🇪</span>
         <span class="ch-hero-scrim"></span>
       </div>
-      <p class="ch-hero-msg ch-hero-msg-phone" aria-hidden="true"><span>✈️</span><span>{L('বাংলাদেশ থেকে','From Bangladesh')}</span><span>{L('সারা বিশ্বে','to the world')}</span><span>—</span><span>{L('যাচাই করা','Verified')}</span><span>{L('চাকরি,','jobs,')}</span><span>{L('সম্পূর্ণ ফ্রি','completely free')}</span></p>
+      <p class="ch-hero-msg ch-hero-msg-phone" aria-hidden="true"><span>✈️</span><span>{L('বাংলাদেশ থেকে','From Bangladesh')}</span><span>{L('সারা বিশ্বে,','to the world,')}</span><span>{L('যাচাই করা','Verified')}</span><span>{L('চাকরি,','jobs,')}</span><span>{L('সম্পূর্ণ ফ্রি','completely free')}</span></p>
 
       <div class="ch-hero-copy">
-        <p class="ch-hero-msg ch-hero-msg-laptop">✈️ {L('বাংলাদেশ থেকে সারা বিশ্বে — যাচাই করা চাকরি, সম্পূর্ণ ফ্রি', 'From Bangladesh to the world — verified jobs, completely free')}</p>
+        <p class="ch-hero-msg ch-hero-msg-laptop">✈️ {L('বাংলাদেশ থেকে সারা বিশ্বে, যাচাই করা চাকরি, সম্পূর্ণ ফ্রি', 'From Bangladesh to the world, verified jobs, completely free')}</p>
         <h1 id="ch-hero-title" data-core="home.heroShort">
           {L(
-            'বিদেশের যাচাই করা চাকরি — বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি।',
-            'Verified jobs abroad — for Bangladeshis, completely free.',
+            'বিদেশের যাচাই করা চাকরি, বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি।',
+            'Verified jobs abroad, for Bangladeshis, completely free.',
           )}
         </h1>
         <p class="ch-hero-note">
@@ -216,7 +216,7 @@ const faqs=[
 
   <section class="ch-features" aria-labelledby="ch-more-title">
     <h2 id="ch-more-title" data-core="home.moreTitle">{L('আরো যা যা পাবেন', 'More things you will find')}</h2>
-    <p class="ch-features-sub">{L('সব মূল জিনিস সামনেই — খুঁজতে হবে না, লুকানো নেই।', 'Everything important is right here — nothing hidden, nothing to hunt for.')}</p>
+    <p class="ch-features-sub">{L('সব মূল জিনিস সামনেই, খুঁজতে হবে না, লুকানো নেই।', 'Everything important is right here, nothing hidden, nothing to hunt for.')}</p>
     <div class="ch-feature-grid">
       {
         features.map((f) => (
@@ -272,7 +272,7 @@ const faqs=[
 
   <section class="ch-section" aria-labelledby="ch-guides-title">
     <h2 id="ch-guides-title">📖 {L('আবেদনের আগে পড়ুন','Read before you apply')}</h2>
-    <p class="ch-section-sub">{L('দালাল, খরচ আর সরকারি নিয়ম — সহজ বাংলায় গাইড।','Guides on agents, costs and official rules in plain language.')}</p>
+    <p class="ch-section-sub">{L('দালাল, খরচ আর সরকারি নিয়ম, সহজ বাংলায় গাইড।','Guides on agents, costs and official rules in plain language.')}</p>
     <div class="ch-guide-grid">
       {guidePreview.map((g)=>(<a class={`ch-guide-card is-${g.tone}`} href={g.href}><span class="ch-guide-head" aria-hidden="true" set:html={GUIDE_SCENES[g.scene]}></span><span class="ch-guide-pill">{g.icon} {L('গাইড','Guide')}</span><strong>{g.title}</strong><span>{g.text}</span><span class="ch-feature-arrow" aria-hidden="true">→</span></a>))}
     </div>
@@ -289,7 +289,7 @@ const faqs=[
 
   <section class="ch-trust" aria-label={L('তথ্যের সোর্স', 'Where the data comes from')}>
     <p>
-      {L('তথ্য আসে কোথা থেকে? প্রতিটা চাকরি মূল সোর্সে যাচাই করা', 'Where does the data come from? Every job is verified at its original source')} <strong aria-hidden="true">—</strong>
+      {L('তথ্য আসে কোথা থেকে? প্রতিটা চাকরি মূল সোর্সে যাচাই করা', 'Where does the data come from? Every job is verified at its original source')} <strong aria-hidden="true">:</strong>
     </p>
     <span class="ch-source-pills">
       <span>Canada Job Bank</span>
@@ -359,7 +359,7 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
   /* Preview integration: the artwork's own white ground must melt into
      the hero gradient (multiply makes white transparent over the light
      sky colours) and its edges fade out, so no pasted white rectangle
-     shows — the scene sits IN the coloured background, like the
+     shows, the scene sits IN the coloured background, like the
      approved preview. */
   .ch-hero-art { mix-blend-mode:multiply; position:absolute; inset:0; background-repeat:no-repeat; background-position:50% 50%; background-size:contain; }
   .ch-hero-media::before { content:""; display:none; }
@@ -376,7 +376,7 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
   .ch-rings{transform-origin:61% 56%}
   .ch-flag-pop{position:absolute;z-index:4;transform:translate(-50%,-50%) scale(.4);opacity:0;background:rgba(255,255,255,.94);border:1.5px solid rgba(232,106,23,.65);border-radius:999px;padding:2px 5px;font-size:clamp(13px,1.8vw,20px);line-height:1.15;box-shadow:0 6px 16px rgba(18,58,92,.28);pointer-events:none}
   .ch-fp1{left:61%;top:36%}.ch-fp2{left:69%;top:44%}.ch-fp3{left:69%;top:65%}.ch-fp4{left:61%;top:74%}.ch-fp5{left:53%;top:65%}.ch-fp6{left:53%;top:44%}
-  .ch-rings-front{z-index:3}.ch-plane-orbit,.ch-flag-pop{display:none!important}
+  .ch-rings-front{z-index:3}.ch-rings,.ch-plane-orbit,.ch-flag-pop{display:none!important}
   .ch-plane-live{display:block;position:absolute;z-index:8;left:61%;top:38%;font-size:clamp(13px,1.5vw,18px);background:rgba(255,255,255,.85);border-radius:999px;padding:1px;line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 5px rgba(18,58,92,.45));pointer-events:none}
   .ch-flag-live{display:block;position:absolute;z-index:9;left:61%;top:32%;width:18px;height:18px;transform:translate(-50%,-160%) scale(.7) rotate(-45deg);opacity:0;background:linear-gradient(180deg,#006c35 50%,#fff 50%);border:2px solid #fff;border-radius:50% 50% 50% 0;box-shadow:0 4px 10px rgba(18,58,92,.35);pointer-events:none;transition:opacity .25s,transform .25s}.ch-flag-live::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
   .ch-flag-live.on{opacity:1;transform:translate(-50%,-90%) scale(1) rotate(-45deg);transition:opacity .2s,transform .45s cubic-bezier(.2,1.6,.4,1)}
@@ -861,8 +861,8 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
   const flags=['linear-gradient(180deg,#006c35 55%,#fff 55%)','linear-gradient(90deg,#e00025 30%,transparent 30%),linear-gradient(180deg,#00732f 33%,#fff 33% 66%,#000 66%)','linear-gradient(180deg,#cc0001 25%,#fff 25% 50%,#010066 50% 75%,#fc0 75%)','linear-gradient(180deg,#012169 40%,#fff 40% 60%,#c8102e 60%)','linear-gradient(180deg,#b22234 33%,#fff 33% 66%,#3c3b6e 66%)','linear-gradient(180deg,#000 33%,#dd0000 33% 66%,#ffcc00 66%)'];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const start=performance.now();
   const draw=(now:number)=>{const t=((now-start)/1000)%24,seg=4,idx=Math.floor(t/seg),ph=(t%seg)/seg;let frac:number;const a0=idx/6,a1=(idx+1)/6;
   if(ph<0.55)frac=a0;else{const u=(ph-0.55)/0.45,e=u*u*(3-2*u);frac=a0+(a1-a0)*e}
-  const ang=-Math.PI/2+frac*Math.PI*2;const mw=media.clientWidth,mh=media.clientHeight;const gx=mw*0.61,gy=mh*0.56,rx=mw*0.085,ry=mh*0.165;
-  const px=gx+rx*Math.cos(ang),py=gy+ry*Math.sin(ang);plane.style.left=px+'px';plane.style.top=py+'px';plane.style.transform=`translate(-50%,-50%) rotate(${ang*180/Math.PI+90}deg)`;
+  const ang=-Math.PI/2+frac*Math.PI*2;const mw=media.clientWidth,mh=media.clientHeight;const gx=mw*0.61,gy=mh*0.565,rx=mw*0.198,ry=mh*0.077,tilt=-16*Math.PI/180,ex=rx*Math.cos(ang),ey=ry*Math.sin(ang);
+  const px=gx+ex*Math.cos(tilt)-ey*Math.sin(tilt),py=gy+ex*Math.sin(tilt)+ey*Math.cos(tilt);plane.style.left=px+'px';plane.style.top=py+'px';plane.style.transform=`translate(-50%,-50%) rotate(${ang*180/Math.PI+90}deg)`;
   chip.style.background=flags[idx];chip.style.left=px+'px';chip.style.top=(py-30)+'px';chip.classList.toggle('on',ph<0.55);
   if(!reduced)requestAnimationFrame(draw)};requestAnimationFrame(draw);})();
 </script>

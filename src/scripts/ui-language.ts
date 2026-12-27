@@ -82,7 +82,7 @@ function apply(code: UiLang | null): void {
     const span = el.querySelector('span');
     if (!span) return;
     // Server renders a bare `data-native-text` marker (empty value), so an
-    // empty dataset value means "not captured yet" — fall back to the text.
+    // empty dataset value means "not captured yet", fall back to the text.
     const native = span.dataset.nativeText || span.textContent?.trim().replace(/^✓\s*/, '') || '';
     span.dataset.nativeText = native;
     const elCode = el.getAttribute('data-ui-lang') ?? el.getAttribute('data-lang-switch');

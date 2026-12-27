@@ -35,14 +35,14 @@ const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) 
 const cityRaw = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const city = /উল্লেখ নেই|not mentioned/i.test(cityRaw) ? '' : cityRaw;
 const locationText = city ? `${countryName} · ${city}` : countryName;
-const rawTitle = lang === 'en' ? d.title.en : d.title.bn;
+const rawTitle = cleanStatedText(lang === 'en' ? d.title.en : d.title.bn);
 const otherTitleRaw = lang === 'en' ? d.title.bn : d.title.en;
 /* Drop a trailing "(English)" already inside the Bangla title and never
    repeat the other-language title when it is already part of it. */
 const title = lang === 'bn' ? rawTitle.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || rawTitle : rawTitle;
 const otherTitle = otherTitleRaw && !rawTitle.toLowerCase().includes(otherTitleRaw.toLowerCase()) ? otherTitleRaw : '';
 const NOT_STATED = t(lang, 'common.notSpecified');
-const OPEN_TEXT = L('খোলা আছে — তাড়াতাড়ি আবেদন করো', 'Open — apply soon');
+const OPEN_TEXT = L('খোলা আছে, তাড়াতাড়ি আবেদন করো', 'Open, apply soon');
 
 const salary = hasPublishedSalaryEvidence(d) ? formatSalary(d, lang) : null;
 const salaryEstimate = !salary && estimates ? salaryEstimateText(job, estimates, lang) : null;
@@ -128,7 +128,7 @@ const searchBlob = normalize(
 
 
 /* Illustrative worker-at-work scene per sector (inline SVG, no external
-   image). It only helps a visitor picture the kind of work — it is NOT a
+   image). It only helps a visitor picture the kind of work, it is NOT a
    photo of this employer, workplace or job, and the caption says so. */
 const SCENES: Record<string, { icon: string; bg: string; ground: string; hat: string; labelBn: string; labelEn: string }> = {
   construction: { icon: '🏗️', bg: 'linear-gradient(135deg,#fff3e0,#ffe0b2)', ground: '#f5b25e', hat: '#f59e0b', labelBn: 'নির্মাণকাজ', labelEn: 'Construction work' },
@@ -189,7 +189,7 @@ const jobUrl = localePath(lang, `jobs/${job.id}`);
 const applyHostText = `${d.applicationUrl ?? ''} ${(d.sources ?? []).map((x) => x.url).join(' ')}`;
 const bdBlocked = /unirecruit\.mt/i.test(applyHostText);
 const bdCanApply = !bdBlocked && (d.bangladeshEligible === 'yes' || d.visaSupport === 'employer-assisted');
-const shareText = encodeURIComponent(`${title} — ${countryName}`);
+const shareText = encodeURIComponent(`${title}, ${countryName}`);
 ---
 <article
   class:list={['job-card', 'jc-card', d.demo ? 'is-demo' : '']}
@@ -236,12 +236,12 @@ const shareText = encodeURIComponent(`${title} — ${countryName}`);
   </h3>
   {lang === 'bn' && otherTitle && otherTitle !== title && <p class="jc-title-alt">({otherTitle})</p>}
 
-  <p class="jc-employer">🏢 {d.employerName}</p>
-  {bdBlocked ? <span class="jc-elig is-no">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে না — ইউরোপে/মাল্টায় থাকা বাংলাদেশিরা পারবেন','Cannot apply from Bangladesh — Bangladeshis in Europe/Malta can')}</span> : bdCanApply ? <span class="jc-elig is-yes">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে','Can apply from Bangladesh')}</span> : <span class="jc-elig">❓ {L('বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে যাচাই করুন','Check at source whether you can apply from Bangladesh')}</span>}
+  <p class="jc-employer">🏢 {cleanStatedText(d.employerName)}</p>
+  {bdBlocked ? <span class="jc-elig is-no">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে না, ইউরোপে/মাল্টায় থাকা বাংলাদেশিরা পারবেন','Cannot apply from Bangladesh, Bangladeshis in Europe/Malta can')}</span> : bdCanApply ? <span class="jc-elig is-yes">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে','Can apply from Bangladesh')}</span> : <span class="jc-elig">❓ {L('বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে যাচাই করুন','Check at source whether you can apply from Bangladesh')}</span>}
 
   <div class="jc-gender">
-    <span class:list={['jc-gender-chip', d.gender==='female' ? 'is-yes' : d.gender==='male' ? 'is-no' : '']}>👩 {d.gender==='female' ? L('মেয়েরা আবেদন করতে পারবেন','Women can apply') : d.gender==='male' ? L('মেয়েরা আবেদন করতে পারবেন না','Women cannot apply') : L('মেয়েরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Women — not stated in the notice, check the original source before applying')}</span>
-    <span class:list={['jc-gender-chip', d.gender==='male' ? 'is-yes' : d.gender==='female' ? 'is-no' : '']}>👨 {d.gender==='male' ? L('ছেলেরা আবেদন করতে পারবেন','Men can apply') : d.gender==='female' ? L('ছেলেরা আবেদন করতে পারবেন না','Men cannot apply') : L('ছেলেরা — বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Men — not stated in the notice, check the original source before applying')}</span>
+    <span class:list={['jc-gender-chip', d.gender==='female' ? 'is-yes' : d.gender==='male' ? 'is-no' : '']}>👩 {d.gender==='female' ? L('মেয়েরা আবেদন করতে পারবেন','Women can apply') : d.gender==='male' ? L('মেয়েরা আবেদন করতে পারবেন না','Women cannot apply') : L('মেয়েরা: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Women: not stated in the notice, check the original source before applying')}</span>
+    <span class:list={['jc-gender-chip', d.gender==='male' ? 'is-yes' : d.gender==='female' ? 'is-no' : '']}>👨 {d.gender==='male' ? L('ছেলেরা আবেদন করতে পারবেন','Men can apply') : d.gender==='female' ? L('ছেলেরা আবেদন করতে পারবেন না','Men cannot apply') : L('ছেলেরা: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','Men: not stated in the notice, check the original source before applying')}</span>
   </div>
   <div class="jc-salary">
     <strong class="jc-salary-main">💰 <span data-core="job.coreSalary">{t(lang, 'job.coreSalary')}</span>{salary ? ` (${salary})` : ''}</strong>

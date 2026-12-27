@@ -1,6 +1,6 @@
 ---
 /**
- * Feedback page — "আরও কী করলে ভালো হবে?"
+ * Feedback page, "আরও কী করলে ভালো হবে?"
  *
  * Static site, no backend: submitting opens the visitor's own email app
  * with a prefilled message to the site's public address (SITE.email).
@@ -26,7 +26,7 @@ const title = L('মতামত', 'Feedback');
   path="feedback"
   title={title}
   description={L(
-    'FIWFH সম্পর্কে আপনার মতামত দিন — আরও কী করলে ভালো হবে?',
+    'FIWFH সম্পর্কে আপনার মতামত দিন, আরও কী করলে ভালো হবে?',
     'Tell us what would make FIWFH better.',
   )}
 >
@@ -54,9 +54,9 @@ const title = L('মতামত', 'Feedback');
         data-name-en="Name"
       >
         <div class="fb-field">
-          <label for="fb-topic">{L('কোন বিষয়ে মতামত? — বাছুন','Topic — select')}</label>
+          <label for="fb-topic">{L('কোন বিষয়ে মতামত?, বাছুন','Topic, select')}</label>
           <select id="fb-topic" name="topic" required>
-            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option value="">{L(', বাছুন,',', Select,')}</option>
             <option>{L('🐛 ভুল / সমস্যা পেয়েছি','🐛 Bug / problem')}</option>
             <option>{L('💼 আরো চাকরি চাই','💼 More jobs')}</option>
             <option>{L('🌍 নতুন দেশ যোগ করুন','🌍 Add a country')}</option>
@@ -69,7 +69,7 @@ const title = L('মতামত', 'Feedback');
         <div class="fb-field">
           <label for="fb-rating">{L('ওয়েবসাইট কেমন লাগছে?','How is the website?')}</label>
           <select id="fb-rating" name="rating">
-            <option value="">{L('— বাছুন —','— Select —')}</option>
+            <option value="">{L(', বাছুন,',', Select,')}</option>
             <option>⭐⭐⭐⭐⭐ {L('খুব ভালো','Excellent')}</option>
             <option>⭐⭐⭐⭐ {L('ভালো','Good')}</option>
             <option>⭐⭐⭐ {L('মোটামুটি','Okay')}</option>
@@ -89,8 +89,8 @@ const title = L('মতামত', 'Feedback');
         </button>
         <p class="muted small" style="margin-top:12px">
           {L(
-            'পাঠালে আপনার ইমেইল অ্যাপ খুলবে — সেখান থেকে পাঠিয়ে দিন। সরাসরি লিখতে পারেন:',
-            'Sending opens your email app — send it from there. Or write directly to:',
+            'পাঠালে আপনার ইমেইল অ্যাপ খুলবে, সেখান থেকে পাঠিয়ে দিন। সরাসরি লিখতে পারেন:',
+            'Sending opens your email app, send it from there. Or write directly to:',
           )}
           {` ${SITE.email}`}
         </p>
@@ -137,7 +137,7 @@ const title = L('মতামত', 'Feedback');
     if (!topic && !message) return;
     const subject = lang === 'bn' ? (form.dataset.subjectBn ?? '') : (form.dataset.subjectEn ?? '');
     const nameLabel = lang === 'bn' ? (form.dataset.nameBn ?? '') : (form.dataset.nameEn ?? '');
-    const body = [`Topic: ${topic||'—'}`, rating?`Rating: ${rating}`:'', name?`${nameLabel}: ${name}`:'', message].filter(Boolean).join('\n\n');
+    const body = [`Topic: ${topic||', '}`, rating?`Rating: ${rating}`:'', name?`${nameLabel}: ${name}`:'', message].filter(Boolean).join('\n\n');
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 </script>

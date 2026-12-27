@@ -5,8 +5,8 @@ title:
   bn: "বৈধ পথে বিদেশে চাকরি খোঁজার পদ্ধতি"
   en: "How to look for overseas work through legal channels"
 description:
-  bn: "সরকারি চ্যানেল, লাইসেন্সধারী এজেন্সি ও নিয়োগকর্তার নিজের সাইট — কোন পথগুলো নিরাপদ।"
-  en: "Government channels, licensed agencies and employer sites — which routes are safer."
+  bn: "সরকারি চ্যানেল, লাইসেন্সধারী এজেন্সি ও নিয়োগকর্তার নিজের সাইট, কোন পথগুলো নিরাপদ।"
+  en: "Government channels, licensed agencies and employer sites, which routes are safer."
 lastCheckedAt: 2026-11-11
 updatedAt: 2026-11-11
 sources:
@@ -32,9 +32,9 @@ sources:
 
 ## কোন পথে যাবেন না
 
-- ট্যুরিস্ট ভিসায় গিয়ে কাজ — অবৈধ ও ঝুঁকিপূর্ণ।
+- ট্যুরিস্ট ভিসায় গিয়ে কাজ, অবৈধ ও ঝুঁকিপূর্ণ।
 - লাইসেন্সহীন দালাল।
-- "কোনো কাগজ লাগবে না" — এই ধরনের প্রস্তাব।
+- "কোনো কাগজ লাগবে না", এই ধরনের প্রস্তাব।
 - অপরিচিত সোশ্যাল মিডিয়া পেজে টাকা পাঠানো।
 
 ## প্রস্তুতি যা কাজে দেবে

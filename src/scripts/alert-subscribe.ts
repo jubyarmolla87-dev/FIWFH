@@ -6,7 +6,7 @@
  * other pages never pay for it). The public create rule validates the
  * shape; reads are denied to everybody except the server-side digest
  * sender, which uses a service account. Unsubscribing needs the random
- * token stored on the document — it arrives either as the `?unsub=&t=`
+ * token stored on the document, it arrives either as the `?unsub=&t=`
  * link in every digest email, or from this browser's local record of its
  * own subscription.
  */
@@ -58,7 +58,7 @@ if (form) {
   refreshOwnButton();
 
   /* Prefill the visitor's own email when already signed in (their choice to
-     submit is still required — nothing is subscribed automatically). */
+     submit is still required, nothing is subscribed automatically). */
   try {
     subscribeAuth((user) => {
       if (user?.email && emailInput && !emailInput.value) emailInput.value = user.email;

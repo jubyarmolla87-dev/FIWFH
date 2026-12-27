@@ -10,16 +10,16 @@ An agency that will not give its licence number is a major red flag.
 No company name, address or website. Just "a big company".
 
 **4. An implausibly high salary**
-A wage far above the market rate for the same work — a technique that uses greed to extract money.
+A wage far above the market rate for the same work, a technique that uses greed to extract money.
 
 **5. No written contract**
-Terms, wages, working hours — all verbal.
+Terms, wages, working hours, all verbal.
 
 **6. No receipts**
-Cash only, no receipt, no bank record — later you will have no evidence to complain with.
+Cash only, no receipt, no bank record, later you will have no evidence to complain with.
 
 **7. Manufactured urgency**
-"Pay today and the visa comes tomorrow" — creating haste is a classic fraud technique.
+"Pay today and the visa comes tomorrow", creating haste is a classic fraud technique.
 
 **8. Money to a personal number**
 Being asked to send money to a personal mobile-banking number instead of a company account.
@@ -28,7 +28,7 @@ Being asked to send money to a personal mobile-banking number instead of a compa
 Your passport should stay in your hands. If it is kept by force, there is a risk it will be withheld.
 
 **10. Skipping the official process**
-"BMET is not needed", "official papers are not needed" — walk away when you hear this.
+"BMET is not needed", "official papers are not needed", walk away when you hear this.
 
 ## What to do if it happens
 
@@ -39,4 +39,4 @@ Your passport should stay in your hands. If it is kept by force, there is a risk
 
 ## The most important thing
 
-A good job does not need haste. An honest agency is not annoyed by questions — it answers them.
+A good job does not need haste. An honest agency is not annoyed by questions, it answers them.

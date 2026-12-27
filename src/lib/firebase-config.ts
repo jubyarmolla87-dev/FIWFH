@@ -5,7 +5,7 @@
  * when the site is built. That is exactly what the Firebase web SDK expects: a
  * public project configuration (api key, auth domain, project id, app id) that
  * identifies the project and is safe to ship to the browser. None of these
- * values authorises anything on its own — Google's OAuth flow and Firebase
+ * values authorises anything on its own, Google's OAuth flow and Firebase
  * Security Rules do that.
  *
  * The *service account* key and the Admin SDK credentials are different things

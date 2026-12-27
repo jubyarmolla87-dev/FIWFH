@@ -1,5 +1,5 @@
 /**
- * Admin job validation — the single rule set shared by the browser form and
+ * Admin job validation, the single rule set shared by the browser form and
  * the server API. It mirrors the Zod schema in `src/content.config.ts`
  * (including every `superRefine` rule) and adds the stricter admin-only
  * guards: https-only URLs, registry-backed country/sector/language codes and
@@ -233,9 +233,9 @@ export function normalizeJobInput(raw = {}) {
  * Validate a normalised job. `registries` = {
  *   countries: [{id, region}], sectors: [ids], languages: [codes],
  *   routes: [{id, country, categories: [ids]}]
- * } — pass `null` to skip registry-membership checks (used only for the
+ * }, pass `null` to skip registry-membership checks (used only for the
  * server-side unpublish/re-verify transforms of already-schema-valid files).
- * Returns [{field, message}] — empty when valid.
+ * Returns [{field, message}], empty when valid.
  */
 export function validateJob(job, registries = null) {
   const errors = [];
@@ -367,7 +367,7 @@ export function validateJob(job, registries = null) {
   }
   checkEnum('gender', ENUMS.gender);
 
-  /* eligibility — every affirmative/restrictive claim needs its quotation */
+  /* eligibility, every affirmative/restrictive claim needs its quotation */
   checkEnum('eligibility', ENUMS.eligibility);
   checkEnum('qualificationLevel', ENUMS.qualificationLevel);
   checkPair('visaType', false);
@@ -449,7 +449,7 @@ export function validateJob(job, registries = null) {
     err('sponsorshipLabel', 'sponsorshipLabel requires sponsored: true');
   }
 
-  /* golden publication gates — identical to the Zod superRefine rules */
+  /* golden publication gates, identical to the Zod superRefine rules */
   if (j.status === 'published' && j.ownerApproved !== true) {
     err('ownerApproved', 'A published job requires ownerApproved: true');
   }
@@ -460,7 +460,7 @@ export function validateJob(job, registries = null) {
     err('applicationUrl', 'A published real job requires an applicationUrl');
   }
   if (j.status === 'published' && j.closedAt !== undefined) {
-    err('closedAt', 'A closed job cannot be published — set status to draft');
+    err('closedAt', 'A closed job cannot be published, set status to draft');
   }
 
   /* registry membership (admin save path) */
@@ -512,7 +512,7 @@ export function reviewDueDateOf(job) {
 /**
  * Publish-readiness gate for batch approval: the full schema validation of
  * the *transformed* (published) record, plus the freshness rules the public
- * gate applies — a job whose deadline or review window has passed would be
+ * gate applies, a job whose deadline or review window has passed would be
  * committed but instantly hidden, so approval must refuse it instead.
  * `today` is a YYYY-MM-DD string (Asia/Dhaka).
  */
@@ -526,11 +526,11 @@ export function validateJobForPublish(job, registries, today) {
     err('closedAt', 'Closed jobs cannot be published');
   }
   if (typeof job?.deadline === 'string' && isValidDateString(job.deadline) && job.deadline < today) {
-    err('deadline', `Deadline ${job.deadline} has passed — re-check the original posting before publishing`);
+    err('deadline', `Deadline ${job.deadline} has passed, re-check the original posting before publishing`);
   }
   const due = reviewDueDateOf(job);
   if (due && due < today) {
-    err('reviewDueAt', `Review date ${due} has passed — re-verify the original posting first`);
+    err('reviewDueAt', `Review date ${due} has passed, re-verify the original posting first`);
   }
   return errors;
 }

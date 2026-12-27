@@ -1,11 +1,11 @@
 ---
 /**
- * Owner admin panel (/admin/) — English UI with Bengali helper labels.
+ * Owner admin panel (/admin/), English UI with Bengali helper labels.
  *
  * Security model: this page only renders the sign-in prompt until Firebase
  * reports a session AND the server API (`/api/admin`, Vercel function)
  * verifies the ID token and the single owner email allowlist. Job drafts
- * are never embedded in this HTML — they are fetched from the API after
+ * are never embedded in this HTML, they are fetched from the API after
  * that check, so removing this page (or the api/ folder) leaves the
  * public static site untouched. The page is noindex and unlinked.
  */
@@ -24,18 +24,18 @@ import { SITE_URL } from '../data/site';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Admin · FIWFH</title>
-    <meta name="description" content="FIWFH owner admin panel. Private — sign-in required." />
+    <meta name="description" content="FIWFH owner admin panel. Private, sign-in required." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={`${SITE_URL}/admin/`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FIWFH" />
     <meta property="og:title" content="Admin · FIWFH" />
-    <meta property="og:description" content="FIWFH owner admin panel. Private — sign-in required." />
+    <meta property="og:description" content="FIWFH owner admin panel. Private, sign-in required." />
     <meta property="og:url" content={`${SITE_URL}/admin/`} />
     <meta property="og:image" content={`${SITE_URL}/og-default.png`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Admin · FIWFH" />
-    <meta name="twitter:description" content="FIWFH owner admin panel. Private — sign-in required." />
+    <meta name="twitter:description" content="FIWFH owner admin panel. Private, sign-in required." />
     <meta name="theme-color" content="#0B1B33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -74,8 +74,7 @@ import { SITE_URL } from '../data/site';
       <section class="adm-panel" id="adm-login" hidden aria-labelledby="adm-login-title">
         <h1 id="adm-login-title">Admin sign-in</h1>
         <p>
-          This panel is for the site owner only. Sign in with the owner Google account —
-          any other account gets an access-denied screen and can change nothing.
+          This panel is for the site owner only. Sign in with the owner Google account, any other account gets an access-denied screen and can change nothing.
           <span class="adm-bn-sub">শুধু সাইটের মালিকের অ্যাকাউন্টেই প্রবেশ করা যাবে।</span>
         </p>
         {!FIREBASE_CONFIGURED && (
@@ -110,10 +109,10 @@ import { SITE_URL } from '../data/site';
           variables in Vercel (never in this page) and redeploy:
         </p>
         <ul class="adm-list">
-          <li><code>ADMIN_GITHUB_TOKEN</code> — fine-grained GitHub token, Contents read/write on this repo only</li>
-          <li><code>ADMIN_GITHUB_REPO</code> — optional, defaults to this repository</li>
-          <li><code>ADMIN_GITHUB_BRANCH</code> — optional, defaults to <code>main</code></li>
-          <li><code>FIREBASE_PROJECT_ID</code> — the Firebase project id (e.g. fiwfh-e4486)</li>
+          <li><code>ADMIN_GITHUB_TOKEN</code>, fine-grained GitHub token, Contents read/write on this repo only</li>
+          <li><code>ADMIN_GITHUB_REPO</code>, optional, defaults to this repository</li>
+          <li><code>ADMIN_GITHUB_BRANCH</code>, optional, defaults to <code>main</code></li>
+          <li><code>FIREBASE_PROJECT_ID</code>, the Firebase project id (e.g. fiwfh-e4486)</li>
         </ul>
         <p>Exact steps: <code>docs/ADMIN_PANEL_SETUP.md</code>. <span class="adm-bn-sub">সার্ভারে সেটআপ বাকি আছে।</span></p>
       </section>
@@ -132,7 +131,7 @@ import { SITE_URL } from '../data/site';
         <p class="adm-alert" id="adm-data-warnings" role="alert" hidden></p>
 
         <section class="adm-section adm-approve" id="adm-tab-approve" aria-labelledby="adm-approve-title">
-          <h2 id="adm-approve-title">Approve করুন — নতুন চাকরি পাবলিশ করুন</h2>
+          <h2 id="adm-approve-title">Approve করুন, নতুন চাকরি পাবলিশ করুন</h2>
           <p class="adm-note">
             নিচের চাকরিগুলোতে টিক দেওয়া আছে। যেটা পাবলিশ করতে চান না, তার টিক সরিয়ে দিন
             অথবা «বাদ দিন» বোতাম চাপুন। তারপর বড় বোতামে চাপ দিয়ে নিশ্চিত করুন।
@@ -158,7 +157,7 @@ import { SITE_URL } from '../data/site';
           </div>
           <p class="adm-note">
             Format: a JSON array of {"{id}"}: {"{…job fields…}"} entries (or {"{id, title, jobs}"}).
-            Jobs save as drafts only — publishing is the big button above. A batch with any invalid
+            Jobs save as drafts only, publishing is the big button above. A batch with any invalid
             or duplicate job is refused as a whole; nothing is saved.
           </p>
           <div class="adm-form-actions">
@@ -174,7 +173,7 @@ import { SITE_URL } from '../data/site';
             <p id="adm-dialog-summary"></p>
             <h3>পাবলিশ হবে</h3>
             <ul id="adm-dialog-publish" class="adm-dialog-list"></ul>
-            <h3>পাবলিশ হবে না — পরে অপেক্ষায় থাকবে</h3>
+            <h3>পাবলিশ হবে না, পরে অপেক্ষায় থাকবে</h3>
             <ul id="adm-dialog-skip" class="adm-dialog-list"></ul>
             <div class="adm-form-actions">
               <button class="btn btn-accent" type="button" id="adm-dialog-confirm">হ্যাঁ, পাবলিশ করো</button>
@@ -241,7 +240,7 @@ import { SITE_URL } from '../data/site';
           <h2 id="adm-form-title">Job form</h2>
           <p class="adm-note">
             Saving commits the Markdown file to GitHub <code>main</code> (the audit trail) and the
-            site rebuilds from it. Invalid records cannot be saved — the same rules run here
+            site rebuilds from it. Invalid records cannot be saved, the same rules run here
             and again on the server. Never invent facts: unknown stays “Not stated”.
           </p>
           <ul class="adm-errors" id="adm-errors" role="alert" hidden></ul>
@@ -265,7 +264,7 @@ import { SITE_URL } from '../data/site';
                 <label>Occupation (বাংলা) * <input class="adm-input" id="f-occBn" lang="bn" /></label>
                 <label>Occupation registry id
                   <select class="adm-input" id="f-occupationId">
-                    <option value="">— none —</option>
+                    <option value="">, none,</option>
                     {OCCUPATIONS.map((o) => <option value={o.id}>{o.id} · {o.name.en}</option>)}
                   </select>
                 </label>
@@ -280,7 +279,7 @@ import { SITE_URL } from '../data/site';
                     {COUNTRIES.map((c) => <option value={c.id}>{c.nameEn}</option>)}
                   </select>
                 </label>
-                <p class="adm-note" id="f-region-note">Region: —</p>
+                <p class="adm-note" id="f-region-note">Region:,</p>
                 <label>City (English) <input class="adm-input" id="f-cityEn" /></label>
                 <label>City (বাংলা) <input class="adm-input" id="f-cityBn" lang="bn" /></label>
               </div>
@@ -376,7 +375,7 @@ import { SITE_URL } from '../data/site';
                 </label>
                 <label>Eligibility evidence (quote) <textarea class="adm-input" id="f-eligibilityEvidence" rows="2"></textarea></label>
                 <label>Qualification level
-                  <select class="adm-input" id="f-qualificationLevel"><option value="">— not stated —</option><option>none</option><option>secondary</option><option>vocational</option><option>degree</option></select>
+                  <select class="adm-input" id="f-qualificationLevel"><option value="">, not stated,</option><option>none</option><option>secondary</option><option>vocational</option><option>degree</option></select>
                 </label>
                 <label>Qualification evidence (quote) <textarea class="adm-input" id="f-qualificationEvidence" rows="2"></textarea></label>
                 <label>Visa type (English) <input class="adm-input" id="f-visaTypeEn" /></label>
@@ -394,7 +393,7 @@ import { SITE_URL } from '../data/site';
                 </label>
                 <label>Visa evidence (quote) <textarea class="adm-input" id="f-visaEvidence" rows="2"></textarea></label>
                 <label>Experience level
-                  <select class="adm-input" id="f-experienceLevel"><option value="">— not stated —</option><option>entry</option><option>mid</option><option>senior</option></select>
+                  <select class="adm-input" id="f-experienceLevel"><option value="">, not stated,</option><option>entry</option><option>mid</option><option>senior</option></select>
                 </label>
                 <label>Source kind
                   <select class="adm-input" id="f-sourceKind"><option>employer</option><option>government</option><option>recognized-platform</option><option>aggregator</option></select>
@@ -409,10 +408,10 @@ import { SITE_URL } from '../data/site';
               <p class="adm-note">Leave unmapped unless the visa path was checked against the route’s official source.</p>
               <div class="adm-fields">
                 <label>Work route
-                  <select class="adm-input" id="f-workRoute"><option value="">— none —</option></select>
+                  <select class="adm-input" id="f-workRoute"><option value="">, none,</option></select>
                 </label>
                 <label>Route category
-                  <select class="adm-input" id="f-workCategory"><option value="">— none —</option></select>
+                  <select class="adm-input" id="f-workCategory"><option value="">, none,</option></select>
                 </label>
               </div>
             </fieldset>
@@ -449,7 +448,7 @@ import { SITE_URL } from '../data/site';
                 <label class="adm-wide">Summary (বাংলা) * <textarea class="adm-input" id="f-summaryBn" rows="4" lang="bn"></textarea></label>
                 <label class="adm-wide">Search aliases (comma separated) <textarea class="adm-input" id="f-searchAliases" rows="2"></textarea></label>
               </div>
-              <p class="adm-note">Sources — at least one, the page you opened to verify this job *</p>
+              <p class="adm-note">Sources, at least one, the page you opened to verify this job *</p>
               <div id="adm-sources"></div>
               <button class="btn btn-outline btn-sm" type="button" id="adm-add-source">+ source</button>
             </fieldset>
@@ -474,7 +473,7 @@ import { SITE_URL } from '../data/site';
         </section>
 
         <section class="adm-section" id="adm-tab-queue" aria-labelledby="adm-queue-title">
-          <h2 id="adm-queue-title">Review queue <span class="adm-bn-sub">যাচাই বাকি — পুরনো আগে</span></h2>
+          <h2 id="adm-queue-title">Review queue <span class="adm-bn-sub">যাচাই বাকি, পুরনো আগে</span></h2>
           <p class="adm-note">Published jobs past their review date first (oldest first), then those due within 7 days. Open the original posting, then use Re-verify.</p>
           <ul class="adm-jobs" id="adm-queue"></ul>
           <p class="adm-empty" id="adm-queue-empty" hidden>Nothing is due. <span class="adm-bn-sub">সব ঠিক আছে।</span></p>
@@ -499,7 +498,7 @@ import { SITE_URL } from '../data/site';
 
         <section class="adm-section" id="adm-tab-audit" aria-labelledby="adm-audit-title">
           <h2 id="adm-audit-title">Audit trail <span class="adm-bn-sub">পরিবর্তনের রেকর্ড</span></h2>
-          <p class="adm-note">Every save above is a GitHub commit on <code>main</code> — this list is the recent admin commits; full history lives in the repository.</p>
+          <p class="adm-note">Every save above is a GitHub commit on <code>main</code>, this list is the recent admin commits; full history lives in the repository.</p>
           <ul class="adm-jobs" id="adm-audit"></ul>
         </section>
       </div>
@@ -508,7 +507,7 @@ import { SITE_URL } from '../data/site';
     </main>
 
     <footer class="adm-foot">
-      <p>FIWFH Admin — owner tool only. <a href="/">Back to the public site</a></p>
+      <p>FIWFH Admin, owner tool only. <a href="/">Back to the public site</a></p>
     </footer>
 
     <script>
@@ -646,7 +645,7 @@ import { SITE_URL } from '../data/site';
         if (!list) return;
         list.innerHTML = '';
         const rows = [...counts.entries()].sort((a, b) => b[1] - a[1] || nameOf(a[0]).localeCompare(nameOf(b[0])));
-        for (const [id, n] of rows) list.append(el('li', undefined, `${nameOf(id)} — ${n}`));
+        for (const [id, n] of rows) list.append(el('li', undefined, `${nameOf(id)}, ${n}`));
         if (rows.length === 0) list.append(el('li', 'adm-note', 'None'));
       }
 
@@ -1132,7 +1131,7 @@ import { SITE_URL } from '../data/site';
       function refreshRegionNote(): void {
         const country = COUNTRIES.find((c) => c.id === (select('f-country')?.value ?? ''));
         const note = $('f-region-note');
-        if (note) note.textContent = country ? `Region: ${country.region} (from ${country.nameEn})` : 'Region: —';
+        if (note) note.textContent = country ? `Region: ${country.region} (from ${country.nameEn})` : 'Region:,';
         refreshRouteOptions(country?.id ?? '');
       }
 
@@ -1141,7 +1140,7 @@ import { SITE_URL } from '../data/site';
         const catSel = select('f-workCategory');
         if (!routeSel || !catSel) return;
         const previous = routeSel.value;
-        routeSel.innerHTML = '<option value="">— none —</option>';
+        routeSel.innerHTML = '<option value="">, none,</option>';
         for (const r of routesForCountry(countryId)) {
           const opt = document.createElement('option');
           opt.value = r.id;
@@ -1158,7 +1157,7 @@ import { SITE_URL } from '../data/site';
         if (!routeSel || !catSel) return;
         const previous = catSel.value;
         const route = WORK_ROUTES.find((r) => r.id === routeSel.value);
-        catSel.innerHTML = '<option value="">— none —</option>';
+        catSel.innerHTML = '<option value="">, none,</option>';
         for (const c of route?.categories ?? []) {
           const opt = document.createElement('option');
           opt.value = c.id;
@@ -1315,7 +1314,7 @@ import { SITE_URL } from '../data/site';
         setPick('f-occupationId', d.occupationId ?? '');
         if (select('f-occupationId')) select('f-occupationId')!.value = d.occupationId ?? '';
         if (area('f-mappingEvidence')) area('f-mappingEvidence')!.value = d.mappingEvidence ?? '';
-        ensureOption(select('f-sector'), d.sector ?? '', `${d.sector ?? ''} (not in registry — choose one)`);
+        ensureOption(select('f-sector'), d.sector ?? '', `${d.sector ?? ''} (not in registry, choose one)`);
         setPick('f-country', d.country ?? 'saudi-arabia');
         if (input('f-cityEn')) input('f-cityEn')!.value = d.city?.en ?? '';
         if (input('f-cityBn')) input('f-cityBn')!.value = d.city?.bn ?? '';
@@ -1562,7 +1561,7 @@ import { SITE_URL } from '../data/site';
           });
           const section = $('adm-jobform-section');
           if (section) section.hidden = true;
-          toast('Saved and committed to GitHub. The public site rebuilds from main — live in about a minute.');
+          toast('Saved and committed to GitHub. The public site rebuilds from main, live in about a minute.');
           await loadAll();
           document.getElementById('adm-tab-jobs')?.scrollIntoView({ behavior: 'smooth' });
         } catch (error) {
@@ -1573,7 +1572,7 @@ import { SITE_URL } from '../data/site';
       }
 
       async function transformJob(entry: JobEntry, action: 'unpublish' | 'reverify'): Promise<void> {
-        const label = action === 'unpublish' ? 'Unpublish this job (draft + closed today)? It disappears from the public site after the rebuild.' : 'Mark this job re-verified today? This sets lastVerifiedAt to today and review due in 7 days — only if you opened the original posting.';
+        const label = action === 'unpublish' ? 'Unpublish this job (draft + closed today)? It disappears from the public site after the rebuild.' : 'Mark this job re-verified today? This sets lastVerifiedAt to today and review due in 7 days, only if you opened the original posting.';
         if (!window.confirm(`${label}\n\n${entry.id}`)) return;
         try {
           await apiCall('jobs', { method: 'POST', body: JSON.stringify({ action, id: entry.id }) });
@@ -1669,7 +1668,7 @@ import { SITE_URL } from '../data/site';
           showOnly('adm-login');
           const errBox = $('adm-login-error');
           if (errBox) {
-            errBox.textContent = 'Could not reach the admin server. On the deployed site this means the /api/admin function is not running yet — deploy this build first, then reload.';
+            errBox.textContent = 'Could not reach the admin server. On the deployed site this means the /api/admin function is not running yet, deploy this build first, then reload.';
             errBox.hidden = false;
           }
         } finally {

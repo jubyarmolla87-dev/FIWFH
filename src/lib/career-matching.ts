@@ -2,7 +2,7 @@
  * Public career matching: a visitor describes their own education,
  * experience, languages, skills and preferred countries, and this module
  * compares that self-description against the stated requirements of FIWFH's
- * published jobs — requirement by requirement, with the source job linked.
+ * published jobs, requirement by requirement, with the source job linked.
  *
  * Hard limits (by design, same honesty rules as the rest of the site):
  *  - No eligibility verdict and no score-as-promise. Results say which
@@ -225,7 +225,7 @@ export function buildAdvice(pool: MatchJob[], profile: VisitorProfile): CareerAd
   for (const { value, count } of wanted) {
     advice.push({
       kind: 'language',
-      text: bn(`এই মুহূর্তের প্রকাশিত ${count}টি চাকরিতে “${value}” ভাষা চাওয়া হয়েছে — আপনি তালিকায় রাখেননি। সময় থাকলে এই ভাষা শেখা উপকারে আসতে পারে।`),
+      text: bn(`এই মুহূর্তের প্রকাশিত ${count}টি চাকরিতে “${value}” ভাষা চাওয়া হয়েছে, আপনি তালিকায় রাখেননি। সময় থাকলে এই ভাষা শেখা উপকারে আসতে পারে।`),
     });
   }
 
@@ -237,7 +237,7 @@ export function buildAdvice(pool: MatchJob[], profile: VisitorProfile): CareerAd
     if (topLevel) {
       advice.push({
         kind: 'education',
-        text: bn(`প্রকাশিত চাকরির বড় অংশে আপনার বর্তমান শিক্ষার চেয়ে উঁচু যোগ্যতা (যেমন ${QUALIFICATION_LABEL[topLevel.value as QualificationLevel].bn}) চাওয়া হয়েছে — ভবিষ্যতের জন্য এই স্তরে পড়া ভাবতে পারেন।`),
+        text: bn(`প্রকাশিত চাকরির বড় অংশে আপনার বর্তমান শিক্ষার চেয়ে উঁচু যোগ্যতা (যেমন ${QUALIFICATION_LABEL[topLevel.value as QualificationLevel].bn}) চাওয়া হয়েছে, ভবিষ্যতের জন্য এই স্তরে পড়া ভাবতে পারেন।`),
       });
     }
   }
@@ -248,7 +248,7 @@ export function buildAdvice(pool: MatchJob[], profile: VisitorProfile): CareerAd
   if (expAbove.length >= 3) {
     advice.push({
       kind: 'experience',
-      text: bn(`${expAbove.length}টি প্রকাশিত চাকরিতে আপনার বর্তমান অভিজ্ঞতার স্তরের চেয়ে বেশি অভিজ্ঞতা চাওয়া হয়েছে — কাজের অভিজ্ঞতা বাড়ানোই এখানে সবচেয়ে কাজে লাগবে।`),
+      text: bn(`${expAbove.length}টি প্রকাশিত চাকরিতে আপনার বর্তমান অভিজ্ঞতার স্তরের চেয়ে বেশি অভিজ্ঞতা চাওয়া হয়েছে, কাজের অভিজ্ঞতা বাড়ানোই এখানে সবচেয়ে কাজে লাগবে।`),
     });
   }
 
@@ -262,7 +262,7 @@ export function buildAdvice(pool: MatchJob[], profile: VisitorProfile): CareerAd
     const names = frequent.map((f) => f.value).join(', ');
     advice.push({
       kind: 'skills',
-      text: bn(`বারবার চাওয়া হয়েছে এমন দক্ষতা — ${names} — আপনার তালিকায় নেই। এগুলোর প্রশিক্ষণ নিলে মিল বাড়তে পারে।`),
+      text: bn(`বারবার চাওয়া হয়েছে এমন দক্ষতা, ${names}, আপনার তালিকায় নেই। এগুলোর প্রশিক্ষণ নিলে মিল বাড়তে পারে।`),
     });
   }
 
@@ -279,7 +279,7 @@ export function buildAdviceEn(
   for (const { value, count } of topCounts(pool.flatMap((j) => j.languages.map((l) => l.code)).filter((c) => !myCodes.has(c)))) {
     advice.push({
       kind: 'language',
-      text: `“${value}” is asked for in ${count} currently published jobs and is not in your list yet — learning it could help over time.`,
+      text: `“${value}” is asked for in ${count} currently published jobs and is not in your list yet, learning it could help over time.`,
     });
   }
   const myRank = QUAL_RANK[profile.qualificationLevel];
@@ -289,7 +289,7 @@ export function buildAdviceEn(
     if (topLevel) {
       advice.push({
         kind: 'education',
-        text: `A large share of published jobs ask for a higher qualification than your current level (often ${QUALIFICATION_LABEL[topLevel.value as QualificationLevel].en}) — studying towards that level is worth considering.`,
+        text: `A large share of published jobs ask for a higher qualification than your current level (often ${QUALIFICATION_LABEL[topLevel.value as QualificationLevel].en}), studying towards that level is worth considering.`,
       });
     }
   }
@@ -298,7 +298,7 @@ export function buildAdviceEn(
   if (expAbove.length >= 3) {
     advice.push({
       kind: 'experience',
-      text: `${expAbove.length} published jobs ask for more experience than your current level — building work experience is the most useful step here.`,
+      text: `${expAbove.length} published jobs ask for more experience than your current level, building work experience is the most useful step here.`,
     });
   }
   const frequent = topCounts(
@@ -309,13 +309,13 @@ export function buildAdviceEn(
   if (frequent.length > 0) {
     advice.push({
       kind: 'skills',
-      text: `Skills asked for again and again — ${frequent.map((f) => f.value).join(', ')} — are not in your list. Training in these could improve your match.`,
+      text: `Skills asked for again and again, ${frequent.map((f) => f.value).join(', ')}, are not in your list. Training in these could improve your match.`,
     });
   }
   return advice;
 }
 
 export const CAREER_MATCH_DISCLAIMER = {
-  bn: 'এটি আপনার দেওয়া তথ্যের সঙ্গে চাকরির লেখা শর্তের মিল যাচাই মাত্র — চাকরি, ভিসা বা নির্বাচনের কোনো গ্যারান্টি নয়। আবেদনের আগে প্রতিটি চাকরির মূল সোর্সে শর্ত যাচাই করুন।',
-  en: 'This only compares what you typed with the requirements written on each job — it is not a guarantee of a job, visa or selection. Verify every job on its original source before applying.',
+  bn: 'এটি আপনার দেওয়া তথ্যের সঙ্গে চাকরির লেখা শর্তের মিল যাচাই মাত্র, চাকরি, ভিসা বা নির্বাচনের কোনো গ্যারান্টি নয়। আবেদনের আগে প্রতিটি চাকরির মূল সোর্সে শর্ত যাচাই করুন।',
+  en: 'This only compares what you typed with the requirements written on each job, it is not a guarantee of a job, visa or selection. Verify every job on its original source before applying.',
 };
