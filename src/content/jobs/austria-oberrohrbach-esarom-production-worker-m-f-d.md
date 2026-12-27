@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Production Worker (m/f/d)"
+  en: "Production Worker (m/f/d)"
+originalTitle: "Production Worker (m/f/d)"
+occupation:
+  bn: "Production Worker (m/f/d)"
+  en: "Production Worker (m/f/d)"
+sector: "manufacturing"
+region: "europe"
+country: "austria"
+city:
+  bn: "Oberrohrbach"
+  en: "Oberrohrbach"
+jobType: "full-time"
+employerName: "esarom"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "উৎপাদনে অভিজ্ঞতা থাকলে সুবিধা; নিজের গাড়ি লাগবে"
+  en: "উৎপাদনে অভিজ্ঞতা থাকলে সুবিধা; নিজের গাড়ি লাগবে"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://seasonjobs.at/en/positions/produktionsmitarbeiter-mwd-6032/hr"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-02-05
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-02-05।"
+  en: "আবেদনের শেষ তারিখ 2027-02-05।"
+summary:
+  bn: "খাদ্য উৎপাদনে সাহায্য এবং পাত্র, মিক্সার ও অন্যান্য সরঞ্জাম পরিষ্কার করা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: উৎপাদনে অভিজ্ঞতা থাকলে সুবিধা; নিজের গাড়ি লাগবে ভাষা: দলে যোগাযোগের জন্য ভালো জার্মান বেতন: মাসে €2,209 থেকে (gross)। আবেদনের শেষ তারিখ 2027-02-05। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "esarom is hiring Production Worker (m/f/d) in Oberrohrbach, austria. বেতন: মাসে €2,209 থেকে (gross)। আবেদনের শেষ তারিখ 2027-02-05। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "esarom — Production Worker (m/f/d), Oberrohrbach"
+    url: "https://seasonjobs.at/en/positions/produktionsmitarbeiter-mwd-6032/hr"
+    type: "employer"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
