@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Ayudante de Cocina (Kitchen Assistant)"
+  en: "Ayudante de Cocina (Kitchen Assistant)"
+originalTitle: "Ayudante de Cocina (Kitchen Assistant)"
+occupation:
+  bn: "Ayudante de Cocina (Kitchen Assistant)"
+  en: "Ayudante de Cocina (Kitchen Assistant)"
+sector: "hotel-restaurant"
+region: "latin-america"
+country: "argentina"
+city:
+  bn: "Córdoba"
+  en: "Córdoba"
+jobType: "full-time"
+employerName: "Panchedar"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক শেষ।"
+  en: "মাধ্যমিক শেষ।"
+experience:
+  bn: "অভিজ্ঞতা থাকলেও চলবে, না থাকলেও চলবে।"
+  en: "অভিজ্ঞতা থাকলেও চলবে, না থাকলেও চলবে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://dametrabajo.com/aviso/ayudante-de-cocina-panchedar-9efc46292b63bba1"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "ফাস্ট-ফুড তৈরি, বাসন ও দোকান পরিষ্কার করা ও টেবিলে সেবা দেওয়া; দিনে ৮ ঘণ্টা। শিক্ষা: মাধ্যমিক শেষ। অভিজ্ঞতা: অভিজ্ঞতা থাকলেও চলবে, না থাকলেও চলবে। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: ARS 1,000,000 per month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Panchedar is hiring Ayudante de Cocina (Kitchen Assistant) in Córdoba, argentina. বেতন: ARS 1,000,000 per month। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Panchedar — Ayudante de Cocina (Kitchen Assistant), Córdoba"
+    url: "https://dametrabajo.com/aviso/ayudante-de-cocina-panchedar-9efc46292b63bba1"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
