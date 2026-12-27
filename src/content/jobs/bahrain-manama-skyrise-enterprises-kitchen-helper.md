@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+originalTitle: "Kitchen Helper"
+occupation:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "bahrain"
+city:
+  bn: "Manama"
+  en: "Manama"
+jobType: "full-time"
+employerName: "Skyrise Enterprises"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "স্নাতক (Bachelor) বলা হয়েছে"
+  en: "স্নাতক (Bachelor) বলা হয়েছে"
+experience:
+  bn: "১ বছর অভিজ্ঞতা বলা হয়েছে; রান্নাঘর/খাদ্য সেবায় অভিজ্ঞতা থাকলে সুবিধা"
+  en: "১ বছর অভিজ্ঞতা বলা হয়েছে; রান্নাঘর/খাদ্য সেবায় অভিজ্ঞতা থাকলে সুবিধা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.gulfjobs.com/job/kitchen-helper-98363"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "বাহরাইনের আরব দেশে রেস্তোরাঁ, হোটেল ও ক্যাটারিংয়ের রান্নাঘরে খাবার তৈরিতে সাহায্য, পরিষ্কার-পরিচ্ছন্নতা ও স্বাস্থ্যবিধি রক্ষার কাজ। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই। শিক্ষা: স্নাতক (Bachelor) বলা হয়েছে অভিজ্ঞতা: ১ বছর অভিজ্ঞতা বলা হয়েছে; রান্নাঘর/খাদ্য সেবায় অভিজ্ঞতা থাকলে সুবিধা ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Skyrise Enterprises is hiring Kitchen Helper in Manama, bahrain. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Skyrise Enterprises — Kitchen Helper, Manama"
+    url: "https://www.gulfjobs.com/job/kitchen-helper-98363"
+    type: "agency"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
