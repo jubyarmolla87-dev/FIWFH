@@ -376,7 +376,7 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
   .ch-rings{transform-origin:61% 56%}
   .ch-flag-pop{position:absolute;z-index:4;transform:translate(-50%,-50%) scale(.4);opacity:0;background:rgba(255,255,255,.94);border:1.5px solid rgba(232,106,23,.65);border-radius:999px;padding:2px 5px;font-size:clamp(13px,1.8vw,20px);line-height:1.15;box-shadow:0 6px 16px rgba(18,58,92,.28);pointer-events:none}
   .ch-fp1{left:61%;top:36%}.ch-fp2{left:69%;top:44%}.ch-fp3{left:69%;top:65%}.ch-fp4{left:61%;top:74%}.ch-fp5{left:53%;top:65%}.ch-fp6{left:53%;top:44%}
-  .ch-rings-front{z-index:3}.ch-rings,.ch-plane-orbit,.ch-flag-pop{display:none!important}
+  .ch-rings-front{z-index:3}.ch-plane-orbit,.ch-flag-pop{display:none!important}
   .ch-plane-live{display:block;position:absolute;z-index:8;left:61%;top:38%;font-size:clamp(13px,1.5vw,18px);background:rgba(255,255,255,.85);border-radius:999px;padding:1px;line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 5px rgba(18,58,92,.45));pointer-events:none}
   .ch-flag-live{display:block;position:absolute;z-index:9;left:61%;top:32%;width:18px;height:18px;transform:translate(-50%,-160%) scale(.7) rotate(-45deg);opacity:0;background:linear-gradient(180deg,#006c35 50%,#fff 50%);border:2px solid #fff;border-radius:50% 50% 50% 0;box-shadow:0 4px 10px rgba(18,58,92,.35);pointer-events:none;transition:opacity .25s,transform .25s}.ch-flag-live::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}
   .ch-flag-live.on{opacity:1;transform:translate(-50%,-90%) scale(1) rotate(-45deg);transition:opacity .2s,transform .45s cubic-bezier(.2,1.6,.4,1)}
@@ -861,8 +861,8 @@ const fb=document.querySelector('[data-feedback-panel]');document.querySelector(
   const flags=['linear-gradient(180deg,#006c35 55%,#fff 55%)','linear-gradient(90deg,#e00025 30%,transparent 30%),linear-gradient(180deg,#00732f 33%,#fff 33% 66%,#000 66%)','linear-gradient(180deg,#cc0001 25%,#fff 25% 50%,#010066 50% 75%,#fc0 75%)','linear-gradient(180deg,#012169 40%,#fff 40% 60%,#c8102e 60%)','linear-gradient(180deg,#b22234 33%,#fff 33% 66%,#3c3b6e 66%)','linear-gradient(180deg,#000 33%,#dd0000 33% 66%,#ffcc00 66%)'];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const start=performance.now();
   const draw=(now:number)=>{const t=((now-start)/1000)%24,seg=4,idx=Math.floor(t/seg),ph=(t%seg)/seg;let frac:number;const a0=idx/6,a1=(idx+1)/6;
   if(ph<0.55)frac=a0;else{const u=(ph-0.55)/0.45,e=u*u*(3-2*u);frac=a0+(a1-a0)*e}
-  const ang=-Math.PI/2+frac*Math.PI*2;const mw=media.clientWidth,mh=media.clientHeight;const gx=mw*0.61,gy=mh*0.565,rx=mw*0.198,ry=mh*0.077,tilt=-16*Math.PI/180,ex=rx*Math.cos(ang),ey=ry*Math.sin(ang);
-  const px=gx+ex*Math.cos(tilt)-ey*Math.sin(tilt),py=gy+ex*Math.sin(tilt)+ey*Math.cos(tilt);plane.style.left=px+'px';plane.style.top=py+'px';plane.style.transform=`translate(-50%,-50%) rotate(${ang*180/Math.PI+90}deg)`;
+  const ang=-Math.PI/2+frac*Math.PI*2;const mw=media.clientWidth,mh=media.clientHeight;const gx=mw*0.61,gy=mh*0.56,rx=mw*0.085,ry=mh*0.165;
+  const px=gx+rx*Math.cos(ang),py=gy+ry*Math.sin(ang);plane.style.left=px+'px';plane.style.top=py+'px';plane.style.transform=`translate(-50%,-50%) rotate(${ang*180/Math.PI+90}deg)`;
   chip.style.background=flags[idx];chip.style.left=px+'px';chip.style.top=(py-30)+'px';chip.classList.toggle('on',ph<0.55);
   if(!reduced)requestAnimationFrame(draw)};requestAnimationFrame(draw);})();
 </script>
