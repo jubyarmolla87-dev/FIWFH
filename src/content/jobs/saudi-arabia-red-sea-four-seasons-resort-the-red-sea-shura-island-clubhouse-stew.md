@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Clubhouse Steward"
+  en: "Clubhouse Steward"
+originalTitle: "Clubhouse Steward"
+occupation:
+  bn: "Clubhouse Steward"
+  en: "Clubhouse Steward"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Red Sea"
+  en: "Red Sea"
+jobType: "full-time"
+employerName: "Four Seasons Resort, The Red Sea (Shura Island)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল শিক্ষা"
+  en: "হাই স্কুল শিক্ষা"
+experience:
+  bn: "এন্ট্রি লেভেল পদ"
+  en: "এন্ট্রি লেভেল পদ"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "Nationality, Any Nationality"
+internationalApplicants: "open"
+internationalEvidence: "Nationality, Any Nationality"
+bangladeshEligible: "yes"
+bangladeshEvidence: "Nationality, Any Nationality"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.gulftalent.com/saudi-arabia/jobs/clubhouse-steward-461681"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "থালাবাসন, গ্লাস ও রান্নাঘরের সরঞ্জাম পরিষ্কার ও জীবাণুমুক্ত করা এবং ডিশওয়াশিং মেশিন চালানো। শিক্ষা: হাই স্কুল শিক্ষা অভিজ্ঞতা: এন্ট্রি লেভেল পদ ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Four Seasons Resort, The Red Sea (Shura Island) is hiring Clubhouse Steward in Red Sea, saudi-arabia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Four Seasons Resort, The Red Sea (Shura Island) — Clubhouse Steward, Red Sea"
+    url: "https://www.gulftalent.com/saudi-arabia/jobs/clubhouse-steward-461681"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---

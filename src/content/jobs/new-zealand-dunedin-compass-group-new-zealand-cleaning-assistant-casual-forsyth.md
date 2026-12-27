@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaning Assistant (Casual) - Forsyth Barr Stadium"
+  en: "Cleaning Assistant (Casual) - Forsyth Barr Stadium"
+originalTitle: "Cleaning Assistant (Casual) - Forsyth Barr Stadium"
+occupation:
+  bn: "Cleaning Assistant (Casual) - Forsyth Barr Stadium"
+  en: "Cleaning Assistant (Casual) - Forsyth Barr Stadium"
+sector: "other"
+region: "oceania"
+country: "new-zealand"
+city:
+  bn: "Dunedin"
+  en: "Dunedin"
+jobType: "full-time"
+employerName: "Compass Group New Zealand"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা বলা নেই।"
+  en: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা বলা নেই।"
+experience:
+  bn: "একই ধরনের পরিষ্কারের অভিজ্ঞতা, অথবা শেখার প্রবল ইচ্ছা।"
+  en: "একই ধরনের পরিষ্কারের অভিজ্ঞতা, অথবা শেখার প্রবল ইচ্ছা।"
+gender: "unknown"
+eligibility: "restricted"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে না — বিজ্ঞপ্তিতে বলা আছে আবেদনকারীর নিউজিল্যান্ডের রেসিডেন্সি বা বৈধ NZ ওয়ার্ক ভিসা থাকতে হবে। যারা পারবেন: NZ রেসিডেন্ট বা বৈধ NZ ওয়ার্ক ভিসাধারী। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে না — বিজ্ঞপ্তিতে বলা আছে আবেদনকারীর নিউজিল্যান্ডের রেসিডেন্সি বা বৈধ NZ ওয়ার্ক ভিসা থাকতে হবে। যারা পারবেন: NZ রেসিডেন্ট বা বৈধ NZ ওয়ার্ক ভিসাধারী।"
+sourceKind: "employer"
+applicationUrl: "https://careers.compass-group.co.nz/jobdetails/ajid/Ws4Ua/Cleaning-Assistant-Casual-Forsyth-Barr-Stadium-Dunedin,39789.html"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-31
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-31।"
+  en: "আবেদনের শেষ তারিখ 2026-12-31।"
+summary:
+  bn: "স্টেডিয়ামের ভেতর-বাইরে, বাথরুম ও সাধারণ জায়গা পরিষ্কার, মেঝে ঝাড়ু-মোছা-ভ্যাকুয়াম এবং আবর্জনা সরানোর কাজ; প্রয়োজন অনুযায়ী ক্যাজুয়াল শিফট, ১৫টি পদ। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা বলা নেই। অভিজ্ঞতা: একই ধরনের পরিষ্কারের অভিজ্ঞতা, অথবা শেখার প্রবল ইচ্ছা। ভাষা: ভালো ইংরেজি যোগাযোগ দক্ষতা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে না — বিজ্ঞপ্তিতে বলা আছে আবেদনকারীর নিউজিল্যান্ডের রেসিডেন্সি বা বৈধ NZ ওয়ার্ক ভিসা থাকতে হবে। যারা পারবেন: NZ রেসিডেন্ট বা বৈধ NZ ওয়ার্ক ভিসাধারী। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Compass Group New Zealand is hiring Cleaning Assistant (Casual) - Forsyth Barr Stadium in Dunedin, new-zealand. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। বাংলাদেশ থেকে আবেদন করা যাবে না — বিজ্ঞপ্তিতে বলা আছে আবেদনকারীর নিউজিল্যান্ডের রেসিডেন্সি বা বৈধ NZ ওয়ার্ক ভিসা থাকতে হবে। যারা পারবেন: NZ রেসিডেন্ট বা বৈধ NZ ওয়ার্ক ভিসাধারী। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Compass Group New Zealand — Cleaning Assistant (Casual) - Forsyth Barr Stadium, Dunedin"
+    url: "https://careers.compass-group.co.nz/jobdetails/ajid/Ws4Ua/Cleaning-Assistant-Casual-Forsyth-Barr-Stadium-Dunedin,39789.html"
+    type: "employer"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
