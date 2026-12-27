@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Servers"
+  en: "Servers"
+originalTitle: "Servers"
+occupation:
+  bn: "Servers"
+  en: "Servers"
+sector: "hotel-restaurant"
+region: "north-america"
+country: "barbados"
+city:
+  bn: "Barbados"
+  en: "Barbados"
+jobType: "full-time"
+employerName: "Dis Ole House Kitchen & Garden"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই।"
+experience:
+  bn: "কমপক্ষে ২ বছর।"
+  en: "কমপক্ষে ২ বছর।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ভিসা সহায়তার কথা বলা নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ভিসা সহায়তার কথা বলা নেই।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.caribbizz.com/post/dis-ole-house-servers-barbados"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-02
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-02।"
+  en: "আবেদনের শেষ তারিখ 2027-01-02।"
+summary:
+  bn: "রেস্তোরাঁয় অতিথিদের খাবার-পানীয় পরিবেশন ও সেবা দেওয়ার কাজ; সন্ধ্যা, সাপ্তাহিক ছুটি ও ছুটির দিনে কাজ করতে হবে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই। অভিজ্ঞতা: কমপক্ষে ২ বছর। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-02। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ভিসা সহায়তার কথা বলা নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Dis Ole House Kitchen & Garden is hiring Servers in Barbados, barbados. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-02। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে জাতীয়তা বা ভিসা সহায়তার কথা বলা নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Dis Ole House Kitchen & Garden — Servers, Barbados"
+    url: "https://www.caribbizz.com/post/dis-ole-house-servers-barbados"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
