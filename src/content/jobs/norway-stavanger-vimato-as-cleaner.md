@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cleaner"
+  en: "Cleaner"
+originalTitle: "Cleaner"
+occupation:
+  bn: "Cleaner"
+  en: "Cleaner"
+sector: "other"
+region: "europe"
+country: "norway"
+city:
+  bn: "Stavanger"
+  en: "Stavanger"
+jobType: "full-time"
+employerName: "Vimato AS"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই"
+experience:
+  bn: "অভিজ্ঞতা থাকলে ভালো, মনোভাব বেশি গুরুত্বপূর্ণ"
+  en: "অভিজ্ঞতা থাকলে ভালো, মনোভাব বেশি গুরুত্বপূর্ণ"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://twojanorwegia.no/en/jobs/cleaner-stavanger-drivers-license-c835e5a1"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2026-12-31
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2026-12-31।"
+  en: "আবেদনের শেষ তারিখ 2026-12-31।"
+summary:
+  bn: "স্টাভাঙ্গার এলাকায় ৫০% পদে পরিষ্কারের কাজ, পরে পূর্ণকালীন হওয়ার সুযোগ থাকতে পারে। আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬। শিক্ষা: বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা উল্লেখ নেই অভিজ্ঞতা: অভিজ্ঞতা থাকলে ভালো, মনোভাব বেশি গুরুত্বপূর্ণ ভাষা: ভাষার শর্ত উল্লেখ নেই; ক্লাস B ড্রাইভিং লাইসেন্স লাগবে বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Vimato AS is hiring Cleaner in Stavanger, norway. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2026-12-31। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Vimato AS — Cleaner, Stavanger"
+    url: "https://twojanorwegia.no/en/jobs/cleaner-stavanger-drivers-license-c835e5a1"
+    type: "employer"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
