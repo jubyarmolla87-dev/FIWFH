@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Schoonmaker (Cleaner)"
+  en: "Schoonmaker (Cleaner)"
+originalTitle: "Schoonmaker (Cleaner)"
+occupation:
+  bn: "Schoonmaker (Cleaner)"
+  en: "Schoonmaker (Cleaner)"
+sector: "hotel-restaurant"
+region: "europe"
+country: "netherlands"
+city:
+  bn: "Amsterdam"
+  en: "Amsterdam"
+jobType: "full-time"
+employerName: "Inntel Hotels Amsterdam Centre"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "নির্দিষ্ট শিক্ষাগত যোগ্যতা বিজ্ঞপ্তিতে বলা নেই।"
+  en: "নির্দিষ্ট শিক্ষাগত যোগ্যতা বিজ্ঞপ্তিতে বলা নেই।"
+experience:
+  bn: "Cleaning অভিজ্ঞতা থাকলে সুবিধা, না থাকলে শেখানো হবে; on-call flexible কাজ।"
+  en: "Cleaning অভিজ্ঞতা থাকলে সুবিধা, না থাকলে শেখানো হবে; on-call flexible কাজ।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.hotelprofessionals.nl/vacature/schoonmaker-inntel-hotels-amsterdam-58663"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "হোটেলের room পরিষ্কার ও প্রস্তুত করা, bed linen ও towel বদলানো, corridor ও lobby পরিষ্কার রাখা। শিক্ষা: নির্দিষ্ট শিক্ষাগত যোগ্যতা বিজ্ঞপ্তিতে বলা নেই। অভিজ্ঞতা: Cleaning অভিজ্ঞতা থাকলে সুবিধা, না থাকলে শেখানো হবে; on-call flexible কাজ। ভাষা: ভালো Dutch এবং/অথবা English বলতে হবে। বেতন: EUR 15.55+ / ঘণ্টা (gross, holiday pay সহ)। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Inntel Hotels Amsterdam Centre is hiring Schoonmaker (Cleaner) in Amsterdam, netherlands. বেতন: EUR 15.55+ / ঘণ্টা (gross, holiday pay সহ)। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Inntel Hotels Amsterdam Centre — Schoonmaker (Cleaner), Amsterdam"
+    url: "https://www.hotelprofessionals.nl/vacature/schoonmaker-inntel-hotels-amsterdam-58663"
+    type: "employer"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---

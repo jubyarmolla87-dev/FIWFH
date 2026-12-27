@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Städare (Cleaner)"
+  en: "Städare (Cleaner)"
+originalTitle: "Städare (Cleaner)"
+occupation:
+  bn: "Städare (Cleaner)"
+  en: "Städare (Cleaner)"
+sector: "other"
+region: "europe"
+country: "sweden"
+city:
+  bn: "Göteborg"
+  en: "Göteborg"
+jobType: "full-time"
+employerName: "Sodexo AB"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "নির্দিষ্ট শিক্ষাগত যোগ্যতা বিজ্ঞপ্তিতে বলা নেই।"
+  en: "নির্দিষ্ট শিক্ষাগত যোগ্যতা বিজ্ঞপ্তিতে বলা নেই।"
+experience:
+  bn: "পেশাদার cleaning বা অন্য service কাজের অভিজ্ঞতা চাওয়া হয়েছে; প্রয়োজন অনুযায়ী কাজ, সাধারণত weekday দিনে।"
+  en: "পেশাদার cleaning বা অন্য service কাজের অভিজ্ঞতা চাওয়া হয়েছে; প্রয়োজন অনুযায়ী কাজ, সাধারণত weekday দিনে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "aggregator"
+applicationUrl: "https://recruit.se/jobb/stadare-till-sodexos-verksamhet-i-goteborg-med-omnejd-goteborg-2"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-07
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-07।"
+  en: "আবেদনের শেষ তারিখ 2027-01-07।"
+summary:
+  bn: "Göteborg ও আশপাশে গ্রাহকদের জায়গায় নির্ধারিত cleaning, সব surface পরিষ্কার রাখা এবং supplies পূরণ। শিক্ষা: নির্দিষ্ট শিক্ষাগত যোগ্যতা বিজ্ঞপ্তিতে বলা নেই। অভিজ্ঞতা: পেশাদার cleaning বা অন্য service কাজের অভিজ্ঞতা চাওয়া হয়েছে; প্রয়োজন অনুযায়ী কাজ, সাধারণত weekday দিনে। ভাষা: ভাষার নির্দিষ্ট শর্ত বিজ্ঞপ্তিতে বলা নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Sodexo AB is hiring Städare (Cleaner) in Göteborg, sweden. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Sodexo AB — Städare (Cleaner), Göteborg"
+    url: "https://recruit.se/jobb/stadare-till-sodexos-verksamhet-i-goteborg-med-omnejd-goteborg-2"
+    type: "employer"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
