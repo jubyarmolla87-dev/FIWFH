@@ -1,6 +1,47 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
+
+/*
+ * Sitemap quality gate (AdSense audit 2026-12-28): a country page with no
+ * published jobs is noindex on the page itself, so it must not be advertised
+ * in the sitemap either. Country id -> slug comes from the registry files;
+ * published-job countries come from job frontmatter. Reading frontmatter
+ * heads only keeps this cheap at 15k+ jobs.
+ */
+function countriesWithPublishedJobs() {
+  try {
+    const slugById = new Map();
+    for (const file of ['src/data/countries.ts', 'src/data/countries-all.ts']) {
+      const text = readFileSync(new URL(`./${file}`, import.meta.url), 'utf8');
+      for (const m of text.matchAll(/id:\s*'([^']+)',\s*\n\s*slug:\s*'([^']+)'/g)) {
+        slugById.set(m[1], m[2]);
+      }
+    }
+    const withJobs = new Set();
+    for (const name of readdirSync(new URL('./src/content/jobs/', import.meta.url))) {
+      if (!name.endsWith('.md')) continue;
+      const head = readFileSync(new URL(`./src/content/jobs/${name}`, import.meta.url), 'utf8').slice(0, 4000);
+      if (!/^status:\s*"?published"?/m.test(head)) continue;
+      if (!/^ownerApproved:\s*true/m.test(head)) continue;
+      if (/^verification:\s*"?C"?/m.test(head)) continue;
+      if (!/^applicationUrl:/m.test(head)) continue;
+      const today = new Date().toISOString().slice(0, 10);
+      const deadline = head.match(/^deadline:\s*"?([0-9-]{10})/m)?.[1];
+      const reviewDue = head.match(/^reviewDueAt:\s*"?([0-9-]{10})/m)?.[1];
+      if (deadline && deadline < today) continue;
+      if (!deadline && reviewDue && reviewDue < today) continue;
+      const country = head.match(/^country:\s*"?([^"\n]+)"?/m)?.[1]?.trim();
+      const slug = country && slugById.get(country);
+      if (slug) withJobs.add(slug);
+    }
+    return withJobs;
+  } catch {
+    return null; // never break the build over the sitemap gate
+  }
+}
+const sitemapCountrySlugs = countriesWithPublishedJobs();
 
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://fiwfhly.cv';
 
@@ -44,8 +85,14 @@ export default defineConfig({
               !/\/jobs\/demo-[^/]*\/?$/.test(page) &&
               /* Private account surfaces and the owner admin panel carry noindex
                  and must never be in the sitemap. */
-              !/^\/?(?:bn\/)?(?:profile|dashboard|saved-jobs|favorites|alerts|career-readiness|preferences|admin)\/?$/.test(
+              !/^\/?(?:bn\/)?(?:profile|dashboard|saved-jobs|favorites|career-readiness|preferences|admin)\/?$/.test(
                 new URL(page).pathname,
+              ) &&
+              /* 0-job country pages are noindex; keep them out of the sitemap. */
+              !(
+                sitemapCountrySlugs &&
+                /^\/(?:bn\/)?countries\/([^/]+)\/$/.test(new URL(page).pathname) &&
+                !sitemapCountrySlugs.has(new URL(page).pathname.match(/^\/(?:bn\/)?countries\/([^/]+)\/$/)[1])
               ),
           }),
         ]

@@ -14,6 +14,12 @@ interface Props {
 }
 const { lang } = Astro.props;
 const { jobs } = await loadSite();
+/* One count, used everywhere: countries that actually have published jobs.
+   0-job countries are not listed here (their pages stay reachable but
+   noindex), so the count matches the homepage. */
+const jobCountByCountry = new Map<string, number>();
+for (const j of jobs) jobCountByCountry.set(j.data.country, (jobCountByCountry.get(j.data.country) ?? 0) + 1);
+const countriesWithJobs = COUNTRIES.filter((c) => (jobCountByCountry.get(c.id) ?? 0) > 0).length;
 const title = lang === 'en' ? 'Countries' : 'দেশ';
 // Remote pinned first, then regions by order; inside each region job-count first.
 const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.id === 'remote' ? 1 : a.order - b.order));
@@ -30,7 +36,7 @@ const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.i
       <h1>{title}</h1>
       <p class="page-lede">{t(lang, 'page.countriesIntro')}</p>
       <div class="page-facts">
-        <span class="chip">{countLabel(lang, COUNTRIES.length, 'country')} · {lang === 'en' ? 'with country info' : 'দেশের তথ্য আছে'}</span>
+        <span class="chip">{countLabel(lang, countriesWithJobs, 'country')} · {lang === 'en' ? 'with jobs' : 'চাকরি আছে'}</span>
         <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
       </div>
       <label class="country-search">
@@ -49,7 +55,8 @@ const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.i
 
     {
       orderedRegions.map((r) => {
-        const list = COUNTRIES.filter((c) => c.region === r.id).sort((a,b)=>jobs.filter(j=>j.data.country===b.id).length-jobs.filter(j=>j.data.country===a.id).length || a.nameEn.localeCompare(b.nameEn));
+        const list = COUNTRIES.filter((c) => c.region === r.id && (jobCountByCountry.get(c.id) ?? 0) > 0).sort((a,b)=>(jobCountByCountry.get(b.id) ?? 0)-(jobCountByCountry.get(a.id) ?? 0) || a.nameEn.localeCompare(b.nameEn));
+        if (list.length === 0) return null;
         return (
           <section class="section section-tight country-region" data-region={r.id}>
             <div class="section-head">
@@ -60,7 +67,7 @@ const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.i
             </div>
             <div class="grid grid-3">
               {list.map((c) => {
-                const n = jobs.filter((j) => j.data.country === c.id).length;
+                const n = jobCountByCountry.get(c.id) ?? 0;
                 return (
                   <a class="region-card country-card" data-search={`${c.nameBn} ${c.nameEn} ${c.code} ${c.aliases.join(' ')}`.toLowerCase()} href={localePath(lang, `countries/${c.slug}`)}>
                     <div class="region-body">
@@ -70,7 +77,7 @@ const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.i
                       </h3>
                       <p>{lang === 'en' ? c.descriptionEn : c.descriptionBn}</p>
                       <span class:list={['region-count', n === 0 ? 'is-empty' : '']}>
-                        {n > 0 ? countLabel(lang, n, 'job') : lang === 'en' ? '0 jobs yet' : 'এখনো চাকরি নেই (০)'}
+                        {countLabel(lang, n, 'job')}
                       </span>
                     </div>
                   </a>

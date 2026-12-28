@@ -1,135 +1,64 @@
 ---
-import AccountPageShell from '../components/AccountPageShell.astro';
+import MainLayout from '../layouts/MainLayout.astro';
 import type { Lang } from '../data/site';
-import { t } from '../i18n/ui';
-import { COUNTRIES } from '../data/countries';
-import { loadSite } from '../utils/content';
-import { SECTORS } from '../data/sectors';
-import { OCCUPATIONS } from '../data/occupations.ts';
-const { jobs } = await loadSite();
-const jobCountries = new Set(jobs.map((j:any)=>j.data.country));
-const ALERT_COUNTRIES = COUNTRIES.filter((c:any)=>jobCountries.has(c.id));
+import { localePath } from '../i18n/routing';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const title = t(lang, 'user.alerts');
-const description = t(lang, 'user.alertsHelp');
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+const title = L('চাকরির আপডেট', 'Job updates');
+const description = L(
+  'নতুন চাকরির খবর পেতে FIWFH ওয়েবসাইট, Facebook পেজ ও Telegram চ্যানেল ফলো করুন। ইমেইল অ্যালার্ট এখনো চালু হয়নি।',
+  'Follow the FIWFH website, Facebook Page and Telegram channel for new job listings. Email alerts are not available yet.',
+);
+const breadcrumbItems = [
+  { label: L('হোম', 'Home'), href: localePath(lang, '') },
+  { label: title },
+];
 ---
-<AccountPageShell lang={lang} pageKey="alerts" title={title} description={description} logicalPath="alerts">
-  <section class="panel" aria-labelledby="alert-visitor-title">
-    <h2 id="alert-visitor-title">{t(lang, 'user.alertVisitorTitle')}</h2>
-    <p class="muted">{t(lang, 'user.alertVisitorHelp')}</p>
-    <p class="muted small" data-alerts-delivery-status role="status"></p>
-    <form data-alerts-subscribe-form novalidate>
-      <label class="alert-email-label" for="alert-visitor-email">{t(lang, 'user.alertEmail')}</label>
-      <input
-        id="alert-visitor-email"
-        class="alert-email-input"
-        type="email"
-        data-alert-email
-        autocomplete="email"
-        inputmode="email"
-        required
-      />
-      <fieldset class="pref-group">
-        <legend>{t(lang, 'user.prefCountries')}</legend>
-        <input type="search" class="alert-country-search" placeholder={lang==="en"?"Search country…":"দেশ খুঁজুন…"} aria-label="Search country" />
-        <div class="pref-options" data-country-options>
-          {ALERT_COUNTRIES.map((c) => (
-            <label class="check-row">
-              <input type="checkbox" name="visitor-country" value={c.id} />
-              <span>{c.id==='remote'?'🌐':String.fromCodePoint(...[...c.code.toUpperCase()].map(ch=>127397+ch.charCodeAt(0)))}</span><span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset class="pref-group">
-        <legend>{t(lang, 'user.prefCategories')}</legend>
-        <div class="pref-options">
-          {SECTORS.map((s) => (
-            <label class="check-row">
-              <input type="checkbox" name="visitor-sector" value={s.id} />
-              <span>{lang === 'en' ? s.nameEn : s.nameBn}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <button class="btn btn-primary" type="submit" data-alert-subscribe-btn>{t(lang, 'user.alertSubscribe')}</button>
-      <button class="btn" type="button" data-alert-unsubscribe-own hidden>{t(lang, 'user.alertsOff')}</button>
-      <p class="inline-status" data-alert-subscribe-status role="status"></p>
-    </form>
-  </section>
 
-  <section class="panel">
-    <h2>{t(lang, 'user.settings')}</h2>
-    <label class="check-row">
-      <input type="checkbox" data-alert-enabled aria-describedby="alerts-delivery-note" />
-      <span>{t(lang, 'user.alertsEnableLabel')}</span>
-    </label>
-    <p class="muted small" id="alerts-delivery-note">{t(lang, 'user.notifNoDelivery')}</p>
+<MainLayout lang={lang} path="alerts" title={title} description={description} breadcrumbItems={breadcrumbItems}>
+  <div class="container">
+    <Breadcrumbs items={breadcrumbItems} />
+    <div class="page-head">
+      <span class="section-kicker">{L('আপডেট', 'Updates')}</span>
+      <h1>{title}</h1>
+      <p class="page-lede">
+        {L(
+          'ইমেইল অ্যালার্ট এখনো চালু হয়নি, তাই এখানে ইমেইল নেওয়া হচ্ছে না। নতুন চাকরির খবর সবার আগে পেতে নিচের জায়গাগুলো ফলো করুন।',
+          'Email alerts are not available yet, so we do not collect email addresses here. Follow the channels below to see new job listings first.',
+        )}
+      </p>
+    </div>
 
-    <fieldset class="pref-group">
-      <legend>{t(lang, 'user.prefCountries')}</legend>
-      <input type="search" class="alert-country-search" placeholder={lang==="en"?"Search country…":"দেশ খুঁজুন…"} aria-label="Search country" />
-      <div class="pref-options" data-country-options>
-        {ALERT_COUNTRIES.map((c) => (
-          <label class="check-row">
-            <input type="checkbox" name="alert-country" value={c.id} />
-            <span>{c.id==='remote'?'🌐':String.fromCodePoint(...[...c.code.toUpperCase()].map(ch=>127397+ch.charCodeAt(0)))}</span><span data-country-name={`${c.nameEn} ${c.nameBn}`.toLowerCase()}>{lang === 'en' ? c.nameEn : c.nameBn}</span>
-          </label>
-        ))}
+    <section class="section section-tight">
+      <div class="grid grid-3">
+        <a class="region-card" href={localePath(lang, 'jobs')}>
+          <div class="region-body">
+            <h3>💼 {L('সব চাকরি দেখুন', 'Browse all jobs')}</h3>
+            <p>{L('প্রতিদিন নতুন চাকরি যোগ হয়। দেশ আর কাজ অনুযায়ী খুঁজুন।', 'New jobs are added every day. Search by country and job type.')}</p>
+          </div>
+        </a>
+        <a class="region-card" href="https://www.facebook.com/fiwfhly" target="_blank" rel="noopener noreferrer">
+          <div class="region-body">
+            <h3>📘 {L('Facebook পেজ', 'Facebook Page')}</h3>
+            <p>{L('নতুন চাকরির পোস্ট আর সতর্কবার্তা পেজে দেওয়া হয়।', 'New job posts and safety warnings are shared on the Page.')}</p>
+          </div>
+        </a>
+        <a class="region-card" href="https://t.me/fiwfhofficial" target="_blank" rel="noopener noreferrer">
+          <div class="region-body">
+            <h3>✈️ {L('Telegram চ্যানেল', 'Telegram channel')}</h3>
+            <p>{L('সংক্ষিপ্ত আপডেট আর নতুন চাকরির লিংক চ্যানেলে পাবেন।', 'Short updates and links to new listings on the channel.')}</p>
+          </div>
+        </a>
       </div>
-    </fieldset>
-
-    <fieldset class="pref-group">
-      <legend>{t(lang, 'user.prefOccupations')}</legend>
-      <div class="pref-options">
-        {OCCUPATIONS.map((o) => (
-          <label class="check-row">
-            <input type="checkbox" name="alert-occupation" value={o.id} />
-            <span>{lang === 'en' ? o.name.en : o.name.bn}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-
-    <fieldset class="pref-group">
-      <legend>{t(lang, 'user.prefCategories')}</legend>
-      <div class="pref-options">
-        {SECTORS.map((s) => (
-          <label class="check-row">
-            <input type="checkbox" name="alert-category" value={s.id} />
-            <span>{lang === 'en' ? s.nameEn : s.nameBn}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-
-    <button class="btn btn-primary" type="button" data-save-alerts>{t(lang, 'user.savePrefs')}</button>
-    <p class="inline-status" data-alert-status role="status"></p>
-  </section>
-
-  <section class="panel">
-    <h2>{t(lang, 'user.notifHistory')}</h2>
-    <p class="muted">{t(lang, 'user.notifNoDelivery')}</p>
-    <div data-notification-history><p class="muted">{t(lang, 'user.notifEmpty')}</p></div>
-  </section>
-</AccountPageShell>
-<script>document.querySelectorAll('.alert-country-search').forEach((inp)=>{inp.addEventListener('input',()=>{const q=inp.value.trim().toLowerCase();inp.closest('fieldset')?.querySelectorAll('.check-row').forEach((row)=>{row.style.display=!q||row.textContent.toLowerCase().includes(q)?'':'none';});});});</script>
-
-<script>
-  import '../scripts/alert-subscribe.ts';
-</script>
-
-<style>
-  .pref-group { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 14px 0; }
-  .pref-group legend { font-weight: 700; padding: 0 6px; }
-  .alert-country-search{width:100%;min-height:48px;border:1.5px solid #bcd8f2;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:16px}.pref-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; max-height: 260px; overflow: auto; }
-  .check-row { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
-  .inline-status { min-height: 1.2em; color: var(--brand-blue-700); font-weight: 700; }
-  .alert-email-label { display: block; font-weight: 700; margin-bottom: 6px; }
-  .alert-email-input {
-    width: min(100%, 420px); min-height: 44px; padding: 10px 12px; border-radius: 10px;
-    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
-  }
-  .alert-email-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-</style>
+      <p class="muted" style="margin-top:18px">
+        {L(
+          'মনে রাখবেন: FIWFH চাকরি বা ভিসার গ্যারান্টি দেয় না, কারো কাছ থেকে টাকাও নেয় না। আবেদন সবসময় মূল সোর্স থেকে করুন।',
+          'Remember: FIWFH gives no job or visa guarantee and takes no money from anyone. Always apply through the original source.',
+        )}
+      </p>
+    </section>
+  </div>
+</MainLayout>

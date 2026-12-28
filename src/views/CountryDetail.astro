@@ -52,6 +52,7 @@ const breadcrumbItems = [
   path={`countries/${country.slug}`}
   title={name}
   description={lang === 'en' ? country.descriptionEn : country.descriptionBn}
+  noindex={jobs.length === 0}
   breadcrumbItems={breadcrumbItems}
 >
   <div class="container">
@@ -195,8 +196,8 @@ const breadcrumbItems = [
           <script>document.querySelector("[data-country-more]")?.addEventListener("click",(e)=>{const hidden=[...document.querySelectorAll("[data-country-job][hidden]")];hidden.slice(0,12).forEach((el)=>el.removeAttribute("hidden"));const left=hidden.length-12;if(left<=0)e.currentTarget.remove();else e.currentTarget.textContent=e.currentTarget.textContent.replace(/\(\d+\)/,"("+left+")");});</script>
         </>) : (
           <div class="empty-state">
-            <p>{lang === 'en' ? `No verified jobs in ${name} yet (0). New jobs or scholarships will appear here when found.` : `${name}-এ এখনো যাচাই করা চাকরি নেই (০)। নতুন চাকরি বা স্কলারশিপ পেলে এখানে দেখা যাবে।`}</p>
-            <a class="btn btn-primary" href={localePath(lang, 'alerts')}>🔔 {lang === 'en' ? 'Turn on Job Alert' : 'Job Alert চালু করুন'}</a>
+            <p>{lang === 'en' ? `No jobs in ${name} are listed yet. New jobs or scholarships will appear here when found.` : `${name}-এ এখনো কোনো চাকরি তালিকায় নেই। নতুন চাকরি বা স্কলারশিপ পেলে এখানে দেখা যাবে।`}</p>
+            <a class="btn btn-primary" href={localePath(lang, 'alerts')}>🔔 {lang === 'en' ? 'Get job updates' : 'চাকরির আপডেট পান'}</a>
           </div>
         )
       }
