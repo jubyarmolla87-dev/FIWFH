@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Thai Cook"
+  en: "Thai Cook"
+originalTitle: "Thai Cook"
+occupation:
+  bn: "Thai Cook"
+  en: "Thai Cook"
+sector: "hotel-restaurant"
+region: "asia"
+country: "thailand"
+city:
+  bn: "Krabi"
+  en: "Krabi"
+jobType: "full-time"
+employerName: "Nakamanda Resort & Spa"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষার বাধা নেই। বয়স 24–45।"
+  en: "শিক্ষার বাধা নেই। বয়স 24–45।"
+experience:
+  bn: "কমপক্ষে 2 বছর রান্নার অভিজ্ঞতা।"
+  en: "কমপক্ষে 2 বছর রান্নার অভিজ্ঞতা।"
+gender: "any"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই। নারী-পুরুষ উভয়েই পারবেন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই। নারী-পুরুষ উভয়েই পারবেন।"
+sourceKind: "aggregator"
+applicationUrl: "https://jobsthainow.com/en/jobs/4360"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-27
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-19
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-19।"
+  en: "আবেদনের শেষ তারিখ 2027-01-19।"
+summary:
+  bn: "থাই খাবার রান্না, মান ঠিক রাখা। আবেদনের শেষ তারিখ 19 January 2027। শিক্ষা: শিক্ষার বাধা নেই। বয়স 24–45। অভিজ্ঞতা: কমপক্ষে 2 বছর রান্নার অভিজ্ঞতা। ভাষা: বিজ্ঞপ্তিতে নির্দিষ্ট ভাষা বলা নেই। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-19। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই। নারী-পুরুষ উভয়েই পারবেন। ছেলে ও মেয়ে উভয়ই আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Nakamanda Resort & Spa is hiring Thai Cook in Krabi, thailand. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-19। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বিজ্ঞপ্তিতে বাংলাদেশ থেকে আবেদন বা ভিসা স্পনসরশিপের কথা বলা নেই। নারী-পুরুষ উভয়েই পারবেন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Nakamanda Resort & Spa — Thai Cook, Krabi"
+    url: "https://jobsthainow.com/en/jobs/4360"
+    type: "other"
+    accessedAt: 2026-12-27
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-27
+reviewDueAt: 2027-01-03
+ownerApproved: true
+publishedAt: 2026-12-27
+lastUpdatedAt: 2026-12-27
+sponsored: false
+---
