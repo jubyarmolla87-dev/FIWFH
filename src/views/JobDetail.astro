@@ -48,7 +48,24 @@ const cityRaw = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
 const city = /উল্লেখ নেই|not mentioned/i.test(cityRaw) ? '' : cityRaw;
 const title = lang === 'en' ? d.title.en : d.title.bn;
 const pageTitle = `${title}, ${d.employerName}, ${countryName}`;
-const summary = cleanStatedText(lang === 'en' ? d.summary.en : d.summary.bn);
+const summaryRaw = cleanStatedText(lang === 'en' ? d.summary.en : d.summary.bn);
+/* De-duplication (AdSense audit 2026-12-28): generated summaries restate
+   education/experience/language/salary/deadline/eligibility and the FIWFH
+   disclaimer, all of which the page already shows once in the chips, the
+   who-can-apply table and the warning box. Keep only the work description
+   before that fact tail. */
+const summary = (() => {
+  const cutMarkers = [' শিক্ষা:', ' Education:', ' অভিজ্ঞতা:', ' Experience:', ' বেতন:', ' Salary:'];
+  let cut = summaryRaw.length;
+  for (const m of cutMarkers) {
+    const i = summaryRaw.indexOf(m);
+    if (i > 40 && i < cut) cut = i;
+  }
+  let out = summaryRaw.slice(0, cut).trim();
+  out = out.replace(/\s*FIWFH[^।.]*[।.]\s*$/u, '').trim();
+  out = out.replace(/\s*আবেদনের শেষ তারিখ[^।.]*[।.]\s*$/u, '').trim();
+  return out || summaryRaw;
+})();
 const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
 const langs = sortedLanguages(d.languages);
 
@@ -117,12 +134,15 @@ const daysOffText = daysOffMatch
 /* Stated-only (owner redesign): exactly what the source asks for, or
    "বিজ্ঞপ্তিতে উল্লেখ নেই", never a sibling-derived "usually". */
 const NOT_STATED = t(lang, 'common.notSpecified');
-const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
+const hasBangla = (txt: string) => /[\u0980-\u09FF]/.test(txt);
+const educationRaw0 = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
+const educationRaw = lang === 'en' && hasBangla(educationRaw0) ? '' : educationRaw0;
 const educationText = educationRaw
   || (d.qualificationLevel
     ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1])
     : NOT_STATED);
-const experienceRaw = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
+const experienceRaw0 = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
+const experienceRaw = lang === 'en' && hasBangla(experienceRaw0) ? '' : experienceRaw0;
 const experienceLevelLabel: Record<string, string> = {
   entry: t(lang, 'jobs.expNone'),
   mid: t(lang, 'filter.mid'),
@@ -131,9 +151,10 @@ const experienceLevelLabel: Record<string, string> = {
 const experienceText = experienceRaw
   || (d.experienceLevel ? experienceLevelLabel[d.experienceLevel] ?? NOT_STATED : NOT_STATED);
 const salaryEstimate = !salary && !hasPublishedSalaryEvidence(d) ? salaryEstimateText(job, estimates, lang) : null;
-const languageText = d.languageRequirement
+const languageText0 = d.languageRequirement
   ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
   : null;
+const languageText = lang === 'en' && languageText0 && hasBangla(languageText0) ? null : languageText0;
 const ageText = d.ageMin || d.ageMax ? `${d.ageMin ?? ', '}–${d.ageMax ?? ', '} ${L('বছর', 'years')}` : SEE_SOURCE;
 const womenText = d.gender==='female' ? L('👩 মেয়েরা আবেদন করতে পারবেন','👩 Women can apply') : d.gender==='male' ? L('👩 মেয়েরা আবেদন করতে পারবেন না (সোর্সে শুধু পুরুষ)','👩 Women cannot apply (male only in source)') : L('👩 মেয়েরা: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👩 Women: not stated in the notice, check the original source before applying');
 const menText = d.gender==='male' ? L('👨 ছেলেরা আবেদন করতে পারবেন','👨 Men can apply') : d.gender==='female' ? L('👨 ছেলেরা আবেদন করতে পারবেন না (সোর্সে শুধু মহিলা)','👨 Men cannot apply (female only in source)') : L('👨 ছেলেরা: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন','👨 Men: not stated in the notice, check the original source before applying');
@@ -185,15 +206,6 @@ const applySteps = [
   L('নিচের সবুজ বোতামে চাপ দিন।', 'Tap the big green button below.'),
   L('আসল বিজ্ঞপ্তিটি খুলে আবার পড়ুন, চাকরিটি এখনো আছে কি না দেখুন।', 'Open the original posting and read it again, check the job is still open.'),
   L('সেখান থেকে আবেদন করুন।', 'Apply from there.'),
-];
-
-/* "What you need before applying", only stated items, never invented. */
-const checklistItems: string[] = [
-  ...d.documents.map((doc) => (lang === 'en' ? doc.en : doc.bn)),
-  ...(educationRaw || d.qualificationLevel ? [`${t(lang, 'job.education')}: ${educationText}`] : []),
-  ...(experienceRaw || d.experienceLevel ? [`${t(lang, 'job.experience')}: ${experienceText}`] : []),
-  ...(languageText ? [`${t(lang, 'job.language')}: ${languageText}`] : langs.length > 0 ? [`${t(lang, 'job.language')}: ${langs.map((l) => languageChipText(l, lang)).join(', ')}`] : []),
-  ...(d.ageMin || d.ageMax ? [`${t(lang, 'job.age')}: ${ageText}`] : []),
 ];
 
 const pageUrl = `${Astro.site?.toString().replace(/\/$/, '') ?? ''}${localePath(lang, `jobs/${job.id}`)}`;
@@ -262,7 +274,7 @@ const breadcrumbItems = [
   path={`jobs/${job.id}`}
   title={pageTitle}
   description={summary}
-  noindex={expired || overdue || d.demo}
+  noindex={expired || overdue || d.demo || viewSourceOnly}
   ogType="article"
   jsonLd={jsonLd}
   breadcrumbItems={breadcrumbItems}
@@ -323,7 +335,7 @@ const breadcrumbItems = [
 
           <p class="jd-verify-line">
             <span aria-hidden="true">✓</span>
-            {L('যাচাই করা', 'Verified')}: <strong>{formatDate(d.lastVerifiedAt, lang)}</strong>
+            {L('সোর্স শেষ দেখা হয়েছে', 'Source last checked')}: <strong>{formatDate(d.lastVerifiedAt, lang)}</strong>
             {' · '}
             {L('মূল সোর্স', 'Original source')}:
             {sourceUrl
@@ -360,27 +372,17 @@ const breadcrumbItems = [
 
           <section class="jd-box jd-sec jd-s3" aria-labelledby="jd-pay-title">
             <h2 id="jd-pay-title" class="jd-box-title">{L('বেতনের হিসাব', 'How the pay is calculated')}</h2>
-            <div class="jd-pay-main">
-              <strong class="jd-pay-value">💰 {salary ?? (salaryEstimate ?? SALARY_FALLBACK)}</strong>
-              {bdt && <span class="jd-pay-bdt" data-bdt-salary="" data-bdt-min={bdtFigures?.min} data-bdt-max={bdtFigures?.max}>{bdt}</span>}
-            </div>
+            {bdt && (
+              <div class="jd-pay-main">
+                <span class="jd-pay-bdt" data-bdt-salary="" data-bdt-min={bdtFigures?.min} data-bdt-max={bdtFigures?.max}>{L('টাকায় আনুমানিক', 'Approximate in taka')}: {bdt}</span>
+              </div>
+            )}
             {rateNote && <p class="jd-hint">{rateNote}</p>}
             <dl class="jd-dl jd-dl-compact">
               <div><dt>{L('কাজের সময়', 'Working hours')}</dt><dd>{workingHoursText}</dd></div>
               <div><dt>{L('সপ্তাহে ছুটির দিন', 'Weekly day off')}</dt><dd>{daysOffText}</dd></div>
               {benefits.map((b) => <div><dt>{b.label}</dt><dd>{b.value}</dd></div>)}
             </dl>
-          </section>
-
-          <section class="jd-box jd-sec jd-s4" aria-labelledby="jd-prep-title">
-            <h2 id="jd-prep-title" class="jd-box-title" data-core="job.checklistTitle">{t(lang, 'job.checklistTitle')}</h2>
-            {checklistItems.length > 0 ? (
-              <ul class="jd-check-list">
-                {checklistItems.map((item) => <li><span class="jd-check-dot" aria-hidden="true">✓</span><span>{item}</span></li>)}
-              </ul>
-            ) : (
-              <p class="jd-body-text">{NOT_STATED}, {L('আবেদনের আগে মূল বিজ্ঞপ্তিটি পড়ুন।', 'Read the original posting before applying.')}</p>
-            )}
           </section>
 
           <section class="jd-box jd-sec jd-s5" aria-labelledby="jd-apply-title">
@@ -434,15 +436,6 @@ const breadcrumbItems = [
 
         <aside class="jd-side" aria-label={L('আবেদন ও বেতন', 'Apply and pay')}>
           <div class="jd-side-box">
-            <p class="jd-side-label">💰 {L('বেতন', 'Salary')}</p>
-            <p class="jd-side-value">{salary ?? (salaryEstimate ?? SALARY_FALLBACK)}</p>
-            {bdt && <p class="jd-side-bdt">{bdt}</p>}
-            <p class="jd-side-label">⏰ {L('আবেদনের শেষ তারিখ', 'Application deadline')}</p>
-            <p class="jd-side-deadline">
-              {d.deadline ? formatDate(d.deadline, lang) : OPEN_TEXT}
-              {d.deadline && left !== null && left >= 0 && <span class="jd-side-left">{left === 0 ? L('আজই শেষ দিন', 'Last day today') : daysLeftLabel(lang, left)}</span>}
-            </p>
-
             {canApply || viewSourceOnly ? (
               <a class:list={['jd-side-apply', viewSourceOnly && 'is-outline']} href={applyUrl!} target="_blank" rel="noopener noreferrer nofollow">
                 {applyLabel}

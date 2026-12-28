@@ -25,6 +25,17 @@ const { country, lang, jobs, guides } = Astro.props;
 const estimates = buildJobEstimates(jobs);
 
 const name = lang === 'en' ? country.nameEn : country.nameBn;
+/* Never show the old "no verified jobs yet" registry placeholder on a
+   country that now has jobs. */
+const countryDesc = (() => {
+  const raw = lang === 'en' ? country.descriptionEn : country.descriptionBn;
+  if (jobs.length > 0 && /No verified jobs|এখনো যাচাই করা চাকরি যোগ হয়নি/.test(raw)) {
+    return lang === 'en'
+      ? `Jobs in ${country.nameEn} from original sources. Check the requirements and apply at the source; never pay anyone.`
+      : `${country.nameBn}-এর চাকরি মূল সোর্স থেকে। শর্ত দেখে মূল সোর্সে আবেদন করুন; কাউকে টাকা দেবেন না।`;
+  }
+  return raw;
+})();
 const region = REGIONS.find((r) => r.id === country.region);
 const regionName = region ? (lang === 'en' ? region.nameEn : region.nameBn) : country.region;
 
@@ -51,7 +62,7 @@ const breadcrumbItems = [
   lang={lang}
   path={`countries/${country.slug}`}
   title={name}
-  description={lang === 'en' ? country.descriptionEn : country.descriptionBn}
+  description={countryDesc}
   noindex={jobs.length === 0}
   breadcrumbItems={breadcrumbItems}
 >
@@ -67,7 +78,7 @@ const breadcrumbItems = [
           <img class="page-flag" src={flagSrc(country.code)} alt="" width="34" height="24" />
           {name}
         </h1>
-        <p class="page-lede">{lang === 'en' ? country.descriptionEn : country.descriptionBn}</p>
+        <p class="page-lede">{countryDesc}</p>
         <div class="page-facts">
           <span class="chip">{countLabel(lang, jobs.length, 'job')}</span>
           <span class="chip">{t(lang, 'page.countryCode')}: {country.code}</span>

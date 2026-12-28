@@ -228,16 +228,16 @@ export function formatBdtEstimate(
 }
 
 /**
- * A salary may only be shown when the record carries reviewed evidence for the
- * figure. Missing evidence is never replaced by a guess; the UI shows
- * "Not stated" instead. This is a publication gate, not a formatting helper.
+ * A structured salary figure on the record is the salary stated for the job:
+ * it is shown as-is everywhere, and a labelled estimate is used only when no
+ * figure exists at all. (AdSense audit 2026-12-28: gating display on the
+ * separate evidence string made pages show an estimate at the top while the
+ * summary stated a different salary below, a visible contradiction.)
  */
 export function hasPublishedSalaryEvidence(
   data: Pick<JobData, 'salaryMin' | 'salaryMax' | 'salaryEvidence'>,
 ): boolean {
-  const hasFigure = data.salaryMin !== undefined || data.salaryMax !== undefined;
-  if (!hasFigure) return false;
-  return typeof data.salaryEvidence === 'string' && data.salaryEvidence.trim().length > 0;
+  return data.salaryMin !== undefined || data.salaryMax !== undefined;
 }
 
 export interface SalaryFilterData {

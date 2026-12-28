@@ -75,7 +75,7 @@ const paths = [
   {
     icon: '💼',
     title: L('আমি বিদেশে কাজ চাই', 'I want to work abroad'),
-    text: L('যাচাই করা চাকরির তালিকা দেখুন', 'See the verified job list'),
+    text: L('সোর্স দেখে তালিকাভুক্ত চাকরি দেখুন', 'See source-checked job listings'),
     href: link('jobs'),
     tone: 'jobs',
   },
@@ -132,7 +132,7 @@ const guidePreview = [
 ];
 const faqs=[
  {q:L('চাকরি দেখতে টাকা লাগবে?','Does it cost money to see jobs?'),a:L('না। সব চাকরি দেখা সম্পূর্ণ ফ্রি। আমরা কোনো টাকা নিই না।','No. Seeing every job is completely free. We take no money.')},
- {q:L('আপনারা কি agency?','Are you an agency?'),a:L('না, আমরা agency না। আমরা শুধু যাচাই করা চাকরির খবর এক জায়গায় দিই। চাকরি বা ভিসার guarantee দিই না।','No, we are not an agency. We only collect verified job listings in one place and give no job or visa guarantee.')},
+ {q:L('আপনারা কি agency?','Are you an agency?'),a:L('না, আমরা agency না। আমরা শুধু মূল সোর্স দেখে চাকরির খবর এক জায়গায় দিই। চাকরি বা ভিসার guarantee দিই না।','No, we are not an agency. We only collect job listings checked against their original source and give no job or visa guarantee.')},
  {q:L('আবেদন কোথায় করবো?','Where do I apply?'),a:L('প্রতিটা চাকরির পেজে Apply বোতামে চাপ দিলে মূল কোম্পানি বা সরকারি সোর্সে যাবেন, আবেদন সেখানেই।','Tap Apply on a job page to go to the original company or government source, apply there.')},
  {q:L('Account খুলতে হবে?','Do I need an account?'),a:L('না, account ছাড়াই সব চাকরি দেখতে পারবেন। সেভ করা বা alert চাইলে account কাজে লাগতে পারে।','No, you can see all jobs without an account. An account only helps for saving jobs or alerts.')},
  {q:L('কেউ FIWFH-এর নামে টাকা চাইলে?','What if someone asks for money in our name?'),a:L('টাকা দেবেন না। আমরা কখনো চাকরির জন্য টাকা চাই না। সন্দেহ হলে গাইড পড়ুন আর যাচাই করুন।','Do not pay. We never ask for money for a job. Read the guides and verify first.')},
@@ -153,14 +153,14 @@ const faqs=[
         <svg class="ch-rings ch-rings-back" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="chRingBack"><rect x="0" y="0" width="61" height="90.9"/></clipPath></defs><g clip-path="url(#chRingBack)" fill="none" stroke-width=".38" stroke-linecap="round" opacity=".95"><ellipse cx="61" cy="51" rx="6.2" ry="14.6" stroke="#e86a17" transform="rotate(-14 61 51)"/></g></svg><div class="ch-hero-art"></div><span class="ch-plane-live">✈️</span><span class="ch-flag-live"></span><svg class="ch-rings ch-rings-front" viewBox="0 0 100 90.9" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="chRingFront"><rect x="0" width="100" y="0" height="90.9" fill="#fff"/><ellipse cx="61" cy="51" rx="9.2" ry="16.2" fill="#000"/></mask></defs><g mask="url(#chRingFront)" fill="none" stroke-width=".38" stroke-linecap="round" opacity=".95"><ellipse cx="61" cy="51" rx="6.2" ry="14.6" stroke="#e86a17" transform="rotate(-14 61 51)"/></g></svg><span class="ch-plane-orbit"><span class="ch-plane">✈️</span></span><span class="ch-flag-pop ch-fp1">🇸🇦</span><span class="ch-flag-pop ch-fp2">🇦🇪</span><span class="ch-flag-pop ch-fp3">🇲🇾</span><span class="ch-flag-pop ch-fp4">🇬🇧</span><span class="ch-flag-pop ch-fp5">🇺🇸</span><span class="ch-flag-pop ch-fp6">🇩🇪</span>
         <span class="ch-hero-scrim"></span>
       </div>
-      <p class="ch-hero-msg ch-hero-msg-phone" aria-hidden="true"><span>✈️</span><span>{L('বাংলাদেশ থেকে','From Bangladesh')}</span><span>{L('সারা বিশ্বে,','to the world,')}</span><span>{L('যাচাই করা','Verified')}</span><span>{L('চাকরি,','jobs,')}</span><span>{L('সম্পূর্ণ ফ্রি','completely free')}</span></p>
+      <p class="ch-hero-msg ch-hero-msg-phone" aria-hidden="true"><span>✈️</span><span>{L('বাংলাদেশ থেকে','From Bangladesh')}</span><span>{L('সারা বিশ্বে,','to the world,')}</span><span>{L('সোর্স দেখা','Source-checked')}</span><span>{L('চাকরি,','jobs,')}</span><span>{L('সম্পূর্ণ ফ্রি','completely free')}</span></p>
 
       <div class="ch-hero-copy">
-        <p class="ch-hero-msg ch-hero-msg-laptop">✈️ {L('বাংলাদেশ থেকে সারা বিশ্বে, যাচাই করা চাকরি, সম্পূর্ণ ফ্রি', 'From Bangladesh to the world, verified jobs, completely free')}</p>
+        <p class="ch-hero-msg ch-hero-msg-laptop">✈️ {L('বাংলাদেশ থেকে সারা বিশ্বে, সোর্স দেখা চাকরি, সম্পূর্ণ ফ্রি', 'From Bangladesh to the world, source-checked jobs, completely free')}</p>
         <h1 id="ch-hero-title" data-core="home.heroShort">
           {L(
-            'বিদেশের যাচাই করা চাকরি, বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি।',
-            'Verified jobs abroad, for Bangladeshis, completely free.',
+            'বিদেশের সোর্স দেখা চাকরি, বাংলাদেশিদের জন্য, সম্পূর্ণ ফ্রি।',
+            'Source-checked jobs abroad, for Bangladeshis, completely free.',
           )}
         </h1>
         <p class="ch-hero-note">
@@ -203,7 +203,7 @@ const faqs=[
     <h2 id="ch-latest-title" data-core="common.latestJobs">{L('নতুন চাকরি', 'New jobs')}</h2>
     {latest.length > 0 ? (
       <>
-      <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{[...latest,...latest].map((job) => <div class="ch-carousel-item"><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
+      <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{[...latest, ...latest].map((job, i) => <div class="ch-carousel-item" aria-hidden={i >= latest.length ? 'true' : undefined}><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
       <div class="ch-sector-row">{topSectors.map(([sec,count])=>(<a class="ch-sector-chip" href={`${link('jobs')}?sector=${sec}`}>{sectorLabels[sec]?.[0] ?? '💼'} {sectorLabels[sec]?.[lang==='en'?2:1] ?? sec} <strong>{num(count)}</strong></a>))}</div>
       </>
     ) : (
@@ -289,7 +289,7 @@ const faqs=[
 
   <section class="ch-trust" aria-label={L('তথ্যের সোর্স', 'Where the data comes from')}>
     <p>
-      {L('তথ্য আসে কোথা থেকে? প্রতিটা চাকরি মূল সোর্সে যাচাই করা', 'Where does the data come from? Every job is verified at its original source')} <strong aria-hidden="true">:</strong>
+      {L('তথ্য আসে কোথা থেকে? প্রতিটা চাকরি মূল সোর্স দেখে তালিকায় তোলা হয়', 'Where does the data come from? Every listing is checked against its original source')} <strong aria-hidden="true">:</strong>
     </p>
     <span class="ch-source-pills">
       <span>Canada Job Bank</span>

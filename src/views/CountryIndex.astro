@@ -21,6 +21,18 @@ const jobCountByCountry = new Map<string, number>();
 for (const j of jobs) jobCountByCountry.set(j.data.country, (jobCountByCountry.get(j.data.country) ?? 0) + 1);
 const countriesWithJobs = COUNTRIES.filter((c) => (jobCountByCountry.get(c.id) ?? 0) > 0).length;
 const title = lang === 'en' ? 'Countries' : 'দেশ';
+/* Some registry descriptions still carry the old "no verified jobs yet"
+   placeholder even though the country now has jobs; never show that
+   contradiction next to a non-zero count. */
+const countryDesc = (c: (typeof COUNTRIES)[number]) => {
+  const raw = lang === 'en' ? c.descriptionEn : c.descriptionBn;
+  if (/No verified jobs|এখনো যাচাই করা চাকরি যোগ হয়নি/.test(raw)) {
+    return lang === 'en'
+      ? `Jobs in ${c.nameEn} from original sources. Check the requirements and apply at the source; never pay anyone.`
+      : `${c.nameBn}-এর চাকরি মূল সোর্স থেকে। শর্ত দেখে মূল সোর্সে আবেদন করুন; কাউকে টাকা দেবেন না।`;
+  }
+  return raw;
+};
 // Remote pinned first, then regions by order; inside each region job-count first.
 const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.id === 'remote' ? 1 : a.order - b.order));
 ---
@@ -75,7 +87,7 @@ const orderedRegions = [...REGIONS].sort((a, b) => (a.id === 'remote' ? -1 : b.i
                         {c.id === 'remote' ? <span class="job-flag" aria-hidden="true">🌐</span> : <img class="job-flag" src={flagSrc(c.code)} alt="" width="24" height="17" loading="lazy" onerror="this.outerHTML='<span class=&quot;job-flag&quot;>🌐</span>'" />}
                         {lang === 'en' ? c.nameEn : c.nameBn}
                       </h3>
-                      <p>{lang === 'en' ? c.descriptionEn : c.descriptionBn}</p>
+                      <p>{countryDesc(c)}</p>
                       <span class:list={['region-count', n === 0 ? 'is-empty' : '']}>
                         {countLabel(lang, n, 'job')}
                       </span>

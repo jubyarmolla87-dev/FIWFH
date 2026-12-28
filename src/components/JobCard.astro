@@ -88,19 +88,27 @@ const levelLabel: Record<string, string> = {
   mid: t(lang, 'filter.mid'),
   senior: t(lang, 'filter.senior'),
 };
-const educationRaw = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
+const hasBangla = (txt: string) => /[\u0980-\u09FF]/.test(txt);
+const educationRaw0 = d.education ? cleanStatedText(lang === 'en' ? d.education.en : d.education.bn) : '';
+const educationRaw = lang === 'en' && hasBangla(educationRaw0) ? '' : educationRaw0;
 const educationText =
   educationRaw || (d.qualificationLevel ? t(lang, `qualification.${d.qualificationLevel}` as Parameters<typeof t>[1]) : '') || NOT_STATED;
 const educationEstimated = !educationRaw && Boolean(d.qualificationLevel);
-const experienceRaw = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
+const experienceRaw0 = d.experience ? cleanStatedText(lang === 'en' ? d.experience.en : d.experience.bn) : '';
+const experienceRaw = lang === 'en' && hasBangla(experienceRaw0) ? '' : experienceRaw0;
 const experienceText =
   experienceRaw || (d.experienceLevel ? levelLabel[d.experienceLevel] ?? NOT_STATED : NOT_STATED);
 const experienceEstimated = !experienceRaw && Boolean(d.experienceLevel);
-const languageRowText = d.languageRequirement
+const languageRowText0 = d.languageRequirement
   ? lang === 'en' ? d.languageRequirement.en : d.languageRequirement.bn
-  : langs.length > 0
-    ? langs.map((l) => languageChipText(l, lang)).join(', ')
-    : NOT_STATED;
+  : null;
+const languageRowText =
+  lang === 'en' && languageRowText0 && hasBangla(languageRowText0)
+    ? langs.length > 0
+      ? langs.map((l) => languageChipText(l, lang)).join(', ')
+      : NOT_STATED
+    : (languageRowText0 ??
+      (langs.length > 0 ? langs.map((l) => languageChipText(l, lang)).join(', ') : NOT_STATED));
 const languageEstimated = !d.languageRequirement && langs.length > 0;
 
 // "New" = published within the last 14 days (real record date, build-time).

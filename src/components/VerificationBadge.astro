@@ -18,12 +18,12 @@ interface Props {
 const { level, lang, sourceKind } = Astro.props;
 const label =
   level === 'A' && sourceKind === 'government'
-    ? (lang === 'en' ? '✓ Verified on a government source' : '✓ সরকারি সোর্সে যাচাই করা')
+    ? (lang === 'en' ? '✓ Government source checked' : '✓ সরকারি সোর্স দেখা হয়েছে')
     : level === 'A'
-      ? (lang === 'en' ? '✓ Verified on the original source' : '✓ মূল সোর্সে যাচাই করা')
+      ? (lang === 'en' ? '✓ Original source checked' : '✓ মূল সোর্স দেখা হয়েছে')
     : level === 'B'
-      ? (lang === 'en' ? '✓ Verified on a trusted source' : '✓ নির্ভরযোগ্য সোর্সে যাচাই করা')
-      : (lang === 'en' ? '✓ Verified' : '✓ যাচাই করা');
+      ? (lang === 'en' ? '✓ Trusted source checked' : '✓ নির্ভরযোগ্য সোর্স দেখা হয়েছে')
+      : (lang === 'en' ? 'Source check pending' : 'সোর্স যাচাই বাকি');
 const labelKey = level === 'A' ? 'verify.levelA' : level === 'B' ? 'verify.levelB' : 'verify.levelC';
 ---
 <span class:list={['badge', `badge-${level.toLowerCase()}`, 'verify-pill']} title={t(lang, labelKey)}>

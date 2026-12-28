@@ -10,7 +10,9 @@ import { readdirSync, readFileSync } from 'node:fs';
  * published-job countries come from job frontmatter. Reading frontmatter
  * heads only keeps this cheap at 15k+ jobs.
  */
-function countriesWithPublishedJobs() {
+const NON_APPLY_TYPES = new Set(['aggregator-listing', 'news-or-article', 'source-only', 'broken-or-expired']);
+const NON_APPLY_HOSTS = new Set(['raditi.eu', 'praceaz.cz', 'net-empregos.com', 'andaluciaorienta.net', 'e-engineering.kz', 'karrier.mavcsoport.hu', 'miningjobboard.com', 'findjobs.ge']);
+function sitemapQualityGate() {
   try {
     const slugById = new Map();
     for (const file of ['src/data/countries.ts', 'src/data/countries-all.ts']) {
@@ -20,6 +22,7 @@ function countriesWithPublishedJobs() {
       }
     }
     const withJobs = new Set();
+    const excludedJobs = new Set();
     for (const name of readdirSync(new URL('./src/content/jobs/', import.meta.url))) {
       if (!name.endsWith('.md')) continue;
       const head = readFileSync(new URL(`./src/content/jobs/${name}`, import.meta.url), 'utf8').slice(0, 4000);
@@ -35,13 +38,22 @@ function countriesWithPublishedJobs() {
       const country = head.match(/^country:\s*"?([^"\n]+)"?/m)?.[1]?.trim();
       const slug = country && slugById.get(country);
       if (slug) withJobs.add(slug);
+      /* Unverified-link job pages are noindex in the template; keep them
+         out of the sitemap too. Mirrors utils/application-destinations.ts. */
+      const destType = head.match(/^applicationDestinationType:\s*"?([^"\n]+)"?/m)?.[1]?.trim();
+      const applyUrl = head.match(/^applicationUrl:\s*"?([^"\s]+)"?/m)?.[1];
+      let host = '';
+      try { host = new URL(applyUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch {}
+      if ((destType && NON_APPLY_TYPES.has(destType)) || NON_APPLY_HOSTS.has(host)) {
+        excludedJobs.add(name.replace(/\.md$/, ''));
+      }
     }
-    return withJobs;
+    return { withJobs, excludedJobs };
   } catch {
     return null; // never break the build over the sitemap gate
   }
 }
-const sitemapCountrySlugs = countriesWithPublishedJobs();
+const sitemapGate = sitemapQualityGate();
 
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://fiwfhly.cv';
 
@@ -90,9 +102,14 @@ export default defineConfig({
               ) &&
               /* 0-job country pages are noindex; keep them out of the sitemap. */
               !(
-                sitemapCountrySlugs &&
+                sitemapGate &&
                 /^\/(?:bn\/)?countries\/([^/]+)\/$/.test(new URL(page).pathname) &&
-                !sitemapCountrySlugs.has(new URL(page).pathname.match(/^\/(?:bn\/)?countries\/([^/]+)\/$/)[1])
+                !sitemapGate.withJobs.has(new URL(page).pathname.match(/^\/(?:bn\/)?countries\/([^/]+)\/$/)[1])
+              ) &&
+              !(
+                sitemapGate &&
+                /^\/(?:bn\/)?jobs\/([^/]+)\/$/.test(new URL(page).pathname) &&
+                sitemapGate.excludedJobs.has(new URL(page).pathname.match(/^\/(?:bn\/)?jobs\/([^/]+)\/$/)[1])
               ),
           }),
         ]

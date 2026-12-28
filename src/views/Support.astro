@@ -11,7 +11,6 @@ import { SITE } from '../data/site';
 import { t } from '../i18n/ui';
 import { localePath } from '../i18n/routing';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { COUNTRIES } from '../data/countries';
 
 interface Props {
   lang: Lang;
@@ -47,77 +46,12 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
         )}
       </p>
       <div class="sup-hearts" aria-hidden="true"><span>❤️</span><span>💙</span><span>🧡</span><span>💛</span><span>💚</span></div>
-      <div class="sup-chips"><span>🆓 {L('সম্পূর্ণ ফ্রি','Completely free')}</span><span>✅ {L('যাচাই করা চাকরি','Verified jobs')}</span><span>🚫 {L('দালাল নয়','No agents')}</span><span>❤️ {L('স্বেচ্ছায় সাপোর্ট','Voluntary support')}</span></div><div class="sup-steps">
+      <div class="sup-chips"><span>🆓 {L('সম্পূর্ণ ফ্রি','Completely free')}</span><span>✅ {L('সোর্স দেখা চাকরি','Source-checked jobs')}</span><span>🚫 {L('দালাল নয়','No agents')}</span><span>❤️ {L('স্বেচ্ছায় সাপোর্ট','Voluntary support')}</span></div><div class="sup-steps">
         <div><b>1</b><span>🌐 {L('ওয়েবসাইট ফ্রি থাকে','Site stays free')}</span></div>
-        <div><b>2</b><span>💼 {L('আরো যাচাই করা চাকরি','More verified jobs')}</span></div>
+        <div><b>2</b><span>💼 {L('আরো চাকরির খবর','More job listings')}</span></div>
         <div><b>3</b><span>🛡️ {L('দালাল থেকে সতর্কতা','Scam warnings')}</span></div>
       </div>
     </div>
-
-    <section class="panel glass-panel" aria-labelledby="sup-form-title">
-      <h2 id="sup-form-title">💬 {L('আপনার অভিজ্ঞতা বলুন', 'Tell us your experience')}</h2>
-      <form
-        id="sup-form"
-        data-subject-bn="FIWFH সাপোর্ট"
-        data-subject-en="FIWFH Support"
-        data-benefit-bn="কী উপকার পেয়েছি"
-        data-benefit-en="How we helped"
-        data-country-bn="কোন দেশে গেছি"
-        data-country-en="Country I went to"
-        data-applied-bn="এখান থেকে apply করেছিলাম"
-        data-applied-en="Applied from here"
-        data-yes-bn="হ্যাঁ"
-        data-yes-en="Yes"
-        data-no-bn="না"
-        data-no-en="No"
-      >
-        <div class="fb-field">
-          <label for="sup-benefit">{L('আমাদের থেকে কী উপকার পেয়েছো?, বাছুন', 'How did we help you?, select')}</label>
-          <select id="sup-benefit" name="benefit">
-            <option value="">{L(', বাছুন,',', Select,')}</option>
-            <option>{L('চাকরি খুঁজে পেয়েছি','Found a job')}</option>
-            <option>{L('আবেদন করতে পেরেছি','Could apply')}</option>
-            <option>{L('দালালের হাত থেকে বেঁচেছি','Avoided a scam/agent')}</option>
-            <option>{L('নিয়ম/গাইড জেনেছি','Learned rules/guides')}</option>
-            <option>{L('Scholarship-এর খবর পেয়েছি','Found a scholarship')}</option>
-            <option>{L('অন্য উপকার','Other help')}</option>
-          </select>
-          <textarea id="sup-benefit-extra" rows="2" maxlength="1000" placeholder={L('আরো লিখতে চাইলে (ঐচ্ছিক)','More detail (optional)')} style="margin-top:8px"></textarea>
-        </div>
-        <div class="fb-field">
-          <label for="sup-country">{L('কোন দেশে গেছো?', 'Which country did you go to?')}</label>
-          <select id="sup-country" name="country">
-            <option value="">{L(', বাছুন / এখনো যাইনি,',', Select / not yet,')}</option>
-            {COUNTRIES.map((c)=>(<option value={lang==='en'?c.nameEn:c.nameBn}>{lang==='en'?c.nameEn:c.nameBn}</option>))}
-          </select>
-        </div>
-        <div class="fb-field">
-          <label for="sup-applied">{L('এখান থেকে apply করেছিলে?', 'Did you apply from here?')}</label>
-          <select id="sup-applied" name="applied">
-            <option value="">{L(', বাছুন,', ', Select,')}</option>
-            <option value="yes">{L('হ্যাঁ', 'Yes')}</option>
-            <option value="no">{L('না', 'No')}</option>
-          </select>
-        </div>
-        <div class="fb-field">
-          <label for="sup-amount">{L('কত সাপোর্ট করতে চান? (ঐচ্ছিক, সম্পূর্ণ স্বেচ্ছায়)','Support amount (optional, fully voluntary)')}</label>
-          <select id="sup-amount" name="amount">
-            <option value="">{L(', বাছুন,',', Select,')}</option>
-            <option>৳50</option><option>৳100</option><option>৳200</option><option>৳500</option><option>৳1000</option>
-            <option>{L('অন্য পরিমাণ','Other amount')}</option>
-          </select>
-        </div>
-        <button class="btn sup-submit" type="submit">❤️ 
-          {L('পাঠান', 'Send')}
-        </button>
-        <p class="muted small" style="margin-top:12px">
-          {L(
-            'পাঠালে আপনার ইমেইল অ্যাপ খুলবে, সেখান থেকে পাঠিয়ে দিন।',
-            'Sending opens your email app, send it from there.',
-          )}
-        </p>
-      </form>
-    </section>
 
     <section class="panel glass-panel sup-pay" aria-labelledby="sup-pay-title">
       <h2 id="sup-pay-title">📱 {L('টাকা পাঠানোর মাধ্যম', 'How to send money')}</h2>
@@ -201,28 +135,4 @@ const BKASH_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAJxCAIAAABN
 @media(prefers-reduced-motion:reduce){.sup-sticky{animation:none}}
 </style>
 
-<a class="sup-sticky" href="#sup-pay-title">❤️ {L('সাপোর্ট করুন','Support now')}</a><script define:vars={{ email: SITE.email, lang }}>
-  const form = document.getElementById('sup-form');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const benefitEl = document.getElementById('sup-benefit');
-    const countryEl = document.getElementById('sup-country');
-    const appliedEl = document.getElementById('sup-applied');
-    const benefitSel = benefitEl instanceof HTMLSelectElement ? benefitEl.value.trim() : '';
-    const extraEl = document.getElementById('sup-benefit-extra');
-    const benefit = [benefitSel, extraEl instanceof HTMLTextAreaElement ? extraEl.value.trim() : ''].filter(Boolean).join(', ');
-    const country = countryEl instanceof HTMLSelectElement ? countryEl.value.trim() : '';
-    const applied = appliedEl instanceof HTMLSelectElement ? appliedEl.value : '';
-    const bn = lang === 'bn';
-    const pick = (bnValue, enValue) => (bn ? bnValue : enValue) ?? '';
-    const lines = [
-      `${pick(form.dataset.benefitBn, form.dataset.benefitEn)}: ${benefit || ', '}`,
-      `${pick(form.dataset.countryBn, form.dataset.countryEn)}: ${country || ', '}`,
-      `${pick(form.dataset.appliedBn, form.dataset.appliedEn)}: ${applied === 'yes' ? pick(form.dataset.yesBn, form.dataset.yesEn) : applied === 'no' ? pick(form.dataset.noBn, form.dataset.noEn) : ', '}`,
-      `Support amount: ${document.getElementById('sup-amount')?.value || ', '}`,
-    ];
-    const subject = pick(form.dataset.subjectBn, form.dataset.subjectEn);
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;
-  });
-
-</script>
+<a class="sup-sticky" href="#sup-pay-title">❤️ {L('সাপোর্ট করুন','Support now')}</a>
