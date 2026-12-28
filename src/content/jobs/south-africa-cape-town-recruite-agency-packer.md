@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Packer"
+  en: "Packer"
+originalTitle: "Packer"
+occupation:
+  bn: "Packer"
+  en: "Packer"
+sector: "other"
+region: "africa"
+country: "south-africa"
+city:
+  bn: "Cape Town"
+  en: "Cape Town"
+jobType: "full-time"
+employerName: "Recruite Agency"
+salaryMin: 6500
+salaryMax: 9500
+currency: "ZAR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "Grade 12 সার্টিফিকেট"
+  en: "Grade 12 সার্টিফিকেট"
+experience:
+  bn: "সোর্সে উল্লেখ নেই"
+  en: "সোর্সে উল্লেখ নেই"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ: 2027-01-19। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ: 2027-01-19।"
+sourceKind: "aggregator"
+applicationUrl: "https://job.recruite.co.za/jobs/logistics-warehousing/cape-town/packer-cape-town-8056bb8e"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-28
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-19
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-19।"
+  en: "আবেদনের শেষ তারিখ 2027-01-19।"
+summary:
+  bn: "গুদামে পণ্য বাছাই ও প্যাক করা, লেবেল লাগানো, লোডিংয়ে সাহায্য করা এবং কাজের জায়গা পরিষ্কার রাখা। শিক্ষা: Grade 12 সার্টিফিকেট অভিজ্ঞতা: সোর্সে উল্লেখ নেই ভাষা: সোর্সে উল্লেখ নেই বেতন: ZAR 6,500–9,500 / মাস। আবেদনের শেষ তারিখ 2027-01-19। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ: 2027-01-19। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Recruite Agency is hiring Packer in Cape Town, south-africa. বেতন: ZAR 6,500–9,500 / মাস। আবেদনের শেষ তারিখ 2027-01-19। বাংলাদেশ থেকে আবেদন করা যাবে কি না স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ: 2027-01-19। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Recruite Agency — Packer, Cape Town"
+    url: "https://job.recruite.co.za/jobs/logistics-warehousing/cape-town/packer-cape-town-8056bb8e"
+    type: "agency"
+    accessedAt: 2026-12-28
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-28
+reviewDueAt: 2027-01-04
+ownerApproved: true
+publishedAt: 2026-12-28
+lastUpdatedAt: 2026-12-28
+sponsored: false
+---
