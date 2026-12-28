@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+originalTitle: "Kitchen Helper"
+occupation:
+  bn: "Kitchen Helper"
+  en: "Kitchen Helper"
+sector: "hotel-restaurant"
+region: "north-america"
+country: "canada"
+city:
+  bn: "Abbotsford, BC"
+  en: "Abbotsford, BC"
+jobType: "full-time"
+employerName: "নিয়োগকর্তার নাম বিজ্ঞপ্তিতে দেখানো হয়নি"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক (হাই স্কুল) সার্টিফিকেট"
+  en: "মাধ্যমিক (হাই স্কুল) সার্টিফিকেট"
+experience:
+  bn: "অভিজ্ঞতা থাকলে ভালো"
+  en: "অভিজ্ঞতা থাকলে ভালো"
+gender: "unknown"
+eligibility: "restricted"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে না — কানাডায় কাজের অনুমতি থাকতে হবে; কানাডার নাগরিক, স্থায়ী বাসিন্দা বা বৈধ ওয়ার্ক পারমিটধারীরা পারবেন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে না — কানাডায় কাজের অনুমতি থাকতে হবে; কানাডার নাগরিক, স্থায়ী বাসিন্দা বা বৈধ ওয়ার্ক পারমিটধারীরা পারবেন।"
+sourceKind: "government"
+applicationUrl: "https://www.nt.jobbank.gc.ca/jobsearch/jobposting/50988394"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-28
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-14
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-14।"
+  en: "আবেদনের শেষ তারিখ 2027-01-14।"
+summary:
+  bn: "রান্নাঘর পরিষ্কার ও জীবাণুমুক্ত করা, সরবরাহ গুছিয়ে রাখা, আবর্জনা ফেলা, মেঝে মোছা, সবজি-ফল ধোয়া-কাটা। শিক্ষা: মাধ্যমিক (হাই স্কুল) সার্টিফিকেট অভিজ্ঞতা: অভিজ্ঞতা থাকলে ভালো ভাষা: ইংরেজি বেতন: CAD 36.60/ঘণ্টা, সপ্তাহে 30–40 ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-14। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে না — কানাডায় কাজের অনুমতি থাকতে হবে; কানাডার নাগরিক, স্থায়ী বাসিন্দা বা বৈধ ওয়ার্ক পারমিটধারীরা পারবেন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "নিয়োগকর্তার নাম বিজ্ঞপ্তিতে দেখানো হয়নি is hiring Kitchen Helper in Abbotsford, BC, canada. বেতন: CAD 36.60/ঘণ্টা, সপ্তাহে 30–40 ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-14। বাংলাদেশ থেকে আবেদন করা যাবে না — কানাডায় কাজের অনুমতি থাকতে হবে; কানাডার নাগরিক, স্থায়ী বাসিন্দা বা বৈধ ওয়ার্ক পারমিটধারীরা পারবেন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "নিয়োগকর্তার নাম বিজ্ঞপ্তিতে দেখানো হয়নি — Kitchen Helper, Abbotsford, BC"
+    url: "https://www.nt.jobbank.gc.ca/jobsearch/jobposting/50988394"
+    type: "other"
+    accessedAt: 2026-12-28
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-28
+reviewDueAt: 2027-01-04
+ownerApproved: true
+publishedAt: 2026-12-28
+lastUpdatedAt: 2026-12-28
+sponsored: false
+---
