@@ -44,10 +44,13 @@ const estimates = buildJobEstimates(allPublicJobs);
 
 const country = getCountry(d.country);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
-const cityRaw = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
+const cityRaw0 = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
+const cityRaw = lang === 'en' && /[\u0980-\u09FF]/.test(cityRaw0) ? '' : cityRaw0;
 const city = /উল্লেখ নেই|not mentioned/i.test(cityRaw) ? '' : cityRaw;
-const title = lang === 'en' ? d.title.en : d.title.bn;
-const pageTitle = `${title}, ${d.employerName}, ${countryName}`;
+const titleRaw = lang === 'en' ? d.title.en : d.title.bn;
+const title = lang === 'en' && /[\u0980-\u09FF]/.test(titleRaw) ? `Job in ${countryName}` : titleRaw;
+const employerNameSafe = lang === 'en' && /[\u0980-\u09FF]/.test(d.employerName) ? 'Employer not stated' : d.employerName;
+const pageTitle = `${title}, ${employerNameSafe}, ${countryName}`;
 const summaryRaw = cleanStatedText(lang === 'en' ? d.summary.en : d.summary.bn);
 /* De-duplication (AdSense audit 2026-12-28): generated summaries restate
    education/experience/language/salary/deadline/eligibility and the FIWFH
@@ -66,7 +69,7 @@ const summary = (() => {
   out = out.replace(/\s*আবেদনের শেষ তারিখ[^।.]*[।.]\s*$/u, '').trim();
   return out || summaryRaw;
 })();
-const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : d.employerName;
+const employer = d.demo && lang === 'en' ? t(lang, 'job.demoEmployer') : employerNameSafe;
 const langs = sortedLanguages(d.languages);
 
 const workRoute = d.workRoute ? getWorkRoute(d.workRoute) : undefined;

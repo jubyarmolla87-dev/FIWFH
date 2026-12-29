@@ -180,3 +180,5 @@ Still, the final check is your own. Before applying, read the original source, m
 This guide is for general information, not legal advice. Job conditions and rules can change. Before applying or paying any money, always check the latest information at the original source.
 
 Written by: আব্দুল্লাহ · Last checked: 28 December 2026 · Report an error: fiwfhly@gmail.com
+
+See the correction log: [Corrections page](/corrections/)

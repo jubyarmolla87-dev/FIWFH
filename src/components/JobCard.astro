@@ -32,10 +32,14 @@ const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
 
 const country = getCountry(d.country);
 const countryName = country ? (lang === 'en' ? country.nameEn : country.nameBn) : d.country;
-const cityRaw = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
+const cityRaw0 = d.city ? (lang === 'en' ? d.city.en : d.city.bn) : '';
+const cityRaw = lang === 'en' && /[\u0980-\u09FF]/.test(cityRaw0) ? '' : cityRaw0;
 const city = /উল্লেখ নেই|not mentioned/i.test(cityRaw) ? '' : cityRaw;
 const locationText = city ? `${countryName} · ${city}` : countryName;
-const rawTitle = cleanStatedText(lang === 'en' ? d.title.en : d.title.bn);
+const rawTitle0 = cleanStatedText(lang === 'en' ? d.title.en : d.title.bn);
+const rawTitle = lang === 'en' && /[\u0980-\u09FF]/.test(rawTitle0) ? `Job in ${countryName}` : rawTitle0;
+const employerRaw = cleanStatedText(d.employerName);
+const employerText = lang === 'en' && /[\u0980-\u09FF]/.test(employerRaw) ? 'Employer not stated' : employerRaw;
 const otherTitleRaw = lang === 'en' ? d.title.bn : d.title.en;
 /* Drop a trailing "(English)" already inside the Bangla title and never
    repeat the other-language title when it is already part of it. */
@@ -244,7 +248,7 @@ const shareText = encodeURIComponent(`${title}, ${countryName}`);
   </h3>
   {lang === 'bn' && otherTitle && otherTitle !== title && <p class="jc-title-alt">({otherTitle})</p>}
 
-  <p class="jc-employer">🏢 {cleanStatedText(d.employerName)}</p>
+  <p class="jc-employer">🏢 {employerText}</p>
   {bdBlocked ? <span class="jc-elig is-no">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে না, ইউরোপে/মাল্টায় থাকা বাংলাদেশিরা পারবেন','Cannot apply from Bangladesh, Bangladeshis in Europe/Malta can')}</span> : bdCanApply ? <span class="jc-elig is-yes">🇧🇩 {L('বাংলাদেশ থেকে আবেদন করা যাবে','Can apply from Bangladesh')}</span> : <span class="jc-elig">❓ {L('বাংলাদেশ থেকে আবেদন করা যাবে কিনা সোর্সে যাচাই করুন','Check at source whether you can apply from Bangladesh')}</span>}
 
   <div class="jc-gender">

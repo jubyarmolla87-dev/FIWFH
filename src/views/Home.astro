@@ -203,14 +203,14 @@ const faqs=[
     <h2 id="ch-latest-title" data-core="common.latestJobs">{L('নতুন চাকরি', 'New jobs')}</h2>
     {latest.length > 0 ? (
       <>
-      <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{[...latest, ...latest].map((job, i) => <div class="ch-carousel-item" aria-hidden={i >= latest.length ? 'true' : undefined}><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
+      <div class="ch-carousel" data-carousel><div class="ch-carousel-track">{latest.map((job) => <div class="ch-carousel-item"><JobCard job={job} lang={lang} estimates={estimates} /></div>)}</div></div>
       <div class="ch-sector-row">{topSectors.map(([sec,count])=>(<a class="ch-sector-chip" href={`${link('jobs')}?sector=${sec}`}>{sectorLabels[sec]?.[0] ?? '💼'} {sectorLabels[sec]?.[lang==='en'?2:1] ?? sec} <strong>{num(count)}</strong></a>))}</div>
       </>
     ) : (
       <p class="empty-state">{t(lang, 'notice.emptySection')}</p>
     )}
     <div class="ch-latest-more">
-      <a class="ch-view-all" href={link('jobs')} data-core="home.viewAllJobs">{L('সব চাকরি দেখুন →', 'See all jobs →')}</a>
+      <a class="ch-view-all" href={link('jobs')} data-core="home.viewAllJobs">{L('সব চাকরি দেখুন →', 'See all jobs →')}</a> <a class="ch-view-all" href={link('deadlines')}>{L('🗓️ আবেদনের শেষ তারিখ ক্যালেন্ডার →', '🗓️ Application deadline calendar →')}</a>
     </div>
   </section>
 
@@ -263,9 +263,9 @@ const faqs=[
   <section class="ch-section" aria-labelledby="ch-how-title">
     <h2 id="ch-how-title">🧭 {L('কীভাবে কাজ করে?','How it works')}</h2>
     <div class="ch-steps">
-      <div class="ch-step"><span>১</span><strong>🔍 {L('খুঁজুন','Search')}</strong><p>{L('কাজের নাম বা দেশ লিখে চাকরি খুঁজুন।','Search by job name or country.')}</p></div>
-      <div class="ch-step"><span>২</span><strong>✅ {L('যাচাই দেখুন','Check the details')}</strong><p>{L('শিক্ষা, অভিজ্ঞতা, ভাষা, বেতন আর আবেদনের শেষ তারিখ দেখে নিন।','Check education, experience, language, salary and the application deadline.')}</p></div>
-      <div class="ch-step"><span>৩</span><strong>📩 {L('সোর্সে আবেদন','Apply at the source')}</strong><p>{L('Apply চাপ দিলে মূল কোম্পানি বা সরকারি সাইটে আবেদন করবেন।','Tap Apply and apply on the original company or government site.')}</p></div>
+      <div class="ch-step"><span>{L('১','1')}</span><strong>🔍 {L('খুঁজুন','Search')}</strong><p>{L('কাজের নাম বা দেশ লিখে চাকরি খুঁজুন।','Search by job name or country.')}</p></div>
+      <div class="ch-step"><span>{L('২','2')}</span><strong>✅ {L('যাচাই দেখুন','Check the details')}</strong><p>{L('শিক্ষা, অভিজ্ঞতা, ভাষা, বেতন আর আবেদনের শেষ তারিখ দেখে নিন।','Check education, experience, language, salary and the application deadline.')}</p></div>
+      <div class="ch-step"><span>{L('৩','3')}</span><strong>📩 {L('সোর্সে আবেদন','Apply at the source')}</strong><p>{L('Apply চাপ দিলে মূল কোম্পানি বা সরকারি সাইটে আবেদন করবেন।','Tap Apply and apply on the original company or government site.')}</p></div>
     </div>
     <p class="ch-warning">⚠️ {L('আমরা agency না, টাকা নিই না, চাকরি বা ভিসার guarantee দিই না। কেউ আমাদের নামে টাকা চাইলে দেবেন না।','We are not an agency, take no money, and give no job or visa guarantee. Never pay anyone using our name.')}</p>
   </section>
@@ -302,6 +302,7 @@ const faqs=[
 <div class="ch-feedback-panel" data-feedback-panel hidden><strong>{L('কী সমস্যা?','What is the problem?')}</strong>{[L('বাটন/লিংক কাজ করছে না','Button/link not working'),L('চাকরিটা ভুল/ভুয়া মনে হচ্ছে','Job looks wrong/fake'),L('পেজ ধীর','Page is slow'),L('অন্য মতামত','Other feedback')].map(x=>(<a href={`${link('feedback')}?q=${encodeURIComponent(x)}`}>{x}</a>))}<button type="button" data-feedback-close>✕</button></div>
 <script>
 document.querySelectorAll('[data-countup]').forEach(el=>{const end=+el.dataset.countup;let n=0;const step=Math.max(1,Math.ceil(end/40));const bn=document.documentElement.lang.startsWith('bn');const fmt=v=>bn?String(v).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(v);const iv=setInterval(()=>{n+=step;if(n>=end){n=end;clearInterval(iv)}el.textContent=fmt(n)},30)});
+document.querySelectorAll('[data-carousel] .ch-carousel-track').forEach(track=>{[...track.children].forEach(item=>{const c=item.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(c)})});
 const fb=document.querySelector('[data-feedback-panel]');document.querySelector('[data-feedback-open]')?.addEventListener('click',()=>fb.hidden=!fb.hidden);document.querySelector('[data-feedback-close]')?.addEventListener('click',()=>fb.hidden=true);
 </script>
 </MainLayout>

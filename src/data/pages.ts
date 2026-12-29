@@ -645,6 +645,69 @@ export const STATIC_PAGES: StaticPage[] = [
 </div>
 `,
   },
+  /* ---------------------------------------------------------- corrections */
+  {
+    slug: 'corrections',
+    titleBn: 'সংশোধনী ও ভুল জানানো',
+    titleEn: 'Corrections',
+    descriptionBn: 'FIWFH-তে ভুল পেলে কীভাবে জানাবেন এবং আমরা কীভাবে সংশোধন করি।',
+    descriptionEn: 'How to report an error on FIWFH and how we correct it.',
+    updatedAt: '2026-12-29',
+    bodyBn: `
+<p>লিখেছেন: <strong>আব্দুল্লাহ</strong> · সর্বশেষ হালনাগাদ: ২৯ ডিসেম্বর ২০২৬</p>
+<p>FIWFH একটি ফ্রি তথ্যসেবা, আমরা কোনো এজেন্সি নই, টাকা নিই না এবং চাকরি বা ভিসার guarantee দিই না। তবু তথ্যে ভুল থাকতে পারে। ভুল ধরা পড়লে আমরা লুকাই না, যাচাই করে ঠিক করি এবং এই পাতায় বড় সংশোধনগুলো লিখে রাখি।</p>
+<h2>ভুল পেলে কীভাবে জানাবেন</h2>
+<ul>
+  <li>চাকরির পাতার লিংকটি কপি করুন।</li>
+  <li>কোন তথ্যটি ভুল মনে হচ্ছে লিখুন: বেতন, আবেদনের শেষ তারিখ, শিক্ষা, অভিজ্ঞতা, নাকি বাংলাদেশ থেকে আবেদন করা যাবে কিনা।</li>
+  <li>সম্ভব হলে মূল সোর্সের লিংক দিন। পাসপোর্ট, জাতীয় পরিচয়পত্র, ব্যাংক তথ্য বা ওটিপি কখনো পাঠাবেন না।</li>
+  <li>ইমেইল করুন <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a> ঠিকানায়, অথবা <a href="/bn/feedback/">মতামত ফর্ম</a> ব্যবহার করুন। সাধারণত ২৪ ঘণ্টার মধ্যে সাড়া দেওয়ার চেষ্টা করি, তবে এটি কোনো নিশ্চয়তা নয়।</li>
+</ul>
+<h2>আমরা কীভাবে সংশোধন করি</h2>
+<ul>
+  <li>প্রথমে মূল সোর্স আবার খুলে তথ্যটি মিলিয়ে দেখি।</li>
+  <li>ভুল প্রমাণিত হলে চাকরির পাতা ঠিক করি, প্রয়োজনে সতর্কতা যোগ করি বা চাকরিটি সরিয়ে ফেলি।</li>
+  <li>সোর্সে তথ্য না থাকলে অনুমান বসাই না, "বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন" লিখি।</li>
+  <li>বড় ধরনের সংশোধন এই পাতায় তারিখসহ লিখে রাখি।</li>
+</ul>
+<h2>সংশোধনের হিসাব</h2>
+<ul>
+  <li><strong>২৮ ডিসেম্বর ২০২৬:</strong> বেতন দেখানোর নিয়ম ঠিক করা হয়েছে। সোর্সে বেতন থাকলে সেটাই দেখানো হয়, আনুমানিক বেতন শুধু সোর্সে বেতন না থাকলে। আগে কিছু পাতায় দুটোই একসাথে দেখা যেত।</li>
+  <li><strong>২৮ ডিসেম্বর ২০২৬:</strong> "যাচাই করা" কথাটি বদলে যা সত্যিই দেখা হয়েছে তাই লেখা হচ্ছে: "মূল সোর্স দেখা হয়েছে" এবং সোর্স শেষ দেখার তারিখ।</li>
+  <li><strong>২৮ ডিসেম্বর ২০২৬:</strong> জব অ্যালার্ট পাতা ঠিক করা হয়েছে। ইমেইল অ্যালার্ট এখনো চালু হয়নি, তাই এখন আর ইমেইল নেওয়া হচ্ছে না।</li>
+  <li><strong>২৮ ডিসেম্বর ২০২৬:</strong> দেশের সংখ্যা সব পাতায় এক করা হয়েছে এবং যেসব দেশে এখনো চাকরি নেই সেগুলো তালিকা থেকে সরানো হয়েছে।</li>
+  <li><strong>২৮ ডিসেম্বর ২০২৬:</strong> সব গাইড বড় করে আবার লেখা ও যাচাই করা হয়েছে, সরকারি সোর্সের লিংকসহ।</li>
+</ul>
+<p>আমরা কীভাবে যাচাই করি জানতে <a href="/bn/guides/18-how-we-verify/">যাচাই পদ্ধতির গাইড</a> পড়ুন।</p>
+`,
+    bodyEn: `
+<p>By <strong>Abdullah</strong> · Last updated: 29 December 2026</p>
+<p>FIWFH is a free information service. We are not an agency, take no money, and guarantee no job or visa. Even so, information can be wrong. When an error is found we do not hide it: we check it, fix it, and record major corrections on this page.</p>
+<h2>How to report an error</h2>
+<ul>
+  <li>Copy the link of the job page.</li>
+  <li>Write which detail looks wrong: salary, application deadline, education, experience, or whether you can apply from Bangladesh.</li>
+  <li>Add the original source link if you can. Never send passport, national ID, bank details or OTP codes.</li>
+  <li>Email <a href="mailto:fiwfhly@gmail.com">fiwfhly@gmail.com</a> or use the <a href="/feedback/">feedback form</a>. We try to reply within 24 hours, though this is not guaranteed.</li>
+</ul>
+<h2>How we correct</h2>
+<ul>
+  <li>We reopen the original source and compare the detail.</li>
+  <li>If it is wrong, we fix the job page, add a warning, or remove the job.</li>
+  <li>If the source does not state it, we do not guess; we write that it is not stated in the notice and to check the original source before applying.</li>
+  <li>Major corrections are recorded here with dates.</li>
+</ul>
+<h2>Correction log</h2>
+<ul>
+  <li><strong>28 December 2026:</strong> Salary display fixed. A stated source salary is now shown as the salary; an estimate appears only when the source states none. Some pages previously showed both.</li>
+  <li><strong>28 December 2026:</strong> "Verified" wording changed to what was actually checked: "original source checked" with the date the source was last seen.</li>
+  <li><strong>28 December 2026:</strong> Job alerts page corrected. Email alerts are not running yet, so email addresses are no longer collected.</li>
+  <li><strong>28 December 2026:</strong> Country counts made consistent across pages, and countries with no jobs yet removed from the list.</li>
+  <li><strong>28 December 2026:</strong> All guides expanded and rechecked, with official source links.</li>
+</ul>
+<p>Read <a href="/guides/18-how-we-verify/">how we verify</a> for our checking method.</p>
+`,
+  },
 ];
 
 export const getStaticPage = (slug: string): StaticPage | undefined =>

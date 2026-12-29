@@ -1,0 +1,90 @@
+---
+/**
+ * আবেদনের শেষ তারিখ calendar — original analysis of FIWFH's own listings.
+ * Built at publish time from the same public job set as the rest of the
+ * site: only jobs whose source stated a deadline on/after today appear,
+ * nearest first. No deadline is estimated or invented.
+ */
+import MainLayout from '../layouts/MainLayout.astro';
+import type { Lang } from '../data/site';
+import { localePath } from '../i18n/routing';
+import { t } from '../i18n/ui';
+import { getCountry } from '../data/countries';
+import { flagSrc } from '../data/images';
+import { formatDate, dateInZone, toBnDigits } from '../utils/dates';
+import { OPERATIONAL_TIMEZONE } from '../utils/policy';
+import type { JobRecord } from '../utils/jobs';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props { lang: Lang; jobs: JobRecord[] }
+const { lang, jobs } = Astro.props;
+const L = (bn: string, en: string) => (lang === 'en' ? en : bn);
+const num = (n: number) => (lang === 'bn' ? toBnDigits(String(n)) : String(n));
+const today = dateInZone(OPERATIONAL_TIMEZONE);
+
+const withDeadline = jobs
+  .filter((j) => j.data.deadline && j.data.deadline >= today)
+  .sort((a, b) => (a.data.deadline! < b.data.deadline! ? -1 : 1));
+const dayMs = 86400000;
+const daysUntil = (d: string) => Math.round((Date.parse(d) - Date.parse(today)) / dayMs);
+const buckets = [
+  { key: 'week', title: L('আগামী ৭ দিনে আবেদনের শেষ তারিখ', 'Application deadline within 7 days'), jobs: withDeadline.filter((j) => daysUntil(j.data.deadline!) <= 7) },
+  { key: 'month', title: L('৮ থেকে ৩০ দিনে আবেদনের শেষ তারিখ', 'Application deadline in 8 to 30 days'), jobs: withDeadline.filter((j) => { const d = daysUntil(j.data.deadline!); return d > 7 && d <= 30; }) },
+  { key: 'later', title: L('৩০ দিনের পরে আবেদনের শেষ তারিখ', 'Application deadline after 30 days'), jobs: withDeadline.filter((j) => daysUntil(j.data.deadline!) > 30) },
+];
+const byCountry = new Map<string, number>();
+for (const j of withDeadline) byCountry.set(j.data.country, (byCountry.get(j.data.country) ?? 0) + 1);
+const topCountries = [...byCountry.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+const title = L('আবেদনের শেষ তারিখ ক্যালেন্ডার', 'Application deadline calendar');
+const shown = 120;
+---
+<MainLayout lang={lang} path="deadlines" title={title} description={L('FIWFH-এর নিজের তালিকা থেকে, কোন চাকরির আবেদনের শেষ তারিখ কবে, কাছের তারিখ আগে।', 'From FIWFH’s own listings: which jobs close soonest, nearest application deadline first.')}>
+  <div class="container">
+    <Breadcrumbs items={[{ label: t(lang, 'page.breadcrumbHome'), href: localePath(lang, '') }, { label: title }]} />
+    <div class="page-head glass-hero">
+      <h1>🗓️ {title}</h1>
+      <p class="page-lede">{L('কোন চাকরির আবেদনের শেষ তারিখ কবে, এক নজরে। কাছের তারিখ সবার আগে, যাতে সুযোগ হাতছাড়া না হয়।', 'See which jobs close when, nearest application deadline first, so you do not miss a chance.')}</p>
+      <p>{L(`তথ্যের তারিখ: ${formatDate(today, lang)} · মোট ${num(jobs.length)}টি প্রকাশিত চাকরির মধ্যে ${num(withDeadline.length)}টির আবেদনের শেষ তারিখ সোর্সে দেওয়া আছে।`, `Data date: ${formatDate(today, lang)} · Of ${num(jobs.length)} published jobs, ${num(withDeadline.length)} state an application deadline at the source.`)}</p>
+    </div>
+
+    <section class="panel glass-panel">
+      <h2>{L('কীভাবে এই তালিকা বানানো', 'How this list is made')}</h2>
+      <p>{L('এটি FIWFH-এর নিজের প্রকাশিত তালিকার হিসাব। শুধু যেসব চাকরির মূল সোর্সে আবেদনের শেষ তারিখ দেওয়া আছে এবং তারিখটি আজ বা তার পরে, সেগুলোই এখানে আছে। কোনো তারিখ অনুমান করা হয়নি। সোর্সে তারিখ না থাকলে চাকরিটি এই পাতায় আসে না, তবে সব চাকরির তালিকায় থাকে। আবেদনের আগে মূল সোর্সে তারিখটি আবার দেখে নিন, কারণ নিয়োগকর্তা তারিখ বদলাতে পারেন। আমরা agency না, টাকা নিই না, চাকরি বা ভিসার guarantee দিই না।', 'This is an analysis of FIWFH’s own published listings. Only jobs whose original source states an application deadline today or later appear here. No date is estimated. Jobs without a stated deadline stay in the full jobs list but not on this page. Check the date again at the original source before applying, because employers can change it. We are not an agency, take no money, and guarantee no job or visa.')}</p>
+      <p>{L('লিখেছেন: আব্দুল্লাহ', 'By Abdullah')} · {L('সর্বশেষ হালনাগাদ', 'Last updated')}: {formatDate(today, lang)}</p>
+      {topCountries.length > 0 && (
+        <>
+          <h3>{L('কোন দেশে সবচেয়ে বেশি শেষ তারিখ আসছে', 'Countries with the most upcoming deadlines')}</h3>
+          <ul class="dl-countries">
+            {topCountries.map(([id, count]) => { const c = getCountry(id); return c ? <li><img src={flagSrc(c.code)} alt="" width="26" height="18" loading="lazy" /> {lang === 'en' ? c.nameEn : c.nameBn}: <strong>{num(count)}</strong></li> : null; })}
+          </ul>
+        </>
+      )}
+    </section>
+
+    {buckets.map((b) => b.jobs.length > 0 && (
+      <section class="panel glass-panel" aria-label={b.title}>
+        <h2>{b.title} ({num(b.jobs.length)})</h2>
+        <ul class="dl-list">
+          {b.jobs.slice(0, shown).map((j) => { const c = getCountry(j.data.country); const jobTitle = lang === 'en' && /[\u0980-\u09FF]/.test(j.data.title.en) ? `Job in ${c?.nameEn ?? j.data.country}` : (lang === 'en' ? j.data.title.en : j.data.title.bn); return (
+            <li>
+              <a href={localePath(lang, `jobs/${j.id}`)}>{jobTitle}</a>
+              <span>{c ? (lang === 'en' ? c.nameEn : c.nameBn) : j.data.country} · {L('আবেদনের শেষ তারিখ', 'Application deadline')}: <strong>{formatDate(j.data.deadline!, lang)}</strong> ({num(daysUntil(j.data.deadline!))} {L('দিন বাকি', 'days left')})</span>
+            </li> ); })}
+        </ul>
+        {b.jobs.length > shown && <p>{L(`আরও ${num(b.jobs.length - shown)}টি চাকরি এই সময়ে আছে, সব চাকরির তালিকায় দেখুন।`, `${num(b.jobs.length - shown)} more jobs fall in this period, see the full jobs list.`)}</p>}
+      </section>
+    ))}
+    {withDeadline.length === 0 && <section class="panel glass-panel"><p>{L('এই মুহূর্তে সোর্সে আবেদনের শেষ তারিখ দেওয়া কোনো চাকরি নেই। সব চাকরির তালিকা দেখুন।', 'No job currently states an application deadline at the source. See the full jobs list.')}</p></section>}
+  </div>
+</MainLayout>
+<style>
+  .glass-hero{background:radial-gradient(600px 300px at 85% 0%,rgba(232,106,23,.18),transparent 60%),radial-gradient(700px 340px at 0% 0%,rgba(29,111,184,.20),transparent 60%),linear-gradient(135deg,#fff,#e8f2fb);border:1px solid #bcd8f2;border-radius:24px;padding:26px 22px;margin:14px 0 20px;box-shadow:0 16px 36px rgba(29,111,184,.14)}
+  .glass-hero h1{color:#123a5c;margin:.2em 0}
+  .glass-panel{background:rgba(255,255,255,.72);border:1.5px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:0 20px 42px rgba(29,111,184,.16);padding:22px;margin-bottom:18px}
+  .dl-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .dl-list li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #d7e6f5;border-radius:14px;background:rgba(255,255,255,.9)}
+  .dl-list a{font-weight:700;color:#123a5c}
+  .dl-countries{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .dl-countries img{vertical-align:-3px;border-radius:3px}
+  @media(max-width:640px){.glass-panel{padding:16px}.glass-hero{padding:20px 16px}}
+</style>
