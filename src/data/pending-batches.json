@@ -22177,6 +22177,25 @@
         "united-kingdom-london-coyle-personnel-office-cleaner"
       ],
       "approvedAt": "2026-12-30"
+    },
+    {
+      "id": "bulk20261230-2001-part3",
+      "title": "FIWFH owner-approved jobs Space 20:01 run bulk20261230-2001 part 3 (9 jobs)",
+      "submittedAt": "2026-12-30",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "united-kingdom-manchester-premier-inn-housekeeping-team-member",
+        "united-kingdom-newcastle-upon-tyne-awd-online-housekeeper",
+        "united-kingdom-ripon-grantley-hall-housekeeper",
+        "uzbekistan-tashkent-box-production-workshop-tashkent-employer-name-not-stated-bo",
+        "zambia-lusaka-africa-panorama-investment-group-limited-chinese-cuisine-chef",
+        "zambia-lusaka-level-field-consulting-chef",
+        "zimbabwe-harare-blackshark-protection-services-driver",
+        "zimbabwe-harare-masumu-river-lodge-assistant-chef",
+        "zimbabwe-harare-masumu-river-lodge-housekeeper"
+      ],
+      "approvedAt": "2026-12-30"
     }
   ]
 }
