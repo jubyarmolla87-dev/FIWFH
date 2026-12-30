@@ -1,0 +1,74 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Cook"
+  en: "Cook"
+originalTitle: "Cook"
+occupation:
+  bn: "Cook"
+  en: "Cook"
+sector: "hotel-restaurant"
+region: "north-america"
+country: "canada"
+city:
+  bn: "Québec, QC"
+  en: "Québec, QC"
+jobType: "full-time"
+employerName: "Employer name not disclosed in listing"
+salaryMin: 20
+salaryMax: 24
+currency: "CAD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক (হাই স্কুল) সার্টিফিকেট।"
+  en: "মাধ্যমিক (হাই স্কুল) সার্টিফিকেট।"
+experience:
+  bn: "১–২ বছরের কম অভিজ্ঞতা।"
+  en: "১–২ বছরের কম অভিজ্ঞতা।"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "Opened Job Bank listing 2026-12-30; advertised until 2027-01-10; employer accepts other candidates with or without valid Canadian work permit."
+internationalApplicants: "open"
+internationalEvidence: "Opened Job Bank listing 2026-12-30; advertised until 2027-01-10; employer accepts other candidates with or without valid Canadian work permit."
+bangladeshEligible: "yes"
+bangladeshEvidence: "Opened Job Bank listing 2026-12-30; advertised until 2027-01-10; employer accepts other candidates with or without valid Canadian work permit."
+visaSupport: "employer-assisted"
+visaEvidence: "Opened Job Bank listing 2026-12-30; advertised until 2027-01-10; employer accepts other candidates with or without valid Canadian work permit."
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট ছাড়াও অন্য প্রার্থীদের আবেদন নিচ্ছেন; ভিসা/ওয়ার্ক পারমিট অনুমোদন আলাদা সিদ্ধান্ত, গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-10। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট ছাড়াও অন্য প্রার্থীদের আবেদন নিচ্ছেন; ভিসা/ওয়ার্ক পারমিট অনুমোদন আলাদা সিদ্ধান্ত, গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-10। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন।"
+sourceKind: "government"
+applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50404674"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-30
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-10
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-10।"
+  en: "আবেদনের শেষ তারিখ 2027-01-10।"
+summary:
+  bn: "রান্নাঘরে খাবার তৈরি ও রান্না, পরিষ্কার-পরিচ্ছন্নতা ও স্টক দেখা। সপ্তাহে ৪০ ঘণ্টা, ৩টি পদ। আবেদনের শেষ তারিখ: 2027-01-10। শিক্ষা: মাধ্যমিক (হাই স্কুল) সার্টিফিকেট। অভিজ্ঞতা: ১–২ বছরের কম অভিজ্ঞতা। ভাষা: ইংরেজি অথবা ফরাসি। বেতন: CAD 20–24 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-10। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট ছাড়াও অন্য প্রার্থীদের আবেদন নিচ্ছেন; ভিসা/ওয়ার্ক পারমিট অনুমোদন আলাদা সিদ্ধান্ত, গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-10। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Employer name not disclosed in listing is hiring Cook in Québec, QC, canada. বেতন: CAD 20–24 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-10। বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডার ওয়ার্ক পারমিট ছাড়াও অন্য প্রার্থীদের আবেদন নিচ্ছেন; ভিসা/ওয়ার্ক পারমিট অনুমোদন আলাদা সিদ্ধান্ত, গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-10। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Employer name not disclosed in listing — Cook, Québec, QC"
+    url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50404674"
+    type: "government"
+    accessedAt: 2026-12-30
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-30
+reviewDueAt: 2027-01-06
+ownerApproved: true
+publishedAt: 2026-12-30
+lastUpdatedAt: 2026-12-30
+sponsored: false
+---
