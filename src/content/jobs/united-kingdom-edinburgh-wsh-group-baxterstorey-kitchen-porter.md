@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Kitchen Porter"
+  en: "Kitchen Porter"
+originalTitle: "Kitchen Porter"
+occupation:
+  bn: "Kitchen Porter"
+  en: "Kitchen Porter"
+sector: "hotel-restaurant"
+region: "europe"
+country: "united-kingdom"
+city:
+  bn: "Edinburgh"
+  en: "Edinburgh"
+jobType: "full-time"
+employerName: "WSH Group (BaxterStorey)"
+salaryMin: 13.85
+salaryMax: 13.85
+currency: "GBP"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "আনুষ্ঠানিক শিক্ষা লাগবে না; মাধ্যমিক বা সমমান থাকলে ভালো।"
+  en: "আনুষ্ঠানিক শিক্ষা লাগবে না; মাধ্যমিক বা সমমান থাকলে ভালো।"
+experience:
+  bn: "নির্দিষ্ট অভিজ্ঞতার শর্ত বলা নেই; রান্নাঘরের যন্ত্র ও পরিচ্ছন্নতার প্রাথমিক জ্ঞান থাকলে সুবিধা।"
+  en: "নির্দিষ্ট অভিজ্ঞতার শর্ত বলা নেই; রান্নাঘরের যন্ত্র ও পরিচ্ছন্নতার প্রাথমিক জ্ঞান থাকলে সুবিধা।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই; আবেদনের আগে মূল সোর্সে যোগ্যতা ও কাজের অনুমতির শর্ত দেখে নিন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই; আবেদনের আগে মূল সোর্সে যোগ্যতা ও কাজের অনুমতির শর্ত দেখে নিন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://pixl.ltd/jobs/1e2827b30f8eb2e769c7a57b/kitchen-porter"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-30
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "বাসন ও রান্নাঘরের যন্ত্রপাতি ধোয়া, রান্নাঘর পরিষ্কার রাখা, সহজ খাবার প্রস্তুতিতে সাহায্য এবং মজুত গোছানো। সোম থেকে শুক্রবার বিকেলের শিফট, সপ্তাহে ৩৫-৪০ ঘণ্টা, ৬ মাসের নির্দিষ্ট মেয়াদের কাজ। শিক্ষা: আনুষ্ঠানিক শিক্ষা লাগবে না; মাধ্যমিক বা সমমান থাকলে ভালো। অভিজ্ঞতা: নির্দিষ্ট অভিজ্ঞতার শর্ত বলা নেই; রান্নাঘরের যন্ত্র ও পরিচ্ছন্নতার প্রাথমিক জ্ঞান থাকলে সুবিধা। ভাষা: বিজ্ঞপ্তিতে নির্দিষ্ট ভাষার শর্ত বলা নেই; কাজের জায়গায় যোগাযোগের মতো ভাষা জানা দরকার হতে পারে। বেতন: GBP 13.85 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই; আবেদনের আগে মূল সোর্সে যোগ্যতা ও কাজের অনুমতির শর্ত দেখে নিন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "WSH Group (BaxterStorey) is hiring Kitchen Porter in Edinburgh, united-kingdom. বেতন: GBP 13.85 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা বিজ্ঞপ্তিতে স্পষ্ট বলা নেই; আবেদনের আগে মূল সোর্সে যোগ্যতা ও কাজের অনুমতির শর্ত দেখে নিন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "WSH Group (BaxterStorey) — Kitchen Porter, Edinburgh"
+    url: "https://pixl.ltd/jobs/1e2827b30f8eb2e769c7a57b/kitchen-porter"
+    type: "other"
+    accessedAt: 2026-12-30
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-30
+reviewDueAt: 2027-01-06
+ownerApproved: true
+publishedAt: 2026-12-30
+lastUpdatedAt: 2026-12-30
+sponsored: false
+---
