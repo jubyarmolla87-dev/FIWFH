@@ -1,0 +1,73 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Harvesting Labourer"
+  en: "Harvesting Labourer"
+originalTitle: "Harvesting Labourer"
+occupation:
+  bn: "Harvesting Labourer"
+  en: "Harvesting Labourer"
+sector: "agriculture"
+region: "north-america"
+country: "canada"
+city:
+  bn: "Creston, BC"
+  en: "Creston, BC"
+jobType: "full-time"
+employerName: "Employer not named in source"
+salaryMin: 18.5
+salaryMax: 18.5
+currency: "CAD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কোনো ডিগ্রি/সার্টিফিকেট/ডিপ্লোমা লাগবে না।"
+  en: "কোনো ডিগ্রি/সার্টিফিকেট/ডিপ্লোমা লাগবে না।"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে।"
+  en: "অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে।"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "other candidates, with or without a valid Canadian work permit"
+internationalApplicants: "open"
+internationalEvidence: "other candidates, with or without a valid Canadian work permit"
+bangladeshEligible: "yes"
+bangladeshEvidence: "other candidates, with or without a valid Canadian work permit"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডিয়ান ওয়ার্ক পারমিট ছাড়া অন্য প্রার্থীদের আবেদনও গ্রহণ করেন। ভিসা/ওয়ার্ক পারমিটের সিদ্ধান্ত আলাদা; চাকরি বা ভিসার গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-07। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডিয়ান ওয়ার্ক পারমিট ছাড়া অন্য প্রার্থীদের আবেদনও গ্রহণ করেন। ভিসা/ওয়ার্ক পারমিটের সিদ্ধান্ত আলাদা; চাকরি বা ভিসার গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-07। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন।"
+sourceKind: "government"
+applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50986989"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-30
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-07
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-07।"
+  en: "আবেদনের শেষ তারিখ 2027-01-07।"
+summary:
+  bn: "স্থায়ী পূর্ণকালীন, সপ্তাহে ৪০ ঘণ্টা, ৪০টি পদ। ফল-সবজি খামারে সার দেওয়া, ফসল পরিষ্কার, সবজি হাতে তোলা, চারা তোলা, রোপণ, চাষ, সেচ, স্প্রে ও ফসল তোলা। বাইরে ধুলোময় পরিবেশে শারীরিক পরিশ্রমের কাজ। শিক্ষা: কোনো ডিগ্রি/সার্টিফিকেট/ডিপ্লোমা লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না; প্রশিক্ষণ দেওয়া হবে। ভাষা: ইংরেজি। বেতন: CAD 18.5 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-07। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডিয়ান ওয়ার্ক পারমিট ছাড়া অন্য প্রার্থীদের আবেদনও গ্রহণ করেন। ভিসা/ওয়ার্ক পারমিটের সিদ্ধান্ত আলাদা; চাকরি বা ভিসার গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-07। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Employer not named in source is hiring Harvesting Labourer in Creston, BC, canada. বেতন: CAD 18.5 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-07। বাংলাদেশ থেকে আবেদন করা যাবে — নিয়োগকর্তা কানাডিয়ান ওয়ার্ক পারমিট ছাড়া অন্য প্রার্থীদের আবেদনও গ্রহণ করেন। ভিসা/ওয়ার্ক পারমিটের সিদ্ধান্ত আলাদা; চাকরি বা ভিসার গ্যারান্টি নেই। আবেদনের শেষ তারিখ: 2027-01-07। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Employer not named in source — Harvesting Labourer, Creston, BC"
+    url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50986989"
+    type: "government"
+    accessedAt: 2026-12-30
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-30
+reviewDueAt: 2027-01-06
+ownerApproved: true
+publishedAt: 2026-12-30
+lastUpdatedAt: 2026-12-30
+sponsored: false
+---
