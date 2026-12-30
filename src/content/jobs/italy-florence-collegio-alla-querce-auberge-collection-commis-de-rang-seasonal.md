@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Commis de Rang | Seasonal"
+  en: "Commis de Rang | Seasonal"
+originalTitle: "Commis de Rang | Seasonal"
+occupation:
+  bn: "Commis de Rang | Seasonal"
+  en: "Commis de Rang | Seasonal"
+sector: "hotel-restaurant"
+region: "europe"
+country: "italy"
+city:
+  bn: "Florence"
+  en: "Florence"
+jobType: "full-time"
+employerName: "Collegio alla Querce, Auberge Collection"
+salaryMin: 24500
+salaryMax: 24500
+currency: "EUR"
+salaryPeriod: "year"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "আগে Commis de Rang হিসেবে অভিজ্ঞতা থাকলে খুব ভালো বলে উল্লেখ আছে।"
+  en: "আগে Commis de Rang হিসেবে অভিজ্ঞতা থাকলে খুব ভালো বলে উল্লেখ আছে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.hosco.com/en/jobs/collegio-alla-querce-auberge-resorts-collection/commis-de-rang-seasonal-2489840?utm_source=resort-summer-adventure&utm_medium=partnership"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-30
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "সার্ভারদের পানীয় পৌঁছে দিতে সাহায্য করা, টেবিল সাজানো ও পরিষ্কার করা, ডাইনিং এলাকা পরিষ্কার রাখা। মৌসুমি পূর্ণকালীন কাজ। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: আগে Commis de Rang হিসেবে অভিজ্ঞতা থাকলে খুব ভালো বলে উল্লেখ আছে। ভাষা: ইংরেজি ও ইতালীয় দুটোতেই যোগাযোগ করতে পারতে হবে। বেতন: EUR 24,500 / বছর। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Collegio alla Querce, Auberge Collection is hiring Commis de Rang | Seasonal in Florence, italy. বেতন: EUR 24,500 / বছর। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন; আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে উল্লেখ নেই FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Collegio alla Querce, Auberge Collection — Commis de Rang | Seasonal, Florence"
+    url: "https://www.hosco.com/en/jobs/collegio-alla-querce-auberge-resorts-collection/commis-de-rang-seasonal-2489840?utm_source=resort-summer-adventure&utm_medium=partnership"
+    type: "employer"
+    accessedAt: 2026-12-30
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-30
+reviewDueAt: 2027-01-06
+ownerApproved: true
+publishedAt: 2026-12-30
+lastUpdatedAt: 2026-12-30
+sponsored: false
+---
