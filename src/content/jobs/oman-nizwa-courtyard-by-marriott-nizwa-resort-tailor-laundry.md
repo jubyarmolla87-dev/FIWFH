@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Tailor (Laundry)"
+  en: "Tailor (Laundry)"
+originalTitle: "Tailor (Laundry)"
+occupation:
+  bn: "Tailor (Laundry)"
+  en: "Tailor (Laundry)"
+sector: "hospitality"
+region: "middle-east"
+country: "oman"
+city:
+  bn: "Nizwa"
+  en: "Nizwa"
+jobType: "full-time"
+employerName: "Courtyard by Marriott Nizwa Resort"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক লাগবে না।"
+  en: "মাধ্যমিক লাগবে না।"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না।"
+  en: "অভিজ্ঞতা লাগবে না।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে দেওয়া নেই। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে দেওয়া নেই। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই।"
+sourceKind: "employer"
+applicationUrl: "https://careers.marriott.com/tailor/job/P1-8027569-0"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-30
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "লন্ড্রি মেশিন চালানো, কাপড় ধোয়া-শুকানো, ভাঁজ ও রেকর্ড রাখা। শিক্ষা: মাধ্যমিক লাগবে না। অভিজ্ঞতা: অভিজ্ঞতা লাগবে না। ভাষা: বিজ্ঞপ্তিতে ভাষার শর্ত স্পষ্ট নয়। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে দেওয়া নেই। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Courtyard by Marriott Nizwa Resort is hiring Tailor (Laundry) in Nizwa, oman. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে দেওয়া নেই। নারী/পুরুষ: বিজ্ঞপ্তিতে উল্লেখ নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Courtyard by Marriott Nizwa Resort — Tailor (Laundry), Nizwa"
+    url: "https://careers.marriott.com/tailor/job/P1-8027569-0"
+    type: "employer"
+    accessedAt: 2026-12-30
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-30
+reviewDueAt: 2027-01-06
+ownerApproved: true
+publishedAt: 2026-12-30
+lastUpdatedAt: 2026-12-30
+sponsored: false
+---
