@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Mechanic Operator"
+  en: "Mechanic Operator"
+originalTitle: "Mechanic Operator"
+occupation:
+  bn: "Mechanic Operator"
+  en: "Mechanic Operator"
+sector: "manufacturing"
+region: "africa"
+country: "mauritius"
+city:
+  bn: "Plaines Wilhems"
+  en: "Plaines Wilhems"
+jobType: "full-time"
+employerName: "Gaz Carbonique Co. Ltd."
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মেকানিক্যাল বিষয়ে NC Level 3 বা সমমানের যোগ্যতা।"
+  en: "মেকানিক্যাল বিষয়ে NC Level 3 বা সমমানের যোগ্যতা।"
+experience:
+  bn: "শিল্পকারখানায় মেকানিক্যাল রক্ষণাবেক্ষণে কমপক্ষে ৩ বছরের অভিজ্ঞতা।"
+  en: "শিল্পকারখানায় মেকানিক্যাল রক্ষণাবেক্ষণে কমপক্ষে ৩ বছরের অভিজ্ঞতা।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "recognized-platform"
+applicationUrl: "https://myjob.mu/job/107111/mechanic-operator-5"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-31
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "কারখানার যন্ত্রপাতি ও গ্যাস সরঞ্জামের প্রতিরোধমূলক ও সংশোধনমূলক রক্ষণাবেক্ষণ, ত্রুটি নির্ণয় ও মেরামত। শিক্ষা: মেকানিক্যাল বিষয়ে NC Level 3 বা সমমানের যোগ্যতা। অভিজ্ঞতা: শিল্পকারখানায় মেকানিক্যাল রক্ষণাবেক্ষণে কমপক্ষে ৩ বছরের অভিজ্ঞতা। ভাষা: ভালো যোগাযোগ দক্ষতা। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Gaz Carbonique Co. Ltd. is hiring Mechanic Operator in Plaines Wilhems, mauritius. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Gaz Carbonique Co. Ltd. — Mechanic Operator, Plaines Wilhems"
+    url: "https://myjob.mu/job/107111/mechanic-operator-5"
+    type: "employer"
+    accessedAt: 2026-12-31
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-31
+reviewDueAt: 2027-01-07
+ownerApproved: true
+publishedAt: 2026-12-31
+lastUpdatedAt: 2026-12-31
+sponsored: false
+---

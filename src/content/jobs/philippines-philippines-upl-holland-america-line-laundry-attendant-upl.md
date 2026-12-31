@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Laundry Attendant – UPL"
+  en: "Laundry Attendant – UPL"
+originalTitle: "Laundry Attendant – UPL"
+occupation:
+  bn: "Laundry Attendant – UPL"
+  en: "Laundry Attendant – UPL"
+sector: "hospitality"
+region: "asia"
+country: "philippines"
+city:
+  bn: "Philippines - UPL"
+  en: "Philippines - UPL"
+jobType: "full-time"
+employerName: "Holland America Line"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "হাই স্কুল পাস বা তার বেশি শিক্ষা দরকার।"
+  en: "হাই স্কুল পাস বা তার বেশি শিক্ষা দরকার।"
+experience:
+  bn: "হোটেল বা বাণিজ্যিক লন্ড্রিতে কমপক্ষে ৬ মাসের অভিজ্ঞতা দরকার।"
+  en: "হোটেল বা বাণিজ্যিক লন্ড্রিতে কমপক্ষে ৬ মাসের অভিজ্ঞতা দরকার।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন"
+sourceKind: "employer"
+applicationUrl: "https://hollandamericagroup.pinpointhq.com/en/postings/a8c70479-3d9a-40a0-890d-3ac62efa5740"
+applicationDestinationType: "employer-career-page"
+applicationUrlCheckedAt: 2026-12-31
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "অতিথি ও কর্মীদের কাপড় চিহ্নিত করে আলাদা করা, ধোয়া, ভাঁজ ও ইস্ত্রিতে সাহায্য করা, তোয়ালে ও লিনেন গোছানো এবং ক্ষতিগ্রস্ত জিনিস আলাদা করে জানানো; নির্দিষ্ট মেয়াদের চুক্তির কাজ। শিক্ষা: হাই স্কুল পাস বা তার বেশি শিক্ষা দরকার। অভিজ্ঞতা: হোটেল বা বাণিজ্যিক লন্ড্রিতে কমপক্ষে ৬ মাসের অভিজ্ঞতা দরকার। ভাষা: ইংরেজি বলা, পড়া ও বোঝা জানতে হবে এবং নির্ধারিত ইংরেজি পরীক্ষায় পাস করতে হবে। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Holland America Line is hiring Laundry Attendant – UPL in Philippines - UPL, philippines. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Holland America Line — Laundry Attendant – UPL, Philippines - UPL"
+    url: "https://hollandamericagroup.pinpointhq.com/en/postings/a8c70479-3d9a-40a0-890d-3ac62efa5740"
+    type: "employer"
+    accessedAt: 2026-12-31
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-31
+reviewDueAt: 2027-01-07
+ownerApproved: true
+publishedAt: 2026-12-31
+lastUpdatedAt: 2026-12-31
+sponsored: false
+---
