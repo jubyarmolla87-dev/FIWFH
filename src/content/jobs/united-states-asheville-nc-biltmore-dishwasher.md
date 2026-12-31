@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Dishwasher"
+  en: "Dishwasher"
+originalTitle: "Dishwasher"
+occupation:
+  bn: "Dishwasher"
+  en: "Dishwasher"
+sector: "hotel-restaurant"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Asheville, NC"
+  en: "Asheville, NC"
+jobType: "full-time"
+employerName: "Biltmore"
+salaryMin: 15.52
+salaryMax: 20
+currency: "USD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কোনো আনুষ্ঠানিক শিক্ষা লাগবে না"
+  en: "কোনো আনুষ্ঠানিক শিক্ষা লাগবে না"
+experience:
+  bn: "কমপক্ষে ৩ মাসের অভিজ্ঞতা"
+  en: "কমপক্ষে ৩ মাসের অভিজ্ঞতা"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "employer-assisted"
+visaEvidence: "H-2B filing; $15.52-$20/hr; starts 1 Mar 2027; no deadline stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ সোর্সে নির্দিষ্ট নেই; কাজ শুরু ১ মার্চ ২০২৭। H-2B বিদেশি কর্মীর আবেদন জমা দেওয়ার কথা আছে। কাউকে টাকা দেবেন না।"
+  en: "স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ সোর্সে নির্দিষ্ট নেই; কাজ শুরু ১ মার্চ ২০২৭। H-2B বিদেশি কর্মীর আবেদন জমা দেওয়ার কথা আছে।"
+sourceKind: "aggregator"
+applicationUrl: "https://visajobradar.com/jobs/188052/dishwasher"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2026-12-31
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "বাসন, পাত্র ও রান্নাঘরের সরঞ্জাম ধোয়া, রান্নাঘর পরিষ্কার ও জীবাণুমুক্ত রাখা। সপ্তাহে ৩৫+ ঘণ্টা। শিক্ষা: কোনো আনুষ্ঠানিক শিক্ষা লাগবে না অভিজ্ঞতা: কমপক্ষে ৩ মাসের অভিজ্ঞতা ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: USD 15.52–20 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ সোর্সে নির্দিষ্ট নেই; কাজ শুরু ১ মার্চ ২০২৭। H-2B বিদেশি কর্মীর আবেদন জমা দেওয়ার কথা আছে। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Biltmore is hiring Dishwasher in Asheville, NC, united-states. বেতন: USD 15.52–20 / ঘণ্টা। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। আবেদনের শেষ তারিখ সোর্সে নির্দিষ্ট নেই; কাজ শুরু ১ মার্চ ২০২৭। H-2B বিদেশি কর্মীর আবেদন জমা দেওয়ার কথা আছে। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Biltmore — Dishwasher, Asheville, NC"
+    url: "https://visajobradar.com/jobs/188052/dishwasher"
+    type: "employer"
+    accessedAt: 2026-12-31
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-31
+reviewDueAt: 2027-01-07
+ownerApproved: true
+publishedAt: 2026-12-31
+lastUpdatedAt: 2026-12-31
+sponsored: false
+---

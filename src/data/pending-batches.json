@@ -23010,6 +23010,31 @@
         "united-arab-emirates-dubai-slice-joint-pizzeria-restaurant-l-l-c-pizza-cook"
       ],
       "approvedAt": "2026-12-31"
+    },
+    {
+      "id": "bulk20261231-1431-part3",
+      "title": "FIWFH owner-approved jobs Space 14:31 run bulk20261231-1431 part 3 (15 jobs)",
+      "submittedAt": "2026-12-31",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "united-arab-emirates-dubai-sweet-chilli-thai-kitchen-commis-chef",
+        "united-kingdom-crawley-pertemps-client-in-crawley-warehouse-operative",
+        "united-kingdom-fradley-south-staffordshire-staff-direct-4u-warehouse-operative",
+        "united-kingdom-livingston-tesco-via-staffline-warehouse-operative",
+        "united-kingdom-london-thomas-franks-ltd-assistant-chef",
+        "united-kingdom-worthing-greene-king-chef",
+        "united-states-asheville-nc-biltmore-dishwasher",
+        "united-states-johns-island-sc-seabrook-island-club-dishwasher",
+        "united-states-princeville-hi-discovery-land-company-north-shore-preserve-seasona",
+        "uzbekistan-tashkent-hotel-in-yangi-tashmi-area-tashkent-name-not-stated-in-posti",
+        "uzbekistan-tashkent-marriott-international-jw-marriott-hotel-tashkent-hotel-clea",
+        "vanuatu-port-vila-the-beach-resort-f-b-cashier",
+        "vanuatu-port-vila-the-beach-resort-resort-host",
+        "vanuatu-port-vila-the-melanesian-port-vila-waitress-cashier",
+        "vietnam-can-giuoc-avery-dennison-production-technician-shift-working"
+      ],
+      "approvedAt": "2026-12-31"
     }
   ]
 }
