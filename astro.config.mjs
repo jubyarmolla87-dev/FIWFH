@@ -158,6 +158,6 @@ export default defineConfig({
    * while staying well inside the build time limit.
    */
   experimental: {
-    parallelPrerender: { workers: 2 },
+    parallelPrerender: { workers: 1 },
   },
 });
