@@ -22563,6 +22563,21 @@
         "united-kingdom-wisbech-del-monte-via-ctrg-production-operative-fruit-packing"
       ],
       "approvedAt": "2026-12-31"
+    },
+    {
+      "id": "bulk20261230-2331-part3",
+      "title": "FIWFH owner-approved jobs Space 23:31 run bulk20261230-2331 part 3 (5 jobs)",
+      "submittedAt": "2026-12-31",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "united-states-alvarado-tx-earthworks-inc-landscape-worker",
+        "united-states-london-ky-sustainable-harvest-farm-llc-farmworkers-and-laborers-cr",
+        "united-states-longs-sc-hwy-nine-grillhouse-llc-restaurant-cook",
+        "united-states-tilton-nh-onions-llc-onions-pub-restaurant-seasonal-food-and-bever",
+        "vietnam-haiphong-ppg-production-worker"
+      ],
+      "approvedAt": "2026-12-31"
     }
   ]
 }

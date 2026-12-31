@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Restaurant Cook"
+  en: "Restaurant Cook"
+originalTitle: "Restaurant Cook"
+occupation:
+  bn: "Restaurant Cook"
+  en: "Restaurant Cook"
+sector: "hotel-restaurant"
+region: "north-america"
+country: "united-states"
+city:
+  bn: "Longs, SC"
+  en: "Longs, SC"
+jobType: "full-time"
+employerName: "Hwy Nine Grillhouse LLC"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে স্পষ্ট নয়"
+  en: "বিজ্ঞপ্তিতে স্পষ্ট নয়"
+experience:
+  bn: "অভিজ্ঞতা লাগবে না বলে উল্লেখ আছে।"
+  en: "অভিজ্ঞতা লাগবে না বলে উল্লেখ আছে।"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "ACTIVE H-2B order H-400-26335-395894 posted 2026-12-21; experience required: No; 40h/week."
+internationalApplicants: "open"
+internationalEvidence: "ACTIVE H-2B order H-400-26335-395894 posted 2026-12-21; experience required: No; 40h/week."
+bangladeshEligible: "yes"
+bangladeshEvidence: "ACTIVE H-2B order H-400-26335-395894 posted 2026-12-21; experience required: No; 40h/week."
+visaSupport: "employer-assisted"
+visaEvidence: "ACTIVE H-2B order H-400-26335-395894 posted 2026-12-21; experience required: No; 40h/week."
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজের সরকারি জব অর্ডার, নিয়োগকর্তাকে পিটিশন করতে হবে এবং ভিসা অনুমোদন নিশ্চিত নয় কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজের সরকারি জব অর্ডার, নিয়োগকর্তাকে পিটিশন করতে হবে এবং ভিসা অনুমোদন নিশ্চিত নয়"
+sourceKind: "government"
+applicationUrl: "https://seasonaljobs.dol.gov/jobs/H-400-26335-395894"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-31
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "রেস্তোরাঁয় উপকরণ প্রস্তুত করা ও রেসিপি অনুযায়ী খাবার রান্না করা, সপ্তাহে ৪০ ঘণ্টা, মৌসুম ২৫ ফেব্রুয়ারি–১২ অক্টোবর ২০২৭। শিক্ষা: বিজ্ঞপ্তিতে স্পষ্ট নয় অভিজ্ঞতা: অভিজ্ঞতা লাগবে না বলে উল্লেখ আছে। ভাষা: বিজ্ঞপ্তিতে স্পষ্ট নয় বেতন: $16.77 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজের সরকারি জব অর্ডার, নিয়োগকর্তাকে পিটিশন করতে হবে এবং ভিসা অনুমোদন নিশ্চিত নয় ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Hwy Nine Grillhouse LLC is hiring Restaurant Cook in Longs, SC, united-states. বেতন: $16.77 per hour। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে — এটি H-2 মৌসুমি কাজের সরকারি জব অর্ডার, নিয়োগকর্তাকে পিটিশন করতে হবে এবং ভিসা অনুমোদন নিশ্চিত নয় FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Hwy Nine Grillhouse LLC — Restaurant Cook, Longs, SC"
+    url: "https://seasonaljobs.dol.gov/jobs/H-400-26335-395894"
+    type: "government"
+    accessedAt: 2026-12-31
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-31
+reviewDueAt: 2027-01-07
+ownerApproved: true
+publishedAt: 2026-12-31
+lastUpdatedAt: 2026-12-31
+sponsored: false
+---
