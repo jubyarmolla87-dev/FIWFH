@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Family Caregiver"
+  en: "Family Caregiver"
+originalTitle: "Family Caregiver"
+occupation:
+  bn: "Family Caregiver"
+  en: "Family Caregiver"
+sector: "caregiving"
+region: "north-america"
+country: "canada"
+city:
+  bn: "Mississauga"
+  en: "Mississauga"
+jobType: "full-time"
+employerName: "Private household employer in Mississauga (Job Bank #3748753)"
+salaryMin: 22
+salaryMax: 22
+currency: "CAD"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "মাধ্যমিক (high school) সার্টিফিকেট।"
+  en: "মাধ্যমিক (high school) সার্টিফিকেট।"
+experience:
+  bn: "১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা।"
+  en: "১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা।"
+gender: "unknown"
+eligibility: "restricted"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কানাডায় কাজের বৈধ অনুমতি ছাড়া আবেদন করতে নিষেধ করা হয়েছে। কারা পারবেন: কানাডার নাগরিক/PR/বৈধ work permit থাকা ব্যক্তিরা। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কানাডায় কাজের বৈধ অনুমতি ছাড়া আবেদন করতে নিষেধ করা হয়েছে। কারা পারবেন: কানাডার নাগরিক/PR/বৈধ work permit থাকা ব্যক্তিরা।"
+sourceKind: "government"
+applicationUrl: "https://www.jobbank.gc.ca/jobsearch/jobposting/50976280"
+applicationDestinationType: "verified-third-party"
+applicationUrlCheckedAt: 2026-12-31
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-05
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-05।"
+  en: "আবেদনের শেষ তারিখ 2027-01-05।"
+summary:
+  bn: "ব্যক্তিগত যত্ন, ওষুধ, গোসল, ব্যায়াম, পরিষ্কার, বাজার ও খাবার তৈরি; সপ্তাহে ৩০–৪০ ঘণ্টা। শিক্ষা: মাধ্যমিক (high school) সার্টিফিকেট। অভিজ্ঞতা: ১ মাস থেকে ৭ মাসের কম অভিজ্ঞতা। ভাষা: ইংরেজি। বেতন: CAD 22 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-05। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কানাডায় কাজের বৈধ অনুমতি ছাড়া আবেদন করতে নিষেধ করা হয়েছে। কারা পারবেন: কানাডার নাগরিক/PR/বৈধ work permit থাকা ব্যক্তিরা। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Private household employer in Mississauga (Job Bank #3748753) is hiring Family Caregiver in Mississauga, canada. বেতন: CAD 22 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-05। বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কানাডায় কাজের বৈধ অনুমতি ছাড়া আবেদন করতে নিষেধ করা হয়েছে। কারা পারবেন: কানাডার নাগরিক/PR/বৈধ work permit থাকা ব্যক্তিরা। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Private household employer in Mississauga (Job Bank #3748753) — Family Caregiver, Mississauga"
+    url: "https://www.jobbank.gc.ca/jobsearch/jobposting/50976280"
+    type: "government"
+    accessedAt: 2026-12-31
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2026-12-31
+reviewDueAt: 2027-01-07
+ownerApproved: true
+publishedAt: 2026-12-31
+lastUpdatedAt: 2026-12-31
+sponsored: false
+---
