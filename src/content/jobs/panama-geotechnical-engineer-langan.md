@@ -8,7 +8,7 @@ originalTitle: "Senior Staff Geotechnical Engineer"
 occupation:
   bn: "সিনিয়র জিওটেকনিক্যাল ইঞ্জিনিয়ার"
   en: "Senior Staff Geotechnical Engineer"
-sector: engineering
+sector: other
 region: latin-america
 country: panama
 city:
@@ -31,9 +31,10 @@ sources:
     type: employer
     accessedAt: 2026-12-11
     claims: "Employer's own Greenhouse posting shows the title, employer, location, vacancy status and application route on 2026-12-11."
-lastVerifiedAt: 2026-12-11
-reviewDueAt: 2026-12-18
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-30
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+lastUpdatedAt: 2027-01-02
 ---
