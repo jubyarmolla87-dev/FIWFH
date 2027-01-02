@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: A
 title:
   bn: "সিস্টেম ইঞ্জিনিয়ার"
@@ -37,4 +37,6 @@ reviewDueAt: 2026-11-24
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
