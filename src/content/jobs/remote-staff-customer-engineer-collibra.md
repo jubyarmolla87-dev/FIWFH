@@ -44,9 +44,10 @@ sources:
   type: other
   accessedAt: '2026-12-11'
   claims: 'Title, employer, remote scope and application route as listed on Remote OK (URL returned HTTP 200 on 2026-12-11). Listing source: Remote OK — followed link back and source mention required by Remote OK terms; do not use its logo.'
-lastVerifiedAt: '2026-12-11'
-reviewDueAt: '2026-12-18'
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-24
 ownerApproved: true
 publishedAt: '2026-12-11'
 demo: false
+lastUpdatedAt: 2027-01-02
 ---

@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: B
 title:
   bn: জুনিয়র ট্যালেন্ট রিক্রুটার
@@ -54,4 +54,6 @@ reviewDueAt: '2026-12-18'
 ownerApproved: true
 publishedAt: '2026-12-11'
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---

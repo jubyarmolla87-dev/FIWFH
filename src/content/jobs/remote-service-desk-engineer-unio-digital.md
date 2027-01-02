@@ -44,9 +44,10 @@ sources:
   type: other
   accessedAt: '2026-12-11'
   claims: 'Title, employer, remote scope and application route as listed on Remotive (URL returned HTTP 200 on 2026-12-11). Listing source: Remotive — link back to the Remotive URL and mention Remotive as source, per Remotive terms; do not submit to third-party job sites.'
-lastVerifiedAt: '2026-12-11'
-reviewDueAt: '2026-12-18'
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-29
 ownerApproved: true
 publishedAt: '2026-12-11'
 demo: false
+lastUpdatedAt: 2027-01-02
 ---

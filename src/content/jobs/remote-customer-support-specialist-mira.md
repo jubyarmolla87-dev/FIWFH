@@ -63,10 +63,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-15
     claims: "Worldwide remote, experience and language requirements; published 2026-11-26; no salary amount or deadline stated."
-lastVerifiedAt: 2026-12-23
-reviewDueAt: 2026-12-30
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-20
 ownerApproved: true
 publishedAt: 2026-12-15
-lastUpdatedAt: 2026-12-23
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---

@@ -66,10 +66,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-14
     claims: "Employer, title, location, requirements and eligibility/sponsorship wording as stated in the listing; salary/deadline recorded only where the listing states them."
-lastVerifiedAt: 2026-12-23
-reviewDueAt: 2026-12-30
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-24
 ownerApproved: true
 publishedAt: 2026-12-14
-lastUpdatedAt: 2026-12-23
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---
