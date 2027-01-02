@@ -1,0 +1,66 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Laborer"
+  en: "Laborer"
+originalTitle: "Laborer"
+occupation:
+  bn: "Laborer"
+  en: "Laborer"
+sector: "other"
+region: "middle-east"
+country: "saudi-arabia"
+city:
+  bn: "Riyadh"
+  en: "Riyadh"
+jobType: "full-time"
+employerName: "Ninja Warehouse"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://ksalist.com/jobs/laborer-riyadh-19f868bd"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2027-01-02
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "গুদামে মাল বোঝাই ও খালাস, অর্ডার বাছাই ও প্যাক করা এবং নিরাপত্তা নিয়ম মেনে দিনে ১২ ঘণ্টা কাজ করতে হবে। থাকার ব্যবস্থা উল্লেখ আছে। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: SAR 1,800–2,400 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Ninja Warehouse is hiring Laborer in Riyadh, saudi-arabia. বেতন: SAR 1,800–2,400 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Ninja Warehouse — Laborer, Riyadh"
+    url: "https://ksalist.com/jobs/laborer-riyadh-19f868bd"
+    type: "other"
+    accessedAt: 2027-01-02
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-09
+ownerApproved: true
+publishedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
+sponsored: false
+---
