@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: B
 title:
   bn: "বৃদ্ধ যত্ন কর্মী"
@@ -39,4 +39,6 @@ reviewDueAt: 2026-11-24
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
