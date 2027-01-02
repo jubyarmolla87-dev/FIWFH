@@ -1,0 +1,69 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Sales Assistant"
+  en: "Sales Assistant"
+originalTitle: "Sales Assistant"
+occupation:
+  bn: "Sales Assistant"
+  en: "Sales Assistant"
+sector: "other"
+region: "asia"
+country: "malaysia"
+city:
+  bn: "Semenyih"
+  en: "Semenyih"
+jobType: "full-time"
+employerName: "Qunns Mobile Sdn Bhd"
+salaryMin: 1800
+salaryMax: 2200
+currency: "MYR"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "কমপক্ষে SPM পাস লাগবে।"
+  en: "কমপক্ষে SPM পাস লাগবে।"
+experience:
+  bn: "অন্তত ১ বছরের খুচরা বিক্রির অভিজ্ঞতা লাগবে; সাপ্তাহিক ছুটি ও সরকারি ছুটির দিনে কাজ করতে হবে।"
+  en: "অন্তত ১ বছরের খুচরা বিক্রির অভিজ্ঞতা লাগবে; সাপ্তাহিক ছুটি ও সরকারি ছুটির দিনে কাজ করতে হবে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://my.hiredly.com/jobs/jobs-malaysia-qunns-mobile-sdn-bhd-job-sales-assistant-1"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2027-01-02
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "Samsung Premium Store-এ গ্রাহকদের পণ্য সম্পর্কে সাহায্য করা, উপযুক্ত পণ্য ও অফার সাজেস্ট করা, বিক্রির লেনদেন করা এবং দোকান পরিষ্কার ও গোছানো রাখা। শিক্ষা: কমপক্ষে SPM পাস লাগবে। অভিজ্ঞতা: অন্তত ১ বছরের খুচরা বিক্রির অভিজ্ঞতা লাগবে; সাপ্তাহিক ছুটি ও সরকারি ছুটির দিনে কাজ করতে হবে। ভাষা: ভালো যোগাযোগের দক্ষতা দরকার; নির্দিষ্ট ভাষা বিজ্ঞপ্তিতে উল্লেখ নেই। বেতন: MYR 1,800–2,200 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Qunns Mobile Sdn Bhd is hiring Sales Assistant in Semenyih, malaysia. বেতন: MYR 1,800–2,200 / মাস। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Qunns Mobile Sdn Bhd — Sales Assistant, Semenyih"
+    url: "https://my.hiredly.com/jobs/jobs-malaysia-qunns-mobile-sdn-bhd-job-sales-assistant-1"
+    type: "other"
+    accessedAt: 2027-01-02
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-09
+ownerApproved: true
+publishedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
+sponsored: false
+---
