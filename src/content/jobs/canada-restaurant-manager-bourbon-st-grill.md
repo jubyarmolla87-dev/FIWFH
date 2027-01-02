@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: A
 title:
   bn: "রেস্তোরাঁ ম্যানেজার"
@@ -74,6 +74,8 @@ lastVerifiedAt: 2026-12-11
 reviewDueAt: 2026-12-18
 ownerApproved: true
 publishedAt: 2026-11-14
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
 
 Job Bank posting 50723030, opened on 2026-11-14. The advertisement states that

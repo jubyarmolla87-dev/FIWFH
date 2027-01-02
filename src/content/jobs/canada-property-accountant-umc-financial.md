@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: A
 title:
   bn: "প্রপার্টি অ্যাকাউন্ট্যান্ট"
@@ -51,4 +51,6 @@ reviewDueAt: 2026-12-18
 ownerApproved: true
 publishedAt: 2026-12-11
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
