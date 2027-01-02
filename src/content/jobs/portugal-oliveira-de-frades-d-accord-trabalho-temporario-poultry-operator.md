@@ -57,10 +57,10 @@ sources:
     type: "other"
     accessedAt: 2026-12-21
     claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
-lastVerifiedAt: 2026-12-21
-reviewDueAt: 2026-12-28
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-30
 ownerApproved: true
 publishedAt: 2026-12-21
-lastUpdatedAt: 2026-12-21
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---
