@@ -1,5 +1,5 @@
 ---
-status: "published"
+status: "draft"
 verification: "B"
 demo: false
 title:
@@ -72,6 +72,7 @@ lastVerifiedAt: 2026-12-17
 reviewDueAt: 2026-12-24
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2027-01-02
 sponsored: false
+closedAt: 2027-01-02
 ---

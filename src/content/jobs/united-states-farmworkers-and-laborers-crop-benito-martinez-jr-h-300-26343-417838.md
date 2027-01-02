@@ -68,10 +68,10 @@ sources:
     type: "government"
     accessedAt: 2026-12-17
     claims: "Employer, title, location, salary/deadline/requirements where stated in feed."
-lastVerifiedAt: 2026-12-17
-reviewDueAt: 2026-12-24
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-28
 ownerApproved: true
 publishedAt: 2026-12-17
-lastUpdatedAt: 2026-12-17
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---

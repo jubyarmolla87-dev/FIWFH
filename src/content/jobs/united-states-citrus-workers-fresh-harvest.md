@@ -63,10 +63,10 @@ sources:
     type: "government"
     accessedAt: 2026-12-12
     claims: "Active H-2A order, 3 workers, wage, season dates and experience requirement."
-lastVerifiedAt: 2026-12-12
-reviewDueAt: 2026-12-19
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-20
 ownerApproved: true
 publishedAt: 2026-12-12
-lastUpdatedAt: 2026-12-12
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---
