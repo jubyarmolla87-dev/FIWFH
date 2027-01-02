@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Front Desk Agents"
+  en: "Front Desk Agents"
+originalTitle: "Front Desk Agents"
+occupation:
+  bn: "Front Desk Agents"
+  en: "Front Desk Agents"
+sector: "hotel-restaurant"
+region: "africa"
+country: "kenya"
+city:
+  bn: "Nairobi"
+  en: "Nairobi"
+jobType: "full-time"
+employerName: "Four Points by Sheraton Nairobi Hurlingham"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "ব্যাচেলর ডিগ্রি (BA/BSc/HND)"
+  en: "ব্যাচেলর ডিগ্রি (BA/BSc/HND)"
+experience:
+  bn: "অভিজ্ঞ প্রার্থী চাওয়া হয়েছে, বছর উল্লেখ নেই"
+  en: "অভিজ্ঞ প্রার্থী চাওয়া হয়েছে, বছর উল্লেখ নেই"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "mid"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.myjobmag.co.ke/job/front-desk-agents-four-points-by-sheraton-1"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2027-01-02
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-07
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-07।"
+  en: "আবেদনের শেষ তারিখ 2027-01-07।"
+summary:
+  bn: "হোটেলের ফ্রন্ট ডেস্কে অতিথিদের অভ্যর্থনা ও সেবা দেওয়া। শিক্ষা: ব্যাচেলর ডিগ্রি (BA/BSc/HND) অভিজ্ঞতা: অভিজ্ঞ প্রার্থী চাওয়া হয়েছে, বছর উল্লেখ নেই ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Four Points by Sheraton Nairobi Hurlingham is hiring Front Desk Agents in Nairobi, kenya. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-07। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Four Points by Sheraton Nairobi Hurlingham — Front Desk Agents, Nairobi"
+    url: "https://www.myjobmag.co.ke/job/front-desk-agents-four-points-by-sheraton-1"
+    type: "other"
+    accessedAt: 2027-01-02
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-09
+ownerApproved: true
+publishedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
+sponsored: false
+---

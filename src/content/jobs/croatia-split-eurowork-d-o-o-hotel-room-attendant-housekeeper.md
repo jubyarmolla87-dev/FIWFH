@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Hotel Room Attendant & Housekeeper"
+  en: "Hotel Room Attendant & Housekeeper"
+originalTitle: "Hotel Room Attendant & Housekeeper"
+occupation:
+  bn: "Hotel Room Attendant & Housekeeper"
+  en: "Hotel Room Attendant & Housekeeper"
+sector: "hospitality"
+region: "europe"
+country: "croatia"
+city:
+  bn: "Split"
+  en: "Split"
+jobType: "full-time"
+employerName: "EuroWork d.o.o."
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+gender: "unknown"
+eligibility: "explicitly-open"
+eligibilityEvidence: "EuroWork jobs page: 'All positions listed below welcome applications from international candidates. Employer work permit paperwork support is provided for qualified candidates.'"
+internationalApplicants: "open"
+internationalEvidence: "EuroWork jobs page: 'All positions listed below welcome applications from international candidates. Employer work permit paperwork support is provided for qualified candidates.'"
+bangladeshEligible: "yes"
+bangladeshEvidence: "EuroWork jobs page: 'All positions listed below welcome applications from international candidates. Employer work permit paperwork support is provided for qualified candidates.'"
+visaSupport: "employer-assisted"
+visaEvidence: "EuroWork jobs page: 'All positions listed below welcome applications from international candidates. Employer work permit paperwork support is provided for qualified candidates.'"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে — আন্তর্জাতিক প্রার্থীদের আবেদন স্বাগত এবং যোগ্য প্রার্থীদের ওয়ার্ক পারমিট কাগজপত্রে নিয়োগকর্তার সহায়তার কথা বলা আছে; ক্রোয়েশিয়ার স্টে/ওয়ার্ক পারমিট অনুমোদন লাগবে, গ্যারান্টি নেই। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে — আন্তর্জাতিক প্রার্থীদের আবেদন স্বাগত এবং যোগ্য প্রার্থীদের ওয়ার্ক পারমিট কাগজপত্রে নিয়োগকর্তার সহায়তার কথা বলা আছে; ক্রোয়েশিয়ার স্টে/ওয়ার্ক পারমিট অনুমোদন লাগবে, গ্যারান্টি নেই।"
+sourceKind: "recognized-platform"
+applicationUrl: "https://www.euroworkhr.com/jobs.html"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2027-01-02
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+  en: "আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন।"
+summary:
+  bn: "হোটেলের অতিথি কক্ষ পরিষ্কার, বিছানায় নতুন লিনেন দেওয়া, বাথরুম ঘষে জীবাণুমুক্ত করা, টয়লেট্রিজ ভরা, কার্পেট ভ্যাকুয়াম ও ময়লা ফেলা। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে — আন্তর্জাতিক প্রার্থীদের আবেদন স্বাগত এবং যোগ্য প্রার্থীদের ওয়ার্ক পারমিট কাগজপত্রে নিয়োগকর্তার সহায়তার কথা বলা আছে; ক্রোয়েশিয়ার স্টে/ওয়ার্ক পারমিট অনুমোদন লাগবে, গ্যারান্টি নেই। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "EuroWork d.o.o. is hiring Hotel Room Attendant & Housekeeper in Split, croatia. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ বিজ্ঞপ্তিতে বলা নেই, দ্রুত আবেদন করুন। বাংলাদেশ থেকে আবেদন করা যাবে — আন্তর্জাতিক প্রার্থীদের আবেদন স্বাগত এবং যোগ্য প্রার্থীদের ওয়ার্ক পারমিট কাগজপত্রে নিয়োগকর্তার সহায়তার কথা বলা আছে; ক্রোয়েশিয়ার স্টে/ওয়ার্ক পারমিট অনুমোদন লাগবে, গ্যারান্টি নেই। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "EuroWork d.o.o. — Hotel Room Attendant & Housekeeper, Split"
+    url: "https://www.euroworkhr.com/jobs.html"
+    type: "agency"
+    accessedAt: 2027-01-02
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-09
+ownerApproved: true
+publishedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
+sponsored: false
+---

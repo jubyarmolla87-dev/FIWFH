@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter & Cleaner"
+  en: "Waiter & Cleaner"
+originalTitle: "Waiter & Cleaner"
+occupation:
+  bn: "Waiter & Cleaner"
+  en: "Waiter & Cleaner"
+sector: "hotel-restaurant"
+region: "middle-east"
+country: "kuwait"
+city:
+  bn: "Hawally"
+  en: "Hawally"
+jobType: "full-time"
+employerName: "Indian restaurant, Hawally"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+gender: "female"
+eligibility: "restricted"
+internationalApplicants: "unknown"
+bangladeshEligible: "no"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কুয়েতের ভিসা ১৮ (আহলি) ও বালাদিয়া কার্ড লাগবে। কারা পারবেন: কুয়েতে থাকা ভিসা ১৮ ধারী নারী কর্মীরা। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কুয়েতের ভিসা ১৮ (আহলি) ও বালাদিয়া কার্ড লাগবে। কারা পারবেন: কুয়েতে থাকা ভিসা ১৮ ধারী নারী কর্মীরা।"
+sourceKind: "aggregator"
+applicationUrl: "https://www.kuwaitjobs.online/jobs/waiter-cleaner-girl-9vbuv9x"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2027-01-02
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-03-03
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-03-03।"
+  en: "আবেদনের শেষ তারিখ 2027-03-03।"
+summary:
+  bn: "রেস্টুরেন্টে ওয়েটারের কাজ ও পরিষ্কার-পরিচ্ছন্নতার কাজ, ফুল-টাইম। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বিজ্ঞপ্তিতে উল্লেখ নেই ভাষা: ইংরেজি, আরবি ও হিন্দি জানতে হবে বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-03-03। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কুয়েতের ভিসা ১৮ (আহলি) ও বালাদিয়া কার্ড লাগবে। কারা পারবেন: কুয়েতে থাকা ভিসা ১৮ ধারী নারী কর্মীরা। মেয়েরা আবেদন করতে পারবেন বলে বিজ্ঞপ্তিতে উল্লেখ আছে। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Indian restaurant, Hawally is hiring Waiter & Cleaner in Hawally, kuwait. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-03-03। বাংলাদেশ থেকে আবেদন করা যাবে না — কারণ কুয়েতের ভিসা ১৮ (আহলি) ও বালাদিয়া কার্ড লাগবে। কারা পারবেন: কুয়েতে থাকা ভিসা ১৮ ধারী নারী কর্মীরা। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Indian restaurant, Hawally — Waiter & Cleaner, Hawally"
+    url: "https://www.kuwaitjobs.online/jobs/waiter-cleaner-girl-9vbuv9x"
+    type: "other"
+    accessedAt: 2027-01-02
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-09
+ownerApproved: true
+publishedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
+sponsored: false
+---
