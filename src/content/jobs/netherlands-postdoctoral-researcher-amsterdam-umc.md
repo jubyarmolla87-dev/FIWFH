@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: A
 title:
   bn: পোস্টডক্টরাল গবেষক – পারফরম্যান্স ম্যানেজমেন্ট (টেকসই স্বাস্থ্য ব্যবস্থা)
@@ -41,4 +41,6 @@ reviewDueAt: '2026-12-18'
 ownerApproved: true
 publishedAt: '2026-12-11'
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
