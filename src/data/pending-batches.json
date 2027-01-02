@@ -23504,6 +23504,28 @@
         "united-states-farm-workers-laborers-agricultural-equipment-operator-joe-c3f09c2e"
       ],
       "approvedAt": "2027-01-02"
+    },
+    {
+      "id": "bulk20270102-1331-part4",
+      "title": "FIWFH owner-approved jobs Space 13:31 run bulk20270102-1331 part 4 (12 jobs)",
+      "submittedAt": "2027-01-02",
+      "status": "approved",
+      "jobs": [],
+      "publishedJobIds": [
+        "united-states-farmworker-agricultural-equipment-operator-westin-fannin-79610744",
+        "united-states-farmworker-steven-heger-h-300-26364-464740",
+        "united-states-farmworkers-laborers-crop-nursery-greenhouse-lura-farms-h-5eca0dcf",
+        "united-states-field-worker-mj-ranch-olathe-h-300-27001-476200",
+        "united-states-fillmore-ca-magical-organic-farms-corp-farm-worker",
+        "united-states-hanover-ma-paragon-landscape-construction-inc-landscape-laborer",
+        "united-states-nursery-worker-david-hoffman-landscaping-nursery-inc-h-30-2f455554",
+        "united-states-stable-attendant-deborah-n-rush-h-300-27001-476331",
+        "united-states-tree-farm-nursery-worker-north-mesa-farms-ltd-h-300-27001-475978",
+        "uzbekistan-not-stated-eram-restaurant-waiter-and-hostess",
+        "uzbekistan-tashkent-tarnov-restaurant-waiter-and-other-restaurant-staff",
+        "vietnam-phu-quoc-marriott-multi-property-room-attendant"
+      ],
+      "approvedAt": "2027-01-02"
     }
   ]
 }
