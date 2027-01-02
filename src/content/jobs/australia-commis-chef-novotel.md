@@ -31,9 +31,10 @@ sources:
     type: employer
     accessedAt: 2026-12-11
     claims: "Title, employer, location, vacancy status and application route were visible on the source on 2026-12-11."
-lastVerifiedAt: 2026-12-11
-reviewDueAt: 2026-12-18
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-23
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+lastUpdatedAt: 2027-01-02
 ---
