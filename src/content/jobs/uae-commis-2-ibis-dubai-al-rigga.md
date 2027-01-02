@@ -60,10 +60,10 @@ sources:
     type: "employer"
     accessedAt: 2026-12-13
     claims: "Employer, location, requirements and stated terms."
-lastVerifiedAt: 2026-12-23
-reviewDueAt: 2026-12-30
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-27
 ownerApproved: true
 publishedAt: 2026-12-13
-lastUpdatedAt: 2026-12-23
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---

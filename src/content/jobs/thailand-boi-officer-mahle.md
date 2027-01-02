@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: A
 title:
   bn: "BOI অফিসার"
@@ -8,7 +8,7 @@ originalTitle: "BOI Officer (MTTH)"
 occupation:
   bn: "BOI অফিসার"
   en: "BOI Officer (MTTH)"
-sector: engineering
+sector: other
 region: asia
 country: thailand
 city:
@@ -37,4 +37,6 @@ reviewDueAt: 2026-11-24
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
