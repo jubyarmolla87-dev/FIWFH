@@ -1,0 +1,67 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Waiter"
+  en: "Waiter"
+originalTitle: "Waiter"
+occupation:
+  bn: "Waiter"
+  en: "Waiter"
+sector: "hotel-restaurant"
+region: "asia"
+country: "sri-lanka"
+city:
+  bn: "Ahangama"
+  en: "Ahangama"
+jobType: "full-time"
+employerName: "Teardrop Hotels (Tri)"
+salaryPeriod: "month"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "শিক্ষাগত শর্ত সোর্সে স্পষ্ট নয়।"
+  en: "শিক্ষাগত শর্ত সোর্সে স্পষ্ট নয়।"
+experience:
+  bn: "আগের অভিজ্ঞতা চাওয়া হয়েছে।"
+  en: "আগের অভিজ্ঞতা চাওয়া হয়েছে।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://wonderofceylon.com/jobs/view/waiter-tri-teardrop-hotels-1152"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2027-01-02
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-15
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-15।"
+  en: "আবেদনের শেষ তারিখ 2027-01-15।"
+summary:
+  bn: "রেস্টুরেন্টে অতিথিদের মেনু বুঝিয়ে খাবার পরিবেশন করা। আবেদনের শেষ তারিখ: 2027-01-15। লিঙ্গ: বিজ্ঞপ্তিতে উল্লেখ নেই। শিক্ষা: শিক্ষাগত শর্ত সোর্সে স্পষ্ট নয়। অভিজ্ঞতা: আগের অভিজ্ঞতা চাওয়া হয়েছে। ভাষা: ভাষার শর্ত সোর্সে স্পষ্ট নয়। বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-15। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "Teardrop Hotels (Tri) is hiring Waiter in Ahangama, sri-lanka. বেতন: বেতন সোর্সে দেখুন। আবেদনের শেষ তারিখ 2027-01-15। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "Teardrop Hotels (Tri) — Waiter, Ahangama"
+    url: "https://wonderofceylon.com/jobs/view/waiter-tri-teardrop-hotels-1152"
+    type: "other"
+    accessedAt: 2027-01-02
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-09
+ownerApproved: true
+publishedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
+sponsored: false
+---
