@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: B
 title:
   bn: ল্যাব টেকনিশিয়ান (ল্যাব অপারেশনস)
@@ -39,4 +39,6 @@ reviewDueAt: '2026-12-18'
 ownerApproved: true
 publishedAt: '2026-12-11'
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
