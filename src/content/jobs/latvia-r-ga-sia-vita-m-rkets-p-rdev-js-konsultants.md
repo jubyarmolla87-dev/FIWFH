@@ -1,0 +1,70 @@
+---
+status: "published"
+verification: "B"
+demo: false
+title:
+  bn: "Pārdevējs konsultants"
+  en: "Pārdevējs konsultants"
+originalTitle: "Pārdevējs konsultants"
+occupation:
+  bn: "Pārdevējs konsultants"
+  en: "Pārdevējs konsultants"
+sector: "other"
+region: "europe"
+country: "latvia"
+city:
+  bn: "Rīga"
+  en: "Rīga"
+jobType: "full-time"
+employerName: "SIA VITA mārkets"
+salaryMin: 6
+salaryMax: 7
+currency: "EUR"
+salaryPeriod: "hour"
+accommodation: "unknown"
+meals: "unknown"
+transport: "unknown"
+airfare: "unknown"
+education:
+  bn: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+  en: "বিজ্ঞপ্তিতে উল্লেখ নেই"
+experience:
+  bn: "বেতন অভিজ্ঞতা ও দক্ষতা অনুযায়ী।"
+  en: "বেতন অভিজ্ঞতা ও দক্ষতা অনুযায়ী।"
+gender: "unknown"
+eligibility: "unclear"
+internationalApplicants: "unknown"
+bangladeshEligible: "unknown"
+visaSupport: "not-stated"
+experienceLevel: "entry"
+restrictionNote:
+  bn: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। কাউকে টাকা দেবেন না।"
+  en: "বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন।"
+sourceKind: "aggregator"
+applicationUrl: "https://kurstradat.lv/vakance/474688514"
+applicationDestinationType: "aggregator-listing"
+applicationUrlCheckedAt: 2027-01-02
+applicationNote:
+  bn: "শুধু এখানে দেওয়া original listing দিয়ে আবেদন করুন। কাউকে টাকা দেবেন না।"
+  en: "Apply only through the original listing linked here. Never pay anyone."
+deadline: 2027-01-08
+deadlineTimezone: "Asia/Dhaka"
+deadlineNote:
+  bn: "আবেদনের শেষ তারিখ 2027-01-08।"
+  en: "আবেদনের শেষ তারিখ 2027-01-08।"
+summary:
+  bn: "রিগায় পানীয়ের দোকানে বিক্রেতা-পরামর্শকের কাজ, পূর্ণকালীন। নারী/পুরুষের বিষয়ে বিজ্ঞপ্তিতে উল্লেখ নেই। আবেদনের শেষ তারিখ: 2027-01-08। শিক্ষা: বিজ্ঞপ্তিতে উল্লেখ নেই অভিজ্ঞতা: বেতন অভিজ্ঞতা ও দক্ষতা অনুযায়ী। ভাষা: বিজ্ঞপ্তিতে উল্লেখ নেই বেতন: EUR 6–7 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-08। আবেদন/যোগ্যতা: বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। ছেলে-মেয়ে কারা আবেদন করতে পারবে তা বিজ্ঞপ্তিতে উল্লেখ নেই, আবেদনের আগে মূল সোর্সে দেখে নিন। FIWFH একটি তথ্য platform, employer বা recruitment/visa agency নয়; শুধু original source-এ apply করুন, কাউকে টাকা দেবেন না।"
+  en: "SIA VITA mārkets is hiring Pārdevējs konsultants in Rīga, latvia. বেতন: EUR 6–7 / ঘণ্টা। আবেদনের শেষ তারিখ 2027-01-08। বাংলাদেশ থেকে আবেদন করা যাবে কিনা স্পষ্ট নয়—মূল সোর্সে যাচাই করুন। FIWFH is an information platform, not the employer or a recruitment/visa agency; apply only through the original source and do not pay anyone."
+sources:
+  - title: "SIA VITA mārkets — Pārdevējs konsultants, Rīga"
+    url: "https://kurstradat.lv/vakance/474688514"
+    type: "other"
+    accessedAt: 2027-01-02
+    claims: "Employer, title, location, education/experience/language, salary/deadline where stated, and apply-process/eligibility/sponsorship wording as summarised here."
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-09
+ownerApproved: true
+publishedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
+sponsored: false
+---
