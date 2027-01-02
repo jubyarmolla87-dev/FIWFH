@@ -54,10 +54,10 @@ sources:
     type: "employer"
     accessedAt: 2026-12-12
     claims: "Employer, property, location and housekeeping role."
-lastVerifiedAt: 2026-12-12
-reviewDueAt: 2026-12-19
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-29
 ownerApproved: true
 publishedAt: 2026-12-12
-lastUpdatedAt: 2026-12-12
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---

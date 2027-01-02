@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: A
 title:
   bn: "হেলথকেয়ার অ্যাসিস্ট্যান্ট"
@@ -37,4 +37,6 @@ reviewDueAt: 2026-11-24
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
