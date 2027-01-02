@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: A
 title:
   bn: যোগ্যতাসম্পন্ন নার্স / কেয়ার প্রফেশনাল
@@ -42,4 +42,6 @@ reviewDueAt: '2026-12-18'
 ownerApproved: true
 publishedAt: '2026-12-11'
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---

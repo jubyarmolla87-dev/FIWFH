@@ -62,10 +62,10 @@ sources:
     type: "employer"
     accessedAt: 2026-12-12
     claims: "Location, salary, requirements, relocation and visa support."
-lastVerifiedAt: 2026-12-12
-reviewDueAt: 2026-12-19
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-23
 ownerApproved: true
 publishedAt: 2026-12-12
-lastUpdatedAt: 2026-12-12
+lastUpdatedAt: 2027-01-02
 sponsored: false
 ---

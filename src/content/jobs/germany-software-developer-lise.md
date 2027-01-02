@@ -37,9 +37,10 @@ sources:
   type: government
   accessedAt: '2026-12-11'
   claims: Title, employer, location and stated salary/deadline/eligibility facts as recorded in europe-candidates-2026-12-11.md; URL returned HTTP 200 on 2026-12-11.
-lastVerifiedAt: '2026-12-11'
-reviewDueAt: '2026-12-18'
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-16
 ownerApproved: true
 publishedAt: '2026-12-11'
 demo: false
+lastUpdatedAt: 2027-01-02
 ---
