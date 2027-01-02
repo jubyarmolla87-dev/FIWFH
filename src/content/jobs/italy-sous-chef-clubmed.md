@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: B
 title:
   bn: "সু শেফ দি কুচিনা (মৌসুমি)"
@@ -41,4 +41,6 @@ reviewDueAt: 2026-12-18
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---

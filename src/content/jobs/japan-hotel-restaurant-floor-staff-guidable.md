@@ -40,9 +40,10 @@ sources:
     type: other
     accessedAt: 2026-12-11
     claims: "Title, employer (or its absence), location, salary/deadline where stated, eligibility caveats and application route as verified 2026-12-11."
-lastVerifiedAt: 2026-12-11
-reviewDueAt: 2026-12-18
+lastVerifiedAt: 2027-01-02
+reviewDueAt: 2027-01-19
 ownerApproved: true
 publishedAt: 2026-12-11
 demo: false
+lastUpdatedAt: 2027-01-02
 ---
