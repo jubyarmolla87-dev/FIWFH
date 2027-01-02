@@ -1,5 +1,5 @@
 ---
-status: published
+status: "draft"
 verification: B
 title:
   bn: "শেফ দ্য কুইজিন"
@@ -36,4 +36,6 @@ reviewDueAt: 2026-12-07
 ownerApproved: true
 publishedAt: 2026-11-17
 demo: false
+closedAt: 2027-01-02
+lastUpdatedAt: 2027-01-02
 ---
